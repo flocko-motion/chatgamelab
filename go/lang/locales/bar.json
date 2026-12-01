@@ -668,7 +668,7 @@
           "keep": "Behalten",
           "keepFile": "Heb d Datei auf, dann kannst as Spui später wieder importieren, do oder auf an andern ChatGameLab-Server.",
           "label": "Spui löschen",
-          "whatGoes": "„{{name}}“ is dann für immer weg: sei Kartn, Gschicht, Buidln und Teil-Links. Koana koanns mehr starten. Des kann ma ned rückgängig macha."
+          "whatGoes": "„{{name}}“ is dann für immer weg: Titl, Gschicht, Buidln und Teil-Links. Koana koanns mehr starten. Des kann ma ned rückgängig macha."
         },
         "done": "fertig",
         "doneButton": "Fertig",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Wos d Spielenden in da Galerie seng: da Titel und a kurze Beschreibung.",
-            "label": "Kartn"
+            "label": "Titl \u0026 Beschreibung"
           },
           "look": {
             "intro": "Wie d Buidl vom Spui und sei Seitn ausschaun.",

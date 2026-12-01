@@ -668,7 +668,7 @@
           "keep": "Zachowaj",
           "keepFile": "Zachowaj plik, a później możesz ponownie zaimportować grę tutaj lub na innym serwerze ChatGameLab.",
           "label": "Usuń grę",
-          "whatGoes": "„{{name}}” zniknie na zawsze: jej karta, historia, obrazy i linki udostępniania. Gracze nie będą już mogli jej uruchomić. Tej czynności nie można cofnąć."
+          "whatGoes": "„{{name}}” zniknie na zawsze: jej tytuł, historia, obrazy i linki udostępniania. Gracze nie będą już mogli jej uruchomić. Tej czynności nie można cofnąć."
         },
         "done": "gotowe",
         "doneButton": "Gotowe",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "To, co gracze widzą w galerii: tytuł i krótki opis.",
-            "label": "Karta"
+            "label": "Tytuł i opis"
           },
           "look": {
             "intro": "Wygląd obrazów gry i jej strony.",

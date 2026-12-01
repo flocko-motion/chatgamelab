@@ -668,7 +668,7 @@
           "keep": "Megtartom",
           "keepFile": "Tartsd meg a fájlt, így később újra importálhatod a játékot ide vagy egy másik ChatGameLab-szerverre.",
           "label": "Játék törlése",
-          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a kártyája, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
+          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a címe, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
         },
         "done": "kész",
         "doneButton": "Kész",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ezt látják a játékosok a galériában: a címet és a rövid leírást.",
-            "label": "Kártya"
+            "label": "Cím és leírás"
           },
           "look": {
             "intro": "Így néznek ki a játék képei és az oldala.",

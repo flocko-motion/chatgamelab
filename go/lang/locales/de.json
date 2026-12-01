@@ -871,7 +871,7 @@
         },
         "pages": {
           "card": {
-            "label": "Karte",
+            "label": "Titel & Beschreibung",
             "intro": "Was Spielende in der Galerie sehen: den Titel und eine kurze Beschreibung."
           },
           "story": {
@@ -1005,7 +1005,7 @@
         "delete": {
           "label": "Spiel löschen",
           "intro": "Für immer entfernen, vorher herunterladen.",
-          "whatGoes": "„{{name}}“ ist dann für immer weg: seine Karte, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
+          "whatGoes": "„{{name}}“ ist dann für immer weg: Titel, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
           "keepFile": "Behalte die Datei, dann kannst du das Spiel später wieder importieren, hier oder auf einem anderen ChatGameLab-Server.",
           "confirm": "Für immer löschen",
           "keep": "Behalten"

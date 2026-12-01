@@ -668,7 +668,7 @@
           "keep": "Behouden",
           "keepFile": "Bewaar het bestand, dan kun je het spel later opnieuw importeren, hier of op een andere ChatGameLab-server.",
           "label": "Spel verwijderen",
-          "whatGoes": "\"{{name}}\" is definitief weg: de kaart, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
+          "whatGoes": "\"{{name}}\" is definitief weg: de titel, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
         },
         "done": "klaar",
         "doneButton": "Klaar",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Wat spelers in de galerij zien: de titel en een korte beschrijving.",
-            "label": "Kaart"
+            "label": "Titel en beschrijving"
           },
           "look": {
             "intro": "Hoe de afbeeldingen en de pagina van het spel eruitzien.",

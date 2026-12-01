@@ -668,7 +668,7 @@
           "keep": "Mbaje",
           "keepFile": "Mbaje skedarin dhe mund ta importosh lojën përsëri më vonë, këtu ose në një server tjetër ChatGameLab.",
           "label": "Fshi lojën",
-          "whatGoes": "\"{{name}}\" do të zhduket përgjithmonë: karta, historia, figurat dhe lidhjet e shpërndarjes. Lojtarët nuk mund ta nisin më. Kjo nuk mund të zhbëhet."
+          "whatGoes": "\"{{name}}\" do të zhduket përgjithmonë: titulli, historia, figurat dhe lidhjet e shpërndarjes. Lojtarët nuk mund ta nisin më. Kjo nuk mund të zhbëhet."
         },
         "done": "përfunduar",
         "doneButton": "Përfundo",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Çfarë shohin lojtarët në galeri: titullin dhe një përshkrim të shkurtër.",
-            "label": "Karta"
+            "label": "Titulli dhe përshkrimi"
           },
           "look": {
             "intro": "Si duken figurat e lojës dhe faqja e saj.",
