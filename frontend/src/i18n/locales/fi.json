@@ -741,6 +741,14 @@
             "label": "Ääni"
           },
           "story": {
+            "duo": {
+              "intro": "Keitä kaksi hahmoa ovat ja mistä heidän keskustelunsa alkaa.",
+              "label": "Hahmot"
+            },
+            "encounter": {
+              "intro": "Kuka hahmo on ja miten se tervehtii pelaajaa.",
+              "label": "Hahmo"
+            },
             "intro": "Mitä pelissä tapahtuu ja miten se alkaa.",
             "label": "Tarina"
           }

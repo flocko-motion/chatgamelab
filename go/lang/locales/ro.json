@@ -741,6 +741,14 @@
             "label": "Sunet"
           },
           "story": {
+            "duo": {
+              "intro": "Cine sunt cele două personaje și unde începe discuția lor.",
+              "label": "Personaje"
+            },
+            "encounter": {
+              "intro": "Cine este personajul și cum îl întâmpină pe jucător.",
+              "label": "Personaj"
+            },
             "intro": "Ce se întâmplă în joc și cum începe.",
             "label": "Poveste"
           }

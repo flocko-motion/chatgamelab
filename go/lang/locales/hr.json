@@ -741,6 +741,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Tko su dva lika i gdje počinje njihov razgovor.",
+              "label": "Likovi"
+            },
+            "encounter": {
+              "intro": "Tko je lik i kako pozdravlja igrača.",
+              "label": "Lik"
+            },
             "intro": "Što se događa u igri i kako počinje.",
             "label": "Priča"
           }

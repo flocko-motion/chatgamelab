@@ -741,6 +741,14 @@
             "label": "Geluid"
           },
           "story": {
+            "duo": {
+              "intro": "Wie de twee personages zijn en waar hun gesprek begint.",
+              "label": "Personages"
+            },
+            "encounter": {
+              "intro": "Wie het personage is en hoe het de speler begroet.",
+              "label": "Personage"
+            },
             "intro": "Wat er in het spel gebeurt en hoe het begint.",
             "label": "Verhaal"
           }
