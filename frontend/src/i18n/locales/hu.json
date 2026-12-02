@@ -1869,7 +1869,7 @@
       "hint": "folytasd onnan, ahol abbahagytad",
       "messages_one": "{{count}} üzenet",
       "messages_other": "{{count}} üzenet",
-      "title": "Játék folytatása"
+      "title": "Játssz tovább"
     },
     "fresh": {
       "empty": "Még nincsenek új játékok.",

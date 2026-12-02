@@ -1869,7 +1869,7 @@
       "hint": "wróć do miejsca, w którym skończyłeś",
       "messages_one": "{{count}} wiadomość",
       "messages_other": "{{count}} wiadomości",
-      "title": "Kontynuuj grę"
+      "title": "Graj dalej"
     },
     "fresh": {
       "empty": "Nie ma jeszcze nowych gier.",

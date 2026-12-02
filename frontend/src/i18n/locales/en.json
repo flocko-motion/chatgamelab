@@ -1880,7 +1880,7 @@
       "create": "Create"
     },
     "continue": {
-      "title": "Continue game",
+      "title": "Continue playing",
       "hint": "pick up where you left off",
       "messages_one": "{{count}} message",
       "messages_other": "{{count}} messages",
