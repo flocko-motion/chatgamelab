@@ -1872,9 +1872,8 @@
       "create": "Maken",
       "greeting": "Hoi {{name}}. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
       "greetingNoName": "Hoi. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
-      "journal": "Labjournaal · {{date}}",
       "promptLabel": "Beschrijf een spelidee",
-      "promptPlaceholder": "Beschrijf een spelidee… de AI helpt je het uit te werken"
+      "promptPlaceholder": "Beschrijf je spelidee…"
     },
     "lab": {
       "gamesCreated": "spellen die je hebt bedacht",

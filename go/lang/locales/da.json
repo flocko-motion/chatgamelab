@@ -1872,9 +1872,8 @@
       "create": "Opret",
       "greeting": "Hej {{name}}. Hvad skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
       "greetingNoName": "Hej. Hvad skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
-      "journal": "Laboratoriejournal · {{date}}",
       "promptLabel": "Beskriv en spilidé",
-      "promptPlaceholder": "Beskriv en spilidé … AI'en hjælper dig med at forme den"
+      "promptPlaceholder": "Beskriv din spilidé…"
     },
     "lab": {
       "gamesCreated": "spil, du har opfundet",

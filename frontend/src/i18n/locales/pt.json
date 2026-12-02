@@ -1872,9 +1872,8 @@
       "create": "Criar",
       "greeting": "Olá, {{name}}. O que vamos \u003cmark\u003econstruir\u003c/mark\u003e hoje?",
       "greetingNoName": "Olá. O que vamos \u003cmark\u003econstruir\u003c/mark\u003e hoje?",
-      "journal": "Diário do laboratório · {{date}}",
       "promptLabel": "Descreva uma ideia de jogo",
-      "promptPlaceholder": "Descreva uma ideia de jogo… a IA ajudará a desenvolvê-la"
+      "promptPlaceholder": "Descreva sua ideia de jogo…"
     },
     "lab": {
       "gamesCreated": "jogos que inventou",

@@ -1872,9 +1872,8 @@
       "create": "创建",
       "greeting": "嗨，{{name}}。今天我们要\u003cmark\u003e构建\u003c/mark\u003e什么？",
       "greetingNoName": "嗨。今天我们要\u003cmark\u003e构建\u003c/mark\u003e什么？",
-      "journal": "实验室日志 · {{date}}",
       "promptLabel": "描述一个游戏创意",
-      "promptPlaceholder": "描述一个游戏创意……AI 会帮助你完善它"
+      "promptPlaceholder": "描述你的游戏创意…"
     },
     "lab": {
       "gamesCreated": "你创作的游戏",

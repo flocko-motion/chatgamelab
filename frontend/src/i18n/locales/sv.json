@@ -1872,9 +1872,8 @@
       "create": "Skapa",
       "greeting": "Hej {{name}}. Vad ska vi \u003cmark\u003ebygga\u003c/mark\u003e idag?",
       "greetingNoName": "Hej. Vad ska vi \u003cmark\u003ebygga\u003c/mark\u003e idag?",
-      "journal": "Labblogg · {{date}}",
       "promptLabel": "Beskriv en spelidé",
-      "promptPlaceholder": "Beskriv en spelidé … AI hjälper dig att utveckla den"
+      "promptPlaceholder": "Beskriv din spelidé…"
     },
     "lab": {
       "gamesCreated": "spel du har hittat på",

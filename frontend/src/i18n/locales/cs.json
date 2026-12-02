@@ -1872,9 +1872,8 @@
       "create": "Vytvořit",
       "greeting": "Ahoj, {{name}}. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
       "greetingNoName": "Ahoj. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
-      "journal": "Laboratorní deník · {{date}}",
       "promptLabel": "Popište nápad na hru",
-      "promptPlaceholder": "Popište nápad na hru… AI vám pomůže ho rozvinout"
+      "promptPlaceholder": "Popiš svůj nápad na hru…"
     },
     "lab": {
       "gamesCreated": "her, které jste vymysleli",

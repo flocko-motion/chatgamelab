@@ -1872,9 +1872,8 @@
       "create": "Kreiraj",
       "greeting": "Zdravo {{name}}. Šta ćemo danas \u003cmark\u003eizgraditi\u003c/mark\u003e?",
       "greetingNoName": "Zdravo. Šta ćemo danas \u003cmark\u003eizgraditi\u003c/mark\u003e?",
-      "journal": "Laboratorijski dnevnik · {{date}}",
       "promptLabel": "Opišite ideju za igru",
-      "promptPlaceholder": "Opišite ideju za igru… AI će vam pomoći da je oblikujete"
+      "promptPlaceholder": "Opiši svoju ideju za igru…"
     },
     "lab": {
       "gamesCreated": "igara koje ste osmislili",

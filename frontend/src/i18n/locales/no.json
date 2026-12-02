@@ -1872,9 +1872,8 @@
       "create": "Lag",
       "greeting": "Hei {{name}}. Hva skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
       "greetingNoName": "Hei. Hva skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
-      "journal": "Labblogg · {{date}}",
       "promptLabel": "Beskriv en spillidé",
-      "promptPlaceholder": "Beskriv en spillidé … KI-en hjelper deg med å forme den"
+      "promptPlaceholder": "Beskriv spillideen din…"
     },
     "lab": {
       "gamesCreated": "spill du har funnet på",

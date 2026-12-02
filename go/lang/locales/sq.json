@@ -1872,9 +1872,8 @@
       "create": "Krijo",
       "greeting": "Përshëndetje {{name}}. Çfarë të \u003cmark\u003endërtojmë\u003c/mark\u003e sot?",
       "greetingNoName": "Përshëndetje. Çfarë të \u003cmark\u003endërtojmë\u003c/mark\u003e sot?",
-      "journal": "Ditari i laboratorit · {{date}}",
       "promptLabel": "Përshkruani një ide loje",
-      "promptPlaceholder": "Përshkruani një ide loje… IA-ja do t'ju ndihmojë ta zhvilloni"
+      "promptPlaceholder": "Përshkruaj idenë tënde për lojën…"
     },
     "lab": {
       "gamesCreated": "lojëra që keni krijuar",

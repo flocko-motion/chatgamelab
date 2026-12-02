@@ -1865,11 +1865,10 @@
     },
     "untitledGame": "Untitled Game",
     "hero": {
-      "journal": "Lab journal · {{date}}",
       "greeting": "Hi {{name}}. What shall we \u003cmark\u003ebuild\u003c/mark\u003e today?",
       "greetingNoName": "Hi. What shall we \u003cmark\u003ebuild\u003c/mark\u003e today?",
       "promptLabel": "Describe a game idea",
-      "promptPlaceholder": "Describe a game idea… the AI will help you shape it",
+      "promptPlaceholder": "Describe your game idea…",
       "create": "Create"
     },
     "continue": {

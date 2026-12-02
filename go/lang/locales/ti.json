@@ -1872,9 +1872,8 @@
       "create": "ፍጠር",
       "greeting": "ሰላም {{name}}። ሎሚ እንታይ \u003cmark\u003eክንሃንጽ\u003c/mark\u003e?",
       "greetingNoName": "ሰላም። ሎሚ እንታይ \u003cmark\u003eክንሃንጽ\u003c/mark\u003e?",
-      "journal": "መዝገብ ላቦራቶሪ · {{date}}",
       "promptLabel": "ሓሳብ ጸወታ ግለጽ",
-      "promptPlaceholder": "ሓሳብ ጸወታ ግለጽ… AI ንምዕራይ ክሕግዘካ እዩ"
+      "promptPlaceholder": "ሓሳብ ጸወታኻ ግለጽ…"
     },
     "lab": {
       "gamesCreated": "ዝፈጠርካዮም ጸወታታት",

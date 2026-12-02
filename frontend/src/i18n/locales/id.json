@@ -1872,9 +1872,8 @@
       "create": "Buat",
       "greeting": "Hai {{name}}. Apa yang akan kita \u003cmark\u003ebuat\u003c/mark\u003e hari ini?",
       "greetingNoName": "Hai. Apa yang akan kita \u003cmark\u003ebuat\u003c/mark\u003e hari ini?",
-      "journal": "Jurnal lab · {{date}}",
       "promptLabel": "Deskripsikan ide game",
-      "promptPlaceholder": "Deskripsikan ide game… AI akan membantu Anda mengembangkannya"
+      "promptPlaceholder": "Jelaskan ide game-mu…"
     },
     "lab": {
       "gamesCreated": "game yang Anda ciptakan",

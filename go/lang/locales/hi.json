@@ -1872,9 +1872,8 @@
       "create": "बनाएँ",
       "greeting": "नमस्ते {{name}}। आज हम क्या \u003cmark\u003eबनाएँ\u003c/mark\u003e?",
       "greetingNoName": "नमस्ते। आज हम क्या \u003cmark\u003eबनाएँ\u003c/mark\u003e?",
-      "journal": "लैब जर्नल · {{date}}",
       "promptLabel": "गेम का विचार बताएँ",
-      "promptPlaceholder": "गेम का विचार बताएँ… AI उसे विकसित करने में आपकी मदद करेगा"
+      "promptPlaceholder": "अपने गेम का आइडिया बताओ…"
     },
     "lab": {
       "gamesCreated": "आपके बनाए गेम",

@@ -1872,9 +1872,8 @@
       "create": "ایجاد",
       "greeting": "سلام {{name}}. امروز چه چیزی \u003cmark\u003eبسازیم\u003c/mark\u003e؟",
       "greetingNoName": "سلام. امروز چه چیزی \u003cmark\u003eبسازیم\u003c/mark\u003e؟",
-      "journal": "دفتر آزمایشگاه · {{date}}",
       "promptLabel": "یک ایده بازی را توصیف کنید",
-      "promptPlaceholder": "یک ایده بازی را توصیف کنید… هوش مصنوعی به شما کمک می‌کند آن را شکل دهید"
+      "promptPlaceholder": "ایده بازی‌ات را توصیف کن…"
     },
     "lab": {
       "gamesCreated": "بازی‌هایی که ابداع کرده‌اید",
