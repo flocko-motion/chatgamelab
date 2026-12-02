@@ -143,10 +143,14 @@ export class View {
       handlers.onBackgroundClick,
       handlers.onEdgeClick,
     );
-    // The enlarged picture closes on a click anywhere, or on Escape.
-    elements.lightbox.addEventListener("click", () => (elements.lightbox.hidden = true));
+    // The enlarged picture closes on a click anywhere, or on Escape; leaving
+    // the screen-filling view the browser's own way closes it too.
+    elements.lightbox.addEventListener("click", () => this.#shrink());
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") elements.lightbox.hidden = true;
+      if (event.key === "Escape") this.#shrink();
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement) elements.lightbox.hidden = true;
     });
     this.#watchDock();
     this.setTheme(this.#theme);
@@ -530,10 +534,26 @@ export class View {
     scene?.querySelector(".narrative")?.before(frame);
   }
 
+  /**
+   * Shows a picture as large as the screen allows: the whole screen where
+   * the browser lets the game have it, else the game's whole frame.
+   */
   #enlarge(src: string): void {
-    const image = this.elements.lightbox.querySelector("img");
+    const lightbox = this.elements.lightbox;
+    const image = lightbox.querySelector("img");
     if (image) image.src = src;
-    this.elements.lightbox.hidden = false;
+    lightbox.hidden = false;
+    // A page embedding the game may not allow it, and a phone may not offer
+    // it for a picture: the frame-filling view stays either way.
+    if (document.fullscreenEnabled && !document.fullscreenElement) {
+      lightbox.requestFullscreen().catch(() => {});
+    }
+  }
+
+  /** Closes the enlarged picture, and the whole screen with it. */
+  #shrink(): void {
+    this.elements.lightbox.hidden = true;
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
   #append(child: HTMLElement): void {
