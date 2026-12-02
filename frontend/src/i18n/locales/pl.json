@@ -620,6 +620,7 @@
         "statusFields": "Wartości gry",
         "statusFieldsHint": "Co gra ma śledzić? Na przykład zdrowie, punkty lub amunicję. Gra zapamięta te wartości i będzie je aktualizować podczas rozgrywki.",
         "theme": "Motyw",
+        "themeAuto": "Automatycznie (dopasowany do gry)",
         "themeDefault": "Domyślny wygląd",
         "themeHint": "Wygląd, w którym rozgrywana jest gra.",
         "voiceStyle": "Charakter głosu",

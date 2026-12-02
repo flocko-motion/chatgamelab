@@ -604,6 +604,7 @@
         "theme": "Theme",
         "themeHint": "The look the game is played in.",
         "themeDefault": "Default look",
+        "themeAuto": "Automatic (fits the game)",
         "voiceStyle": "Voice style",
         "voiceStyleHint": "How the voice sounds: the character's, or the narrator's when the story is read aloud.",
         "voiceStylePlaceholder": "e.g., deep, slow and a little hoarse, an old man"

@@ -40,6 +40,7 @@ export {
   useDeleteGame,
   useNewVoice,
   useReviewGame,
+  usePickTheme,
   useVoiceSample,
   type VoiceSample,
   useExportGameFile,

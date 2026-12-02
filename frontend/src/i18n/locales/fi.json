@@ -620,6 +620,7 @@
         "statusFields": "Peliarvot",
         "statusFieldsHint": "Mitä asioita pelin pitäisi seurata? Esimerkiksi terveys, pisteet tai ammukset. Peli muistaa nämä arvot ja päivittää niitä pelin aikana.",
         "theme": "Teema",
+        "themeAuto": "Automaattinen (peliin sopiva)",
         "themeDefault": "Oletusulkoasu",
         "themeHint": "Ulkoasu, jossa peliä pelataan.",
         "voiceStyle": "Äänityyli",

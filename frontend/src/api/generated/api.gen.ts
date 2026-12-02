@@ -1164,6 +1164,18 @@ export interface ParticipantMeta {
   createdAt: string;
 }
 
+export interface PickThemeReq {
+  description: string;
+  genre: string;
+  imageStyle: string;
+  name: string;
+  systemMessageScenario: string;
+}
+
+export interface PickThemeResp {
+  theme: string;
+}
+
 export interface Place {
   x: number;
   y: number;
@@ -3280,6 +3292,25 @@ export class Api<
     postApiGamesReview: (data: ReviewGameReq, params: RequestParams = {}) =>
       this.request<ReviewGameResp, Error>({
         path: `/api/games/review`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description The game as the editor holds it, saved or not; the theme is one of those GET /api/themes lists. The editor asks for it when an author saves a game whose theme is left on automatic, and saves the game with the theme picked. Nothing is stored here. The caller pays with their own keys, as for a review: workshop, organisation, own, site; never a game's sponsor. None: 400 no_api_key; a key its provider rejects: 400 invalid_api_key; a provider that fails or takes too long: 503 ai_error.
+     *
+     * @name PostApiGamesTheme
+     * @summary Picks the theme that fits a game.
+     * @request POST:/api/games/theme
+     * @secure
+     */
+    postApiGamesTheme: (data: PickThemeReq, params: RequestParams = {}) =>
+      this.request<PickThemeResp, Error>({
+        path: `/api/games/theme`,
         method: "POST",
         body: data,
         secure: true,

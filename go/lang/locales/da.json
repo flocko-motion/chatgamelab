@@ -620,6 +620,7 @@
         "statusFields": "Spilværdier",
         "statusFieldsHint": "Hvad skal spillet holde styr på? For eksempel liv, point eller ammunition. Spillet husker disse værdier og opdaterer dem undervejs.",
         "theme": "Tema",
+        "themeAuto": "Automatisk (passer til spillet)",
         "themeDefault": "Standardudseende",
         "themeHint": "Det udseende, spillet spilles med.",
         "voiceStyle": "Stemmens stil",

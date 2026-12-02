@@ -620,6 +620,7 @@
         "statusFields": "게임 수치",
         "statusFieldsHint": "게임이 추적해야 하는 값은 무엇인가요? 예: 체력, 점수, 탄약. 게임은 이 값을 기억하고 플레이 중에 업데이트합니다.",
         "theme": "테마",
+        "themeAuto": "자동 (게임에 맞게)",
         "themeDefault": "기본 디자인",
         "themeHint": "게임이 진행되는 디자인입니다.",
         "voiceStyle": "음성 스타일",

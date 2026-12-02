@@ -620,6 +620,7 @@
         "statusFields": "Játékértékek",
         "statusFieldsHint": "Mit kövessen a játék? Például élet, pontok vagy lőszer. A játék megjegyzi és frissíti ezeket az értékeket játék közben.",
         "theme": "Téma",
+        "themeAuto": "Automatikus (a játékhoz illő)",
         "themeDefault": "Alapértelmezett megjelenés",
         "themeHint": "A játék megjelenése.",
         "voiceStyle": "Hangstílus",

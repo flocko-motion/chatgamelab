@@ -620,6 +620,7 @@
         "statusFields": "Vrednosti igre",
         "statusFieldsHint": "Kaj naj igra spremlja? Na primer zdravje, točke ali strelivo. Igra si te vrednosti zapomni in jih med igranjem posodablja.",
         "theme": "Tema",
+        "themeAuto": "Samodejno (glede na igro)",
         "themeDefault": "Privzeti videz",
         "themeHint": "Videz, v katerem se igra igra.",
         "voiceStyle": "Slog glasu",
