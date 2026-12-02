@@ -143,7 +143,11 @@ export class View {
       handlers.onBackgroundClick,
       handlers.onEdgeClick,
     );
+    // The enlarged picture closes on a click anywhere, or on Escape.
     elements.lightbox.addEventListener("click", () => (elements.lightbox.hidden = true));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") elements.lightbox.hidden = true;
+    });
     this.#watchDock();
     this.setTheme(this.#theme);
   }
@@ -371,9 +375,21 @@ export class View {
     const frame = this.elements.standing;
     if (!frame) return;
 
+    // The picture itself opens it large, as a scene picture does: a click,
+    // or Enter or Space once it has the focus. It stays a bare <img> so the
+    // themes' frames and the embed's crop apply to it as they are.
     const picture = element("img", "") as HTMLImageElement;
     picture.src = src;
     picture.alt = "";
+    picture.tabIndex = 0;
+    picture.setAttribute("role", "button");
+    picture.setAttribute("aria-label", "Enlarge the picture");
+    picture.addEventListener("click", () => this.#enlarge(src));
+    picture.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      this.#enlarge(src);
+    });
     frame.replaceChildren(picture);
     frame.hidden = false;
     this.elements.sceneArea.style.setProperty("--standing-height", "30vh");
