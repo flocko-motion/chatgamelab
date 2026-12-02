@@ -2121,7 +2121,8 @@
       "tabGuardrail": "Guardrail",
       "pickBlock": "Click a block or a wire in the pipeline to read what it did.",
       "noProblems": "No problems so far.",
-      "settingEmpty": "The game leaves this empty."
+      "settingEmpty": "The game leaves this empty.",
+      "newLines": "New"
     },
     "director": {
       "now": "director now",

@@ -2121,7 +2121,8 @@
       "tabGuardrail": "Jugendschutz",
       "pickBlock": "Klick im Ablauf auf einen Baustein oder eine Verbindung, um zu sehen, was dort passiert ist.",
       "noProblems": "Bisher keine Probleme.",
-      "settingEmpty": "Das Spiel lässt das leer."
+      "settingEmpty": "Das Spiel lässt das leer.",
+      "newLines": "Neu"
     },
     "director": {
       "now": "Regie jetzt",

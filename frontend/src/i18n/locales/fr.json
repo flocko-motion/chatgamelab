@@ -2184,6 +2184,7 @@
       "feed": "Historique",
       "hide": "Masquer les informations",
       "label": "Informations",
+      "newLines": "Nouveau",
       "noProblems": "Aucun problème pour le moment.",
       "pickBlock": "Cliquez sur un bloc ou une connexion dans le pipeline pour voir ce qu’il a fait.",
       "settingEmpty": "Le jeu laisse ce champ vide.",

@@ -2184,6 +2184,7 @@
       "feed": "Historia",
       "hide": "Piilota tiedot",
       "label": "Tiedot",
+      "newLines": "Uutta",
       "noProblems": "Ongelmatilanteita ei ole toistaiseksi.",
       "pickBlock": "Napsauta työnkulun lohkoa tai yhteyttä nähdäksesi, mitä se teki.",
       "settingEmpty": "Peli jättää tämän tyhjäksi.",

@@ -45,6 +45,17 @@ export class Details {
   #observerPoll: ReturnType<typeof setInterval> | null = null;
   /** Whether this is a dev server, which may tune an observer's beat. */
   #dev = false;
+  /**
+   * What the selected block was last seen at, to tell when it has something
+   * new: its phase, and how many lines of the conversation were complete.
+   * Unknown (undefined, -1) right after it is selected.
+   */
+  #seenPhase: string | undefined = undefined;
+  #seenLines = -1;
+  /** A fetch of the selected block waiting for a pause in the events. */
+  #followTimer: ReturnType<typeof setTimeout> | null = null;
+  /** The selected block has news the reader is busy typing over. */
+  #stale = false;
 
   constructor(
     private readonly title: HTMLElement,
@@ -53,12 +64,19 @@ export class Details {
     private readonly session: SessionRef,
   ) {
     this.#renderNothingSelected();
+    // News held back while the reader typed comes once they leave the field.
+    this.body.addEventListener("focusout", () => {
+      setTimeout(() => {
+        if (this.#stale && !this.#busy()) void this.#follow();
+      }, 0);
+    });
   }
 
   /** Lets go of the selected block or wire. */
   clear(state: PlaybackEngineState): void {
     this.#stopObserverPoll();
     this.#selected = null;
+    this.#stale = false;
     this.#renderNothingSelected();
     this.#renderSession(state);
   }
@@ -109,6 +127,9 @@ export class Details {
   async show(name: string): Promise<void> {
     this.#stopObserverPoll();
     this.#selected = name;
+    this.#seenPhase = undefined;
+    this.#seenLines = -1;
+    this.#stale = false;
     this.title.textContent = name;
     this.body.replaceChildren(text("p", "meta", "loading…"));
 
@@ -120,9 +141,9 @@ export class Details {
   }
 
   /**
-   * Repaints the usage on a state change. A selected block is left alone:
-   * refetching it on every event would flicker, and its figures are a
-   * moment's snapshot rather than a live reading.
+   * Repaints the usage on a state change, and follows the selected block:
+   * fetched again once it has something new (it finished a run, or a line of
+   * the conversation is complete), not on every event, which would flicker.
    */
   refresh(state: PlaybackEngineState): void {
     this.#dev = !!state.topology?.dev;
@@ -135,7 +156,86 @@ export class Details {
         void this.show(compacting.name);
       }
     }
+    this.#watchSelected(state);
     this.#renderSession(state);
+  }
+
+  /**
+   * Whether the selected block has news since it was last seen: a run that
+   * finished, or a line of the conversation completed (a live character stays
+   * working the whole conversation, so its runs never finish). An observer
+   * keeps itself current, and a compacting block is fetched when it is done.
+   */
+  #watchSelected(state: PlaybackEngineState): void {
+    const name = this.#selected;
+    if (!name || this.#observerPoll || this.#compacting) return;
+    const phase = state.phases[name];
+    const lines = state.utterances.filter((utterance) => utterance.complete).length;
+    const ran = this.#seenPhase === "working" && phase !== "working";
+    const spoke = this.#seenLines >= 0 && lines !== this.#seenLines;
+    this.#seenPhase = phase;
+    this.#seenLines = lines;
+    if (!ran && !spoke) return;
+    if (this.#followTimer) clearTimeout(this.#followTimer);
+    // A short pause gathers what arrives together into one fetch.
+    this.#followTimer = setTimeout(() => {
+      this.#followTimer = null;
+      void this.#follow();
+    }, 600);
+  }
+
+  /**
+   * Whether the reader is writing in the panel: a field has the focus, or
+   * holds a change not yet saved or sent. Fetching anew would throw it away.
+   */
+  #busy(): boolean {
+    const active = document.activeElement;
+    if (active && this.body.contains(active) && active.matches("textarea, input, select")) return true;
+    return [...this.body.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>("textarea, input[type=text]")].some(
+      (field) => field.value !== field.defaultValue,
+    );
+  }
+
+  /**
+   * Fetches the selected block again and keeps the reader's place: where the
+   * panel was scrolled to, which prompts were open, and the conversation at
+   * its end if it was read there (new lines come into view), else where it
+   * was, with a mark that there is more below.
+   */
+  async #follow(): Promise<void> {
+    const name = this.#selected;
+    if (!name) return;
+    if (this.#busy()) {
+      this.#stale = true;
+      return;
+    }
+    this.#stale = false;
+    const panel = this.body.closest<HTMLElement>(".tab-panel");
+    const panelTop = panel?.scrollTop ?? 0;
+    const open = new Set(
+      [...this.body.querySelectorAll("details[open] > summary")].map((summary) => summary.firstChild?.textContent ?? ""),
+    );
+    const before = this.body.querySelector<HTMLElement>(".transcript");
+    const atEnd = !before || before.scrollTop + before.clientHeight >= before.scrollHeight - 4;
+    const keptTop = before?.scrollTop ?? 0;
+    const lineCount = before?.childElementCount ?? 0;
+    try {
+      await this.#renderNode(name);
+    } catch {
+      return; // the last reading stays; the next news tries again
+    }
+    if (name !== this.#selected) return;
+    for (const fold of this.body.querySelectorAll("details")) {
+      const label = fold.querySelector(":scope > summary")?.firstChild?.textContent ?? "";
+      if (open.has(label)) fold.open = true;
+    }
+    if (panel) panel.scrollTop = panelTop;
+    const list = this.body.querySelector<HTMLElement>(".transcript");
+    if (!list || atEnd) return;
+    requestAnimationFrame(() => {
+      list.scrollTop = keptTop;
+      if (list.childElementCount > lineCount) markNewLines(list);
+    });
   }
 
   #renderSession(state: PlaybackEngineState): void {
@@ -280,6 +380,7 @@ export class Details {
     const box = document.createElement("textarea");
     box.rows = 8;
     box.value = prompt.text;
+    box.defaultValue = prompt.text;
     box.setAttribute("aria-label", promptLabel(prompt.name));
     const save = document.createElement("button");
     save.type = "submit";
@@ -310,6 +411,7 @@ export class Details {
           encodeURIComponent(prompt.name),
           { text: box.value },
         );
+        box.defaultValue = box.value;
         const edited = box.value !== prompt.default;
         mark.hidden = !edited;
         reset.hidden = !edited;
@@ -558,6 +660,7 @@ function drawObserver(pane: HTMLElement, state: ObserverState): void {
 /** The conversation so far, oldest first, read like a chat: newest at the bottom. */
 function transcript(lines: TranscriptLine[]): HTMLElement {
   const section = document.createElement("section");
+  section.className = "transcript-section";
   section.append(text("h4", "", "transcript"));
   const list = document.createElement("div");
   list.className = "transcript";
@@ -573,6 +676,31 @@ function transcript(lines: TranscriptLine[]): HTMLElement {
     list.scrollTop = list.scrollHeight;
   });
   return section;
+}
+
+/**
+ * Says that a conversation read further up has new lines below: a button at
+ * its foot that goes to them, gone once the reader is there.
+ */
+function markNewLines(list: HTMLElement): void {
+  const section = list.parentElement;
+  if (!section || section.querySelector(".transcript-new")) return;
+  const button = text("button", "transcript-new", `↓ ${said("insights.newLines")}`) as HTMLButtonElement;
+  button.type = "button";
+  const atEnd = () => list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+  const drop = () => {
+    button.remove();
+    list.removeEventListener("scroll", onScroll);
+  };
+  const onScroll = () => {
+    if (atEnd()) drop();
+  };
+  button.addEventListener("click", () => {
+    list.scrollTop = list.scrollHeight;
+    drop();
+  });
+  list.addEventListener("scroll", onScroll);
+  section.append(button);
 }
 
 function samples(title: string, entries: Sample[]): HTMLElement {
