@@ -322,9 +322,12 @@ func waitForTurn(t *testing.T, s *engine.Session, prefix string) {
 	}
 }
 
+// waitFor waits for an event on stream whose value starts with prefix. It
+// allows as long as the other waits for engine events: with every package's
+// tests running at once, a slow runner takes seconds to get there.
 func waitFor(t *testing.T, s *engine.Session, stream, prefix string) {
 	t.Helper()
-	deadline := time.After(3 * time.Second)
+	deadline := time.After(10 * time.Second)
 	for {
 		select {
 		case e := <-s.Events():
