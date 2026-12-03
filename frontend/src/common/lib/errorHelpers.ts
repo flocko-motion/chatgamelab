@@ -174,6 +174,18 @@ const ERROR_CODE_I18N_MAP: Record<
     titleKey: "errors:titles.authentication",
     messageKey: "errors:workshopInactive",
   },
+  [ErrorCodes.PAGE_URL_INVALID]: {
+    titleKey: "errors:titles.validation",
+    messageKey: "errors:pageUrlInvalid",
+  },
+  [ErrorCodes.CALLBACK_URL_INVALID]: {
+    titleKey: "errors:titles.validation",
+    messageKey: "errors:callbackUrlInvalid",
+  },
+  [ErrorCodes.CALLBACK_OFF_SITE]: {
+    titleKey: "errors:titles.validation",
+    messageKey: "errors:callbackOffSite",
+  },
   [ErrorCodes.NETWORK_ERROR]: {
     titleKey: "errors:titles.network",
     messageKey: "errors:network",
@@ -203,6 +215,9 @@ function getErrorColor(errorCode: string | null): "red" | "orange" {
     case ErrorCodes.DUPLICATE_NAME:
     case ErrorCodes.NO_API_KEY:
     case ErrorCodes.INVALID_JSON_SCHEMA:
+    case ErrorCodes.PAGE_URL_INVALID:
+    case ErrorCodes.CALLBACK_URL_INVALID:
+    case ErrorCodes.CALLBACK_OFF_SITE:
       return "orange";
     default:
       return "red";

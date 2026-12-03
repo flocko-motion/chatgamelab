@@ -1192,6 +1192,7 @@
         "add": "Register page",
         "editTitle": "Change the page",
         "editReapproval": "This address is on another site, which waits for an admin's approval again; until then, games stop starting there. Another port or path on the same site stays approved.",
+        "pageIdStays": "The page ID stays when you change the addresses, so your page's code needs no change.",
         "edit": "Change page",
         "save": "Save page",
         "pageId": "Page ID",
@@ -1583,6 +1584,11 @@
       },
       "notAuthorized": "You don't have permission to access server settings. Admin access required.",
       "title": "Server Settings",
+      "mode": {
+        "label": "Mode",
+        "production": "Production",
+        "development": "Development"
+      },
       "updates": {
         "title": "Updates",
         "running": "Running version:",
@@ -1960,7 +1966,10 @@
     "versionNotAvailable": "This version cannot be installed on this server.",
     "installRunning": "An upgrade is already running.",
     "checkRunning": "A check for new versions is already running.",
-    "checkTooSoon": "The last check was less than a minute ago. Try again shortly."
+    "checkTooSoon": "The last check was less than a minute ago. Try again shortly.",
+    "pageUrlInvalid": "Enter the page's full address, such as https://example.org/play.",
+    "callbackUrlInvalid": "Enter the callback's full address, such as https://example.org/chatgamelab-callback.",
+    "callbackOffSite": "The callback must be on the page's site: the same scheme and host, such as https://example.org for both."
   },
   "myWorkshop": {
     "empty": {

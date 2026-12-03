@@ -40,6 +40,10 @@ export const ErrorCodes = {
   INSTALL_RUNNING: "install_running",
   CHECK_RUNNING: "check_running",
   CHECK_TOO_SOON: "check_too_soon",
+  // A verified page's addresses (server: core.checkPageURLs)
+  PAGE_URL_INVALID: "page_url_invalid",
+  CALLBACK_URL_INVALID: "callback_url_invalid",
+  CALLBACK_OFF_SITE: "callback_off_site",
   // AI-related error codes
   INVALID_API_KEY: "invalid_api_key",
   NO_API_KEY: "no_api_key",
