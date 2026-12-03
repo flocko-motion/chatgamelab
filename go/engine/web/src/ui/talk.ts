@@ -249,9 +249,8 @@ export class LiveHold {
       return;
     }
     if (this.#pressed === null) return;
-    const short = performance.now() - this.#pressed < TAP_MS;
-    this.#pressed = null;
-    if (short) this.#latch();
+    // Left set for #stop, which lets go only of what is held.
+    if (performance.now() - this.#pressed < TAP_MS) this.#latch();
     else this.#stop();
   }
 
