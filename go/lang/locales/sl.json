@@ -668,7 +668,7 @@
           "keep": "Obdrži",
           "keepFile": "Obdržite datoteko in igro boste lahko pozneje znova uvozili tukaj ali na drugem strežniku ChatGameLab.",
           "label": "Izbriši igro",
-          "whatGoes": "\"{{name}}\" bo trajno izginila: njena kartica, zgodba, slike in povezave za deljenje. Igralci je ne bodo mogli več zagnati. Tega ni mogoče razveljaviti."
+          "whatGoes": "\"{{name}}\" bo trajno izginila: njen naslov, zgodba, slike in povezave za deljenje. Igralci je ne bodo mogli več zagnati. Tega ni mogoče razveljaviti."
         },
         "done": "končano",
         "doneButton": "Končano",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Kaj igralci vidijo v galeriji: naslov in kratek opis.",
-            "label": "Kartica"
+            "label": "Naslov in opis"
           },
           "look": {
             "intro": "Kako so videti slike igre in njena stran.",

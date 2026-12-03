@@ -668,7 +668,7 @@
           "keep": "Păstrează-l",
           "keepFile": "Păstrează fișierul și vei putea importa din nou jocul mai târziu, aici sau pe un alt server ChatGameLab.",
           "label": "Șterge jocul",
-          "whatGoes": "\"{{name}}\" va dispărea definitiv: cardul, povestea, imaginile și linkurile de distribuire. Jucătorii nu îl vor mai putea începe. Acțiunea nu poate fi anulată."
+          "whatGoes": "\"{{name}}\" va dispărea definitiv: titlul, povestea, imaginile și linkurile de distribuire. Jucătorii nu îl vor mai putea începe. Acțiunea nu poate fi anulată."
         },
         "done": "gata",
         "doneButton": "Gata",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ce văd jucătorii în galerie: titlul și o descriere scurtă.",
-            "label": "Card"
+            "label": "Titlu și descriere"
           },
           "look": {
             "intro": "Cum arată imaginile jocului și pagina sa.",

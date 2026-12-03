@@ -668,7 +668,7 @@
           "keep": "Sakla",
           "keepFile": "Dosyayı sakla; böylece oyunu daha sonra buraya veya başka bir ChatGameLab sunucusuna yeniden içe aktarabilirsin.",
           "label": "Oyunu sil",
-          "whatGoes": "\"{{name}}\" kalıcı olarak silinecek: kartı, hikâyesi, görselleri ve paylaşım bağlantıları. Oyuncular artık oyunu başlatamayacak. Bu işlem geri alınamaz."
+          "whatGoes": "\"{{name}}\" kalıcı olarak silinecek: başlığı, hikâyesi, görselleri ve paylaşım bağlantıları. Oyuncular artık oyunu başlatamayacak. Bu işlem geri alınamaz."
         },
         "done": "tamamlandı",
         "doneButton": "Tamam",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Oyuncuların galeride gördüğü şeyler: başlık ve kısa açıklama.",
-            "label": "Kart"
+            "label": "Başlık ve açıklama"
           },
           "look": {
             "intro": "Oyunun görsellerinin ve sayfasının nasıl görüneceği.",

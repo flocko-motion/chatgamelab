@@ -668,7 +668,7 @@
           "keep": "Säilytä",
           "keepFile": "Säilytä tiedosto, niin voit tuoda pelin myöhemmin uudelleen tänne tai toiselle ChatGameLab-palvelimelle.",
           "label": "Poista peli",
-          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen kortti, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
+          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen nimi, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
         },
         "done": "valmis",
         "doneButton": "Valmis",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Mitä pelaajat näkevät galleriassa: nimi ja lyhyt kuvaus.",
-            "label": "Kortti"
+            "label": "Nimi ja kuvaus"
           },
           "look": {
             "intro": "Miltä pelin kuvat ja sivu näyttävät.",

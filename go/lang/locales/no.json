@@ -668,7 +668,7 @@
           "keep": "Behold det",
           "keepFile": "Behold filen, så kan du importere spillet på nytt senere, her eller på en annen ChatGameLab-server.",
           "label": "Slett spill",
-          "whatGoes": "\"{{name}}\" blir borte for godt: kortet, historien, bildene og delingslenkene. Spillere kan ikke lenger starte det. Dette kan ikke angres."
+          "whatGoes": "\"{{name}}\" blir borte for godt: tittelen, historien, bildene og delingslenkene. Spillere kan ikke lenger starte det. Dette kan ikke angres."
         },
         "done": "ferdig",
         "doneButton": "Ferdig",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Det spillerne ser i galleriet: tittelen og en kort beskrivelse.",
-            "label": "Kort"
+            "label": "Tittel og beskrivelse"
           },
           "look": {
             "intro": "Hvordan spillets bilder og side ser ut.",

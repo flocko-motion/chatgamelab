@@ -668,7 +668,7 @@
           "keep": "Ponechat",
           "keepFile": "Ponechte si soubor a hru můžete později znovu importovat sem nebo na jiný server ChatGameLab.",
           "label": "Smazat hru",
-          "whatGoes": "„{{name}}“ bude nadobro pryč: její karta, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
+          "whatGoes": "„{{name}}“ bude nadobro pryč: její název, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
         },
         "done": "hotovo",
         "doneButton": "Hotovo",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Co hráči uvidí v galerii: název a krátký popis.",
-            "label": "Karta"
+            "label": "Název a popis"
           },
           "look": {
             "intro": "Jak vypadají obrázky hry a její stránka.",

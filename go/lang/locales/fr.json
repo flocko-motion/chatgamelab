@@ -668,7 +668,7 @@
           "keep": "Conserver",
           "keepFile": "Conservez le fichier pour pouvoir réimporter le jeu plus tard, ici ou sur un autre serveur ChatGameLab.",
           "label": "Supprimer le jeu",
-          "whatGoes": "« {{name}} » sera définitivement supprimé : sa fiche, son histoire, ses images et ses liens de partage. Les joueurs ne pourront plus le démarrer. Cette action est irréversible."
+          "whatGoes": "« {{name}} » sera définitivement supprimé : son titre, son histoire, ses images et ses liens de partage. Les joueurs ne pourront plus le démarrer. Cette action est irréversible."
         },
         "done": "terminé",
         "doneButton": "Terminé",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ce que les joueurs voient dans la galerie : le titre et une courte description.",
-            "label": "Fiche"
+            "label": "Titre et description"
           },
           "look": {
             "intro": "L’apparence des images du jeu et de sa page.",

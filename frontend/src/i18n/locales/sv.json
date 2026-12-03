@@ -668,7 +668,7 @@
           "keep": "Behåll",
           "keepFile": "Behåll filen, så kan du importera spelet igen senare, här eller på en annan ChatGameLab-server.",
           "label": "Ta bort spel",
-          "whatGoes": "\"{{name}}\" försvinner för gott: dess kort, berättelse, bilder och delningslänkar. Spelare kan inte längre starta det. Det går inte att ångra."
+          "whatGoes": "\"{{name}}\" försvinner för gott: dess titel, berättelse, bilder och delningslänkar. Spelare kan inte längre starta det. Det går inte att ångra."
         },
         "done": "klar",
         "doneButton": "Klar",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Det spelare ser i galleriet: titeln och en kort beskrivning.",
-            "label": "Kort"
+            "label": "Titel och beskrivning"
           },
           "look": {
             "intro": "Hur spelets bilder och sida ser ut.",
