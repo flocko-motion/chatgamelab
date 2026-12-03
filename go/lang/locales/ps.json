@@ -1872,9 +1872,8 @@
       "create": "جوړول",
       "greeting": "سلام {{name}}. نن څه \u003cmark\u003eجوړ\u003c/mark\u003e کړو؟",
       "greetingNoName": "سلام. نن څه \u003cmark\u003eجوړ\u003c/mark\u003e کړو؟",
-      "journal": "د لابراتوار یادښت · {{date}}",
       "promptLabel": "د لوبې یوه مفکوره بیان کړئ",
-      "promptPlaceholder": "د لوبې یوه مفکوره بیان کړئ… AI به ستاسو سره د هغې په جوړولو کې مرسته وکړي"
+      "promptPlaceholder": "د خپلې لوبې مفکوره بیان کړه…"
     },
     "lab": {
       "gamesCreated": "ستاسو جوړې کړې لوبې",

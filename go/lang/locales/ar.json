@@ -1872,9 +1872,8 @@
       "create": "إنشاء",
       "greeting": "مرحبًا {{name}}. ماذا سنقوم \u003cmark\u003eببنائه\u003c/mark\u003e اليوم؟",
       "greetingNoName": "مرحبًا. ماذا سنقوم \u003cmark\u003eببنائه\u003c/mark\u003e اليوم؟",
-      "journal": "دفتر المختبر · {{date}}",
       "promptLabel": "صِف فكرة لعبة",
-      "promptPlaceholder": "صِف فكرة لعبة… سيساعدك الذكاء الاصطناعي على تطويرها"
+      "promptPlaceholder": "صف فكرة لعبتك…"
     },
     "lab": {
       "gamesCreated": "ألعاب ابتكرتها",

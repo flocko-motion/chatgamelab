@@ -1872,9 +1872,8 @@
       "create": "作成",
       "greeting": "こんにちは、{{name}}さん。今日は何を\u003cmark\u003e作り\u003c/mark\u003eましょう？",
       "greetingNoName": "こんにちは。今日は何を\u003cmark\u003e作り\u003c/mark\u003eましょう？",
-      "journal": "ラボ日誌 · {{date}}",
       "promptLabel": "ゲームのアイデアを説明",
-      "promptPlaceholder": "ゲームのアイデアを説明してください…AIが形にするのを手伝います"
+      "promptPlaceholder": "ゲームのアイデアを書いてね…"
     },
     "lab": {
       "gamesCreated": "あなたが作ったゲーム",

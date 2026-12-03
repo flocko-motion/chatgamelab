@@ -1872,9 +1872,8 @@
       "create": "Создать",
       "greeting": "Привет, {{name}}. Что мы сегодня \u003cmark\u003eсоздадим\u003c/mark\u003e?",
       "greetingNoName": "Привет. Что мы сегодня \u003cmark\u003eсоздадим\u003c/mark\u003e?",
-      "journal": "Лабораторный журнал · {{date}}",
       "promptLabel": "Опишите идею игры",
-      "promptPlaceholder": "Опишите идею игры… ИИ поможет вам её развить"
+      "promptPlaceholder": "Опиши свою идею игры…"
     },
     "lab": {
       "gamesCreated": "придуманных вами игр",

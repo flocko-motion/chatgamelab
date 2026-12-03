@@ -1872,9 +1872,8 @@
       "create": "Erstellen",
       "greeting": "Servus {{name}}. Wos \u003cmark\u003ebauen\u003c/mark\u003e ma heit?",
       "greetingNoName": "Servus. Wos \u003cmark\u003ebauen\u003c/mark\u003e ma heit?",
-      "journal": "Laborbuch · {{date}}",
       "promptLabel": "Beschreib a Spuiidee",
-      "promptPlaceholder": "Beschreib a Spuiidee … de KI hilft dir, sie auszuarbeiten"
+      "promptPlaceholder": "Beschreib dei Spuiidee …"
     },
     "lab": {
       "gamesCreated": "Spiele, de du erfunden hast",

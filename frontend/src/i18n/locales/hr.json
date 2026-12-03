@@ -1872,9 +1872,8 @@
       "create": "Izradi",
       "greeting": "Bok {{name}}. Što ćemo danas \u003cmark\u003esagraditi\u003c/mark\u003e?",
       "greetingNoName": "Bok. Što ćemo danas \u003cmark\u003esagraditi\u003c/mark\u003e?",
-      "journal": "Laboratorijski dnevnik · {{date}}",
       "promptLabel": "Opišite ideju za igru",
-      "promptPlaceholder": "Opišite ideju za igru… umjetna inteligencija pomoći će vam da je oblikujete"
+      "promptPlaceholder": "Opiši svoju ideju za igru…"
     },
     "lab": {
       "gamesCreated": "igara koje ste osmislili",

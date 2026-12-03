@@ -1872,9 +1872,8 @@
       "create": "Creează",
       "greeting": "Salut, {{name}}. Ce vom \u003cmark\u003econstrui\u003c/mark\u003e astăzi?",
       "greetingNoName": "Salut. Ce vom \u003cmark\u003econstrui\u003c/mark\u003e astăzi?",
-      "journal": "Jurnal de laborator · {{date}}",
       "promptLabel": "Descrie o idee de joc",
-      "promptPlaceholder": "Descrie o idee de joc… AI-ul te va ajuta să o dezvolți"
+      "promptPlaceholder": "Descrie-ți ideea de joc…"
     },
     "lab": {
       "gamesCreated": "jocuri inventate de tine",

@@ -1872,9 +1872,8 @@
       "create": "Luo",
       "greeting": "Hei {{name}}. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
       "greetingNoName": "Hei. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
-      "journal": "Laboratoriopäiväkirja · {{date}}",
       "promptLabel": "Kuvaile peli-idea",
-      "promptPlaceholder": "Kuvaile peli-idea… tekoäly auttaa sinua kehittämään sitä"
+      "promptPlaceholder": "Kuvaile peli-ideasi…"
     },
     "lab": {
       "gamesCreated": "keksimääsi peliä",

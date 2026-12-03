@@ -1872,9 +1872,8 @@
       "create": "Oluştur",
       "greeting": "Merhaba {{name}}. Bugün ne \u003cmark\u003einşa\u003c/mark\u003e edelim?",
       "greetingNoName": "Merhaba. Bugün ne \u003cmark\u003einşa\u003c/mark\u003e edelim?",
-      "journal": "Laboratuvar günlüğü · {{date}}",
       "promptLabel": "Bir oyun fikri anlatın",
-      "promptPlaceholder": "Bir oyun fikri anlatın… yapay zekâ onu şekillendirmenize yardımcı olur"
+      "promptPlaceholder": "Oyun fikrini anlat…"
     },
     "lab": {
       "gamesCreated": "icat ettiğiniz oyunlar",

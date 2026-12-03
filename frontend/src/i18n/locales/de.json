@@ -1865,11 +1865,10 @@
     },
     "untitledGame": "Unbenanntes Spiel",
     "hero": {
-      "journal": "Laborbuch · {{date}}",
       "greeting": "Hallo {{name}}. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "greetingNoName": "Hallo. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "promptLabel": "Beschreibe eine Spielidee",
-      "promptPlaceholder": "Beschreibe eine Spielidee … die KI hilft dir, sie auszuarbeiten",
+      "promptPlaceholder": "Beschreibe deine Spielidee …",
       "create": "Erstellen"
     },
     "continue": {

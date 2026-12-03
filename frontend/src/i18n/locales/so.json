@@ -1872,9 +1872,8 @@
       "create": "Abuur",
       "greeting": "Salaan {{name}}. Maxaynu maanta \u003cmark\u003eabuurnaa\u003c/mark\u003e?",
       "greetingNoName": "Salaan. Maxaynu maanta \u003cmark\u003eabuurnaa\u003c/mark\u003e?",
-      "journal": "Diiwaanka shaybaarka · {{date}}",
       "promptLabel": "Sharax fikrad ciyaar",
-      "promptPlaceholder": "Sharax fikrad ciyaar… AI-gu wuxuu kaa caawin doonaa qaabaynteeda"
+      "promptPlaceholder": "Sharax fikradda ciyaartaada…"
     },
     "lab": {
       "gamesCreated": "ciyaaro aad abuurtay",
