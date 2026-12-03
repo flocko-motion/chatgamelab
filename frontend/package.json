@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:go": "node engine/build.mjs",
-    "engine:test": "esbuild engine/src/*.test.ts --bundle --platform=node --format=esm --outdir=engine/.test --out-extension:.js=.mjs --log-level=warning && node --test engine/.test/",
+    "engine:test": "esbuild engine/src/*.test.ts --bundle --platform=node --format=esm --outdir=engine/.test --out-extension:.js=.mjs --log-level=warning && node --test \"engine/.test/*.test.mjs\"",
     "engine:typecheck": "tsc -p engine --noEmit"
   },
   "dependencies": {
