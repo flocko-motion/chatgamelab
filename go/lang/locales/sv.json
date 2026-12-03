@@ -2212,6 +2212,10 @@
       "contentPolicy": "Det här spelet stoppades av AI-leverantören: samtalet gick i en riktning som dess säkerhetsregler inte tillåter. Du kan fortfarande läsa allt som sades och starta ett nytt spel när du vill.",
       "unknown": "Det här spelet är slut. Du kan fortfarande läsa allt som sades och starta ett nytt spel när du vill."
     },
+    "picture": {
+      "enlarge": "Förstora bilden",
+      "scene": "Scenbild"
+    },
     "pipeline": {
       "compact": "Komprimera tråd",
       "compactFailed": "Komprimeringen misslyckades",

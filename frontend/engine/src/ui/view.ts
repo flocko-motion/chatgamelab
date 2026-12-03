@@ -143,7 +143,15 @@ export class View {
       handlers.onBackgroundClick,
       handlers.onEdgeClick,
     );
-    elements.lightbox.addEventListener("click", () => (elements.lightbox.hidden = true));
+    // The enlarged picture closes on a click anywhere, or on Escape; leaving
+    // the screen-filling view the browser's own way closes it too.
+    elements.lightbox.addEventListener("click", () => this.#shrink());
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") this.#shrink();
+    });
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement) elements.lightbox.hidden = true;
+    });
     this.#watchDock();
     this.setTheme(this.#theme);
   }
@@ -371,9 +379,21 @@ export class View {
     const frame = this.elements.standing;
     if (!frame) return;
 
+    // The picture itself opens it large, as a scene picture does: a click,
+    // or Enter or Space once it has the focus. It stays a bare <img> so the
+    // themes' frames and the embed's crop apply to it as they are.
     const picture = element("img", "") as HTMLImageElement;
     picture.src = src;
     picture.alt = "";
+    picture.tabIndex = 0;
+    picture.setAttribute("role", "button");
+    picture.setAttribute("aria-label", text("picture.enlarge"));
+    picture.addEventListener("click", () => this.#enlarge(src));
+    picture.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      this.#enlarge(src);
+    });
     frame.replaceChildren(picture);
     frame.hidden = false;
     this.elements.sceneArea.style.setProperty("--standing-height", "30vh");
@@ -502,10 +522,10 @@ export class View {
   #illustrate(card: HTMLElement, src: string): void {
     const frame = part(element("button", "scene-image") as HTMLButtonElement, "picture");
     frame.type = "button";
-    frame.setAttribute("aria-label", "Enlarge the picture");
+    frame.setAttribute("aria-label", text("picture.enlarge"));
     const image = document.createElement("img");
     image.src = src;
-    image.alt = "Scene illustration";
+    image.alt = text("picture.scene");
     frame.append(image);
     frame.addEventListener("click", () => this.#enlarge(src));
 
@@ -514,10 +534,27 @@ export class View {
     scene?.querySelector(".narrative")?.before(frame);
   }
 
+  /**
+   * Shows a picture as large as the screen allows: the whole screen where
+   * the browser lets the game have it, else the game's whole frame.
+   */
   #enlarge(src: string): void {
-    const image = this.elements.lightbox.querySelector("img");
+    const lightbox = this.elements.lightbox;
+    const image = lightbox.querySelector("img");
     if (image) image.src = src;
-    this.elements.lightbox.hidden = false;
+    lightbox.hidden = false;
+    // A page embedding the game may not allow it, and a phone may not offer
+    // it for a picture: the frame-filling view stays either way.
+    if (document.fullscreenEnabled && !document.fullscreenElement) {
+      lightbox.requestFullscreen().catch(() => {});
+    }
+  }
+
+  /** Closes the enlarged picture, and the whole screen it asked for. */
+  #shrink(): void {
+    const lightbox = this.elements.lightbox;
+    lightbox.hidden = true;
+    if (document.fullscreenElement === lightbox) document.exitFullscreen().catch(() => {});
   }
 
   #append(child: HTMLElement): void {

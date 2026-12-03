@@ -2212,6 +2212,10 @@
       "contentPolicy": "Ta gra została zatrzymana przez dostawcę AI: rozmowa potoczyła się w kierunku, na który nie pozwalają jego zasady bezpieczeństwa. Nadal możesz przeczytać wszystko, co zostało powiedziane, i rozpocząć nową grę, kiedy tylko zechcesz.",
       "unknown": "Ta gra się skończyła. Nadal możesz przeczytać wszystko, co zostało powiedziane, i rozpocząć nową grę, kiedy tylko zechcesz."
     },
+    "picture": {
+      "enlarge": "Powiększ obraz",
+      "scene": "Obraz sceny"
+    },
     "pipeline": {
       "compact": "Kompaktuj wątek",
       "compactFailed": "Nie udało się skompaktować",

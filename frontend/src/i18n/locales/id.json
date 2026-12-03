@@ -2212,6 +2212,10 @@
       "contentPolicy": "Game ini dihentikan oleh penyedia AI: percakapan mengarah ke sesuatu yang tidak diizinkan oleh aturan keamanannya. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja.",
       "unknown": "Game ini telah berakhir. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja."
     },
+    "picture": {
+      "enlarge": "Perbesar gambar",
+      "scene": "Gambar adegan"
+    },
     "pipeline": {
       "compact": "Padatkan utas",
       "compactFailed": "Gagal memadatkan",

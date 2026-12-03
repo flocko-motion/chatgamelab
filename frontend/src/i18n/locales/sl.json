@@ -2212,6 +2212,10 @@
       "contentPolicy": "Ponudnik umetne inteligence je ustavil to igro: pogovor je zašel v smer, ki je njegova varnostna pravila ne dovoljujejo. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro.",
       "unknown": "Te igre je konec. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro."
     },
+    "picture": {
+      "enlarge": "Povečaj sliko",
+      "scene": "Slika prizora"
+    },
     "pipeline": {
       "compact": "Strni nit",
       "compactFailed": "Strnjevanje ni uspelo",

@@ -1759,6 +1759,8 @@
   "playbackEngine.launch.starting": "55501a494beab282",
   "playbackEngine.over.contentPolicy": "d3107a2e7cea3fb6",
   "playbackEngine.over.unknown": "20a2324de00c3202",
+  "playbackEngine.picture.enlarge": "025d07d39006980d",
+  "playbackEngine.picture.scene": "3444846fd0359348",
   "playbackEngine.pipeline.compact": "7969aa898ce5a627",
   "playbackEngine.pipeline.compactFailed": "8166c7d20cbdbef2",
   "playbackEngine.pipeline.compacting": "3fcc5a3150662836",

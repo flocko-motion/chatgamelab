@@ -2212,6 +2212,10 @@
       "contentPolicy": "Acest joc a fost oprit de furnizorul AI: conversația a ajuns într-o direcție pe care regulile sale de siguranță nu o permit. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești.",
       "unknown": "Acest joc s-a încheiat. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești."
     },
+    "picture": {
+      "enlarge": "Mărește imaginea",
+      "scene": "Imaginea scenei"
+    },
     "pipeline": {
       "compact": "Compactează firul",
       "compactFailed": "Compactarea a eșuat",

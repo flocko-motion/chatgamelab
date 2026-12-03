@@ -2212,6 +2212,10 @@
       "contentPolicy": "Bu oyun yapay zekâ sağlayıcısı tarafından durduruldu: Konuşma, güvenlik kurallarının izin vermediği bir yöne gitti. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin.",
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
     },
+    "picture": {
+      "enlarge": "Resmi büyüt",
+      "scene": "Sahne resmi"
+    },
     "pipeline": {
       "compact": "Konuyu sıkıştır",
       "compactFailed": "Sıkıştırma başarısız",

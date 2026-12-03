@@ -2212,6 +2212,10 @@
       "contentPolicy": "Dit spel is gestopt door de AI-aanbieder: het gesprek ging een richting uit die volgens de veiligheidsregels niet is toegestaan. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten.",
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
     },
+    "picture": {
+      "enlarge": "Afbeelding vergroten",
+      "scene": "Afbeelding van de scène"
+    },
     "pipeline": {
       "compact": "Thread comprimeren",
       "compactFailed": "Comprimeren mislukt",

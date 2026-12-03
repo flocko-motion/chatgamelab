@@ -2212,6 +2212,10 @@
       "contentPolicy": "Kjo lojë u ndal nga ofruesi i IA-së: biseda shkoi në një drejtim që rregullat e tij të sigurisë nuk e lejojnë. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash.",
       "unknown": "Kjo lojë ka përfunduar. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash."
     },
+    "picture": {
+      "enlarge": "Zmadho figurën",
+      "scene": "Figura e skenës"
+    },
     "pipeline": {
       "compact": "Ngjesh temën",
       "compactFailed": "Ngjeshja dështoi",

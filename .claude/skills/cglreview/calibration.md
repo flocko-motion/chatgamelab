@@ -6,6 +6,7 @@ resembles one.
 
 | Date | PR | Skill said | Owner said | Rule changed |
 |---|---|---|---|---|
+| 2026-12-03 | #643 | `/cglfix` reported "merge on green" with the branch conflicting with its base (#660 untracked `dist/`), so CI never ran | "how can you rate that as fixed?" | `/cglfix` checks `behind_by`/`mergeable` and CI itself, merges the base in first, and hands over only once all checks pass; behind-base fix is a merge, not a rebase; Engine area covers `frontend/engine/`, Build output area dropped (#660) |
 | 2026-12-03 | #641 | `rv:safe` posted while Frontend Checks still ran; they then failed (engine test step from #660, Node 24) | "how can this be safe?" | two new **Blockers**: the branch sits on the latest base, and every check has passed; step 1 waits for CI and checks `behind_by` |
 | 2026-12-03 | #643 | labels `rv:safe` and `rv:fix` together | contradictory: "safe but don't merge?" | one `rv:` label per pull request; a blocker shows `rv:fix` alone, the level label comes once it is fixed |
 | 2026-12-03 | #643 | committed engine bundle (`go/engine/web/dist/`) not checkable against `src/`: **glance** | a non-issue: the build (a schemaf update) regenerates node output fresh | new **Build output** area: safe, freshness left out of the review |

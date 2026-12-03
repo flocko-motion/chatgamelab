@@ -2212,6 +2212,10 @@
       "contentPolicy": "Tekoälypalveluntarjoaja lopetti tämän pelin: keskustelu eteni suuntaan, jota sen turvallisuussäännöt eivät salli. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat.",
       "unknown": "Peli on päättynyt. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat."
     },
+    "picture": {
+      "enlarge": "Suurenna kuva",
+      "scene": "Kohtauksen kuva"
+    },
     "pipeline": {
       "compact": "Tiivistä ketju",
       "compactFailed": "Tiivistäminen epäonnistui",

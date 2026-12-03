@@ -37,11 +37,10 @@ rating is its highest area rating.
 | Area | Paths | Rating |
 |---|---|---|
 | Sealed core | the paths in `.github/CODEOWNERS`: the core, the database (`go/db/`: migrations, queries, schema), workflows, … | **critical**, always |
-| Engine | `go/engine/` | **critical**; **safe** for UX/UI polish of the playback page (`go/engine/web/src/ui/`, styles, layout, wording) that changes no protocol, state or block |
+| Engine | `go/engine/`, `frontend/engine/` | **critical**; **safe** for UX/UI polish of the playback page (`frontend/engine/src/ui/`, styles, layout, wording) that changes no protocol, state or block |
 | API | `go/api/` | **look**: new or changed endpoints are welcome; check them against the review points |
 | Spec | `docs/chatgamelab.typ` | **glance** for recording a small design decision; **decide** for a new idea or a changed concept (roles, rights, flows, what a thing is) |
 | Generated | `*.gen.*`, `gen/`, `frontend/src/api/generated/` | the rating of the input it was generated from |
-| Build output | `go/engine/web/dist/` (bundles, `dist/locales/`) | **safe**: the build regenerates it, so its freshness against the sources stays out of the review |
 | Language files | `frontend/src/i18n/locales/`, `go/lang/locales/` | **safe** when Translations is green |
 | Frontend | `frontend/` | **safe** for polishing (layout, styles, components, wording) |
 | Docs, tooling | `*.md`, `docs/` (besides the spec), `roadmap/`, `homepage/`, `scripts/` | **glance** |
@@ -54,8 +53,8 @@ it, `file:line`, and the verdict is "fix" until it is fixed; the rating
 counts from then on.
 
 - **The pull request sits on the latest base.** A branch behind its base
-  (`behind_by` above 0, step 1) is a blocker: the fix is a rebase onto
-  `origin/<baseRefName>`. Its diff and its CI say nothing about what would
+  (`behind_by` above 0, or `mergeable` is `CONFLICTING`, step 1) is a
+  blocker: the fix is merging `origin/<baseRefName>` into it. Its diff and its CI say nothing about what would
   merge.
 - **Every check has passed.** A failing check is a blocker, whatever its
   cause, even breakage the base brought in; a skipped check is fine. The

@@ -2212,6 +2212,10 @@
       "contentPolicy": "El proveedor de IA ha detenido este juego: la conversación tomó una dirección que sus normas de seguridad no permiten. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras.",
       "unknown": "Este juego ha terminado. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras."
     },
+    "picture": {
+      "enlarge": "Ampliar la imagen",
+      "scene": "Imagen de la escena"
+    },
     "pipeline": {
       "compact": "Compactar hilo",
       "compactFailed": "No se pudo compactar",

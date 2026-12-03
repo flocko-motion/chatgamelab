@@ -2212,6 +2212,10 @@
       "contentPolicy": "Dette spil blev stoppet af AI-udbyderen: Samtalen bevægede sig i en retning, som udbyderens sikkerhedsregler ikke tillader. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil.",
       "unknown": "Dette spil er slut. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil."
     },
+    "picture": {
+      "enlarge": "Forstør billedet",
+      "scene": "Scenebillede"
+    },
     "pipeline": {
       "compact": "Komprimér tråd",
       "compactFailed": "Kunne ikke komprimere",
