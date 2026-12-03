@@ -167,7 +167,6 @@
   }
 }
 
-/* Continue game: wide cards with the cover on the left. */
 /* Continue playing: bookmarks, one slim row per game in progress, in one
    strip; unlike the game cards below, so the two do not read as the same. */
 .continueList {
