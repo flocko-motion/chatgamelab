@@ -11,6 +11,14 @@ attention. Rate every part of the pull request by **risk**, using the areas
 below; the owner reads the risky parts and trusts the rest. The review goes
 on the pull request as a comment, with its rating as a label.
 
+## Who runs it
+
+Only the **owner's session** runs the skill in full: the local user is `flo`
+(`whoami`) and the GitHub account is `flocko-motion` (`gh api user -q .login`).
+Check both before step 4. In any other session the review runs the same and
+goes to the user in the session only: no comment, no label, no change to
+this skill.
+
 ## Risk levels
 
 | Level | Means for the owner |
@@ -81,8 +89,8 @@ Check these wherever they apply; a hit raises the file's rating to at least
      rating, `file:line` and what to look at;
    - the rest in one line per area ("frontend polish, 6 files: safe");
    - CI: Run Tests, `core-seal`, and whether it touches the seal.
-4. **Post the review and the label**, when the session runs as
-   `flocko-motion`; under another account, the review stays in the session.
+4. **Post the review and the label**, in the owner's session only (see
+   "Who runs it"); in any other session, step 3's review is the result.
    - The review goes on the pull request as one comment, written for the
      contributor and the owner alike, starting with the line
      `<!-- cglreview -->`. A new review replaces it: find its id with
@@ -113,8 +121,8 @@ Check these wherever they apply; a hit raises the file's rating to at least
 
 ## Learning from the owner
 
-The owner's judgement is the standard this skill approximates. When the
-session runs as `flocko-motion` (`gh api user -q .login`) and the owner
+The owner's judgement is the standard this skill approximates. In the owner's
+session (see "Who runs it"), when the owner
 rates something differently from your review, or names a concern the areas
 missed, update this skill in the same session:
 
@@ -126,6 +134,3 @@ missed, update this skill in the same session:
 3. Update the review comment and the labels if the rating changed.
 4. Tell the owner what you changed. The edit stays unstaged, like every
    change, until the owner stages it.
-
-In a session under another account, the review runs the same; nothing is
-posted and the skill stays as it is.
