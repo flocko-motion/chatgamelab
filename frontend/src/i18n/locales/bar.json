@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "I hör, wos'd sogst…",
       "hold": "Zum Redn gedrückt hoitn",
-      "recording": "I los zua… zum Schicka loslossn"
+      "holdOrTap": "Zum Redn hoitn oder zum Ofanga und Aufhern antippn",
+      "latched": "I los zua… zum Aufhern antippn",
+      "live": "Lost zua",
+      "pauseAction": "Gspräch pausiern",
+      "paused": "Pausn",
+      "pausing": "Pausiert …",
+      "pausingAction": "Gspräch werd pausiert",
+      "pushToTalk": "Sprechtastn",
+      "pushToTalkOff": "Sprechtastn is aus: De Figur hert di de ganze Zeit. Klick, damit s' di grod hert, solang du an Knopf hoitst.",
+      "pushToTalkOn": "Sprechtastn is o: De Figur hert di grod, solang du an Knopf hoitst. Klick zum Ausschoitn.",
+      "recording": "I los zua… zum Schicka loslossn",
+      "resumeAction": "Gspräch weidamacha",
+      "resuming": "Geht weida …",
+      "resumingAction": "Gspräch geht weida"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "Stil",

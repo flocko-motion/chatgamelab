@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "Escuchando lo que has dicho…",
       "hold": "Mantén pulsado para hablar",
-      "recording": "Escuchando… suelta para enviar"
+      "holdOrTap": "Mantén pulsado para hablar, o toca para empezar y parar",
+      "latched": "Escuchando… toca para parar",
+      "live": "Escuchando",
+      "pauseAction": "Pausar la conversación",
+      "paused": "En pausa",
+      "pausing": "Pausando…",
+      "pausingAction": "Pausando la conversación",
+      "pushToTalk": "Pulsar para hablar",
+      "pushToTalkOff": "Pulsar para hablar está desactivado: el personaje te oye todo el tiempo. Haz clic para que solo te oiga mientras mantienes pulsado un botón.",
+      "pushToTalkOn": "Pulsar para hablar está activado: el personaje solo te oye mientras mantienes pulsado el botón. Haz clic para desactivarlo.",
+      "recording": "Escuchando… suelta para enviar",
+      "resumeAction": "Reanudar la conversación",
+      "resuming": "Reanudando…",
+      "resumingAction": "Reanudando la conversación"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",

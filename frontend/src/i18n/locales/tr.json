@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "Söylediklerini duyuyorum…",
       "hold": "Konuşmak için basılı tut",
-      "recording": "Dinliyorum… göndermek için bırak"
+      "holdOrTap": "Konuşmak için basılı tut ya da başlatmak ve durdurmak için dokun",
+      "latched": "Dinliyorum… durdurmak için dokun",
+      "live": "Dinliyor",
+      "pauseAction": "Konuşmayı duraklat",
+      "paused": "Duraklatıldı",
+      "pausing": "Duraklatılıyor…",
+      "pausingAction": "Konuşma duraklatılıyor",
+      "pushToTalk": "Bas konuş",
+      "pushToTalkOff": "Bas konuş kapalı: karakter seni her zaman duyar. Yalnızca bir düğmeyi basılı tuttuğunda duyması için tıkla.",
+      "pushToTalkOn": "Bas konuş açık: karakter seni yalnızca düğmeyi basılı tuttuğun sürece duyar. Kapatmak için tıkla.",
+      "recording": "Dinliyorum… göndermek için bırak",
+      "resumeAction": "Konuşmaya devam et",
+      "resuming": "Devam ediliyor…",
+      "resumingAction": "Konuşmaya devam ediliyor"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

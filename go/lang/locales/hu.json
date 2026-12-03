@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "Hallgatom, amit mondasz…",
       "hold": "A beszédhez tartsd lenyomva",
-      "recording": "Hallgatom… a küldéshez engedd el"
+      "holdOrTap": "Tartsd lenyomva a beszédhez, vagy koppints az indításhoz és leállításhoz",
+      "latched": "Hallgatom… koppints a leállításhoz",
+      "live": "Figyel",
+      "pauseAction": "Beszélgetés szüneteltetése",
+      "paused": "Szünet",
+      "pausing": "Szüneteltetés…",
+      "pausingAction": "A beszélgetés szünetel",
+      "pushToTalk": "Nyomd és beszélj",
+      "pushToTalkOff": "A „Nyomd és beszélj” ki van kapcsolva: a szereplő folyamatosan hall. Kattints, hogy csak akkor halljon, amíg lenyomva tartasz egy gombot.",
+      "pushToTalkOn": "A „Nyomd és beszélj” be van kapcsolva: a szereplő csak akkor hall, amíg lenyomva tartod a gombot. Kattints a kikapcsoláshoz.",
+      "recording": "Hallgatom… a küldéshez engedd el",
+      "resumeAction": "Beszélgetés folytatása",
+      "resuming": "Folytatás…",
+      "resumingAction": "A beszélgetés folytatódik"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stílus",

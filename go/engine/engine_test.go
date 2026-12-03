@@ -641,3 +641,33 @@ func TestTheLiveBlockShowsItsTranscript(t *testing.T) {
 		time.Sleep(10 * time.Millisecond)
 	}
 }
+
+// The page says how the player speaks on every socket it opens; the journal
+// records only a change, so a page repeating itself cannot fill it.
+func TestPushToTalkIsJournalledOnlyWhenItChanges(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	s, err := engine.Launch(ctx, engine.SessionSpec{
+		Subgenre: engine.SubgenreNPCLive,
+		Scenario: "You are the keeper of a bridge.",
+	}, mockOffers())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+
+	for _, on := range []bool{false, true, true, true, false, false} {
+		s.SetPushToTalk(on)
+	}
+
+	noted := 0
+	for _, e := range s.Journal() {
+		if e.Source == engine.JournalClient && e.Kind == "push-to-talk" {
+			noted++
+		}
+	}
+	if noted != 2 {
+		t.Errorf("the journal notes push-to-talk %d times, want 2 (on, then off): %+v", noted, s.Journal())
+	}
+}

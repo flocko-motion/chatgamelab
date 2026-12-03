@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "Čujem šta govoriš…",
       "hold": "Drži pritisnuto za govor",
-      "recording": "Slušam… pusti za slanje"
+      "holdOrTap": "Drži za govor ili dodirni za početak i kraj",
+      "latched": "Slušam… dodirni za kraj",
+      "live": "Sluša",
+      "pauseAction": "Pauziraj razgovor",
+      "paused": "Pauza",
+      "pausing": "Pauzira se…",
+      "pausingAction": "Razgovor se pauzira",
+      "pushToTalk": "Pritisni za govor",
+      "pushToTalkOff": "Pritisni za govor je isključeno: lik te čuje sve vrijeme. Klikni da te čuje samo dok držiš dugme.",
+      "pushToTalkOn": "Pritisni za govor je uključeno: lik te čuje samo dok držiš dugme. Klikni da isključiš.",
+      "recording": "Slušam… pusti za slanje",
+      "resumeAction": "Nastavi razgovor",
+      "resuming": "Nastavlja se…",
+      "resumingAction": "Razgovor se nastavlja"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
