@@ -550,10 +550,11 @@ export class View {
     }
   }
 
-  /** Closes the enlarged picture, and the whole screen with it. */
+  /** Closes the enlarged picture, and the whole screen it asked for. */
   #shrink(): void {
-    this.elements.lightbox.hidden = true;
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    const lightbox = this.elements.lightbox;
+    lightbox.hidden = true;
+    if (document.fullscreenElement === lightbox) document.exitFullscreen().catch(() => {});
   }
 
   #append(child: HTMLElement): void {
