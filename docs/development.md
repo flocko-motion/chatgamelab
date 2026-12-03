@@ -40,8 +40,14 @@ echo "DB_PASS=changeme" > ~/.chatgamelab/dev/etc/env
 ./schemaf.sh dev                   # list the services
 ./schemaf.sh dev db,backend        # Postgres + the Go server
 ./schemaf.sh dev all               # Postgres + the Go server + the Vite dev server
-./schemaf.sh test                  # codegen, then all tests
+./schemaf.sh test                  # check a change: generated code fresh, the Go tests in go/
 ```
+
+Before each command `./schemaf.sh` brings the checkout up to date: the
+frontend's packages, the playback-engine bundle that Go embeds. Until
+[schemaf#126](https://github.com/flocko-motion/schemaf/issues/126) `test`
+leaves out the engine's Go tests, the integration suites and the frontend's
+checks; [CLAUDE.md](../CLAUDE.md) lists them.
 
 The app runs at **http://localhost:7100**. The ports come from `port` in
 `schemaf.toml`: the server on 7100, the Vite dev server on 7102, Postgres on

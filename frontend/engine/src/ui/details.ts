@@ -45,6 +45,19 @@ export class Details {
   #observerPoll: ReturnType<typeof setInterval> | null = null;
   /** Whether this is a dev server, which may tune an observer's beat. */
   #dev = false;
+  /**
+   * What the selected block was last seen at, to tell when it has something
+   * new: its phase, and how many lines of the conversation were complete.
+   * Unknown (undefined, -1) right after it is selected.
+   */
+  #seenPhase: string | undefined = undefined;
+  #seenLines = -1;
+  /** A fetch of the selected block waiting for a pause in the events. */
+  #followTimer: ReturnType<typeof setTimeout> | null = null;
+  /** The selected block has news the reader is busy typing over. */
+  #stale = false;
+  /** A fetch of the selected block is under way; news meanwhile waits for it. */
+  #following = false;
 
   constructor(
     private readonly title: HTMLElement,
@@ -53,12 +66,22 @@ export class Details {
     private readonly session: SessionRef,
   ) {
     this.#renderNothingSelected();
+    // News held back while the reader typed comes once they leave the field.
+    this.body.addEventListener("focusout", () => {
+      setTimeout(() => {
+        if (!this.#stale || this.#busy()) return;
+        if (this.#followTimer) clearTimeout(this.#followTimer);
+        this.#followTimer = null;
+        void this.#follow();
+      }, 0);
+    });
   }
 
   /** Lets go of the selected block or wire. */
   clear(state: PlaybackEngineState): void {
     this.#stopObserverPoll();
     this.#selected = null;
+    this.#stale = false;
     this.#renderNothingSelected();
     this.#renderSession(state);
   }
@@ -73,7 +96,7 @@ export class Details {
     this.#stopObserverPoll();
     this.#selected = `${from}→${to}`;
     this.title.textContent = `${from} → ${to}`;
-    this.body.replaceChildren(text("p", "meta", "loading…"));
+    this.body.replaceChildren(text("p", "meta", said("insights.loading")));
 
     try {
       let detail: EdgeDetail;
@@ -86,22 +109,22 @@ export class Details {
         ));
       } catch (thrown) {
         if (!(thrown instanceof Response)) throw thrown;
-        this.body.replaceChildren(text("p", "meta", "no detail for this wire"));
+        this.body.replaceChildren(text("p", "meta", said("insights.wireNoDetail")));
         return;
       }
 
       const parts: HTMLElement[] = [];
       const facts = document.createElement("div");
       facts.className = "kv";
-      facts.append(text("span", "k", "carries"), text("span", "v", detail.kind));
+      facts.append(text("span", "k", said("insights.carries")), text("span", "v", detail.kind));
       parts.push(facts);
 
-      if (detail.recent.length) parts.push(samples("last carried", detail.recent));
-      else parts.push(text("p", "meta", "nothing has crossed this wire yet"));
+      if (detail.recent.length) parts.push(samples(said("insights.lastCarried"), detail.recent));
+      else parts.push(text("p", "meta", said("insights.wireEmpty")));
 
       this.body.replaceChildren(...parts);
     } catch (error) {
-      this.body.replaceChildren(text("p", "meta", `could not read this wire: ${String(error)}`));
+      this.body.replaceChildren(text("p", "meta", filled("insights.wireFailed", { error: String(error) })));
     }
   }
 
@@ -109,20 +132,23 @@ export class Details {
   async show(name: string): Promise<void> {
     this.#stopObserverPoll();
     this.#selected = name;
+    this.#seenPhase = undefined;
+    this.#seenLines = -1;
+    this.#stale = false;
     this.title.textContent = name;
-    this.body.replaceChildren(text("p", "meta", "loading…"));
+    this.body.replaceChildren(text("p", "meta", said("insights.loading")));
 
     try {
       await this.#renderNode(name);
     } catch (error) {
-      this.body.replaceChildren(text("p", "meta", `could not read ${name}: ${String(error)}`));
+      this.body.replaceChildren(text("p", "meta", filled("insights.blockFailed", { name, error: String(error) })));
     }
   }
 
   /**
-   * Repaints the usage on a state change. A selected block is left alone:
-   * refetching it on every event would flicker, and its figures are a
-   * moment's snapshot rather than a live reading.
+   * Repaints the usage on a state change, and follows the selected block:
+   * fetched again once it has something new (it finished a run, or a line of
+   * the conversation is complete), not on every event, which would flicker.
    */
   refresh(state: PlaybackEngineState): void {
     this.#dev = !!state.topology?.dev;
@@ -135,13 +161,107 @@ export class Details {
         void this.show(compacting.name);
       }
     }
+    this.#watchSelected(state);
     this.#renderSession(state);
+  }
+
+  /**
+   * Whether the selected block has news since it was last seen: a run that
+   * finished, or a line of the conversation completed (a live character stays
+   * working the whole conversation, so its runs never finish). An observer
+   * keeps itself current, and a compacting block is fetched when it is done.
+   */
+  #watchSelected(state: PlaybackEngineState): void {
+    const name = this.#selected;
+    if (!name || this.#observerPoll || this.#compacting) return;
+    const phase = state.phases[name];
+    const lines = state.utterances.filter((utterance) => utterance.complete).length;
+    const ran = this.#seenPhase === "working" && phase !== "working";
+    const spoke = this.#seenLines >= 0 && lines !== this.#seenLines;
+    this.#seenPhase = phase;
+    this.#seenLines = lines;
+    if (!ran && !spoke) return;
+    if (this.#followTimer) clearTimeout(this.#followTimer);
+    // A short pause gathers what arrives together into one fetch.
+    this.#followTimer = setTimeout(() => {
+      this.#followTimer = null;
+      void this.#follow();
+    }, 600);
+  }
+
+  /**
+   * Whether the reader is writing in the panel: a field has the focus, or
+   * holds a change not yet saved or sent. Fetching anew would throw it away.
+   */
+  #busy(): boolean {
+    const active = document.activeElement;
+    if (active && this.body.contains(active) && active.matches("textarea, input, select")) return true;
+    return [...this.body.querySelectorAll<HTMLTextAreaElement | HTMLInputElement>("textarea, input[type=text]")].some(
+      (field) => field.value !== field.defaultValue,
+    );
+  }
+
+  /**
+   * Fetches the selected block again, one fetch at a time, and not while the
+   * reader is writing in the panel: news held back then comes afterwards.
+   */
+  async #follow(): Promise<void> {
+    const name = this.#selected;
+    if (!name) return;
+    if (this.#busy() || this.#following) {
+      this.#stale = true;
+      return;
+    }
+    this.#stale = false;
+    this.#following = true;
+    try {
+      await this.#refetch(name);
+    } finally {
+      this.#following = false;
+    }
+    // News that came while fetching is fetched now, unless the reader types.
+    if (this.#stale && name === this.#selected && !this.#busy()) void this.#follow();
+  }
+
+  /**
+   * Fetches the block anew and keeps the reader's place: where the panel was
+   * scrolled to, which prompts were open, and the conversation at its end if
+   * it was read there (new lines come into view), else where it was, with a
+   * mark that there is more below.
+   */
+  async #refetch(name: string): Promise<void> {
+    const panel = this.body.closest<HTMLElement>(".tab-panel");
+    const panelTop = panel?.scrollTop ?? 0;
+    const open = new Set(
+      [...this.body.querySelectorAll("details[open] > summary")].map((summary) => summary.firstChild?.textContent ?? ""),
+    );
+    const before = this.body.querySelector<HTMLElement>(".transcript");
+    const atEnd = !before || before.scrollTop + before.clientHeight >= before.scrollHeight - 4;
+    const keptTop = before?.scrollTop ?? 0;
+    const lineCount = before?.childElementCount ?? 0;
+    try {
+      await this.#renderNode(name);
+    } catch {
+      return; // the last reading stays; the next news tries again
+    }
+    if (name !== this.#selected) return;
+    for (const fold of this.body.querySelectorAll("details")) {
+      const label = fold.querySelector(":scope > summary")?.firstChild?.textContent ?? "";
+      if (open.has(label)) fold.open = true;
+    }
+    if (panel) panel.scrollTop = panelTop;
+    const list = this.body.querySelector<HTMLElement>(".transcript");
+    if (!list || atEnd) return;
+    requestAnimationFrame(() => {
+      list.scrollTop = keptTop;
+      if (list.childElementCount > lineCount) markNewLines(list);
+    });
   }
 
   #renderSession(state: PlaybackEngineState): void {
     const usage = state.usage;
     if (!usage) {
-      this.usage.replaceChildren(text("p", "meta", "nothing spent yet"));
+      this.usage.replaceChildren(text("p", "meta", said("insights.nothingSpent")));
       return;
     }
 
@@ -152,7 +272,7 @@ export class Details {
       text("span", "v", `${amount(record)} · ${money(record.cost)}`),
     ]);
 
-    const label = text("span", "k total", usage.complete ? "total" : "total (partly unpriced)");
+    const label = text("span", "k total", said(usage.complete ? "insights.total" : "insights.totalPartly"));
     const total = text("span", "v total", usage.complete ? money(usage.totalCost) : `${money(usage.totalCost)}+`);
 
     const list = document.createElement("div");
@@ -211,7 +331,7 @@ export class Details {
       ({ data: detail } = await this.session.client.getApiEngineSessionsIdNodesNode(this.session.id, encodeURIComponent(name)));
     } catch (thrown) {
       if (!(thrown instanceof Response)) throw thrown;
-      this.body.replaceChildren(text("p", "meta", `no detail for ${name}`));
+      this.body.replaceChildren(text("p", "meta", filled("insights.blockNoDetail", { name })));
       return;
     }
     // A game setting is named by its field and the block that reads it, and
@@ -249,8 +369,8 @@ export class Details {
     if (detail.transcript?.length) parts.push(transcript(detail.transcript));
 
     // A sink has no outputs and a source has no inputs, so neither is assumed.
-    if (detail.outputs?.length) parts.push(samples("last outputs", detail.outputs));
-    if (detail.inputs?.length) parts.push(samples("last inputs", detail.inputs));
+    if (detail.outputs?.length) parts.push(samples(said("insights.lastOutputs"), detail.outputs));
+    if (detail.inputs?.length) parts.push(samples(said("insights.lastInputs"), detail.inputs));
     // A block on a thread can have it compacted now, to see how well a
     // summary keeps the story.
     if (detail.thread) parts.push(this.#compactButton(name));
@@ -280,6 +400,7 @@ export class Details {
     const box = document.createElement("textarea");
     box.rows = 8;
     box.value = prompt.text;
+    box.defaultValue = prompt.text;
     box.setAttribute("aria-label", promptLabel(prompt.name));
     const save = document.createElement("button");
     save.type = "submit";
@@ -310,6 +431,7 @@ export class Details {
           encodeURIComponent(prompt.name),
           { text: box.value },
         );
+        box.defaultValue = box.value;
         const edited = box.value !== prompt.default;
         mark.hidden = !edited;
         reset.hidden = !edited;
@@ -424,13 +546,13 @@ export class Details {
 
 function facts(detail: NodeDetail): HTMLElement {
   const rows: [string, string][] = [
-    ["type", detail.type],
-    ["role", detail.role],
-    ["state", detail.phase],
+    [said("insights.type"), detail.type],
+    [said("insights.role"), detail.role],
+    [said("insights.state"), detail.phase],
   ];
-  if (detail.usage?.model) rows.push(["model", detail.usage.model]);
-  if (detail.thread) rows.push(["context", fill(detail.thread)]);
-  if (detail.usage) rows.push(["spent", `${amount(detail.usage)} · ${money(detail.usage.cost)}`]);
+  if (detail.usage?.model) rows.push([said("insights.model"), detail.usage.model]);
+  if (detail.thread) rows.push([said("insights.context"), fill(detail.thread)]);
+  if (detail.usage) rows.push([said("insights.spent"), `${amount(detail.usage)} · ${money(detail.usage.cost)}`]);
 
   const list = document.createElement("div");
   list.className = "kv";
@@ -558,13 +680,14 @@ function drawObserver(pane: HTMLElement, state: ObserverState): void {
 /** The conversation so far, oldest first, read like a chat: newest at the bottom. */
 function transcript(lines: TranscriptLine[]): HTMLElement {
   const section = document.createElement("section");
-  section.append(text("h4", "", "transcript"));
+  section.className = "transcript-section";
+  section.append(text("h4", "", said("insights.transcript")));
   const list = document.createElement("div");
   list.className = "transcript";
   for (const line of lines) {
     const row = document.createElement("div");
     row.className = `transcript-line ${line.speaker}`;
-    row.append(text("span", "sample-kind", line.speaker), text("span", "sample-value", line.text));
+    row.append(text("span", "sample-kind", entrySpeaker(line.speaker)), text("span", "sample-value", line.text));
     list.append(row);
   }
   section.append(list);
@@ -575,9 +698,34 @@ function transcript(lines: TranscriptLine[]): HTMLElement {
   return section;
 }
 
+/**
+ * Says that a conversation read further up has new lines below: a button at
+ * its foot that goes to them, gone once the reader is there.
+ */
+function markNewLines(list: HTMLElement): void {
+  const section = list.parentElement;
+  if (!section || section.querySelector(".transcript-new")) return;
+  const button = text("button", "transcript-new", `↓ ${said("insights.newLines")}`) as HTMLButtonElement;
+  button.type = "button";
+  const atEnd = () => list.scrollTop + list.clientHeight >= list.scrollHeight - 4;
+  const drop = () => {
+    button.remove();
+    list.removeEventListener("scroll", onScroll);
+  };
+  const onScroll = () => {
+    if (atEnd()) drop();
+  };
+  button.addEventListener("click", () => {
+    list.scrollTop = list.scrollHeight;
+    drop();
+  });
+  list.addEventListener("scroll", onScroll);
+  section.append(button);
+}
+
 function samples(title: string, entries: Sample[]): HTMLElement {
   const section = document.createElement("section");
-  section.append(text("h4", "", `${title} — newest first`));
+  section.append(text("h4", "", filled("insights.newestFirst", { title })));
   // Newest first, because that is what a reader came for; the time settles any
   // remaining question about order.
   for (const entry of [...entries].reverse()) {
@@ -592,7 +740,7 @@ function samples(title: string, entries: Sample[]): HTMLElement {
       ),
       // An empty value is the marker closing an utterance, which is worth
       // naming rather than rendering as a blank line.
-      text("span", "sample-value", entry.value || "(end of utterance)"),
+      text("span", "sample-value", entry.value || said("insights.endOfUtterance")),
     );
     section.append(row);
   }
@@ -614,20 +762,20 @@ function clock(at: string): string {
 function fill(thread: ThreadFill): string {
   if (!thread.tokens) return "—";
   const tokens = thread.tokens.toLocaleString();
-  if (!thread.window) return `${tokens} tok`;
+  if (!thread.window) return filled("insights.tokens", { n: tokens });
   const share = Math.round((thread.tokens / thread.window) * 100);
-  return `${share}% · ${tokens} of ${thread.window.toLocaleString()} tok`;
+  return filled("insights.fill", { share, tokens, window: thread.window.toLocaleString() });
 }
 
 function amount(record: UsageRecord): string {
   const parts: string[] = [];
-  if (record.images) parts.push(`${record.images} img`);
+  if (record.images) parts.push(filled("insights.images", { n: record.images }));
   if (record.audioSeconds) parts.push(`${record.audioSeconds.toFixed(0)}s`);
   const tokens = (record.inputTokens ?? 0) + (record.cachedInputTokens ?? 0) + (record.outputTokens ?? 0);
-  if (tokens) parts.push(`${tokens} tok`);
+  if (tokens) parts.push(filled("insights.tokens", { n: tokens }));
   // A speaking model's audio is billed apart from its text, so it is shown apart.
   const audio = (record.audioInputTokens ?? 0) + (record.cachedAudioInputTokens ?? 0) + (record.audioOutputTokens ?? 0);
-  if (audio) parts.push(`${audio} audio tok`);
+  if (audio) parts.push(filled("insights.audioTokens", { n: audio }));
   return parts.join(" ") || "—";
 }
 

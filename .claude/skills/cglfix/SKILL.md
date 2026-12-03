@@ -73,12 +73,9 @@ the repo's rules want it (`CLAUDE.md`, `docs/rules/` matching the file):
   then fix on top, so every check runs against what would merge. The base
   moves while you work: check `behind_by` again before every push.
 
-Run what CI runs for the files you touched: `go test ./...` in `go/`,
-`npx tsc -b`, `npm run build`, `npm run engine:typecheck` and
-`npm run engine:test` in `frontend/`, `make translate-check`. Go embeds the
-playback page's bundle: build it first (`npm run build:go` in `frontend/`)
-and delete `go/engine/web/dist/` afterwards, or staging picks it up. Done
-when every fixed finding is fixed and those checks are green.
+Check the result with `./schemaf.sh test` and what CLAUDE.md › "schemaf
+runs the checkout" names beside it for the files you touched. Done when
+every fixed finding is fixed and those checks are green.
 
 ## 4. Hand over
 

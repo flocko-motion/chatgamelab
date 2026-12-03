@@ -11,6 +11,27 @@
 - `docs/rules/`: rules beyond the spec. Each names the files it applies to
   (`applies_to`); before changing such a file, read the rules that match it.
 - `docs/workflows/`: recipes for reaching a goal.
+- `docs/development.md`: running the platform on your machine.
+
+## schemaf runs the checkout
+
+ChatGameLab is a [schemaf](https://github.com/flocko-motion/schemaf) app, and
+`./schemaf.sh` is the standard way to build, check, generate and run it.
+Before each command it brings the checkout up to date by itself: the
+frontend's packages, the playback-engine bundle that Go embeds, the freshness
+of the generated code. Routine work starts there; `./schemaf.sh --help`
+lists its commands.
+
+- **Checking a change:** `./schemaf.sh test`. Until schemaf#126 it covers
+  the Go tests in `go/` only; for the files you touched, also run
+  `go test ./...` in `go/engine/`, `scripts/test.sh` (the integration
+  suites), and `npx tsc -b`, `npm run engine:typecheck` and
+  `npm run engine:test` in `frontend/`. Texts: `make translate-check`.
+- **Generating code:** `./schemaf.sh codegen` (see Code generation).
+- **Running the platform:** `./schemaf.sh dev` (see One worktree per issue ›
+  Ports).
+- **A gap or bug in schemaf** becomes an issue on `flocko-motion/schemaf`;
+  the project keeps no workaround for it.
 
 ## The sealed core
 
