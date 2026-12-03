@@ -2333,7 +2333,20 @@
     "talk": {
       "hearing": "말씀하신 내용을 듣는 중…",
       "hold": "말하려면 누르고 있기",
-      "recording": "듣고 있습니다… 전송하려면 손을 떼세요"
+      "holdOrTap": "누르고 있으면 말하기, 또는 탭하여 시작 및 중지",
+      "latched": "듣고 있습니다… 탭하여 중지",
+      "live": "듣는 중",
+      "pauseAction": "대화 일시정지",
+      "paused": "일시정지됨",
+      "pausing": "일시정지 중…",
+      "pausingAction": "대화를 일시정지하는 중",
+      "pushToTalk": "눌러서 말하기",
+      "pushToTalkOff": "눌러서 말하기가 꺼져 있습니다: 캐릭터가 항상 내 말을 듣습니다. 버튼을 누르고 있는 동안에만 듣게 하려면 클릭하세요.",
+      "pushToTalkOn": "눌러서 말하기가 켜져 있습니다: 버튼을 누르고 있는 동안에만 캐릭터가 내 말을 듣습니다. 끄려면 클릭하세요.",
+      "recording": "듣고 있습니다… 전송하려면 손을 떼세요",
+      "resumeAction": "대화 다시 시작",
+      "resuming": "다시 시작 중…",
+      "resumingAction": "대화를 다시 시작하는 중"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "스타일",

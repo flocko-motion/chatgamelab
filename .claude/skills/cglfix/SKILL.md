@@ -68,8 +68,10 @@ the repo's rules want it (`CLAUDE.md`, `docs/rules/` matching the file):
   merge, so the contributor's branch takes no force-push). A conflict is
   settled by what the base did: a file the base deleted or stopped
   tracking stays gone, a moved file takes the pull request's changes along.
-  Merge first, then fix on top, so every check runs against what would
-  merge.
+  A conflict in a generated file (`gen/inputs.sha256`, `*.gen.*`) is
+  settled by `./schemaf.sh codegen`, never by picking a side. Merge first,
+  then fix on top, so every check runs against what would merge. The base
+  moves while you work: check `behind_by` again before every push.
 
 Check the result with `./schemaf.sh test` and what CLAUDE.md › "schemaf
 runs the checkout" names beside it for the files you touched. Done when
@@ -86,5 +88,8 @@ show the pull request as it now is.
 
 Done when the pushed branch is on the latest base (`behind_by` 0, not
 `CONFLICTING`) and `gh pr checks <pr> --watch` shows every check passed;
-only then is the pull request ready to merge. A rating of **safe** means
+only then is the pull request ready to merge. Ask `mergeable` after every
+push, before watching the checks: a conflicting pull request runs only
+some workflows (`core-seal`), so a short list of green checks is no green
+CI. A rating of **safe** means
 "merge on green", never "merge" while CI waits or the branch conflicts.

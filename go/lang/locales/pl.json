@@ -2333,7 +2333,20 @@
     "talk": {
       "hearing": "Słyszę, co mówisz…",
       "hold": "Przytrzymaj, aby mówić",
-      "recording": "Słucham… puść, aby wysłać"
+      "holdOrTap": "Przytrzymaj, aby mówić, lub stuknij, aby zacząć i zakończyć",
+      "latched": "Słucham… stuknij, aby zakończyć",
+      "live": "Słucha",
+      "pauseAction": "Wstrzymaj rozmowę",
+      "paused": "Wstrzymano",
+      "pausing": "Wstrzymywanie…",
+      "pausingAction": "Rozmowa jest wstrzymywana",
+      "pushToTalk": "Naciśnij, aby mówić",
+      "pushToTalkOff": "Tryb „Naciśnij, aby mówić” jest wyłączony: postać słyszy cię cały czas. Kliknij, aby słyszała cię tylko, gdy trzymasz przycisk.",
+      "pushToTalkOn": "Tryb „Naciśnij, aby mówić” jest włączony: postać słyszy cię tylko, gdy trzymasz przycisk. Kliknij, aby go wyłączyć.",
+      "recording": "Słucham… puść, aby wysłać",
+      "resumeAction": "Wznów rozmowę",
+      "resuming": "Wznawianie…",
+      "resumingAction": "Rozmowa jest wznawiana"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

@@ -305,6 +305,8 @@ Select parts as `[data-part="…"]`.
 | `send` | The send button | medium, large |
 | `talk` | The button that starts and pauses a voice conversation | every size |
 | `hold` | The button held to speak | every size |
+| `ptt` | The switch for push-to-talk in a voice conversation | every size |
+| `hold-live` | The button held, or tapped, to be heard in a voice conversation with push-to-talk | every size |
 | `notice` | What the game says while it connects or waits | every size |
 | `preparing` | The steps still running while the game prepares, a line each | every size |
 | `launch` | The panel shown when a game cannot start | every size |

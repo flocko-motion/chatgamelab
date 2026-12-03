@@ -13,7 +13,7 @@ import { mountEmbed } from "./embed.js";
 import { sessionAddress } from "../embed.js";
 import { AudioIO } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
-import { HoldToTalk } from "./talk.js";
+import { HoldToTalk, LiveHold } from "./talk.js";
 import { Collapsibles } from "./collapse.js";
 import { mountInsightsSplit, mountSplit } from "./split.js";
 import { View } from "./view.js";
@@ -77,12 +77,21 @@ const audio = new AudioIO(new URL("./mic-worklet.js", import.meta.url).href);
 // server nobody listens.
 const transport = new TappedTransport(new WebSocketTransport(liveURL(session, location.origin), () => recover()));
 const openedAt = new Date().toISOString();
-const playback: PlaybackEngine = new PlaybackEngine(
-  transport,
-  // One connection per seat: a scene of two characters has two.
-  new SeatedVoice(session, (): readonly string[] | undefined => playback.state.topology?.seats),
-  audio,
-);
+// One connection per seat: a scene of two characters has two.
+const voice = new SeatedVoice(session, (): readonly string[] | undefined => playback.state.topology?.seats);
+const playback: PlaybackEngine = new PlaybackEngine(transport, voice, audio);
+
+// Push-to-talk in a live conversation is the player's choice, kept by this
+// browser; `?ptt=1` or `?ptt=0` in the address sets it, so a room of devices
+// can be prepared by their links. In a loud room the character then hears
+// only whoever holds the button.
+const PUSH_TO_TALK = "cgl.pushToTalk";
+const preferences = browserMemory(() => localStorage);
+const askedPushToTalk = params.get("ptt");
+if (askedPushToTalk === "1" || askedPushToTalk === "0") preferences.set(PUSH_TO_TALK, askedPushToTalk);
+let pushToTalk = preferences.get(PUSH_TO_TALK) === "1";
+voice.setPushToTalk(pushToTalk);
+playback.setPushToTalk(pushToTalk);
 const typed = required<HTMLInputElement>("#typed");
 const hold = required<HTMLButtonElement>("#hold");
 
@@ -135,6 +144,9 @@ const view = new View({
   audioLabel: required<HTMLElement>("#audio-label"),
   typed,
   hold,
+  ptt: required<HTMLButtonElement>("#ptt"),
+  pttLabel: required<HTMLElement>("#ptt-label"),
+  holdLive: required<HTMLButtonElement>("#hold-live"),
   compose: required<HTMLElement>("#compose"),
   inputs: required<HTMLElement>(".input-wrap"),
   notice: required<HTMLElement>("#notice"),
@@ -220,8 +232,27 @@ const talk = new HoldToTalk(hold, audio, {
   onDenied: () => playback.fault(notice("errors.noMicrophone")),
 }, () => document.activeElement === typed);
 
+// In a live conversation with push-to-talk: hold, or tap to latch, to be heard.
+view.setPushToTalk(pushToTalk);
+const liveHold = new LiveHold(
+  required<HTMLButtonElement>("#hold-live"),
+  required<HTMLElement>("#hold-live-label"),
+  { onHeld: (held) => voice.setHeld(held) },
+  () => document.activeElement === typed,
+);
+required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
+  pushToTalk = !pushToTalk;
+  preferences.set(PUSH_TO_TALK, pushToTalk ? "1" : "0");
+  liveHold.cancel();
+  voice.setPushToTalk(pushToTalk);
+  playback.setPushToTalk(pushToTalk);
+  view.setPushToTalk(pushToTalk);
+});
+
 playback.subscribe((state) => {
   view.render(state);
+  // Paused, ended or switched off: whatever was held is let go.
+  if (!view.holdsLive) liveHold.cancel();
   // Voice input went off, or the game cannot be played: a recording goes.
   if (!holdsToTalk(state) || hold.disabled) talk.cancel();
   options.render(state);
@@ -264,6 +295,7 @@ void playback.restore(session).then(async () => {
     document.documentElement.lang = topology.language;
     await useLanguage(topology.language, location.href);
     talk.refresh();
+    liveHold.refresh();
     insights.relabel();
     tabs.relabel();
     collapsibles.relabel();

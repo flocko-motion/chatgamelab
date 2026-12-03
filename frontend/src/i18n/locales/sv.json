@@ -2333,7 +2333,20 @@
     "talk": {
       "hearing": "Lyssnar på vad du sa…",
       "hold": "Håll ned för att prata",
-      "recording": "Lyssnar… släpp för att skicka"
+      "holdOrTap": "Håll ned för att prata, eller tryck för att starta och stoppa",
+      "latched": "Lyssnar… tryck för att stoppa",
+      "live": "Lyssnar",
+      "pauseAction": "Pausa samtalet",
+      "paused": "Pausad",
+      "pausing": "Pausar…",
+      "pausingAction": "Samtalet pausas",
+      "pushToTalk": "Tryck för att prata",
+      "pushToTalkOff": "Tryck för att prata är av: figuren hör dig hela tiden. Klicka så att den bara hör dig medan du håller ned en knapp.",
+      "pushToTalkOn": "Tryck för att prata är på: figuren hör dig bara medan du håller ned knappen. Klicka för att stänga av.",
+      "recording": "Lyssnar… släpp för att skicka",
+      "resumeAction": "Fortsätt samtalet",
+      "resuming": "Fortsätter…",
+      "resumingAction": "Samtalet fortsätter"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

@@ -252,6 +252,9 @@ type Session struct {
 	changes []string
 	// toldRejected says the slots have told the player their key was rejected.
 	toldRejected bool
+	// pushToTalk is whether the player speaks by holding a button, as the page
+	// last said.
+	pushToTalk bool
 	// ended says a problem sink has ended the session, so it ends once.
 	ended sync.Once
 	// pending holds events posted under mu, until flush hands them to the sender.
@@ -859,6 +862,23 @@ func (s *Session) Inject(block, kind, text string) error {
 		return err
 	}
 	return s.wiring.Inject(block, ports.InjectionKind(kind), text)
+}
+
+// SetPushToTalk says whether the player speaks by holding a button, which the
+// page decides; the director then takes their long pauses for normal (the
+// observers' patient player). A genre
+// without a director ignores it. The page says it on every socket it opens,
+// so only a change is journalled.
+func (s *Session) SetPushToTalk(on bool) {
+	s.mu.Lock()
+	changed := s.pushToTalk != on
+	s.pushToTalk = on
+	s.mu.Unlock()
+	if !changed {
+		return
+	}
+	s.wiring.SetPatientPlayer(on)
+	s.Note(JournalClient, "push-to-talk", fmt.Sprintf("the page says push-to-talk is %t", on))
 }
 
 // InspectEdge reports what one wire has carried.

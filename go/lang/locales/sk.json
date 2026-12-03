@@ -2333,7 +2333,20 @@
     "talk": {
       "hearing": "Počúvam, čo hovoríš …",
       "hold": "Podrž a hovor",
-      "recording": "Počúvam … pusti na odoslanie"
+      "holdOrTap": "Podrž a hovor, alebo ťukni na spustenie a zastavenie",
+      "latched": "Počúvam … ťukni na zastavenie",
+      "live": "Počúva",
+      "pauseAction": "Pozastaviť rozhovor",
+      "paused": "Pozastavené",
+      "pausing": "Pozastavuje sa …",
+      "pausingAction": "Rozhovor sa pozastavuje",
+      "pushToTalk": "Stlač a hovor",
+      "pushToTalkOff": "Stlač a hovor je vypnuté: postava ťa počuje stále. Klikni, aby ťa počula, len keď držíš tlačidlo.",
+      "pushToTalkOn": "Stlač a hovor je zapnuté: postava ťa počuje, len keď držíš tlačidlo. Klikni na vypnutie.",
+      "recording": "Počúvam … pusti na odoslanie",
+      "resumeAction": "Pokračovať v rozhovore",
+      "resuming": "Pokračuje sa …",
+      "resumingAction": "V rozhovore sa pokračuje"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "štýl",

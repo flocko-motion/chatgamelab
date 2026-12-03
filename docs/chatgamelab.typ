@@ -163,6 +163,10 @@ The player talks by voice with one character.
   with one press, and the character carries on where it left off. Reloading the
   page carries on too, and so does a dropped connection, by itself.
 - *Playing takes a microphone.* The player speaks and the character listens.
+- *Push-to-talk is the player's choice*, for a loud room: the character then
+  hears the player only while they hold to talk, and speaking up interrupts it
+  as always. The browser remembers the choice, and the game's link can set it,
+  so a room of devices can be prepared by link.
 - *Playing takes audio-live*, for the conversation; the picture is the game's
   own, so nothing is painted.
 - *An NPC-Live session keeps* the game's picture and any warnings raised

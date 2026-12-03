@@ -49,6 +49,8 @@ test("text frames are recorded in full both ways, audio frames by their size", (
   assert.deepEqual(
     frames.map(({ kind, text, bytes }) => ({ kind, text, bytes })),
     [
+      // Each socket is told first how the player speaks.
+      { kind: "sent", text: JSON.stringify({ pushToTalk: false }), bytes: undefined },
       { kind: "received", text: event("text", "The bridge creaks."), bytes: undefined },
       { kind: "sent", text: JSON.stringify({ text: "I cross it" }), bytes: undefined },
       { kind: "received", text: undefined, bytes: 960 },
