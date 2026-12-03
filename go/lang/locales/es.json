@@ -669,7 +669,7 @@
           "keep": "Conservarlo",
           "keepFile": "Conserva el archivo y podrás volver a importar el juego más adelante, aquí o en otro servidor de ChatGameLab.",
           "label": "Eliminar juego",
-          "whatGoes": "\"{{name}}\" desaparecerá definitivamente: su tarjeta, historia, imágenes y enlaces para compartir. Ya no se podrá iniciar. Esta acción no se puede deshacer."
+          "whatGoes": "\"{{name}}\" desaparecerá definitivamente: su título, historia, imágenes y enlaces para compartir. Ya no se podrá iniciar. Esta acción no se puede deshacer."
         },
         "done": "listo",
         "doneButton": "Listo",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Lo que quienes jueguen verán en la galería: el título y una breve descripción.",
-            "label": "Tarjeta"
+            "label": "Título y descripción"
           },
           "look": {
             "intro": "El aspecto de las imágenes del juego y de su página.",
@@ -742,6 +742,14 @@
             "label": "Sonido"
           },
           "story": {
+            "duo": {
+              "intro": "Quiénes son los dos personajes y dónde empieza su conversación.",
+              "label": "Personajes"
+            },
+            "encounter": {
+              "intro": "Quién es el personaje y cómo saluda a quien juega.",
+              "label": "Personaje"
+            },
             "intro": "Qué ocurre en el juego y cómo comienza.",
             "label": "Historia"
           }
@@ -1862,7 +1870,7 @@
       "hint": "retoma la partida donde la dejaste",
       "messages_one": "{{count}} mensaje",
       "messages_other": "{{count}} mensajes",
-      "title": "Continuar el juego"
+      "title": "Seguir jugando"
     },
     "fresh": {
       "empty": "Todavía no hay juegos nuevos.",
@@ -1873,9 +1881,8 @@
       "create": "Crear",
       "greeting": "Hola, {{name}}. ¿Qué vamos a \u003cmark\u003econstruir\u003c/mark\u003e hoy?",
       "greetingNoName": "Hola. ¿Qué vamos a \u003cmark\u003econstruir\u003c/mark\u003e hoy?",
-      "journal": "Diario del laboratorio · {{date}}",
       "promptLabel": "Describe una idea para un juego",
-      "promptPlaceholder": "Describe una idea para un juego… la IA te ayudará a desarrollarla"
+      "promptPlaceholder": "Describe tu idea de juego…"
     },
     "lab": {
       "gamesCreated": "juegos que has inventado",

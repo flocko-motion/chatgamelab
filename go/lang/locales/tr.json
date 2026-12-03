@@ -669,7 +669,7 @@
           "keep": "Sakla",
           "keepFile": "Dosyayı sakla; böylece oyunu daha sonra buraya veya başka bir ChatGameLab sunucusuna yeniden içe aktarabilirsin.",
           "label": "Oyunu sil",
-          "whatGoes": "\"{{name}}\" kalıcı olarak silinecek: kartı, hikâyesi, görselleri ve paylaşım bağlantıları. Oyuncular artık oyunu başlatamayacak. Bu işlem geri alınamaz."
+          "whatGoes": "\"{{name}}\" kalıcı olarak silinecek: başlığı, hikâyesi, görselleri ve paylaşım bağlantıları. Oyuncular artık oyunu başlatamayacak. Bu işlem geri alınamaz."
         },
         "done": "tamamlandı",
         "doneButton": "Tamam",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Oyuncuların galeride gördüğü şeyler: başlık ve kısa açıklama.",
-            "label": "Kart"
+            "label": "Başlık ve açıklama"
           },
           "look": {
             "intro": "Oyunun görsellerinin ve sayfasının nasıl görüneceği.",
@@ -742,6 +742,14 @@
             "label": "Ses"
           },
           "story": {
+            "duo": {
+              "intro": "İki karakterin kim olduğu ve sohbetlerinin nerede başladığı.",
+              "label": "Karakterler"
+            },
+            "encounter": {
+              "intro": "Karakterin kim olduğu ve oyuncuyu nasıl karşıladığı.",
+              "label": "Karakter"
+            },
             "intro": "Oyunda neler olduğu ve nasıl başladığı.",
             "label": "Hikâye"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Macera",
-        "discussion": "Tartışma",
+        "discussion": "Münazara",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "kaldığın yerden devam et",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaj",
-      "title": "Oyuna devam et"
+      "title": "Oynamaya devam et"
     },
     "fresh": {
       "empty": "Henüz yeni oyun yok.",
@@ -1873,9 +1881,8 @@
       "create": "Oluştur",
       "greeting": "Merhaba {{name}}. Bugün ne \u003cmark\u003einşa\u003c/mark\u003e edelim?",
       "greetingNoName": "Merhaba. Bugün ne \u003cmark\u003einşa\u003c/mark\u003e edelim?",
-      "journal": "Laboratuvar günlüğü · {{date}}",
       "promptLabel": "Bir oyun fikri anlatın",
-      "promptPlaceholder": "Bir oyun fikri anlatın… yapay zekâ onu şekillendirmenize yardımcı olur"
+      "promptPlaceholder": "Oyun fikrini anlat…"
     },
     "lab": {
       "gamesCreated": "icat ettiğiniz oyunlar",

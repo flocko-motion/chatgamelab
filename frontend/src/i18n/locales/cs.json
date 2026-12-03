@@ -669,7 +669,7 @@
           "keep": "Ponechat",
           "keepFile": "Ponechte si soubor a hru můžete později znovu importovat sem nebo na jiný server ChatGameLab.",
           "label": "Smazat hru",
-          "whatGoes": "„{{name}}“ bude nadobro pryč: její karta, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
+          "whatGoes": "„{{name}}“ bude nadobro pryč: její název, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
         },
         "done": "hotovo",
         "doneButton": "Hotovo",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Co hráči uvidí v galerii: název a krátký popis.",
-            "label": "Karta"
+            "label": "Název a popis"
           },
           "look": {
             "intro": "Jak vypadají obrázky hry a její stránka.",
@@ -742,6 +742,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Kdo jsou obě postavy a kde jejich rozhovor začíná.",
+              "label": "Postavy"
+            },
+            "encounter": {
+              "intro": "Kdo je postava a jak hráče přivítá.",
+              "label": "Postava"
+            },
             "intro": "Co se ve hře děje a jak začíná.",
             "label": "Příběh"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Dobrodružství",
-        "discussion": "Diskuse",
+        "discussion": "Debata",
         "npc": "Postava"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "pokračujte tam, kde jste skončili",
       "messages_one": "{{count}} zpráva",
       "messages_other": "{{count}} zpráv",
-      "title": "Pokračovat ve hře"
+      "title": "Hrát dál"
     },
     "fresh": {
       "empty": "Zatím žádné nové hry.",
@@ -1873,9 +1881,8 @@
       "create": "Vytvořit",
       "greeting": "Ahoj, {{name}}. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
       "greetingNoName": "Ahoj. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
-      "journal": "Laboratorní deník · {{date}}",
       "promptLabel": "Popište nápad na hru",
-      "promptPlaceholder": "Popište nápad na hru… AI vám pomůže ho rozvinout"
+      "promptPlaceholder": "Popiš svůj nápad na hru…"
     },
     "lab": {
       "gamesCreated": "her, které jste vymysleli",

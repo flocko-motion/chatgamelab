@@ -669,7 +669,7 @@
           "keep": "Behold det",
           "keepFile": "Behold filen, så kan du importere spillet på nytt senere, her eller på en annen ChatGameLab-server.",
           "label": "Slett spill",
-          "whatGoes": "\"{{name}}\" blir borte for godt: kortet, historien, bildene og delingslenkene. Spillere kan ikke lenger starte det. Dette kan ikke angres."
+          "whatGoes": "\"{{name}}\" blir borte for godt: tittelen, historien, bildene og delingslenkene. Spillere kan ikke lenger starte det. Dette kan ikke angres."
         },
         "done": "ferdig",
         "doneButton": "Ferdig",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Det spillerne ser i galleriet: tittelen og en kort beskrivelse.",
-            "label": "Kort"
+            "label": "Tittel og beskrivelse"
           },
           "look": {
             "intro": "Hvordan spillets bilder og side ser ut.",
@@ -742,6 +742,14 @@
             "label": "Lyd"
           },
           "story": {
+            "duo": {
+              "intro": "Hvem de to figurene er, og hvor samtalen deres begynner.",
+              "label": "Figurer"
+            },
+            "encounter": {
+              "intro": "Hvem figuren er, og hvordan den hilser på spilleren.",
+              "label": "Figur"
+            },
             "intro": "Hva som skjer i spillet, og hvordan det begynner.",
             "label": "Historie"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Eventyr",
-        "discussion": "Diskusjon",
+        "discussion": "Debatt",
         "npc": "Figur"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "fortsett der du slapp",
       "messages_one": "{{count}} melding",
       "messages_other": "{{count}} meldinger",
-      "title": "Fortsett spillet"
+      "title": "Spill videre"
     },
     "fresh": {
       "empty": "Ingen nye spill ennå.",
@@ -1873,9 +1881,8 @@
       "create": "Lag",
       "greeting": "Hei {{name}}. Hva skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
       "greetingNoName": "Hei. Hva skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
-      "journal": "Labblogg · {{date}}",
       "promptLabel": "Beskriv en spillidé",
-      "promptPlaceholder": "Beskriv en spillidé … KI-en hjelper deg med å forme den"
+      "promptPlaceholder": "Beskriv spillideen din…"
     },
     "lab": {
       "gamesCreated": "spill du har funnet på",

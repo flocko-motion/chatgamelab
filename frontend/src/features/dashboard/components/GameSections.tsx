@@ -30,26 +30,31 @@ export function SeeAll({ label, onClick }: { label: string; onClick: () => void 
   );
 }
 
-/** A game in progress: its cover and genre (from the game), how far it got, Continue. */
-function ContinueCard({ session, onOpen }: { session: SessionView; onOpen: () => void }) {
+/**
+ * A game in progress as a bookmark: a thumbnail, its name, how far it got,
+ * Continue. A slim row on purpose, so it does not read as one more game card
+ * (Your games, New games): it is a place to return to, not a game to pick.
+ */
+function ContinueRow({ session, onOpen }: { session: SessionView; onOpen: () => void }) {
   const { t, i18n } = useTranslation("dashboard");
   const { data: game } = useGame(session.gameId);
   const name = session.gameName ?? t("untitledGame");
   return (
-    <UnstyledButton className={`${classes.continueCard} ${classes.wobble}`} onClick={onOpen}>
-      <div className={classes.continueCover}>
-        <GameCover game={game ?? { id: session.gameId, name }} flush ratio="fill" />
-      </div>
-      <div className={classes.itemBody}>
-        {game && <span><GenreChip genre={game.genre} size="sm" /></span>}
-        <ItemTitle lines={1}>{name}</ItemTitle>
-        <span className={classes.meta}>
-          {t("continue.messages", { count: session.messagesSent })} ·{" "}
-          {formatRelativeTime(session.modifiedAt, i18n.language)}
+    <li>
+      <UnstyledButton className={classes.continueRow} onClick={onOpen}>
+        <span className={classes.continueThumb}>
+          <GameCover game={game ?? { id: session.gameId, name }} flush ratio="1/1" />
+        </span>
+        <span className={classes.continueText}>
+          <ItemTitle lines={1}>{name}</ItemTitle>
+          <span className={classes.meta}>
+            {t("continue.messages", { count: session.messagesSent })} ·{" "}
+            {formatRelativeTime(session.modifiedAt, i18n.language)}
+          </span>
         </span>
         <span className={classes.continueGo}>{t("continue.go")} →</span>
-      </div>
-    </UnstyledButton>
+      </UnstyledButton>
+    </li>
   );
 }
 
@@ -59,11 +64,11 @@ export function ContinueGames({ sessions, onOpen }: { sessions: SessionView[]; o
   return (
     <section>
       <SectionHead title={t("continue.title")} hint={t("continue.hint")} />
-      <div className={classes.continueGrid}>
+      <ul className={classes.continueList}>
         {sessions.map((session) => (
-          <ContinueCard key={session.id} session={session} onOpen={() => onOpen(session)} />
+          <ContinueRow key={session.id} session={session} onOpen={() => onOpen(session)} />
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -82,7 +87,7 @@ function DashboardGameCard({ game, card, date }: { game: GameView; card: CardAct
       hasSession={!!card.session(game)}
       continueLabel={t("allGames.continue")}
       onEdit={() => card.edit(game)}
-      editLabel={card.mayEdit(game) ? t("editGame") : t("games.editor.open")}
+      editLabel={t("edit")}
       isOwner={card.isOwner(game)}
       isFavorite={game.isFavorite}
       onToggleFavorite={() => card.toggleFavorite(game)}

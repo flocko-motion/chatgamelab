@@ -669,7 +669,7 @@
           "keep": "Behouden",
           "keepFile": "Bewaar het bestand, dan kun je het spel later opnieuw importeren, hier of op een andere ChatGameLab-server.",
           "label": "Spel verwijderen",
-          "whatGoes": "\"{{name}}\" is definitief weg: de kaart, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
+          "whatGoes": "\"{{name}}\" is definitief weg: de titel, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
         },
         "done": "klaar",
         "doneButton": "Klaar",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Wat spelers in de galerij zien: de titel en een korte beschrijving.",
-            "label": "Kaart"
+            "label": "Titel en beschrijving"
           },
           "look": {
             "intro": "Hoe de afbeeldingen en de pagina van het spel eruitzien.",
@@ -742,6 +742,14 @@
             "label": "Geluid"
           },
           "story": {
+            "duo": {
+              "intro": "Wie de twee personages zijn en waar hun gesprek begint.",
+              "label": "Personages"
+            },
+            "encounter": {
+              "intro": "Wie het personage is en hoe het de speler begroet.",
+              "label": "Personage"
+            },
             "intro": "Wat er in het spel gebeurt en hoe het begint.",
             "label": "Verhaal"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Avontuur",
-        "discussion": "Discussie",
+        "discussion": "Debat",
         "npc": "Personage"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "ga verder waar je gebleven was",
       "messages_one": "{{count}} bericht",
       "messages_other": "{{count}} berichten",
-      "title": "Spel hervatten"
+      "title": "Verder spelen"
     },
     "fresh": {
       "empty": "Nog geen nieuwe spellen.",
@@ -1873,9 +1881,8 @@
       "create": "Maken",
       "greeting": "Hoi {{name}}. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
       "greetingNoName": "Hoi. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
-      "journal": "Labjournaal · {{date}}",
       "promptLabel": "Beschrijf een spelidee",
-      "promptPlaceholder": "Beschrijf een spelidee… de AI helpt je het uit te werken"
+      "promptPlaceholder": "Beschrijf je spelidee…"
     },
     "lab": {
       "gamesCreated": "spellen die je hebt bedacht",

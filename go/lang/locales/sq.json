@@ -669,7 +669,7 @@
           "keep": "Mbaje",
           "keepFile": "Mbaje skedarin dhe mund ta importosh lojën përsëri më vonë, këtu ose në një server tjetër ChatGameLab.",
           "label": "Fshi lojën",
-          "whatGoes": "\"{{name}}\" do të zhduket përgjithmonë: karta, historia, figurat dhe lidhjet e shpërndarjes. Lojtarët nuk mund ta nisin më. Kjo nuk mund të zhbëhet."
+          "whatGoes": "\"{{name}}\" do të zhduket përgjithmonë: titulli, historia, figurat dhe lidhjet e shpërndarjes. Lojtarët nuk mund ta nisin më. Kjo nuk mund të zhbëhet."
         },
         "done": "përfunduar",
         "doneButton": "Përfundo",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Çfarë shohin lojtarët në galeri: titullin dhe një përshkrim të shkurtër.",
-            "label": "Karta"
+            "label": "Titulli dhe përshkrimi"
           },
           "look": {
             "intro": "Si duken figurat e lojës dhe faqja e saj.",
@@ -742,6 +742,14 @@
             "label": "Zëri"
           },
           "story": {
+            "duo": {
+              "intro": "Kush janë dy personazhet dhe ku nis biseda e tyre.",
+              "label": "Personazhet"
+            },
+            "encounter": {
+              "intro": "Kush është personazhi dhe si e përshëndet lojtarin.",
+              "label": "Personazhi"
+            },
             "intro": "Çfarë ndodh në lojë dhe si fillon ajo.",
             "label": "Historia"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Aventurë",
-        "discussion": "Diskutim",
+        "discussion": "Debat",
         "npc": "Personazh"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "vazhdo nga aty ku e le",
       "messages_one": "{{count}} mesazh",
       "messages_other": "{{count}} mesazhe",
-      "title": "Vazhdo lojën"
+      "title": "Vazhdo të luash"
     },
     "fresh": {
       "empty": "Ende nuk ka lojëra të reja.",
@@ -1873,9 +1881,8 @@
       "create": "Krijo",
       "greeting": "Përshëndetje {{name}}. Çfarë të \u003cmark\u003endërtojmë\u003c/mark\u003e sot?",
       "greetingNoName": "Përshëndetje. Çfarë të \u003cmark\u003endërtojmë\u003c/mark\u003e sot?",
-      "journal": "Ditari i laboratorit · {{date}}",
       "promptLabel": "Përshkruani një ide loje",
-      "promptPlaceholder": "Përshkruani një ide loje… IA-ja do t'ju ndihmojë ta zhvilloni"
+      "promptPlaceholder": "Përshkruaj idenë tënde për lojën…"
     },
     "lab": {
       "gamesCreated": "lojëra që keni krijuar",

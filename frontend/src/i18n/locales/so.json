@@ -669,7 +669,7 @@
           "keep": "Hayso",
           "keepFile": "Hayso faylka, si aad ciyaarta mar dambe dib ugu soo gelin karto halkan ama server kale oo ChatGameLab ah.",
           "label": "Tirtir ciyaarta",
-          "whatGoes": "\"{{name}}\" si joogto ah ayuu u lumi doonaa: kaarkiisa, sheekadiisa, sawirradiisa iyo xiriirrada wadaagga. Ciyaartoydu mar dambe ma bilaabi karaan. Tan dib looma celin karo."
+          "whatGoes": "\"{{name}}\" si joogto ah ayuu u lumi doonaa: cinwaankiisa, sheekadiisa, sawirradiisa iyo xiriirrada wadaagga. Ciyaartoydu mar dambe ma bilaabi karaan. Tan dib looma celin karo."
         },
         "done": "dhammaatay",
         "doneButton": "Dhammaatay",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Waxa ciyaartoydu ku arkaan bandhigga: cinwaanka iyo sharaxaad kooban.",
-            "label": "Kaarka"
+            "label": "Cinwaan \u0026 sharraxaad"
           },
           "look": {
             "intro": "Sida sawirrada ciyaarta iyo boggeedu u ekaanayaan.",
@@ -742,6 +742,14 @@
             "label": "Codka"
           },
           "story": {
+            "duo": {
+              "intro": "Labada jilaa waa kuwee, iyo halka ay sheekadoodu ka bilaabanto.",
+              "label": "Jilayaasha"
+            },
+            "encounter": {
+              "intro": "Jilaagu waa kuma, iyo sida uu u soo dhaweeyo ciyaartoyga.",
+              "label": "Jilaa"
+            },
             "intro": "Waxa ciyaarta ka dhacaya iyo sida ay u bilaabato.",
             "label": "Sheekada"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Tacabur",
-        "discussion": "Dood",
+        "discussion": "Doodwadaag",
         "npc": "Dabeecad"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "halkaad ku hakaday ka sii wad",
       "messages_one": "{{count}} farriin",
       "messages_other": "{{count}} farriimood",
-      "title": "Sii wad ciyaarta"
+      "title": "Sii wad ciyaarista"
     },
     "fresh": {
       "empty": "Weli ma jiraan ciyaaro cusub.",
@@ -1873,9 +1881,8 @@
       "create": "Abuur",
       "greeting": "Salaan {{name}}. Maxaynu maanta \u003cmark\u003eabuurnaa\u003c/mark\u003e?",
       "greetingNoName": "Salaan. Maxaynu maanta \u003cmark\u003eabuurnaa\u003c/mark\u003e?",
-      "journal": "Diiwaanka shaybaarka · {{date}}",
       "promptLabel": "Sharax fikrad ciyaar",
-      "promptPlaceholder": "Sharax fikrad ciyaar… AI-gu wuxuu kaa caawin doonaa qaabaynteeda"
+      "promptPlaceholder": "Sharax fikradda ciyaartaada…"
     },
     "lab": {
       "gamesCreated": "ciyaaro aad abuurtay",

@@ -669,7 +669,7 @@
           "keep": "Conserver",
           "keepFile": "Conservez le fichier pour pouvoir réimporter le jeu plus tard, ici ou sur un autre serveur ChatGameLab.",
           "label": "Supprimer le jeu",
-          "whatGoes": "« {{name}} » sera définitivement supprimé : sa fiche, son histoire, ses images et ses liens de partage. Les joueurs ne pourront plus le démarrer. Cette action est irréversible."
+          "whatGoes": "« {{name}} » sera définitivement supprimé : son titre, son histoire, ses images et ses liens de partage. Les joueurs ne pourront plus le démarrer. Cette action est irréversible."
         },
         "done": "terminé",
         "doneButton": "Terminé",
@@ -727,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Ce que les joueurs voient dans la galerie : le titre et une courte description.",
-            "label": "Fiche"
+            "label": "Titre et description"
           },
           "look": {
             "intro": "L’apparence des images du jeu et de sa page.",
@@ -742,6 +742,14 @@
             "label": "Son"
           },
           "story": {
+            "duo": {
+              "intro": "Qui sont les deux personnages, et où commence leur conversation.",
+              "label": "Personnages"
+            },
+            "encounter": {
+              "intro": "Qui est le personnage, et comment il accueille le joueur.",
+              "label": "Personnage"
+            },
             "intro": "Ce qui se passe dans le jeu et la façon dont il commence.",
             "label": "Histoire"
           }
@@ -882,7 +890,7 @@
       },
       "genres": {
         "adventure": "Aventure",
-        "discussion": "Discussion",
+        "discussion": "Débat",
         "npc": "Personnage"
       },
       "importExport": {
@@ -1862,7 +1870,7 @@
       "hint": "reprendre là où vous vous êtes arrêté",
       "messages_one": "{{count}} message",
       "messages_other": "{{count}} messages",
-      "title": "Continuer le jeu"
+      "title": "Continuer à jouer"
     },
     "fresh": {
       "empty": "Pas encore de nouveaux jeux.",
@@ -1873,9 +1881,8 @@
       "create": "Créer",
       "greeting": "Bonjour {{name}}. Que voulez-vous \u003cmark\u003econstruire\u003c/mark\u003e aujourd’hui ?",
       "greetingNoName": "Bonjour. Que voulez-vous \u003cmark\u003econstruire\u003c/mark\u003e aujourd’hui ?",
-      "journal": "Journal du labo · {{date}}",
       "promptLabel": "Décrivez une idée de jeu",
-      "promptPlaceholder": "Décrivez une idée de jeu… l’IA vous aidera à lui donner forme"
+      "promptPlaceholder": "Décris ton idée de jeu…"
     },
     "lab": {
       "gamesCreated": "jeux que vous avez inventés",
