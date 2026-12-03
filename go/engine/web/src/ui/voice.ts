@@ -269,6 +269,11 @@ export class SeatedVoice implements Voice {
     this.#voice?.close();
     const seats = this.seats() ?? [];
     this.#voice = seats.length > 1 ? new DuoVoice(this.session, seats) : new WebRTCVoice(this.session);
+    // A new connection is the conversation opened or picked up again: a pause
+    // that shut the last one is over, and nothing is held yet.
+    this.#sending = true;
+    this.#held = false;
+    this.#clearTail();
     this.#apply();
     await this.#voice.connect();
   }
