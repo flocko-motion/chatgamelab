@@ -43,3 +43,8 @@ docs/build/
 # Python bytecode (scripts/review.py and roadmap/)
 __pycache__/
 translation/proposals.md
+
+# The playback-engine's bundle, built by frontend/package.json's build:go
+# before Go compiles, and its compiled tests
+go/engine/web/dist/
+frontend/engine/.test/

@@ -620,6 +620,7 @@
         "statusFields": "ゲームの値",
         "statusFieldsHint": "何を記録しますか？例：体力、ポイント、弾薬など。ゲームはこれらの値を覚えてプレイ中に更新します。",
         "theme": "テーマ",
+        "themeAuto": "自動（ゲームに合わせる）",
         "themeDefault": "デフォルトの外観",
         "themeHint": "ゲームのプレイ時に使用される外観です。",
         "voiceStyle": "声のスタイル",
@@ -1869,7 +1870,7 @@
       "hint": "前回の続きから再開",
       "messages_one": "{{count}}件のメッセージ",
       "messages_other": "{{count}}件のメッセージ",
-      "title": "ゲームを続ける"
+      "title": "続きをプレイ"
     },
     "fresh": {
       "empty": "新しいゲームはまだありません。",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "不明"
     },
     "insights": {
+      "audioTokens": "{{n}}音声トークン",
+      "blockFailed": "{{name}}を読み取れませんでした：{{error}}",
+      "blockNoDetail": "{{name}}の詳細はありません。",
+      "carries": "運ぶもの",
       "close": "閉じる",
       "collapse": "折りたたむ",
+      "context": "コンテキスト",
       "empty": "まだ何も実行されていません。",
+      "endOfUtterance": "（発話終了）",
       "expand": "展開",
       "feed": "履歴",
+      "fill": "{{share}}% · {{tokens}} / {{window}}トークン",
       "hide": "インサイトを隠す",
+      "images": "{{n}}枚の画像",
       "label": "インサイト",
+      "lastCarried": "最後に運んだもの",
+      "lastInputs": "最近の入力",
+      "lastOutputs": "最近の出力",
+      "loading": "読み込み中…",
+      "model": "モデル",
+      "newLines": "新着",
+      "newestFirst": "{{title}}（新しい順）",
       "noProblems": "今のところ問題はありません。",
+      "nothingSpent": "まだ何も消費していません。",
       "pickBlock": "パイプライン内のブロックまたは接続線をクリックすると、その処理内容を確認できます。",
+      "role": "役割",
       "settingEmpty": "ゲームでは空欄になっています。",
       "show": "インサイトを表示",
+      "spent": "消費",
+      "state": "状態",
       "tabGuardrail": "ガードレール",
       "tabProblems": "問題",
       "tabSelected": "選択中",
-      "tabUsage": "使用状況"
+      "tabUsage": "使用状況",
+      "tokens": "{{n}}トークン",
+      "total": "合計",
+      "totalPartly": "合計（一部価格なし）",
+      "transcript": "会話",
+      "type": "種類",
+      "wireEmpty": "この接続線にはまだ何も流れていません。",
+      "wireFailed": "この接続線を読み取れませんでした：{{error}}",
+      "wireNoDetail": "この接続線の詳細はありません。"
     },
     "launch": {
       "chooseMode": "どのようにプレイしますか？",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "このゲームはAIプロバイダーによって停止されました：会話が安全ルールで許可されていない方向に進みました。発言内容はすべて引き続き読むことができ、いつでも新しいゲームを開始できます。",
       "unknown": "このゲームは終了しました。発言内容はすべて引き続き読むことができ、いつでも新しいゲームを開始できます。"
+    },
+    "picture": {
+      "enlarge": "画像を拡大",
+      "scene": "シーンの画像"
     },
     "pipeline": {
       "compact": "スレッドを圧縮",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "話した内容を聞き取っています…",
       "hold": "長押しして話す",
-      "recording": "聞き取り中…送信するには指を離してください"
+      "holdOrTap": "長押しで話す、またはタップで開始・停止",
+      "latched": "聞き取り中…タップで停止",
+      "live": "聞いています",
+      "pauseAction": "会話を一時停止",
+      "paused": "一時停止",
+      "pausing": "一時停止中…",
+      "pausingAction": "会話を一時停止しています",
+      "pushToTalk": "プッシュトゥトーク",
+      "pushToTalkOff": "プッシュトゥトークがオフです：キャラクターは常にあなたの声を聞いています。クリックすると、ボタンを押している間だけ聞こえるようになります。",
+      "pushToTalkOn": "プッシュトゥトークがオンです：ボタンを押している間だけキャラクターにあなたの声が届きます。クリックでオフにします。",
+      "recording": "聞き取り中…送信するには指を離してください",
+      "resumeAction": "会話を再開",
+      "resuming": "再開中…",
+      "resumingAction": "会話を再開しています"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "スタイル",

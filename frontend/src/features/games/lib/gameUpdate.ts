@@ -25,6 +25,12 @@ export type GameFormFields = Required<
   >
 >;
 
+/**
+ * The theme a form holds while it is left on automatic: never sent, the
+ * editor has the theme that fits the game picked when it saves.
+ */
+export const AUTO_THEME = "auto";
+
 /** Whether two field values are equal: a map of voices by its entries. */
 function same(a: unknown, b: unknown): boolean {
   if (typeof a === "object" && a !== null && typeof b === "object" && b !== null) {

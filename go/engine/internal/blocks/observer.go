@@ -85,6 +85,9 @@ type Observer struct {
 	openedAt     time.Time
 	standingDown bool
 	figures      ObserverFigures
+	// patientPlayer says the player's long pauses are normal, so a quiet
+	// player is the usual case, not a sign to nudge.
+	patientPlayer bool
 }
 
 // ObserverConfig is what a genre gives an observer.
@@ -306,6 +309,14 @@ func (b *Observer) NodeName() string { return b.name }
 func (b *Observer) SetRules(rules string) {
 	b.mu.Lock()
 	b.cfg.Rules = rules
+	b.mu.Unlock()
+}
+
+// SetPatientPlayer says whether the player's long pauses are normal; while
+// they are, each silence notice says so, so the director does not hurry them.
+func (b *Observer) SetPatientPlayer(on bool) {
+	b.mu.Lock()
+	b.patientPlayer = on
 	b.mu.Unlock()
 }
 
@@ -618,8 +629,21 @@ func (b *Observer) flush(now time.Time) {
 	}
 }
 
+// patientPlayerNote goes with each silence notice while the player's long
+// pauses are normal.
+const patientPlayerNote = " The player takes their time, so long pauses from them are normal: they are thinking or waiting their turn, not stuck. Do not hurry them."
+
 // silenceLocked says how long each side has been quiet; the caller holds mu.
 func (b *Observer) silenceLocked(now time.Time) string {
+	said := b.quietLocked(now)
+	if b.patientPlayer {
+		said += patientPlayerNote
+	}
+	return said
+}
+
+// quietLocked is the plain silence notice; the caller holds mu.
+func (b *Observer) quietLocked(now time.Time) string {
 	ago := func(who string) string {
 		t, said := b.lastSaid[who]
 		if !said {

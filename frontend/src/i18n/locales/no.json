@@ -620,6 +620,7 @@
         "statusFields": "Spillverdier",
         "statusFieldsHint": "Hva skal spillet holde styr på? For eksempel liv, poeng eller ammunisjon. Spillet husker disse verdiene og oppdaterer dem under spillingen.",
         "theme": "Tema",
+        "themeAuto": "Automatisk (passer til spillet)",
         "themeDefault": "Standardutseende",
         "themeHint": "Utseendet spillet spilles med.",
         "voiceStyle": "Stemmekarakter",
@@ -1869,7 +1870,7 @@
       "hint": "fortsett der du slapp",
       "messages_one": "{{count}} melding",
       "messages_other": "{{count}} meldinger",
-      "title": "Fortsett spillet"
+      "title": "Spill videre"
     },
     "fresh": {
       "empty": "Ingen nye spill ennå.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Ukjent"
     },
     "insights": {
+      "audioTokens": "{{n}} lydtokens",
+      "blockFailed": "Kunne ikke lese {{name}}: {{error}}",
+      "blockNoDetail": "Ingen detaljer for {{name}}.",
+      "carries": "bærer",
       "close": "Lukk",
       "collapse": "Skjul",
+      "context": "kontekst",
       "empty": "Ingenting har blitt kjørt ennå.",
+      "endOfUtterance": "(slutt på ytringen)",
       "expand": "Vis",
       "feed": "Historikk",
+      "fill": "{{share}} % · {{tokens}} av {{window}} tokens",
       "hide": "Skjul innsikt",
+      "images": "{{n}} bilder",
       "label": "Innsikt",
+      "lastCarried": "sist båret",
+      "lastInputs": "siste inndata",
+      "lastOutputs": "siste utdata",
+      "loading": "laster …",
+      "model": "modell",
+      "newLines": "Nytt",
+      "newestFirst": "{{title}} – nyeste først",
       "noProblems": "Ingen problemer så langt.",
+      "nothingSpent": "Ingenting brukt ennå.",
       "pickBlock": "Klikk på en blokk eller en forbindelse i arbeidsflyten for å lese hva den gjorde.",
+      "role": "rolle",
       "settingEmpty": "Spillet lar dette stå tomt.",
       "show": "Vis innsikt",
+      "spent": "brukt",
+      "state": "tilstand",
       "tabGuardrail": "Regel",
       "tabProblems": "Problemer",
       "tabSelected": "Valgt",
-      "tabUsage": "Bruk"
+      "tabUsage": "Bruk",
+      "tokens": "{{n}} tokens",
+      "total": "totalt",
+      "totalPartly": "totalt (delvis uten pris)",
+      "transcript": "samtale",
+      "type": "type",
+      "wireEmpty": "Ingenting har gått gjennom denne forbindelsen ennå.",
+      "wireFailed": "Kunne ikke lese denne forbindelsen: {{error}}",
+      "wireNoDetail": "Ingen detaljer for denne forbindelsen."
     },
     "launch": {
       "chooseMode": "Hvordan vil du spille?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Dette spillet ble stoppet av KI-leverandøren: Samtalen gikk i en retning sikkerhetsreglene deres ikke tillater. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil.",
       "unknown": "Dette spillet er over. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil."
+    },
+    "picture": {
+      "enlarge": "Forstørr bildet",
+      "scene": "Scenebilde"
     },
     "pipeline": {
       "compact": "Komprimer tråd",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Hører hva du sa…",
       "hold": "Hold inne for å snakke",
-      "recording": "Lytter… slipp for å sende"
+      "holdOrTap": "Hold inne for å snakke, eller trykk for å starte og stoppe",
+      "latched": "Lytter… trykk for å stoppe",
+      "live": "Lytter",
+      "pauseAction": "Sett samtalen på pause",
+      "paused": "Pause",
+      "pausing": "Setter på pause…",
+      "pausingAction": "Samtalen settes på pause",
+      "pushToTalk": "Trykk for å snakke",
+      "pushToTalkOff": "Trykk for å snakke er av: figuren hører deg hele tiden. Klikk så den bare hører deg mens du holder en knapp inne.",
+      "pushToTalkOn": "Trykk for å snakke er på: figuren hører deg bare mens du holder knappen inne. Klikk for å slå det av.",
+      "recording": "Lytter… slipp for å sende",
+      "resumeAction": "Fortsett samtalen",
+      "resuming": "Fortsetter…",
+      "resumingAction": "Samtalen fortsetter"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

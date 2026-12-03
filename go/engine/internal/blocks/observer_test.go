@@ -101,6 +101,22 @@ func TestALateFragmentIsMarkedAndCounted(t *testing.T) {
 	}
 }
 
+// A patient player's long pauses are normal; the silence notice says so, so
+// the director does not hurry them.
+func TestASilenceNoticeSaysThePlayerIsPatient(t *testing.T) {
+	model := newScriptedModel()
+	model.replies <- "Waiting."
+	b, _ := startObserver(t, ObserverConfig{Tool: model, Beat: 20 * time.Millisecond, Quiet: 100 * time.Millisecond})
+	b.SetPatientPlayer(true)
+
+	b.TranscriptInPort() <- said(SpeakerPlayer, "Und?", 1000)
+	model.nextAsk(t) // the line itself
+	notice := model.nextAsk(t)
+	if !strings.Contains(notice, "[silence] Nobody has spoken") || !strings.Contains(notice, "long pauses from them are normal") {
+		t.Errorf("the notice does not say the player's long pauses are normal:\n%s", notice)
+	}
+}
+
 // When nobody speaks, a notice says how long each side has been quiet, again
 // at twice the wait while it lasts.
 func TestASilenceIsNoticedAndNoticedAgainLater(t *testing.T) {
@@ -397,7 +413,12 @@ feed:
 		t.Error("the log does not say the director stood down")
 	}
 
-	// The player is back: it listens again.
+	// The player is back: it listens again. Replies for what follows: a slow
+	// machine can spend all eight above before standing down, and a call
+	// waiting for a reply would hold the director past the player's return.
+	for range 4 {
+		model.replies <- "Push.\n[BACKGROUND] Frag nach."
+	}
 	b.TranscriptInPort() <- said(SpeakerPlayer, "Ja, hier.", ms+500)
 	for deadline := time.Now().Add(2 * time.Second); b.State().StandingDown; {
 		if time.Now().After(deadline) {

@@ -620,6 +620,7 @@
         "statusFields": "游戏数值",
         "statusFieldsHint": "需要追踪哪些数值？例如生命值、积分或弹药。游戏会在游玩时记住并更新这些数值。",
         "theme": "主题",
+        "themeAuto": "自动（匹配游戏）",
         "themeDefault": "默认外观",
         "themeHint": "游戏进行时所采用的外观。",
         "voiceStyle": "声音风格",
@@ -1869,7 +1870,7 @@
       "hint": "从上次离开的地方继续",
       "messages_one": "{{count}} 条消息",
       "messages_other": "{{count}} 条消息",
-      "title": "继续游戏"
+      "title": "继续玩"
     },
     "fresh": {
       "empty": "还没有新游戏。",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "未知"
     },
     "insights": {
+      "audioTokens": "{{n}} 音频 Token",
+      "blockFailed": "无法读取 {{name}}：{{error}}",
+      "blockNoDetail": "{{name}} 没有详细信息。",
+      "carries": "传递内容",
       "close": "关闭",
       "collapse": "收起",
+      "context": "上下文",
       "empty": "尚未运行任何内容。",
+      "endOfUtterance": "（话语结束）",
       "expand": "展开",
       "feed": "历史记录",
+      "fill": "{{share}}% · {{tokens}} / {{window}} Token",
       "hide": "隐藏洞察",
+      "images": "{{n}} 张图片",
       "label": "洞察",
+      "lastCarried": "最近传递",
+      "lastInputs": "最近输入",
+      "lastOutputs": "最近输出",
+      "loading": "加载中…",
+      "model": "模型",
+      "newLines": "新消息",
+      "newestFirst": "{{title}} — 最新的在前",
       "noProblems": "目前没有问题。",
+      "nothingSpent": "尚未消耗任何内容。",
       "pickBlock": "点击流程中的模块或连线，查看它执行了什么操作。",
+      "role": "角色",
       "settingEmpty": "游戏未设置此项内容。",
       "show": "显示洞察",
+      "spent": "已消耗",
+      "state": "状态",
       "tabGuardrail": "安全规则",
       "tabProblems": "问题",
       "tabSelected": "已选中",
-      "tabUsage": "用量"
+      "tabUsage": "用量",
+      "tokens": "{{n}} Token",
+      "total": "合计",
+      "totalPartly": "合计（部分未计价）",
+      "transcript": "对话",
+      "type": "类型",
+      "wireEmpty": "尚无内容经过此连线。",
+      "wireFailed": "无法读取此连线：{{error}}",
+      "wireNoDetail": "此连线没有详细信息。"
     },
     "launch": {
       "chooseMode": "你想如何进行游戏？",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "此游戏已被 AI 服务提供商停止：对话走向了其安全规则不允许的方向。你仍然可以阅读所有已说过的内容，并随时开始新游戏。",
       "unknown": "此游戏已结束。你仍然可以阅读所有已说过的内容，并随时开始新游戏。"
+    },
+    "picture": {
+      "enlarge": "放大图片",
+      "scene": "场景图片"
     },
     "pipeline": {
       "compact": "压缩主题串",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "正在听你说的话…",
       "hold": "按住说话",
-      "recording": "正在聆听…松开即可发送"
+      "holdOrTap": "按住说话，或轻点开始和停止",
+      "latched": "正在聆听…轻点即可停止",
+      "live": "正在聆听",
+      "pauseAction": "暂停对话",
+      "paused": "已暂停",
+      "pausing": "正在暂停…",
+      "pausingAction": "正在暂停对话",
+      "pushToTalk": "按键说话",
+      "pushToTalkOff": "按键说话已关闭：角色会一直听到你。点击后，只有按住按钮时角色才能听到你。",
+      "pushToTalkOn": "按键说话已开启：只有按住按钮时，角色才能听到你。点击即可关闭。",
+      "recording": "正在聆听…松开即可发送",
+      "resumeAction": "继续对话",
+      "resuming": "正在继续…",
+      "resumingAction": "正在继续对话"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "风格",

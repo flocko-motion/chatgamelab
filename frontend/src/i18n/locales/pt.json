@@ -620,6 +620,7 @@
         "statusFields": "Valores do jogo",
         "statusFieldsHint": "O que o jogo deve acompanhar? Por exemplo vida, pontos ou munição. O jogo lembra desses valores e os atualiza enquanto joga.",
         "theme": "Tema",
+        "themeAuto": "Automático (combina com o jogo)",
         "themeDefault": "Aparência padrão",
         "themeHint": "A aparência do jogo.",
         "voiceStyle": "Estilo de voz",
@@ -1869,7 +1870,7 @@
       "hint": "retome onde ficou",
       "messages_one": "{{count}} mensagem",
       "messages_other": "{{count}} mensagens",
-      "title": "Continuar o jogo"
+      "title": "Continuar jogando"
     },
     "fresh": {
       "empty": "Ainda não há jogos novos.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Desconhecida"
     },
     "insights": {
+      "audioTokens": "{{n}} tokens de áudio",
+      "blockFailed": "Não foi possível ler {{name}}: {{error}}",
+      "blockNoDetail": "Sem detalhes para {{name}}.",
+      "carries": "transporta",
       "close": "Fechar",
       "collapse": "Recolher",
+      "context": "contexto",
       "empty": "Nada foi executado ainda.",
+      "endOfUtterance": "(fim da fala)",
       "expand": "Expandir",
       "feed": "Histórico",
+      "fill": "{{share}}% · {{tokens}} de {{window}} tokens",
       "hide": "Ocultar informações",
+      "images": "{{n}} imagens",
       "label": "Informações",
+      "lastCarried": "último transportado",
+      "lastInputs": "últimas entradas",
+      "lastOutputs": "últimas saídas",
+      "loading": "carregando…",
+      "model": "modelo",
+      "newLines": "Novo",
+      "newestFirst": "{{title}} – mais recentes primeiro",
       "noProblems": "Nenhum problema até agora.",
+      "nothingSpent": "Nada gasto ainda.",
       "pickBlock": "Clique em um bloco ou conexão do fluxo para ver o que ele fez.",
+      "role": "papel",
       "settingEmpty": "O jogo deixa isso vazio.",
       "show": "Mostrar informações",
+      "spent": "gasto",
+      "state": "estado",
       "tabGuardrail": "Regra de proteção",
       "tabProblems": "Problemas",
       "tabSelected": "Selecionado",
-      "tabUsage": "Uso"
+      "tabUsage": "Uso",
+      "tokens": "{{n}} tokens",
+      "total": "total",
+      "totalPartly": "total (em parte sem preço)",
+      "transcript": "conversa",
+      "type": "tipo",
+      "wireEmpty": "Nada passou por esta conexão ainda.",
+      "wireFailed": "Não foi possível ler esta conexão: {{error}}",
+      "wireNoDetail": "Sem detalhes para esta conexão."
     },
     "launch": {
       "chooseMode": "Como você quer jogar?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Este jogo foi interrompido pelo provedor de IA: a conversa tomou um rumo que as regras de segurança dele não permitem. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser.",
       "unknown": "Este jogo terminou. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser."
+    },
+    "picture": {
+      "enlarge": "Ampliar a imagem",
+      "scene": "Imagem da cena"
     },
     "pipeline": {
       "compact": "Compactar tópico",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Ouvindo o que você disse…",
       "hold": "Mantenha pressionado para falar",
-      "recording": "Ouvindo… solte para enviar"
+      "holdOrTap": "Mantenha pressionado para falar, ou toque para iniciar e parar",
+      "latched": "Ouvindo… toque para parar",
+      "live": "Ouvindo",
+      "pauseAction": "Pausar a conversa",
+      "paused": "Pausado",
+      "pausing": "Pausando…",
+      "pausingAction": "Pausando a conversa",
+      "pushToTalk": "Pressione para falar",
+      "pushToTalkOff": "Pressione para falar está desativado: o personagem ouve você o tempo todo. Clique para que ele só ouça você enquanto você mantém um botão pressionado.",
+      "pushToTalkOn": "Pressione para falar está ativado: o personagem só ouve você enquanto você mantém o botão pressionado. Clique para desativar.",
+      "recording": "Ouvindo… solte para enviar",
+      "resumeAction": "Retomar a conversa",
+      "resuming": "Retomando…",
+      "resumingAction": "Retomando a conversa"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",

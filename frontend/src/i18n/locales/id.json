@@ -620,6 +620,7 @@
         "statusFields": "Nilai gim",
         "statusFieldsHint": "Apa yang harus dilacak gim? Misalnya kesehatan, poin, atau amunisi. Gim mengingat nilai-nilai ini dan memperbaruinya saat bermain.",
         "theme": "Tema",
+        "themeAuto": "Otomatis (sesuai game)",
         "themeDefault": "Tampilan default",
         "themeHint": "Tampilan yang digunakan saat game dimainkan.",
         "voiceStyle": "Gaya suara",
@@ -1869,7 +1870,7 @@
       "hint": "lanjutkan dari bagian terakhir",
       "messages_one": "{{count}} pesan",
       "messages_other": "{{count}} pesan",
-      "title": "Lanjutkan game"
+      "title": "Lanjut bermain"
     },
     "fresh": {
       "empty": "Belum ada game baru.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Tidak diketahui"
     },
     "insights": {
+      "audioTokens": "{{n}} token audio",
+      "blockFailed": "Tidak dapat membaca {{name}}: {{error}}",
+      "blockNoDetail": "Tidak ada detail untuk {{name}}.",
+      "carries": "membawa",
       "close": "Tutup",
       "collapse": "Ciutkan",
+      "context": "konteks",
       "empty": "Belum ada yang berjalan.",
+      "endOfUtterance": "(akhir ujaran)",
       "expand": "Perluas",
       "feed": "Riwayat",
+      "fill": "{{share}}% · {{tokens}} dari {{window}} token",
       "hide": "Sembunyikan Wawasan",
+      "images": "{{n}} gambar",
       "label": "Wawasan",
+      "lastCarried": "terakhir dibawa",
+      "lastInputs": "input terakhir",
+      "lastOutputs": "output terakhir",
+      "loading": "memuat…",
+      "model": "model",
+      "newLines": "Baru",
+      "newestFirst": "{{title}} — terbaru di atas",
       "noProblems": "Belum ada masalah.",
+      "nothingSpent": "Belum ada yang terpakai.",
       "pickBlock": "Klik blok atau kabel dalam alur untuk membaca apa yang dilakukannya.",
+      "role": "peran",
       "settingEmpty": "Game membiarkan ini kosong.",
       "show": "Tampilkan Wawasan",
+      "spent": "terpakai",
+      "state": "status",
       "tabGuardrail": "Aturan perlindungan",
       "tabProblems": "Masalah",
       "tabSelected": "Dipilih",
-      "tabUsage": "Penggunaan"
+      "tabUsage": "Penggunaan",
+      "tokens": "{{n}} token",
+      "total": "total",
+      "totalPartly": "total (sebagian tanpa harga)",
+      "transcript": "percakapan",
+      "type": "jenis",
+      "wireEmpty": "Belum ada yang melewati kabel ini.",
+      "wireFailed": "Tidak dapat membaca kabel ini: {{error}}",
+      "wireNoDetail": "Tidak ada detail untuk kabel ini."
     },
     "launch": {
       "chooseMode": "Bagaimana kamu ingin bermain?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Game ini dihentikan oleh penyedia AI: percakapan mengarah ke sesuatu yang tidak diizinkan oleh aturan keamanannya. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja.",
       "unknown": "Game ini telah berakhir. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja."
+    },
+    "picture": {
+      "enlarge": "Perbesar gambar",
+      "scene": "Gambar adegan"
     },
     "pipeline": {
       "compact": "Padatkan utas",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Mendengarkan ucapanmu…",
       "hold": "Tekan dan tahan untuk berbicara",
-      "recording": "Sedang mendengarkan… lepaskan untuk mengirim"
+      "holdOrTap": "Tahan untuk berbicara, atau ketuk untuk mulai dan berhenti",
+      "latched": "Sedang mendengarkan… ketuk untuk berhenti",
+      "live": "Mendengarkan",
+      "pauseAction": "Jeda percakapan",
+      "paused": "Dijeda",
+      "pausing": "Menjeda…",
+      "pausingAction": "Percakapan sedang dijeda",
+      "pushToTalk": "Tekan untuk bicara",
+      "pushToTalkOff": "Tekan untuk bicara nonaktif: karakter mendengarmu sepanjang waktu. Klik agar ia hanya mendengarmu saat kamu menahan tombol.",
+      "pushToTalkOn": "Tekan untuk bicara aktif: karakter hanya mendengarmu saat kamu menahan tombol. Klik untuk menonaktifkan.",
+      "recording": "Sedang mendengarkan… lepaskan untuk mengirim",
+      "resumeAction": "Lanjutkan percakapan",
+      "resuming": "Melanjutkan…",
+      "resumingAction": "Percakapan sedang dilanjutkan"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "gaya",

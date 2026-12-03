@@ -620,6 +620,7 @@
         "statusFields": "Vlerat e lojës",
         "statusFieldsHint": "Çfarë duhet të mbajë shënim loja? Për shembull shëndeti, pikët ose municioni. Loja i mban mend këto vlera dhe i përditëson gjatë lojës.",
         "theme": "Tema",
+        "themeAuto": "Automatik (sipas lojës)",
         "themeDefault": "Pamja e parazgjedhur",
         "themeHint": "Pamja me të cilën luhet loja.",
         "voiceStyle": "Stili i zërit",
@@ -1869,7 +1870,7 @@
       "hint": "vazhdo nga aty ku e le",
       "messages_one": "{{count}} mesazh",
       "messages_other": "{{count}} mesazhe",
-      "title": "Vazhdo lojën"
+      "title": "Vazhdo të luash"
     },
     "fresh": {
       "empty": "Ende nuk ka lojëra të reja.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "E panjohur"
     },
     "insights": {
+      "audioTokens": "{{n}} tokenë audio",
+      "blockFailed": "{{name}} nuk mund të lexohej: {{error}}",
+      "blockNoDetail": "Nuk ka detaje për {{name}}.",
+      "carries": "bart",
       "close": "Mbyll",
       "collapse": "Palos",
+      "context": "konteksti",
       "empty": "Ende nuk është ekzekutuar asgjë.",
+      "endOfUtterance": "(fundi i shprehjes)",
       "expand": "Zgjero",
       "feed": "Historiku",
+      "fill": "{{share}}% · {{tokens}} nga {{window}} tokenë",
       "hide": "Fshih informacionet",
+      "images": "{{n}} imazhe",
       "label": "Informacione",
+      "lastCarried": "bartur së fundi",
+      "lastInputs": "hyrjet e fundit",
+      "lastOutputs": "daljet e fundit",
+      "loading": "po ngarkohet…",
+      "model": "modeli",
+      "newLines": "E re",
+      "newestFirst": "{{title}} — më të rejat së pari",
       "noProblems": "Nuk ka probleme deri tani.",
+      "nothingSpent": "Ende nuk është shpenzuar asgjë.",
       "pickBlock": "Kliko një bllok ose një lidhje në rrjedhën e procesit për të parë se çfarë bëri.",
+      "role": "roli",
       "settingEmpty": "Loja e lë bosh këtë fushë.",
       "show": "Shfaq informacionet",
+      "spent": "shpenzuar",
+      "state": "gjendja",
       "tabGuardrail": "Rregulli mbrojtës",
       "tabProblems": "Probleme",
       "tabSelected": "Të zgjedhura",
-      "tabUsage": "Përdorimi"
+      "tabUsage": "Përdorimi",
+      "tokens": "{{n}} tokenë",
+      "total": "gjithsej",
+      "totalPartly": "gjithsej (pjesërisht pa çmim)",
+      "transcript": "biseda",
+      "type": "lloji",
+      "wireEmpty": "Ende nuk ka kaluar asgjë nëpër këtë lidhje.",
+      "wireFailed": "Kjo lidhje nuk mund të lexohej: {{error}}",
+      "wireNoDetail": "Nuk ka detaje për këtë lidhje."
     },
     "launch": {
       "chooseMode": "Si dëshironi të luani?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Kjo lojë u ndal nga ofruesi i IA-së: biseda shkoi në një drejtim që rregullat e tij të sigurisë nuk e lejojnë. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash.",
       "unknown": "Kjo lojë ka përfunduar. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash."
+    },
+    "picture": {
+      "enlarge": "Zmadho figurën",
+      "scene": "Figura e skenës"
     },
     "pipeline": {
       "compact": "Ngjesh temën",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Po dëgjoj çfarë the…",
       "hold": "Mbaje shtypur për të folur",
-      "recording": "Po dëgjoj… lëshoje për ta dërguar"
+      "holdOrTap": "Mbaje shtypur për të folur, ose prek për të nisur dhe ndalur",
+      "latched": "Po dëgjoj… prek për të ndalur",
+      "live": "Po dëgjon",
+      "pauseAction": "Ndaloje bisedën",
+      "paused": "Në pauzë",
+      "pausing": "Po ndalohet…",
+      "pausingAction": "Biseda po ndalohet",
+      "pushToTalk": "Shtyp për të folur",
+      "pushToTalkOff": "Shtyp për të folur është joaktiv: personazhi të dëgjon gjatë gjithë kohës. Kliko që të të dëgjojë vetëm sa mban një buton të shtypur.",
+      "pushToTalkOn": "Shtyp për të folur është aktiv: personazhi të dëgjon vetëm sa mban butonin të shtypur. Kliko për ta çaktivizuar.",
+      "recording": "Po dëgjoj… lëshoje për ta dërguar",
+      "resumeAction": "Vazhdo bisedën",
+      "resuming": "Po vazhdon…",
+      "resumingAction": "Biseda po vazhdon"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stili",

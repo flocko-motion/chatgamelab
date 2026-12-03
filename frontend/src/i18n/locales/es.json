@@ -620,6 +620,7 @@
         "statusFields": "Valores del juego",
         "statusFieldsHint": "¿Qué debería registrar el juego? Por ejemplo salud, puntos o munición. El juego recuerda estos valores y los actualiza mientras juegas.",
         "theme": "Tema",
+        "themeAuto": "Automático (a juego con el juego)",
         "themeDefault": "Aspecto predeterminado",
         "themeHint": "El aspecto con el que se juega al juego.",
         "voiceStyle": "Estilo de voz",
@@ -1869,7 +1870,7 @@
       "hint": "retoma la partida donde la dejaste",
       "messages_one": "{{count}} mensaje",
       "messages_other": "{{count}} mensajes",
-      "title": "Continuar el juego"
+      "title": "Seguir jugando"
     },
     "fresh": {
       "empty": "Todavía no hay juegos nuevos.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Desconocido"
     },
     "insights": {
+      "audioTokens": "{{n}} tokens de audio",
+      "blockFailed": "No se pudo leer {{name}}: {{error}}",
+      "blockNoDetail": "No hay detalles de {{name}}.",
+      "carries": "transporta",
       "close": "Cerrar",
       "collapse": "Contraer",
+      "context": "contexto",
       "empty": "Todavía no se ha ejecutado nada.",
+      "endOfUtterance": "(fin del enunciado)",
       "expand": "Expandir",
       "feed": "Historial",
+      "fill": "{{share}} % · {{tokens}} de {{window}} tokens",
       "hide": "Ocultar información",
+      "images": "{{n}} imágenes",
       "label": "Información",
+      "lastCarried": "último transporte",
+      "lastInputs": "últimas entradas",
+      "lastOutputs": "últimas salidas",
+      "loading": "cargando…",
+      "model": "modelo",
+      "newLines": "Nuevo",
+      "newestFirst": "{{title}} — lo más reciente primero",
       "noProblems": "No hay problemas por ahora.",
+      "nothingSpent": "Aún no se ha consumido nada.",
       "pickBlock": "Haz clic en un bloque o una conexión del flujo para ver qué ha hecho.",
+      "role": "rol",
       "settingEmpty": "El juego deja esto vacío.",
       "show": "Mostrar información",
+      "spent": "consumido",
+      "state": "estado",
       "tabGuardrail": "Norma de protección",
       "tabProblems": "Problemas",
       "tabSelected": "Seleccionado",
-      "tabUsage": "Uso"
+      "tabUsage": "Uso",
+      "tokens": "{{n}} tokens",
+      "total": "total",
+      "totalPartly": "total (en parte sin precio)",
+      "transcript": "conversación",
+      "type": "tipo",
+      "wireEmpty": "Todavía no ha pasado nada por esta conexión.",
+      "wireFailed": "No se pudo leer esta conexión: {{error}}",
+      "wireNoDetail": "No hay detalles de esta conexión."
     },
     "launch": {
       "chooseMode": "¿Cómo quieres jugar?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "El proveedor de IA ha detenido este juego: la conversación tomó una dirección que sus normas de seguridad no permiten. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras.",
       "unknown": "Este juego ha terminado. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras."
+    },
+    "picture": {
+      "enlarge": "Ampliar la imagen",
+      "scene": "Imagen de la escena"
     },
     "pipeline": {
       "compact": "Compactar hilo",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Escuchando lo que has dicho…",
       "hold": "Mantén pulsado para hablar",
-      "recording": "Escuchando… suelta para enviar"
+      "holdOrTap": "Mantén pulsado para hablar, o toca para empezar y parar",
+      "latched": "Escuchando… toca para parar",
+      "live": "Escuchando",
+      "pauseAction": "Pausar la conversación",
+      "paused": "En pausa",
+      "pausing": "Pausando…",
+      "pausingAction": "Pausando la conversación",
+      "pushToTalk": "Pulsar para hablar",
+      "pushToTalkOff": "Pulsar para hablar está desactivado: el personaje te oye todo el tiempo. Haz clic para que solo te oiga mientras mantienes pulsado un botón.",
+      "pushToTalkOn": "Pulsar para hablar está activado: el personaje solo te oye mientras mantienes pulsado el botón. Haz clic para desactivarlo.",
+      "recording": "Escuchando… suelta para enviar",
+      "resumeAction": "Reanudar la conversación",
+      "resuming": "Reanudando…",
+      "resumingAction": "Reanudando la conversación"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",

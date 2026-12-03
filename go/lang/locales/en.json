@@ -604,6 +604,7 @@
         "theme": "Theme",
         "themeHint": "The look the game is played in.",
         "themeDefault": "Default look",
+        "themeAuto": "Automatic (fits the game)",
         "voiceStyle": "Voice style",
         "voiceStyleHint": "How the voice sounds: the character's, or the narrator's when the story is read aloud.",
         "voiceStylePlaceholder": "e.g., deep, slow and a little hoarse, an old man"
@@ -1880,7 +1881,7 @@
       "create": "Create"
     },
     "continue": {
-      "title": "Continue game",
+      "title": "Continue playing",
       "hint": "pick up where you left off",
       "messages_one": "{{count}} message",
       "messages_other": "{{count}} messages",
@@ -2092,7 +2093,24 @@
     "talk": {
       "hold": "Hold to talk",
       "recording": "Listening… release to send",
-      "hearing": "Hearing what you said…"
+      "hearing": "Hearing what you said…",
+      "pushToTalk": "Push to talk",
+      "pushToTalkOn": "Push to talk is on: the character hears you only while you hold the button. Click to turn it off.",
+      "pushToTalkOff": "Push to talk is off: the character hears you all the time. Click so it hears you only while you hold a button.",
+      "holdOrTap": "Hold to talk, or tap to start and stop",
+      "latched": "Listening… tap to stop",
+      "live": "Listening",
+      "pausing": "Pausing…",
+      "paused": "Paused",
+      "resuming": "Resuming…",
+      "pauseAction": "Pause the conversation",
+      "pausingAction": "Pausing the conversation",
+      "resumeAction": "Resume the conversation",
+      "resumingAction": "Resuming the conversation"
+    },
+    "picture": {
+      "enlarge": "Enlarge the picture",
+      "scene": "Scene picture"
     },
     "pipeline": {
       "copyLayout": "Copy layout",
@@ -2128,7 +2146,34 @@
       "tabGuardrail": "Guardrail",
       "pickBlock": "Click a block or a wire in the pipeline to read what it did.",
       "noProblems": "No problems so far.",
-      "settingEmpty": "The game leaves this empty."
+      "settingEmpty": "The game leaves this empty.",
+      "newLines": "New",
+      "loading": "loading…",
+      "wireNoDetail": "No detail for this wire.",
+      "wireEmpty": "Nothing has crossed this wire yet.",
+      "wireFailed": "Could not read this wire: {{error}}",
+      "carries": "carries",
+      "lastCarried": "last carried",
+      "blockNoDetail": "No detail for {{name}}.",
+      "blockFailed": "Could not read {{name}}: {{error}}",
+      "type": "type",
+      "role": "role",
+      "state": "state",
+      "model": "model",
+      "context": "context",
+      "spent": "spent",
+      "lastOutputs": "last outputs",
+      "lastInputs": "last inputs",
+      "newestFirst": "{{title}} — newest first",
+      "endOfUtterance": "(end of utterance)",
+      "transcript": "conversation",
+      "nothingSpent": "Nothing spent yet.",
+      "total": "total",
+      "totalPartly": "total (partly unpriced)",
+      "fill": "{{share}}% · {{tokens}} of {{window}} tokens",
+      "tokens": "{{n}} tokens",
+      "audioTokens": "{{n}} audio tokens",
+      "images": "{{n}} images"
     },
     "director": {
       "now": "director now",

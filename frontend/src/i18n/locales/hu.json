@@ -620,6 +620,7 @@
         "statusFields": "Játékértékek",
         "statusFieldsHint": "Mit kövessen a játék? Például élet, pontok vagy lőszer. A játék megjegyzi és frissíti ezeket az értékeket játék közben.",
         "theme": "Téma",
+        "themeAuto": "Automatikus (a játékhoz illő)",
         "themeDefault": "Alapértelmezett megjelenés",
         "themeHint": "A játék megjelenése.",
         "voiceStyle": "Hangstílus",
@@ -1869,7 +1870,7 @@
       "hint": "folytasd onnan, ahol abbahagytad",
       "messages_one": "{{count}} üzenet",
       "messages_other": "{{count}} üzenet",
-      "title": "Játék folytatása"
+      "title": "Játssz tovább"
     },
     "fresh": {
       "empty": "Még nincsenek új játékok.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Ismeretlen"
     },
     "insights": {
+      "audioTokens": "{{n}} audiotoken",
+      "blockFailed": "{{name}} nem olvasható: {{error}}",
+      "blockNoDetail": "Nincs részlet ehhez: {{name}}.",
+      "carries": "továbbít",
       "close": "Bezárás",
       "collapse": "Összecsukás",
+      "context": "kontextus",
       "empty": "Eddig még semmi sem futott le.",
+      "endOfUtterance": "(a megszólalás vége)",
       "expand": "Kibontás",
       "feed": "Előzmények",
+      "fill": "{{share}}% · {{tokens}} / {{window}} token",
       "hide": "Betekintések elrejtése",
+      "images": "{{n}} kép",
       "label": "Betekintések",
+      "lastCarried": "legutóbb továbbított",
+      "lastInputs": "legutóbbi bemenetek",
+      "lastOutputs": "legutóbbi kimenetek",
+      "loading": "betöltés…",
+      "model": "modell",
+      "newLines": "Új",
+      "newestFirst": "{{title}} – a legújabb elöl",
       "noProblems": "Eddig nincs probléma.",
+      "nothingSpent": "Még semmi sincs elköltve.",
       "pickBlock": "Kattints egy blokkra vagy kapcsolatra a folyamatban, hogy lásd, mit csinált.",
+      "role": "szerep",
       "settingEmpty": "A játék üresen hagyja ezt.",
       "show": "Betekintések megjelenítése",
+      "spent": "elköltve",
+      "state": "állapot",
       "tabGuardrail": "Védőkorlát",
       "tabProblems": "Problémák",
       "tabSelected": "Kiválasztva",
-      "tabUsage": "Használat"
+      "tabUsage": "Használat",
+      "tokens": "{{n}} token",
+      "total": "összesen",
+      "totalPartly": "összesen (részben ár nélkül)",
+      "transcript": "beszélgetés",
+      "type": "típus",
+      "wireEmpty": "Ezen a kapcsolaton még semmi sem haladt át.",
+      "wireFailed": "A kapcsolat nem olvasható: {{error}}",
+      "wireNoDetail": "Ehhez a kapcsolathoz nincs részlet."
     },
     "launch": {
       "chooseMode": "Hogyan szeretnél játszani?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Ezt a játékot az MI-szolgáltató leállította: a beszélgetés olyan irányba ment, amelyet a biztonsági szabályai nem engedélyeznek. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz.",
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
+    },
+    "picture": {
+      "enlarge": "Kép nagyítása",
+      "scene": "A jelenet képe"
     },
     "pipeline": {
       "compact": "Szál tömörítése",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Hallgatom, amit mondasz…",
       "hold": "A beszédhez tartsd lenyomva",
-      "recording": "Hallgatom… a küldéshez engedd el"
+      "holdOrTap": "Tartsd lenyomva a beszédhez, vagy koppints az indításhoz és leállításhoz",
+      "latched": "Hallgatom… koppints a leállításhoz",
+      "live": "Figyel",
+      "pauseAction": "Beszélgetés szüneteltetése",
+      "paused": "Szünet",
+      "pausing": "Szüneteltetés…",
+      "pausingAction": "A beszélgetés szünetel",
+      "pushToTalk": "Nyomd és beszélj",
+      "pushToTalkOff": "A „Nyomd és beszélj” ki van kapcsolva: a szereplő folyamatosan hall. Kattints, hogy csak akkor halljon, amíg lenyomva tartasz egy gombot.",
+      "pushToTalkOn": "A „Nyomd és beszélj” be van kapcsolva: a szereplő csak akkor hall, amíg lenyomva tartod a gombot. Kattints a kikapcsoláshoz.",
+      "recording": "Hallgatom… a küldéshez engedd el",
+      "resumeAction": "Beszélgetés folytatása",
+      "resuming": "Folytatás…",
+      "resumingAction": "A beszélgetés folytatódik"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stílus",

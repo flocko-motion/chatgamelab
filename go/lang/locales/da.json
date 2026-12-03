@@ -620,6 +620,7 @@
         "statusFields": "Spilværdier",
         "statusFieldsHint": "Hvad skal spillet holde styr på? For eksempel liv, point eller ammunition. Spillet husker disse værdier og opdaterer dem undervejs.",
         "theme": "Tema",
+        "themeAuto": "Automatisk (passer til spillet)",
         "themeDefault": "Standardudseende",
         "themeHint": "Det udseende, spillet spilles med.",
         "voiceStyle": "Stemmens stil",
@@ -1869,7 +1870,7 @@
       "hint": "fortsæt, hvor du slap",
       "messages_one": "{{count}} besked",
       "messages_other": "{{count}} beskeder",
-      "title": "Fortsæt spillet"
+      "title": "Spil videre"
     },
     "fresh": {
       "empty": "Ingen nye spil endnu.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Ukendt"
     },
     "insights": {
+      "audioTokens": "{{n}} lydtokens",
+      "blockFailed": "{{name}} kunne ikke læses: {{error}}",
+      "blockNoDetail": "Ingen detaljer for {{name}}.",
+      "carries": "bærer",
       "close": "Luk",
       "collapse": "Fold sammen",
+      "context": "kontekst",
       "empty": "Der er ikke kørt noget endnu.",
+      "endOfUtterance": "(slut på ytringen)",
       "expand": "Fold ud",
       "feed": "Historik",
+      "fill": "{{share}} % · {{tokens}} af {{window}} tokens",
       "hide": "Skjul indblik",
+      "images": "{{n}} billeder",
       "label": "Indblik",
+      "lastCarried": "sidst båret",
+      "lastInputs": "seneste input",
+      "lastOutputs": "seneste output",
+      "loading": "indlæser …",
+      "model": "model",
+      "newLines": "Nyt",
+      "newestFirst": "{{title}} – nyeste først",
       "noProblems": "Ingen problemer indtil videre.",
+      "nothingSpent": "Intet forbrugt endnu.",
       "pickBlock": "Klik på en blok eller en forbindelse i forløbet for at se, hvad den gjorde.",
+      "role": "rolle",
       "settingEmpty": "Spillet lader dette stå tomt.",
       "show": "Vis indblik",
+      "spent": "forbrugt",
+      "state": "tilstand",
       "tabGuardrail": "Beskyttelsesregel",
       "tabProblems": "Problemer",
       "tabSelected": "Valgt",
-      "tabUsage": "Forbrug"
+      "tabUsage": "Forbrug",
+      "tokens": "{{n}} tokens",
+      "total": "i alt",
+      "totalPartly": "i alt (delvist uden pris)",
+      "transcript": "samtale",
+      "type": "type",
+      "wireEmpty": "Der er endnu intet gået gennem denne forbindelse.",
+      "wireFailed": "Forbindelsen kunne ikke læses: {{error}}",
+      "wireNoDetail": "Ingen detaljer for denne forbindelse."
     },
     "launch": {
       "chooseMode": "Hvordan vil du spille?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Dette spil blev stoppet af AI-udbyderen: Samtalen bevægede sig i en retning, som udbyderens sikkerhedsregler ikke tillader. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil.",
       "unknown": "Dette spil er slut. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil."
+    },
+    "picture": {
+      "enlarge": "Forstør billedet",
+      "scene": "Scenebillede"
     },
     "pipeline": {
       "compact": "Komprimér tråd",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Hører, hvad du sagde…",
       "hold": "Hold nede for at tale",
-      "recording": "Lytter… slip for at sende"
+      "holdOrTap": "Hold nede for at tale, eller tryk for at starte og stoppe",
+      "latched": "Lytter… tryk for at stoppe",
+      "live": "Lytter",
+      "pauseAction": "Sæt samtalen på pause",
+      "paused": "Pause",
+      "pausing": "Sætter på pause…",
+      "pausingAction": "Samtalen sættes på pause",
+      "pushToTalk": "Tryk for at tale",
+      "pushToTalkOff": "Tryk for at tale er slået fra: figuren hører dig hele tiden. Klik, så den kun hører dig, mens du holder en knap nede.",
+      "pushToTalkOn": "Tryk for at tale er slået til: figuren hører dig kun, mens du holder knappen nede. Klik for at slå det fra.",
+      "recording": "Lytter… slip for at sende",
+      "resumeAction": "Fortsæt samtalen",
+      "resuming": "Fortsætter…",
+      "resumingAction": "Samtalen fortsætter"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

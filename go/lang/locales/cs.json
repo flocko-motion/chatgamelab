@@ -620,6 +620,7 @@
         "statusFields": "Hodnoty hry",
         "statusFieldsHint": "Co má hra sledovat? Například zdraví, body nebo munici. Hra si tyto hodnoty pamatuje a během hraní je aktualizuje.",
         "theme": "Vzhled",
+        "themeAuto": "Automaticky (podle hry)",
         "themeDefault": "Výchozí vzhled",
         "themeHint": "Vzhled, ve kterém se hra hraje.",
         "voiceStyle": "Styl hlasu",
@@ -1869,7 +1870,7 @@
       "hint": "pokračujte tam, kde jste skončili",
       "messages_one": "{{count}} zpráva",
       "messages_other": "{{count}} zpráv",
-      "title": "Pokračovat ve hře"
+      "title": "Hrát dál"
     },
     "fresh": {
       "empty": "Zatím žádné nové hry.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Neznámý zdroj"
     },
     "insights": {
+      "audioTokens": "{{n}} zvukových tokenů",
+      "blockFailed": "{{name}} se nepodařilo přečíst: {{error}}",
+      "blockNoDetail": "K {{name}} nejsou žádné podrobnosti.",
+      "carries": "přenáší",
       "close": "Zavřít",
       "collapse": "Sbalit",
+      "context": "kontext",
       "empty": "Zatím nic neproběhlo.",
+      "endOfUtterance": "(konec promluvy)",
       "expand": "Rozbalit",
       "feed": "Historie",
+      "fill": "{{share}} % · {{tokens}} z {{window}} tokenů",
       "hide": "Skrýt přehled",
+      "images": "{{n}} obrázků",
       "label": "Přehled",
+      "lastCarried": "naposledy přeneseno",
+      "lastInputs": "poslední vstupy",
+      "lastOutputs": "poslední výstupy",
+      "loading": "načítání…",
+      "model": "model",
+      "newLines": "Nové",
+      "newestFirst": "{{title}} – nejnovější nahoře",
       "noProblems": "Zatím žádné problémy.",
+      "nothingSpent": "Zatím nic nespotřebováno.",
       "pickBlock": "Kliknutím na blok nebo spojení v procesu si přečteš, co udělalo.",
+      "role": "role",
       "settingEmpty": "Hra toto pole ponechává prázdné.",
       "show": "Zobrazit přehled",
+      "spent": "spotřebováno",
+      "state": "stav",
       "tabGuardrail": "Ochranné pravidlo",
       "tabProblems": "Problémy",
       "tabSelected": "Vybrané",
-      "tabUsage": "Využití"
+      "tabUsage": "Využití",
+      "tokens": "{{n}} tokenů",
+      "total": "celkem",
+      "totalPartly": "celkem (částečně bez ceny)",
+      "transcript": "konverzace",
+      "type": "typ",
+      "wireEmpty": "Tímto spojením zatím nic neprošlo.",
+      "wireFailed": "Spojení se nepodařilo přečíst: {{error}}",
+      "wireNoDetail": "K tomuto spojení nejsou žádné podrobnosti."
     },
     "launch": {
       "chooseMode": "Jak chceš hrát?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Tuto hru ukončil poskytovatel AI: konverzace se vydala směrem, který jeho bezpečnostní pravidla nepovolují. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru.",
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
+    },
+    "picture": {
+      "enlarge": "Zvětšit obrázek",
+      "scene": "Obrázek scény"
     },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Slyším, co říkáte…",
       "hold": "Podržením tlačítka mluvte",
-      "recording": "Poslouchám… uvolněním odešlete"
+      "holdOrTap": "Podržením mluvte, nebo klepnutím spusťte a zastavte",
+      "latched": "Poslouchám… klepnutím zastavíte",
+      "live": "Poslouchá",
+      "pauseAction": "Pozastavit rozhovor",
+      "paused": "Pozastaveno",
+      "pausing": "Pozastavuje se…",
+      "pausingAction": "Rozhovor se pozastavuje",
+      "pushToTalk": "Mluvení tlačítkem",
+      "pushToTalkOff": "Mluvení tlačítkem je vypnuté: postava vás slyší pořád. Klikněte, aby vás slyšela, jen když držíte tlačítko.",
+      "pushToTalkOn": "Mluvení tlačítkem je zapnuté: postava vás slyší, jen když držíte tlačítko. Kliknutím ho vypnete.",
+      "recording": "Poslouchám… uvolněním odešlete",
+      "resumeAction": "Pokračovat v rozhovoru",
+      "resuming": "Pokračuje se…",
+      "resumingAction": "V rozhovoru se pokračuje"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

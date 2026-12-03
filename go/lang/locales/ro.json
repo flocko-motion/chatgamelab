@@ -620,6 +620,7 @@
         "statusFields": "Valorile jocului",
         "statusFieldsHint": "Ce ar trebui să urmărească jocul? De exemplu viață, puncte sau muniție. Jocul își amintește aceste valori și le actualizează în timpul jocului.",
         "theme": "Temă",
+        "themeAuto": "Automat (potrivit jocului)",
         "themeDefault": "Aspect implicit",
         "themeHint": "Aspectul în care se joacă jocul.",
         "voiceStyle": "Stilul vocii",
@@ -1869,7 +1870,7 @@
       "hint": "reia de unde ai rămas",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaje",
-      "title": "Continuă jocul"
+      "title": "Joacă mai departe"
     },
     "fresh": {
       "empty": "Nu există încă jocuri noi.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Necunoscut"
     },
     "insights": {
+      "audioTokens": "{{n}} tokeni audio",
+      "blockFailed": "{{name}} nu a putut fi citit: {{error}}",
+      "blockNoDetail": "Nu există detalii pentru {{name}}.",
+      "carries": "transportă",
       "close": "Închide",
       "collapse": "Restrânge",
+      "context": "context",
       "empty": "Încă nu s-a executat nimic.",
+      "endOfUtterance": "(sfârșitul replicii)",
       "expand": "Extinde",
       "feed": "Istoric",
+      "fill": "{{share}}% · {{tokens}} din {{window}} tokeni",
       "hide": "Ascunde informațiile",
+      "images": "{{n}} imagini",
       "label": "Informații",
+      "lastCarried": "ultimul transportat",
+      "lastInputs": "ultimele intrări",
+      "lastOutputs": "ultimele ieșiri",
+      "loading": "se încarcă…",
+      "model": "model",
+      "newLines": "Nou",
+      "newestFirst": "{{title}} – cele mai noi primele",
       "noProblems": "Nicio problemă până acum.",
+      "nothingSpent": "Încă nu s-a consumat nimic.",
       "pickBlock": "Fă clic pe un bloc sau pe o conexiune din flux pentru a vedea ce a făcut.",
+      "role": "rol",
       "settingEmpty": "Jocul lasă acest câmp gol.",
       "show": "Afișează informațiile",
+      "spent": "consumat",
+      "state": "stare",
       "tabGuardrail": "Regulă de protecție",
       "tabProblems": "Probleme",
       "tabSelected": "Selectat",
-      "tabUsage": "Utilizare"
+      "tabUsage": "Utilizare",
+      "tokens": "{{n}} tokeni",
+      "total": "total",
+      "totalPartly": "total (parțial fără preț)",
+      "transcript": "conversație",
+      "type": "tip",
+      "wireEmpty": "Încă nu a trecut nimic prin această conexiune.",
+      "wireFailed": "Conexiunea nu a putut fi citită: {{error}}",
+      "wireNoDetail": "Nu există detalii pentru această conexiune."
     },
     "launch": {
       "chooseMode": "Cum vrei să joci?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Acest joc a fost oprit de furnizorul AI: conversația a ajuns într-o direcție pe care regulile sale de siguranță nu o permit. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești.",
       "unknown": "Acest joc s-a încheiat. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești."
+    },
+    "picture": {
+      "enlarge": "Mărește imaginea",
+      "scene": "Imaginea scenei"
     },
     "pipeline": {
       "compact": "Compactează firul",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Îți ascult cuvintele…",
       "hold": "Ține apăsat pentru a vorbi",
-      "recording": "Ascult… eliberează pentru a trimite"
+      "holdOrTap": "Ține apăsat pentru a vorbi sau atinge pentru a porni și a opri",
+      "latched": "Ascult… atinge pentru a opri",
+      "live": "Ascultă",
+      "pauseAction": "Întrerupe conversația",
+      "paused": "Pauză",
+      "pausing": "Se întrerupe…",
+      "pausingAction": "Conversația se întrerupe",
+      "pushToTalk": "Apasă ca să vorbești",
+      "pushToTalkOff": "Apasă ca să vorbești este dezactivat: personajul te aude tot timpul. Dă clic ca să te audă doar cât ții un buton apăsat.",
+      "pushToTalkOn": "Apasă ca să vorbești este activat: personajul te aude doar cât ții butonul apăsat. Dă clic pentru a-l dezactiva.",
+      "recording": "Ascult… eliberează pentru a trimite",
+      "resumeAction": "Reia conversația",
+      "resuming": "Se reia…",
+      "resumingAction": "Conversația se reia"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

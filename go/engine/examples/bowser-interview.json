@@ -1,6 +1,7 @@
 {
   "spec": {
     "genre": "npc",
+    "mode": "live",
     "id": "bowser-interview",
     "title": "Bowser Explains Himself",
     "voices": { "character": "male" },

@@ -620,6 +620,7 @@
         "statusFields": "Spui-Werte",
         "statusFieldsHint": "Was soi des Spui im Blick behaltn? Z. B. Gsundheit, Punkte oder Munition. Des Spui merkt si de Werte und aktualisiert's während dem Spuin.",
         "theme": "Aussegn",
+        "themeAuto": "Automatisch (passt zum Spui)",
         "themeDefault": "Standard-Aussegn",
         "themeHint": "Des Aussegn, in dem ma des Spui spuit.",
         "voiceStyle": "Stimm",
@@ -1869,7 +1870,7 @@
       "hint": "mach dort weiter, wo du aufgehört hast",
       "messages_one": "{{count}} Nachricht",
       "messages_other": "{{count}} Nachrichten",
-      "title": "Spui weiterspuin"
+      "title": "Weiterspuin"
     },
     "fresh": {
       "empty": "No koa neie Spiele.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Unbekannt"
     },
     "insights": {
+      "audioTokens": "{{n}} Audio-Tokens",
+      "blockFailed": "{{name}} hod si ned lesn lassn: {{error}}",
+      "blockNoDetail": "Zu {{name}} gibt's koane Details.",
+      "carries": "trogt",
       "close": "Zua",
       "collapse": "Einklappen",
+      "context": "Kontext",
       "empty": "Bis jetzt is no nix glaufen.",
+      "endOfUtterance": "(Ende vom Gsagtn)",
       "expand": "Aufklappen",
       "feed": "Verlauf",
+      "fill": "{{share}} % · {{tokens}} vo {{window}} Tokens",
       "hide": "Einblicke ausblenden",
+      "images": "{{n}} Buidl",
       "label": "Einblicke",
+      "lastCarried": "zletzt trogn",
+      "lastInputs": "letzte Eingabn",
+      "lastOutputs": "letzte Ausgabn",
+      "loading": "lådt …",
+      "model": "Modell",
+      "newLines": "Nei",
+      "newestFirst": "{{title}} – de neiestn zerst",
       "noProblems": "Bis jetzt koa Probleme.",
+      "nothingSpent": "No nix vabraucht.",
       "pickBlock": "Klick im Ablauf auf an Baustein oder a Verbindung, damitst siehst, wos dort passiert is.",
+      "role": "Roin",
       "settingEmpty": "Des Spui lasst des leer.",
       "show": "Einblicke o'zeigen",
+      "spent": "vabraucht",
+      "state": "Zuastand",
       "tabGuardrail": "Jugendschutz",
       "tabProblems": "Probleme",
       "tabSelected": "Ausgwählt",
-      "tabUsage": "Verbrauch"
+      "tabUsage": "Verbrauch",
+      "tokens": "{{n}} Tokens",
+      "total": "insgsamt",
+      "totalPartly": "insgsamt (teils ohne Preis)",
+      "transcript": "Gspräch",
+      "type": "Typ",
+      "wireEmpty": "Über de Verbindung is no nix glaffa.",
+      "wireFailed": "De Verbindung hod si ned lesn lassn: {{error}}",
+      "wireNoDetail": "Zu dera Verbindung gibt's koane Details."
     },
     "launch": {
       "chooseMode": "Wie möchtest spielen?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Des Spui is vom KI-Anbieter beendet worn: Des Gespräch is in a Richtung ganga, de seine Sicherheitsregeln ned erlauben. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen.",
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
+    },
+    "picture": {
+      "enlarge": "Buidl vagrößern",
+      "scene": "Szenenbuidl"
     },
     "pipeline": {
       "compact": "Thread komprimieren",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "I hör, wos'd sogst…",
       "hold": "Zum Redn gedrückt hoitn",
-      "recording": "I los zua… zum Schicka loslossn"
+      "holdOrTap": "Zum Redn hoitn oder zum Ofanga und Aufhern antippn",
+      "latched": "I los zua… zum Aufhern antippn",
+      "live": "Lost zua",
+      "pauseAction": "Gspräch pausiern",
+      "paused": "Pausn",
+      "pausing": "Pausiert …",
+      "pausingAction": "Gspräch werd pausiert",
+      "pushToTalk": "Sprechtastn",
+      "pushToTalkOff": "Sprechtastn is aus: De Figur hert di de ganze Zeit. Klick, damit s' di grod hert, solang du an Knopf hoitst.",
+      "pushToTalkOn": "Sprechtastn is o: De Figur hert di grod, solang du an Knopf hoitst. Klick zum Ausschoitn.",
+      "recording": "I los zua… zum Schicka loslossn",
+      "resumeAction": "Gspräch weidamacha",
+      "resuming": "Geht weida …",
+      "resumingAction": "Gspräch geht weida"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "Stil",

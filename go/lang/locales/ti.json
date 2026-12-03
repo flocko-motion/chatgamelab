@@ -620,6 +620,7 @@
         "statusFields": "ዋጋታት ጨዋታ",
         "statusFieldsHint": "ጨዋታ ምንታይ ዋጋታት ክዕብል? ለ.ዝ.: ጤና፣ ነጥብታት፣ ኣሙንስን። ጨዋታ እዛ ዋጋታት ይኽትትላ።",
         "theme": "ገጽታ",
+        "themeAuto": "ብኣውቶማቲክ (ምስ ጸወታ ዝሰማማዕ)",
         "themeDefault": "ነባሪ መልክዕ",
         "themeHint": "ጸወታኡ ዝጻወተሉ መልክዕ።",
         "voiceStyle": "ቅዲ ድምጺ",
@@ -1869,7 +1870,7 @@
       "hint": "ካብቲ ዝተወዳእካሉ ቀጽል",
       "messages_one": "{{count}} መልእኽቲ",
       "messages_other": "{{count}} መልእኽቲታት",
-      "title": "ጸወታ ቀጽል"
+      "title": "ምጽዋት ቀጽል"
     },
     "fresh": {
       "empty": "ገና ሓደሽቲ ጸወታታት የለዉን።",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "ዘይተፈልጠ"
     },
     "insights": {
+      "audioTokens": "{{n}} ናይ ድምጺ ቶከናት",
+      "blockFailed": "{{name}} ክንበብ ኣይከኣለን፦ {{error}}",
+      "blockNoDetail": "ን{{name}} ዝኸውን ዝርዝር የለን።",
+      "carries": "ይሽከም",
       "close": "ዕጸው",
       "collapse": "ኣጠቓልል",
+      "context": "ኣውድ",
       "empty": "ክሳብ ሕጂ ሓደ ነገር እውን ኣይተካየደን።",
+      "endOfUtterance": "(መወዳእታ ዘረባ)",
       "expand": "ዘርግሕ",
       "feed": "ታሪኽ",
+      "fill": "{{share}}% · {{tokens}} ካብ {{window}} ቶከናት",
       "hide": "ሓበሬታታት ሓብእ",
+      "images": "{{n}} ስእልታት",
       "label": "ሓበሬታታት",
+      "lastCarried": "ናይ መወዳእታ ዝተሸከሞ",
+      "lastInputs": "ናይ መወዳእታ እታዊታት",
+      "lastOutputs": "ናይ መወዳእታ ውጽኢታት",
+      "loading": "ይጽዓን ኣሎ…",
+      "model": "ሞዴል",
+      "newLines": "ሓድሽ",
+      "newestFirst": "{{title}} — ሓደስቲ ቅድም",
       "noProblems": "ክሳብ ሕጂ ጸገማት የለን።",
+      "nothingSpent": "ክሳብ ሕጂ ዝተሰርሐ የለን።",
       "pickBlock": "ኣብ መስመር ስራሕ ብሎክ ወይ ሽቦ ጠውቕ፣ እንታይ ከም ዝገበረ ንምንባብ።",
+      "role": "ተራ",
       "settingEmpty": "እቲ ጸወታ ነዚ ባዶ ይገድፎ።",
       "show": "ሓበሬታታት ኣርኢ",
+      "spent": "ዝተሰርሐ",
+      "state": "ኩነታት",
       "tabGuardrail": "ሕጊ ሓለዋ",
       "tabProblems": "ጸገማት",
       "tabSelected": "ዝተመርጸ",
-      "tabUsage": "ኣጠቓቕማ"
+      "tabUsage": "ኣጠቓቕማ",
+      "tokens": "{{n}} ቶከናት",
+      "total": "ጠቕላላ",
+      "totalPartly": "ጠቕላላ (ገለ ዋጋ ዘይብሉ)",
+      "transcript": "ዝርርብ",
+      "type": "ዓይነት",
+      "wireEmpty": "ክሳብ ሕጂ ብዚ ሽቦ ዝሓለፈ ነገር የለን።",
+      "wireFailed": "እዚ ሽቦ ክንበብ ኣይከኣለን፦ {{error}}",
+      "wireNoDetail": "ነዚ ሽቦ ዝኸውን ዝርዝር የለን።"
     },
     "launch": {
       "chooseMode": "ከመይ ኢልካ ክትጻወት ትደሊ?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "እዚ ጸወታ ብኣቕራቢ AI ተዓጽዩ: እቲ ዕላል ናብ ሕግታት ድሕነት ዘይፈቕዶ ኣንፈት ከይዱ። ኩሉ ዝተባህለ ክትንብብን መዓስ እውን ሓድሽ ጸወታ ክትጅምርን ትኽእል።",
       "unknown": "እዚ ጸወታ ተወዲኡ። ኩሉ ዝተባህለ ክትንብብን መዓስ እውን ሓድሽ ጸወታ ክትጅምርን ትኽእል።"
+    },
+    "picture": {
+      "enlarge": "ስእሊ ኣግፍሕ",
+      "scene": "ስእሊ ትርኢት"
     },
     "pipeline": {
       "compact": "ክር ኣጽብብ",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "ዝበልካዮ እሰምዕ ኣለኹ…",
       "hold": "ንምዝራብ ጸቒጥካ ሓዝ",
-      "recording": "እሰምዕ ኣለኹ… ንምልኣኽ ልቐቕ"
+      "holdOrTap": "ንምዝራብ ጸቒጥካ ሓዝ፡ ወይ ንምጅማርን ንምቁራጽን ተንክፍ",
+      "latched": "እሰምዕ ኣለኹ… ንምቁራጽ ተንክፍ",
+      "live": "ይሰምዕ ኣሎ",
+      "pauseAction": "ዝርርብ ደው ኣብል",
+      "paused": "ደው ኢሉ",
+      "pausing": "ደው ይብል ኣሎ…",
+      "pausingAction": "ዝርርብ ደው ይብል ኣሎ",
+      "pushToTalk": "ንምዝራብ ጸቕጥ",
+      "pushToTalkOff": "ንምዝራብ ጸቕጥ ጠፊኡ ኣሎ፡ እቲ ገጸ-ባህሪ ኩሉ ግዜ ይሰምዓካ። መጠወቒ ጸቒጥካ ክሳብ ዝሓዝካ ጥራይ ምእንቲ ክሰምዓካ ጠውቕ።",
+      "pushToTalkOn": "ንምዝራብ ጸቕጥ ተወሊዑ ኣሎ፡ እቲ ገጸ-ባህሪ ነቲ መጠወቒ ጸቒጥካ ክሳብ ዝሓዝካዮ ጥራይ እዩ ዝሰምዓካ። ንምጥፋእ ጠውቕ።",
+      "recording": "እሰምዕ ኣለኹ… ንምልኣኽ ልቐቕ",
+      "resumeAction": "ዝርርብ ቀጽል",
+      "resuming": "ይቕጽል ኣሎ…",
+      "resumingAction": "ዝርርብ ይቕጽል ኣሎ"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "ቅዲ",

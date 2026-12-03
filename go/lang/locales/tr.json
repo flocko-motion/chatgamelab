@@ -620,6 +620,7 @@
         "statusFields": "Oyun değerleri",
         "statusFieldsHint": "Oyun hangi değerleri takip etmeli? Örneğin can, puan veya cephane. Oyun bu değerleri hatırlar ve oynarken günceller.",
         "theme": "Tema",
+        "themeAuto": "Otomatik (oyuna uygun)",
         "themeDefault": "Varsayılan görünüm",
         "themeHint": "Oyunun oynandığı görünüm.",
         "voiceStyle": "Ses tarzı",
@@ -1869,7 +1870,7 @@
       "hint": "kaldığın yerden devam et",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaj",
-      "title": "Oyuna devam et"
+      "title": "Oynamaya devam et"
     },
     "fresh": {
       "empty": "Henüz yeni oyun yok.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Bilinmiyor"
     },
     "insights": {
+      "audioTokens": "{{n}} ses tokenı",
+      "blockFailed": "{{name}} okunamadı: {{error}}",
+      "blockNoDetail": "{{name}} için ayrıntı yok.",
+      "carries": "taşıdığı",
       "close": "Kapat",
       "collapse": "Daralt",
+      "context": "bağlam",
       "empty": "Henüz hiçbir şey çalıştırılmadı.",
+      "endOfUtterance": "(ifadenin sonu)",
       "expand": "Genişlet",
       "feed": "Geçmiş",
+      "fill": "%{{share}} · {{tokens}} / {{window}} token",
       "hide": "İçgörüleri gizle",
+      "images": "{{n}} görsel",
       "label": "İçgörüler",
+      "lastCarried": "en son taşınan",
+      "lastInputs": "son girdiler",
+      "lastOutputs": "son çıktılar",
+      "loading": "yükleniyor…",
+      "model": "model",
+      "newLines": "Yeni",
+      "newestFirst": "{{title}} — en yeni önce",
       "noProblems": "Şimdiye kadar sorun yok.",
+      "nothingSpent": "Henüz hiçbir şey harcanmadı.",
       "pickBlock": "Ne yaptığını görmek için işlem akışında bir bloğa veya bağlantıya tıkla.",
+      "role": "rol",
       "settingEmpty": "Oyun bunu boş bırakıyor.",
       "show": "İçgörüleri göster",
+      "spent": "harcanan",
+      "state": "durum",
       "tabGuardrail": "Koruma kuralı",
       "tabProblems": "Sorunlar",
       "tabSelected": "Seçili",
-      "tabUsage": "Kullanım"
+      "tabUsage": "Kullanım",
+      "tokens": "{{n}} token",
+      "total": "toplam",
+      "totalPartly": "toplam (kısmen fiyatsız)",
+      "transcript": "konuşma",
+      "type": "tür",
+      "wireEmpty": "Bu bağlantıdan henüz hiçbir şey geçmedi.",
+      "wireFailed": "Bu bağlantı okunamadı: {{error}}",
+      "wireNoDetail": "Bu bağlantı için ayrıntı yok."
     },
     "launch": {
       "chooseMode": "Nasıl oynamak istiyorsun?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Bu oyun yapay zekâ sağlayıcısı tarafından durduruldu: Konuşma, güvenlik kurallarının izin vermediği bir yöne gitti. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin.",
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
+    },
+    "picture": {
+      "enlarge": "Resmi büyüt",
+      "scene": "Sahne resmi"
     },
     "pipeline": {
       "compact": "Konuyu sıkıştır",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Söylediklerini duyuyorum…",
       "hold": "Konuşmak için basılı tut",
-      "recording": "Dinliyorum… göndermek için bırak"
+      "holdOrTap": "Konuşmak için basılı tut ya da başlatmak ve durdurmak için dokun",
+      "latched": "Dinliyorum… durdurmak için dokun",
+      "live": "Dinliyor",
+      "pauseAction": "Konuşmayı duraklat",
+      "paused": "Duraklatıldı",
+      "pausing": "Duraklatılıyor…",
+      "pausingAction": "Konuşma duraklatılıyor",
+      "pushToTalk": "Bas konuş",
+      "pushToTalkOff": "Bas konuş kapalı: karakter seni her zaman duyar. Yalnızca bir düğmeyi basılı tuttuğunda duyması için tıkla.",
+      "pushToTalkOn": "Bas konuş açık: karakter seni yalnızca düğmeyi basılı tuttuğun sürece duyar. Kapatmak için tıkla.",
+      "recording": "Dinliyorum… göndermek için bırak",
+      "resumeAction": "Konuşmaya devam et",
+      "resuming": "Devam ediliyor…",
+      "resumingAction": "Konuşmaya devam ediliyor"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

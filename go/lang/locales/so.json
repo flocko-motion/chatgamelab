@@ -620,6 +620,7 @@
         "statusFields": "Qiimayaasha Ciyaarta",
         "statusFieldsHint": "Waa maxay qiimayaasha uu ciyaartu xafidi doono? Tusaale nolosha, dhibcaha, ama rasaasta. Ciyaartu way xasuusan doontaa qiimayaashan oo way cusbooneysiin doontaa inta lagu jiro ciyaarta.",
         "theme": "Muuqaal",
+        "themeAuto": "Si toos ah (ku habboon ciyaarta)",
         "themeDefault": "Muuqaalka caadiga ah",
         "themeHint": "Muuqaalka ciyaarta lagu ciyaarayo.",
         "voiceStyle": "Qaabka codka",
@@ -1869,7 +1870,7 @@
       "hint": "halkaad ku hakaday ka sii wad",
       "messages_one": "{{count}} farriin",
       "messages_other": "{{count}} farriimood",
-      "title": "Sii wad ciyaarta"
+      "title": "Sii wad ciyaarista"
     },
     "fresh": {
       "empty": "Weli ma jiraan ciyaaro cusub.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Lama yaqaan"
     },
     "insights": {
+      "audioTokens": "{{n}} Token cod",
+      "blockFailed": "{{name}} lama akhrin karin: {{error}}",
+      "blockNoDetail": "{{name}} faahfaahin looma hayo.",
+      "carries": "wuxuu qaadaa",
       "close": "Xir",
       "collapse": "Laab",
+      "context": "mawduuc",
       "empty": "Weli waxba ma socon.",
+      "endOfUtterance": "(dhammaadka hadalka)",
       "expand": "Ballaadhi",
       "feed": "Taariikh",
+      "fill": "{{share}}% · {{tokens}} oo ka mid ah {{window}} Token",
       "hide": "Qari aragtiyada",
+      "images": "{{n}} sawir",
       "label": "Aragtiyo",
+      "lastCarried": "wixii u dambeeyay ee uu qaaday",
+      "lastInputs": "gelintii u dambeysay",
+      "lastOutputs": "soo saaristii u dambeysay",
+      "loading": "waa la soo rarayaa…",
+      "model": "moodeel",
+      "newLines": "Cusub",
+      "newestFirst": "{{title}} — kuwa ugu cusub marka hore",
       "noProblems": "Ilaa hadda wax dhibaato ah ma jiraan.",
+      "nothingSpent": "Weli waxba lama isticmaalin.",
       "pickBlock": "Guji qayb ama xadhig ku jira hab-socodka si aad u akhrido waxa uu sameeyay.",
+      "role": "door",
       "settingEmpty": "Ciyaartu tan meel bannaan ayay ka tagtaa.",
       "show": "Muuji aragtiyada",
+      "spent": "la isticmaalay",
+      "state": "xaalad",
       "tabGuardrail": "Xeerka ilaalinta",
       "tabProblems": "Dhibaatooyin",
       "tabSelected": "La doortay",
-      "tabUsage": "Isticmaal"
+      "tabUsage": "Isticmaal",
+      "tokens": "{{n}} Token",
+      "total": "wadarta",
+      "totalPartly": "wadarta (qayb qiimo la'aan ah)",
+      "transcript": "wada sheekaysi",
+      "type": "nooc",
+      "wireEmpty": "Weli waxba kuma soo marin xadhiggan.",
+      "wireFailed": "Xadhiggan lama akhrin karin: {{error}}",
+      "wireNoDetail": "Xadhiggan faahfaahin looma hayo."
     },
     "launch": {
       "chooseMode": "Sidee ayaad doonaysaa inaad u ciyaarto?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Ciyaartan waxaa joojiyay bixiyaha AI-ga: wada hadalku wuxuu u leexday meel aan xeerarkiisa badbaadadu oggolayn. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa.",
       "unknown": "Ciyaartani way dhammaatay. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa."
+    },
+    "picture": {
+      "enlarge": "Weyn sawirka",
+      "scene": "Sawirka muuqaalka"
     },
     "pipeline": {
       "compact": "Soo koob mawduuca",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Waxaan maqlayaa waxaad sheegtay…",
       "hold": "Qabo si aad u hadasho",
-      "recording": "Waan dhagaysanayaa… sii daa si aad u dirto"
+      "holdOrTap": "Qabo si aad u hadasho, ama taabo si aad u bilowdo oo u joojiso",
+      "latched": "Waan dhagaysanayaa… taabo si aad u joojiso",
+      "live": "Wuu dhagaysanayaa",
+      "pauseAction": "Hakii wada-hadalka",
+      "paused": "La hakiyay",
+      "pausing": "Waa la hakinayaa…",
+      "pausingAction": "Wada-hadalka waa la hakinayaa",
+      "pushToTalk": "Riix si aad u hadasho",
+      "pushToTalkOff": "Riix si aad u hadasho waa dansan yahay: jilaagu wuu ku maqlayaa mar walba. Guji si uu kuu maqlo oo keliya inta aad badhan qabato.",
+      "pushToTalkOn": "Riix si aad u hadasho waa shidan yahay: jilaagu wuxuu ku maqlayaa oo keliya inta aad badhanka qabato. Guji si aad u demiso.",
+      "recording": "Waan dhagaysanayaa… sii daa si aad u dirto",
+      "resumeAction": "Sii wad wada-hadalka",
+      "resuming": "Waa la sii wadayaa…",
+      "resumingAction": "Wada-hadalka waa la sii wadayaa"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "qaab",

@@ -620,6 +620,7 @@
         "statusFields": "Gamewaarden",
         "statusFieldsHint": "Wat moet de game bijhouden? Bijvoorbeeld gezondheid, punten of munitie. De game onthoudt deze waarden en werkt ze bij tijdens het spelen.",
         "theme": "Thema",
+        "themeAuto": "Automatisch (passend bij het spel)",
         "themeDefault": "Standaarduiterlijk",
         "themeHint": "Het uiterlijk waarin het spel wordt gespeeld.",
         "voiceStyle": "Stemstijl",
@@ -1869,7 +1870,7 @@
       "hint": "ga verder waar je gebleven was",
       "messages_one": "{{count}} bericht",
       "messages_other": "{{count}} berichten",
-      "title": "Spel hervatten"
+      "title": "Verder spelen"
     },
     "fresh": {
       "empty": "Nog geen nieuwe spellen.",
@@ -2184,21 +2185,48 @@
       "sourceUnknown": "Onbekend"
     },
     "insights": {
+      "audioTokens": "{{n}} audiotokens",
+      "blockFailed": "{{name}} kon niet worden gelezen: {{error}}",
+      "blockNoDetail": "Geen details voor {{name}}.",
+      "carries": "draagt",
       "close": "Sluiten",
       "collapse": "Inklappen",
+      "context": "context",
       "empty": "Er is nog niets uitgevoerd.",
+      "endOfUtterance": "(einde van de uiting)",
       "expand": "Uitklappen",
       "feed": "Geschiedenis",
+      "fill": "{{share}}% · {{tokens}} van {{window}} tokens",
       "hide": "Inzichten verbergen",
+      "images": "{{n}} afbeeldingen",
       "label": "Inzichten",
+      "lastCarried": "laatst gedragen",
+      "lastInputs": "laatste invoer",
+      "lastOutputs": "laatste uitvoer",
+      "loading": "laden…",
+      "model": "model",
+      "newLines": "Nieuw",
+      "newestFirst": "{{title}} – nieuwste eerst",
       "noProblems": "Tot nu toe geen problemen.",
+      "nothingSpent": "Nog niets verbruikt.",
       "pickBlock": "Klik op een blok of verbinding in de pijplijn om te lezen wat het heeft gedaan.",
+      "role": "rol",
       "settingEmpty": "Het spel laat dit leeg.",
       "show": "Inzichten tonen",
+      "spent": "verbruikt",
+      "state": "toestand",
       "tabGuardrail": "Beschermingsregel",
       "tabProblems": "Problemen",
       "tabSelected": "Geselecteerd",
-      "tabUsage": "Gebruik"
+      "tabUsage": "Gebruik",
+      "tokens": "{{n}} tokens",
+      "total": "totaal",
+      "totalPartly": "totaal (deels zonder prijs)",
+      "transcript": "gesprek",
+      "type": "type",
+      "wireEmpty": "Er is nog niets over deze verbinding gegaan.",
+      "wireFailed": "Deze verbinding kon niet worden gelezen: {{error}}",
+      "wireNoDetail": "Geen details voor deze verbinding."
     },
     "launch": {
       "chooseMode": "Hoe wil je spelen?",
@@ -2210,6 +2238,10 @@
     "over": {
       "contentPolicy": "Dit spel is gestopt door de AI-aanbieder: het gesprek ging een richting uit die volgens de veiligheidsregels niet is toegestaan. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten.",
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
+    },
+    "picture": {
+      "enlarge": "Afbeelding vergroten",
+      "scene": "Afbeelding van de scène"
     },
     "pipeline": {
       "compact": "Thread comprimeren",
@@ -2301,7 +2333,20 @@
     "talk": {
       "hearing": "Ik hoor wat je zegt…",
       "hold": "Ingedrukt houden om te praten",
-      "recording": "Luisteren… loslaten om te verzenden"
+      "holdOrTap": "Ingedrukt houden om te praten, of tikken om te starten en te stoppen",
+      "latched": "Luisteren… tik om te stoppen",
+      "live": "Luistert",
+      "pauseAction": "Gesprek pauzeren",
+      "paused": "Gepauzeerd",
+      "pausing": "Pauzeren…",
+      "pausingAction": "Gesprek wordt gepauzeerd",
+      "pushToTalk": "Drukken om te praten",
+      "pushToTalkOff": "Drukken om te praten staat uit: het personage hoort je de hele tijd. Klik zodat het je alleen hoort terwijl je een knop ingedrukt houdt.",
+      "pushToTalkOn": "Drukken om te praten staat aan: het personage hoort je alleen terwijl je de knop ingedrukt houdt. Klik om het uit te zetten.",
+      "recording": "Luisteren… loslaten om te verzenden",
+      "resumeAction": "Gesprek hervatten",
+      "resuming": "Hervatten…",
+      "resumingAction": "Gesprek wordt hervat"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stijl",

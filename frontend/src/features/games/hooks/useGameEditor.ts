@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useDeleteGame, useGame, useGameTemplate, useUpdateGame } from "@/api/hooks";
+import { useDeleteGame, useGame, useGameTemplate, usePickTheme, useUpdateGame } from "@/api/hooks";
 import { useAdmin } from "@/common/hooks/useAdmin";
 import type { CreateGameReq, GameTemplate, GameView } from "@/api/types";
-import { gameChanges, gameCreate, type GameFormFields } from "../lib/gameUpdate";
+import { AUTO_THEME, gameChanges, gameCreate, type GameFormFields } from "../lib/gameUpdate";
 import type { CreateGameFormData } from "../types";
 import { useDrawCoverOnSave } from "./useGameCover";
 
@@ -111,6 +111,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
   const failed = !!(creating ? templateQuery.error : gameQuery.error) || (!loading && !(creating ? template : game));
 
   const updateGame = useUpdateGame();
+  const pickTheme = usePickTheme();
   const drawCoverOnSave = useDrawCoverOnSave();
 
   const [values, setValues] = useState<GameFormFields>(EMPTY);
@@ -122,6 +123,23 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
   // What the author changed before the game or template arrived: it stays
   // when the form starts from them, so nothing picked early is overwritten.
   const touched = useRef<Partial<GameFormFields>>({});
+  // A save under way: further clicks on Save do nothing until it fails, or
+  // until the editor closes or turns to another game. The ref answers at
+  // once, before the button shows it is busy; a quick second click would
+  // otherwise create the game twice (duplicate_name).
+  const saveLock = useRef(false);
+  const [locked, setLocked] = useState(false);
+  const lockSave = (on: boolean) => {
+    saveLock.current = on;
+    setLocked(on);
+  };
+
+  /* eslint-disable react-hooks/set-state-in-effect -- Intentional: a closed editor or another game may save again */
+  useEffect(() => {
+    saveLock.current = false;
+    setLocked(false);
+  }, [opened, gameId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   /* eslint-disable react-hooks/set-state-in-effect -- Intentional: the form starts from the loaded game */
   useEffect(() => {
@@ -140,6 +158,8 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     } else if (creating && template) {
       templateValues.current = fromGame(template);
       start = withInitialData(templateValues.current, initialData);
+      // A new game's look is picked to fit it, unless it brings one.
+      if (!start.theme) start = { ...start, theme: AUTO_THEME };
     }
     if (start) {
       setLoaded(start);
@@ -194,15 +214,51 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     }
   };
 
+  /**
+   * The fields with the theme picked, when it is left on automatic: the one
+   * that fits the game. A pick that fails (no key, a timeout) leaves the
+   * default look; saving goes on.
+   */
+  const withTheme = async (v: GameFormFields): Promise<GameFormFields> => {
+    if (v.theme !== AUTO_THEME) return v;
+    try {
+      const { theme } = await pickTheme.mutateAsync({
+        genre: v.genre,
+        name: v.name,
+        description: v.description,
+        systemMessageScenario: v.systemMessageScenario,
+        imageStyle: v.imageStyle,
+      });
+      return { ...v, theme: theme === "default" ? "" : theme };
+    } catch {
+      return { ...v, theme: "" };
+    }
+  };
+
+  /**
+   * Saves once: a click while a save is under way (picking the theme
+   * included) does nothing.
+   */
   const save = async () => {
+    if (saveLock.current) return;
     if (!checkName()) return;
-    const edited = trimmed(values);
+    if (creating ? !templateValues.current : !game?.id || !loaded) return;
+    lockSave(true);
+    const edited = await withTheme(trimmed(values));
     if (creating) {
-      if (!templateValues.current) return;
-      drawCoverOnSave((await onCreate?.(gameCreate(templateValues.current, edited))) ?? undefined);
+      if (!templateValues.current) return lockSave(false);
+      let created: GameView | undefined;
+      try {
+        created = (await onCreate?.(gameCreate(templateValues.current, edited))) ?? undefined;
+      } catch {
+        // The mutation shows the error.
+      }
+      // Saved: the editor closes, still locked. Failed: Save works again.
+      if (!created) lockSave(false);
+      drawCoverOnSave(created);
       return;
     }
-    if (!game?.id || !loaded) return;
+    if (!game?.id || !loaded) return lockSave(false);
     const changes = gameChanges(loaded, edited);
     if (Object.keys(changes).length === 0) {
       drawCoverOnSave(game);
@@ -214,6 +270,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
       onDone();
     } catch {
       // The mutation shows the error.
+      lockSave(false);
     }
   };
 
@@ -242,7 +299,8 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     nameError,
     checkName,
     save,
-    saving: !creating && updateGame.isPending,
+    /** A save is under way (picking the theme included), or done and the editor closing. */
+    saving: locked,
     remove,
     removing: deleteGame.isPending,
   };
