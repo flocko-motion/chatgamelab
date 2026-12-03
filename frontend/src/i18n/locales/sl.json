@@ -668,7 +668,7 @@
           "keep": "Obdrži",
           "keepFile": "Obdržite datoteko in igro boste lahko pozneje znova uvozili tukaj ali na drugem strežniku ChatGameLab.",
           "label": "Izbriši igro",
-          "whatGoes": "\"{{name}}\" bo trajno izginila: njena kartica, zgodba, slike in povezave za deljenje. Igralci je ne bodo mogli več zagnati. Tega ni mogoče razveljaviti."
+          "whatGoes": "\"{{name}}\" bo trajno izginila: njen naslov, zgodba, slike in povezave za deljenje. Igralci je ne bodo mogli več zagnati. Tega ni mogoče razveljaviti."
         },
         "done": "končano",
         "doneButton": "Končano",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Kaj igralci vidijo v galeriji: naslov in kratek opis.",
-            "label": "Kartica"
+            "label": "Naslov in opis"
           },
           "look": {
             "intro": "Kako so videti slike igre in njena stran.",
@@ -741,6 +741,14 @@
             "label": "Zvok"
           },
           "story": {
+            "duo": {
+              "intro": "Kdo sta lika in kje se začne njun pogovor.",
+              "label": "Lika"
+            },
+            "encounter": {
+              "intro": "Kdo je lik in kako pozdravi igralca.",
+              "label": "Lik"
+            },
             "intro": "Kaj se zgodi v igri in kako se začne.",
             "label": "Zgodba"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Pustolovščina",
-        "discussion": "Razprava",
+        "discussion": "Debata",
         "npc": "Lik"
       },
       "importExport": {
@@ -1872,9 +1880,8 @@
       "create": "Ustvari",
       "greeting": "Živjo, {{name}}. Kaj bomo danes \u003cmark\u003eustvarili\u003c/mark\u003e?",
       "greetingNoName": "Živjo. Kaj bomo danes \u003cmark\u003eustvarili\u003c/mark\u003e?",
-      "journal": "Laboratorijski dnevnik · {{date}}",
       "promptLabel": "Opišite zamisel za igro",
-      "promptPlaceholder": "Opišite zamisel za igro … umetna inteligenca vam jo bo pomagala razviti"
+      "promptPlaceholder": "Opiši svojo idejo za igro…"
     },
     "lab": {
       "gamesCreated": "iger, ki ste jih ustvarili",

@@ -244,8 +244,12 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
 
   return {
     creating,
-    /** A new game from nothing: no copy, no import. It starts with the genre. */
-    fresh: creating && !initialData,
+    /**
+     * A new game from nothing, or from an idea typed on the dashboard: no
+     * copy, no import (those bring a name and a genre). It starts with the
+     * genre question, the idea kept for the genre picked.
+     */
+    fresh: creating && (!initialData || (initialData.name === undefined && initialData.genre === undefined)),
     game,
     template,
     loading,

@@ -23,6 +23,7 @@ import { EditorOverview } from "./EditorOverview";
 import { GenreQuestion } from "./GenreQuestion";
 import { ReviewDialog } from "./ReviewDialog";
 import { PAGE_ICON } from "./pageIcons";
+import { pageTextKey } from "../../lib/editorPages";
 import classes from "./GameEditor.module.css";
 
 export interface GameEditorProps {
@@ -180,6 +181,7 @@ function EditorWindow(
       )}
       <ReviewDialog
         note={review.note}
+        genre={editor.values.genre}
         onClose={review.dismiss}
         onGo={(page) => {
           review.dismiss();
@@ -266,8 +268,8 @@ function Body({ editor, nav, preview, adminAction, ...props }: BodyProps & { pho
     }
     return (
       <PageFrame
-        title={t(`games.editor.pages.${page}.label`)}
-        intro={t(`games.editor.pages.${page}.intro`)}
+        title={t(`${pageTextKey(page, editor.values.genre)}.label`)}
+        intro={t(`${pageTextKey(page, editor.values.genre)}.intro`)}
         icon={PAGE_ICON[page]}
         onBack={nav.back}
       >

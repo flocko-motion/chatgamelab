@@ -668,7 +668,7 @@
           "keep": "Megtartom",
           "keepFile": "Tartsd meg a fájlt, így később újra importálhatod a játékot ide vagy egy másik ChatGameLab-szerverre.",
           "label": "Játék törlése",
-          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a kártyája, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
+          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a címe, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
         },
         "done": "kész",
         "doneButton": "Kész",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ezt látják a játékosok a galériában: a címet és a rövid leírást.",
-            "label": "Kártya"
+            "label": "Cím és leírás"
           },
           "look": {
             "intro": "Így néznek ki a játék képei és az oldala.",
@@ -741,6 +741,14 @@
             "label": "Hang"
           },
           "story": {
+            "duo": {
+              "intro": "Kik a szereplők, és hol kezdődik a beszélgetésük.",
+              "label": "Szereplők"
+            },
+            "encounter": {
+              "intro": "Ki a szereplő, és hogyan köszönti a játékost.",
+              "label": "Szereplő"
+            },
             "intro": "Mi történik a játékban, és hogyan kezdődik.",
             "label": "Történet"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Kaland",
-        "discussion": "Beszélgetés",
+        "discussion": "Vita",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1872,9 +1880,8 @@
       "create": "Létrehozás",
       "greeting": "Szia, {{name}}! Mit \u003cmark\u003eépítsünk\u003c/mark\u003e ma?",
       "greetingNoName": "Szia! Mit \u003cmark\u003eépítsünk\u003c/mark\u003e ma?",
-      "journal": "Labor­napló · {{date}}",
       "promptLabel": "Írj le egy játékötletet",
-      "promptPlaceholder": "Írj le egy játékötletet… az MI segít kidolgozni"
+      "promptPlaceholder": "Írd le a játékötletedet…"
     },
     "lab": {
       "gamesCreated": "általad kitalált játék",
