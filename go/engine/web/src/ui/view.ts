@@ -39,6 +39,11 @@ export interface ViewElements {
   typed: HTMLInputElement;
   /** Push-to-talk: held while the player speaks. */
   hold: HTMLButtonElement;
+  /** Push-to-talk in a live conversation: the switch beside the pause control, and its words. */
+  ptt: HTMLButtonElement;
+  pttLabel: HTMLElement;
+  /** The big button the player holds, or taps, to be heard in a live conversation. */
+  holdLive: HTMLButtonElement;
   /** The whole input bar, which only exists once the game can take input. */
   compose: HTMLElement;
   /** The typed half of it, for genres that have somewhere to put words. */
@@ -130,6 +135,8 @@ export class View {
   #theme: GameTheme = mergeTheme(undefined);
   #stopBackground: () => void = () => {};
   #last: PlaybackEngineState | null = null;
+  /** The player's choice to be heard only while holding a button, in a live conversation. */
+  #pushToTalk = false;
   #flowchart: Flowchart;
 
   constructor(
@@ -198,6 +205,12 @@ export class View {
     show(this.elements.hold, talking);
     this.elements.hold.disabled = !talking;
 
+    // Push-to-talk in a live conversation: the big button while it is open.
+    const liveHold = blocked === null && audio === "live" && this.#pushToTalk;
+    show(this.elements.holdLive, liveHold);
+    this.elements.holdLive.disabled = !liveHold;
+    this.elements.compose.classList.toggle("push-to-talk", this.#pushToTalk && audio !== null);
+
     // The author's title, with the genre standing in until there is one.
     this.elements.title.textContent = state.topology?.title || state.topology?.name || "…";
 
@@ -233,10 +246,26 @@ export class View {
     );
   }
 
+  /** Whether the player is heard only while holding a button; the page remembers it. */
+  setPushToTalk(on: boolean): void {
+    this.#pushToTalk = on;
+    if (this.#last) this.render(this.#last);
+  }
+
+  /** Whether the big button may be pressed now. */
+  get holdsLive(): boolean {
+    return !this.elements.holdLive.disabled;
+  }
+
   /** The icon shows the state, since a player's first question is whether they are heard. */
   #renderAudio(audio: AudioState | null): void {
     show(this.elements.audio, audio !== null);
     if (!audio) return;
+
+    const ptt = this.elements.ptt;
+    ptt.setAttribute("aria-pressed", String(this.#pushToTalk));
+    this.elements.pttLabel.textContent = text("talk.pushToTalk");
+    ptt.title = text(this.#pushToTalk ? "talk.pushToTalkOn" : "talk.pushToTalkOff");
 
     this.elements.audio.dataset.state = audio;
     this.elements.audioLabel.textContent = AUDIO_LABEL[audio];

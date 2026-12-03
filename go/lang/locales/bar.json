@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "I hör, wos'd sogst…",
       "hold": "Zum Redn gedrückt hoitn",
+      "holdOrTap": "Zum Redn hoitn oder zum Ofanga und Aufhern antippn",
+      "latched": "I los zua… zum Aufhern antippn",
+      "pushToTalk": "Sprechtastn",
+      "pushToTalkOff": "Sprechtastn is aus: De Figur hert di de ganze Zeit. Klick, damit s' di grod hert, solang du an Knopf hoitst.",
+      "pushToTalkOn": "Sprechtastn is o: De Figur hert di grod, solang du an Knopf hoitst. Klick zum Ausschoitn.",
       "recording": "I los zua… zum Schicka loslossn"
     },
     "wires": {

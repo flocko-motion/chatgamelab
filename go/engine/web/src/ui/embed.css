@@ -36,7 +36,8 @@ body {
   background: var(--cgl-accent, var(--game-player-color, #475569));
 }
 [data-part="talk"],
-[data-part="hold"] {
+[data-part="hold"],
+[data-part="hold-live"] {
   border-color: var(--cgl-accent, transparent);
 }
 [data-part="player-message"] {

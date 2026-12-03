@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Waxaan maqlayaa waxaad sheegtay…",
       "hold": "Qabo si aad u hadasho",
+      "holdOrTap": "Qabo si aad u hadasho, ama taabo si aad u bilowdo oo u joojiso",
+      "latched": "Waan dhagaysanayaa… taabo si aad u joojiso",
+      "pushToTalk": "Riix si aad u hadasho",
+      "pushToTalkOff": "Riix si aad u hadasho waa dansan yahay: jilaagu wuu ku maqlayaa mar walba. Guji si uu kuu maqlo oo keliya inta aad badhan qabato.",
+      "pushToTalkOn": "Riix si aad u hadasho waa shidan yahay: jilaagu wuxuu ku maqlayaa oo keliya inta aad badhanka qabato. Guji si aad u demiso.",
       "recording": "Waan dhagaysanayaa… sii daa si aad u dirto"
     },
     "wires": {

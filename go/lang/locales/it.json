@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Sto ascoltando ciò che hai detto…",
       "hold": "Tieni premuto per parlare",
+      "holdOrTap": "Tieni premuto per parlare, oppure tocca per iniziare e fermare",
+      "latched": "In ascolto… tocca per fermare",
+      "pushToTalk": "Premi per parlare",
+      "pushToTalkOff": "Premi per parlare è disattivato: il personaggio ti sente sempre. Fai clic perché ti senta solo mentre tieni premuto un pulsante.",
+      "pushToTalkOn": "Premi per parlare è attivo: il personaggio ti sente solo mentre tieni premuto il pulsante. Fai clic per disattivarlo.",
       "recording": "In ascolto… rilascia per inviare"
     },
     "wires": {

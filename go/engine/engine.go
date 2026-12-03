@@ -861,6 +861,13 @@ func (s *Session) Inject(block, kind, text string) error {
 	return s.wiring.Inject(block, ports.InjectionKind(kind), text)
 }
 
+// SetPushToTalk says whether the player speaks by holding a button, which the
+// page decides; the director then takes their long pauses for normal. A genre
+// without a director ignores it.
+func (s *Session) SetPushToTalk(on bool) {
+	s.wiring.SetPushToTalk(on)
+}
+
 // InspectEdge reports what one wire has carried.
 func (s *Session) InspectEdge(from, to, kind string) (ports.EdgeDetail, bool) {
 	return s.wiring.Graph.InspectEdge(from, to, kind)

@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Hører, hvad du sagde…",
       "hold": "Hold nede for at tale",
+      "holdOrTap": "Hold nede for at tale, eller tryk for at starte og stoppe",
+      "latched": "Lytter… tryk for at stoppe",
+      "pushToTalk": "Tryk for at tale",
+      "pushToTalkOff": "Tryk for at tale er slået fra: figuren hører dig hele tiden. Klik, så den kun hører dig, mens du holder en knap nede.",
+      "pushToTalkOn": "Tryk for at tale er slået til: figuren hører dig kun, mens du holder knappen nede. Klik for at slå det fra.",
       "recording": "Lytter… slip for at sende"
     },
     "wires": {

@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Îți ascult cuvintele…",
       "hold": "Ține apăsat pentru a vorbi",
+      "holdOrTap": "Ține apăsat pentru a vorbi sau atinge pentru a porni și a opri",
+      "latched": "Ascult… atinge pentru a opri",
+      "pushToTalk": "Apasă ca să vorbești",
+      "pushToTalkOff": "Apasă ca să vorbești este dezactivat: personajul te aude tot timpul. Dă clic ca să te audă doar cât ții un buton apăsat.",
+      "pushToTalkOn": "Apasă ca să vorbești este activat: personajul te aude doar cât ții butonul apăsat. Dă clic pentru a-l dezactiva.",
       "recording": "Ascult… eliberează pentru a trimite"
     },
     "wires": {

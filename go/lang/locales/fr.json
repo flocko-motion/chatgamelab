@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "J'écoute ce que vous dites…",
       "hold": "Maintenez pour parler",
+      "holdOrTap": "Maintenez pour parler, ou touchez pour démarrer et arrêter",
+      "latched": "J'écoute… touchez pour arrêter",
+      "pushToTalk": "Appuyer pour parler",
+      "pushToTalkOff": "Appuyer pour parler est désactivé : le personnage vous entend en permanence. Cliquez pour qu'il ne vous entende que lorsque vous maintenez un bouton.",
+      "pushToTalkOn": "Appuyer pour parler est activé : le personnage ne vous entend que lorsque vous maintenez le bouton. Cliquez pour le désactiver.",
       "recording": "J'écoute… relâchez pour envoyer"
     },
     "wires": {

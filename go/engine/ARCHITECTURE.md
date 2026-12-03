@@ -318,6 +318,10 @@ director listens and does nothing. It fits any live pipeline.
   twice as long, until someone speaks. The observer judges from it: the
   player spoke last and nothing followed, or both are quiet, or the
   character spoke last and the player is thinking.
+  With push-to-talk, which the page reports on its socket, each notice adds
+  that the player speaks by holding a button, so their long pauses are
+  normal and need no nudge. The microphone itself is gated in the browser:
+  the connection stays open, and it sends silence while the button is up.
 - **It stands down for a gone player.** A player who has said nothing for as
   long as the live session waits before letting a silent conversation go (a
   minute by default), counted from their last words or from the opening, may

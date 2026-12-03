@@ -117,6 +117,15 @@ func (e LiveEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
 		if err != nil {
 			return nil
 		}
+		// How the player speaks is a setting, not a turn: no guard, no reply.
+		if typ == websocket.MessageText {
+			var req LiveInput
+			if json.Unmarshal(data, &req) == nil && req.PushToTalk != nil && req.Text == "" {
+				s.SetPushToTalk(*req.PushToTalk)
+				s.Note(engine.JournalClient, "push-to-talk", fmt.Sprintf("the page says push-to-talk is %t", *req.PushToTalk))
+				continue
+			}
+		}
 		if e.Guard != nil {
 			turn := typ != websocket.MessageBinary || clips
 			if turn || time.Since(lastGuard) >= guardEvery {
@@ -165,9 +174,13 @@ func wsJSON(ctx context.Context, conn *websocket.Conn, e engine.SessionEvent) er
 	return conn.Write(ctx, websocket.MessageText, b)
 }
 
-// LiveInput is a text frame on the live WebSocket: typed input.
+// LiveInput is a text frame on the live WebSocket: typed input, or how the
+// player speaks.
 type LiveInput struct {
 	Text string `json:"text"`
+	// PushToTalk, sent alone, says whether the player speaks only while
+	// holding a button; the page sends it on each connection and on a change.
+	PushToTalk *bool `json:"pushToTalk,omitempty"`
 }
 
 // How a page's socket is kept honest: a ping every PingEvery, answered within

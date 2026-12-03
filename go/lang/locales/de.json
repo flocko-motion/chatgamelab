@@ -2085,7 +2085,12 @@
     "talk": {
       "hold": "Zum Sprechen gedrückt halten",
       "recording": "Ich höre zu… zum Senden loslassen",
-      "hearing": "Deine Worte kommen an…"
+      "hearing": "Deine Worte kommen an…",
+      "pushToTalk": "Sprechtaste",
+      "pushToTalkOn": "Sprechtaste an: Die Figur hört dich nur, solange du den Knopf hältst. Klicke zum Ausschalten.",
+      "pushToTalkOff": "Sprechtaste aus: Die Figur hört dich die ganze Zeit. Klicke, damit sie dich nur hört, solange du einen Knopf hältst.",
+      "holdOrTap": "Zum Sprechen halten oder zum Starten und Beenden antippen",
+      "latched": "Ich höre zu… zum Beenden tippen"
     },
     "pipeline": {
       "copyLayout": "Layout kopieren",

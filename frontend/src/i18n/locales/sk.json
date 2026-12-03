@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Počúvam, čo hovoríš …",
       "hold": "Podrž a hovor",
+      "holdOrTap": "Podrž a hovor, alebo ťukni na spustenie a zastavenie",
+      "latched": "Počúvam … ťukni na zastavenie",
+      "pushToTalk": "Stlač a hovor",
+      "pushToTalkOff": "Stlač a hovor je vypnuté: postava ťa počuje stále. Klikni, aby ťa počula, len keď držíš tlačidlo.",
+      "pushToTalkOn": "Stlač a hovor je zapnuté: postava ťa počuje, len keď držíš tlačidlo. Klikni na vypnutie.",
       "recording": "Počúvam … pusti na odoslanie"
     },
     "wires": {

@@ -149,3 +149,135 @@ export class HoldToTalk {
     this.button.setAttribute("aria-pressed", String(recording));
   }
 }
+
+/** A press shorter than this is a tap: it latches the microphone open until the next one. */
+const TAP_MS = 250;
+
+export interface LiveTalkHandlers {
+  /** The player is to be heard now, or no longer. */
+  onHeld(held: boolean): void;
+}
+
+/**
+ * Push-to-talk in a live conversation: the connection stays open, and the
+ * player is heard only while they hold the button, or Space while not typing.
+ * A short tap latches it open, as a voice message does, until the next tap
+ * (or Escape). Pressing while the character speaks interrupts it, as speaking
+ * up always does.
+ *
+ * Nothing is recorded here; the voice gates its own microphone. This only
+ * says when, and paints the button.
+ */
+export class LiveHold {
+  /** When the press under way began; null while none is. */
+  #pressed: number | null = null;
+  #latched = false;
+  /** A press that ended a latch: its release does nothing more. */
+  #closing = false;
+
+  constructor(
+    private readonly button: HTMLButtonElement,
+    private readonly label: HTMLElement,
+    private readonly handlers: LiveTalkHandlers,
+    typing: () => boolean,
+  ) {
+    this.#paint();
+    button.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || button.disabled) return;
+      event.preventDefault();
+      // Kept on the button, so a finger that drifts while talking does not end the turn.
+      button.setPointerCapture(event.pointerId);
+      this.#down();
+    });
+    button.addEventListener("pointerup", () => this.#up());
+    button.addEventListener("pointercancel", () => this.#up());
+    button.addEventListener("contextmenu", (event) => event.preventDefault());
+    // The pointer handles it; a click from the keyboard (Enter) toggles the latch.
+    button.addEventListener("click", (event) => {
+      if (event.detail !== 0 || button.disabled) return;
+      if (this.#latched) this.#stop();
+      else this.#latch();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.code === "Escape" && this.#latched) {
+        this.#stop();
+        return;
+      }
+      if (event.code !== "Space" || event.repeat || typing() || button.disabled || !this.#visible()) return;
+      event.preventDefault();
+      this.#down();
+    });
+    document.addEventListener("keyup", (event) => {
+      if (event.code !== "Space" || (this.#pressed === null && !this.#closing)) return;
+      event.preventDefault();
+      this.#up();
+    });
+  }
+
+  /** Lets go of whatever is held, as when the conversation pauses or push-to-talk goes off. */
+  cancel(): void {
+    if (this.#pressed === null && !this.#latched) return;
+    this.#stop();
+  }
+
+  /** Says the button's words again, as after the language changed. */
+  refresh(): void {
+    this.#paint();
+  }
+
+  #visible(): boolean {
+    return this.button.style.display !== "none";
+  }
+
+  #down(): void {
+    if (this.#pressed !== null) return;
+    if (this.#latched) {
+      // The tap that ends a latch.
+      this.#closing = true;
+      this.#stop();
+      return;
+    }
+    this.#pressed = performance.now();
+    this.handlers.onHeld(true);
+    this.#paint();
+  }
+
+  #up(): void {
+    if (this.#closing) {
+      this.#closing = false;
+      return;
+    }
+    if (this.#pressed === null) return;
+    const short = performance.now() - this.#pressed < TAP_MS;
+    this.#pressed = null;
+    if (short) this.#latch();
+    else this.#stop();
+  }
+
+  #latch(): void {
+    this.#pressed = null;
+    this.#latched = true;
+    this.handlers.onHeld(true);
+    this.#paint();
+  }
+
+  #stop(): void {
+    const was = this.#pressed !== null || this.#latched;
+    this.#pressed = null;
+    this.#latched = false;
+    if (was) this.handlers.onHeld(false);
+    this.#paint();
+  }
+
+  /** The button says whether the player is heard, in its look and in words. */
+  #paint(): void {
+    const state = this.#latched ? "latched" : this.#pressed !== null ? "recording" : "idle";
+    this.button.dataset.state = state;
+    const words = text(state === "latched" ? "talk.latched" : state === "recording" ? "talk.recording" : "talk.hold");
+    this.label.textContent = words;
+    this.button.title = state === "idle" ? text("talk.holdOrTap") : words;
+    this.button.setAttribute("aria-label", state === "idle" ? text("talk.holdOrTap") : words);
+    this.button.setAttribute("aria-pressed", String(state !== "idle"));
+  }
+}

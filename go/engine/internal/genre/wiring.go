@@ -206,5 +206,13 @@ func (w *Wiring) Inject(block string, kind ports.InjectionKind, text string) err
 	return b.Inject(kind, text)
 }
 
+// SetPushToTalk tells every observer whether the player speaks by holding a
+// button; a genre without one has nobody to tell.
+func (w *Wiring) SetPushToTalk(on bool) {
+	for _, o := range w.Observers {
+		o.SetPushToTalk(on)
+	}
+}
+
 // Sinks is the event schema, read off the graph so outputs follow their edges.
 func (w *Wiring) Sinks() []ports.Sink { return w.Graph.Sinks() }

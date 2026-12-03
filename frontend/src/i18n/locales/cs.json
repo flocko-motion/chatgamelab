@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Slyším, co říkáte…",
       "hold": "Podržením tlačítka mluvte",
+      "holdOrTap": "Podržením mluvte, nebo klepnutím spusťte a zastavte",
+      "latched": "Poslouchám… klepnutím zastavíte",
+      "pushToTalk": "Mluvení tlačítkem",
+      "pushToTalkOff": "Mluvení tlačítkem je vypnuté: postava vás slyší pořád. Klikněte, aby vás slyšela, jen když držíte tlačítko.",
+      "pushToTalkOn": "Mluvení tlačítkem je zapnuté: postava vás slyší, jen když držíte tlačítko. Kliknutím ho vypnete.",
       "recording": "Poslouchám… uvolněním odešlete"
     },
     "wires": {

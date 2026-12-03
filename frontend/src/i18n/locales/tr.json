@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Söylediklerini duyuyorum…",
       "hold": "Konuşmak için basılı tut",
+      "holdOrTap": "Konuşmak için basılı tut ya da başlatmak ve durdurmak için dokun",
+      "latched": "Dinliyorum… durdurmak için dokun",
+      "pushToTalk": "Bas konuş",
+      "pushToTalkOff": "Bas konuş kapalı: karakter seni her zaman duyar. Yalnızca bir düğmeyi basılı tuttuğunda duyması için tıkla.",
+      "pushToTalkOn": "Bas konuş açık: karakter seni yalnızca düğmeyi basılı tuttuğun sürece duyar. Kapatmak için tıkla.",
       "recording": "Dinliyorum… göndermek için bırak"
     },
     "wires": {

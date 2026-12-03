@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Ik hoor wat je zegt…",
       "hold": "Ingedrukt houden om te praten",
+      "holdOrTap": "Ingedrukt houden om te praten, of tikken om te starten en te stoppen",
+      "latched": "Luisteren… tik om te stoppen",
+      "pushToTalk": "Drukken om te praten",
+      "pushToTalkOff": "Drukken om te praten staat uit: het personage hoort je de hele tijd. Klik zodat het je alleen hoort terwijl je een knop ingedrukt houdt.",
+      "pushToTalkOn": "Drukken om te praten staat aan: het personage hoort je alleen terwijl je de knop ingedrukt houdt. Klik om het uit te zetten.",
       "recording": "Luisteren… loslaten om te verzenden"
     },
     "wires": {

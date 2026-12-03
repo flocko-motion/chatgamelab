@@ -17,6 +17,8 @@ import type { Voice } from "../voice.js";
 export class WebRTCVoice implements Voice {
   #peer: RTCPeerConnection | null = null;
   #microphone: MediaStream | null = null;
+  /** Whether the microphone may send, kept for a microphone not yet open. */
+  #sending = true;
   #speaker: HTMLAudioElement | null = null;
 
   /**
@@ -55,6 +57,8 @@ export class WebRTCVoice implements Voice {
     } catch {
       throw new NoticeError(notice("errors.noMicrophone"));
     }
+    // Shut from the start where push-to-talk holds it shut, before any of it is sent.
+    this.setSending(this.#sending);
     for (const track of this.#microphone.getAudioTracks()) {
       peer.addTrack(track, this.#microphone);
     }
@@ -92,6 +96,7 @@ export class WebRTCVoice implements Voice {
   }
 
   setSending(on: boolean): void {
+    this.#sending = on;
     for (const track of this.#microphone?.getAudioTracks() ?? []) {
       track.enabled = on;
     }
@@ -129,6 +134,8 @@ export class WebRTCVoice implements Voice {
 export class DuoVoice implements Voice {
   #peers: RTCPeerConnection[] = [];
   #microphone: MediaStream | null = null;
+  /** Whether the microphone may send, kept for a microphone not yet open. */
+  #sending = true;
   #context: AudioContext | null = null;
   #speakers: HTMLAudioElement[] = [];
 
@@ -152,6 +159,8 @@ export class DuoVoice implements Voice {
     } catch {
       throw new NoticeError(notice("errors.noMicrophone"));
     }
+    // Shut from the start where push-to-talk holds it shut, before any of it is sent.
+    this.setSending(this.#sending);
     const microphone = context.createMediaStreamSource(this.#microphone);
     // What each character hears: the player, and the others once they speak.
     const ears = this.seats.map(() => context.createMediaStreamDestination());
@@ -197,6 +206,7 @@ export class DuoVoice implements Voice {
   }
 
   setSending(on: boolean): void {
+    this.#sending = on;
     for (const track of this.#microphone?.getAudioTracks() ?? []) {
       track.enabled = on;
     }
@@ -228,9 +238,27 @@ export class DuoVoice implements Voice {
   }
 }
 
-/** Two seats take a DuoVoice, one a WebRTCVoice; the topology says which. */
+/**
+ * How long the microphone stays open after the button is let go, so the last
+ * word is not cut off: speech trails the hand.
+ */
+const TAIL_MS = 300;
+
+/**
+ * Two seats take a DuoVoice, one a WebRTCVoice; the topology says which.
+ *
+ * It is also where push-to-talk gates the microphone: the connection stays
+ * open, and the microphone sends only while the button is held. The model
+ * hears silence otherwise, so a noisy room does not talk to the character,
+ * and letting go ends the player's turn as a pause would.
+ */
 export class SeatedVoice implements Voice {
   #voice: Voice | null = null;
+  /** What the engine asks for: off while a pause is under way. */
+  #sending = true;
+  #pushToTalk = false;
+  #held = false;
+  #tail: ReturnType<typeof setTimeout> | null = null;
 
   constructor(
     private readonly session: SessionRef,
@@ -241,16 +269,52 @@ export class SeatedVoice implements Voice {
     this.#voice?.close();
     const seats = this.seats() ?? [];
     this.#voice = seats.length > 1 ? new DuoVoice(this.session, seats) : new WebRTCVoice(this.session);
+    this.#apply();
     await this.#voice.connect();
   }
 
   setSending(on: boolean): void {
-    this.#voice?.setSending(on);
+    this.#sending = on;
+    this.#apply();
+  }
+
+  /** Push-to-talk on: the microphone sends only while held. Off: it sends throughout. */
+  setPushToTalk(on: boolean): void {
+    this.#pushToTalk = on;
+    this.#held = false;
+    this.#clearTail();
+    this.#apply();
+  }
+
+  /** The button is held, or let go; letting go keeps listening a moment for the last word. */
+  setHeld(held: boolean): void {
+    this.#clearTail();
+    if (held) {
+      this.#held = true;
+      this.#apply();
+      return;
+    }
+    this.#tail = setTimeout(() => {
+      this.#tail = null;
+      this.#held = false;
+      this.#apply();
+    }, TAIL_MS);
   }
 
   close(): void {
+    this.#clearTail();
+    this.#held = false;
     this.#voice?.close();
     this.#voice = null;
+  }
+
+  #apply(): void {
+    this.#voice?.setSending(this.#sending && (!this.#pushToTalk || this.#held));
+  }
+
+  #clearTail(): void {
+    if (this.#tail !== null) clearTimeout(this.#tail);
+    this.#tail = null;
   }
 }
 

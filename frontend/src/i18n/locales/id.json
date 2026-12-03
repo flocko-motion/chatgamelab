@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Mendengarkan ucapanmu…",
       "hold": "Tekan dan tahan untuk berbicara",
+      "holdOrTap": "Tahan untuk berbicara, atau ketuk untuk mulai dan berhenti",
+      "latched": "Sedang mendengarkan… ketuk untuk berhenti",
+      "pushToTalk": "Tekan untuk bicara",
+      "pushToTalkOff": "Tekan untuk bicara nonaktif: karakter mendengarmu sepanjang waktu. Klik agar ia hanya mendengarmu saat kamu menahan tombol.",
+      "pushToTalkOn": "Tekan untuk bicara aktif: karakter hanya mendengarmu saat kamu menahan tombol. Klik untuk menonaktifkan.",
       "recording": "Sedang mendengarkan… lepaskan untuk mengirim"
     },
     "wires": {

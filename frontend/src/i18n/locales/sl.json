@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Poslušam, kaj govorite …",
       "hold": "Pridrži za govorjenje",
+      "holdOrTap": "Pridržite za govorjenje ali tapnite za začetek in konec",
+      "latched": "Poslušam … tapnite za konec",
+      "pushToTalk": "Pritisni za govor",
+      "pushToTalkOff": "Pritisni za govor je izklopljeno: lik vas sliši ves čas. Kliknite, da vas bo slišal samo, dokler držite gumb.",
+      "pushToTalkOn": "Pritisni za govor je vklopljeno: lik vas sliši samo, dokler držite gumb. Kliknite za izklop.",
       "recording": "Poslušam … spusti za pošiljanje"
     },
     "wires": {

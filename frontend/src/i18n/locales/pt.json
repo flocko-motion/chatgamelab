@@ -2294,6 +2294,11 @@
     "talk": {
       "hearing": "Ouvindo o que você disse…",
       "hold": "Mantenha pressionado para falar",
+      "holdOrTap": "Mantenha pressionado para falar, ou toque para iniciar e parar",
+      "latched": "Ouvindo… toque para parar",
+      "pushToTalk": "Pressione para falar",
+      "pushToTalkOff": "Pressione para falar está desativado: o personagem ouve você o tempo todo. Clique para que ele só ouça você enquanto você mantém um botão pressionado.",
+      "pushToTalkOn": "Pressione para falar está ativado: o personagem só ouve você enquanto você mantém o botão pressionado. Clique para desativar.",
       "recording": "Ouvindo… solte para enviar"
     },
     "wires": {
