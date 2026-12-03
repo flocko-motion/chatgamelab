@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useGenres, useThemes } from "@/api/hooks";
+import { AUTO_THEME } from "../lib/gameUpdate";
 
 /**
  * The genres a new game can be, as the editor offers them: each with its
@@ -27,7 +28,10 @@ export function useGenreChoices() {
   };
 }
 
-/** The playback-engine's looks as the editor offers them; a look the game has stays offered. */
+/**
+ * The playback-engine's looks as the editor offers them, automatic first;
+ * a look the game has stays offered.
+ */
 export function useThemeOptions(current: string) {
   const { t } = useTranslation("common");
   const { data: themes } = useThemes();
@@ -36,6 +40,7 @@ export function useThemeOptions(current: string) {
     .map((theme) => theme.id ?? "")
     .filter((id) => id !== "")
     .map((id) => ({ value: id, label: label(id) }));
+  options.unshift({ value: AUTO_THEME, label: t("games.editFields.themeAuto") });
   if (current && !options.some((o) => o.value === current)) {
     options.push({ value: current, label: label(current) });
   }

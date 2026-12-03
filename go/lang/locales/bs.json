@@ -620,6 +620,7 @@
         "statusFields": "Vrijednosti igre",
         "statusFieldsHint": "Šta bi igra trebala pratiti? Na primjer zdravlje, bodove ili municiju. Igra pamti te vrijednosti i ažurira ih tokom igranja.",
         "theme": "Tema",
+        "themeAuto": "Automatski (u skladu s igrom)",
         "themeDefault": "Zadani izgled",
         "themeHint": "Izgled u kojem se igra igra.",
         "voiceStyle": "Stil glasa",
@@ -1869,7 +1870,7 @@
       "hint": "nastavite tamo gdje ste stali",
       "messages_one": "{{count}} poruka",
       "messages_other": "{{count}} poruka",
-      "title": "Nastavi igru"
+      "title": "Nastavi igrati"
     },
     "fresh": {
       "empty": "Još nema novih igara.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Ovu igru je zaustavio AI provajder: razgovor je otišao u smjeru koji njegova sigurnosna pravila ne dozvoljavaju. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš.",
       "unknown": "Ova igra je završena. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš."
+    },
+    "picture": {
+      "enlarge": "Povećaj sliku",
+      "scene": "Slika scene"
     },
     "pipeline": {
       "compact": "Sažmi nit",

@@ -620,6 +620,7 @@
         "statusFields": "Nilai gim",
         "statusFieldsHint": "Apa yang harus dilacak gim? Misalnya kesehatan, poin, atau amunisi. Gim mengingat nilai-nilai ini dan memperbaruinya saat bermain.",
         "theme": "Tema",
+        "themeAuto": "Otomatis (sesuai game)",
         "themeDefault": "Tampilan default",
         "themeHint": "Tampilan yang digunakan saat game dimainkan.",
         "voiceStyle": "Gaya suara",
@@ -1869,7 +1870,7 @@
       "hint": "lanjutkan dari bagian terakhir",
       "messages_one": "{{count}} pesan",
       "messages_other": "{{count}} pesan",
-      "title": "Lanjutkan game"
+      "title": "Lanjut bermain"
     },
     "fresh": {
       "empty": "Belum ada game baru.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Game ini dihentikan oleh penyedia AI: percakapan mengarah ke sesuatu yang tidak diizinkan oleh aturan keamanannya. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja.",
       "unknown": "Game ini telah berakhir. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja."
+    },
+    "picture": {
+      "enlarge": "Perbesar gambar",
+      "scene": "Gambar adegan"
     },
     "pipeline": {
       "compact": "Padatkan utas",

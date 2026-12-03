@@ -620,6 +620,7 @@
         "statusFields": "Gamewaarden",
         "statusFieldsHint": "Wat moet de game bijhouden? Bijvoorbeeld gezondheid, punten of munitie. De game onthoudt deze waarden en werkt ze bij tijdens het spelen.",
         "theme": "Thema",
+        "themeAuto": "Automatisch (passend bij het spel)",
         "themeDefault": "Standaarduiterlijk",
         "themeHint": "Het uiterlijk waarin het spel wordt gespeeld.",
         "voiceStyle": "Stemstijl",
@@ -1869,7 +1870,7 @@
       "hint": "ga verder waar je gebleven was",
       "messages_one": "{{count}} bericht",
       "messages_other": "{{count}} berichten",
-      "title": "Spel hervatten"
+      "title": "Verder spelen"
     },
     "fresh": {
       "empty": "Nog geen nieuwe spellen.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Dit spel is gestopt door de AI-aanbieder: het gesprek ging een richting uit die volgens de veiligheidsregels niet is toegestaan. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten.",
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
+    },
+    "picture": {
+      "enlarge": "Afbeelding vergroten",
+      "scene": "Afbeelding van de scène"
     },
     "pipeline": {
       "compact": "Thread comprimeren",

@@ -620,6 +620,7 @@
         "statusFields": "Oyun değerleri",
         "statusFieldsHint": "Oyun hangi değerleri takip etmeli? Örneğin can, puan veya cephane. Oyun bu değerleri hatırlar ve oynarken günceller.",
         "theme": "Tema",
+        "themeAuto": "Otomatik (oyuna uygun)",
         "themeDefault": "Varsayılan görünüm",
         "themeHint": "Oyunun oynandığı görünüm.",
         "voiceStyle": "Ses tarzı",
@@ -1869,7 +1870,7 @@
       "hint": "kaldığın yerden devam et",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaj",
-      "title": "Oyuna devam et"
+      "title": "Oynamaya devam et"
     },
     "fresh": {
       "empty": "Henüz yeni oyun yok.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Bu oyun yapay zekâ sağlayıcısı tarafından durduruldu: Konuşma, güvenlik kurallarının izin vermediği bir yöne gitti. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin.",
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
+    },
+    "picture": {
+      "enlarge": "Resmi büyüt",
+      "scene": "Sahne resmi"
     },
     "pipeline": {
       "compact": "Konuyu sıkıştır",

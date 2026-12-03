@@ -620,6 +620,7 @@
         "statusFields": "Spui-Werte",
         "statusFieldsHint": "Was soi des Spui im Blick behaltn? Z. B. Gsundheit, Punkte oder Munition. Des Spui merkt si de Werte und aktualisiert's während dem Spuin.",
         "theme": "Aussegn",
+        "themeAuto": "Automatisch (passt zum Spui)",
         "themeDefault": "Standard-Aussegn",
         "themeHint": "Des Aussegn, in dem ma des Spui spuit.",
         "voiceStyle": "Stimm",
@@ -1869,7 +1870,7 @@
       "hint": "mach dort weiter, wo du aufgehört hast",
       "messages_one": "{{count}} Nachricht",
       "messages_other": "{{count}} Nachrichten",
-      "title": "Spui weiterspuin"
+      "title": "Weiterspuin"
     },
     "fresh": {
       "empty": "No koa neie Spiele.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Des Spui is vom KI-Anbieter beendet worn: Des Gespräch is in a Richtung ganga, de seine Sicherheitsregeln ned erlauben. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen.",
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
+    },
+    "picture": {
+      "enlarge": "Buidl vagrößern",
+      "scene": "Szenenbuidl"
     },
     "pipeline": {
       "compact": "Thread komprimieren",

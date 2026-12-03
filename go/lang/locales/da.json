@@ -620,6 +620,7 @@
         "statusFields": "Spilværdier",
         "statusFieldsHint": "Hvad skal spillet holde styr på? For eksempel liv, point eller ammunition. Spillet husker disse værdier og opdaterer dem undervejs.",
         "theme": "Tema",
+        "themeAuto": "Automatisk (passer til spillet)",
         "themeDefault": "Standardudseende",
         "themeHint": "Det udseende, spillet spilles med.",
         "voiceStyle": "Stemmens stil",
@@ -1869,7 +1870,7 @@
       "hint": "fortsæt, hvor du slap",
       "messages_one": "{{count}} besked",
       "messages_other": "{{count}} beskeder",
-      "title": "Fortsæt spillet"
+      "title": "Spil videre"
     },
     "fresh": {
       "empty": "Ingen nye spil endnu.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Dette spil blev stoppet af AI-udbyderen: Samtalen bevægede sig i en retning, som udbyderens sikkerhedsregler ikke tillader. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil.",
       "unknown": "Dette spil er slut. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil."
+    },
+    "picture": {
+      "enlarge": "Forstør billedet",
+      "scene": "Scenebillede"
     },
     "pipeline": {
       "compact": "Komprimér tråd",

@@ -620,6 +620,7 @@
         "statusFields": "游戏数值",
         "statusFieldsHint": "需要追踪哪些数值？例如生命值、积分或弹药。游戏会在游玩时记住并更新这些数值。",
         "theme": "主题",
+        "themeAuto": "自动（匹配游戏）",
         "themeDefault": "默认外观",
         "themeHint": "游戏进行时所采用的外观。",
         "voiceStyle": "声音风格",
@@ -1869,7 +1870,7 @@
       "hint": "从上次离开的地方继续",
       "messages_one": "{{count}} 条消息",
       "messages_other": "{{count}} 条消息",
-      "title": "继续游戏"
+      "title": "继续玩"
     },
     "fresh": {
       "empty": "还没有新游戏。",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "此游戏已被 AI 服务提供商停止：对话走向了其安全规则不允许的方向。你仍然可以阅读所有已说过的内容，并随时开始新游戏。",
       "unknown": "此游戏已结束。你仍然可以阅读所有已说过的内容，并随时开始新游戏。"
+    },
+    "picture": {
+      "enlarge": "放大图片",
+      "scene": "场景图片"
     },
     "pipeline": {
       "compact": "压缩主题串",

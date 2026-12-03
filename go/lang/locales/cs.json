@@ -620,6 +620,7 @@
         "statusFields": "Hodnoty hry",
         "statusFieldsHint": "Co má hra sledovat? Například zdraví, body nebo munici. Hra si tyto hodnoty pamatuje a během hraní je aktualizuje.",
         "theme": "Vzhled",
+        "themeAuto": "Automaticky (podle hry)",
         "themeDefault": "Výchozí vzhled",
         "themeHint": "Vzhled, ve kterém se hra hraje.",
         "voiceStyle": "Styl hlasu",
@@ -1869,7 +1870,7 @@
       "hint": "pokračujte tam, kde jste skončili",
       "messages_one": "{{count}} zpráva",
       "messages_other": "{{count}} zpráv",
-      "title": "Pokračovat ve hře"
+      "title": "Hrát dál"
     },
     "fresh": {
       "empty": "Zatím žádné nové hry.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Tuto hru ukončil poskytovatel AI: konverzace se vydala směrem, který jeho bezpečnostní pravidla nepovolují. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru.",
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
+    },
+    "picture": {
+      "enlarge": "Zvětšit obrázek",
+      "scene": "Obrázek scény"
     },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",

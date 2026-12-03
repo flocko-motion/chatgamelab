@@ -604,6 +604,7 @@
         "theme": "Theme",
         "themeHint": "The look the game is played in.",
         "themeDefault": "Default look",
+        "themeAuto": "Automatic (fits the game)",
         "voiceStyle": "Voice style",
         "voiceStyleHint": "How the voice sounds: the character's, or the narrator's when the story is read aloud.",
         "voiceStylePlaceholder": "e.g., deep, slow and a little hoarse, an old man"
@@ -1880,7 +1881,7 @@
       "create": "Create"
     },
     "continue": {
-      "title": "Continue game",
+      "title": "Continue playing",
       "hint": "pick up where you left off",
       "messages_one": "{{count}} message",
       "messages_other": "{{count}} messages",
@@ -2093,6 +2094,10 @@
       "hold": "Hold to talk",
       "recording": "Listening… release to send",
       "hearing": "Hearing what you said…"
+    },
+    "picture": {
+      "enlarge": "Enlarge the picture",
+      "scene": "Scene picture"
     },
     "pipeline": {
       "copyLayout": "Copy layout",

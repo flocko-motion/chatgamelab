@@ -1991,6 +1991,20 @@ type ParticipantMeta struct {
 // ParticipantSort defines model for ParticipantSort.
 type ParticipantSort string
 
+// PickThemeReq defines model for PickThemeReq.
+type PickThemeReq struct {
+	Description           string `json:"description"`
+	Genre                 string `json:"genre"`
+	ImageStyle            string `json:"imageStyle"`
+	Name                  string `json:"name"`
+	SystemMessageScenario string `json:"systemMessageScenario"`
+}
+
+// PickThemeResp defines model for PickThemeResp.
+type PickThemeResp struct {
+	Theme string `json:"theme"`
+}
+
 // Place defines model for Place.
 type Place struct {
 	X int `json:"x"`
@@ -3089,6 +3103,9 @@ type PostApiGamesNewJSONRequestBody = CreateGameReq
 // PostApiGamesReviewJSONRequestBody defines body for PostApiGamesReview for application/json ContentType.
 type PostApiGamesReviewJSONRequestBody = ReviewGameReq
 
+// PostApiGamesThemeJSONRequestBody defines body for PostApiGamesTheme for application/json ContentType.
+type PostApiGamesThemeJSONRequestBody = PickThemeReq
+
 // PostApiGamesIdJSONRequestBody defines body for PostApiGamesId for application/json ContentType.
 type PostApiGamesIdJSONRequestBody = UpdateGameReq
 
@@ -3990,6 +4007,40 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/games/review (the `PostApiGamesReview` operationId).
 	PostApiGamesReview(ctx context.Context, body PostApiGamesReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiGamesThemeWithBody Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesThemeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiGamesTheme Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesTheme(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApiGamesId Deletes a game and answers with it as it was. Deleting
 	//
@@ -6933,6 +6984,60 @@ func (c *Client) PostApiGamesReviewWithBody(ctx context.Context, contentType str
 // Corresponds with POST /api/games/review (the `PostApiGamesReview` operationId).
 func (c *Client) PostApiGamesReview(ctx context.Context, body PostApiGamesReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostApiGamesReviewRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiGamesThemeWithBody Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *Client) PostApiGamesThemeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiGamesThemeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiGamesTheme Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *Client) PostApiGamesTheme(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiGamesThemeRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -12208,6 +12313,46 @@ func NewPostApiGamesReviewRequestWithBody(server string, contentType string, bod
 	}
 
 	operationPath := fmt.Sprintf("/api/games/review")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostApiGamesThemeRequest calls the generic PostApiGamesTheme builder with application/json body
+func NewPostApiGamesThemeRequest(server string, body PostApiGamesThemeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiGamesThemeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiGamesThemeRequestWithBody constructs an http.Request for the PostApiGamesTheme method, with any body, and a specified content type
+func NewPostApiGamesThemeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/games/theme")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -17983,6 +18128,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/games/review (the `PostApiGamesReview` operationId).
 	PostApiGamesReviewWithResponse(ctx context.Context, body PostApiGamesReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiGamesReviewResponse, error)
 
+	// PostApiGamesThemeWithBodyWithResponse Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesThemeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error)
+
+	// PostApiGamesThemeWithResponse Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesThemeWithResponse(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error)
+
 	// DeleteApiGamesIdWithResponse Deletes a game and answers with it as it was. Deleting
 	//
 	// takes mayDelete (403 otherwise).
@@ -22060,6 +22239,54 @@ func (r PostApiGamesReviewResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiGamesReviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiGamesThemeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PickThemeResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiGamesThemeResponse) GetJSON200() *PickThemeResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiGamesThemeResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiGamesThemeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiGamesThemeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiGamesThemeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiGamesThemeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -28783,6 +29010,52 @@ func (c *ClientWithResponses) PostApiGamesReviewWithResponse(ctx context.Context
 	return ParsePostApiGamesReviewResponse(rsp)
 }
 
+// PostApiGamesThemeWithBodyWithResponse Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *ClientWithResponses) PostApiGamesThemeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error) {
+	rsp, err := c.PostApiGamesThemeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiGamesThemeResponse(rsp)
+}
+
+// PostApiGamesThemeWithResponse Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *ClientWithResponses) PostApiGamesThemeWithResponse(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error) {
+	rsp, err := c.PostApiGamesTheme(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiGamesThemeResponse(rsp)
+}
+
 // DeleteApiGamesIdWithResponse Deletes a game and answers with it as it was. Deleting
 //
 // takes mayDelete (403 otherwise).
@@ -33010,6 +33283,39 @@ func ParsePostApiGamesReviewResponse(rsp *http.Response) (*PostApiGamesReviewRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ReviewGameResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiGamesThemeResponse parses an HTTP response from a PostApiGamesThemeWithResponse call
+func ParsePostApiGamesThemeResponse(rsp *http.Response) (*PostApiGamesThemeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiGamesThemeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PickThemeResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

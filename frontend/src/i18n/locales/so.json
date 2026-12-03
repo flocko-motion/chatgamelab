@@ -620,6 +620,7 @@
         "statusFields": "Qiimayaasha Ciyaarta",
         "statusFieldsHint": "Waa maxay qiimayaasha uu ciyaartu xafidi doono? Tusaale nolosha, dhibcaha, ama rasaasta. Ciyaartu way xasuusan doontaa qiimayaashan oo way cusbooneysiin doontaa inta lagu jiro ciyaarta.",
         "theme": "Muuqaal",
+        "themeAuto": "Si toos ah (ku habboon ciyaarta)",
         "themeDefault": "Muuqaalka caadiga ah",
         "themeHint": "Muuqaalka ciyaarta lagu ciyaarayo.",
         "voiceStyle": "Qaabka codka",
@@ -1869,7 +1870,7 @@
       "hint": "halkaad ku hakaday ka sii wad",
       "messages_one": "{{count}} farriin",
       "messages_other": "{{count}} farriimood",
-      "title": "Sii wad ciyaarta"
+      "title": "Sii wad ciyaarista"
     },
     "fresh": {
       "empty": "Weli ma jiraan ciyaaro cusub.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Ciyaartan waxaa joojiyay bixiyaha AI-ga: wada hadalku wuxuu u leexday meel aan xeerarkiisa badbaadadu oggolayn. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa.",
       "unknown": "Ciyaartani way dhammaatay. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa."
+    },
+    "picture": {
+      "enlarge": "Weyn sawirka",
+      "scene": "Sawirka muuqaalka"
     },
     "pipeline": {
       "compact": "Soo koob mawduuca",

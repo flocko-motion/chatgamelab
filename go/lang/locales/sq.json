@@ -620,6 +620,7 @@
         "statusFields": "Vlerat e lojës",
         "statusFieldsHint": "Çfarë duhet të mbajë shënim loja? Për shembull shëndeti, pikët ose municioni. Loja i mban mend këto vlera dhe i përditëson gjatë lojës.",
         "theme": "Tema",
+        "themeAuto": "Automatik (sipas lojës)",
         "themeDefault": "Pamja e parazgjedhur",
         "themeHint": "Pamja me të cilën luhet loja.",
         "voiceStyle": "Stili i zërit",
@@ -1869,7 +1870,7 @@
       "hint": "vazhdo nga aty ku e le",
       "messages_one": "{{count}} mesazh",
       "messages_other": "{{count}} mesazhe",
-      "title": "Vazhdo lojën"
+      "title": "Vazhdo të luash"
     },
     "fresh": {
       "empty": "Ende nuk ka lojëra të reja.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Kjo lojë u ndal nga ofruesi i IA-së: biseda shkoi në një drejtim që rregullat e tij të sigurisë nuk e lejojnë. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash.",
       "unknown": "Kjo lojë ka përfunduar. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash."
+    },
+    "picture": {
+      "enlarge": "Zmadho figurën",
+      "scene": "Figura e skenës"
     },
     "pipeline": {
       "compact": "Ngjesh temën",

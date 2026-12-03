@@ -620,6 +620,7 @@
         "statusFields": "Spelvärden",
         "statusFieldsHint": "Vad ska spelet hålla reda på? Till exempel hälsa, poäng eller ammunition. Spelet minns dessa värden och uppdaterar dem under spelets gång.",
         "theme": "Tema",
+        "themeAuto": "Automatiskt (passar spelet)",
         "themeDefault": "Standardutseende",
         "themeHint": "Utseendet som spelet spelas i.",
         "voiceStyle": "Röststil",
@@ -1869,7 +1870,7 @@
       "hint": "fortsätt där du slutade",
       "messages_one": "{{count}} meddelande",
       "messages_other": "{{count}} meddelanden",
-      "title": "Fortsätt spela"
+      "title": "Spela vidare"
     },
     "fresh": {
       "empty": "Inga nya spel ännu.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Det här spelet stoppades av AI-leverantören: samtalet gick i en riktning som dess säkerhetsregler inte tillåter. Du kan fortfarande läsa allt som sades och starta ett nytt spel när du vill.",
       "unknown": "Det här spelet är slut. Du kan fortfarande läsa allt som sades och starta ett nytt spel när du vill."
+    },
+    "picture": {
+      "enlarge": "Förstora bilden",
+      "scene": "Scenbild"
     },
     "pipeline": {
       "compact": "Komprimera tråd",

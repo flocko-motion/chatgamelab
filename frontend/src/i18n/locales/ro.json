@@ -620,6 +620,7 @@
         "statusFields": "Valorile jocului",
         "statusFieldsHint": "Ce ar trebui să urmărească jocul? De exemplu viață, puncte sau muniție. Jocul își amintește aceste valori și le actualizează în timpul jocului.",
         "theme": "Temă",
+        "themeAuto": "Automat (potrivit jocului)",
         "themeDefault": "Aspect implicit",
         "themeHint": "Aspectul în care se joacă jocul.",
         "voiceStyle": "Stilul vocii",
@@ -1869,7 +1870,7 @@
       "hint": "reia de unde ai rămas",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaje",
-      "title": "Continuă jocul"
+      "title": "Joacă mai departe"
     },
     "fresh": {
       "empty": "Nu există încă jocuri noi.",
@@ -2210,6 +2211,10 @@
     "over": {
       "contentPolicy": "Acest joc a fost oprit de furnizorul AI: conversația a ajuns într-o direcție pe care regulile sale de siguranță nu o permit. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești.",
       "unknown": "Acest joc s-a încheiat. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești."
+    },
+    "picture": {
+      "enlarge": "Mărește imaginea",
+      "scene": "Imaginea scenei"
     },
     "pipeline": {
       "compact": "Compactează firul",
