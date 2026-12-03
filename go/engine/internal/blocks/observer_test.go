@@ -397,7 +397,12 @@ feed:
 		t.Error("the log does not say the director stood down")
 	}
 
-	// The player is back: it listens again.
+	// The player is back: it listens again. Replies for what follows: a slow
+	// machine can spend all eight above before standing down, and a call
+	// waiting for a reply would hold the director past the player's return.
+	for range 4 {
+		model.replies <- "Push.\n[BACKGROUND] Frag nach."
+	}
 	b.TranscriptInPort() <- said(SpeakerPlayer, "Ja, hier.", ms+500)
 	for deadline := time.Now().Add(2 * time.Second); b.State().StandingDown; {
 		if time.Now().After(deadline) {
