@@ -96,6 +96,8 @@ export {
   useUpdateSystemSettings,
   useSetSystemFreeUseKey,
   useVersion,
+  useServerMode,
+  type ServerMode,
   useSystemConstraints,
   useUpdates,
   useRequestUpgrade,
@@ -217,6 +219,8 @@ export {
   useApproveVerifiedPage,
   type VerifiedPageListFilter,
   type VerifiedPageListSort,
+  verifiedPageFieldError,
+  type VerifiedPageField,
 } from "./useVerifiedPages";
 
 // A game's embed link on another website
