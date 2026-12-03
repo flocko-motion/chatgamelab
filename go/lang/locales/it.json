@@ -620,6 +620,7 @@
         "statusFields": "Valori di gioco",
         "statusFieldsHint": "Cosa deve tenere traccia il gioco? Ad esempio salute, punti o munizioni. Il gioco ricorda questi valori e li aggiorna durante la partita.",
         "theme": "Tema",
+        "themeAuto": "Automatico (adatto al gioco)",
         "themeDefault": "Aspetto predefinito",
         "themeHint": "L'aspetto con cui si gioca.",
         "voiceStyle": "Stile della voce",

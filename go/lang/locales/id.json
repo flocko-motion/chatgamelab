@@ -620,6 +620,7 @@
         "statusFields": "Nilai gim",
         "statusFieldsHint": "Apa yang harus dilacak gim? Misalnya kesehatan, poin, atau amunisi. Gim mengingat nilai-nilai ini dan memperbaruinya saat bermain.",
         "theme": "Tema",
+        "themeAuto": "Otomatis (sesuai game)",
         "themeDefault": "Tampilan default",
         "themeHint": "Tampilan yang digunakan saat game dimainkan.",
         "voiceStyle": "Gaya suara",

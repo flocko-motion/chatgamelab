@@ -3392,6 +3392,44 @@
         ],
         "type": "string"
       },
+      "PickThemeReq": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "imageStyle": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "systemMessageScenario": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "genre",
+          "name",
+          "description",
+          "systemMessageScenario",
+          "imageStyle"
+        ],
+        "type": "object"
+      },
+      "PickThemeResp": {
+        "properties": {
+          "theme": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "theme"
+        ],
+        "type": "object"
+      },
       "Place": {
         "properties": {
           "x": {
@@ -8667,6 +8705,53 @@
           }
         ],
         "summary": "Reviews a game's form as the editor holds it, saved or"
+      }
+    },
+    "/api/games/theme": {
+      "post": {
+        "description": "The game as the editor holds it, saved or not; the theme is one of those\nGET /api/themes lists. The editor asks for it when an author saves a game\nwhose theme is left on automatic, and saves the game with the theme\npicked. Nothing is stored here.\n\nThe caller pays with their own keys, as for a review: workshop,\norganisation, own, site; never a game's sponsor. None: 400 no_api_key; a\nkey its provider rejects: 400 invalid_api_key; a provider that fails or\ntakes too long: 503 ai_error.",
+        "operationId": "postApiGamesTheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickThemeReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PickThemeResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Picks the theme that fits a game."
       }
     },
     "/api/games/{id}": {

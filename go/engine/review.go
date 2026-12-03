@@ -57,25 +57,11 @@ func ReviewGame(ctx context.Context, spec ReviewSpec, offer Offer) (Review, erro
 		return Review{Field: field, Missing: true, Usage: newUsageLedger().report()}, nil
 	}
 
-	for _, issue := range offerIssues("offer", offer) {
-		if issue.Severity == SeverityError {
-			return Review{}, fmt.Errorf("%s", issue)
-		}
-	}
-	tiers := offer.Caveats.tiers()
-	if len(tiers) == 0 {
-		return Review{}, Refuse(ProblemNoKey, fmt.Sprintf("offer %q has no tier", offer.ID))
-	}
-	toggles, _ := offer.Caveats.allowed(tiers[0])
-	kit, err := SessionSpec{MockPaceMs: spec.MockPaceMs}.adapters(settlement{offer: offer, Choice: Choice{Tier: tiers[0], Toggles: toggles}})
+	tool, done, err := toolingModel(offer, spec.MockPaceMs, "review")
 	if err != nil {
 		return Review{}, err
 	}
-	defer kit.close()
-	tool, ok := kit.tool.(adapters.SchemaTool)
-	if !ok {
-		return Review{}, Refuse(ProblemNoKey, fmt.Sprintf("platform %q cannot review", offer.Platform))
-	}
+	defer done()
 
 	ledger := newUsageLedger()
 	ledger.price(offer.Platform)
@@ -102,4 +88,30 @@ func ReviewGame(ctx context.Context, spec ReviewSpec, offer Offer) (Review, erro
 		point.Field = ""
 	}
 	return Review{Field: point.Field, Text: strings.TrimSpace(point.Text), Usage: ledger.report()}, nil
+}
+
+// toolingModel is the offer's cheapest tooling model, for a one-off call
+// outside a session (a review, a theme pick): its lowest tier, with the
+// toggles that tier allows. done releases it.
+func toolingModel(offer Offer, mockPaceMs int, purpose string) (tool adapters.SchemaTool, done func(), err error) {
+	for _, issue := range offerIssues("offer", offer) {
+		if issue.Severity == SeverityError {
+			return nil, nil, fmt.Errorf("%s", issue)
+		}
+	}
+	tiers := offer.Caveats.tiers()
+	if len(tiers) == 0 {
+		return nil, nil, Refuse(ProblemNoKey, fmt.Sprintf("offer %q has no tier", offer.ID))
+	}
+	toggles, _ := offer.Caveats.allowed(tiers[0])
+	kit, err := SessionSpec{MockPaceMs: mockPaceMs}.adapters(settlement{offer: offer, Choice: Choice{Tier: tiers[0], Toggles: toggles}})
+	if err != nil {
+		return nil, nil, err
+	}
+	tool, ok := kit.tool.(adapters.SchemaTool)
+	if !ok {
+		kit.close()
+		return nil, nil, Refuse(ProblemNoKey, fmt.Sprintf("platform %q cannot %s", offer.Platform, purpose))
+	}
+	return tool, kit.close, nil
 }

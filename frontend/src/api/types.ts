@@ -31,6 +31,8 @@ export type {
   Mode,
   ReviewGameReq,
   ReviewGameResp,
+  PickThemeReq,
+  PickThemeResp,
   GetCurrentUserResp,
   InviteCardView,
   InviteView,

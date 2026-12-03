@@ -620,6 +620,7 @@
         "statusFields": "Qiimayaasha Ciyaarta",
         "statusFieldsHint": "Waa maxay qiimayaasha uu ciyaartu xafidi doono? Tusaale nolosha, dhibcaha, ama rasaasta. Ciyaartu way xasuusan doontaa qiimayaashan oo way cusbooneysiin doontaa inta lagu jiro ciyaarta.",
         "theme": "Muuqaal",
+        "themeAuto": "Si toos ah (ku habboon ciyaarta)",
         "themeDefault": "Muuqaalka caadiga ah",
         "themeHint": "Muuqaalka ciyaarta lagu ciyaarayo.",
         "voiceStyle": "Qaabka codka",
