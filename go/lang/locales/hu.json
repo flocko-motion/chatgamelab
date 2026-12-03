@@ -741,6 +741,14 @@
             "label": "Hang"
           },
           "story": {
+            "duo": {
+              "intro": "Kik a szereplők, és hol kezdődik a beszélgetésük.",
+              "label": "Szereplők"
+            },
+            "encounter": {
+              "intro": "Ki a szereplő, és hogyan köszönti a játékost.",
+              "label": "Szereplő"
+            },
             "intro": "Mi történik a játékban, és hogyan kezdődik.",
             "label": "Történet"
           }

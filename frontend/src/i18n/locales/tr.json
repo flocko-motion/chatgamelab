@@ -741,6 +741,14 @@
             "label": "Ses"
           },
           "story": {
+            "duo": {
+              "intro": "İki karakterin kim olduğu ve sohbetlerinin nerede başladığı.",
+              "label": "Karakterler"
+            },
+            "encounter": {
+              "intro": "Karakterin kim olduğu ve oyuncuyu nasıl karşıladığı.",
+              "label": "Karakter"
+            },
             "intro": "Oyunda neler olduğu ve nasıl başladığı.",
             "label": "Hikâye"
           }

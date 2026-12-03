@@ -741,6 +741,14 @@
             "label": "Som"
           },
           "story": {
+            "duo": {
+              "intro": "Quem são as duas personagens e onde começa a conversa delas.",
+              "label": "Personagens"
+            },
+            "encounter": {
+              "intro": "Quem é a personagem e como recebe quem joga.",
+              "label": "Personagem"
+            },
             "intro": "O que acontece no jogo e como ele começa.",
             "label": "História"
           }

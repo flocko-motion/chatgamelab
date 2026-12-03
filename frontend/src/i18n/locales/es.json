@@ -741,6 +741,14 @@
             "label": "Sonido"
           },
           "story": {
+            "duo": {
+              "intro": "Quiénes son los dos personajes y dónde empieza su conversación.",
+              "label": "Personajes"
+            },
+            "encounter": {
+              "intro": "Quién es el personaje y cómo saluda a quien juega.",
+              "label": "Personaje"
+            },
             "intro": "Qué ocurre en el juego y cómo comienza.",
             "label": "Historia"
           }

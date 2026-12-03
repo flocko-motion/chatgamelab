@@ -10,7 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { GameCover } from "@components/GameCover";
 import { CardTitle, HelperText, Label, SectionTitle } from "@components/typography";
-import { pageSummary, type EditorPage } from "../../lib/editorPages";
+import { pageSummary, pageTextKey, type EditorPage } from "../../lib/editorPages";
 import type { GameEditor } from "../../hooks/useGameEditor";
 import type { EditorNavigation } from "../../hooks/useEditorNavigation";
 import type { VoicePreview } from "../../hooks/useVoicePreview";
@@ -37,7 +37,7 @@ export function EditorOverview({ editor, nav, preview, phone }: EditorOverviewPr
     const s = pageSummary(page, editor.values);
     return "text" in s ? s.text : t(s.key);
   };
-  const label = (page: EditorPage) => t(`games.editor.pages.${page}.label`);
+  const label = (page: EditorPage) => t(`${pageTextKey(page, editor.values.genre)}.label`);
 
   let hint: ReactNode = null;
   if (editor.readOnly) {

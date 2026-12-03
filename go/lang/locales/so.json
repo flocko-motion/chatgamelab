@@ -741,6 +741,14 @@
             "label": "Codka"
           },
           "story": {
+            "duo": {
+              "intro": "Labada jilaa waa kuwee, iyo halka ay sheekadoodu ka bilaabanto.",
+              "label": "Jilayaasha"
+            },
+            "encounter": {
+              "intro": "Jilaagu waa kuma, iyo sida uu u soo dhaweeyo ciyaartoyga.",
+              "label": "Jilaa"
+            },
             "intro": "Waxa ciyaarta ka dhacaya iyo sida ay u bilaabato.",
             "label": "Sheekada"
           }

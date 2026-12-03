@@ -3,7 +3,7 @@ import { IconMessageCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { ActionButton, TextButton } from "@components/buttons";
 import { SectionTitle } from "@components/typography";
-import type { EditorPage } from "../../lib/editorPages";
+import { pageTextKey, type EditorPage } from "../../lib/editorPages";
 import type { ReviewNote } from "../../hooks/useGameReview";
 
 /**
@@ -14,8 +14,11 @@ export function ReviewDialog({
   note,
   onClose,
   onGo,
+  genre,
 }: {
   note: ReviewNote | null;
+  /** The game's genre, which names the sections. */
+  genre: string;
   onClose: () => void;
   onGo: (page: EditorPage) => void;
 }) {
@@ -36,7 +39,7 @@ export function ReviewDialog({
             <TextButton onClick={onClose}>{page ? t("games.editor.review.later") : t("close")}</TextButton>
             {page && (
               <ActionButton onClick={() => onGo(page)}>
-                {t("games.editor.review.goTo", { page: t(`games.editor.pages.${page}.label`) })}
+                {t("games.editor.review.goTo", { page: t(`${pageTextKey(page, genre)}.label`) })}
               </ActionButton>
             )}
           </Group>

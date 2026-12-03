@@ -741,6 +741,14 @@
             "label": "Zëri"
           },
           "story": {
+            "duo": {
+              "intro": "Kush janë dy personazhet dhe ku nis biseda e tyre.",
+              "label": "Personazhet"
+            },
+            "encounter": {
+              "intro": "Kush është personazhi dhe si e përshëndet lojtarin.",
+              "label": "Personazhi"
+            },
             "intro": "Çfarë ndodh në lojë dhe si fillon ajo.",
             "label": "Historia"
           }

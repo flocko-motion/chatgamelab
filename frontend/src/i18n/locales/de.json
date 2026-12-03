@@ -876,7 +876,15 @@
           },
           "story": {
             "label": "Geschichte",
-            "intro": "Was im Spiel passiert und wie es beginnt."
+            "intro": "Was im Spiel passiert und wie es beginnt.",
+            "encounter": {
+              "label": "Figur",
+              "intro": "Wer die Figur ist und wie sie die Spielenden begrüßt."
+            },
+            "duo": {
+              "label": "Figuren",
+              "intro": "Wer die beiden Figuren sind und wo ihr Gespräch beginnt."
+            }
           },
           "look": {
             "label": "Aussehen",

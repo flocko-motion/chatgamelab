@@ -741,6 +741,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Kdo jsou obě postavy a kde jejich rozhovor začíná.",
+              "label": "Postavy"
+            },
+            "encounter": {
+              "intro": "Kdo je postava a jak hráče přivítá.",
+              "label": "Postava"
+            },
             "intro": "Co se ve hře děje a jak začíná.",
             "label": "Příběh"
           }

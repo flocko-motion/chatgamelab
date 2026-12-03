@@ -741,6 +741,14 @@
             "label": "Klang"
           },
           "story": {
+            "duo": {
+              "intro": "Wer de zwoa Figurn san und wo eana Gspräch ofangt.",
+              "label": "Figurn"
+            },
+            "encounter": {
+              "intro": "Wer de Figur is und wia s' de Spuiadn griaßt.",
+              "label": "Figur"
+            },
             "intro": "Wos im Spui passiert und wie s anfangt.",
             "label": "Gschicht"
           }

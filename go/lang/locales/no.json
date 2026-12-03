@@ -741,6 +741,14 @@
             "label": "Lyd"
           },
           "story": {
+            "duo": {
+              "intro": "Hvem de to figurene er, og hvor samtalen deres begynner.",
+              "label": "Figurer"
+            },
+            "encounter": {
+              "intro": "Hvem figuren er, og hvordan den hilser på spilleren.",
+              "label": "Figur"
+            },
             "intro": "Hva som skjer i spillet, og hvordan det begynner.",
             "label": "Historie"
           }

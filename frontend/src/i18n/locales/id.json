@@ -741,6 +741,14 @@
             "label": "Suara"
           },
           "story": {
+            "duo": {
+              "intro": "Siapa kedua karakter itu, dan di mana percakapan mereka dimulai.",
+              "label": "Para karakter"
+            },
+            "encounter": {
+              "intro": "Siapa karakternya, dan bagaimana ia menyapa pemain.",
+              "label": "Karakter"
+            },
             "intro": "Apa yang terjadi dalam game dan bagaimana game dimulai.",
             "label": "Cerita"
           }

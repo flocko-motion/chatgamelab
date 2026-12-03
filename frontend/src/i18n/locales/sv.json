@@ -741,6 +741,14 @@
             "label": "Ljud"
           },
           "story": {
+            "duo": {
+              "intro": "Vilka de två karaktärerna är och var deras samtal börjar.",
+              "label": "Karaktärer"
+            },
+            "encounter": {
+              "intro": "Vem karaktären är och hur den hälsar på spelaren.",
+              "label": "Karaktär"
+            },
             "intro": "Vad som händer i spelet och hur det börjar.",
             "label": "Berättelse"
           }

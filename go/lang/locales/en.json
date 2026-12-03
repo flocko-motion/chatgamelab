@@ -876,7 +876,15 @@
           },
           "story": {
             "label": "Story",
-            "intro": "What happens in the game, and how it begins."
+            "intro": "What happens in the game, and how it begins.",
+            "encounter": {
+              "label": "Character",
+              "intro": "Who the character is, and how they greet the player."
+            },
+            "duo": {
+              "label": "Characters",
+              "intro": "Who the two characters are, and where their talk begins."
+            }
           },
           "look": {
             "label": "Look",
