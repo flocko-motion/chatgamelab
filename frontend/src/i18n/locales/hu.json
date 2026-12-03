@@ -668,7 +668,7 @@
           "keep": "Megtartom",
           "keepFile": "Tartsd meg a fájlt, így később újra importálhatod a játékot ide vagy egy másik ChatGameLab-szerverre.",
           "label": "Játék törlése",
-          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a kártyája, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
+          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a címe, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
         },
         "done": "kész",
         "doneButton": "Kész",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ezt látják a játékosok a galériában: a címet és a rövid leírást.",
-            "label": "Kártya"
+            "label": "Cím és leírás"
           },
           "look": {
             "intro": "Így néznek ki a játék képei és az oldala.",
@@ -741,6 +741,14 @@
             "label": "Hang"
           },
           "story": {
+            "duo": {
+              "intro": "Kik a szereplők, és hol kezdődik a beszélgetésük.",
+              "label": "Szereplők"
+            },
+            "encounter": {
+              "intro": "Ki a szereplő, és hogyan köszönti a játékost.",
+              "label": "Szereplő"
+            },
             "intro": "Mi történik a játékban, és hogyan kezdődik.",
             "label": "Történet"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Kaland",
-        "discussion": "Beszélgetés",
+        "discussion": "Vita",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "folytasd onnan, ahol abbahagytad",
       "messages_one": "{{count}} üzenet",
       "messages_other": "{{count}} üzenet",
-      "title": "Játék folytatása"
+      "title": "Játssz tovább"
     },
     "fresh": {
       "empty": "Még nincsenek új játékok.",
@@ -1872,9 +1880,8 @@
       "create": "Létrehozás",
       "greeting": "Szia, {{name}}! Mit \u003cmark\u003eépítsünk\u003c/mark\u003e ma?",
       "greetingNoName": "Szia! Mit \u003cmark\u003eépítsünk\u003c/mark\u003e ma?",
-      "journal": "Labor­napló · {{date}}",
       "promptLabel": "Írj le egy játékötletet",
-      "promptPlaceholder": "Írj le egy játékötletet… az MI segít kidolgozni"
+      "promptPlaceholder": "Írd le a játékötletedet…"
     },
     "lab": {
       "gamesCreated": "általad kitalált játék",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Ismeretlen"
     },
     "insights": {
+      "audioTokens": "{{n}} audiotoken",
+      "blockFailed": "{{name}} nem olvasható: {{error}}",
+      "blockNoDetail": "Nincs részlet ehhez: {{name}}.",
+      "carries": "továbbít",
       "close": "Bezárás",
       "collapse": "Összecsukás",
+      "context": "kontextus",
       "empty": "Eddig még semmi sem futott le.",
+      "endOfUtterance": "(a megszólalás vége)",
       "expand": "Kibontás",
       "feed": "Előzmények",
+      "fill": "{{share}}% · {{tokens}} / {{window}} token",
       "hide": "Betekintések elrejtése",
+      "images": "{{n}} kép",
       "label": "Betekintések",
+      "lastCarried": "legutóbb továbbított",
+      "lastInputs": "legutóbbi bemenetek",
+      "lastOutputs": "legutóbbi kimenetek",
+      "loading": "betöltés…",
+      "model": "modell",
       "newLines": "Új",
+      "newestFirst": "{{title}} – a legújabb elöl",
       "noProblems": "Eddig nincs probléma.",
+      "nothingSpent": "Még semmi sincs elköltve.",
       "pickBlock": "Kattints egy blokkra vagy kapcsolatra a folyamatban, hogy lásd, mit csinált.",
+      "role": "szerep",
       "settingEmpty": "A játék üresen hagyja ezt.",
       "show": "Betekintések megjelenítése",
+      "spent": "elköltve",
+      "state": "állapot",
       "tabGuardrail": "Védőkorlát",
       "tabProblems": "Problémák",
       "tabSelected": "Kiválasztva",
-      "tabUsage": "Használat"
+      "tabUsage": "Használat",
+      "tokens": "{{n}} token",
+      "total": "összesen",
+      "totalPartly": "összesen (részben ár nélkül)",
+      "transcript": "beszélgetés",
+      "type": "típus",
+      "wireEmpty": "Ezen a kapcsolaton még semmi sem haladt át.",
+      "wireFailed": "A kapcsolat nem olvasható: {{error}}",
+      "wireNoDetail": "Ehhez a kapcsolathoz nincs részlet."
     },
     "launch": {
       "chooseMode": "Hogyan szeretnél játszani?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Ezt a játékot az MI-szolgáltató leállította: a beszélgetés olyan irányba ment, amelyet a biztonsági szabályai nem engedélyeznek. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz.",
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
+    },
+    "picture": {
+      "enlarge": "Kép nagyítása",
+      "scene": "A jelenet képe"
     },
     "pipeline": {
       "compact": "Szál tömörítése",

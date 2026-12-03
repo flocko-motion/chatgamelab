@@ -668,7 +668,7 @@
           "keep": "Ponechat",
           "keepFile": "Ponechte si soubor a hru můžete později znovu importovat sem nebo na jiný server ChatGameLab.",
           "label": "Smazat hru",
-          "whatGoes": "„{{name}}“ bude nadobro pryč: její karta, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
+          "whatGoes": "„{{name}}“ bude nadobro pryč: její název, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
         },
         "done": "hotovo",
         "doneButton": "Hotovo",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Co hráči uvidí v galerii: název a krátký popis.",
-            "label": "Karta"
+            "label": "Název a popis"
           },
           "look": {
             "intro": "Jak vypadají obrázky hry a její stránka.",
@@ -741,6 +741,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Kdo jsou obě postavy a kde jejich rozhovor začíná.",
+              "label": "Postavy"
+            },
+            "encounter": {
+              "intro": "Kdo je postava a jak hráče přivítá.",
+              "label": "Postava"
+            },
             "intro": "Co se ve hře děje a jak začíná.",
             "label": "Příběh"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Dobrodružství",
-        "discussion": "Diskuse",
+        "discussion": "Debata",
         "npc": "Postava"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "pokračujte tam, kde jste skončili",
       "messages_one": "{{count}} zpráva",
       "messages_other": "{{count}} zpráv",
-      "title": "Pokračovat ve hře"
+      "title": "Hrát dál"
     },
     "fresh": {
       "empty": "Zatím žádné nové hry.",
@@ -1872,9 +1880,8 @@
       "create": "Vytvořit",
       "greeting": "Ahoj, {{name}}. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
       "greetingNoName": "Ahoj. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
-      "journal": "Laboratorní deník · {{date}}",
       "promptLabel": "Popište nápad na hru",
-      "promptPlaceholder": "Popište nápad na hru… AI vám pomůže ho rozvinout"
+      "promptPlaceholder": "Popiš svůj nápad na hru…"
     },
     "lab": {
       "gamesCreated": "her, které jste vymysleli",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Neznámý zdroj"
     },
     "insights": {
+      "audioTokens": "{{n}} zvukových tokenů",
+      "blockFailed": "{{name}} se nepodařilo přečíst: {{error}}",
+      "blockNoDetail": "K {{name}} nejsou žádné podrobnosti.",
+      "carries": "přenáší",
       "close": "Zavřít",
       "collapse": "Sbalit",
+      "context": "kontext",
       "empty": "Zatím nic neproběhlo.",
+      "endOfUtterance": "(konec promluvy)",
       "expand": "Rozbalit",
       "feed": "Historie",
+      "fill": "{{share}} % · {{tokens}} z {{window}} tokenů",
       "hide": "Skrýt přehled",
+      "images": "{{n}} obrázků",
       "label": "Přehled",
+      "lastCarried": "naposledy přeneseno",
+      "lastInputs": "poslední vstupy",
+      "lastOutputs": "poslední výstupy",
+      "loading": "načítání…",
+      "model": "model",
       "newLines": "Nové",
+      "newestFirst": "{{title}} – nejnovější nahoře",
       "noProblems": "Zatím žádné problémy.",
+      "nothingSpent": "Zatím nic nespotřebováno.",
       "pickBlock": "Kliknutím na blok nebo spojení v procesu si přečteš, co udělalo.",
+      "role": "role",
       "settingEmpty": "Hra toto pole ponechává prázdné.",
       "show": "Zobrazit přehled",
+      "spent": "spotřebováno",
+      "state": "stav",
       "tabGuardrail": "Ochranné pravidlo",
       "tabProblems": "Problémy",
       "tabSelected": "Vybrané",
-      "tabUsage": "Využití"
+      "tabUsage": "Využití",
+      "tokens": "{{n}} tokenů",
+      "total": "celkem",
+      "totalPartly": "celkem (částečně bez ceny)",
+      "transcript": "konverzace",
+      "type": "typ",
+      "wireEmpty": "Tímto spojením zatím nic neprošlo.",
+      "wireFailed": "Spojení se nepodařilo přečíst: {{error}}",
+      "wireNoDetail": "K tomuto spojení nejsou žádné podrobnosti."
     },
     "launch": {
       "chooseMode": "Jak chceš hrát?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Tuto hru ukončil poskytovatel AI: konverzace se vydala směrem, který jeho bezpečnostní pravidla nepovolují. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru.",
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
+    },
+    "picture": {
+      "enlarge": "Zvětšit obrázek",
+      "scene": "Obrázek scény"
     },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",

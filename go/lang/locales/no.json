@@ -668,7 +668,7 @@
           "keep": "Behold det",
           "keepFile": "Behold filen, så kan du importere spillet på nytt senere, her eller på en annen ChatGameLab-server.",
           "label": "Slett spill",
-          "whatGoes": "\"{{name}}\" blir borte for godt: kortet, historien, bildene og delingslenkene. Spillere kan ikke lenger starte det. Dette kan ikke angres."
+          "whatGoes": "\"{{name}}\" blir borte for godt: tittelen, historien, bildene og delingslenkene. Spillere kan ikke lenger starte det. Dette kan ikke angres."
         },
         "done": "ferdig",
         "doneButton": "Ferdig",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Det spillerne ser i galleriet: tittelen og en kort beskrivelse.",
-            "label": "Kort"
+            "label": "Tittel og beskrivelse"
           },
           "look": {
             "intro": "Hvordan spillets bilder og side ser ut.",
@@ -741,6 +741,14 @@
             "label": "Lyd"
           },
           "story": {
+            "duo": {
+              "intro": "Hvem de to figurene er, og hvor samtalen deres begynner.",
+              "label": "Figurer"
+            },
+            "encounter": {
+              "intro": "Hvem figuren er, og hvordan den hilser på spilleren.",
+              "label": "Figur"
+            },
             "intro": "Hva som skjer i spillet, og hvordan det begynner.",
             "label": "Historie"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Eventyr",
-        "discussion": "Diskusjon",
+        "discussion": "Debatt",
         "npc": "Figur"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "fortsett der du slapp",
       "messages_one": "{{count}} melding",
       "messages_other": "{{count}} meldinger",
-      "title": "Fortsett spillet"
+      "title": "Spill videre"
     },
     "fresh": {
       "empty": "Ingen nye spill ennå.",
@@ -1872,9 +1880,8 @@
       "create": "Lag",
       "greeting": "Hei {{name}}. Hva skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
       "greetingNoName": "Hei. Hva skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
-      "journal": "Labblogg · {{date}}",
       "promptLabel": "Beskriv en spillidé",
-      "promptPlaceholder": "Beskriv en spillidé … KI-en hjelper deg med å forme den"
+      "promptPlaceholder": "Beskriv spillideen din…"
     },
     "lab": {
       "gamesCreated": "spill du har funnet på",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Ukjent"
     },
     "insights": {
+      "audioTokens": "{{n}} lydtokens",
+      "blockFailed": "Kunne ikke lese {{name}}: {{error}}",
+      "blockNoDetail": "Ingen detaljer for {{name}}.",
+      "carries": "bærer",
       "close": "Lukk",
       "collapse": "Skjul",
+      "context": "kontekst",
       "empty": "Ingenting har blitt kjørt ennå.",
+      "endOfUtterance": "(slutt på ytringen)",
       "expand": "Vis",
       "feed": "Historikk",
+      "fill": "{{share}} % · {{tokens}} av {{window}} tokens",
       "hide": "Skjul innsikt",
+      "images": "{{n}} bilder",
       "label": "Innsikt",
+      "lastCarried": "sist båret",
+      "lastInputs": "siste inndata",
+      "lastOutputs": "siste utdata",
+      "loading": "laster …",
+      "model": "modell",
       "newLines": "Nytt",
+      "newestFirst": "{{title}} – nyeste først",
       "noProblems": "Ingen problemer så langt.",
+      "nothingSpent": "Ingenting brukt ennå.",
       "pickBlock": "Klikk på en blokk eller en forbindelse i arbeidsflyten for å lese hva den gjorde.",
+      "role": "rolle",
       "settingEmpty": "Spillet lar dette stå tomt.",
       "show": "Vis innsikt",
+      "spent": "brukt",
+      "state": "tilstand",
       "tabGuardrail": "Regel",
       "tabProblems": "Problemer",
       "tabSelected": "Valgt",
-      "tabUsage": "Bruk"
+      "tabUsage": "Bruk",
+      "tokens": "{{n}} tokens",
+      "total": "totalt",
+      "totalPartly": "totalt (delvis uten pris)",
+      "transcript": "samtale",
+      "type": "type",
+      "wireEmpty": "Ingenting har gått gjennom denne forbindelsen ennå.",
+      "wireFailed": "Kunne ikke lese denne forbindelsen: {{error}}",
+      "wireNoDetail": "Ingen detaljer for denne forbindelsen."
     },
     "launch": {
       "chooseMode": "Hvordan vil du spille?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Dette spillet ble stoppet av KI-leverandøren: Samtalen gikk i en retning sikkerhetsreglene deres ikke tillater. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil.",
       "unknown": "Dette spillet er over. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil."
+    },
+    "picture": {
+      "enlarge": "Forstørr bildet",
+      "scene": "Scenebilde"
     },
     "pipeline": {
       "compact": "Komprimer tråd",

@@ -668,7 +668,7 @@
           "keep": "保持する",
           "keepFile": "ファイルを保持しておけば、後でここや別のChatGameLabサーバーにゲームを再インポートできます。",
           "label": "ゲームを削除",
-          "whatGoes": "「{{name}}」は完全に削除されます：カード、ストーリー、画像、共有リンクがすべて失われます。プレイヤーはもう開始できません。この操作は元に戻せません。"
+          "whatGoes": "「{{name}}」は完全に削除されます：タイトル、ストーリー、画像、共有リンクがすべて失われます。プレイヤーはもう開始できません。この操作は元に戻せません。"
         },
         "done": "完了",
         "doneButton": "完了",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "ギャラリーでプレイヤーに表示される内容：タイトルと短い説明です。",
-            "label": "カード"
+            "label": "タイトルと説明"
           },
           "look": {
             "intro": "ゲームの画像とページの見た目です。",
@@ -741,6 +741,14 @@
             "label": "音声"
           },
           "story": {
+            "duo": {
+              "intro": "二人のキャラクターは誰か、そして会話がどこで始まるか。",
+              "label": "キャラクターたち"
+            },
+            "encounter": {
+              "intro": "キャラクターは誰か、そしてプレイヤーにどうあいさつするか。",
+              "label": "キャラクター"
+            },
             "intro": "ゲームで何が起こり、どのように始まるかを設定します。",
             "label": "ストーリー"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "アドベンチャー",
-        "discussion": "ディスカッション",
+        "discussion": "ディベート",
         "npc": "キャラクター"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "前回の続きから再開",
       "messages_one": "{{count}}件のメッセージ",
       "messages_other": "{{count}}件のメッセージ",
-      "title": "ゲームを続ける"
+      "title": "続きをプレイ"
     },
     "fresh": {
       "empty": "新しいゲームはまだありません。",
@@ -1872,9 +1880,8 @@
       "create": "作成",
       "greeting": "こんにちは、{{name}}さん。今日は何を\u003cmark\u003e作り\u003c/mark\u003eましょう？",
       "greetingNoName": "こんにちは。今日は何を\u003cmark\u003e作り\u003c/mark\u003eましょう？",
-      "journal": "ラボ日誌 · {{date}}",
       "promptLabel": "ゲームのアイデアを説明",
-      "promptPlaceholder": "ゲームのアイデアを説明してください…AIが形にするのを手伝います"
+      "promptPlaceholder": "ゲームのアイデアを書いてね…"
     },
     "lab": {
       "gamesCreated": "あなたが作ったゲーム",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "不明"
     },
     "insights": {
+      "audioTokens": "{{n}}音声トークン",
+      "blockFailed": "{{name}}を読み取れませんでした：{{error}}",
+      "blockNoDetail": "{{name}}の詳細はありません。",
+      "carries": "運ぶもの",
       "close": "閉じる",
       "collapse": "折りたたむ",
+      "context": "コンテキスト",
       "empty": "まだ何も実行されていません。",
+      "endOfUtterance": "（発話終了）",
       "expand": "展開",
       "feed": "履歴",
+      "fill": "{{share}}% · {{tokens}} / {{window}}トークン",
       "hide": "インサイトを隠す",
+      "images": "{{n}}枚の画像",
       "label": "インサイト",
+      "lastCarried": "最後に運んだもの",
+      "lastInputs": "最近の入力",
+      "lastOutputs": "最近の出力",
+      "loading": "読み込み中…",
+      "model": "モデル",
       "newLines": "新着",
+      "newestFirst": "{{title}}（新しい順）",
       "noProblems": "今のところ問題はありません。",
+      "nothingSpent": "まだ何も消費していません。",
       "pickBlock": "パイプライン内のブロックまたは接続線をクリックすると、その処理内容を確認できます。",
+      "role": "役割",
       "settingEmpty": "ゲームでは空欄になっています。",
       "show": "インサイトを表示",
+      "spent": "消費",
+      "state": "状態",
       "tabGuardrail": "ガードレール",
       "tabProblems": "問題",
       "tabSelected": "選択中",
-      "tabUsage": "使用状況"
+      "tabUsage": "使用状況",
+      "tokens": "{{n}}トークン",
+      "total": "合計",
+      "totalPartly": "合計（一部価格なし）",
+      "transcript": "会話",
+      "type": "種類",
+      "wireEmpty": "この接続線にはまだ何も流れていません。",
+      "wireFailed": "この接続線を読み取れませんでした：{{error}}",
+      "wireNoDetail": "この接続線の詳細はありません。"
     },
     "launch": {
       "chooseMode": "どのようにプレイしますか？",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "このゲームはAIプロバイダーによって停止されました：会話が安全ルールで許可されていない方向に進みました。発言内容はすべて引き続き読むことができ、いつでも新しいゲームを開始できます。",
       "unknown": "このゲームは終了しました。発言内容はすべて引き続き読むことができ、いつでも新しいゲームを開始できます。"
+    },
+    "picture": {
+      "enlarge": "画像を拡大",
+      "scene": "シーンの画像"
     },
     "pipeline": {
       "compact": "スレッドを圧縮",

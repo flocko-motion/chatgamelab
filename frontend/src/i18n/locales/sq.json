@@ -668,7 +668,7 @@
           "keep": "Mbaje",
           "keepFile": "Mbaje skedarin dhe mund ta importosh lojën përsëri më vonë, këtu ose në një server tjetër ChatGameLab.",
           "label": "Fshi lojën",
-          "whatGoes": "\"{{name}}\" do të zhduket përgjithmonë: karta, historia, figurat dhe lidhjet e shpërndarjes. Lojtarët nuk mund ta nisin më. Kjo nuk mund të zhbëhet."
+          "whatGoes": "\"{{name}}\" do të zhduket përgjithmonë: titulli, historia, figurat dhe lidhjet e shpërndarjes. Lojtarët nuk mund ta nisin më. Kjo nuk mund të zhbëhet."
         },
         "done": "përfunduar",
         "doneButton": "Përfundo",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Çfarë shohin lojtarët në galeri: titullin dhe një përshkrim të shkurtër.",
-            "label": "Karta"
+            "label": "Titulli dhe përshkrimi"
           },
           "look": {
             "intro": "Si duken figurat e lojës dhe faqja e saj.",
@@ -741,6 +741,14 @@
             "label": "Zëri"
           },
           "story": {
+            "duo": {
+              "intro": "Kush janë dy personazhet dhe ku nis biseda e tyre.",
+              "label": "Personazhet"
+            },
+            "encounter": {
+              "intro": "Kush është personazhi dhe si e përshëndet lojtarin.",
+              "label": "Personazhi"
+            },
             "intro": "Çfarë ndodh në lojë dhe si fillon ajo.",
             "label": "Historia"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Aventurë",
-        "discussion": "Diskutim",
+        "discussion": "Debat",
         "npc": "Personazh"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "vazhdo nga aty ku e le",
       "messages_one": "{{count}} mesazh",
       "messages_other": "{{count}} mesazhe",
-      "title": "Vazhdo lojën"
+      "title": "Vazhdo të luash"
     },
     "fresh": {
       "empty": "Ende nuk ka lojëra të reja.",
@@ -1872,9 +1880,8 @@
       "create": "Krijo",
       "greeting": "Përshëndetje {{name}}. Çfarë të \u003cmark\u003endërtojmë\u003c/mark\u003e sot?",
       "greetingNoName": "Përshëndetje. Çfarë të \u003cmark\u003endërtojmë\u003c/mark\u003e sot?",
-      "journal": "Ditari i laboratorit · {{date}}",
       "promptLabel": "Përshkruani një ide loje",
-      "promptPlaceholder": "Përshkruani një ide loje… IA-ja do t'ju ndihmojë ta zhvilloni"
+      "promptPlaceholder": "Përshkruaj idenë tënde për lojën…"
     },
     "lab": {
       "gamesCreated": "lojëra që keni krijuar",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "E panjohur"
     },
     "insights": {
+      "audioTokens": "{{n}} tokenë audio",
+      "blockFailed": "{{name}} nuk mund të lexohej: {{error}}",
+      "blockNoDetail": "Nuk ka detaje për {{name}}.",
+      "carries": "bart",
       "close": "Mbyll",
       "collapse": "Palos",
+      "context": "konteksti",
       "empty": "Ende nuk është ekzekutuar asgjë.",
+      "endOfUtterance": "(fundi i shprehjes)",
       "expand": "Zgjero",
       "feed": "Historiku",
+      "fill": "{{share}}% · {{tokens}} nga {{window}} tokenë",
       "hide": "Fshih informacionet",
+      "images": "{{n}} imazhe",
       "label": "Informacione",
+      "lastCarried": "bartur së fundi",
+      "lastInputs": "hyrjet e fundit",
+      "lastOutputs": "daljet e fundit",
+      "loading": "po ngarkohet…",
+      "model": "modeli",
       "newLines": "E re",
+      "newestFirst": "{{title}} — më të rejat së pari",
       "noProblems": "Nuk ka probleme deri tani.",
+      "nothingSpent": "Ende nuk është shpenzuar asgjë.",
       "pickBlock": "Kliko një bllok ose një lidhje në rrjedhën e procesit për të parë se çfarë bëri.",
+      "role": "roli",
       "settingEmpty": "Loja e lë bosh këtë fushë.",
       "show": "Shfaq informacionet",
+      "spent": "shpenzuar",
+      "state": "gjendja",
       "tabGuardrail": "Rregulli mbrojtës",
       "tabProblems": "Probleme",
       "tabSelected": "Të zgjedhura",
-      "tabUsage": "Përdorimi"
+      "tabUsage": "Përdorimi",
+      "tokens": "{{n}} tokenë",
+      "total": "gjithsej",
+      "totalPartly": "gjithsej (pjesërisht pa çmim)",
+      "transcript": "biseda",
+      "type": "lloji",
+      "wireEmpty": "Ende nuk ka kaluar asgjë nëpër këtë lidhje.",
+      "wireFailed": "Kjo lidhje nuk mund të lexohej: {{error}}",
+      "wireNoDetail": "Nuk ka detaje për këtë lidhje."
     },
     "launch": {
       "chooseMode": "Si dëshironi të luani?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Kjo lojë u ndal nga ofruesi i IA-së: biseda shkoi në një drejtim që rregullat e tij të sigurisë nuk e lejojnë. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash.",
       "unknown": "Kjo lojë ka përfunduar. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash."
+    },
+    "picture": {
+      "enlarge": "Zmadho figurën",
+      "scene": "Figura e skenës"
     },
     "pipeline": {
       "compact": "Ngjesh temën",

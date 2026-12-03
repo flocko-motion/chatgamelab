@@ -820,7 +820,7 @@
       "genres": {
         "adventure": "Adventure",
         "npc": "Character",
-        "discussion": "Discussion"
+        "discussion": "Debate"
       },
       "features": {
         "images": "pictures",
@@ -871,12 +871,20 @@
         },
         "pages": {
           "card": {
-            "label": "Card",
+            "label": "Title & description",
             "intro": "What players see in the gallery: the title and a short description."
           },
           "story": {
             "label": "Story",
-            "intro": "What happens in the game, and how it begins."
+            "intro": "What happens in the game, and how it begins.",
+            "encounter": {
+              "label": "Character",
+              "intro": "Who the character is, and how they greet the player."
+            },
+            "duo": {
+              "label": "Characters",
+              "intro": "Who the two characters are, and where their talk begins."
+            }
           },
           "look": {
             "label": "Look",
@@ -1005,7 +1013,7 @@
         "delete": {
           "label": "Delete game",
           "intro": "Remove it for good, with a download first.",
-          "whatGoes": "\"{{name}}\" will be gone for good: its card, story, pictures and share links. Players can no longer start it. This can't be undone.",
+          "whatGoes": "\"{{name}}\" will be gone for good: its title, story, pictures and share links. Players can no longer start it. This can't be undone.",
           "keepFile": "Keep the file, and you can import the game again later, here or on another ChatGameLab server.",
           "confirm": "Delete for good",
           "keep": "Keep it"
@@ -1865,15 +1873,14 @@
     },
     "untitledGame": "Untitled Game",
     "hero": {
-      "journal": "Lab journal · {{date}}",
       "greeting": "Hi {{name}}. What shall we \u003cmark\u003ebuild\u003c/mark\u003e today?",
       "greetingNoName": "Hi. What shall we \u003cmark\u003ebuild\u003c/mark\u003e today?",
       "promptLabel": "Describe a game idea",
-      "promptPlaceholder": "Describe a game idea… the AI will help you shape it",
+      "promptPlaceholder": "Describe your game idea…",
       "create": "Create"
     },
     "continue": {
-      "title": "Continue game",
+      "title": "Continue playing",
       "hint": "pick up where you left off",
       "messages_one": "{{count}} message",
       "messages_other": "{{count}} messages",
@@ -2087,6 +2094,10 @@
       "recording": "Listening… release to send",
       "hearing": "Hearing what you said…"
     },
+    "picture": {
+      "enlarge": "Enlarge the picture",
+      "scene": "Scene picture"
+    },
     "pipeline": {
       "copyLayout": "Copy layout",
       "copied": "Layout copied",
@@ -2122,7 +2133,33 @@
       "pickBlock": "Click a block or a wire in the pipeline to read what it did.",
       "noProblems": "No problems so far.",
       "settingEmpty": "The game leaves this empty.",
-      "newLines": "New"
+      "newLines": "New",
+      "loading": "loading…",
+      "wireNoDetail": "No detail for this wire.",
+      "wireEmpty": "Nothing has crossed this wire yet.",
+      "wireFailed": "Could not read this wire: {{error}}",
+      "carries": "carries",
+      "lastCarried": "last carried",
+      "blockNoDetail": "No detail for {{name}}.",
+      "blockFailed": "Could not read {{name}}: {{error}}",
+      "type": "type",
+      "role": "role",
+      "state": "state",
+      "model": "model",
+      "context": "context",
+      "spent": "spent",
+      "lastOutputs": "last outputs",
+      "lastInputs": "last inputs",
+      "newestFirst": "{{title}} — newest first",
+      "endOfUtterance": "(end of utterance)",
+      "transcript": "conversation",
+      "nothingSpent": "Nothing spent yet.",
+      "total": "total",
+      "totalPartly": "total (partly unpriced)",
+      "fill": "{{share}}% · {{tokens}} of {{window}} tokens",
+      "tokens": "{{n}} tokens",
+      "audioTokens": "{{n}} audio tokens",
+      "images": "{{n}} images"
     },
     "director": {
       "now": "director now",

@@ -668,7 +668,7 @@
           "keep": "Simpan",
           "keepFile": "Simpan filenya, dan kamu dapat mengimpor game ini lagi nanti, di sini atau di server ChatGameLab lain.",
           "label": "Hapus game",
-          "whatGoes": "\"{{name}}\" akan hilang selamanya: kartunya, cerita, gambar, dan tautan berbagi. Pemain tidak dapat memulainya lagi. Tindakan ini tidak dapat dibatalkan."
+          "whatGoes": "\"{{name}}\" akan hilang selamanya: judul, cerita, gambar, dan tautan berbaginya. Pemain tidak dapat memulainya lagi. Tindakan ini tidak dapat dibatalkan."
         },
         "done": "selesai",
         "doneButton": "Selesai",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Apa yang dilihat pemain di galeri: judul dan deskripsi singkat.",
-            "label": "Kartu"
+            "label": "Judul \u0026 deskripsi"
           },
           "look": {
             "intro": "Tampilan gambar game dan halamannya.",
@@ -741,6 +741,14 @@
             "label": "Suara"
           },
           "story": {
+            "duo": {
+              "intro": "Siapa kedua karakter itu, dan di mana percakapan mereka dimulai.",
+              "label": "Para karakter"
+            },
+            "encounter": {
+              "intro": "Siapa karakternya, dan bagaimana ia menyapa pemain.",
+              "label": "Karakter"
+            },
             "intro": "Apa yang terjadi dalam game dan bagaimana game dimulai.",
             "label": "Cerita"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Petualangan",
-        "discussion": "Diskusi",
+        "discussion": "Debat",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "lanjutkan dari bagian terakhir",
       "messages_one": "{{count}} pesan",
       "messages_other": "{{count}} pesan",
-      "title": "Lanjutkan game"
+      "title": "Lanjut bermain"
     },
     "fresh": {
       "empty": "Belum ada game baru.",
@@ -1872,9 +1880,8 @@
       "create": "Buat",
       "greeting": "Hai {{name}}. Apa yang akan kita \u003cmark\u003ebuat\u003c/mark\u003e hari ini?",
       "greetingNoName": "Hai. Apa yang akan kita \u003cmark\u003ebuat\u003c/mark\u003e hari ini?",
-      "journal": "Jurnal lab · {{date}}",
       "promptLabel": "Deskripsikan ide game",
-      "promptPlaceholder": "Deskripsikan ide game… AI akan membantu Anda mengembangkannya"
+      "promptPlaceholder": "Jelaskan ide game-mu…"
     },
     "lab": {
       "gamesCreated": "game yang Anda ciptakan",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Tidak diketahui"
     },
     "insights": {
+      "audioTokens": "{{n}} token audio",
+      "blockFailed": "Tidak dapat membaca {{name}}: {{error}}",
+      "blockNoDetail": "Tidak ada detail untuk {{name}}.",
+      "carries": "membawa",
       "close": "Tutup",
       "collapse": "Ciutkan",
+      "context": "konteks",
       "empty": "Belum ada yang berjalan.",
+      "endOfUtterance": "(akhir ujaran)",
       "expand": "Perluas",
       "feed": "Riwayat",
+      "fill": "{{share}}% · {{tokens}} dari {{window}} token",
       "hide": "Sembunyikan Wawasan",
+      "images": "{{n}} gambar",
       "label": "Wawasan",
+      "lastCarried": "terakhir dibawa",
+      "lastInputs": "input terakhir",
+      "lastOutputs": "output terakhir",
+      "loading": "memuat…",
+      "model": "model",
       "newLines": "Baru",
+      "newestFirst": "{{title}} — terbaru di atas",
       "noProblems": "Belum ada masalah.",
+      "nothingSpent": "Belum ada yang terpakai.",
       "pickBlock": "Klik blok atau kabel dalam alur untuk membaca apa yang dilakukannya.",
+      "role": "peran",
       "settingEmpty": "Game membiarkan ini kosong.",
       "show": "Tampilkan Wawasan",
+      "spent": "terpakai",
+      "state": "status",
       "tabGuardrail": "Aturan perlindungan",
       "tabProblems": "Masalah",
       "tabSelected": "Dipilih",
-      "tabUsage": "Penggunaan"
+      "tabUsage": "Penggunaan",
+      "tokens": "{{n}} token",
+      "total": "total",
+      "totalPartly": "total (sebagian tanpa harga)",
+      "transcript": "percakapan",
+      "type": "jenis",
+      "wireEmpty": "Belum ada yang melewati kabel ini.",
+      "wireFailed": "Tidak dapat membaca kabel ini: {{error}}",
+      "wireNoDetail": "Tidak ada detail untuk kabel ini."
     },
     "launch": {
       "chooseMode": "Bagaimana kamu ingin bermain?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Game ini dihentikan oleh penyedia AI: percakapan mengarah ke sesuatu yang tidak diizinkan oleh aturan keamanannya. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja.",
       "unknown": "Game ini telah berakhir. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja."
+    },
+    "picture": {
+      "enlarge": "Perbesar gambar",
+      "scene": "Gambar adegan"
     },
     "pipeline": {
       "compact": "Padatkan utas",

@@ -668,7 +668,7 @@
           "keep": "Zachowaj",
           "keepFile": "Zachowaj plik, a później możesz ponownie zaimportować grę tutaj lub na innym serwerze ChatGameLab.",
           "label": "Usuń grę",
-          "whatGoes": "„{{name}}” zniknie na zawsze: jej karta, historia, obrazy i linki udostępniania. Gracze nie będą już mogli jej uruchomić. Tej czynności nie można cofnąć."
+          "whatGoes": "„{{name}}” zniknie na zawsze: jej tytuł, historia, obrazy i linki udostępniania. Gracze nie będą już mogli jej uruchomić. Tej czynności nie można cofnąć."
         },
         "done": "gotowe",
         "doneButton": "Gotowe",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "To, co gracze widzą w galerii: tytuł i krótki opis.",
-            "label": "Karta"
+            "label": "Tytuł i opis"
           },
           "look": {
             "intro": "Wygląd obrazów gry i jej strony.",
@@ -741,6 +741,14 @@
             "label": "Dźwięk"
           },
           "story": {
+            "duo": {
+              "intro": "Kim są obie postacie i gdzie zaczyna się ich rozmowa.",
+              "label": "Postacie"
+            },
+            "encounter": {
+              "intro": "Kim jest postać i jak wita gracza.",
+              "label": "Postać"
+            },
             "intro": "Co dzieje się w grze i jak się zaczyna.",
             "label": "Historia"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Przygoda",
-        "discussion": "Dyskusja",
+        "discussion": "Debata",
         "npc": "Postać"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "wróć do miejsca, w którym skończyłeś",
       "messages_one": "{{count}} wiadomość",
       "messages_other": "{{count}} wiadomości",
-      "title": "Kontynuuj grę"
+      "title": "Graj dalej"
     },
     "fresh": {
       "empty": "Nie ma jeszcze nowych gier.",
@@ -1872,9 +1880,8 @@
       "create": "Utwórz",
       "greeting": "Cześć, {{name}}. Co dziś \u003cmark\u003ezbudujemy\u003c/mark\u003e?",
       "greetingNoName": "Cześć. Co dziś \u003cmark\u003ezbudujemy\u003c/mark\u003e?",
-      "journal": "Dziennik laboratorium · {{date}}",
       "promptLabel": "Opisz pomysł na grę",
-      "promptPlaceholder": "Opisz pomysł na grę… AI pomoże ci go rozwinąć"
+      "promptPlaceholder": "Opisz swój pomysł na grę…"
     },
     "lab": {
       "gamesCreated": "wymyślone przez ciebie gry",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Nieznane"
     },
     "insights": {
+      "audioTokens": "tokeny audio: {{n}}",
+      "blockFailed": "Nie udało się odczytać {{name}}: {{error}}",
+      "blockNoDetail": "Brak szczegółów dla {{name}}.",
+      "carries": "przenosi",
       "close": "Zamknij",
       "collapse": "Zwiń",
+      "context": "kontekst",
       "empty": "Nic jeszcze nie zostało uruchomione.",
+      "endOfUtterance": "(koniec wypowiedzi)",
       "expand": "Rozwiń",
       "feed": "Historia",
+      "fill": "{{share}}% · {{tokens}} z {{window}} tokenów",
       "hide": "Ukryj informacje",
+      "images": "obrazy: {{n}}",
       "label": "Informacje",
+      "lastCarried": "ostatnio przeniesiono",
+      "lastInputs": "ostatnie wejścia",
+      "lastOutputs": "ostatnie wyjścia",
+      "loading": "wczytywanie…",
+      "model": "model",
       "newLines": "Nowe",
+      "newestFirst": "{{title}} – od najnowszych",
       "noProblems": "Jak dotąd brak problemów.",
+      "nothingSpent": "Nic jeszcze nie zużyto.",
       "pickBlock": "Kliknij blok lub połączenie w potoku, aby zobaczyć, co zrobiło.",
+      "role": "rola",
       "settingEmpty": "Gra pozostawia to puste.",
       "show": "Pokaż informacje",
+      "spent": "zużyto",
+      "state": "stan",
       "tabGuardrail": "Zabezpieczenie",
       "tabProblems": "Problemy",
       "tabSelected": "Wybrane",
-      "tabUsage": "Wykorzystanie"
+      "tabUsage": "Wykorzystanie",
+      "tokens": "tokeny: {{n}}",
+      "total": "łącznie",
+      "totalPartly": "łącznie (częściowo bez ceny)",
+      "transcript": "rozmowa",
+      "type": "typ",
+      "wireEmpty": "Przez to połączenie nic jeszcze nie przeszło.",
+      "wireFailed": "Nie udało się odczytać tego połączenia: {{error}}",
+      "wireNoDetail": "Brak szczegółów dla tego połączenia."
     },
     "launch": {
       "chooseMode": "Jak chcesz grać?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Ta gra została zatrzymana przez dostawcę AI: rozmowa potoczyła się w kierunku, na który nie pozwalają jego zasady bezpieczeństwa. Nadal możesz przeczytać wszystko, co zostało powiedziane, i rozpocząć nową grę, kiedy tylko zechcesz.",
       "unknown": "Ta gra się skończyła. Nadal możesz przeczytać wszystko, co zostało powiedziane, i rozpocząć nową grę, kiedy tylko zechcesz."
+    },
+    "picture": {
+      "enlarge": "Powiększ obraz",
+      "scene": "Obraz sceny"
     },
     "pipeline": {
       "compact": "Kompaktuj wątek",

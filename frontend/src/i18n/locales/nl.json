@@ -668,7 +668,7 @@
           "keep": "Behouden",
           "keepFile": "Bewaar het bestand, dan kun je het spel later opnieuw importeren, hier of op een andere ChatGameLab-server.",
           "label": "Spel verwijderen",
-          "whatGoes": "\"{{name}}\" is definitief weg: de kaart, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
+          "whatGoes": "\"{{name}}\" is definitief weg: de titel, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
         },
         "done": "klaar",
         "doneButton": "Klaar",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Wat spelers in de galerij zien: de titel en een korte beschrijving.",
-            "label": "Kaart"
+            "label": "Titel en beschrijving"
           },
           "look": {
             "intro": "Hoe de afbeeldingen en de pagina van het spel eruitzien.",
@@ -741,6 +741,14 @@
             "label": "Geluid"
           },
           "story": {
+            "duo": {
+              "intro": "Wie de twee personages zijn en waar hun gesprek begint.",
+              "label": "Personages"
+            },
+            "encounter": {
+              "intro": "Wie het personage is en hoe het de speler begroet.",
+              "label": "Personage"
+            },
             "intro": "Wat er in het spel gebeurt en hoe het begint.",
             "label": "Verhaal"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Avontuur",
-        "discussion": "Discussie",
+        "discussion": "Debat",
         "npc": "Personage"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "ga verder waar je gebleven was",
       "messages_one": "{{count}} bericht",
       "messages_other": "{{count}} berichten",
-      "title": "Spel hervatten"
+      "title": "Verder spelen"
     },
     "fresh": {
       "empty": "Nog geen nieuwe spellen.",
@@ -1872,9 +1880,8 @@
       "create": "Maken",
       "greeting": "Hoi {{name}}. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
       "greetingNoName": "Hoi. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
-      "journal": "Labjournaal · {{date}}",
       "promptLabel": "Beschrijf een spelidee",
-      "promptPlaceholder": "Beschrijf een spelidee… de AI helpt je het uit te werken"
+      "promptPlaceholder": "Beschrijf je spelidee…"
     },
     "lab": {
       "gamesCreated": "spellen die je hebt bedacht",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Onbekend"
     },
     "insights": {
+      "audioTokens": "{{n}} audiotokens",
+      "blockFailed": "{{name}} kon niet worden gelezen: {{error}}",
+      "blockNoDetail": "Geen details voor {{name}}.",
+      "carries": "draagt",
       "close": "Sluiten",
       "collapse": "Inklappen",
+      "context": "context",
       "empty": "Er is nog niets uitgevoerd.",
+      "endOfUtterance": "(einde van de uiting)",
       "expand": "Uitklappen",
       "feed": "Geschiedenis",
+      "fill": "{{share}}% · {{tokens}} van {{window}} tokens",
       "hide": "Inzichten verbergen",
+      "images": "{{n}} afbeeldingen",
       "label": "Inzichten",
+      "lastCarried": "laatst gedragen",
+      "lastInputs": "laatste invoer",
+      "lastOutputs": "laatste uitvoer",
+      "loading": "laden…",
+      "model": "model",
       "newLines": "Nieuw",
+      "newestFirst": "{{title}} – nieuwste eerst",
       "noProblems": "Tot nu toe geen problemen.",
+      "nothingSpent": "Nog niets verbruikt.",
       "pickBlock": "Klik op een blok of verbinding in de pijplijn om te lezen wat het heeft gedaan.",
+      "role": "rol",
       "settingEmpty": "Het spel laat dit leeg.",
       "show": "Inzichten tonen",
+      "spent": "verbruikt",
+      "state": "toestand",
       "tabGuardrail": "Beschermingsregel",
       "tabProblems": "Problemen",
       "tabSelected": "Geselecteerd",
-      "tabUsage": "Gebruik"
+      "tabUsage": "Gebruik",
+      "tokens": "{{n}} tokens",
+      "total": "totaal",
+      "totalPartly": "totaal (deels zonder prijs)",
+      "transcript": "gesprek",
+      "type": "type",
+      "wireEmpty": "Er is nog niets over deze verbinding gegaan.",
+      "wireFailed": "Deze verbinding kon niet worden gelezen: {{error}}",
+      "wireNoDetail": "Geen details voor deze verbinding."
     },
     "launch": {
       "chooseMode": "Hoe wil je spelen?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Dit spel is gestopt door de AI-aanbieder: het gesprek ging een richting uit die volgens de veiligheidsregels niet is toegestaan. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten.",
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
+    },
+    "picture": {
+      "enlarge": "Afbeelding vergroten",
+      "scene": "Afbeelding van de scène"
     },
     "pipeline": {
       "compact": "Thread comprimeren",

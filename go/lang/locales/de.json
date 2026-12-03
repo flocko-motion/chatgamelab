@@ -820,7 +820,7 @@
       "genres": {
         "adventure": "Abenteuer",
         "npc": "Charakter",
-        "discussion": "Diskussion"
+        "discussion": "Debatte"
       },
       "features": {
         "images": "Bildern",
@@ -871,12 +871,20 @@
         },
         "pages": {
           "card": {
-            "label": "Karte",
+            "label": "Titel & Beschreibung",
             "intro": "Was Spielende in der Galerie sehen: den Titel und eine kurze Beschreibung."
           },
           "story": {
             "label": "Geschichte",
-            "intro": "Was im Spiel passiert und wie es beginnt."
+            "intro": "Was im Spiel passiert und wie es beginnt.",
+            "encounter": {
+              "label": "Figur",
+              "intro": "Wer die Figur ist und wie sie die Spielenden begrüßt."
+            },
+            "duo": {
+              "label": "Figuren",
+              "intro": "Wer die beiden Figuren sind und wo ihr Gespräch beginnt."
+            }
           },
           "look": {
             "label": "Aussehen",
@@ -1005,7 +1013,7 @@
         "delete": {
           "label": "Spiel löschen",
           "intro": "Für immer entfernen, vorher herunterladen.",
-          "whatGoes": "„{{name}}“ ist dann für immer weg: seine Karte, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
+          "whatGoes": "„{{name}}“ ist dann für immer weg: Titel, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
           "keepFile": "Behalte die Datei, dann kannst du das Spiel später wieder importieren, hier oder auf einem anderen ChatGameLab-Server.",
           "confirm": "Für immer löschen",
           "keep": "Behalten"
@@ -1865,11 +1873,10 @@
     },
     "untitledGame": "Unbenanntes Spiel",
     "hero": {
-      "journal": "Laborbuch · {{date}}",
       "greeting": "Hallo {{name}}. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "greetingNoName": "Hallo. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "promptLabel": "Beschreibe eine Spielidee",
-      "promptPlaceholder": "Beschreibe eine Spielidee … die KI hilft dir, sie auszuarbeiten",
+      "promptPlaceholder": "Beschreibe deine Spielidee …",
       "create": "Erstellen"
     },
     "continue": {
@@ -2087,6 +2094,10 @@
       "recording": "Ich höre zu… zum Senden loslassen",
       "hearing": "Deine Worte kommen an…"
     },
+    "picture": {
+      "enlarge": "Bild vergrößern",
+      "scene": "Szenenbild"
+    },
     "pipeline": {
       "copyLayout": "Layout kopieren",
       "copied": "Layout kopiert",
@@ -2122,7 +2133,33 @@
       "pickBlock": "Klick im Ablauf auf einen Baustein oder eine Verbindung, um zu sehen, was dort passiert ist.",
       "noProblems": "Bisher keine Probleme.",
       "settingEmpty": "Das Spiel lässt das leer.",
-      "newLines": "Neu"
+      "newLines": "Neu",
+      "loading": "lädt …",
+      "wireNoDetail": "Zu dieser Verbindung gibt es keine Details.",
+      "wireEmpty": "Über diese Verbindung ist noch nichts gelaufen.",
+      "wireFailed": "Die Verbindung ließ sich nicht lesen: {{error}}",
+      "carries": "trägt",
+      "lastCarried": "zuletzt getragen",
+      "blockNoDetail": "Zu {{name}} gibt es keine Details.",
+      "blockFailed": "{{name}} ließ sich nicht lesen: {{error}}",
+      "type": "Typ",
+      "role": "Rolle",
+      "state": "Zustand",
+      "model": "Modell",
+      "context": "Kontext",
+      "spent": "verbraucht",
+      "lastOutputs": "letzte Ausgaben",
+      "lastInputs": "letzte Eingaben",
+      "newestFirst": "{{title}} – neueste zuerst",
+      "endOfUtterance": "(Ende der Äußerung)",
+      "transcript": "Gespräch",
+      "nothingSpent": "Noch nichts verbraucht.",
+      "total": "gesamt",
+      "totalPartly": "gesamt (teils ohne Preis)",
+      "fill": "{{share}} % · {{tokens}} von {{window}} Tokens",
+      "tokens": "{{n}} Tokens",
+      "audioTokens": "{{n}} Audio-Tokens",
+      "images": "{{n}} Bilder"
     },
     "director": {
       "now": "Regie jetzt",

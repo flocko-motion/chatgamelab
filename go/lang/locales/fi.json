@@ -668,7 +668,7 @@
           "keep": "Säilytä",
           "keepFile": "Säilytä tiedosto, niin voit tuoda pelin myöhemmin uudelleen tänne tai toiselle ChatGameLab-palvelimelle.",
           "label": "Poista peli",
-          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen kortti, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
+          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen nimi, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
         },
         "done": "valmis",
         "doneButton": "Valmis",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Mitä pelaajat näkevät galleriassa: nimi ja lyhyt kuvaus.",
-            "label": "Kortti"
+            "label": "Nimi ja kuvaus"
           },
           "look": {
             "intro": "Miltä pelin kuvat ja sivu näyttävät.",
@@ -741,6 +741,14 @@
             "label": "Ääni"
           },
           "story": {
+            "duo": {
+              "intro": "Keitä kaksi hahmoa ovat ja mistä heidän keskustelunsa alkaa.",
+              "label": "Hahmot"
+            },
+            "encounter": {
+              "intro": "Kuka hahmo on ja miten se tervehtii pelaajaa.",
+              "label": "Hahmo"
+            },
             "intro": "Mitä pelissä tapahtuu ja miten se alkaa.",
             "label": "Tarina"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Seikkailu",
-        "discussion": "Keskustelu",
+        "discussion": "Väittely",
         "npc": "Hahmo"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "jatka siitä, mihin jäit",
       "messages_one": "{{count}} viesti",
       "messages_other": "{{count}} viestiä",
-      "title": "Jatka peliä"
+      "title": "Pelaa eteenpäin"
     },
     "fresh": {
       "empty": "Ei vielä uusia pelejä.",
@@ -1872,9 +1880,8 @@
       "create": "Luo",
       "greeting": "Hei {{name}}. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
       "greetingNoName": "Hei. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
-      "journal": "Laboratoriopäiväkirja · {{date}}",
       "promptLabel": "Kuvaile peli-idea",
-      "promptPlaceholder": "Kuvaile peli-idea… tekoäly auttaa sinua kehittämään sitä"
+      "promptPlaceholder": "Kuvaile peli-ideasi…"
     },
     "lab": {
       "gamesCreated": "keksimääsi peliä",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Tuntematon"
     },
     "insights": {
+      "audioTokens": "{{n}} äänitokenia",
+      "blockFailed": "Kohdetta {{name}} ei voitu lukea: {{error}}",
+      "blockNoDetail": "Kohteesta {{name}} ei ole tietoja.",
+      "carries": "kuljettaa",
       "close": "Sulje",
       "collapse": "Kutista",
+      "context": "konteksti",
       "empty": "Mitään ei ole vielä suoritettu.",
+      "endOfUtterance": "(puheenvuoro päättyi)",
       "expand": "Laajenna",
       "feed": "Historia",
+      "fill": "{{share}} % · {{tokens}} / {{window}} tokenia",
       "hide": "Piilota tiedot",
+      "images": "{{n}} kuvaa",
       "label": "Tiedot",
+      "lastCarried": "viimeksi kuljetettu",
+      "lastInputs": "viimeisimmät syötteet",
+      "lastOutputs": "viimeisimmät tulosteet",
+      "loading": "ladataan…",
+      "model": "malli",
       "newLines": "Uutta",
+      "newestFirst": "{{title}} – uusin ensin",
       "noProblems": "Ongelmatilanteita ei ole toistaiseksi.",
+      "nothingSpent": "Mitään ei ole vielä käytetty.",
       "pickBlock": "Napsauta työnkulun lohkoa tai yhteyttä nähdäksesi, mitä se teki.",
+      "role": "rooli",
       "settingEmpty": "Peli jättää tämän tyhjäksi.",
       "show": "Näytä tiedot",
+      "spent": "käytetty",
+      "state": "tila",
       "tabGuardrail": "Suojaraja",
       "tabProblems": "Ongelmat",
       "tabSelected": "Valittu",
-      "tabUsage": "Käyttö"
+      "tabUsage": "Käyttö",
+      "tokens": "{{n}} tokenia",
+      "total": "yhteensä",
+      "totalPartly": "yhteensä (osin ilman hintaa)",
+      "transcript": "keskustelu",
+      "type": "tyyppi",
+      "wireEmpty": "Tämän yhteyden kautta ei ole vielä kulkenut mitään.",
+      "wireFailed": "Yhteyttä ei voitu lukea: {{error}}",
+      "wireNoDetail": "Tästä yhteydestä ei ole tietoja."
     },
     "launch": {
       "chooseMode": "Miten haluat pelata?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Tekoälypalveluntarjoaja lopetti tämän pelin: keskustelu eteni suuntaan, jota sen turvallisuussäännöt eivät salli. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat.",
       "unknown": "Peli on päättynyt. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat."
+    },
+    "picture": {
+      "enlarge": "Suurenna kuva",
+      "scene": "Kohtauksen kuva"
     },
     "pipeline": {
       "compact": "Tiivistä ketju",

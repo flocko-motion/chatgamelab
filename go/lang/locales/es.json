@@ -668,7 +668,7 @@
           "keep": "Conservarlo",
           "keepFile": "Conserva el archivo y podrás volver a importar el juego más adelante, aquí o en otro servidor de ChatGameLab.",
           "label": "Eliminar juego",
-          "whatGoes": "\"{{name}}\" desaparecerá definitivamente: su tarjeta, historia, imágenes y enlaces para compartir. Ya no se podrá iniciar. Esta acción no se puede deshacer."
+          "whatGoes": "\"{{name}}\" desaparecerá definitivamente: su título, historia, imágenes y enlaces para compartir. Ya no se podrá iniciar. Esta acción no se puede deshacer."
         },
         "done": "listo",
         "doneButton": "Listo",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Lo que quienes jueguen verán en la galería: el título y una breve descripción.",
-            "label": "Tarjeta"
+            "label": "Título y descripción"
           },
           "look": {
             "intro": "El aspecto de las imágenes del juego y de su página.",
@@ -741,6 +741,14 @@
             "label": "Sonido"
           },
           "story": {
+            "duo": {
+              "intro": "Quiénes son los dos personajes y dónde empieza su conversación.",
+              "label": "Personajes"
+            },
+            "encounter": {
+              "intro": "Quién es el personaje y cómo saluda a quien juega.",
+              "label": "Personaje"
+            },
             "intro": "Qué ocurre en el juego y cómo comienza.",
             "label": "Historia"
           }
@@ -1861,7 +1869,7 @@
       "hint": "retoma la partida donde la dejaste",
       "messages_one": "{{count}} mensaje",
       "messages_other": "{{count}} mensajes",
-      "title": "Continuar el juego"
+      "title": "Seguir jugando"
     },
     "fresh": {
       "empty": "Todavía no hay juegos nuevos.",
@@ -1872,9 +1880,8 @@
       "create": "Crear",
       "greeting": "Hola, {{name}}. ¿Qué vamos a \u003cmark\u003econstruir\u003c/mark\u003e hoy?",
       "greetingNoName": "Hola. ¿Qué vamos a \u003cmark\u003econstruir\u003c/mark\u003e hoy?",
-      "journal": "Diario del laboratorio · {{date}}",
       "promptLabel": "Describe una idea para un juego",
-      "promptPlaceholder": "Describe una idea para un juego… la IA te ayudará a desarrollarla"
+      "promptPlaceholder": "Describe tu idea de juego…"
     },
     "lab": {
       "gamesCreated": "juegos que has inventado",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Desconocido"
     },
     "insights": {
+      "audioTokens": "{{n}} tokens de audio",
+      "blockFailed": "No se pudo leer {{name}}: {{error}}",
+      "blockNoDetail": "No hay detalles de {{name}}.",
+      "carries": "transporta",
       "close": "Cerrar",
       "collapse": "Contraer",
+      "context": "contexto",
       "empty": "Todavía no se ha ejecutado nada.",
+      "endOfUtterance": "(fin del enunciado)",
       "expand": "Expandir",
       "feed": "Historial",
+      "fill": "{{share}} % · {{tokens}} de {{window}} tokens",
       "hide": "Ocultar información",
+      "images": "{{n}} imágenes",
       "label": "Información",
+      "lastCarried": "último transporte",
+      "lastInputs": "últimas entradas",
+      "lastOutputs": "últimas salidas",
+      "loading": "cargando…",
+      "model": "modelo",
       "newLines": "Nuevo",
+      "newestFirst": "{{title}} — lo más reciente primero",
       "noProblems": "No hay problemas por ahora.",
+      "nothingSpent": "Aún no se ha consumido nada.",
       "pickBlock": "Haz clic en un bloque o una conexión del flujo para ver qué ha hecho.",
+      "role": "rol",
       "settingEmpty": "El juego deja esto vacío.",
       "show": "Mostrar información",
+      "spent": "consumido",
+      "state": "estado",
       "tabGuardrail": "Norma de protección",
       "tabProblems": "Problemas",
       "tabSelected": "Seleccionado",
-      "tabUsage": "Uso"
+      "tabUsage": "Uso",
+      "tokens": "{{n}} tokens",
+      "total": "total",
+      "totalPartly": "total (en parte sin precio)",
+      "transcript": "conversación",
+      "type": "tipo",
+      "wireEmpty": "Todavía no ha pasado nada por esta conexión.",
+      "wireFailed": "No se pudo leer esta conexión: {{error}}",
+      "wireNoDetail": "No hay detalles de esta conexión."
     },
     "launch": {
       "chooseMode": "¿Cómo quieres jugar?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "El proveedor de IA ha detenido este juego: la conversación tomó una dirección que sus normas de seguridad no permiten. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras.",
       "unknown": "Este juego ha terminado. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras."
+    },
+    "picture": {
+      "enlarge": "Ampliar la imagen",
+      "scene": "Imagen de la escena"
     },
     "pipeline": {
       "compact": "Compactar hilo",

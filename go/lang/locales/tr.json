@@ -668,7 +668,7 @@
           "keep": "Sakla",
           "keepFile": "Dosyayı sakla; böylece oyunu daha sonra buraya veya başka bir ChatGameLab sunucusuna yeniden içe aktarabilirsin.",
           "label": "Oyunu sil",
-          "whatGoes": "\"{{name}}\" kalıcı olarak silinecek: kartı, hikâyesi, görselleri ve paylaşım bağlantıları. Oyuncular artık oyunu başlatamayacak. Bu işlem geri alınamaz."
+          "whatGoes": "\"{{name}}\" kalıcı olarak silinecek: başlığı, hikâyesi, görselleri ve paylaşım bağlantıları. Oyuncular artık oyunu başlatamayacak. Bu işlem geri alınamaz."
         },
         "done": "tamamlandı",
         "doneButton": "Tamam",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Oyuncuların galeride gördüğü şeyler: başlık ve kısa açıklama.",
-            "label": "Kart"
+            "label": "Başlık ve açıklama"
           },
           "look": {
             "intro": "Oyunun görsellerinin ve sayfasının nasıl görüneceği.",
@@ -741,6 +741,14 @@
             "label": "Ses"
           },
           "story": {
+            "duo": {
+              "intro": "İki karakterin kim olduğu ve sohbetlerinin nerede başladığı.",
+              "label": "Karakterler"
+            },
+            "encounter": {
+              "intro": "Karakterin kim olduğu ve oyuncuyu nasıl karşıladığı.",
+              "label": "Karakter"
+            },
             "intro": "Oyunda neler olduğu ve nasıl başladığı.",
             "label": "Hikâye"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Macera",
-        "discussion": "Tartışma",
+        "discussion": "Münazara",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "kaldığın yerden devam et",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaj",
-      "title": "Oyuna devam et"
+      "title": "Oynamaya devam et"
     },
     "fresh": {
       "empty": "Henüz yeni oyun yok.",
@@ -1872,9 +1880,8 @@
       "create": "Oluştur",
       "greeting": "Merhaba {{name}}. Bugün ne \u003cmark\u003einşa\u003c/mark\u003e edelim?",
       "greetingNoName": "Merhaba. Bugün ne \u003cmark\u003einşa\u003c/mark\u003e edelim?",
-      "journal": "Laboratuvar günlüğü · {{date}}",
       "promptLabel": "Bir oyun fikri anlatın",
-      "promptPlaceholder": "Bir oyun fikri anlatın… yapay zekâ onu şekillendirmenize yardımcı olur"
+      "promptPlaceholder": "Oyun fikrini anlat…"
     },
     "lab": {
       "gamesCreated": "icat ettiğiniz oyunlar",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Bilinmiyor"
     },
     "insights": {
+      "audioTokens": "{{n}} ses tokenı",
+      "blockFailed": "{{name}} okunamadı: {{error}}",
+      "blockNoDetail": "{{name}} için ayrıntı yok.",
+      "carries": "taşıdığı",
       "close": "Kapat",
       "collapse": "Daralt",
+      "context": "bağlam",
       "empty": "Henüz hiçbir şey çalıştırılmadı.",
+      "endOfUtterance": "(ifadenin sonu)",
       "expand": "Genişlet",
       "feed": "Geçmiş",
+      "fill": "%{{share}} · {{tokens}} / {{window}} token",
       "hide": "İçgörüleri gizle",
+      "images": "{{n}} görsel",
       "label": "İçgörüler",
+      "lastCarried": "en son taşınan",
+      "lastInputs": "son girdiler",
+      "lastOutputs": "son çıktılar",
+      "loading": "yükleniyor…",
+      "model": "model",
       "newLines": "Yeni",
+      "newestFirst": "{{title}} — en yeni önce",
       "noProblems": "Şimdiye kadar sorun yok.",
+      "nothingSpent": "Henüz hiçbir şey harcanmadı.",
       "pickBlock": "Ne yaptığını görmek için işlem akışında bir bloğa veya bağlantıya tıkla.",
+      "role": "rol",
       "settingEmpty": "Oyun bunu boş bırakıyor.",
       "show": "İçgörüleri göster",
+      "spent": "harcanan",
+      "state": "durum",
       "tabGuardrail": "Koruma kuralı",
       "tabProblems": "Sorunlar",
       "tabSelected": "Seçili",
-      "tabUsage": "Kullanım"
+      "tabUsage": "Kullanım",
+      "tokens": "{{n}} token",
+      "total": "toplam",
+      "totalPartly": "toplam (kısmen fiyatsız)",
+      "transcript": "konuşma",
+      "type": "tür",
+      "wireEmpty": "Bu bağlantıdan henüz hiçbir şey geçmedi.",
+      "wireFailed": "Bu bağlantı okunamadı: {{error}}",
+      "wireNoDetail": "Bu bağlantı için ayrıntı yok."
     },
     "launch": {
       "chooseMode": "Nasıl oynamak istiyorsun?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Bu oyun yapay zekâ sağlayıcısı tarafından durduruldu: Konuşma, güvenlik kurallarının izin vermediği bir yöne gitti. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin.",
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
+    },
+    "picture": {
+      "enlarge": "Resmi büyüt",
+      "scene": "Sahne resmi"
     },
     "pipeline": {
       "compact": "Konuyu sıkıştır",

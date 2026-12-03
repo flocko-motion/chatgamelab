@@ -668,7 +668,7 @@
           "keep": "유지하기",
           "keepFile": "파일을 보관하면 나중에 여기 또는 다른 ChatGameLab 서버에서 게임을 다시 가져올 수 있습니다.",
           "label": "게임 삭제",
-          "whatGoes": "\"{{name}}\"이(가) 완전히 사라집니다: 카드, 이야기, 그림, 공유 링크가 모두 삭제됩니다. 더 이상 플레이를 시작할 수 없습니다. 실행 취소할 수 없습니다."
+          "whatGoes": "\"{{name}}\"이(가) 완전히 사라집니다: 제목, 이야기, 그림, 공유 링크가 모두 삭제됩니다. 더 이상 플레이를 시작할 수 없습니다. 실행 취소할 수 없습니다."
         },
         "done": "완료",
         "doneButton": "완료",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "플레이어가 갤러리에서 보는 내용입니다: 제목과 짧은 설명.",
-            "label": "카드"
+            "label": "제목 및 설명"
           },
           "look": {
             "intro": "게임의 그림과 페이지가 표시되는 방식입니다.",
@@ -741,6 +741,14 @@
             "label": "음성"
           },
           "story": {
+            "duo": {
+              "intro": "두 캐릭터가 누구인지, 대화가 어디서 시작되는지.",
+              "label": "캐릭터들"
+            },
+            "encounter": {
+              "intro": "캐릭터가 누구인지, 플레이어를 어떻게 맞이하는지.",
+              "label": "캐릭터"
+            },
             "intro": "게임에서 일어나는 일과 게임이 시작되는 방식입니다.",
             "label": "이야기"
           }
@@ -1861,7 +1869,7 @@
       "hint": "중단한 지점부터 계속하기",
       "messages_one": "메시지 {{count}}개",
       "messages_other": "메시지 {{count}}개",
-      "title": "게임 계속하기"
+      "title": "이어서 플레이하기"
     },
     "fresh": {
       "empty": "아직 새 게임이 없습니다.",
@@ -1872,9 +1880,8 @@
       "create": "만들기",
       "greeting": "{{name}}님, 오늘은 무엇을 \u003cmark\u003e만들어\u003c/mark\u003e 볼까요?",
       "greetingNoName": "안녕하세요. 오늘은 무엇을 \u003cmark\u003e만들어\u003c/mark\u003e 볼까요?",
-      "journal": "연구실 기록 · {{date}}",
       "promptLabel": "게임 아이디어를 설명하세요",
-      "promptPlaceholder": "게임 아이디어를 설명하세요… AI가 아이디어를 구체화하도록 도와줍니다"
+      "promptPlaceholder": "게임 아이디어를 적어 보세요…"
     },
     "lab": {
       "gamesCreated": "내가 만든 게임",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "알 수 없음"
     },
     "insights": {
+      "audioTokens": "{{n}} 오디오 토큰",
+      "blockFailed": "{{name}}을(를) 읽을 수 없습니다: {{error}}",
+      "blockNoDetail": "{{name}}에 대한 세부 정보가 없습니다.",
+      "carries": "전달 내용",
       "close": "닫기",
       "collapse": "접기",
+      "context": "컨텍스트",
       "empty": "아직 실행된 항목이 없습니다.",
+      "endOfUtterance": "(발화 끝)",
       "expand": "펼치기",
       "feed": "기록",
+      "fill": "{{share}}% · {{window}} 토큰 중 {{tokens}}",
       "hide": "인사이트 숨기기",
+      "images": "이미지 {{n}}개",
       "label": "인사이트",
+      "lastCarried": "마지막 전달 내용",
+      "lastInputs": "최근 입력",
+      "lastOutputs": "최근 출력",
+      "loading": "불러오는 중…",
+      "model": "모델",
       "newLines": "새 내용",
+      "newestFirst": "{{title}} — 최신순",
       "noProblems": "현재까지 문제가 없습니다.",
+      "nothingSpent": "아직 지출이 없습니다.",
       "pickBlock": "파이프라인에서 블록이나 연결선을 클릭하면 해당 항목의 작업 내용을 확인할 수 있습니다.",
+      "role": "역할",
       "settingEmpty": "게임에서 이 항목을 비워 두었습니다.",
       "show": "인사이트 표시",
+      "spent": "지출",
+      "state": "상태",
       "tabGuardrail": "보호 규칙",
       "tabProblems": "문제",
       "tabSelected": "선택됨",
-      "tabUsage": "사용량"
+      "tabUsage": "사용량",
+      "tokens": "{{n}} 토큰",
+      "total": "합계",
+      "totalPartly": "합계(일부 가격 없음)",
+      "transcript": "대화",
+      "type": "유형",
+      "wireEmpty": "아직 이 연결선을 지나간 것이 없습니다.",
+      "wireFailed": "이 연결선을 읽을 수 없습니다: {{error}}",
+      "wireNoDetail": "이 연결선에 대한 세부 정보가 없습니다."
     },
     "launch": {
       "chooseMode": "어떻게 플레이하시겠습니까?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "이 게임은 AI 제공업체에 의해 중단되었습니다. 대화가 안전 규정에서 허용하지 않는 방향으로 진행되었기 때문입니다. 지금까지 오간 모든 내용을 계속 읽을 수 있으며, 원할 때 언제든 새 게임을 시작할 수 있습니다.",
       "unknown": "게임이 종료되었습니다. 지금까지 오간 모든 내용을 계속 읽을 수 있으며, 원할 때 언제든 새 게임을 시작할 수 있습니다."
+    },
+    "picture": {
+      "enlarge": "그림 크게 보기",
+      "scene": "장면 그림"
     },
     "pipeline": {
       "compact": "스레드 압축",

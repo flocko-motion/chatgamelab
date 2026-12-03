@@ -668,7 +668,7 @@
           "keep": "Obdrži",
           "keepFile": "Obdržite datoteko in igro boste lahko pozneje znova uvozili tukaj ali na drugem strežniku ChatGameLab.",
           "label": "Izbriši igro",
-          "whatGoes": "\"{{name}}\" bo trajno izginila: njena kartica, zgodba, slike in povezave za deljenje. Igralci je ne bodo mogli več zagnati. Tega ni mogoče razveljaviti."
+          "whatGoes": "\"{{name}}\" bo trajno izginila: njen naslov, zgodba, slike in povezave za deljenje. Igralci je ne bodo mogli več zagnati. Tega ni mogoče razveljaviti."
         },
         "done": "končano",
         "doneButton": "Končano",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Kaj igralci vidijo v galeriji: naslov in kratek opis.",
-            "label": "Kartica"
+            "label": "Naslov in opis"
           },
           "look": {
             "intro": "Kako so videti slike igre in njena stran.",
@@ -741,6 +741,14 @@
             "label": "Zvok"
           },
           "story": {
+            "duo": {
+              "intro": "Kdo sta lika in kje se začne njun pogovor.",
+              "label": "Lika"
+            },
+            "encounter": {
+              "intro": "Kdo je lik in kako pozdravi igralca.",
+              "label": "Lik"
+            },
             "intro": "Kaj se zgodi v igri in kako se začne.",
             "label": "Zgodba"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Pustolovščina",
-        "discussion": "Razprava",
+        "discussion": "Debata",
         "npc": "Lik"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "nadaljujte tam, kjer ste končali",
       "messages_one": "{{count}} sporočilo",
       "messages_other": "{{count}} sporočil",
-      "title": "Nadaljuj igro"
+      "title": "Igraj naprej"
     },
     "fresh": {
       "empty": "Novih iger še ni.",
@@ -1872,9 +1880,8 @@
       "create": "Ustvari",
       "greeting": "Živjo, {{name}}. Kaj bomo danes \u003cmark\u003eustvarili\u003c/mark\u003e?",
       "greetingNoName": "Živjo. Kaj bomo danes \u003cmark\u003eustvarili\u003c/mark\u003e?",
-      "journal": "Laboratorijski dnevnik · {{date}}",
       "promptLabel": "Opišite zamisel za igro",
-      "promptPlaceholder": "Opišite zamisel za igro … umetna inteligenca vam jo bo pomagala razviti"
+      "promptPlaceholder": "Opiši svojo idejo za igro…"
     },
     "lab": {
       "gamesCreated": "iger, ki ste jih ustvarili",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Neznano"
     },
     "insights": {
+      "audioTokens": "zvočni žetoni: {{n}}",
+      "blockFailed": "{{name}} ni bilo mogoče prebrati: {{error}}",
+      "blockNoDetail": "Za {{name}} ni podrobnosti.",
+      "carries": "prenaša",
       "close": "Zapri",
       "collapse": "Strni",
+      "context": "kontekst",
       "empty": "Zaenkrat se še ni nič izvedlo.",
+      "endOfUtterance": "(konec izjave)",
       "expand": "Razširi",
       "feed": "Zgodovina",
+      "fill": "{{share}} % · {{tokens}} od {{window}} žetonov",
       "hide": "Skrij vpoglede",
+      "images": "slike: {{n}}",
       "label": "Vpogledi",
+      "lastCarried": "nazadnje preneseno",
+      "lastInputs": "zadnji vhodi",
+      "lastOutputs": "zadnji izhodi",
+      "loading": "nalaganje …",
+      "model": "model",
       "newLines": "Novo",
+      "newestFirst": "{{title}} – najnovejše najprej",
       "noProblems": "Za zdaj ni težav.",
+      "nothingSpent": "Zaenkrat še nič porabljeno.",
       "pickBlock": "Kliknite blok ali povezavo v poteku, da preberete, kaj je naredil.",
+      "role": "vloga",
       "settingEmpty": "Igra to pušča prazno.",
       "show": "Prikaži vpoglede",
+      "spent": "porabljeno",
+      "state": "stanje",
       "tabGuardrail": "Varovalo",
       "tabProblems": "Težave",
       "tabSelected": "Izbrano",
-      "tabUsage": "Poraba"
+      "tabUsage": "Poraba",
+      "tokens": "žetoni: {{n}}",
+      "total": "skupaj",
+      "totalPartly": "skupaj (deloma brez cene)",
+      "transcript": "pogovor",
+      "type": "vrsta",
+      "wireEmpty": "Po tej povezavi še ni šlo nič.",
+      "wireFailed": "Povezave ni bilo mogoče prebrati: {{error}}",
+      "wireNoDetail": "Za to povezavo ni podrobnosti."
     },
     "launch": {
       "chooseMode": "Kako želite igrati?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Ponudnik umetne inteligence je ustavil to igro: pogovor je zašel v smer, ki je njegova varnostna pravila ne dovoljujejo. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro.",
       "unknown": "Te igre je konec. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro."
+    },
+    "picture": {
+      "enlarge": "Povečaj sliko",
+      "scene": "Slika prizora"
     },
     "pipeline": {
       "compact": "Strni nit",

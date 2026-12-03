@@ -668,7 +668,7 @@
           "keep": "Behalten",
           "keepFile": "Heb d Datei auf, dann kannst as Spui später wieder importieren, do oder auf an andern ChatGameLab-Server.",
           "label": "Spui löschen",
-          "whatGoes": "„{{name}}“ is dann für immer weg: sei Kartn, Gschicht, Buidln und Teil-Links. Koana koanns mehr starten. Des kann ma ned rückgängig macha."
+          "whatGoes": "„{{name}}“ is dann für immer weg: Titl, Gschicht, Buidln und Teil-Links. Koana koanns mehr starten. Des kann ma ned rückgängig macha."
         },
         "done": "fertig",
         "doneButton": "Fertig",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Wos d Spielenden in da Galerie seng: da Titel und a kurze Beschreibung.",
-            "label": "Kartn"
+            "label": "Titl \u0026 Beschreibung"
           },
           "look": {
             "intro": "Wie d Buidl vom Spui und sei Seitn ausschaun.",
@@ -741,6 +741,14 @@
             "label": "Klang"
           },
           "story": {
+            "duo": {
+              "intro": "Wer de zwoa Figurn san und wo eana Gspräch ofangt.",
+              "label": "Figurn"
+            },
+            "encounter": {
+              "intro": "Wer de Figur is und wia s' de Spuiadn griaßt.",
+              "label": "Figur"
+            },
             "intro": "Wos im Spui passiert und wie s anfangt.",
             "label": "Gschicht"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Abenteuer",
-        "discussion": "Diskussion",
+        "discussion": "Debattn",
         "npc": "Figur"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "mach dort weiter, wo du aufgehört hast",
       "messages_one": "{{count}} Nachricht",
       "messages_other": "{{count}} Nachrichten",
-      "title": "Spui weiterspuin"
+      "title": "Weiterspuin"
     },
     "fresh": {
       "empty": "No koa neie Spiele.",
@@ -1872,9 +1880,8 @@
       "create": "Erstellen",
       "greeting": "Servus {{name}}. Wos \u003cmark\u003ebauen\u003c/mark\u003e ma heit?",
       "greetingNoName": "Servus. Wos \u003cmark\u003ebauen\u003c/mark\u003e ma heit?",
-      "journal": "Laborbuch · {{date}}",
       "promptLabel": "Beschreib a Spuiidee",
-      "promptPlaceholder": "Beschreib a Spuiidee … de KI hilft dir, sie auszuarbeiten"
+      "promptPlaceholder": "Beschreib dei Spuiidee …"
     },
     "lab": {
       "gamesCreated": "Spiele, de du erfunden hast",
@@ -2177,22 +2184,48 @@
       "sourceUnknown": "Unbekannt"
     },
     "insights": {
+      "audioTokens": "{{n}} Audio-Tokens",
+      "blockFailed": "{{name}} hod si ned lesn lassn: {{error}}",
+      "blockNoDetail": "Zu {{name}} gibt's koane Details.",
+      "carries": "trogt",
       "close": "Zua",
       "collapse": "Einklappen",
+      "context": "Kontext",
       "empty": "Bis jetzt is no nix glaufen.",
+      "endOfUtterance": "(Ende vom Gsagtn)",
       "expand": "Aufklappen",
       "feed": "Verlauf",
+      "fill": "{{share}} % · {{tokens}} vo {{window}} Tokens",
       "hide": "Einblicke ausblenden",
+      "images": "{{n}} Buidl",
       "label": "Einblicke",
+      "lastCarried": "zletzt trogn",
+      "lastInputs": "letzte Eingabn",
+      "lastOutputs": "letzte Ausgabn",
+      "loading": "lådt …",
+      "model": "Modell",
       "newLines": "Nei",
+      "newestFirst": "{{title}} – de neiestn zerst",
       "noProblems": "Bis jetzt koa Probleme.",
+      "nothingSpent": "No nix vabraucht.",
       "pickBlock": "Klick im Ablauf auf an Baustein oder a Verbindung, damitst siehst, wos dort passiert is.",
+      "role": "Roin",
       "settingEmpty": "Des Spui lasst des leer.",
       "show": "Einblicke o'zeigen",
+      "spent": "vabraucht",
+      "state": "Zuastand",
       "tabGuardrail": "Jugendschutz",
       "tabProblems": "Probleme",
       "tabSelected": "Ausgwählt",
-      "tabUsage": "Verbrauch"
+      "tabUsage": "Verbrauch",
+      "tokens": "{{n}} Tokens",
+      "total": "insgsamt",
+      "totalPartly": "insgsamt (teils ohne Preis)",
+      "transcript": "Gspräch",
+      "type": "Typ",
+      "wireEmpty": "Über de Verbindung is no nix glaffa.",
+      "wireFailed": "De Verbindung hod si ned lesn lassn: {{error}}",
+      "wireNoDetail": "Zu dera Verbindung gibt's koane Details."
     },
     "launch": {
       "chooseMode": "Wie möchtest spielen?",
@@ -2204,6 +2237,10 @@
     "over": {
       "contentPolicy": "Des Spui is vom KI-Anbieter beendet worn: Des Gespräch is in a Richtung ganga, de seine Sicherheitsregeln ned erlauben. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen.",
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
+    },
+    "picture": {
+      "enlarge": "Buidl vagrößern",
+      "scene": "Szenenbuidl"
     },
     "pipeline": {
       "compact": "Thread komprimieren",
