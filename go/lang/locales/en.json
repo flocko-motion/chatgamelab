@@ -2090,7 +2090,15 @@
       "pushToTalkOn": "Push to talk is on: the character hears you only while you hold the button. Click to turn it off.",
       "pushToTalkOff": "Push to talk is off: the character hears you all the time. Click so it hears you only while you hold a button.",
       "holdOrTap": "Hold to talk, or tap to start and stop",
-      "latched": "Listening… tap to stop"
+      "latched": "Listening… tap to stop",
+      "live": "Listening",
+      "pausing": "Pausing…",
+      "paused": "Paused",
+      "resuming": "Resuming…",
+      "pauseAction": "Pause the conversation",
+      "pausingAction": "Pausing the conversation",
+      "resumeAction": "Resume the conversation",
+      "resumingAction": "Resuming the conversation"
     },
     "pipeline": {
       "copyLayout": "Copy layout",

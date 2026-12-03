@@ -2296,10 +2296,18 @@
       "hold": "Pridrži za govorjenje",
       "holdOrTap": "Pridržite za govorjenje ali tapnite za začetek in konec",
       "latched": "Poslušam … tapnite za konec",
+      "live": "Posluša",
+      "pauseAction": "Začasno ustavi pogovor",
+      "paused": "Premor",
+      "pausing": "Začasno ustavljanje …",
+      "pausingAction": "Pogovor se začasno ustavlja",
       "pushToTalk": "Pritisni za govor",
       "pushToTalkOff": "Pritisni za govor je izklopljeno: lik vas sliši ves čas. Kliknite, da vas bo slišal samo, dokler držite gumb.",
       "pushToTalkOn": "Pritisni za govor je vklopljeno: lik vas sliši samo, dokler držite gumb. Kliknite za izklop.",
-      "recording": "Poslušam … spusti za pošiljanje"
+      "recording": "Poslušam … spusti za pošiljanje",
+      "resumeAction": "Nadaljuj pogovor",
+      "resuming": "Nadaljevanje …",
+      "resumingAction": "Pogovor se nadaljuje"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "slog",

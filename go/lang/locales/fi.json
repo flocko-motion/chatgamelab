@@ -2296,10 +2296,18 @@
       "hold": "Pidä painettuna puhuaksesi",
       "holdOrTap": "Pidä painettuna puhuaksesi tai napauta aloittaaksesi ja lopettaaksesi",
       "latched": "Kuuntelen… napauta lopettaaksesi",
+      "live": "Kuuntelee",
+      "pauseAction": "Keskeytä keskustelu",
+      "paused": "Tauolla",
+      "pausing": "Keskeytetään…",
+      "pausingAction": "Keskustelua keskeytetään",
       "pushToTalk": "Paina puhuaksesi",
       "pushToTalkOff": "Paina puhuaksesi on pois päältä: hahmo kuulee sinut koko ajan. Napsauta, niin se kuulee sinut vain, kun pidät painiketta painettuna.",
       "pushToTalkOn": "Paina puhuaksesi on päällä: hahmo kuulee sinut vain, kun pidät painiketta painettuna. Napsauta poistaaksesi sen käytöstä.",
-      "recording": "Kuuntelen… vapauta lähettääksesi"
+      "recording": "Kuuntelen… vapauta lähettääksesi",
+      "resumeAction": "Jatka keskustelua",
+      "resuming": "Jatketaan…",
+      "resumingAction": "Keskustelua jatketaan"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "tyyli",

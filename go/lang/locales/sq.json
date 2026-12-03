@@ -2296,10 +2296,18 @@
       "hold": "Mbaje shtypur për të folur",
       "holdOrTap": "Mbaje shtypur për të folur, ose prek për të nisur dhe ndalur",
       "latched": "Po dëgjoj… prek për të ndalur",
+      "live": "Po dëgjon",
+      "pauseAction": "Ndaloje bisedën",
+      "paused": "Në pauzë",
+      "pausing": "Po ndalohet…",
+      "pausingAction": "Biseda po ndalohet",
       "pushToTalk": "Shtyp për të folur",
       "pushToTalkOff": "Shtyp për të folur është joaktiv: personazhi të dëgjon gjatë gjithë kohës. Kliko që të të dëgjojë vetëm sa mban një buton të shtypur.",
       "pushToTalkOn": "Shtyp për të folur është aktiv: personazhi të dëgjon vetëm sa mban butonin të shtypur. Kliko për ta çaktivizuar.",
-      "recording": "Po dëgjoj… lëshoje për ta dërguar"
+      "recording": "Po dëgjoj… lëshoje për ta dërguar",
+      "resumeAction": "Vazhdo bisedën",
+      "resuming": "Po vazhdon…",
+      "resumingAction": "Biseda po vazhdon"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stili",

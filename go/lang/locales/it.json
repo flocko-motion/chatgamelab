@@ -2296,10 +2296,18 @@
       "hold": "Tieni premuto per parlare",
       "holdOrTap": "Tieni premuto per parlare, oppure tocca per iniziare e fermare",
       "latched": "In ascolto… tocca per fermare",
+      "live": "In ascolto",
+      "pauseAction": "Metti in pausa la conversazione",
+      "paused": "In pausa",
+      "pausing": "Messa in pausa…",
+      "pausingAction": "La conversazione viene messa in pausa",
       "pushToTalk": "Premi per parlare",
       "pushToTalkOff": "Premi per parlare è disattivato: il personaggio ti sente sempre. Fai clic perché ti senta solo mentre tieni premuto un pulsante.",
       "pushToTalkOn": "Premi per parlare è attivo: il personaggio ti sente solo mentre tieni premuto il pulsante. Fai clic per disattivarlo.",
-      "recording": "In ascolto… rilascia per inviare"
+      "recording": "In ascolto… rilascia per inviare",
+      "resumeAction": "Riprendi la conversazione",
+      "resuming": "Ripresa…",
+      "resumingAction": "La conversazione riprende"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stile",

@@ -13,7 +13,7 @@ import {
   type AudioState,
   type PlaybackEngineState,
 } from "../state.js";
-import { blockLabel, text } from "../texts.js";
+import { blockLabel, text, type TextKey } from "../texts.js";
 import { Flowchart } from "./flowchart.js";
 import { applyTheme } from "./theme/apply.js";
 import { mergeTheme, statusEmoji } from "./theme/resolve.js";
@@ -83,19 +83,19 @@ export interface ViewHandlers {
 type Scope = keyof TextEffectScope;
 
 /** What the audio control says the conversation is doing. */
-const AUDIO_LABEL: Record<AudioState, string> = {
-  live: "Listening",
-  pausing: "Pausing…",
-  paused: "Paused",
-  resuming: "Resuming…",
+const AUDIO_LABEL: Record<AudioState, TextKey> = {
+  live: "talk.live",
+  pausing: "talk.pausing",
+  paused: "talk.paused",
+  resuming: "talk.resuming",
 };
 
 /** What pressing it would do, which is what a tooltip and a screen reader want. */
-const AUDIO_ACTION: Record<AudioState, string> = {
-  live: "Pause the conversation",
-  pausing: "Pausing the conversation",
-  paused: "Resume the conversation",
-  resuming: "Resuming the conversation",
+const AUDIO_ACTION: Record<AudioState, TextKey> = {
+  live: "talk.pauseAction",
+  pausing: "talk.pausingAction",
+  paused: "talk.resumeAction",
+  resuming: "talk.resumingAction",
 };
 
 /** Why the game cannot be played; `waiting` is whether a spinner may promise more. */
@@ -268,11 +268,11 @@ export class View {
     ptt.title = text(this.#pushToTalk ? "talk.pushToTalkOn" : "talk.pushToTalkOff");
 
     this.elements.audio.dataset.state = audio;
-    this.elements.audioLabel.textContent = AUDIO_LABEL[audio];
+    this.elements.audioLabel.textContent = text(AUDIO_LABEL[audio]);
     // A second press during a transition would race the answer to the first.
     this.elements.talk.disabled = audio === "pausing" || audio === "resuming";
-    this.elements.talk.setAttribute("aria-label", AUDIO_ACTION[audio]);
-    this.elements.talk.title = AUDIO_ACTION[audio];
+    this.elements.talk.setAttribute("aria-label", text(AUDIO_ACTION[audio]));
+    this.elements.talk.title = text(AUDIO_ACTION[audio]);
   }
 
   /** Forgets the drawn conversation for a rebuild, matching the core's cleared side. */

@@ -2296,10 +2296,18 @@
       "hold": "Tekan dan tahan untuk berbicara",
       "holdOrTap": "Tahan untuk berbicara, atau ketuk untuk mulai dan berhenti",
       "latched": "Sedang mendengarkan… ketuk untuk berhenti",
+      "live": "Mendengarkan",
+      "pauseAction": "Jeda percakapan",
+      "paused": "Dijeda",
+      "pausing": "Menjeda…",
+      "pausingAction": "Percakapan sedang dijeda",
       "pushToTalk": "Tekan untuk bicara",
       "pushToTalkOff": "Tekan untuk bicara nonaktif: karakter mendengarmu sepanjang waktu. Klik agar ia hanya mendengarmu saat kamu menahan tombol.",
       "pushToTalkOn": "Tekan untuk bicara aktif: karakter hanya mendengarmu saat kamu menahan tombol. Klik untuk menonaktifkan.",
-      "recording": "Sedang mendengarkan… lepaskan untuk mengirim"
+      "recording": "Sedang mendengarkan… lepaskan untuk mengirim",
+      "resumeAction": "Lanjutkan percakapan",
+      "resuming": "Melanjutkan…",
+      "resumingAction": "Percakapan sedang dilanjutkan"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "gaya",
