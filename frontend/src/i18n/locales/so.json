@@ -2211,6 +2211,10 @@
       "contentPolicy": "Ciyaartan waxaa joojiyay bixiyaha AI-ga: wada hadalku wuxuu u leexday meel aan xeerarkiisa badbaadadu oggolayn. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa.",
       "unknown": "Ciyaartani way dhammaatay. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa."
     },
+    "picture": {
+      "enlarge": "Weyn sawirka",
+      "scene": "Sawirka muuqaalka"
+    },
     "pipeline": {
       "compact": "Soo koob mawduuca",
       "compactFailed": "Soo koobiddii way fashilantay",

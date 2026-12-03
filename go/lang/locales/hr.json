@@ -2211,6 +2211,10 @@
       "contentPolicy": "Ovu je igru zaustavio pružatelj usluge umjetne inteligencije: razgovor je krenuo u smjeru koji njegova sigurnosna pravila ne dopuštaju. I dalje možete pročitati sve što je rečeno i započeti novu igru kad god želite.",
       "unknown": "Ova je igra završena. I dalje možete pročitati sve što je rečeno i započeti novu igru kad god želite."
     },
+    "picture": {
+      "enlarge": "Povećaj sliku",
+      "scene": "Slika scene"
+    },
     "pipeline": {
       "compact": "Sažmi nit",
       "compactFailed": "Sažimanje nije uspjelo",

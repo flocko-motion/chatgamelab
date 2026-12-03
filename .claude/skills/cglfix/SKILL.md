@@ -18,6 +18,13 @@ and its review: the comment starting with `<!-- cglreview -->`, and its
 last commit, run the review steps of `../cglreview/SKILL.md` first (steps
 1–3, then post it as its step 4 says).
 
+Two blockers you check yourself, whatever the review says, since the base
+and CI move after a review: the branch sits on the latest base
+(`gh api repos/{owner}/{repo}/compare/<baseRefName>...<headRefOid> --jq .behind_by`
+answers 0, and `gh pr view <pr> --json mergeable` is not `CONFLICTING`),
+and every check has passed (`gh pr checks <pr>`). A branch behind its base
+or a failing check is a **fix** finding.
+
 Sort every finding into one list:
 
 - **fix**: a simple fix, one obvious way to do it (a wrong comment, a
@@ -57,10 +64,16 @@ the repo's rules want it (`CLAUDE.md`, `docs/rules/` matching the file):
 - **A changed endpoint struct or migration** gets `./schemaf.sh codegen`.
 - **A bug** gets a test that fails before the fix where the code has
   tests nearby.
+- **A branch behind its base** gets `origin/<baseRefName>` merged in (a
+  merge, so the contributor's branch takes no force-push). A conflict is
+  settled by what the base did: a file the base deleted or stopped
+  tracking stays gone, a moved file takes the pull request's changes along.
+  Merge first, then fix on top, so every check runs against what would
+  merge.
 
 Run what CI runs for the files you touched: `go test ./...` in `go/`,
-`npx tsc -b` and `npm run build` in `frontend/`, the engine's web tests in
-`go/engine/web/` (`npm test`), `make translate-check`. Done when every
+`npx tsc -b`, `npm run build`, `npm run engine:typecheck` and
+`npm run engine:test` in `frontend/`, `make translate-check`. Done when every
 fixed finding is fixed and those checks are green.
 
 ## 4. Hand over
@@ -71,3 +84,8 @@ commit with a conventional message (`fix: …`, scope as the pull request
 uses), push to the pull request's branch, and run the review steps of
 `../cglreview/SKILL.md` again, so the review comment and the `rv:` label
 show the pull request as it now is.
+
+Done when the pushed branch is on the latest base (`behind_by` 0, not
+`CONFLICTING`) and `gh pr checks <pr> --watch` shows every check passed;
+only then is the pull request ready to merge. A rating of **safe** means
+"merge on green", never "merge" while CI waits or the branch conflicts.

@@ -1041,11 +1041,14 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 
 .lightbox[hidden] { display: none; }
 
+/* As large as the view, whatever the picture's own size, its proportions
+   kept: the rest of the dark backdrop shows around it. */
 .lightbox img {
-  max-width: 90vw;
-  max-height: 90vh;
+  width: 100vw;
+  height: 100vh;
+  padding: 2vmin;
+  box-sizing: border-box;
   object-fit: contain;
-  border-radius: var(--radius-md);
   animation: lightbox-zoom 0.2s ease-out;
 }
 

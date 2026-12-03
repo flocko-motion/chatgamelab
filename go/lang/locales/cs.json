@@ -2211,6 +2211,10 @@
       "contentPolicy": "Tuto hru ukončil poskytovatel AI: konverzace se vydala směrem, který jeho bezpečnostní pravidla nepovolují. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru.",
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
     },
+    "picture": {
+      "enlarge": "Zvětšit obrázek",
+      "scene": "Obrázek scény"
+    },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",
       "compactFailed": "Komprimace se nezdařila",

@@ -2094,6 +2094,10 @@
       "recording": "Ich höre zu… zum Senden loslassen",
       "hearing": "Deine Worte kommen an…"
     },
+    "picture": {
+      "enlarge": "Bild vergrößern",
+      "scene": "Szenenbild"
+    },
     "pipeline": {
       "copyLayout": "Layout kopieren",
       "copied": "Layout kopiert",

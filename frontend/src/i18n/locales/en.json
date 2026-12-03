@@ -2094,6 +2094,10 @@
       "recording": "Listening… release to send",
       "hearing": "Hearing what you said…"
     },
+    "picture": {
+      "enlarge": "Enlarge the picture",
+      "scene": "Scene picture"
+    },
     "pipeline": {
       "copyLayout": "Copy layout",
       "copied": "Layout copied",
