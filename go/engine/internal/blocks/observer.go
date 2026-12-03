@@ -85,9 +85,9 @@ type Observer struct {
 	openedAt     time.Time
 	standingDown bool
 	figures      ObserverFigures
-	// pushToTalk says the player is heard only while they hold a button, so a
-	// quiet player is the usual case, not a sign to nudge.
-	pushToTalk bool
+	// patientPlayer says the player's long pauses are normal, so a quiet
+	// player is the usual case, not a sign to nudge.
+	patientPlayer bool
 }
 
 // ObserverConfig is what a genre gives an observer.
@@ -312,11 +312,11 @@ func (b *Observer) SetRules(rules string) {
 	b.mu.Unlock()
 }
 
-// SetPushToTalk says whether the player speaks by holding a button; while
-// they do, each silence notice says so, as their long pauses are normal then.
-func (b *Observer) SetPushToTalk(on bool) {
+// SetPatientPlayer says whether the player's long pauses are normal; while
+// they are, each silence notice says so, so the director does not hurry them.
+func (b *Observer) SetPatientPlayer(on bool) {
 	b.mu.Lock()
-	b.pushToTalk = on
+	b.patientPlayer = on
 	b.mu.Unlock()
 }
 
@@ -629,15 +629,15 @@ func (b *Observer) flush(now time.Time) {
 	}
 }
 
-// pushToTalkNote goes with each silence notice while the player holds a
-// button to speak.
-const pushToTalkNote = " The player speaks by holding a button, so long pauses from them are normal: they are thinking or waiting their turn, not stuck. Do not hurry them."
+// patientPlayerNote goes with each silence notice while the player's long
+// pauses are normal.
+const patientPlayerNote = " The player takes their time, so long pauses from them are normal: they are thinking or waiting their turn, not stuck. Do not hurry them."
 
 // silenceLocked says how long each side has been quiet; the caller holds mu.
 func (b *Observer) silenceLocked(now time.Time) string {
 	said := b.quietLocked(now)
-	if b.pushToTalk {
-		said += pushToTalkNote
+	if b.patientPlayer {
+		said += patientPlayerNote
 	}
 	return said
 }

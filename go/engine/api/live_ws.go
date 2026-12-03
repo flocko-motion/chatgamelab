@@ -122,7 +122,6 @@ func (e LiveEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
 			var req LiveInput
 			if json.Unmarshal(data, &req) == nil && req.PushToTalk != nil && req.Text == "" {
 				s.SetPushToTalk(*req.PushToTalk)
-				s.Note(engine.JournalClient, "push-to-talk", fmt.Sprintf("the page says push-to-talk is %t", *req.PushToTalk))
 				continue
 			}
 		}
