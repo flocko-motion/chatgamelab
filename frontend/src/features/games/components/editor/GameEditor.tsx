@@ -170,7 +170,7 @@ function EditorWindow(
             nav={nav}
             phone={phone}
             saveAsOwn={!!props.saveAsOwn}
-            saving={editor.creating ? !!props.createLoading : editor.saving}
+            saving={editor.saving || (editor.creating && !!props.createLoading)}
             reviewing={review.asking}
             onReview={review.ask}
             onCancel={close}

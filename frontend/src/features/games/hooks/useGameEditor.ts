@@ -122,6 +122,23 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
   // What the author changed before the game or template arrived: it stays
   // when the form starts from them, so nothing picked early is overwritten.
   const touched = useRef<Partial<GameFormFields>>({});
+  // A save under way: further clicks on Save do nothing until it fails, or
+  // until the editor closes or turns to another game. The ref answers at
+  // once, before the button shows it is busy; a quick second click would
+  // otherwise create the game twice (duplicate_name).
+  const saveLock = useRef(false);
+  const [locked, setLocked] = useState(false);
+  const lockSave = (on: boolean) => {
+    saveLock.current = on;
+    setLocked(on);
+  };
+
+  /* eslint-disable react-hooks/set-state-in-effect -- Intentional: a closed editor or another game may save again */
+  useEffect(() => {
+    saveLock.current = false;
+    setLocked(false);
+  }, [opened, gameId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   /* eslint-disable react-hooks/set-state-in-effect -- Intentional: the form starts from the loaded game */
   useEffect(() => {
@@ -194,16 +211,23 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     }
   };
 
+  /** Saves once; a click while a save is under way does nothing. */
   const save = async () => {
+    if (saveLock.current) return;
     if (!checkName()) return;
     const edited = trimmed(values);
     if (creating) {
       if (!templateValues.current) return;
-      drawCoverOnSave((await onCreate?.(gameCreate(templateValues.current, edited))) ?? undefined);
+      lockSave(true);
+      const created = (await onCreate?.(gameCreate(templateValues.current, edited))) ?? undefined;
+      // Saved: the editor closes, still locked. Failed: Save works again.
+      if (!created) lockSave(false);
+      drawCoverOnSave(created);
       return;
     }
     if (!game?.id || !loaded) return;
     const changes = gameChanges(loaded, edited);
+    lockSave(true);
     if (Object.keys(changes).length === 0) {
       drawCoverOnSave(game);
       onDone();
@@ -214,6 +238,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
       onDone();
     } catch {
       // The mutation shows the error.
+      lockSave(false);
     }
   };
 
@@ -238,7 +263,8 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     nameError,
     checkName,
     save,
-    saving: !creating && updateGame.isPending,
+    /** A save is under way, or done and the editor closing. */
+    saving: locked,
     remove,
     removing: deleteGame.isPending,
   };
