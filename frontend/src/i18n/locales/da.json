@@ -668,7 +668,7 @@
           "keep": "Behold det",
           "keepFile": "Behold filen, så kan du importere spillet igen senere, her eller på en anden ChatGameLab-server.",
           "label": "Slet spil",
-          "whatGoes": "\"{{name}}\" forsvinder for altid: dets kort, historie, billeder og delingslinks. Spillere kan ikke længere starte det. Dette kan ikke fortrydes."
+          "whatGoes": "\"{{name}}\" forsvinder for altid: dets titel, historie, billeder og delingslinks. Spillere kan ikke længere starte det. Dette kan ikke fortrydes."
         },
         "done": "færdig",
         "doneButton": "Færdig",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Det, spillerne ser i galleriet: titlen og en kort beskrivelse.",
-            "label": "Kort"
+            "label": "Titel og beskrivelse"
           },
           "look": {
             "intro": "Hvordan spillets billeder og side ser ud.",
@@ -889,7 +889,7 @@
       },
       "genres": {
         "adventure": "Eventyr",
-        "discussion": "Diskussion",
+        "discussion": "Debat",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1880,9 +1880,8 @@
       "create": "Opret",
       "greeting": "Hej {{name}}. Hvad skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
       "greetingNoName": "Hej. Hvad skal vi \u003cmark\u003ebygge\u003c/mark\u003e i dag?",
-      "journal": "Laboratoriejournal · {{date}}",
       "promptLabel": "Beskriv en spilidé",
-      "promptPlaceholder": "Beskriv en spilidé … AI'en hjælper dig med at forme den"
+      "promptPlaceholder": "Beskriv din spilidé…"
     },
     "lab": {
       "gamesCreated": "spil, du har opfundet",

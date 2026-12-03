@@ -668,7 +668,7 @@
           "keep": "Păstrează-l",
           "keepFile": "Păstrează fișierul și vei putea importa din nou jocul mai târziu, aici sau pe un alt server ChatGameLab.",
           "label": "Șterge jocul",
-          "whatGoes": "\"{{name}}\" va dispărea definitiv: cardul, povestea, imaginile și linkurile de distribuire. Jucătorii nu îl vor mai putea începe. Acțiunea nu poate fi anulată."
+          "whatGoes": "\"{{name}}\" va dispărea definitiv: titlul, povestea, imaginile și linkurile de distribuire. Jucătorii nu îl vor mai putea începe. Acțiunea nu poate fi anulată."
         },
         "done": "gata",
         "doneButton": "Gata",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ce văd jucătorii în galerie: titlul și o descriere scurtă.",
-            "label": "Card"
+            "label": "Titlu și descriere"
           },
           "look": {
             "intro": "Cum arată imaginile jocului și pagina sa.",
@@ -889,7 +889,7 @@
       },
       "genres": {
         "adventure": "Aventură",
-        "discussion": "Discuție",
+        "discussion": "Dezbatere",
         "npc": "Personaj"
       },
       "importExport": {
@@ -1880,9 +1880,8 @@
       "create": "Creează",
       "greeting": "Salut, {{name}}. Ce vom \u003cmark\u003econstrui\u003c/mark\u003e astăzi?",
       "greetingNoName": "Salut. Ce vom \u003cmark\u003econstrui\u003c/mark\u003e astăzi?",
-      "journal": "Jurnal de laborator · {{date}}",
       "promptLabel": "Descrie o idee de joc",
-      "promptPlaceholder": "Descrie o idee de joc… AI-ul te va ajuta să o dezvolți"
+      "promptPlaceholder": "Descrie-ți ideea de joc…"
     },
     "lab": {
       "gamesCreated": "jocuri inventate de tine",

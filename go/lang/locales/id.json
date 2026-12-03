@@ -668,7 +668,7 @@
           "keep": "Simpan",
           "keepFile": "Simpan filenya, dan kamu dapat mengimpor game ini lagi nanti, di sini atau di server ChatGameLab lain.",
           "label": "Hapus game",
-          "whatGoes": "\"{{name}}\" akan hilang selamanya: kartunya, cerita, gambar, dan tautan berbagi. Pemain tidak dapat memulainya lagi. Tindakan ini tidak dapat dibatalkan."
+          "whatGoes": "\"{{name}}\" akan hilang selamanya: judul, cerita, gambar, dan tautan berbaginya. Pemain tidak dapat memulainya lagi. Tindakan ini tidak dapat dibatalkan."
         },
         "done": "selesai",
         "doneButton": "Selesai",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Apa yang dilihat pemain di galeri: judul dan deskripsi singkat.",
-            "label": "Kartu"
+            "label": "Judul \u0026 deskripsi"
           },
           "look": {
             "intro": "Tampilan gambar game dan halamannya.",
@@ -889,7 +889,7 @@
       },
       "genres": {
         "adventure": "Petualangan",
-        "discussion": "Diskusi",
+        "discussion": "Debat",
         "npc": "Karakter"
       },
       "importExport": {
@@ -1880,9 +1880,8 @@
       "create": "Buat",
       "greeting": "Hai {{name}}. Apa yang akan kita \u003cmark\u003ebuat\u003c/mark\u003e hari ini?",
       "greetingNoName": "Hai. Apa yang akan kita \u003cmark\u003ebuat\u003c/mark\u003e hari ini?",
-      "journal": "Jurnal lab · {{date}}",
       "promptLabel": "Deskripsikan ide game",
-      "promptPlaceholder": "Deskripsikan ide game… AI akan membantu Anda mengembangkannya"
+      "promptPlaceholder": "Jelaskan ide game-mu…"
     },
     "lab": {
       "gamesCreated": "game yang Anda ciptakan",
