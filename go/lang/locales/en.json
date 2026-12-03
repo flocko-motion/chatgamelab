@@ -820,7 +820,7 @@
       "genres": {
         "adventure": "Adventure",
         "npc": "Character",
-        "discussion": "Discussion"
+        "discussion": "Debate"
       },
       "features": {
         "images": "pictures",
@@ -871,12 +871,20 @@
         },
         "pages": {
           "card": {
-            "label": "Card",
+            "label": "Title & description",
             "intro": "What players see in the gallery: the title and a short description."
           },
           "story": {
             "label": "Story",
-            "intro": "What happens in the game, and how it begins."
+            "intro": "What happens in the game, and how it begins.",
+            "encounter": {
+              "label": "Character",
+              "intro": "Who the character is, and how they greet the player."
+            },
+            "duo": {
+              "label": "Characters",
+              "intro": "Who the two characters are, and where their talk begins."
+            }
           },
           "look": {
             "label": "Look",
@@ -1005,7 +1013,7 @@
         "delete": {
           "label": "Delete game",
           "intro": "Remove it for good, with a download first.",
-          "whatGoes": "\"{{name}}\" will be gone for good: its card, story, pictures and share links. Players can no longer start it. This can't be undone.",
+          "whatGoes": "\"{{name}}\" will be gone for good: its title, story, pictures and share links. Players can no longer start it. This can't be undone.",
           "keepFile": "Keep the file, and you can import the game again later, here or on another ChatGameLab server.",
           "confirm": "Delete for good",
           "keep": "Keep it"
@@ -1865,11 +1873,10 @@
     },
     "untitledGame": "Untitled Game",
     "hero": {
-      "journal": "Lab journal · {{date}}",
       "greeting": "Hi {{name}}. What shall we \u003cmark\u003ebuild\u003c/mark\u003e today?",
       "greetingNoName": "Hi. What shall we \u003cmark\u003ebuild\u003c/mark\u003e today?",
       "promptLabel": "Describe a game idea",
-      "promptPlaceholder": "Describe a game idea… the AI will help you shape it",
+      "promptPlaceholder": "Describe your game idea…",
       "create": "Create"
     },
     "continue": {

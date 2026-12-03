@@ -668,7 +668,7 @@
           "keep": "Säilytä",
           "keepFile": "Säilytä tiedosto, niin voit tuoda pelin myöhemmin uudelleen tänne tai toiselle ChatGameLab-palvelimelle.",
           "label": "Poista peli",
-          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen kortti, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
+          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen nimi, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
         },
         "done": "valmis",
         "doneButton": "Valmis",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Mitä pelaajat näkevät galleriassa: nimi ja lyhyt kuvaus.",
-            "label": "Kortti"
+            "label": "Nimi ja kuvaus"
           },
           "look": {
             "intro": "Miltä pelin kuvat ja sivu näyttävät.",
@@ -741,6 +741,14 @@
             "label": "Ääni"
           },
           "story": {
+            "duo": {
+              "intro": "Keitä kaksi hahmoa ovat ja mistä heidän keskustelunsa alkaa.",
+              "label": "Hahmot"
+            },
+            "encounter": {
+              "intro": "Kuka hahmo on ja miten se tervehtii pelaajaa.",
+              "label": "Hahmo"
+            },
             "intro": "Mitä pelissä tapahtuu ja miten se alkaa.",
             "label": "Tarina"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Seikkailu",
-        "discussion": "Keskustelu",
+        "discussion": "Väittely",
         "npc": "Hahmo"
       },
       "importExport": {
@@ -1872,9 +1880,8 @@
       "create": "Luo",
       "greeting": "Hei {{name}}. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
       "greetingNoName": "Hei. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
-      "journal": "Laboratoriopäiväkirja · {{date}}",
       "promptLabel": "Kuvaile peli-idea",
-      "promptPlaceholder": "Kuvaile peli-idea… tekoäly auttaa sinua kehittämään sitä"
+      "promptPlaceholder": "Kuvaile peli-ideasi…"
     },
     "lab": {
       "gamesCreated": "keksimääsi peliä",

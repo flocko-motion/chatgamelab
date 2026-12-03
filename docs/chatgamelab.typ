@@ -180,10 +180,10 @@ The player and the character take turns, as in a chat.
 - *An NPC-Rounds session keeps the whole conversation*: it can be continued and
   read back.
 
-=== Discussion
+=== Debate
 
 Two characters talk with each other by voice, and the player may join in or
-only listen. Discussion plays live.
+only listen. Debate plays live.
 
 == Youth protection
 

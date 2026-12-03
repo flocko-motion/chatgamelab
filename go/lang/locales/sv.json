@@ -668,7 +668,7 @@
           "keep": "Behåll",
           "keepFile": "Behåll filen, så kan du importera spelet igen senare, här eller på en annan ChatGameLab-server.",
           "label": "Ta bort spel",
-          "whatGoes": "\"{{name}}\" försvinner för gott: dess kort, berättelse, bilder och delningslänkar. Spelare kan inte längre starta det. Det går inte att ångra."
+          "whatGoes": "\"{{name}}\" försvinner för gott: dess titel, berättelse, bilder och delningslänkar. Spelare kan inte längre starta det. Det går inte att ångra."
         },
         "done": "klar",
         "doneButton": "Klar",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Det spelare ser i galleriet: titeln och en kort beskrivning.",
-            "label": "Kort"
+            "label": "Titel och beskrivning"
           },
           "look": {
             "intro": "Hur spelets bilder och sida ser ut.",
@@ -741,6 +741,14 @@
             "label": "Ljud"
           },
           "story": {
+            "duo": {
+              "intro": "Vilka de två karaktärerna är och var deras samtal börjar.",
+              "label": "Karaktärer"
+            },
+            "encounter": {
+              "intro": "Vem karaktären är och hur den hälsar på spelaren.",
+              "label": "Karaktär"
+            },
             "intro": "Vad som händer i spelet och hur det börjar.",
             "label": "Berättelse"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Äventyr",
-        "discussion": "Diskussion",
+        "discussion": "Debatt",
         "npc": "Karaktär"
       },
       "importExport": {
@@ -1872,9 +1880,8 @@
       "create": "Skapa",
       "greeting": "Hej {{name}}. Vad ska vi \u003cmark\u003ebygga\u003c/mark\u003e idag?",
       "greetingNoName": "Hej. Vad ska vi \u003cmark\u003ebygga\u003c/mark\u003e idag?",
-      "journal": "Labblogg · {{date}}",
       "promptLabel": "Beskriv en spelidé",
-      "promptPlaceholder": "Beskriv en spelidé … AI hjälper dig att utveckla den"
+      "promptPlaceholder": "Beskriv din spelidé…"
     },
     "lab": {
       "gamesCreated": "spel du har hittat på",

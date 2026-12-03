@@ -9,12 +9,14 @@ jobs:
   # Whether the pull request touches anything the app is built from. Changes
   # to the tooling list alone (the roadmap tool, the homepage, documentation)
   # skip the checks below; "Run Tests" still reports, so the required check
-  # passes.
+  # passes. Changes to the language files (and tooling) run Translations
+  # only: it carries every check that reads the locales.
   changes:
     name: Changes
     runs-on: ubuntu-latest
     outputs:
       code: ${{ steps.diff.outputs.code }}
+      lang_only: ${{ steps.diff.outputs.lang_only }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,19 +27,28 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           tooling='^(roadmap/.*|homepage/.*|\.github/workflows/roadmap\.yml|docs/.*|.*\.md)$'
+          lang='^(frontend/src/i18n/locales/.*|go/lang/locales/.*)$'
           rest=$(git diff --name-only "$BASE...$HEAD" | grep -Ev "$tooling" || true)
-          if [ -n "$rest" ]; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-            echo "Changes beyond tooling:"; echo "$rest"
-          else
+          if [ -z "$rest" ]; then
             echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "lang_only=false" >> "$GITHUB_OUTPUT"
             echo "Only tooling changed; the checks are skipped."
+            exit 0
+          fi
+          echo "code=true" >> "$GITHUB_OUTPUT"
+          beyond=$(echo "$rest" | grep -Ev "$lang" || true)
+          if [ -z "$beyond" ]; then
+            echo "lang_only=true" >> "$GITHUB_OUTPUT"
+            echo "Only language files changed; only Translations runs:"; echo "$rest"
+          else
+            echo "lang_only=false" >> "$GITHUB_OUTPUT"
+            echo "Changes beyond tooling and language files:"; echo "$beyond"
           fi
 
   backend-tests:
     name: Backend Tests
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.lang_only != 'true'
     runs-on: ubuntu-latest
     
     steps:
@@ -81,7 +92,7 @@ jobs:
   frontend-checks:
     name: Frontend Checks
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.lang_only != 'true'
     runs-on: ubuntu-latest
     
     steps:
@@ -138,14 +149,27 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # The Go of the app's module, which the workspace (go.work) needs; it
+      # runs both steps.
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: ./translation/go.mod
-          cache: false
+          go-version-file: ./go/go.mod
+          cache: true
+          cache-dependency-path: ./go/go.sum
 
       - name: Check every UI text is translated
         run: make translate-check
+
+      # The module's unit tests, which read the language files: the texts'
+      # content (no text names an operator), the embedded locales, and the
+      # mails that quote them word for word (go/legal). The integration tests
+      # (scripts/test.sh) read none, so a language-only change skips them.
+      # Backend Tests runs these for every other change.
+      - name: Unit tests
+        if: needs.changes.outputs.lang_only == 'true'
+        run: go test ./...
+        working-directory: ./go
 
   # Whether the generated files match their inputs. Two pull requests can
   # each be current on their own and stale together; the required check runs
@@ -154,7 +178,7 @@ jobs:
   codegen:
     name: Generated Files
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.lang_only != 'true'
     runs-on: ubuntu-latest
     env:
       SCHEMAF_RUNTIME: docker
@@ -186,6 +210,14 @@ jobs:
           if [ "${{ needs.changes.result }}" == "success" ] && [ "${{ needs.changes.outputs.code }}" == "false" ]; then
             echo "✅ Only tooling changed; nothing to check."
             exit 0
+          fi
+          if [ "${{ needs.changes.result }}" == "success" ] && [ "${{ needs.changes.outputs.lang_only }}" == "true" ]; then
+            if [ "${{ needs.translations.result }}" == "success" ]; then
+              echo "✅ Only language files changed; Translations passed."
+              exit 0
+            fi
+            echo "❌ Translations failed!"
+            exit 1
           fi
           if [ "${{ needs.backend-tests.result }}" == "success" ] && [ "${{ needs.frontend-checks.result }}" == "success" ] && [ "${{ needs.translations.result }}" == "success" ] && [ "${{ needs.codegen.result }}" == "success" ]; then
             echo "✅ All checks passed!"
