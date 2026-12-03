@@ -71,6 +71,19 @@ jobs:
           go-version-file: ./go/go.mod
           cache: true
 
+      # The playback-engine's bundle is build output that Go embeds, so it is
+      # built before anything compiles.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: ./frontend/package-lock.json
+
+      - name: Build the playback-engine
+        run: npm ci && npm run build:go
+        working-directory: ./frontend
+
       - name: Install dependencies
         run: go mod download
         working-directory: ./go
@@ -80,6 +93,13 @@ jobs:
       - name: Unit tests
         run: go test ./...
         working-directory: ./go
+
+      # The engine is a module of its own, which the app's ./... leaves out:
+      # its tests, among them the headless playback-engine against the bundle
+      # built above.
+      - name: Engine tests
+        run: go test ./...
+        working-directory: ./go/engine
 
       - name: Run tests (excluding AI tests)
         id: tests
@@ -125,6 +145,16 @@ jobs:
         run: npx tsc -b
         working-directory: ./frontend
 
+      - name: Playback-engine type check
+        id: engine-typecheck
+        run: npm run engine:typecheck
+        working-directory: ./frontend
+
+      - name: Playback-engine tests
+        id: engine-test
+        run: npm run engine:test
+        working-directory: ./frontend
+
       - name: Build check
         id: build
         run: npm run build
@@ -141,15 +171,21 @@ jobs:
       - name: Frontend Summary
         if: always()
         run: |
-          if [ "${{ steps.typecheck.outcome }}" == "success" ] && [ "${{ steps.build.outcome }}" == "success" ] && [ "${{ steps.head.outcome }}" == "success" ]; then
+          if [ "${{ steps.typecheck.outcome }}" == "success" ] && [ "${{ steps.engine-typecheck.outcome }}" == "success" ] && [ "${{ steps.engine-test.outcome }}" == "success" ] && [ "${{ steps.build.outcome }}" == "success" ] && [ "${{ steps.head.outcome }}" == "success" ]; then
             echo "✅ Frontend checks passed!"
             echo "## ✅ Frontend Check Results" >> $GITHUB_STEP_SUMMARY
-            echo "TypeScript, build and page head checks passed successfully." >> $GITHUB_STEP_SUMMARY
+            echo "TypeScript, playback-engine, build and page head checks passed successfully." >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Frontend checks failed!"
             echo "## ❌ Frontend Check Results" >> $GITHUB_STEP_SUMMARY
             if [ "${{ steps.typecheck.outcome }}" != "success" ]; then
               echo "- TypeScript type check failed" >> $GITHUB_STEP_SUMMARY
+            fi
+            if [ "${{ steps.engine-typecheck.outcome }}" != "success" ]; then
+              echo "- Playback-engine type check failed" >> $GITHUB_STEP_SUMMARY
+            fi
+            if [ "${{ steps.engine-test.outcome }}" != "success" ]; then
+              echo "- Playback-engine tests failed" >> $GITHUB_STEP_SUMMARY
             fi
             if [ "${{ steps.build.outcome }}" != "success" ]; then
               echo "- Build failed" >> $GITHUB_STEP_SUMMARY
@@ -181,6 +217,21 @@ jobs:
 
       - name: Check every UI text is translated
         run: make translate-check
+
+      # The unit tests compile the app, which embeds the playback-engine's
+      # bundle, so it is built first.
+      - name: Set up Node.js
+        if: needs.changes.outputs.scope == 'lang' || needs.changes.outputs.scope == 'frontend'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: ./frontend/package-lock.json
+
+      - name: Build the playback-engine
+        if: needs.changes.outputs.scope == 'lang' || needs.changes.outputs.scope == 'frontend'
+        run: npm ci && npm run build:go
+        working-directory: ./frontend
 
       # The module's unit tests, which read the language files: the texts'
       # content (no text names an operator), the embedded locales, and the

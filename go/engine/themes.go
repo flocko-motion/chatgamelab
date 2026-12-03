@@ -7,8 +7,8 @@ type ThemeInfo struct {
 	ID string `json:"id"`
 }
 
-// themeIDs are the playback-engine's presets, in web/src/ui/theme/presets; a
-// test keeps the two lists equal.
+// themeIDs are the playback-engine's presets, in
+// frontend/engine/src/ui/theme/presets; a test keeps the two lists equal.
 var themeIDs = []string{
 	"default", "minimal", "horror", "adventure", "detective", "noir", "steampunk", "zombie",
 	"barbie", "retro", "western", "desert", "school", "candy", "superhero", "sunshine",

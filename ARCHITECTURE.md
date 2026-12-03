@@ -114,3 +114,13 @@ That floor is enforced automatically.
   `mayPresetPrompts`, the portal's start choice then offers its advanced
   settings beside starting and continuing, and the session's creation
   refuses adapted prompts to anyone else.
+
+### Node-built code is built where Go compiles it (#652)
+
+- **Node-built code that Go embeds is frontend code.** The playback-engine's
+  sources live in `frontend/engine/`, with the frontend's packages and
+  lockfile. `build:go` in `frontend/package.json` bundles them into
+  `go/engine/web/dist`, which Go embeds and serves; the folder is gitignored.
+- **schemaf builds it before Go compiles**: in `./schemaf.sh dev`, `test`, the
+  app's subcommands and the release image. CI builds it before every job that
+  compiles Go, and the engine's Makefile before every target that does.

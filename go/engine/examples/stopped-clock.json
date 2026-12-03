@@ -1,6 +1,7 @@
 {
   "spec": {
     "genre": "npc",
+    "mode": "live",
     "id": "stopped-clock",
     "title": "The Stopped Clock",
     "voices": { "character": "male" },
