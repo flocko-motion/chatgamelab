@@ -620,6 +620,7 @@
         "statusFields": "Oyun değerleri",
         "statusFieldsHint": "Oyun hangi değerleri takip etmeli? Örneğin can, puan veya cephane. Oyun bu değerleri hatırlar ve oynarken günceller.",
         "theme": "Tema",
+        "themeAuto": "Otomatik (oyuna uygun)",
         "themeDefault": "Varsayılan görünüm",
         "themeHint": "Oyunun oynandığı görünüm.",
         "voiceStyle": "Ses tarzı",

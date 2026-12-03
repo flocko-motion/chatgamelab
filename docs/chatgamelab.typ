@@ -43,7 +43,9 @@ called the *player*.
   a voice of its own from the voice style. With male, female or any, the
   session casts a built-in voice that fits the scenario and speaks the
   player's language, and keeps it for the whole session.
-- *Theme* picks the look of the playback-engine around the game.
+- *Theme* picks the look of the playback-engine around the game. Left on
+  automatic, the AI picks the theme that fits the game when it is saved; the
+  author can always pick another.
 
 A game has a *cover*: one picture of it, drawn in its image style under the
 youth-protection rule for the youngest players, since anyone who sees the game
@@ -412,8 +414,8 @@ within that. Several shared keys can be offered at once, and the player picks
 one. A revoked key stops working on the next turn.
 
 Drawing a game's cover is paid like a session of that game, for whoever has it
-drawn. A voice preview and a review of the form are paid like a session, for
-whoever asks for them, but never by a game's sponsor: a sponsor pays only for
+drawn. A voice preview, a review of the form and an automatic theme pick are paid
+like a session, for whoever asks for them, but never by a game's sponsor: a sponsor pays only for
 playing.
 
 *An API-key share is like a credit-line, it allows it's holder to spend money.* 

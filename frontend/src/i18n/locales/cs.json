@@ -620,6 +620,7 @@
         "statusFields": "Hodnoty hry",
         "statusFieldsHint": "Co má hra sledovat? Například zdraví, body nebo munici. Hra si tyto hodnoty pamatuje a během hraní je aktualizuje.",
         "theme": "Vzhled",
+        "themeAuto": "Automaticky (podle hry)",
         "themeDefault": "Výchozí vzhled",
         "themeHint": "Vzhled, ve kterém se hra hraje.",
         "voiceStyle": "Styl hlasu",

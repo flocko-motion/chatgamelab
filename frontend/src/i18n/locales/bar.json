@@ -620,6 +620,7 @@
         "statusFields": "Spui-Werte",
         "statusFieldsHint": "Was soi des Spui im Blick behaltn? Z. B. Gsundheit, Punkte oder Munition. Des Spui merkt si de Werte und aktualisiert's während dem Spuin.",
         "theme": "Aussegn",
+        "themeAuto": "Automatisch (passt zum Spui)",
         "themeDefault": "Standard-Aussegn",
         "themeHint": "Des Aussegn, in dem ma des Spui spuit.",
         "voiceStyle": "Stimm",

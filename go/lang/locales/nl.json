@@ -620,6 +620,7 @@
         "statusFields": "Gamewaarden",
         "statusFieldsHint": "Wat moet de game bijhouden? Bijvoorbeeld gezondheid, punten of munitie. De game onthoudt deze waarden en werkt ze bij tijdens het spelen.",
         "theme": "Thema",
+        "themeAuto": "Automatisch (passend bij het spel)",
         "themeDefault": "Standaarduiterlijk",
         "themeHint": "Het uiterlijk waarin het spel wordt gespeeld.",
         "voiceStyle": "Stemstijl",

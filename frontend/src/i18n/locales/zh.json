@@ -620,6 +620,7 @@
         "statusFields": "游戏数值",
         "statusFieldsHint": "需要追踪哪些数值？例如生命值、积分或弹药。游戏会在游玩时记住并更新这些数值。",
         "theme": "主题",
+        "themeAuto": "自动（匹配游戏）",
         "themeDefault": "默认外观",
         "themeHint": "游戏进行时所采用的外观。",
         "voiceStyle": "声音风格",

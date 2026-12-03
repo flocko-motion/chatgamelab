@@ -604,6 +604,7 @@
         "theme": "Design",
         "themeHint": "Das Aussehen, in dem das Spiel gespielt wird.",
         "themeDefault": "Standard-Aussehen",
+        "themeAuto": "Automatisch (passend zum Spiel)",
         "voiceStyle": "Stimme",
         "voiceStyleHint": "Wie die Stimme klingt: die der Figur oder die der Erzählstimme, wenn die Geschichte vorgelesen wird.",
         "voiceStylePlaceholder": "z. B. tief, langsam und etwas heiser, ein alter Mann"

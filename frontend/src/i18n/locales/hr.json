@@ -620,6 +620,7 @@
         "statusFields": "Vrijednosti igre",
         "statusFieldsHint": "Što bi igra trebala pratiti? Na primjer zdravlje, bodove ili streljivo. Igra pamti te vrijednosti i ažurira ih tijekom igranja.",
         "theme": "Tema",
+        "themeAuto": "Automatski (prema igri)",
         "themeDefault": "Zadani izgled",
         "themeHint": "Izgled u kojem se igra igra.",
         "voiceStyle": "Stil glasa",

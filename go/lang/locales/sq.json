@@ -620,6 +620,7 @@
         "statusFields": "Vlerat e lojës",
         "statusFieldsHint": "Çfarë duhet të mbajë shënim loja? Për shembull shëndeti, pikët ose municioni. Loja i mban mend këto vlera dhe i përditëson gjatë lojës.",
         "theme": "Tema",
+        "themeAuto": "Automatik (sipas lojës)",
         "themeDefault": "Pamja e parazgjedhur",
         "themeHint": "Pamja me të cilën luhet loja.",
         "voiceStyle": "Stili i zërit",

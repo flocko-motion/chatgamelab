@@ -620,6 +620,7 @@
         "statusFields": "ዋጋታት ጨዋታ",
         "statusFieldsHint": "ጨዋታ ምንታይ ዋጋታት ክዕብል? ለ.ዝ.: ጤና፣ ነጥብታት፣ ኣሙንስን። ጨዋታ እዛ ዋጋታት ይኽትትላ።",
         "theme": "ገጽታ",
+        "themeAuto": "ብኣውቶማቲክ (ምስ ጸወታ ዝሰማማዕ)",
         "themeDefault": "ነባሪ መልክዕ",
         "themeHint": "ጸወታኡ ዝጻወተሉ መልክዕ።",
         "voiceStyle": "ቅዲ ድምጺ",
