@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "J'écoute ce que vous dites…",
       "hold": "Maintenez pour parler",
-      "recording": "J'écoute… relâchez pour envoyer"
+      "holdOrTap": "Maintenez pour parler, ou touchez pour démarrer et arrêter",
+      "latched": "J'écoute… touchez pour arrêter",
+      "live": "À l'écoute",
+      "pauseAction": "Mettre la conversation en pause",
+      "paused": "En pause",
+      "pausing": "Mise en pause…",
+      "pausingAction": "La conversation est mise en pause",
+      "pushToTalk": "Appuyer pour parler",
+      "pushToTalkOff": "Appuyer pour parler est désactivé : le personnage vous entend en permanence. Cliquez pour qu'il ne vous entende que lorsque vous maintenez un bouton.",
+      "pushToTalkOn": "Appuyer pour parler est activé : le personnage ne vous entend que lorsque vous maintenez le bouton. Cliquez pour le désactiver.",
+      "recording": "J'écoute… relâchez pour envoyer",
+      "resumeAction": "Reprendre la conversation",
+      "resuming": "Reprise…",
+      "resumingAction": "La conversation reprend"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "style",

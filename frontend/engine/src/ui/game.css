@@ -914,6 +914,114 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 
 .hold-button[data-state="recording"] .hold-ring circle { opacity: 1; }
 
+/* ── Push-to-talk in a live conversation ────────────────────────────────
+
+   A switch beside the pause control picks it; then a big button with words
+   stands in the bar, because in a loud room nobody hears whether the
+   microphone is open, so it has to be seen from across it. Grey while the
+   character cannot hear; red and breathing while it can. */
+.ptt-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.7rem;
+  border: 1.5px solid currentColor;
+  border-radius: 1rem;
+  background: transparent;
+  color: inherit;
+  font-family: var(--platform-font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+.ptt-toggle:hover { opacity: 0.9; }
+
+.ptt-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ptt-toggle[aria-pressed="true"] {
+  opacity: 1;
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* With push-to-talk the big button says whether the player is heard, so the
+   "Listening" beside the pause control would say the opposite of the truth. */
+.inline-input.push-to-talk .audio-label { display: none; }
+
+/* Not breathing either: the conversation is open, but the player is not heard. */
+.inline-input.push-to-talk .audio-control[data-state="live"] .audio-button {
+  animation: none;
+}
+
+.hold-live {
+  flex: 1 1 auto;
+  max-width: 20rem;
+  min-width: 3.25rem;
+  width: auto;
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1.25rem;
+  border-radius: 1.75rem;
+  background: rgba(127, 127, 127, 0.2);
+  font-family: var(--platform-font);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hold-live .icon-mic { width: 26px; height: 26px; flex-shrink: 0; }
+
+.hold-live-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hold-live[data-state="recording"],
+.hold-live[data-state="latched"] {
+  background: #dc2626;
+  color: #ffffff;
+  animation: hold-live-on 1.2s ease-in-out infinite;
+}
+
+@keyframes hold-live-on {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-live[data-state="recording"],
+  .hold-live[data-state="latched"] { animation: none; }
+}
+
+/* Narrow: the toggle and the big button keep their icons, and drop their words. */
+@media (max-width: 34rem) {
+  #ptt-label { display: none; }
+  .ptt-toggle { padding: 0 0.5rem; }
+}
+@media (max-width: 26rem) {
+  .hold-live { flex: 0 0 auto; padding: 0 1rem; }
+  .hold-live-label { display: none; }
+}
+
 /* A spoken line on its way: the bubble stands in its place, faint. */
 .player-action.pending .bubble { opacity: 0.6; font-style: italic; }
 

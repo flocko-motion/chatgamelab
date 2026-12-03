@@ -313,3 +313,19 @@ test("two characters' lines interleave, each its own utterance, and the cast nam
     ],
   );
 });
+
+test("the engine is told how the player speaks on connecting, and again on a change", () => {
+  const sent: string[] = [];
+  const transport = new (class extends FakeTransport {
+    override send(data?: ArrayBuffer | string): void {
+      if (typeof data === "string") sent.push(data);
+    }
+  })();
+  const playback = new PlaybackEngine(transport);
+  playback.setPushToTalk(true);
+  sent.length = 0;
+  playback.connect();
+  playback.setPushToTalk(true);
+  playback.setPushToTalk(false);
+  assert.deepEqual(sent, [JSON.stringify({ pushToTalk: true }), JSON.stringify({ pushToTalk: false })]);
+});

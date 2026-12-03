@@ -58,6 +58,8 @@ export class PlaybackEngine {
   #typed: string[] = [];
   /** Spoken clips sent whose words have not come back on `said`, nor failed. */
   #clips = 0;
+  /** Whether the player holds a button to speak in a live conversation, which the engine is told. */
+  #pushToTalk = false;
 
   /**
    * The voice and the speaker are optional, so a headless run can watch a
@@ -79,7 +81,11 @@ export class PlaybackEngine {
   connect(): void {
     this.#set("connecting");
     this.transport.open({
-      onOpen: () => this.#set("open"),
+      onOpen: () => {
+        // Each socket hears it afresh, so a reconnect or a reload keeps the director informed.
+        this.transport.send(JSON.stringify({ pushToTalk: this.#pushToTalk }));
+        this.#set("open");
+      },
       onClose: () => this.#set("closed"),
       // The transport retries on its own, so a drop is a state to sit through.
       onError: () => this.#set("reconnecting"),
@@ -192,6 +198,17 @@ export class PlaybackEngine {
     this.state.fault = null;
     this.transport.send(clip);
     this.#notify();
+  }
+
+  /**
+   * Says whether the player speaks only while holding a button, in a live
+   * conversation. The microphone itself is the page's; the engine is told so
+   * its director takes the player's long pauses for normal.
+   */
+  setPushToTalk(on: boolean): void {
+    if (this.#pushToTalk === on) return;
+    this.#pushToTalk = on;
+    this.transport.send(JSON.stringify({ pushToTalk: on }));
   }
 
   /** Sends typed input, which live and turn-based genres both take. */

@@ -2306,7 +2306,20 @@
     "talk": {
       "hearing": "正在听你说的话…",
       "hold": "按住说话",
-      "recording": "正在聆听…松开即可发送"
+      "holdOrTap": "按住说话，或轻点开始和停止",
+      "latched": "正在聆听…轻点即可停止",
+      "live": "正在聆听",
+      "pauseAction": "暂停对话",
+      "paused": "已暂停",
+      "pausing": "正在暂停…",
+      "pausingAction": "正在暂停对话",
+      "pushToTalk": "按键说话",
+      "pushToTalkOff": "按键说话已关闭：角色会一直听到你。点击后，只有按住按钮时角色才能听到你。",
+      "pushToTalkOn": "按键说话已开启：只有按住按钮时，角色才能听到你。点击即可关闭。",
+      "recording": "正在聆听…松开即可发送",
+      "resumeAction": "继续对话",
+      "resuming": "正在继续…",
+      "resumingAction": "正在继续对话"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "风格",

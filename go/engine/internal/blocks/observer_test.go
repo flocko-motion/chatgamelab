@@ -101,6 +101,22 @@ func TestALateFragmentIsMarkedAndCounted(t *testing.T) {
 	}
 }
 
+// A patient player's long pauses are normal; the silence notice says so, so
+// the director does not hurry them.
+func TestASilenceNoticeSaysThePlayerIsPatient(t *testing.T) {
+	model := newScriptedModel()
+	model.replies <- "Waiting."
+	b, _ := startObserver(t, ObserverConfig{Tool: model, Beat: 20 * time.Millisecond, Quiet: 100 * time.Millisecond})
+	b.SetPatientPlayer(true)
+
+	b.TranscriptInPort() <- said(SpeakerPlayer, "Und?", 1000)
+	model.nextAsk(t) // the line itself
+	notice := model.nextAsk(t)
+	if !strings.Contains(notice, "[silence] Nobody has spoken") || !strings.Contains(notice, "long pauses from them are normal") {
+		t.Errorf("the notice does not say the player's long pauses are normal:\n%s", notice)
+	}
+}
+
 // When nobody speaks, a notice says how long each side has been quiet, again
 // at twice the wait while it lasts.
 func TestASilenceIsNoticedAndNoticedAgainLater(t *testing.T) {
