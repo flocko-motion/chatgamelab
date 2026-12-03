@@ -139,6 +139,10 @@ session (see "Who runs it"), when the owner
 rates something differently from your review, or names a concern the areas
 missed, update this skill in the same session:
 
+Edit the skill on the branch you are working on, the pull request's
+worktree (`.worktrees/pr<pr>/`) when there is one, so the change goes in
+with that pull request; the main checkout may lag behind the base.
+
 1. Change the rule that produced the wrong rating: an area's paths or
    rating, a review point, or a new area. Keep each rule in one place; edit
    the existing row before adding a new one.
