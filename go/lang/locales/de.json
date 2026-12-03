@@ -820,7 +820,7 @@
       "genres": {
         "adventure": "Abenteuer",
         "npc": "Charakter",
-        "discussion": "Diskussion"
+        "discussion": "Debatte"
       },
       "features": {
         "images": "Bildern",
@@ -871,12 +871,20 @@
         },
         "pages": {
           "card": {
-            "label": "Karte",
+            "label": "Titel & Beschreibung",
             "intro": "Was Spielende in der Galerie sehen: den Titel und eine kurze Beschreibung."
           },
           "story": {
             "label": "Geschichte",
-            "intro": "Was im Spiel passiert und wie es beginnt."
+            "intro": "Was im Spiel passiert und wie es beginnt.",
+            "encounter": {
+              "label": "Figur",
+              "intro": "Wer die Figur ist und wie sie die Spielenden begrüßt."
+            },
+            "duo": {
+              "label": "Figuren",
+              "intro": "Wer die beiden Figuren sind und wo ihr Gespräch beginnt."
+            }
           },
           "look": {
             "label": "Aussehen",
@@ -1005,7 +1013,7 @@
         "delete": {
           "label": "Spiel löschen",
           "intro": "Für immer entfernen, vorher herunterladen.",
-          "whatGoes": "„{{name}}“ ist dann für immer weg: seine Karte, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
+          "whatGoes": "„{{name}}“ ist dann für immer weg: Titel, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
           "keepFile": "Behalte die Datei, dann kannst du das Spiel später wieder importieren, hier oder auf einem anderen ChatGameLab-Server.",
           "confirm": "Für immer löschen",
           "keep": "Behalten"
@@ -1865,11 +1873,10 @@
     },
     "untitledGame": "Unbenanntes Spiel",
     "hero": {
-      "journal": "Laborbuch · {{date}}",
       "greeting": "Hallo {{name}}. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "greetingNoName": "Hallo. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "promptLabel": "Beschreibe eine Spielidee",
-      "promptPlaceholder": "Beschreibe eine Spielidee … die KI hilft dir, sie auszuarbeiten",
+      "promptPlaceholder": "Beschreibe deine Spielidee …",
       "create": "Erstellen"
     },
     "continue": {
@@ -2099,6 +2106,10 @@
       "pausingAction": "Gespräch wird pausiert",
       "resumeAction": "Gespräch fortsetzen",
       "resumingAction": "Gespräch wird fortgesetzt"
+    },
+    "picture": {
+      "enlarge": "Bild vergrößern",
+      "scene": "Szenenbild"
     },
     "pipeline": {
       "copyLayout": "Layout kopieren",

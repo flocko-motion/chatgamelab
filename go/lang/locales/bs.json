@@ -668,7 +668,7 @@
           "keep": "Zadrži",
           "keepFile": "Zadrži datoteku i kasnije možeš ponovo uvesti igru, ovdje ili na drugom ChatGameLab serveru.",
           "label": "Izbriši igru",
-          "whatGoes": "\"{{name}}\" će biti trajno uklonjena: njena kartica, priča, slike i linkovi za dijeljenje. Igrači je više neće moći pokrenuti. Ovo se ne može poništiti."
+          "whatGoes": "\"{{name}}\" će biti trajno uklonjena: njen naslov, priča, slike i linkovi za dijeljenje. Igrači je više neće moći pokrenuti. Ovo se ne može poništiti."
         },
         "done": "završeno",
         "doneButton": "Završi",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Ono što igrači vide u galeriji: naslov i kratak opis.",
-            "label": "Kartica"
+            "label": "Naslov i opis"
           },
           "look": {
             "intro": "Kako izgledaju slike igre i njena stranica.",
@@ -741,6 +741,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Ko su dva lika i gdje počinje njihov razgovor.",
+              "label": "Likovi"
+            },
+            "encounter": {
+              "intro": "Ko je lik i kako pozdravlja igrača.",
+              "label": "Lik"
+            },
             "intro": "Šta se dešava u igri i kako počinje.",
             "label": "Priča"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Avantura",
-        "discussion": "Diskusija",
+        "discussion": "Debata",
         "npc": "Lik"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "nastavite tamo gdje ste stali",
       "messages_one": "{{count}} poruka",
       "messages_other": "{{count}} poruka",
-      "title": "Nastavi igru"
+      "title": "Nastavi igrati"
     },
     "fresh": {
       "empty": "Još nema novih igara.",
@@ -1872,9 +1880,8 @@
       "create": "Kreiraj",
       "greeting": "Zdravo {{name}}. Šta ćemo danas \u003cmark\u003eizgraditi\u003c/mark\u003e?",
       "greetingNoName": "Zdravo. Šta ćemo danas \u003cmark\u003eizgraditi\u003c/mark\u003e?",
-      "journal": "Laboratorijski dnevnik · {{date}}",
       "promptLabel": "Opišite ideju za igru",
-      "promptPlaceholder": "Opišite ideju za igru… AI će vam pomoći da je oblikujete"
+      "promptPlaceholder": "Opiši svoju ideju za igru…"
     },
     "lab": {
       "gamesCreated": "igara koje ste osmislili",
@@ -2203,6 +2210,10 @@
     "over": {
       "contentPolicy": "Ovu igru je zaustavio AI provajder: razgovor je otišao u smjeru koji njegova sigurnosna pravila ne dozvoljavaju. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš.",
       "unknown": "Ova igra je završena. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš."
+    },
+    "picture": {
+      "enlarge": "Povećaj sliku",
+      "scene": "Slika scene"
     },
     "pipeline": {
       "compact": "Sažmi nit",

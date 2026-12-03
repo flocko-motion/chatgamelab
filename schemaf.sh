@@ -28,7 +28,7 @@ PROJECT_NAME="chatgamelab"
 PROJECT_PORT="7100"
 # load reads the installed run-side script's version from this exact line
 # (_schemaf_script_version), so it never replaces a newer script with an older one.
-SCHEMAF_VER="v1.24.0"
+SCHEMAF_VER="v1.26.0"
 ORIG_PWD="$PWD"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 USER_DIR="$HOME/.${PROJECT_NAME}"
@@ -1845,6 +1845,7 @@ case "$CMD" in
     ;;
   test)
     _schemaf_check_fresh
+    # The runtime check, then the frontend: packages and build:go (INSTALL.md › schemaf.sh).
     go run github.com/flocko-motion/schemaf/cmd/schemaf prerun test "$PROJECT_NAME"
 
     # No project services: no compose stack. Each test that boots the app
@@ -1876,6 +1877,8 @@ case "$CMD" in
     _schemaf_container --exec compose -f compose.gen.yml up "$@"
     ;;
   dev)
+    # Before the backend compiles: the frontend's packages and build:go (INSTALL.md › schemaf.sh).
+    go run github.com/flocko-motion/schemaf/cmd/schemaf prerun dev "$PROJECT_NAME"
     exec go run "${PROJECT_ROOT}/go" dev "$@"
     ;;
   upgrade)
@@ -1927,6 +1930,8 @@ case "$CMD" in
     echo "Commit go/go.mod and go/go.sum with the generated files."
     ;;
   *)
+    # Before the app compiles: the frontend's packages and build:go (INSTALL.md › schemaf.sh).
+    go run github.com/flocko-motion/schemaf/cmd/schemaf prerun app "$PROJECT_NAME"
     SCHEMAF_CWD="$ORIG_PWD" exec go run "${PROJECT_ROOT}/go" "$CMD" "$@"
     ;;
 esac

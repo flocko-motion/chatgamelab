@@ -167,36 +167,63 @@
   }
 }
 
-/* Continue game: wide cards with the cover on the left. */
-.continueGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-  gap: 22px;
-}
-
-.continueCard {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  width: 100%;
+/* Continue playing: bookmarks, one slim row per game in progress, in one
+   strip; unlike the game cards below, so the two do not read as the same. */
+.continueList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   background: var(--mantine-color-white);
   border: 2px solid var(--mantine-color-ink-5);
+  border-left: 8px solid var(--mantine-color-accent-5);
   border-radius: var(--mantine-radius-sm);
-  box-shadow: 4px 4px 0 var(--mantine-color-ink-5);
-  overflow: hidden;
-  text-align: left;
 }
 
-.continueCover {
-  border-right: 2px solid var(--mantine-color-ink-5);
-  min-height: 120px;
+.continueList > li + li {
+  border-top: 1px dashed var(--mantine-color-gray-3);
+}
+
+.continueRow {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 14px 8px 10px;
+  text-align: left;
+  transition: background-color 150ms ease;
+}
+
+.continueRow:hover {
+  background: var(--mantine-color-highlight-0);
+}
+
+.continueRow:focus-visible {
+  outline: 3px solid var(--mantine-color-ink-5);
+  outline-offset: -3px;
+}
+
+.continueThumb {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 2px solid var(--mantine-color-ink-5);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.continueText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .continueGo {
-  margin-top: auto;
   font-family: var(--mantine-font-family-monospace);
   font-size: var(--mantine-font-size-xs);
   font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* Your games next to Your lab so far. */

@@ -91,6 +91,17 @@ export function genreWording(genre: string): "adventure" | "encounter" | "duo" {
 }
 
 /**
+ * The translation key under which a section's name and intro stand for a
+ * genre: the story is the character in an Encounter and the two characters
+ * in a Duo; every other section is named alike in every genre.
+ */
+export function pageTextKey(page: EditorPage, genre: string): string {
+  const wording = genreWording(genre);
+  if (page === "story" && wording !== "adventure") return `games.editor.pages.story.${wording}`;
+  return `games.editor.pages.${page}`;
+}
+
+/**
  * The line that joins a Duo's two characters in the game's one scenario
  * field, as the engine splits it (genre.DuoSeparator).
  */

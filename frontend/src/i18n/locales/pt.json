@@ -668,7 +668,7 @@
           "keep": "Manter",
           "keepFile": "Mantenha o arquivo para poder importar o jogo novamente mais tarde, aqui ou em outro servidor do ChatGameLab.",
           "label": "Excluir jogo",
-          "whatGoes": "\"{{name}}\" desaparecerá para sempre: seu cartão, sua história, suas imagens e seus links de compartilhamento. Ninguém mais poderá iniciá-lo. Não é possível desfazer isso."
+          "whatGoes": "\"{{name}}\" desaparecerá para sempre: seu título, sua história, suas imagens e seus links de compartilhamento. Ninguém mais poderá iniciá-lo. Não é possível desfazer isso."
         },
         "done": "concluído",
         "doneButton": "Concluído",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "O que as pessoas veem na galeria: o título e uma breve descrição.",
-            "label": "Cartão"
+            "label": "Título e descrição"
           },
           "look": {
             "intro": "Como as imagens do jogo e sua página aparecem.",
@@ -741,6 +741,14 @@
             "label": "Som"
           },
           "story": {
+            "duo": {
+              "intro": "Quem são as duas personagens e onde começa a conversa delas.",
+              "label": "Personagens"
+            },
+            "encounter": {
+              "intro": "Quem é a personagem e como recebe quem joga.",
+              "label": "Personagem"
+            },
             "intro": "O que acontece no jogo e como ele começa.",
             "label": "História"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Aventura",
-        "discussion": "Discussão",
+        "discussion": "Debate",
         "npc": "Personagem"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "retome onde ficou",
       "messages_one": "{{count}} mensagem",
       "messages_other": "{{count}} mensagens",
-      "title": "Continuar o jogo"
+      "title": "Continuar jogando"
     },
     "fresh": {
       "empty": "Ainda não há jogos novos.",
@@ -1872,9 +1880,8 @@
       "create": "Criar",
       "greeting": "Olá, {{name}}. O que vamos \u003cmark\u003econstruir\u003c/mark\u003e hoje?",
       "greetingNoName": "Olá. O que vamos \u003cmark\u003econstruir\u003c/mark\u003e hoje?",
-      "journal": "Diário do laboratório · {{date}}",
       "promptLabel": "Descreva uma ideia de jogo",
-      "promptPlaceholder": "Descreva uma ideia de jogo… a IA ajudará a desenvolvê-la"
+      "promptPlaceholder": "Descreva sua ideia de jogo…"
     },
     "lab": {
       "gamesCreated": "jogos que inventou",
@@ -2203,6 +2210,10 @@
     "over": {
       "contentPolicy": "Este jogo foi interrompido pelo provedor de IA: a conversa tomou um rumo que as regras de segurança dele não permitem. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser.",
       "unknown": "Este jogo terminou. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser."
+    },
+    "picture": {
+      "enlarge": "Ampliar a imagem",
+      "scene": "Imagem da cena"
     },
     "pipeline": {
       "compact": "Compactar tópico",

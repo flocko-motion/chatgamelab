@@ -1,6 +1,7 @@
 {
   "spec": {
     "genre": "npc",
+    "mode": "live",
     "id": "bridge-keeper",
     "title": "The Bridge Keeper",
     "mockPaceMs": 1200,

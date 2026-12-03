@@ -668,7 +668,7 @@
           "keep": "Ponechať",
           "keepFile": "Ponechajte si súbor a hru budete môcť neskôr znova importovať sem alebo na iný server ChatGameLab.",
           "label": "Odstrániť hru",
-          "whatGoes": "„{{name}}“ bude navždy preč: jej karta, príbeh, obrázky a odkazy na zdieľanie. Hráči ju už nebudú môcť spustiť. Túto akciu nemožno vrátiť späť."
+          "whatGoes": "„{{name}}“ bude navždy preč: jej názov, príbeh, obrázky a odkazy na zdieľanie. Hráči ju už nebudú môcť spustiť. Túto akciu nemožno vrátiť späť."
         },
         "done": "hotovo",
         "doneButton": "Hotovo",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "Čo hráči uvidia v galérii: názov a krátky popis.",
-            "label": "Karta"
+            "label": "Názov a popis"
           },
           "look": {
             "intro": "Ako vyzerajú obrázky hry a jej stránka.",
@@ -741,6 +741,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Kto sú obe postavy a kde sa začína ich rozhovor.",
+              "label": "Postavy"
+            },
+            "encounter": {
+              "intro": "Kto je postava a ako privíta hráča.",
+              "label": "Postava"
+            },
             "intro": "Čo sa v hre deje a ako sa začína.",
             "label": "Príbeh"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Dobrodružstvo",
-        "discussion": "Diskusia",
+        "discussion": "Debata",
         "npc": "Postava"
       },
       "importExport": {
@@ -1861,7 +1869,7 @@
       "hint": "pokračovať tam, kde ste skončili",
       "messages_one": "{{count}} správa",
       "messages_other": "{{count}} správ",
-      "title": "Pokračovať v hre"
+      "title": "Hrať ďalej"
     },
     "fresh": {
       "empty": "Zatiaľ žiadne nové hry.",
@@ -1872,9 +1880,8 @@
       "create": "Vytvoriť",
       "greeting": "Ahoj, {{name}}. Čo dnes \u003cmark\u003evytvoríme\u003c/mark\u003e?",
       "greetingNoName": "Ahoj. Čo dnes \u003cmark\u003evytvoríme\u003c/mark\u003e?",
-      "journal": "Laboratórny denník · {{date}}",
       "promptLabel": "Opíšte nápad na hru",
-      "promptPlaceholder": "Opíšte nápad na hru… AI vám pomôže ho rozpracovať"
+      "promptPlaceholder": "Opíš svoj nápad na hru…"
     },
     "lab": {
       "gamesCreated": "hier, ktoré ste vymysleli",
@@ -2203,6 +2210,10 @@
     "over": {
       "contentPolicy": "Túto hru ukončil poskytovateľ AI: rozhovor sa vydal smerom, ktorý jeho bezpečnostné pravidlá nepovoľujú. Stále si môžete prečítať všetko, čo bolo povedané, a kedykoľvek začať novú hru.",
       "unknown": "Táto hra sa skončila. Stále si môžete prečítať všetko, čo bolo povedané, a kedykoľvek začať novú hru."
+    },
+    "picture": {
+      "enlarge": "Zväčšiť obrázok",
+      "scene": "Obrázok scény"
     },
     "pipeline": {
       "compact": "Zhustiť vlákno",
