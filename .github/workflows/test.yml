@@ -6,15 +6,22 @@ on:
       - v2/development
 
 jobs:
-  # Whether the pull request touches anything the app is built from. Changes
-  # to the tooling list alone (the roadmap tool, the homepage, documentation)
-  # skip the checks below; "Run Tests" still reports, so the required check
-  # passes.
+  # Which checks the pull request needs, as one scope:
+  #   none      the tooling list alone (the roadmap tool, the homepage,
+  #             documentation): nothing runs; "Run Tests" still reports, so
+  #             the required check passes.
+  #   lang      the language files alone: Translations.
+  #   frontend  the frontend (and the language files): Frontend Checks and
+  #             Translations. The frontend files a backend check reads count
+  #             as backend: the generated API client and the files codegen
+  #             checks (codegen), and the playback-engine (its integration
+  #             tests).
+  #   full      anything else: every check.
   changes:
     name: Changes
     runs-on: ubuntu-latest
     outputs:
-      code: ${{ steps.diff.outputs.code }}
+      scope: ${{ steps.diff.outputs.scope }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,21 +32,35 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           tooling='^(roadmap/.*|homepage/.*|\.github/workflows/roadmap\.yml|docs/.*|.*\.md)$'
-          rest=$(git diff --name-only "$BASE...$HEAD" | grep -Ev "$tooling" || true)
-          if [ -n "$rest" ]; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
-            echo "Changes beyond tooling:"; echo "$rest"
-          else
-            echo "code=false" >> "$GITHUB_OUTPUT"
+          lang='^(frontend/src/i18n/locales/.*|go/lang/locales/.*)$'
+          frontend='^frontend/'
+          backend_in_frontend='^frontend/((src/api/generated|engine)/.*|package\.json|vite\.config\.ts|index\.html|src/main\.tsx?)$'
+          changed=$(git diff --name-only "$BASE...$HEAD")
+          rest=$(echo "$changed" | grep -Ev "$tooling" || true)
+          beyond_lang=$(echo "$rest" | grep -Ev "$lang" || true)
+          beyond_frontend=$(echo "$beyond_lang" | grep -Ev "$frontend" || true)
+          in_backend=$(echo "$beyond_lang" | grep -E "$backend_in_frontend" || true)
+          if [ -z "$rest" ]; then
+            scope=none
             echo "Only tooling changed; the checks are skipped."
+          elif [ -z "$beyond_lang" ]; then
+            scope=lang
+            echo "Only language files changed; only Translations runs:"; echo "$rest"
+          elif [ -z "$beyond_frontend" ] && [ -z "$in_backend" ]; then
+            scope=frontend
+            echo "Only the frontend changed; the backend checks are skipped:"; echo "$rest"
+          else
+            scope=full
+            echo "Changes the backend checks read:"; printf '%s\n' "$beyond_frontend" "$in_backend" | sed '/^$/d'
           fi
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
 
   backend-tests:
     name: Backend Tests
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.scope == 'full'
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -63,7 +84,7 @@ jobs:
       - name: Run tests (excluding AI tests)
         id: tests
         run: scripts/test.sh
-        
+
       - name: Test Summary
         if: always()
         run: |
@@ -81,9 +102,9 @@ jobs:
   frontend-checks:
     name: Frontend Checks
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.scope == 'full' || needs.changes.outputs.scope == 'frontend'
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -109,13 +130,21 @@ jobs:
         run: npm run build
         working-directory: ./frontend
 
+      # The server refuses to start with an index.html that has no </head>
+      # (it puts the version tag there); for a frontend-only change, Backend
+      # Tests does not start it.
+      - name: Page head check
+        id: head
+        run: grep -qi '</head>' dist/index.html || { echo "::error::dist/index.html has no </head>; the server would not start"; exit 1; }
+        working-directory: ./frontend
+
       - name: Frontend Summary
         if: always()
         run: |
-          if [ "${{ steps.typecheck.outcome }}" == "success" ] && [ "${{ steps.build.outcome }}" == "success" ]; then
+          if [ "${{ steps.typecheck.outcome }}" == "success" ] && [ "${{ steps.build.outcome }}" == "success" ] && [ "${{ steps.head.outcome }}" == "success" ]; then
             echo "✅ Frontend checks passed!"
             echo "## ✅ Frontend Check Results" >> $GITHUB_STEP_SUMMARY
-            echo "TypeScript and build checks passed successfully." >> $GITHUB_STEP_SUMMARY
+            echo "TypeScript, build and page head checks passed successfully." >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Frontend checks failed!"
             echo "## ❌ Frontend Check Results" >> $GITHUB_STEP_SUMMARY
@@ -125,27 +154,43 @@ jobs:
             if [ "${{ steps.build.outcome }}" != "success" ]; then
               echo "- Build failed" >> $GITHUB_STEP_SUMMARY
             fi
+            if [ "${{ steps.build.outcome }}" == "success" ] && [ "${{ steps.head.outcome }}" != "success" ]; then
+              echo "- The built index.html has no </head>" >> $GITHUB_STEP_SUMMARY
+            fi
             exit 1
           fi
 
   translations:
     name: Translations
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.scope != 'none'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # The Go of the app's module, which the workspace (go.work) needs; it
+      # runs both steps.
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version-file: ./translation/go.mod
-          cache: false
+          go-version-file: ./go/go.mod
+          cache: true
+          cache-dependency-path: ./go/go.sum
 
       - name: Check every UI text is translated
         run: make translate-check
+
+      # The module's unit tests, which read the language files: the texts'
+      # content (no text names an operator), the embedded locales, and the
+      # mails that quote them word for word (go/legal). The integration tests
+      # (scripts/test.sh) read none. They run here whenever Backend Tests is
+      # skipped, and there for every other change.
+      - name: Unit tests
+        if: needs.changes.outputs.scope == 'lang' || needs.changes.outputs.scope == 'frontend'
+        run: go test ./...
+        working-directory: ./go
 
   # Whether the generated files match their inputs. Two pull requests can
   # each be current on their own and stale together; the required check runs
@@ -154,7 +199,7 @@ jobs:
   codegen:
     name: Generated Files
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.scope == 'full'
     runs-on: ubuntu-latest
     env:
       SCHEMAF_RUNTIME: docker
@@ -183,14 +228,18 @@ jobs:
     steps:
       - name: Check results
         run: |
-          if [ "${{ needs.changes.result }}" == "success" ] && [ "${{ needs.changes.outputs.code }}" == "false" ]; then
-            echo "✅ Only tooling changed; nothing to check."
-            exit 0
-          fi
-          if [ "${{ needs.backend-tests.result }}" == "success" ] && [ "${{ needs.frontend-checks.result }}" == "success" ] && [ "${{ needs.translations.result }}" == "success" ] && [ "${{ needs.codegen.result }}" == "success" ]; then
-            echo "✅ All checks passed!"
-            exit 0
-          else
-            echo "❌ Some checks failed!"
-            exit 1
-          fi
+          # The jobs the scope runs; each of them must have succeeded.
+          case "${{ needs.changes.result }}:${{ needs.changes.outputs.scope }}" in
+            success:none)     required="" ;;
+            success:lang)     required="${{ needs.translations.result }}" ;;
+            success:frontend) required="${{ needs.frontend-checks.result }} ${{ needs.translations.result }}" ;;
+            success:full)     required="${{ needs.backend-tests.result }} ${{ needs.frontend-checks.result }} ${{ needs.translations.result }} ${{ needs.codegen.result }}" ;;
+            *) echo "❌ Changes failed or gave no scope!"; exit 1 ;;
+          esac
+          for result in $required; do
+            if [ "$result" != "success" ]; then
+              echo "❌ Some checks failed!"
+              exit 1
+            fi
+          done
+          echo "✅ All checks for scope ${{ needs.changes.outputs.scope }} passed!"

@@ -20,8 +20,10 @@ export function AdvancedLaunchPanel({ game, onStart, onBack }: AdvancedLaunchPan
   const { t } = useTranslation(["common", "playbackEngine"]);
   const launch = useLaunchPrompts(game);
 
+  // The play layout does not scroll (the game fills the screen), so this
+  // panel scrolls itself: open prompts push the start below the fold.
   return (
-    <Center style={{ flex: 1, alignItems: "flex-start" }} p="md">
+    <Center style={{ flex: 1, minHeight: 0, overflowY: "auto", alignItems: "flex-start" }} p="md">
       <Paper withBorder radius="md" p={{ base: "md", sm: "lg" }} shadow="sm" maw={760} w="100%">
         <Stack gap="md">
           <CardTitle>{t("play.advanced.title")}</CardTitle>

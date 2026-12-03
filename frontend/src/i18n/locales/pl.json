@@ -668,7 +668,7 @@
           "keep": "Zachowaj",
           "keepFile": "Zachowaj plik, a później możesz ponownie zaimportować grę tutaj lub na innym serwerze ChatGameLab.",
           "label": "Usuń grę",
-          "whatGoes": "„{{name}}” zniknie na zawsze: jej karta, historia, obrazy i linki udostępniania. Gracze nie będą już mogli jej uruchomić. Tej czynności nie można cofnąć."
+          "whatGoes": "„{{name}}” zniknie na zawsze: jej tytuł, historia, obrazy i linki udostępniania. Gracze nie będą już mogli jej uruchomić. Tej czynności nie można cofnąć."
         },
         "done": "gotowe",
         "doneButton": "Gotowe",
@@ -726,7 +726,7 @@
         "pages": {
           "card": {
             "intro": "To, co gracze widzą w galerii: tytuł i krótki opis.",
-            "label": "Karta"
+            "label": "Tytuł i opis"
           },
           "look": {
             "intro": "Wygląd obrazów gry i jej strony.",
@@ -741,6 +741,14 @@
             "label": "Dźwięk"
           },
           "story": {
+            "duo": {
+              "intro": "Kim są obie postacie i gdzie zaczyna się ich rozmowa.",
+              "label": "Postacie"
+            },
+            "encounter": {
+              "intro": "Kim jest postać i jak wita gracza.",
+              "label": "Postać"
+            },
             "intro": "Co dzieje się w grze i jak się zaczyna.",
             "label": "Historia"
           }
@@ -881,7 +889,7 @@
       },
       "genres": {
         "adventure": "Przygoda",
-        "discussion": "Dyskusja",
+        "discussion": "Debata",
         "npc": "Postać"
       },
       "importExport": {
@@ -1872,9 +1880,8 @@
       "create": "Utwórz",
       "greeting": "Cześć, {{name}}. Co dziś \u003cmark\u003ezbudujemy\u003c/mark\u003e?",
       "greetingNoName": "Cześć. Co dziś \u003cmark\u003ezbudujemy\u003c/mark\u003e?",
-      "journal": "Dziennik laboratorium · {{date}}",
       "promptLabel": "Opisz pomysł na grę",
-      "promptPlaceholder": "Opisz pomysł na grę… AI pomoże ci go rozwinąć"
+      "promptPlaceholder": "Opisz swój pomysł na grę…"
     },
     "lab": {
       "gamesCreated": "wymyślone przez ciebie gry",
