@@ -61,7 +61,19 @@ test("a socket the engine has gone silent on is closed, reopened, and caught up"
     const second = FakeSocket.made[1];
     assert.ok(second, "no new socket was opened");
     second.open();
-    assert.equal(reopened, 1, "the listener was not asked to catch up");
+    assert.equal(reopened, 2, "the listener was not asked to catch up");
+    transport.close();
+  });
+});
+
+test("the first socket catches up too, on what happened before it opened", () => {
+  withFakes(() => {
+    let caughtUp = 0;
+    const transport = new WebSocketTransport(new URL("ws://engine/live"), () => caughtUp++);
+    transport.open(handlers);
+    assert.equal(caughtUp, 0, "caught up before the socket was open");
+    FakeSocket.made[0]!.open();
+    assert.equal(caughtUp, 1, "the first socket did not catch up");
     transport.close();
   });
 });

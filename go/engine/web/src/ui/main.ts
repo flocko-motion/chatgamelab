@@ -235,8 +235,11 @@ playback.subscribe((state) => {
   }
 });
 
-// A dropped socket misses whatever was said while it was away, so coming back
-// means rebuilding rather than carrying on: the same path a reload takes.
+// A socket hears only what happens once it is open: a dropped one misses what
+// was said while it was away, and the first one what happened between the
+// page reading the session and the socket opening (the game may have begun
+// meanwhile). So each open rebuilds rather than carries on: the same path a
+// reload takes.
 recover = () => {
   view.reset();
   void playback.rebuild(session);
