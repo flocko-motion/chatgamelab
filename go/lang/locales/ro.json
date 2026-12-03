@@ -620,6 +620,7 @@
         "statusFields": "Valorile jocului",
         "statusFieldsHint": "Ce ar trebui să urmărească jocul? De exemplu viață, puncte sau muniție. Jocul își amintește aceste valori și le actualizează în timpul jocului.",
         "theme": "Temă",
+        "themeAuto": "Automat (potrivit jocului)",
         "themeDefault": "Aspect implicit",
         "themeHint": "Aspectul în care se joacă jocul.",
         "voiceStyle": "Stilul vocii",

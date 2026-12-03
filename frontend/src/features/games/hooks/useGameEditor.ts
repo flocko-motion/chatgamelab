@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useDeleteGame, useGame, useGameTemplate, useUpdateGame } from "@/api/hooks";
+import { useDeleteGame, useGame, useGameTemplate, usePickTheme, useUpdateGame } from "@/api/hooks";
 import { useAdmin } from "@/common/hooks/useAdmin";
 import type { CreateGameReq, GameTemplate, GameView } from "@/api/types";
-import { gameChanges, gameCreate, type GameFormFields } from "../lib/gameUpdate";
+import { AUTO_THEME, gameChanges, gameCreate, type GameFormFields } from "../lib/gameUpdate";
 import type { CreateGameFormData } from "../types";
 import { useDrawCoverOnSave } from "./useGameCover";
 
@@ -111,6 +111,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
   const failed = !!(creating ? templateQuery.error : gameQuery.error) || (!loading && !(creating ? template : game));
 
   const updateGame = useUpdateGame();
+  const pickTheme = usePickTheme();
   const drawCoverOnSave = useDrawCoverOnSave();
 
   const [values, setValues] = useState<GameFormFields>(EMPTY);
@@ -140,6 +141,8 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     } else if (creating && template) {
       templateValues.current = fromGame(template);
       start = withInitialData(templateValues.current, initialData);
+      // A new game's look is picked to fit it, unless it brings one.
+      if (!start.theme) start = { ...start, theme: AUTO_THEME };
     }
     if (start) {
       setLoaded(start);
@@ -194,9 +197,30 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     }
   };
 
+  /**
+   * The fields with the theme picked, when it is left on automatic: the one
+   * that fits the game. A pick that fails (no key, a timeout) leaves the
+   * default look; saving goes on.
+   */
+  const withTheme = async (v: GameFormFields): Promise<GameFormFields> => {
+    if (v.theme !== AUTO_THEME) return v;
+    try {
+      const { theme } = await pickTheme.mutateAsync({
+        genre: v.genre,
+        name: v.name,
+        description: v.description,
+        systemMessageScenario: v.systemMessageScenario,
+        imageStyle: v.imageStyle,
+      });
+      return { ...v, theme: theme === "default" ? "" : theme };
+    } catch {
+      return { ...v, theme: "" };
+    }
+  };
+
   const save = async () => {
     if (!checkName()) return;
-    const edited = trimmed(values);
+    const edited = await withTheme(trimmed(values));
     if (creating) {
       if (!templateValues.current) return;
       drawCoverOnSave((await onCreate?.(gameCreate(templateValues.current, edited))) ?? undefined);
@@ -242,7 +266,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     nameError,
     checkName,
     save,
-    saving: !creating && updateGame.isPending,
+    saving: pickTheme.isPending || (!creating && updateGame.isPending),
     remove,
     removing: deleteGame.isPending,
   };

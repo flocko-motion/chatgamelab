@@ -42,3 +42,30 @@ func TestAReviewOfAFullFormAsksTheModelForOnePoint(t *testing.T) {
 		t.Errorf("billed %+v, want the one review call", review.Usage.ByNode)
 	}
 }
+
+func TestAThemePickAsksTheModelOnceForAKnownTheme(t *testing.T) {
+	form := fullForm()
+	pick, err := PickTheme(context.Background(), ThemeSpec{
+		Genre: form.Genre, Title: form.Title, Description: form.Description, Scenario: form.Scenario, ImageStyle: form.ImageStyle,
+	}, MockOffer())
+	if err != nil {
+		t.Fatalf("PickTheme: %v", err)
+	}
+	if !knownTheme(pick.Theme) {
+		t.Errorf("picked %q, want one of the themes", pick.Theme)
+	}
+	if len(pick.Usage.ByNode) != 1 || pick.Usage.ByNode[0].Node != themePickNode {
+		t.Errorf("billed %+v, want the one theme call", pick.Usage.ByNode)
+	}
+}
+
+// A game with nothing written yet has nothing to fit: the default, without a call.
+func TestAThemePickForAnEmptyGameIsTheDefaultWithoutACall(t *testing.T) {
+	pick, err := PickTheme(context.Background(), ThemeSpec{Genre: GenreAdventure}, MockOffer())
+	if err != nil {
+		t.Fatalf("PickTheme: %v", err)
+	}
+	if pick.Theme != "default" || len(pick.Usage.ByNode) != 0 {
+		t.Errorf("got %+v, want the default, unbilled", pick)
+	}
+}

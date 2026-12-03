@@ -620,6 +620,7 @@
         "statusFields": "Spelvärden",
         "statusFieldsHint": "Vad ska spelet hålla reda på? Till exempel hälsa, poäng eller ammunition. Spelet minns dessa värden och uppdaterar dem under spelets gång.",
         "theme": "Tema",
+        "themeAuto": "Automatiskt (passar spelet)",
         "themeDefault": "Standardutseende",
         "themeHint": "Utseendet som spelet spelas i.",
         "voiceStyle": "Röststil",

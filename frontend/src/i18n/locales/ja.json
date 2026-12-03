@@ -620,6 +620,7 @@
         "statusFields": "ゲームの値",
         "statusFieldsHint": "何を記録しますか？例：体力、ポイント、弾薬など。ゲームはこれらの値を覚えてプレイ中に更新します。",
         "theme": "テーマ",
+        "themeAuto": "自動（ゲームに合わせる）",
         "themeDefault": "デフォルトの外観",
         "themeHint": "ゲームのプレイ時に使用される外観です。",
         "voiceStyle": "声のスタイル",
