@@ -56,7 +56,8 @@ issue":
   merges; the agent never merges and never pushes to `v2/development` itself.
 - **One checkout, a branch per change.** No worktrees. Each change gets its
   own branch from the latest `origin/v2/development`, named as in the table
-  under "One worktree per issue" (e.g. `docs/506-key-budgets`). Before
+  under "One worktree per issue" (e.g.
+  `docs/506-monatsbudget-je-api-schluessel-mit-benachrichtigungen-bei-50-75-90-und-100`). Before
   switching to a new change, the agent commits the current one to its branch.
 - **Everything else holds:** conventional commits, the sealed core (no edits
   under the sealed paths), milestones for new issues.
@@ -78,25 +79,28 @@ belongs to the owner and the planner (reviews, commits). **Never implement an
 issue in the main checkout.** Each issue gets its own git worktree, so changes
 from different issues never mix in one working tree.
 
-**Before creating a worktree, propose exactly this name, branch and base and
-wait for confirmation**, e.g. "I'll create `.worktrees/349-web-app/` on branch
-`feat/349-web-app` from `origin/v2/development` — OK?".
+**Work on a GitHub issue always starts in its own worktree, created without
+asking**, before the first edit. Say the worktree path and branch once it
+exists. Work without an issue: propose name, branch and base and wait for
+confirmation.
 
-| What | Pattern | Example |
+| What | Pattern | Example (#349 "schemaf port 6e: web app") |
 |---|---|---|
-| Worktree directory | `.worktrees/<issue>-<slug>/` in the repo root | `.worktrees/349-web-app/` |
-| Branch | `<type>/<issue>-<slug>` | `feat/349-web-app` |
+| Worktree directory | `.worktrees/<issue>-<slug>/` in the repo root | `.worktrees/349-schemaf-port-6e-web-app/` |
+| Branch | `<type>/<issue>-<slug>` | `feat/349-schemaf-port-6e-web-app` |
 | Base and pull request target | `v2/development`, the default branch | |
 
-- `<issue>` is the GitHub issue number, `<slug>` 2–4 lowercase words from its
-  title, `<type>` the commit type the change will get (`feat`, `fix`, `docs`,
-  `chore`). Work without an issue uses a descriptive slug without a number.
-- After confirmation, from the repo root:
-  `git fetch origin && git worktree add -b feat/349-web-app .worktrees/349-web-app origin/v2/development`.
+- `<issue>` is the GitHub issue number, `<slug>` the issue's full title in
+  lowercase, words joined by `-`, punctuation dropped, umlauts and `ß`
+  spelled out (`ae`, `oe`, `ue`, `ss`); `<type>` the commit type
+  the change will get (`feat`, `fix`, `docs`, `chore`). Work without an issue
+  uses a descriptive slug without a number.
+- From the repo root:
+  `git fetch origin && git worktree add -b feat/349-schemaf-port-6e-web-app .worktrees/349-schemaf-port-6e-web-app origin/v2/development`.
 - The 1.X line (`development`, `main`) takes only fixes meant for it; such a
   branch starts from `origin/development` and names it as its base.
-- If the worktree or branch exists already, say so and propose continuing in
-  it.
+- If the worktree or branch for the issue exists already, continue in it and
+  say so.
 - All work for the issue happens inside its worktree. The git rules above hold
   there too; say the worktree path when the work is ready for review.
 - Ports: the dev stack uses fixed ports (`schemaf.toml`, 7100–7103), so only
