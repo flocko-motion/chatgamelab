@@ -1869,7 +1869,7 @@
       "hint": "retoma la partida donde la dejaste",
       "messages_one": "{{count}} mensaje",
       "messages_other": "{{count}} mensajes",
-      "title": "Continuar el juego"
+      "title": "Seguir jugando"
     },
     "fresh": {
       "empty": "Todavía no hay juegos nuevos.",

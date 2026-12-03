@@ -1869,7 +1869,7 @@
       "hint": "从上次离开的地方继续",
       "messages_one": "{{count}} 条消息",
       "messages_other": "{{count}} 条消息",
-      "title": "继续游戏"
+      "title": "继续玩"
     },
     "fresh": {
       "empty": "还没有新游戏。",

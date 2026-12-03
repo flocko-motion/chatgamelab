@@ -1869,7 +1869,7 @@
       "hint": "fortsätt där du slutade",
       "messages_one": "{{count}} meddelande",
       "messages_other": "{{count}} meddelanden",
-      "title": "Fortsätt spela"
+      "title": "Spela vidare"
     },
     "fresh": {
       "empty": "Inga nya spel ännu.",

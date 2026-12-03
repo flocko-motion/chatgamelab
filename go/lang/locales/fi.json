@@ -1869,7 +1869,7 @@
       "hint": "jatka siitä, mihin jäit",
       "messages_one": "{{count}} viesti",
       "messages_other": "{{count}} viestiä",
-      "title": "Jatka peliä"
+      "title": "Pelaa eteenpäin"
     },
     "fresh": {
       "empty": "Ei vielä uusia pelejä.",

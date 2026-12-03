@@ -1,9 +1,10 @@
 // Package web holds the playback-engine: the frontend that talks to the
 // session endpoints.
 //
-// Sources live in src/ and are built into dist/ by `make web`. Only dist/ is
-// embedded, and it is committed, so the module builds and the portal embeds it
-// without anyone needing a JavaScript toolchain.
+// Its sources live in frontend/engine and are built into dist/ by
+// frontend/package.json's build:go, which schemaf runs before Go compiles.
+// dist/ is gitignored build output, so a bare `go build` on a fresh checkout
+// fails with the embed's own error until it has run.
 package web
 
 import (
