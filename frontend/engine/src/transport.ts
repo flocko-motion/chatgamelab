@@ -31,8 +31,12 @@ const STALE_AFTER = 25_000;
 /**
  * A session outlives its socket, so a drop is retried with backoff; `onClose`
  * fires once, when retrying stops. A socket the engine has gone quiet on, as
- * after a laptop slept or a network changed, is closed and opened again, and
- * whoever listens catches up through `onReopen`.
+ * after a laptop slept or a network changed, is closed and opened again.
+ * Whoever listens catches up through `onCatchUp` each time a socket opens,
+ * the first one too: the engine sends only what happens after a socket
+ * subscribes, so what happened between the page reading the session and its
+ * socket opening would otherwise be lost, and the page wait for a game that
+ * has long begun.
  */
 export class WebSocketTransport implements Transport {
   #socket: WebSocket | null = null;
@@ -45,16 +49,16 @@ export class WebSocketTransport implements Transport {
   #heard = 0;
   #watchdog: ReturnType<typeof setInterval> | null = null;
 
-  /** @param onReopen called when a dropped connection returns, so a listener can catch up. */
+  /** @param onCatchUp called whenever a socket opens, so a listener can catch up on what it missed. */
   constructor(
     private readonly url: URL,
-    private readonly onReopen?: () => void,
+    private readonly onCatchUp?: () => void,
   ) {}
 
   open(handlers: TransportHandlers): void {
     this.#handlers = handlers;
     this.#done = false;
-    this.#connect(false);
+    this.#connect();
     this.#watch();
   }
 
@@ -78,7 +82,7 @@ export class WebSocketTransport implements Transport {
     if (Date.now() - this.#heard > limit) socket.close();
   }
 
-  #connect(reopening: boolean): void {
+  #connect(): void {
     if (this.#done) return;
 
     const socket = new WebSocket(this.url);
@@ -90,7 +94,7 @@ export class WebSocketTransport implements Transport {
       this.#heard = Date.now();
       this.#handlers?.onOpen();
       // After the open, so catching up runs against a live connection.
-      if (reopening) this.onReopen?.();
+      this.onCatchUp?.();
     };
     socket.onmessage = (message: MessageEvent<TransportMessage>) => {
       this.#heard = Date.now();
@@ -115,7 +119,7 @@ export class WebSocketTransport implements Transport {
     this.#attempt++;
 
     this.#handlers?.onError();
-    this.#retry = setTimeout(() => this.#connect(true), base * (0.5 + Math.random() / 2));
+    this.#retry = setTimeout(() => this.#connect(), base * (0.5 + Math.random() / 2));
   }
 
   send(data: ArrayBuffer | string): void {
