@@ -53,6 +53,14 @@ A blocker stops the merge whatever the file's rating: the review leads with
 it, `file:line`, and the verdict is "fix" until it is fixed; the rating
 counts from then on.
 
+- **The pull request sits on the latest base.** A branch behind its base
+  (`behind_by` above 0, step 1) is a blocker: the fix is a rebase onto
+  `origin/<baseRefName>`. Its diff and its CI say nothing about what would
+  merge.
+- **Every check has passed.** A failing check is a blocker, whatever its
+  cause, even breakage the base brought in; a skipped check is fine. The
+  review waits for running checks (step 1) and never rates a pull request
+  whose CI has not finished.
 - **Every user-facing text comes from the language files**, engine player
   texts, `aria-label`s and error messages included (`docs/rules/ui-text.md`).
   A hard-coded text in any language is a blocker.
@@ -76,8 +84,13 @@ Check these wherever they apply; a hit raises the file's rating to at least
 
 1. **Read the pull request**: `gh pr view <pr> --json title,body,author,files,baseRefName,labels,statusCheckRollup`,
    the diff (`gh pr diff <pr>`), and the issue it closes with all its
-   comments (`gh issue view <n> --comments`). Done when you know what it
-   claims to do and every changed file is listed.
+   comments (`gh issue view <n> --comments`). Check that it sits on the
+   latest base: `gh api repos/{owner}/{repo}/compare/<baseRefName>...<headRefOid> --jq .behind_by`
+   answers 0. Wait for its checks with `gh pr checks <pr> --watch`, and read
+   the log of each failing one (`gh run view --job <id> --log-failed`) to
+   name its cause in the review. Done when you know what it claims to do,
+   every changed file is listed, whether it is behind its base, and every
+   check has finished.
 2. **Rate every file** by the areas, blockers and review points. Read the
    diff of each file rated above **safe**, and the spec passages it
    touches. Done when every file has a rating and every rating above
@@ -88,7 +101,8 @@ Check these wherever they apply; a hit raises the file's rating to at least
    - the parts that need the owner, highest risk first, each with its
      rating, `file:line` and what to look at;
    - the rest in one line per area ("frontend polish, 6 files: safe");
-   - CI: Run Tests, `core-seal`, and whether it touches the seal.
+   - CI: every check with its result, whether the branch is on the latest
+     base, and whether it touches the seal.
 4. **Post the review and the label**, in the owner's session only (see
    "Who runs it"); in any other session, step 3's review is the result.
    - The review goes on the pull request as one comment, written for the

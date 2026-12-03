@@ -1869,7 +1869,7 @@
       "hint": "前回の続きから再開",
       "messages_one": "{{count}}件のメッセージ",
       "messages_other": "{{count}}件のメッセージ",
-      "title": "ゲームを続ける"
+      "title": "続きをプレイ"
     },
     "fresh": {
       "empty": "新しいゲームはまだありません。",

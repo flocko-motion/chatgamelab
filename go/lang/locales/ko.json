@@ -1869,7 +1869,7 @@
       "hint": "중단한 지점부터 계속하기",
       "messages_one": "메시지 {{count}}개",
       "messages_other": "메시지 {{count}}개",
-      "title": "게임 계속하기"
+      "title": "이어서 플레이하기"
     },
     "fresh": {
       "empty": "아직 새 게임이 없습니다.",

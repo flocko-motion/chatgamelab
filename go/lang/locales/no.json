@@ -1869,7 +1869,7 @@
       "hint": "fortsett der du slapp",
       "messages_one": "{{count}} melding",
       "messages_other": "{{count}} meldinger",
-      "title": "Fortsett spillet"
+      "title": "Spill videre"
     },
     "fresh": {
       "empty": "Ingen nye spill ennå.",
