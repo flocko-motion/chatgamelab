@@ -2211,6 +2211,10 @@
       "contentPolicy": "Questo gioco è stato interrotto dal fornitore IA: la conversazione ha preso una direzione che le sue regole di sicurezza non consentono. Puoi comunque rileggere tutto ciò che è stato detto e iniziare una nuova partita quando vuoi.",
       "unknown": "Questo gioco è terminato. Puoi comunque rileggere tutto ciò che è stato detto e iniziare una nuova partita quando vuoi."
     },
+    "picture": {
+      "enlarge": "Ingrandisci l'immagine",
+      "scene": "Immagine della scena"
+    },
     "pipeline": {
       "compact": "Compatta thread",
       "compactFailed": "Impossibile compattare",

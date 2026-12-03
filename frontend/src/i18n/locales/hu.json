@@ -2211,6 +2211,10 @@
       "contentPolicy": "Ezt a játékot az MI-szolgáltató leállította: a beszélgetés olyan irányba ment, amelyet a biztonsági szabályai nem engedélyeznek. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz.",
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
     },
+    "picture": {
+      "enlarge": "Kép nagyítása",
+      "scene": "A jelenet képe"
+    },
     "pipeline": {
       "compact": "Szál tömörítése",
       "compactFailed": "A tömörítés sikertelen",

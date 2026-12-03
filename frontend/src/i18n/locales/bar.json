@@ -2211,6 +2211,10 @@
       "contentPolicy": "Des Spui is vom KI-Anbieter beendet worn: Des Gespräch is in a Richtung ganga, de seine Sicherheitsregeln ned erlauben. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen.",
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
     },
+    "picture": {
+      "enlarge": "Buidl vagrößern",
+      "scene": "Szenenbuidl"
+    },
     "pipeline": {
       "compact": "Thread komprimieren",
       "compactFailed": "Komprimieren fehlgschlogn",

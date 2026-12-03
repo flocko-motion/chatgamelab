@@ -2211,6 +2211,10 @@
       "contentPolicy": "Este jogo foi interrompido pelo provedor de IA: a conversa tomou um rumo que as regras de segurança dele não permitem. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser.",
       "unknown": "Este jogo terminou. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser."
     },
+    "picture": {
+      "enlarge": "Ampliar a imagem",
+      "scene": "Imagem da cena"
+    },
     "pipeline": {
       "compact": "Compactar tópico",
       "compactFailed": "Falha ao compactar",

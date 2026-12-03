@@ -2211,6 +2211,10 @@
       "contentPolicy": "Dette spillet ble stoppet av KI-leverandøren: Samtalen gikk i en retning sikkerhetsreglene deres ikke tillater. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil.",
       "unknown": "Dette spillet er over. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil."
     },
+    "picture": {
+      "enlarge": "Forstørr bildet",
+      "scene": "Scenebilde"
+    },
     "pipeline": {
       "compact": "Komprimer tråd",
       "compactFailed": "Kunne ikke komprimere",

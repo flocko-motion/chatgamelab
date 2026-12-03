@@ -387,7 +387,7 @@ export class View {
     picture.alt = "";
     picture.tabIndex = 0;
     picture.setAttribute("role", "button");
-    picture.setAttribute("aria-label", "Enlarge the picture");
+    picture.setAttribute("aria-label", text("picture.enlarge"));
     picture.addEventListener("click", () => this.#enlarge(src));
     picture.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
@@ -522,10 +522,10 @@ export class View {
   #illustrate(card: HTMLElement, src: string): void {
     const frame = part(element("button", "scene-image") as HTMLButtonElement, "picture");
     frame.type = "button";
-    frame.setAttribute("aria-label", "Enlarge the picture");
+    frame.setAttribute("aria-label", text("picture.enlarge"));
     const image = document.createElement("img");
     image.src = src;
-    image.alt = "Scene illustration";
+    image.alt = text("picture.scene");
     frame.append(image);
     frame.addEventListener("click", () => this.#enlarge(src));
 

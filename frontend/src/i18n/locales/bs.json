@@ -2211,6 +2211,10 @@
       "contentPolicy": "Ovu igru je zaustavio AI provajder: razgovor je otišao u smjeru koji njegova sigurnosna pravila ne dozvoljavaju. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš.",
       "unknown": "Ova igra je završena. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš."
     },
+    "picture": {
+      "enlarge": "Povećaj sliku",
+      "scene": "Slika scene"
+    },
     "pipeline": {
       "compact": "Sažmi nit",
       "compactFailed": "Sažimanje nije uspjelo",
