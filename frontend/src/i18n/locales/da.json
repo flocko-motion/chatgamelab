@@ -793,15 +793,15 @@
             "female": "Kvindelig",
             "male": "Mandlig"
           },
-          "choicesHint": "Mandlig, kvindelig eller vilkårlig: en indbygget stemme, der passer til historien.",
-          "customHint": "Brugerdefineret: en særskilt stemme, der er lavet ud fra beskrivelsen.",
+          "choicesHint": "Mandlig, kvindelig eller vilkårlig: en indbygget stemme taler, én der passer til historien. Beskrivelsen bestemmer derefter tempo og stemning, men næsten ikke tonehøjden.",
+          "customHint": "Brugerdefineret: der laves en ny stemme ud fra beskrivelsen; tonehøjde og klang følger teksten.",
           "duo": {
             "voiceStyle": "Figurernes stemmer",
             "voiceStyleHint": "Hver figur får sin egen stemme."
           },
           "encounter": {
             "voiceStyle": "Figurens stemme",
-            "voiceStyleHint": "Hvordan figuren lyder."
+            "voiceStyleHint": "Beskriv køn, alder, tonehøjde, tempo og stemning. Det, du lader stå åbent, udfylder AI'en ud fra historien."
           },
           "errors": {
             "failed": "Stemmen kunne ikke afspilles. Prøv igen.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Første figur",
             "b": "Anden figur",
-            "character": "Figur",
+            "character": "Hvilken stemme?",
             "narrator": "Fortæller"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situationen, når samtalen begynder; de første ord skrives ud fra den.",
             "gameStartPlaceholder": "En fremmed banker på fyrtårnets dør midt i en storm…",
             "scenario": "Hvem er figuren?",
-            "scenarioHint": "Figurens personlighed, hvad den ved, hvordan den taler, og hvad den aldrig vil give efter for.",
+            "scenarioHint": "Figurens personlighed, hvad den ved, hvordan den taler (ordvalg, tone), og hvad den aldrig vil give efter for. Hvordan dens stemme lyder, indstiller du under \"Lyd\".",
             "scenarioPlaceholder": "Du er Greta, en gnaven fyrmester, der kender hvert skib på kysten…"
           }
         },

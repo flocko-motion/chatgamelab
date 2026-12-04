@@ -793,15 +793,15 @@
             "female": "Femenina",
             "male": "Masculina"
           },
-          "choicesHint": "Masculina, femenina o cualquiera: una voz integrada que encaje con la historia.",
-          "customHint": "Personalizada: una voz propia, creada a partir de la descripción.",
+          "choicesHint": "Masculina, femenina o cualquiera: habla una voz integrada que encaje con la historia. La descripción determina entonces el ritmo y el estado de ánimo, pero apenas el tono.",
+          "customHint": "Personalizada: se crea una voz nueva a partir de la descripción; el tono y el timbre siguen el texto.",
           "duo": {
             "voiceStyle": "Las voces de los personajes",
             "voiceStyleHint": "Cada personaje tiene su propia voz."
           },
           "encounter": {
             "voiceStyle": "La voz del personaje",
-            "voiceStyleHint": "Cómo suena el personaje."
+            "voiceStyleHint": "Describe el género, la edad, el tono, el ritmo y el estado de ánimo. Lo que dejes sin especificar, la IA lo completará a partir de la historia."
           },
           "errors": {
             "failed": "No se ha podido reproducir la voz. Inténtalo de nuevo.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Primer personaje",
             "b": "Segundo personaje",
-            "character": "Personaje",
+            "character": "¿Qué voz?",
             "narrator": "Narrador"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "La situación en la que comienza la conversación; las primeras palabras se escriben a partir de ella.",
             "gameStartPlaceholder": "Una persona desconocida llama a la puerta del faro en plena tormenta…",
             "scenario": "¿Quién es el personaje?",
-            "scenarioHint": "Su personalidad, lo que sabe, cómo habla y aquello en lo que nunca cederá.",
+            "scenarioHint": "Su personalidad, lo que sabe, cómo habla (palabras, tono) y aquello en lo que nunca cederá. Cómo suena su voz se configura en «Sonido».",
             "scenarioPlaceholder": "Eres Greta, una farera gruñona que conoce todos los barcos de la costa…"
           }
         },

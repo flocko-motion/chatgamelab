@@ -793,15 +793,15 @@
             "female": "Perempuan",
             "male": "Laki-laki"
           },
-          "choicesHint": "Laki-laki, perempuan, atau apa saja: suara bawaan yang sesuai dengan ceritanya.",
-          "customHint": "Kustom: suara tersendiri yang dibuat berdasarkan deskripsi.",
+          "choicesHint": "Laki-laki, perempuan, atau apa saja: suara bawaan yang berbicara, dipilih agar sesuai dengan ceritanya. Deskripsi kemudian menentukan tempo dan suasana, tetapi hampir tidak menentukan tinggi nada.",
+          "customHint": "Kustom: suara baru dibuat berdasarkan deskripsi; tinggi nada dan warna suaranya mengikuti teks.",
           "duo": {
             "voiceStyle": "Suara para karakter",
             "voiceStyleHint": "Setiap karakter memiliki suara yang berbeda."
           },
           "encounter": {
             "voiceStyle": "Suara karakter",
-            "voiceStyleHint": "Seperti apa suara karakter tersebut."
+            "voiceStyleHint": "Jelaskan jenis kelamin, usia, tinggi nada, tempo, dan suasana. Apa pun yang kamu biarkan terbuka, akan dilengkapi oleh AI berdasarkan ceritanya."
           },
           "errors": {
             "failed": "Suara tidak dapat diputar. Silakan coba lagi.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Karakter pertama",
             "b": "Karakter kedua",
-            "character": "Karakter",
+            "character": "Suara mana?",
             "narrator": "Narator"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situasi saat percakapan dimulai; kata-kata pertama akan ditulis berdasarkan situasi ini.",
             "gameStartPlaceholder": "Seorang asing mengetuk pintu mercusuar di tengah badai…",
             "scenario": "Siapa karakter tersebut?",
-            "scenarioHint": "Kepribadiannya, apa yang ia ketahui, cara bicaranya, dan hal-hal yang tidak akan pernah ia kompromikan.",
+            "scenarioHint": "Kepribadiannya, apa yang ia ketahui, cara bicaranya (pilihan kata, nada), dan hal-hal yang tidak akan pernah ia kompromikan. Bagaimana suaranya terdengar diatur di bagian “Suara”.",
             "scenarioPlaceholder": "Kamu adalah Greta, penjaga mercusuar yang pemarah dan mengenal setiap kapal di pesisir…"
           }
         },

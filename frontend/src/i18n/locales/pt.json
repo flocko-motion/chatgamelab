@@ -793,15 +793,15 @@
             "female": "Feminina",
             "male": "Masculina"
           },
-          "choicesHint": "Masculina, feminina ou qualquer: uma voz integrada que combina com a história.",
-          "customHint": "Personalizada: uma voz própria, criada a partir da descrição.",
+          "choicesHint": "Masculina, feminina ou qualquer: fala uma voz integrada, que combina com a história. A descrição então define o ritmo e o clima, mas quase não o tom.",
+          "customHint": "Personalizada: uma nova voz é criada a partir da descrição; o tom e o som seguem o texto.",
           "duo": {
             "voiceStyle": "As vozes das personagens",
             "voiceStyleHint": "Cada personagem recebe uma voz própria."
           },
           "encounter": {
             "voiceStyle": "A voz da personagem",
-            "voiceStyleHint": "Como a personagem soa."
+            "voiceStyleHint": "Descreva gênero, idade, tom, ritmo e clima. O que você deixar em aberto, a IA completa a partir da história."
           },
           "errors": {
             "failed": "Não foi possível reproduzir a voz. Tente novamente.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Primeira personagem",
             "b": "Segunda personagem",
-            "character": "Personagem",
+            "character": "Qual voz?",
             "narrator": "Narrador"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "A situação no início da conversa; as primeiras palavras são escritas a partir dela.",
             "gameStartPlaceholder": "Uma pessoa desconhecida bate à porta do farol no meio de uma tempestade…",
             "scenario": "Quem é a personagem?",
-            "scenarioHint": "Sua personalidade, o que sabe, como fala e em que nunca cederá.",
+            "scenarioHint": "Sua personalidade, o que sabe, como fala (vocabulário, tom) e em que nunca cederá. Como sua voz soa, você define em “Som”.",
             "scenarioPlaceholder": "Você é Greta, uma faroleira rabugenta que conhece todos os navios da costa…"
           }
         },

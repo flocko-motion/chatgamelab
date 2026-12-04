@@ -929,7 +929,7 @@
           },
           "encounter": {
             "scenario": "Wer ist die Figur?",
-            "scenarioHint": "Ihre Persönlichkeit, was sie weiß, wie sie spricht und worin sie niemals nachgibt.",
+            "scenarioHint": "Ihre Persönlichkeit, was sie weiß, wie sie redet (Wortwahl, Ton) und worin sie niemals nachgibt. Wie ihre Stimme klingt, stellst du unter „Klang“ ein.",
             "scenarioPlaceholder": "Du bist Greta, eine grummelige Leuchtturmwärterin, die jedes Schiff an der Küste kennt…",
             "gameStart": "Wie begrüßt sie die Spielenden?",
             "gameStartHint": "Die Lage, wenn das Gespräch beginnt; die ersten Worte werden daraus geschrieben.",
@@ -962,7 +962,7 @@
           },
           "encounter": {
             "voiceStyle": "Die Stimme der Figur",
-            "voiceStyleHint": "Wie die Figur klingt."
+            "voiceStyleHint": "Beschreibe Geschlecht, Alter, Tonhöhe, Tempo und Stimmung. Was du offen lässt, ergänzt die KI aus der Geschichte."
           },
           "listen": "Anhören",
           "play": "Eine Hörprobe der Stimme abspielen",
@@ -989,7 +989,7 @@
           },
           "slots": {
             "narrator": "Erzähler",
-            "character": "Figur",
+            "character": "Welche Stimme?",
             "a": "Erste Figur",
             "b": "Zweite Figur"
           },
@@ -999,8 +999,8 @@
             "any": "Beliebig",
             "custom": "Eigene"
           },
-          "choicesHint": "Männlich, weiblich oder beliebig: eine eingebaute Stimme, die zur Geschichte passt.",
-          "customHint": "Eigene: eine eigene Stimme, aus der Beschreibung gemacht.",
+          "choicesHint": "Männlich, weiblich oder beliebig: Eine eingebaute Stimme spricht, passend zur Geschichte. Die Beschreibung bestimmt dann Tempo und Stimmung, aber kaum die Tonhöhe.",
+          "customHint": "Eigene: Aus der Beschreibung wird eine neue Stimme gebaut; Tonhöhe und Klang folgen dem Text.",
           "duo": {
             "voiceStyle": "Die Stimmen der Figuren",
             "voiceStyleHint": "Jede Figur bekommt eine eigene Stimme."

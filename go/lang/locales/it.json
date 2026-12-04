@@ -793,15 +793,15 @@
             "female": "Femminile",
             "male": "Maschile"
           },
-          "choicesHint": "Maschile, femminile o qualsiasi: una voce integrata adatta alla storia.",
-          "customHint": "Personalizzata: una voce unica, creata a partire dalla descrizione.",
+          "choicesHint": "Maschile, femminile o qualsiasi: parla una voce integrata, adatta alla storia. La descrizione determina quindi il ritmo e l'atmosfera, ma quasi mai l'intonazione.",
+          "customHint": "Personalizzata: dalla descrizione viene creata una nuova voce; intonazione e suono seguono il testo.",
           "duo": {
             "voiceStyle": "Le voci dei personaggi",
             "voiceStyleHint": "A ogni personaggio viene assegnata una voce propria."
           },
           "encounter": {
             "voiceStyle": "La voce del personaggio",
-            "voiceStyleHint": "Il suono della voce del personaggio."
+            "voiceStyleHint": "Descrivi genere, età, intonazione, ritmo e atmosfera. Ciò che lasci indefinito, l'IA lo completa a partire dalla storia."
           },
           "errors": {
             "failed": "Non è stato possibile riprodurre la voce. Riprova.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Primo personaggio",
             "b": "Secondo personaggio",
-            "character": "Personaggio",
+            "character": "Quale voce?",
             "narrator": "Narratore"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "La situazione all'inizio della conversazione; le prime parole vengono scritte a partire da essa.",
             "gameStartPlaceholder": "Uno sconosciuto bussa alla porta del faro nel bel mezzo di una tempesta…",
             "scenario": "Chi è il personaggio?",
-            "scenarioHint": "La sua personalità, ciò che sa, il modo in cui parla e ciò su cui non cederà mai.",
+            "scenarioHint": "La sua personalità, ciò che sa, il modo in cui parla (scelta delle parole, tono) e ciò su cui non cederà mai. Il modo in cui suona la sua voce si imposta sotto «Voce».",
             "scenarioPlaceholder": "Sei Greta, una burbera guardiana del faro che conosce ogni nave della costa…"
           }
         },

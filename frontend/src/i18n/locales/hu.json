@@ -793,15 +793,15 @@
             "female": "Női",
             "male": "Férfi"
           },
-          "choicesHint": "Férfi, női vagy bármilyen: a történethez illő beépített hang.",
-          "customHint": "Egyéni: saját hang, amelyet a leírás alapján hozunk létre.",
+          "choicesHint": "Férfi, női vagy bármilyen: egy beépített hang beszél, amely illik a történethez. A leírás ezután meghatározza a tempót és a hangulatot, de a hangmagasságot alig.",
+          "customHint": "Egyéni: a leírásból új hang készül; a hangmagasság és a hangzás a szöveget követi.",
           "duo": {
             "voiceStyle": "A szereplők hangjai",
             "voiceStyleHint": "Minden szereplő saját hangot kap."
           },
           "encounter": {
             "voiceStyle": "A szereplő hangja",
-            "voiceStyleHint": "Milyen a szereplő hangja."
+            "voiceStyleHint": "Írd le a nemet, az életkort, a hangmagasságot, a tempót és a hangulatot. Amit nyitva hagysz, azt az MI a történetből egészíti ki."
           },
           "errors": {
             "failed": "A hangot nem sikerült lejátszani. Kérjük, próbáld újra.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Első szereplő",
             "b": "Második szereplő",
-            "character": "Szereplő",
+            "character": "Melyik hang?",
             "narrator": "Narrátor"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "A helyzet, amikor a beszélgetés elkezdődik; ebből születnek az első szavak.",
             "gameStartPlaceholder": "Egy idegen kopog a világítótorony ajtaján egy vihar kellős közepén…",
             "scenario": "Ki a szereplő?",
-            "scenarioHint": "A személyisége, amit tud, ahogyan beszél, és amiben soha nem enged.",
+            "scenarioHint": "A személyisége, amit tud, hogyan beszél (szóhasználat, hangnem), és amiben soha nem enged. Hogy hogyan szól a hangja, azt a „Hang” alatt állítod be.",
             "scenarioPlaceholder": "Te Greta vagy, egy mogorva világítótorony-őr, aki ismeri a partvidék minden hajóját…"
           }
         },

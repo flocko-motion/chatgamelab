@@ -793,15 +793,15 @@
             "female": "Dumar",
             "male": "Rag"
           },
-          "choicesHint": "Rag, dumar ama mid kasta: cod ku dhex jira oo ku habboon sheekada.",
-          "customHint": "Gaar loo sameeyey: cod u gaar ah oo laga sameeyey sharraxaadda.",
+          "choicesHint": "Rag, dumar ama mid kasta: cod ku dhex jira oo ku habboon sheekada ayaa hadla. Sharraxaaddu markaas waxay go'aamisaa xawaaraha iyo dareenka, laakiin kaliya si yar ayay u saameysaa heerka codka.",
+          "customHint": "Gaar loo sameeyey: sharraxaadda waxaa laga dhisayaa cod cusub; heerka codka iyo dhawaaqiisu waxay raacaan qoraalka.",
           "duo": {
             "voiceStyle": "Codadka jilayaasha",
             "voiceStyleHint": "Jilaa kasta waxaa loo samaynayaa cod u gaar ah."
           },
           "encounter": {
             "voiceStyle": "Codka jilaaga",
-            "voiceStyleHint": "Sida jilaagu u dhawaaqayo."
+            "voiceStyleHint": "Sharax jinsiga, da'da, heerka codka, xawaaraha iyo dareenka. Waxa aad ka tagto furan, AI-du wuxuu ka buuxinayaa sheekada."
           },
           "errors": {
             "failed": "Codka lama ciyaari karin. Fadlan mar kale isku day.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Dabeecadda koowaad",
             "b": "Dabeecadda labaad",
-            "character": "Dabeecad",
+            "character": "Codkee?",
             "narrator": "Sheekeeye"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Xaaladda marka wada hadalku bilaabmo; erayada ugu horreeya ayaa laga qoraa.",
             "gameStartPlaceholder": "Qof aan la aqoon ayaa albaabka iftiinka badda garaacaya bartamaha duufaan…",
             "scenario": "Yaa jilaagu yahay?",
-            "scenarioHint": "Dabeecaddiisa, waxa uu yaqaan, sida uu u hadlo iyo waxa aanu marnaba ka tanaasulin.",
+            "scenarioHint": "Dabeecaddiisa, waxa uu yaqaan, sida uu u hadlo (erayada uu adeegsado, codka hadalkiisa), iyo waxa aanu marnaba ka tanaasulin. Sida codkiisu u dhawaaqo, waxaad ku dejisaa qaybta \"Codka\".",
             "scenarioPlaceholder": "Waxaad tahay Greta, ilaaliye iftiin-badeed oo ciil badan, kana yaqaanna markab kasta oo xeebta mara…"
           }
         },

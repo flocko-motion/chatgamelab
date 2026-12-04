@@ -793,15 +793,15 @@
             "female": "女性",
             "male": "男性"
           },
-          "choicesHint": "男性、女性或任意：选择一个适合故事的内置声音。",
-          "customHint": "自定义：根据描述生成专属声音。",
+          "choicesHint": "男性、女性或任意：由一个内置声音朗读，与故事相符。描述决定语速和情绪，但几乎不会改变音高。",
+          "customHint": "自定义：根据描述生成一个新的声音；音高和音色都会遵循文本。",
           "duo": {
             "voiceStyle": "人物的声音",
             "voiceStyleHint": "每个人物都使用独特的声音。"
           },
           "encounter": {
             "voiceStyle": "角色的声音",
-            "voiceStyleHint": "角色听起来如何。"
+            "voiceStyleHint": "描述性别、年龄、音高、语速和情绪。你没有说明的部分，AI 会根据故事自行补充。"
           },
           "errors": {
             "failed": "无法播放声音。请重试。",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "第一个角色",
             "b": "第二个角色",
-            "character": "角色",
+            "character": "使用哪个声音？",
             "narrator": "旁白"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "对话开始时的情境；开场白会根据这里的内容写出。",
             "gameStartPlaceholder": "暴风雨正猛烈地肆虐，一个陌生人在灯塔门口敲门……",
             "scenario": "角色是谁？",
-            "scenarioHint": "角色的性格、所知信息、说话方式，以及绝不会让步的事情。",
+            "scenarioHint": "角色的性格、所知信息、说话方式（用词、语气），以及绝不会让步的事情。声音听起来如何，请在「声音」中设置。",
             "scenarioPlaceholder": "你是葛丽塔，一位脾气暴躁的灯塔看守人，认识海岸边的每一艘船……"
           }
         },

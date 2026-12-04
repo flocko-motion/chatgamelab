@@ -793,15 +793,15 @@
             "female": "Kadın",
             "male": "Erkek"
           },
-          "choicesHint": "Erkek, kadın veya herhangi: hikâyeye uygun yerleşik bir ses.",
-          "customHint": "Özel: açıklamadan oluşturulan kendine özgü bir ses.",
+          "choicesHint": "Erkek, kadın veya herhangi: Hikâyeye uygun yerleşik bir ses konuşur. Açıklama tempoyu ve ruh halini belirler, ama tonu pek değiştirmez.",
+          "customHint": "Özel: Açıklamadan yeni bir ses oluşturulur; ton ve tını metni takip eder.",
           "duo": {
             "voiceStyle": "Karakterlerin sesleri",
             "voiceStyleHint": "Her karaktere kendine özgü bir ses verilir."
           },
           "encounter": {
             "voiceStyle": "Karakterin sesi",
-            "voiceStyleHint": "Karakterin nasıl duyulacağı."
+            "voiceStyleHint": "Cinsiyet, yaş, ton, tempo ve ruh hali tanımla. Açık bıraktığın her şeyi yapay zekâ hikâyeden tamamlar."
           },
           "errors": {
             "failed": "Ses oynatılamadı. Lütfen tekrar dene.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Birinci karakter",
             "b": "İkinci karakter",
-            "character": "Karakter",
+            "character": "Hangi ses?",
             "narrator": "Anlatıcı"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Konuşma başladığındaki durum; ilk sözler buradan yazılır.",
             "gameStartPlaceholder": "Fırtınanın ortasında bir yabancı deniz fenerinin kapısını çalar…",
             "scenario": "Karakter kim?",
-            "scenarioHint": "Kişiliği, bildikleri, konuşma tarzı ve asla taviz vermeyeceği şeyler.",
+            "scenarioHint": "Kişiliği, bildikleri, nasıl konuştuğu (kelime seçimi, ton) ve asla taviz vermeyeceği şeyler. Sesinin nasıl duyulacağını “Ses” bölümünde ayarlarsın.",
             "scenarioPlaceholder": "Sen, kıyıdaki her gemiyi tanıyan somurtkan deniz feneri bekçisi Greta'sın…"
           }
         },

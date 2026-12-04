@@ -929,7 +929,7 @@
           },
           "encounter": {
             "scenario": "Who is the character?",
-            "scenarioHint": "Their personality, what they know, how they talk, and what they will never give in on.",
+            "scenarioHint": "Their personality, what they know, how they talk (words, tone), and what they will never give in on. How their voice sounds is set under “Sound”.",
             "scenarioPlaceholder": "You are Greta, a grumpy lighthouse keeper who knows every ship on the coast…",
             "gameStart": "How do they greet the player?",
             "gameStartHint": "The situation when the conversation starts; the first words are written from it.",
@@ -962,7 +962,7 @@
           },
           "encounter": {
             "voiceStyle": "The character's voice",
-            "voiceStyleHint": "How the character sounds."
+            "voiceStyleHint": "Describe gender, age, pitch, pace and mood. Whatever you leave open, the AI fills in from the story."
           },
           "listen": "Listen",
           "play": "Play a sample of the voice",
@@ -989,7 +989,7 @@
           },
           "slots": {
             "narrator": "Narrator",
-            "character": "Character",
+            "character": "Which voice?",
             "a": "First character",
             "b": "Second character"
           },
@@ -999,8 +999,8 @@
             "any": "Any",
             "custom": "Custom"
           },
-          "choicesHint": "Male, female or any: a built-in voice that fits the story.",
-          "customHint": "Custom: a voice of its own, made from the description.",
+          "choicesHint": "Male, female or any: a built-in voice speaks, one that fits the story. The description then sets pace and mood, but barely the pitch.",
+          "customHint": "Custom: a new voice is made from the description; pitch and sound follow the text.",
           "duo": {
             "voiceStyle": "The characters' voices",
             "voiceStyleHint": "Each character is cast in a voice of its own."

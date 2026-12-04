@@ -793,15 +793,15 @@
             "female": "Ženski",
             "male": "Moški"
           },
-          "choicesHint": "Moški, ženski ali kateri koli: vgrajen glas, ki ustreza zgodbi.",
-          "customHint": "Po meri: lasten glas, ustvarjen na podlagi opisa.",
+          "choicesHint": "Moški, ženski ali kateri koli: govori vgrajen glas, ki ustreza zgodbi. Opis nato določa tempo in razpoloženje, komaj pa višino glasu.",
+          "customHint": "Po meri: iz opisa se ustvari nov glas; višina in zvok glasu sledita besedilu.",
           "duo": {
             "voiceStyle": "Glasa likov",
             "voiceStyleHint": "Vsak lik dobi svoj glas."
           },
           "encounter": {
             "voiceStyle": "Glas lika",
-            "voiceStyleHint": "Kako zveni lik."
+            "voiceStyleHint": "Opišite spol, starost, višino glasu, tempo in razpoloženje. Kar pustite odprto, umetna inteligenca dopolni iz zgodbe."
           },
           "errors": {
             "failed": "Glasu ni bilo mogoče predvajati. Poskusite znova.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Prvi lik",
             "b": "Drugi lik",
-            "character": "Lik",
+            "character": "Kateri glas?",
             "narrator": "Pripovedovalec_ka"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situacija, ko se pogovor začne; iz nje so zapisana tudi prva beseda.",
             "gameStartPlaceholder": "Sredi nevihte neznanec potrka na vrata svetilnika …",
             "scenario": "Kdo je lik?",
-            "scenarioHint": "Njegova osebnost, kaj ve, kako govori in pri čem nikoli ne popusti.",
+            "scenarioHint": "Njegova osebnost, kaj ve, kako govori (besede, ton) in pri čem nikoli ne popusti. Kako zveni njegov glas, nastavite v razdelku »Zvok«.",
             "scenarioPlaceholder": "Ste Greta, čemerna svetničarka, ki pozna vsako ladjo na obali …"
           }
         },

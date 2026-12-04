@@ -793,15 +793,15 @@
             "female": "Vrouwelijk",
             "male": "Mannelijk"
           },
-          "choicesHint": "Mannelijk, vrouwelijk of willekeurig: een ingebouwde stem die bij het verhaal past.",
-          "customHint": "Aangepast: een eigen stem, gemaakt op basis van de beschrijving.",
+          "choicesHint": "Mannelijk, vrouwelijk of willekeurig: een ingebouwde stem spreekt, een die bij het verhaal past. De beschrijving bepaalt dan tempo en stemming, maar nauwelijks de toonhoogte.",
+          "customHint": "Aangepast: op basis van de beschrijving wordt een nieuwe stem gemaakt; toonhoogte en klank volgen de tekst.",
           "duo": {
             "voiceStyle": "De stemmen van de personages",
             "voiceStyleHint": "Elk personage krijgt een eigen stem."
           },
           "encounter": {
             "voiceStyle": "De stem van het personage",
-            "voiceStyleHint": "Hoe het personage klinkt."
+            "voiceStyleHint": "Beschrijf geslacht, leeftijd, toonhoogte, tempo en stemming. Wat je open laat, vult de AI aan vanuit het verhaal."
           },
           "errors": {
             "failed": "De stem kon niet worden afgespeeld. Probeer het opnieuw.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Eerste personage",
             "b": "Tweede personage",
-            "character": "Personage",
+            "character": "Welke stem?",
             "narrator": "Verteller"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "De situatie wanneer het gesprek begint; de eerste woorden worden hieruit geschreven.",
             "gameStartPlaceholder": "Een vreemdeling klopt midden in een storm op de deur van de vuurtoren…",
             "scenario": "Wie is het personage?",
-            "scenarioHint": "De persoonlijkheid, wat het personage weet, hoe het praat en waarin het nooit toegeeft.",
+            "scenarioHint": "De persoonlijkheid, wat het personage weet, hoe het praat (woordkeuze, toon) en waarin het nooit toegeeft. Hoe de stem klinkt, stel je in onder ‘Geluid’.",
             "scenarioPlaceholder": "Je bent Greta, een humeurige vuurtorenwachter die elk schip aan de kust kent…"
           }
         },
