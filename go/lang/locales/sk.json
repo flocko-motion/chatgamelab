@@ -793,15 +793,15 @@
             "female": "Ženský",
             "male": "Mužský"
           },
-          "choicesHint": "Mužský, ženský alebo ľubovoľný: vstavaný hlas, ktorý sa hodí k príbehu.",
-          "customHint": "Vlastný: samostatný hlas vytvorený z opisu.",
+          "choicesHint": "Mužský, ženský alebo ľubovoľný: hovorí vstavaný hlas, ktorý sa hodí k príbehu. Popis potom určuje tempo a náladu, ale výšku hlasu len málo.",
+          "customHint": "Vlastný: z popisu sa vytvorí nový hlas; výška hlasu a jeho znenie sa riadia textom.",
           "duo": {
             "voiceStyle": "Hlasy postáv",
             "voiceStyleHint": "Každá postava dostane vlastný hlas."
           },
           "encounter": {
             "voiceStyle": "Hlas postavy",
-            "voiceStyleHint": "Ako znie postava."
+            "voiceStyleHint": "Opíšte pohlavie, vek, výšku hlasu, tempo a náladu. Čo nechávate otvorené, dopĺňa AI z príbehu."
           },
           "errors": {
             "failed": "Hlas sa nepodarilo prehrať. Skúste to znova.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Prvá postava",
             "b": "Druhá postava",
-            "character": "Postava",
+            "character": "Ktorý hlas?",
             "narrator": "Rozprávač"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situácia, v ktorej sa rozhovor začína; prvé slová sa vytvoria z nej.",
             "gameStartPlaceholder": "Uprostred búrky zaklope na dvere majáka cudzinec…",
             "scenario": "Kto je táto postava?",
-            "scenarioHint": "Jej osobnosť, čo vie, ako rozpráva a v čom nikdy neustúpi.",
+            "scenarioHint": "Jej osobnosť, čo vie, ako rozpráva (slová, tón) a v čom nikdy neustúpi. Ako znie jej hlas, nastavíte v časti „Zvuk“.",
             "scenarioPlaceholder": "Ste Greta, mrzutá strážkyňa majáka, ktorá pozná každú loď na pobreží…"
           }
         },

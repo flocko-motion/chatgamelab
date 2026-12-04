@@ -793,15 +793,15 @@
             "female": "Kvinnlig",
             "male": "Manlig"
           },
-          "choicesHint": "Manlig, kvinnlig eller valfri: en inbyggd röst som passar berättelsen.",
-          "customHint": "Egen: en unik röst som skapas utifrån beskrivningen.",
+          "choicesHint": "Manlig, kvinnlig eller valfri: en inbyggd röst talar, en som passar berättelsen. Beskrivningen bestämmer sedan tempo och stämning, men knappast tonhöjden.",
+          "customHint": "Egen: en ny röst skapas utifrån beskrivningen; tonhöjd och klang följer texten.",
           "duo": {
             "voiceStyle": "Karaktärernas röster",
             "voiceStyleHint": "Varje karaktär får en egen röst."
           },
           "encounter": {
             "voiceStyle": "Figurens röst",
-            "voiceStyleHint": "Hur figuren låter."
+            "voiceStyleHint": "Beskriv kön, ålder, tonhöjd, tempo och stämning. Det du lämnar öppet fyller AI:n i utifrån berättelsen."
           },
           "errors": {
             "failed": "Rösten kunde inte spelas upp. Försök igen.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Första karaktären",
             "b": "Andra karaktären",
-            "character": "Karaktär",
+            "character": "Vilken röst?",
             "narrator": "Berättare"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situationen när samtalet börjar; de första orden skrivs utifrån den.",
             "gameStartPlaceholder": "En främling knackar på fyrens dörr mitt i en storm…",
             "scenario": "Vem är figuren?",
-            "scenarioHint": "Figurens personlighet, vad hen vet, hur hen pratar och vad hen aldrig ger efter för.",
+            "scenarioHint": "Figurens personlighet, vad hen vet, hur hen pratar (ordval, tonfall) och vad hen aldrig ger efter för. Hur rösten låter ställer du in under ”Ljud”.",
             "scenarioPlaceholder": "Du är Greta, en grinig fyrvaktare som känner till alla fartyg längs kusten…"
           }
         },

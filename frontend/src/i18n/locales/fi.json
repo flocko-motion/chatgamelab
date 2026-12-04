@@ -793,15 +793,15 @@
             "female": "Naisääni",
             "male": "Miesääni"
           },
-          "choicesHint": "Miesääni, naisääni tai mikä tahansa: tarinaan sopiva sisäänrakennettu ääni.",
-          "customHint": "Mukautettu: kuvauksen perusteella luotu oma ääni.",
+          "choicesHint": "Miesääni, naisääni tai mikä tahansa: tarinaan sopiva sisäänrakennettu ääni puhuu. Kuvaus määrittää sitten tahdin ja tunnelman, mutta tuskin äänenkorkeutta.",
+          "customHint": "Mukautettu: kuvauksesta luodaan uusi ääni; äänenkorkeus ja sointi seuraavat tekstiä.",
           "duo": {
             "voiceStyle": "Hahmojen äänet",
             "voiceStyleHint": "Jokaiselle hahmolle valitaan oma ääni."
           },
           "encounter": {
             "voiceStyle": "Hahmon ääni",
-            "voiceStyleHint": "Miltä hahmo kuulostaa."
+            "voiceStyleHint": "Kuvaile sukupuoli, ikä, äänenkorkeus, tahti ja tunnelma. Sen, mitä jätät kertomatta, tekoäly täydentää tarinan perusteella."
           },
           "errors": {
             "failed": "Ääntä ei voitu toistaa. Yritä uudelleen.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Ensimmäinen hahmo",
             "b": "Toinen hahmo",
-            "character": "Hahmo",
+            "character": "Mikä ääni?",
             "narrator": "Kertoja"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Tilanne keskustelun alkaessa; ensimmäiset sanat kirjoitetaan sen perusteella.",
             "gameStartPlaceholder": "Vieras koputtaa majakan oveen keskellä myrskyä…",
             "scenario": "Kuka hahmo on?",
-            "scenarioHint": "Hänen persoonallisuutensa, tietonsa, puhetapansa ja se, mistä hän ei koskaan tingi.",
+            "scenarioHint": "Hänen persoonallisuutensa, mitä hän tietää, miten hän puhuu (sanavalinnat, sävy) ja mistä hän ei koskaan tingi. Miltä hänen äänensä kuulostaa, asetetaan kohdassa ”Ääni”.",
             "scenarioPlaceholder": "Olet Greta, äreä majakanvartija, joka tuntee jokaisen rannikon laivan…"
           }
         },

@@ -793,15 +793,15 @@
             "female": "Kvinnelig",
             "male": "Mannlig"
           },
-          "choicesHint": "Mannlig, kvinnelig eller valgfri: en innebygd stemme som passer til historien.",
-          "customHint": "Egendefinert: en egen stemme laget ut fra beskrivelsen.",
+          "choicesHint": "Mannlig, kvinnelig eller valgfri: en innebygd stemme snakker, en som passer til historien. Beskrivelsen bestemmer da tempo og stemning, men nesten ikke tonehøyden.",
+          "customHint": "Egendefinert: en ny stemme lages ut fra beskrivelsen; tonehøyde og lyd følger teksten.",
           "duo": {
             "voiceStyle": "Figurenes stemmer",
             "voiceStyleHint": "Hver figur får sin egen stemme."
           },
           "encounter": {
             "voiceStyle": "Figurens stemme",
-            "voiceStyleHint": "Hvordan figuren høres ut."
+            "voiceStyleHint": "Beskriv kjønn, alder, tonehøyde, tempo og stemning. Det du lar stå åpent, fyller KI-en inn fra historien."
           },
           "errors": {
             "failed": "Stemmen kunne ikke spilles av. Prøv igjen.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Første figur",
             "b": "Andre figur",
-            "character": "Figur",
+            "character": "Hvilken stemme?",
             "narrator": "Forteller"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situasjonen når samtalen begynner; de første ordene skrives ut fra den.",
             "gameStartPlaceholder": "En fremmed banker på fyrtårnsdøren midt i en storm …",
             "scenario": "Hvem er figuren?",
-            "scenarioHint": "Personligheten, hva figuren vet, hvordan den snakker, og hva den aldri gir etter for.",
+            "scenarioHint": "Personligheten, hva figuren vet, hvordan den snakker (ordvalg, tone), og hva den aldri gir etter for. Hvordan stemmen klinger, stiller du under «Lyd».",
             "scenarioPlaceholder": "Du er Greta, en gretten fyrvokter som kjenner hvert eneste skip langs kysten …"
           }
         },

@@ -30,19 +30,7 @@ export function SoundSection({ editor, preview }: { editor: GameEditor; preview:
 
   return (
     <Stack gap="lg">
-      {shows("voiceStyle") && (
-        <Textarea
-          label={t(`games.editor.sound.${wording}.voiceStyle`)}
-          description={t(`games.editor.sound.${wording}.voiceStyleHint`)}
-          placeholder={t("games.editFields.voiceStylePlaceholder")}
-          value={values.voiceStyle}
-          onChange={(e) => set("voiceStyle", e.target.value)}
-          minRows={2}
-          autosize
-          readOnly={!rights.content}
-        />
-      )}
-
+      {/* Which voice comes first: it decides how much the description can do. */}
       {slots.map((slot) => (
         <Input.Wrapper
           key={slot.name}
@@ -68,6 +56,19 @@ export function SoundSection({ editor, preview }: { editor: GameEditor; preview:
           />
         </Input.Wrapper>
       ))}
+
+      {shows("voiceStyle") && (
+        <Textarea
+          label={t(`games.editor.sound.${wording}.voiceStyle`)}
+          description={t(`games.editor.sound.${wording}.voiceStyleHint`)}
+          placeholder={t("games.editFields.voiceStylePlaceholder")}
+          value={values.voiceStyle}
+          onChange={(e) => set("voiceStyle", e.target.value)}
+          minRows={2}
+          autosize
+          readOnly={!rights.content}
+        />
+      )}
 
       {!preview.custom && slots.length > 0 && <HelperText>{t("games.editor.sound.status.cast")}</HelperText>}
 

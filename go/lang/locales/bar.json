@@ -793,15 +793,15 @@
             "female": "Weiblich",
             "male": "Männlich"
           },
-          "choicesHint": "Männlich, weiblich oder wurscht: a eingebaute Stimme, die zur Gschicht passt.",
-          "customHint": "Eigene: a eigene Stimme, aus der Beschreibung erstellt.",
+          "choicesHint": "Männlich, weiblich oder wurscht: A eingebaute Stimm redt, de zur Gschicht passt. D Beschreibung bestimmt dann Tempo und Stimmung, oba kaum d Tonhöhe.",
+          "customHint": "Eigene: Aus da Beschreibung wird a neie Stimm gbaut; Tonhöhe und Klang folgn dem Text.",
           "duo": {
             "voiceStyle": "De Stimmen von de Figuren",
             "voiceStyleHint": "Jede Figur kriagt a eigene Stimme."
           },
           "encounter": {
             "voiceStyle": "D Stimm von da Figur",
-            "voiceStyleHint": "Wia d Figur klingt."
+            "voiceStyleHint": "Beschreib Gschlecht, Alter, Tonhöhe, Tempo und Stimmung. Wos du offen lasst, ergänzt de KI aus da Gschicht."
           },
           "errors": {
             "failed": "D Stimm hat ned abgspuit wern kenna. Probiers bitte no amoi.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Erste Figur",
             "b": "Zweite Figur",
-            "character": "Figur",
+            "character": "Welche Stimm?",
             "narrator": "Erzähler"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "D Situation, wenn s Gespräch anfangt; d ersten Wort wern daraus gschriebn.",
             "gameStartPlaceholder": "Mitten in an Unwetter klopft a Fremder an d Tür vom Leuchtturm …",
             "scenario": "Wer is d Figur?",
-            "scenarioHint": "Ihre Persönlichkeit, wos sie woaß, wia sie redt und bei wos sie niemals nachgibt.",
+            "scenarioHint": "Ihre Persönlichkeit, wos sie woaß, wia sie redt (Wortwahl, Ton) und bei wos sie niemals nachgibt. Wia ihre Stimm klingt, stellst du unter „Klang“ ei.",
             "scenarioPlaceholder": "Du bist d Greta, a grantige Leuchtturmwärterin, de jedes Schiff an da Küst kennt …"
           }
         },

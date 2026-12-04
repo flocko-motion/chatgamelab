@@ -793,15 +793,15 @@
             "female": "Femeie",
             "male": "Bărbat"
           },
-          "choicesHint": "Bărbat, femeie sau oricare: o voce încorporată care se potrivește poveștii.",
-          "customHint": "Personalizată: o voce proprie, creată pe baza descrierii.",
+          "choicesHint": "Bărbat, femeie sau oricare: o voce încorporată vorbește, una care se potrivește poveștii. Descrierea stabilește apoi ritmul și starea de spirit, dar aproape deloc tonul.",
+          "customHint": "Personalizată: din descriere este creată o voce nouă; tonul și sunetul urmează textul.",
           "duo": {
             "voiceStyle": "Vocile personajelor",
             "voiceStyleHint": "Fiecare personaj primește propria voce."
           },
           "encounter": {
             "voiceStyle": "Vocea personajului",
-            "voiceStyleHint": "Cum sună personajul."
+            "voiceStyleHint": "Descrie genul, vârsta, tonul, ritmul și starea de spirit. Ce lași neprecizat, completează IA din poveste."
           },
           "errors": {
             "failed": "Vocea nu a putut fi redată. Te rugăm să încerci din nou.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Primul personaj",
             "b": "Al doilea personaj",
-            "character": "Personaj",
+            "character": "Care voce?",
             "narrator": "Narator"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situația în care începe conversația; primele cuvinte sunt scrise pornind de aici.",
             "gameStartPlaceholder": "Un străin bate la ușa farului în mijlocul unei furtuni…",
             "scenario": "Cine este personajul?",
-            "scenarioHint": "Personalitatea sa, ce știe, cum vorbește și asupra căror lucruri nu va ceda niciodată.",
+            "scenarioHint": "Personalitatea sa, ce știe, cum vorbește (alegerea cuvintelor, tonul) și asupra căror lucruri nu va ceda niciodată. Cum sună vocea sa se stabilește la „Sunet”.",
             "scenarioPlaceholder": "Ești Greta, o paznică morocănoasă a farului care cunoaște fiecare vas de pe coastă…"
           }
         },

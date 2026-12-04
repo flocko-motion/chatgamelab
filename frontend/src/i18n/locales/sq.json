@@ -793,15 +793,15 @@
             "female": "Femërore",
             "male": "Mashkullore"
           },
-          "choicesHint": "Mashkullore, femërore ose çfarëdo: një zë i integruar që i përshtatet historisë.",
-          "customHint": "E personalizuar: një zë më vete, i krijuar nga përshkrimi.",
+          "choicesHint": "Mashkullore, femërore ose çfarëdo: flet një zë i integruar, që i përshtatet historisë. Përshkrimi përcakton pastaj ritmin dhe gjendjen shpirtërore, por pothuajse jo tonin e zërit.",
+          "customHint": "E personalizuar: nga përshkrimi krijohet një zë i ri; toni dhe tingulli ndjekin tekstin.",
           "duo": {
             "voiceStyle": "Zërat e personazheve",
             "voiceStyleHint": "Secili personazh ka zërin e vet."
           },
           "encounter": {
             "voiceStyle": "Zëri i personazhit",
-            "voiceStyleHint": "Si tingëllon personazhi."
+            "voiceStyleHint": "Përshkruaj gjininë, moshën, tonin e zërit, ritmin dhe gjendjen shpirtërore. Çfarë lë hapur, e plotëson AI-ja nga historia."
           },
           "errors": {
             "failed": "Zëri nuk mund të luhej. Të lutem provo përsëri.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Personazhi i parë",
             "b": "Personazhi i dytë",
-            "character": "Personazh",
+            "character": "Cili zë?",
             "narrator": "Rrëfimtar"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situata kur fillon biseda; fjalët e para shkruhen duke u nisur nga ajo.",
             "gameStartPlaceholder": "Një i panjohur troket në derën e farit në mes të një stuhie…",
             "scenario": "Kush është personazhi?",
-            "scenarioHint": "Personaliteti i tij, çfarë di, si flet dhe për çfarë nuk do të dorëzohet kurrë.",
+            "scenarioHint": "Personaliteti i tij, çfarë di, si flet (fjalët, toni) dhe për çfarë nuk do të dorëzohet kurrë. Si tingëllon zëri i tij, e cakton te “Zëri”.",
             "scenarioPlaceholder": "Ti je Greta, një rojtare e inatosur e farit që njeh çdo anije në bregdet…"
           }
         },

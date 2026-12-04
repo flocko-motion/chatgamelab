@@ -793,15 +793,15 @@
             "female": "Ženski",
             "male": "Muški"
           },
-          "choicesHint": "Muški, ženski ili bilo koji: ugrađeni glas koji odgovara priči.",
-          "customHint": "Prilagođeni: vlastiti glas napravljen na osnovu opisa.",
+          "choicesHint": "Muški, ženski ili bilo koji: govori ugrađeni glas koji odgovara priči. Opis zatim određuje tempo i raspoloženje, ali jedva visinu glasa.",
+          "customHint": "Prilagođeni: iz opisa se pravi novi glas; visina glasa i zvuk prate tekst.",
           "duo": {
             "voiceStyle": "Glasovi likova",
             "voiceStyleHint": "Svaki lik dobija vlastiti glas."
           },
           "encounter": {
             "voiceStyle": "Glas lika",
-            "voiceStyleHint": "Kako lik zvuči."
+            "voiceStyleHint": "Opiši spol, dob, visinu glasa, tempo i raspoloženje. Ono što ostaviš otvorenim, AI nadopunjuje iz priče."
           },
           "errors": {
             "failed": "Glas nije moguće reproducirati. Pokušaj ponovo.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Prvi lik",
             "b": "Drugi lik",
-            "character": "Lik",
+            "character": "Koji glas?",
             "narrator": "Pripovjedač"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Situacija u trenutku kada razgovor počinje; prve riječi se pišu na osnovu nje.",
             "gameStartPlaceholder": "Usred oluje stranac kuca na vrata svjetionika…",
             "scenario": "Ko je lik?",
-            "scenarioHint": "Njegova ličnost, ono što zna, način na koji govori i u čemu nikada neće popustiti.",
+            "scenarioHint": "Njegova ličnost, ono što zna, način na koji govori (izbor riječi, ton) i u čemu nikada neće popustiti. Kako zvuči njegov glas, podešavaš pod „Zvuk“.",
             "scenarioPlaceholder": "Ti si Greta, namrgođena čuvarica svjetionika koja poznaje svaki brod na obali…"
           }
         },

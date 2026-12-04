@@ -793,15 +793,15 @@
             "female": "Féminine",
             "male": "Masculine"
           },
-          "choicesHint": "Masculine, féminine ou quelconque : une voix intégrée qui correspond à l’histoire.",
-          "customHint": "Personnalisée : une voix propre, créée à partir de la description.",
+          "choicesHint": "Masculine, féminine ou quelconque : une voix intégrée parle, celle qui correspond le mieux à l'histoire. La description détermine ensuite le rythme et l'ambiance, mais à peine la hauteur de la voix.",
+          "customHint": "Personnalisée : une nouvelle voix est créée à partir de la description ; la hauteur et le son suivent le texte.",
           "duo": {
             "voiceStyle": "Les voix des personnages",
             "voiceStyleHint": "Chaque personnage a sa propre voix."
           },
           "encounter": {
             "voiceStyle": "La voix du personnage",
-            "voiceStyleHint": "La façon dont le personnage parle."
+            "voiceStyleHint": "Décrivez le genre, l'âge, la hauteur de la voix, le rythme et l'ambiance. Ce que vous laissez ouvert, l'IA le complète à partir de l'histoire."
           },
           "errors": {
             "failed": "La voix n’a pas pu être lue. Veuillez réessayer.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Premier personnage",
             "b": "Deuxième personnage",
-            "character": "Personnage",
+            "character": "Quelle voix ?",
             "narrator": "Narrateur ou narratrice"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "La situation au début de la conversation ; les premiers mots sont écrits à partir de celle-ci.",
             "gameStartPlaceholder": "Un inconnu frappe à la porte du phare au beau milieu d’une tempête…",
             "scenario": "Qui est le personnage ?",
-            "scenarioHint": "Sa personnalité, ce qu’il sait, sa façon de parler et les principes auxquels il ne renoncera jamais.",
+            "scenarioHint": "Sa personnalité, ce qu'il sait, sa façon de parler (choix des mots, ton) et ce sur quoi il ne cédera jamais. La façon dont sa voix sonne se règle dans « Son ».",
             "scenarioPlaceholder": "Vous êtes Greta, une gardienne de phare grincheuse qui connaît tous les navires de la côte…"
           }
         },

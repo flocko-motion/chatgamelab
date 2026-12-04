@@ -793,15 +793,15 @@
             "female": "Kobiecy",
             "male": "Męski"
           },
-          "choicesHint": "Męski, kobiecy lub dowolny: wbudowany głos pasujący do historii.",
-          "customHint": "Niestandardowy: własny głos utworzony na podstawie opisu.",
+          "choicesHint": "Męski, kobiecy lub dowolny: przemawia wbudowany głos, dopasowany do historii. Opis ustala wtedy tempo i nastrój, ale prawie nie wpływa na wysokość głosu.",
+          "customHint": "Niestandardowy: na podstawie opisu tworzony jest nowy głos; wysokość i brzmienie głosu wynikają z tekstu.",
           "duo": {
             "voiceStyle": "Głosy postaci",
             "voiceStyleHint": "Każda postać otrzymuje własny głos."
           },
           "encounter": {
             "voiceStyle": "Głos postaci",
-            "voiceStyleHint": "Jak brzmi postać."
+            "voiceStyleHint": "Opisz płeć, wiek, wysokość głosu, tempo i nastrój. To, co pozostawisz nieokreślone, AI uzupełni na podstawie historii."
           },
           "errors": {
             "failed": "Nie udało się odtworzyć głosu. Spróbuj ponownie.",
@@ -822,7 +822,7 @@
           "slots": {
             "a": "Pierwsza postać",
             "b": "Druga postać",
-            "character": "Postać",
+            "character": "Który głos?",
             "narrator": "Narrator"
           },
           "status": {
@@ -860,7 +860,7 @@
             "gameStartHint": "Sytuacja, w której zaczyna się rozmowa; na jej podstawie zostaną napisane pierwsze słowa.",
             "gameStartPlaceholder": "Nieznajomy puka do drzwi latarni morskiej w samym środku burzy…",
             "scenario": "Kim jest postać?",
-            "scenarioHint": "Jej osobowość, wiedza, sposób mówienia oraz to, w czym nigdy nie ustąpi.",
+            "scenarioHint": "Jej osobowość, co wie, jak mówi (słownictwo, ton) oraz to, w czym nigdy nie ustąpi. Jak brzmi jej głos, ustawiasz w zakładce „Dźwięk”.",
             "scenarioPlaceholder": "Jesteś Gretą, zrzędliwą latarniczką, która zna każdy statek na wybrzeżu…"
           }
         },
