@@ -1,8 +1,8 @@
 # KI-Benchmark
 
 Kleine lokale Webseite, um OpenAI-Modelle für ChatGameLab nach **Qualität,
-Geschwindigkeit und Kosten** zu vergleichen. Zurzeit für Bilder; Texte und
-Audio sind als Reiter vorbereitet.
+Geschwindigkeit und Kosten** zu vergleichen – für **Bilder**, **Texte** und
+**Audio**.
 
 Braucht nur Python 3 – keine Zusatzpakete.
 
@@ -38,6 +38,41 @@ lokal benutzt und auf Wunsch im Mac-Schlüsselbund gespeichert
 
 Modelle stehen vom ältesten zum neuesten (`MODEL_ORDER` in `bench_image.py`).
 
+## Texte
+
+Alle angehakten Modelle schreiben dieselbe Kurzgeschichte und werden nach
+**genau gleich vielen Ausgabe-Tokens** abgeschnitten (`max_output_tokens`,
+Standard 400 ≈ 280 Wörter). Gemessen werden:
+
+- **Erstes Wort:** Wartezeit bis der erste Text ankommt (das spürt der Spieler)
+- **Gesamtzeit** bis zum Abschneiden
+- **Tempo:** sichtbare Tokens pro Sekunde ab dem ersten Wort
+- **Kosten** pro Antwort (Cent) und pro 1000 Antworten (Dollar)
+
+Denkende Modelle laufen mit dem niedrigsten erlaubten Denkaufwand (das Tool
+liest ihn notfalls aus der Fehlermeldung von OpenAI). Ihre Denk-Tokens zählen
+zum Limit, werden als Ausgabe bezahlt und getrennt angezeigt. Jeder Text lässt
+sich wie die Bilder von 0 bis 10 bewerten. Preise: `bench_text.py`.
+
+## Audio
+
+Drei Sprachaufgaben, so aufgerufen wie in ChatGameLab v2
+(`go/engine/internal/adapters/openai/`):
+
+- **Vorlesen (Narration):** ein gpt-realtime-Modell schreibt eine kurze Szene
+  und spricht sie, über die Realtime-API (WebSocket). Gemessen: Zeit bis zum
+  ersten Ton, Gesamtzeit, Sprachdauer, Kosten pro Antwort und **pro Minute
+  Sprache**. Jede Antwort ist zum Anhören gespeichert und bewertbar.
+- **Spracheingabe (Voice input):** drei deutsche Spielereingaben, erzeugt mit
+  der Mac-Stimme „Anna“ (Originaltext bekannt). gpt-audio-* wie in v2 über Chat
+  Completions mit erzwungenem Funktionsaufruf, dazu Transkriptionsmodelle.
+  Gemessen: Zeit, Kosten, Genauigkeit (Anteil richtig verstandener Wörter).
+- **Live-Gespräch (gpt-live):** wird pro Minute offener Sitzung abgerechnet und
+  braucht ein echtes Mikrofon-Gespräch – deshalb nur als Kostenrechnung.
+
+Preise: `bench_audio.py`. Die Aufnahmen für die Spracheingabe brauchen macOS
+(`say`, `afconvert`).
+
 ## Kosten
 
 Die Kosten sind **berechnet** (von OpenAI gemeldete Tokens × Preisliste in
@@ -58,6 +93,8 @@ Modelle, die OpenAI als „Deprecated“ markiert, zeigt die Seite als
 | Datei | Inhalt |
 |---|---|
 | `server.py` | lokaler Webserver, Warteschlange für Läufe, Speichern, Bewertungen |
+| `bench_audio.py` | Realtime-API (eigener kleiner WebSocket-Client), Spracheingabe, Audio-Preise |
+| `bench_text.py` | OpenAI-Text-Aufruf (Responses-API, Streaming), Preise, Standard-Prompt |
 | `bench_image.py` | OpenAI-Bild-Aufruf (Streaming), Preise, Kostenberechnung, Standard-Prompt |
 | `static/index.html` | die Seite (HTML, CSS, JavaScript in einer Datei) |
 | `start.command` | Doppelklick-Start für den Mac |
