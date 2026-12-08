@@ -122,11 +122,10 @@ func TestAdventureWithoutImages(t *testing.T) {
 	}
 }
 
-// A live genre is spoken, and says so. GPT-Live has no event that delivers user
-// text into a conversation, so a text box on this genre would be a control that
-// cannot work — and silently swallowing what was typed would look to a player
-// like a character ignoring them.
-func TestLiveGenreIsSpokenOnly(t *testing.T) {
+// A live genre is spoken, and takes a typed line as well: GPT-Live takes
+// typed input as a note the character answers aloud, so a player without a
+// microphone, or in a room where speaking will not do, can still play.
+func TestLiveGenreTakesSpeechAndTypedLines(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
@@ -142,8 +141,8 @@ func TestLiveGenreIsSpokenOnly(t *testing.T) {
 	if err := s.Speak([]byte("persuasion")); err != nil {
 		t.Errorf("Speak should be accepted by npc-live: %v", err)
 	}
-	if err := s.Say("let me through"); err == nil {
-		t.Error("npc-live accepted typed input it has no way to deliver")
+	if err := s.Say("let me through"); err != nil {
+		t.Errorf("Say should be accepted by npc-live: %v", err)
 	}
 }
 
