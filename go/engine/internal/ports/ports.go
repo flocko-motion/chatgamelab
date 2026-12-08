@@ -175,6 +175,9 @@ type (
 	VoiceIn interface{ VoiceInPort() chan<- string }
 	// OpeningIn takes the cue that opens the game, apart from the turns.
 	OpeningIn interface{ OpeningInPort() chan<- string }
+	// PlayerTextIn takes what the player typed into a conversation that is
+	// otherwise spoken, apart from the instructions on its text input.
+	PlayerTextIn interface{ PlayerTextInPort() chan<- string }
 	// FailureIn takes failures whole, as a sink that reports them does.
 	FailureIn interface{ FailureInPort() chan<- Failure }
 )

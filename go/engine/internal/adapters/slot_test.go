@@ -91,5 +91,6 @@ func (fakeConn) Answer() string                         { return "" }
 func (fakeConn) Instruct(context.Context, string) error { return nil }
 func (fakeConn) Inform(context.Context, string) error   { return nil }
 func (fakeConn) SayAloud(context.Context, string) error { return nil }
+func (fakeConn) Typed(context.Context, string) error    { return nil }
 func (c fakeConn) Events() <-chan LiveEvent             { return c.events }
 func (fakeConn) Close() error                           { return nil }

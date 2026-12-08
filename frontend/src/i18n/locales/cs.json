@@ -2334,6 +2334,8 @@
       "hearing": "Slyším, co říkáte…",
       "hold": "Podržením tlačítka mluvte",
       "holdOrTap": "Podržením mluvte, nebo klepnutím spusťte a zastavte",
+      "keyboard": "Psát místo mluvení",
+      "keyboardClose": "Zpět k mluvení: zavřít textové pole",
       "latched": "Poslouchám… klepnutím zastavíte",
       "live": "Poslouchá",
       "pauseAction": "Pozastavit rozhovor",
@@ -2346,7 +2348,10 @@
       "recording": "Poslouchám… uvolněním odešlete",
       "resumeAction": "Pokračovat v rozhovoru",
       "resuming": "Pokračuje se…",
-      "resumingAction": "V rozhovoru se pokračuje"
+      "resumingAction": "V rozhovoru se pokračuje",
+      "showMine": "Moje slova",
+      "showMineOff": "Vaše slova jsou skrytá. Klikněte, abyste při mluvení viděli, čemu bylo rozuměno.",
+      "showMineOn": "Vaše slova se zobrazují, když mluvíte, abyste viděli, čemu bylo rozuměno. Klikněte pro skrytí."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

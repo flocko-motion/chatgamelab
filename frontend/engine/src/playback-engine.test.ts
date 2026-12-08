@@ -95,6 +95,37 @@ test("a typed line is drawn when the engine sends it back on said", () => {
   assert.equal(playback.state.hearing, false);
 });
 
+// In a live conversation the player's speech comes back as it is
+// transcribed: one line filling in after the character's, closed when the
+// character answers, and marked so it can be drawn quieter or hidden.
+test("a live conversation's heard words fill one player line", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("text", "Who goes there?"));
+  transport.receive(event("heard", "It is"));
+  transport.receive(event("heard", " me."));
+  assert.deepEqual(
+    playback.state.utterances.map((u) => [u.speaker, u.text, u.complete, u.heard ?? false]),
+    [
+      ["npc", "Who goes there?", true, false],
+      ["player", "It is me.", false, true],
+    ],
+  );
+
+  transport.receive(event("heard", ""));
+  transport.receive(event("text", "You shall not pass."));
+  assert.deepEqual(
+    playback.state.utterances.map((u) => [u.speaker, u.text, u.complete]),
+    [
+      ["npc", "Who goes there?", true],
+      ["player", "It is me.", true],
+      ["npc", "You shall not pass.", false],
+    ],
+  );
+});
+
 test("a spoken line waits for what was heard, which is given back if its turn fails", () => {
   const transport = new FakeTransport();
   const playback = new PlaybackEngine(transport);

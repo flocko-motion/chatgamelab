@@ -2334,6 +2334,8 @@
       "hearing": "Waxaan maqlayaa waxaad sheegtay…",
       "hold": "Qabo si aad u hadasho",
       "holdOrTap": "Qabo si aad u hadasho, ama taabo si aad u bilowdo oo u joojiso",
+      "keyboard": "Qor halkii aad ka hadli lahayd",
+      "keyboardClose": "Ku noqo hadalka: xir sanduuqa qoraalka",
       "latched": "Waan dhagaysanayaa… taabo si aad u joojiso",
       "live": "Wuu dhagaysanayaa",
       "pauseAction": "Hakii wada-hadalka",
@@ -2346,7 +2348,10 @@
       "recording": "Waan dhagaysanayaa… sii daa si aad u dirto",
       "resumeAction": "Sii wad wada-hadalka",
       "resuming": "Waa la sii wadayaa…",
-      "resumingAction": "Wada-hadalka waa la sii wadayaa"
+      "resumingAction": "Wada-hadalka waa la sii wadayaa",
+      "showMine": "Erayadayda",
+      "showMineOff": "Erayadaada waa qarsoon yihiin. Guji si aad u aragto waxa la fahmayo inta aad hadlayso.",
+      "showMineOn": "Erayadaada waa la muujiyaa inta aad hadlayso, si aad u aragto waxa la fahmay. Guji si aad u qariso."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "qaab",

@@ -2334,6 +2334,8 @@
       "hearing": "正在听你说的话…",
       "hold": "按住说话",
       "holdOrTap": "按住说话，或轻点开始和停止",
+      "keyboard": "用打字代替说话",
+      "keyboardClose": "回到说话：关闭文本框",
       "latched": "正在聆听…轻点即可停止",
       "live": "正在聆听",
       "pauseAction": "暂停对话",
@@ -2346,7 +2348,10 @@
       "recording": "正在聆听…松开即可发送",
       "resumeAction": "继续对话",
       "resuming": "正在继续…",
-      "resumingAction": "正在继续对话"
+      "resumingAction": "正在继续对话",
+      "showMine": "我的话",
+      "showMineOff": "你的话已隐藏。点击后，说话时可以看到被理解的内容。",
+      "showMineOn": "你说话时会显示你的话，让你看到被理解的内容。点击可隐藏。"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "风格",

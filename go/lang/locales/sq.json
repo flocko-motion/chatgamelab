@@ -2334,6 +2334,8 @@
       "hearing": "Po dëgjoj çfarë the…",
       "hold": "Mbaje shtypur për të folur",
       "holdOrTap": "Mbaje shtypur për të folur, ose prek për të nisur dhe ndalur",
+      "keyboard": "Shkruaj në vend që të flasësh",
+      "keyboardClose": "Kthehu te të folurit: mbyll fushën e tekstit",
       "latched": "Po dëgjoj… prek për të ndalur",
       "live": "Po dëgjon",
       "pauseAction": "Ndaloje bisedën",
@@ -2346,7 +2348,10 @@
       "recording": "Po dëgjoj… lëshoje për ta dërguar",
       "resumeAction": "Vazhdo bisedën",
       "resuming": "Po vazhdon…",
-      "resumingAction": "Biseda po vazhdon"
+      "resumingAction": "Biseda po vazhdon",
+      "showMine": "Fjalët e mia",
+      "showMineOff": "Fjalët e tua janë të fshehura. Kliko për të parë çfarë kuptohet ndërsa flet.",
+      "showMineOn": "Fjalët e tua shfaqen ndërsa flet, që të shohësh çfarë u kuptua. Kliko për t'i fshehur."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stili",

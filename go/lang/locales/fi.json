@@ -2334,6 +2334,8 @@
       "hearing": "Kuunnellaan, mitä sanoit…",
       "hold": "Pidä painettuna puhuaksesi",
       "holdOrTap": "Pidä painettuna puhuaksesi tai napauta aloittaaksesi ja lopettaaksesi",
+      "keyboard": "Kirjoita puhumisen sijaan",
+      "keyboardClose": "Takaisin puhumiseen: sulje tekstikenttä",
       "latched": "Kuuntelen… napauta lopettaaksesi",
       "live": "Kuuntelee",
       "pauseAction": "Keskeytä keskustelu",
@@ -2346,7 +2348,10 @@
       "recording": "Kuuntelen… vapauta lähettääksesi",
       "resumeAction": "Jatka keskustelua",
       "resuming": "Jatketaan…",
-      "resumingAction": "Keskustelua jatketaan"
+      "resumingAction": "Keskustelua jatketaan",
+      "showMine": "Omat sanani",
+      "showMineOff": "Sanasi on piilotettu. Napsauta, niin näet puhuessasi, mitä ymmärretään.",
+      "showMineOn": "Sanasi näytetään, kun puhut, joten näet, mitä ymmärrettiin. Napsauta piilottaaksesi ne."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "tyyli",

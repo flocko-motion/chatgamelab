@@ -56,6 +56,10 @@ func (c *scriptedConn) SayAloud(_ context.Context, text string) error {
 	c.calls <- "say: " + text
 	return nil
 }
+func (c *scriptedConn) Typed(_ context.Context, text string) error {
+	c.calls <- "typed: " + text
+	return nil
+}
 func (c *scriptedConn) Events() <-chan adapters.LiveEvent { return c.events }
 func (c *scriptedConn) Close() error                      { return nil }
 

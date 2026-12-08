@@ -2334,6 +2334,8 @@
       "hearing": "Ik hoor wat je zegt…",
       "hold": "Ingedrukt houden om te praten",
       "holdOrTap": "Ingedrukt houden om te praten, of tikken om te starten en te stoppen",
+      "keyboard": "Typen in plaats van praten",
+      "keyboardClose": "Terug naar praten: tekstveld sluiten",
       "latched": "Luisteren… tik om te stoppen",
       "live": "Luistert",
       "pauseAction": "Gesprek pauzeren",
@@ -2346,7 +2348,10 @@
       "recording": "Luisteren… loslaten om te verzenden",
       "resumeAction": "Gesprek hervatten",
       "resuming": "Hervatten…",
-      "resumingAction": "Gesprek wordt hervat"
+      "resumingAction": "Gesprek wordt hervat",
+      "showMine": "Mijn woorden",
+      "showMineOff": "Je woorden zijn verborgen. Klik om te zien wat er wordt verstaan terwijl je praat.",
+      "showMineOn": "Je woorden worden getoond terwijl je praat, zodat je ziet wat er is verstaan. Klik om ze te verbergen."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stijl",
