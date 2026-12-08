@@ -2346,7 +2346,9 @@
       "recording": "듣고 있습니다… 전송하려면 손을 떼세요",
       "resumeAction": "대화 다시 시작",
       "resuming": "다시 시작 중…",
-      "resumingAction": "대화를 다시 시작하는 중"
+      "resumingAction": "대화를 다시 시작하는 중",
+      "soundOff": "소리가 꺼져 있습니다: 답변이 글로만 표시됩니다. 켜려면 클릭하세요.",
+      "soundOn": "소리가 켜져 있습니다: 답변을 소리 내어 읽어 줍니다. 끄려면 클릭하세요."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "스타일",

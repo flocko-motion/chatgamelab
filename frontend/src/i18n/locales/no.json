@@ -2346,7 +2346,9 @@
       "recording": "Lytter… slipp for å sende",
       "resumeAction": "Fortsett samtalen",
       "resuming": "Fortsetter…",
-      "resumingAction": "Samtalen fortsetter"
+      "resumingAction": "Samtalen fortsetter",
+      "soundOff": "Lyden er av: svarene kommer bare som tekst. Klikk for å slå den på.",
+      "soundOn": "Lyden er på: svarene leses høyt. Klikk for å slå den av."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

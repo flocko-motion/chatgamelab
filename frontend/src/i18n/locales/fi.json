@@ -2346,7 +2346,9 @@
       "recording": "Kuuntelen… vapauta lähettääksesi",
       "resumeAction": "Jatka keskustelua",
       "resuming": "Jatketaan…",
-      "resumingAction": "Keskustelua jatketaan"
+      "resumingAction": "Keskustelua jatketaan",
+      "soundOff": "Ääni on pois päältä: vastaukset tulevat vain tekstinä. Napsauta, niin se menee päälle.",
+      "soundOn": "Ääni on päällä: vastaukset luetaan ääneen. Napsauta, niin se menee pois päältä."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "tyyli",

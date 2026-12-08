@@ -2097,6 +2097,8 @@
       "pushToTalk": "Sprechtaste",
       "pushToTalkOn": "Sprechtaste an: Die Figur hört dich nur, solange du den Knopf hältst. Klicke zum Ausschalten.",
       "pushToTalkOff": "Sprechtaste aus: Die Figur hört dich die ganze Zeit. Klicke, damit sie dich nur hört, solange du einen Knopf hältst.",
+      "soundOn": "Ton an: Antworten werden vorgelesen. Klicke, um ihn auszuschalten.",
+      "soundOff": "Ton aus: Antworten kommen nur als Text. Klicke, um ihn einzuschalten.",
       "holdOrTap": "Zum Sprechen halten oder zum Starten und Beenden antippen",
       "latched": "Ich höre zu… zum Beenden tippen",
       "live": "Hört zu",

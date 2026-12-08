@@ -244,6 +244,19 @@ export function holdsToTalk(state: PlaybackEngineState): boolean {
 }
 
 /**
+ * The sound switch beside the microphone in a game played in turns: whether
+ * the replies are spoken. Null where there is no switch: a live conversation,
+ * a wiring without narration, or narration that is off and may not come back on.
+ */
+export function narration(state: PlaybackEngineState): boolean | null {
+  const settled = state.settled;
+  if (state.over || !settled || !switches(state, "audio-out") || voiceMode(state) === "full-duplex") return null;
+  const on = settled.choice.toggles["audio-out"];
+  if (!on && !allows(state, "audio-out")) return null;
+  return on;
+}
+
+/**
  * What the audio control draws. Each transition lasts until the far end confirms
  * the change, as both take a round trip; null while there is nothing to press.
  */

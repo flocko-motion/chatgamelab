@@ -2346,7 +2346,9 @@
       "recording": "Dinliyorum… göndermek için bırak",
       "resumeAction": "Konuşmaya devam et",
       "resuming": "Devam ediliyor…",
-      "resumingAction": "Konuşmaya devam ediliyor"
+      "resumingAction": "Konuşmaya devam ediliyor",
+      "soundOff": "Ses kapalı: yanıtlar yalnızca metin olarak gelir. Açmak için tıkla.",
+      "soundOn": "Ses açık: yanıtlar sesli okunur. Kapatmak için tıkla."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

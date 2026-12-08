@@ -2346,7 +2346,9 @@
       "recording": "Po dëgjoj… lëshoje për ta dërguar",
       "resumeAction": "Vazhdo bisedën",
       "resuming": "Po vazhdon…",
-      "resumingAction": "Biseda po vazhdon"
+      "resumingAction": "Biseda po vazhdon",
+      "soundOff": "Zëri është joaktiv: përgjigjet vijnë vetëm si tekst. Kliko për ta aktivizuar.",
+      "soundOn": "Zëri është aktiv: përgjigjet lexohen me zë. Kliko për ta çaktivizuar."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stili",

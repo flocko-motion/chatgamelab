@@ -914,6 +914,46 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 
 .hold-button[data-state="recording"] .hold-ring circle { opacity: 1; }
 
+/* ── Sound in a game played in turns ────────────────────────────────────
+
+   Beside the microphone, smaller and fainter, so the microphone stays the
+   control the bar is for. A speaker while the replies are spoken, crossed out
+   while they come as text only. */
+.sound-toggle {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.sound-toggle:hover:not([disabled]) {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.14);
+}
+
+.sound-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle .icon-sound-off { display: none; }
+.sound-toggle[data-state="off"] .icon-sound-on { display: none; }
+.sound-toggle[data-state="off"] .icon-sound-off { display: block; }
+
 /* ── Push-to-talk in a live conversation ────────────────────────────────
 
    A switch beside the pause control picks it; then a big button with words

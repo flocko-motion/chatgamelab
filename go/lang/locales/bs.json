@@ -2346,7 +2346,9 @@
       "recording": "Slušam… pusti za slanje",
       "resumeAction": "Nastavi razgovor",
       "resuming": "Nastavlja se…",
-      "resumingAction": "Razgovor se nastavlja"
+      "resumingAction": "Razgovor se nastavlja",
+      "soundOff": "Zvuk je isključen: odgovori stižu samo kao tekst. Klikni da ga uključiš.",
+      "soundOn": "Zvuk je uključen: odgovori se čitaju naglas. Klikni da ga isključiš."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

@@ -2346,7 +2346,9 @@
       "recording": "I los zua… zum Schicka loslossn",
       "resumeAction": "Gspräch weidamacha",
       "resuming": "Geht weida …",
-      "resumingAction": "Gspräch geht weida"
+      "resumingAction": "Gspräch geht weida",
+      "soundOff": "Ton is aus: D' Antwortn kemman grod ois Text. Klick, damit er wieder o is.",
+      "soundOn": "Ton is o: D' Antwortn wern vorglesn. Klick, damit er aus is."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "Stil",

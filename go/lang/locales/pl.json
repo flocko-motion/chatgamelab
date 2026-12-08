@@ -2346,7 +2346,9 @@
       "recording": "Słucham… puść, aby wysłać",
       "resumeAction": "Wznów rozmowę",
       "resuming": "Wznawianie…",
-      "resumingAction": "Rozmowa jest wznawiana"
+      "resumingAction": "Rozmowa jest wznawiana",
+      "soundOff": "Dźwięk jest wyłączony: odpowiedzi pojawiają się tylko jako tekst. Kliknij, aby go włączyć.",
+      "soundOn": "Dźwięk jest włączony: odpowiedzi są czytane na głos. Kliknij, aby go wyłączyć."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

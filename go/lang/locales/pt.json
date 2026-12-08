@@ -2346,7 +2346,9 @@
       "recording": "Ouvindo… solte para enviar",
       "resumeAction": "Retomar a conversa",
       "resuming": "Retomando…",
-      "resumingAction": "Retomando a conversa"
+      "resumingAction": "Retomando a conversa",
+      "soundOff": "O som está desativado: as respostas chegam só como texto. Clique para ativá-lo.",
+      "soundOn": "O som está ativado: as respostas são lidas em voz alta. Clique para desativá-lo."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",

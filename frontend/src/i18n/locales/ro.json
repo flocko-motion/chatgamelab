@@ -2346,7 +2346,9 @@
       "recording": "Ascult… eliberează pentru a trimite",
       "resumeAction": "Reia conversația",
       "resuming": "Se reia…",
-      "resumingAction": "Conversația se reia"
+      "resumingAction": "Conversația se reia",
+      "soundOff": "Sunetul este oprit: răspunsurile vin doar ca text. Dă clic ca să-l pornești.",
+      "soundOn": "Sunetul este pornit: răspunsurile sunt citite cu voce tare. Dă clic ca să-l oprești."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

@@ -2346,7 +2346,9 @@
       "recording": "Sedang mendengarkan… lepaskan untuk mengirim",
       "resumeAction": "Lanjutkan percakapan",
       "resuming": "Melanjutkan…",
-      "resumingAction": "Percakapan sedang dilanjutkan"
+      "resumingAction": "Percakapan sedang dilanjutkan",
+      "soundOff": "Suara nonaktif: balasan hanya muncul sebagai teks. Klik untuk mengaktifkannya.",
+      "soundOn": "Suara aktif: balasan dibacakan dengan keras. Klik untuk menonaktifkannya."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "gaya",

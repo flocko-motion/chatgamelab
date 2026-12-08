@@ -2346,7 +2346,9 @@
       "recording": "Hallgatom… a küldéshez engedd el",
       "resumeAction": "Beszélgetés folytatása",
       "resuming": "Folytatás…",
-      "resumingAction": "A beszélgetés folytatódik"
+      "resumingAction": "A beszélgetés folytatódik",
+      "soundOff": "A hang ki van kapcsolva: a válaszok csak szövegként érkeznek. Kattints a bekapcsolásához.",
+      "soundOn": "A hang be van kapcsolva: a válaszokat felolvassa. Kattints a kikapcsolásához."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stílus",
