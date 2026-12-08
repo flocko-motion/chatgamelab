@@ -2041,6 +2041,8 @@
   "playbackEngine.talk.resumeAction": "66f8098d2c066165",
   "playbackEngine.talk.resuming": "30859414e316d4e1",
   "playbackEngine.talk.resumingAction": "ecc2d4d884e42ef5",
+  "playbackEngine.talk.soundOff": "f19b3565725128e7",
+  "playbackEngine.talk.soundOn": "88c0e63cd3262f9e",
   "playbackEngine.thinking.abstract": "26bc5d12dd6a6359",
   "playbackEngine.thinking.adventure": "79ab36e2999d8257",
   "playbackEngine.thinking.barbie": "785f81087edffe64",

@@ -2580,7 +2580,9 @@
       "recording": "Poslouchám… uvolněním odešlete",
       "resumeAction": "Pokračovat v rozhovoru",
       "resuming": "Pokračuje se…",
-      "resumingAction": "V rozhovoru se pokračuje"
+      "resumingAction": "V rozhovoru se pokračuje",
+      "soundOff": "Zvuk je vypnutý: odpovědi přicházejí jen jako text. Klikněte pro zapnutí.",
+      "soundOn": "Zvuk je zapnutý: odpovědi se čtou nahlas. Klikněte pro vypnutí."
     },
     "thinking": {
       "abstract": "Tvoří se…",
