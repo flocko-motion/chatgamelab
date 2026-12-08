@@ -20,14 +20,20 @@ export class WebRTCVoice implements Voice {
   /** Whether the microphone may send, kept for a microphone not yet open. */
   #sending = true;
   #speaker: HTMLAudioElement | null = null;
+  /** What makes the stand-in silence where there is no microphone. */
+  #silence: AudioContext | null = null;
 
   /**
    * @param session the session, which brokers the offer.
    * @param onRemoteTrack hands the character's audio to whatever plays it.
+   * @param onMicrophone says whether a microphone was found. Given, a page
+   *   without one still connects, sending silence, and the player types;
+   *   not given, a missing microphone is an error.
    */
   constructor(
     private readonly session: SessionRef,
     private readonly onRemoteTrack?: (stream: MediaStream) => void,
+    private readonly onMicrophone?: (found: boolean) => void,
   ) {}
 
   async connect(): Promise<void> {
@@ -54,8 +60,14 @@ export class WebRTCVoice implements Voice {
       this.#microphone = await navigator.mediaDevices.getUserMedia({
         audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
       });
+      this.onMicrophone?.(true);
     } catch {
-      throw new NoticeError(notice("errors.noMicrophone"));
+      if (!this.onMicrophone) throw new NoticeError(notice("errors.noMicrophone"));
+      // The model's time moves on only while it receives audio, so a player
+      // who can only type sends silence in the microphone's place.
+      this.#silence = new AudioContext();
+      this.#microphone = silence(this.#silence);
+      this.onMicrophone(false);
     }
     // Shut from the start where push-to-talk holds it shut, before any of it is sent.
     this.setSending(this.#sending);
@@ -105,6 +117,8 @@ export class WebRTCVoice implements Voice {
   close(): void {
     for (const track of this.#microphone?.getAudioTracks() ?? []) track.stop();
     this.#microphone = null;
+    void this.#silence?.close();
+    this.#silence = null;
     this.#peer?.close();
     this.#peer = null;
     if (this.#speaker) {
@@ -258,17 +272,24 @@ export class SeatedVoice implements Voice {
   #sending = true;
   #pushToTalk = false;
   #held = false;
+  /** Typing into the conversation: the microphone stays shut, so keys are not heard as speech. */
+  #typing = false;
   #tail: ReturnType<typeof setTimeout> | null = null;
 
+  /** @param onMicrophone says whether a one-character conversation found a microphone. */
   constructor(
     private readonly session: SessionRef,
     private readonly seats: () => readonly string[] | undefined,
+    private readonly onMicrophone?: (found: boolean) => void,
   ) {}
 
   async connect(): Promise<void> {
     this.#voice?.close();
     const seats = this.seats() ?? [];
-    this.#voice = seats.length > 1 ? new DuoVoice(this.session, seats) : new WebRTCVoice(this.session);
+    this.#voice =
+      seats.length > 1
+        ? new DuoVoice(this.session, seats)
+        : new WebRTCVoice(this.session, undefined, this.onMicrophone);
     // A new connection is the conversation opened or picked up again: a pause
     // that shut the last one is over, and nothing is held yet.
     this.#sending = true;
@@ -288,6 +309,12 @@ export class SeatedVoice implements Voice {
     this.#pushToTalk = on;
     this.#held = false;
     this.#clearTail();
+    this.#apply();
+  }
+
+  /** The text field is open, or closed: while it is open the microphone is shut. */
+  setTyping(on: boolean): void {
+    this.#typing = on;
     this.#apply();
   }
 
@@ -314,13 +341,28 @@ export class SeatedVoice implements Voice {
   }
 
   #apply(): void {
-    this.#voice?.setSending(this.#sending && (!this.#pushToTalk || this.#held));
+    this.#voice?.setSending(this.#sending && !this.#typing && (!this.#pushToTalk || this.#held));
   }
 
   #clearTail(): void {
     if (this.#tail !== null) clearTimeout(this.#tail);
     this.#tail = null;
   }
+}
+
+/**
+ * A track of silence, sent where there is no microphone: the model's time
+ * moves on only while it receives audio. Started by the player's press that
+ * opened the conversation, which lets the context run.
+ */
+function silence(context: AudioContext): MediaStream {
+  void context.resume();
+  const source = context.createConstantSource();
+  source.offset.value = 0;
+  const out = context.createMediaStreamDestination();
+  source.connect(out);
+  source.start();
+  return out.stream;
 }
 
 /** Confirms the engine is answering before anything else is attempted. */

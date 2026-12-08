@@ -2732,6 +2732,8 @@
       "hearing": "Îți ascult cuvintele…",
       "hold": "Ține apăsat pentru a vorbi",
       "holdOrTap": "Ține apăsat pentru a vorbi sau atinge pentru a porni și a opri",
+      "keyboard": "Scrie în loc să vorbești",
+      "keyboardClose": "Înapoi la vorbit: închide câmpul de text",
       "latched": "Ascult… atinge pentru a opri",
       "live": "Ascultă",
       "pauseAction": "Întrerupe conversația",
@@ -2745,6 +2747,9 @@
       "resumeAction": "Reia conversația",
       "resuming": "Se reia…",
       "resumingAction": "Conversația se reia",
+      "showMine": "Cuvintele mele",
+      "showMineOff": "Cuvintele tale sunt ascunse. Dă clic ca să vezi ce se înțelege cât vorbești.",
+      "showMineOn": "Cuvintele tale apar cât vorbești, ca să vezi ce s-a înțeles. Dă clic ca să le ascunzi.",
       "soundOff": "Sunetul este oprit: răspunsurile vin doar ca text. Dă clic ca să-l pornești.",
       "soundOn": "Sunetul este pornit: răspunsurile sunt citite cu voce tare. Dă clic ca să-l oprești."
     },

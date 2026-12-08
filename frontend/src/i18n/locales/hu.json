@@ -2732,6 +2732,8 @@
       "hearing": "Hallgatom, amit mondasz…",
       "hold": "A beszédhez tartsd lenyomva",
       "holdOrTap": "Tartsd lenyomva a beszédhez, vagy koppints az indításhoz és leállításhoz",
+      "keyboard": "Gépelj beszéd helyett",
+      "keyboardClose": "Vissza a beszédhez: szövegmező bezárása",
       "latched": "Hallgatom… koppints a leállításhoz",
       "live": "Figyel",
       "pauseAction": "Beszélgetés szüneteltetése",
@@ -2745,6 +2747,9 @@
       "resumeAction": "Beszélgetés folytatása",
       "resuming": "Folytatás…",
       "resumingAction": "A beszélgetés folytatódik",
+      "showMine": "A szavaim",
+      "showMineOff": "A szavaid el vannak rejtve. Kattints, hogy beszéd közben lásd, mit ért meg.",
+      "showMineOn": "A szavaid beszéd közben megjelennek, így látod, mit értett meg. Kattints az elrejtésükhöz.",
       "soundOff": "A hang ki van kapcsolva: a válaszok csak szövegként érkeznek. Kattints a bekapcsolásához.",
       "soundOn": "A hang be van kapcsolva: a válaszokat felolvassa. Kattints a kikapcsolásához."
     },

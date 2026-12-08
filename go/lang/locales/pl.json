@@ -2732,6 +2732,8 @@
       "hearing": "Słyszę, co mówisz…",
       "hold": "Przytrzymaj, aby mówić",
       "holdOrTap": "Przytrzymaj, aby mówić, lub stuknij, aby zacząć i zakończyć",
+      "keyboard": "Pisz zamiast mówić",
+      "keyboardClose": "Wróć do mówienia: zamknij pole tekstowe",
       "latched": "Słucham… stuknij, aby zakończyć",
       "live": "Słucha",
       "pauseAction": "Wstrzymaj rozmowę",
@@ -2745,6 +2747,9 @@
       "resumeAction": "Wznów rozmowę",
       "resuming": "Wznawianie…",
       "resumingAction": "Rozmowa jest wznawiana",
+      "showMine": "Moje słowa",
+      "showMineOff": "Twoje słowa są ukryte. Kliknij, aby widzieć, co jest rozumiane, gdy mówisz.",
+      "showMineOn": "Twoje słowa są wyświetlane, gdy mówisz, żebyś widział, co zostało zrozumiane. Kliknij, aby je ukryć.",
       "soundOff": "Dźwięk jest wyłączony: odpowiedzi pojawiają się tylko jako tekst. Kliknij, aby go włączyć.",
       "soundOn": "Dźwięk jest włączony: odpowiedzi są czytane na głos. Kliknij, aby go wyłączyć."
     },

@@ -2732,6 +2732,8 @@
       "hearing": "Söylediklerini duyuyorum…",
       "hold": "Konuşmak için basılı tut",
       "holdOrTap": "Konuşmak için basılı tut ya da başlatmak ve durdurmak için dokun",
+      "keyboard": "Konuşmak yerine yaz",
+      "keyboardClose": "Konuşmaya dön: metin alanını kapat",
       "latched": "Dinliyorum… durdurmak için dokun",
       "live": "Dinliyor",
       "pauseAction": "Konuşmayı duraklat",
@@ -2745,6 +2747,9 @@
       "resumeAction": "Konuşmaya devam et",
       "resuming": "Devam ediliyor…",
       "resumingAction": "Konuşmaya devam ediliyor",
+      "showMine": "Sözlerim",
+      "showMineOff": "Sözlerin gizli. Konuşurken neyin anlaşıldığını görmek için tıkla.",
+      "showMineOn": "Konuşurken sözlerin gösterilir, böylece neyin anlaşıldığını görürsün. Gizlemek için tıkla.",
       "soundOff": "Ses kapalı: yanıtlar yalnızca metin olarak gelir. Açmak için tıkla.",
       "soundOn": "Ses açık: yanıtlar sesli okunur. Kapatmak için tıkla."
     },

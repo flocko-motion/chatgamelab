@@ -11,6 +11,7 @@ export type StreamName =
   | "text-b"
   | "cast"
   | "said"
+  | "heard"
   | "audio"
   | "image"
   | "props"

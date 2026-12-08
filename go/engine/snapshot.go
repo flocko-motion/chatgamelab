@@ -90,6 +90,8 @@ var historyStreams = map[string]bool{
 	"cast":   true,
 	// The player's lines, each whole, so a reload replays both speakers.
 	"said": true,
+	// The player's spoken words in a live conversation, as transcribed.
+	"heard": true,
 	// Why the game is over: its last line.
 	StreamOver: true,
 	"image":    true,
@@ -268,7 +270,7 @@ func conversed(history []SessionEvent) bool {
 		if _, opens := ports.Piece(e.Value).Opens(); opens {
 			continue
 		}
-		if (e.Stream == "text" || e.Stream == "text-b" || e.Stream == "said") && e.Value != "" {
+		if (e.Stream == "text" || e.Stream == "text-b" || e.Stream == "said" || e.Stream == "heard") && e.Value != "" {
 			return true
 		}
 	}

@@ -2732,6 +2732,8 @@
       "hearing": "I hör, wos'd sogst…",
       "hold": "Zum Redn gedrückt hoitn",
       "holdOrTap": "Zum Redn hoitn oder zum Ofanga und Aufhern antippn",
+      "keyboard": "Tippn statt redn",
+      "keyboardClose": "Zruck zum Redn: Textfeid zuamacha",
       "latched": "I los zua… zum Aufhern antippn",
       "live": "Lost zua",
       "pauseAction": "Gspräch pausiern",
@@ -2745,6 +2747,9 @@
       "resumeAction": "Gspräch weidamacha",
       "resuming": "Geht weida …",
       "resumingAction": "Gspräch geht weida",
+      "showMine": "Meine Wort",
+      "showMineOff": "Deine Wort san ausblendt. Klick, damit du beim Redn siagst, wos verstandn wird.",
+      "showMineOn": "Deine Wort wern beim Redn ozoagt, damit du siagst, wos verstandn worn is. Klick, damit s' weg san.",
       "soundOff": "Ton is aus: D' Antwortn kemman grod ois Text. Klick, damit er wieder o is.",
       "soundOn": "Ton is o: D' Antwortn wern vorglesn. Klick, damit er aus is."
     },

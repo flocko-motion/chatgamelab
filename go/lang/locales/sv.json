@@ -2732,6 +2732,8 @@
       "hearing": "Lyssnar på vad du sa…",
       "hold": "Håll ned för att prata",
       "holdOrTap": "Håll ned för att prata, eller tryck för att starta och stoppa",
+      "keyboard": "Skriv i stället för att prata",
+      "keyboardClose": "Tillbaka till att prata: stäng textfältet",
       "latched": "Lyssnar… tryck för att stoppa",
       "live": "Lyssnar",
       "pauseAction": "Pausa samtalet",
@@ -2745,6 +2747,9 @@
       "resumeAction": "Fortsätt samtalet",
       "resuming": "Fortsätter…",
       "resumingAction": "Samtalet fortsätter",
+      "showMine": "Mina ord",
+      "showMineOff": "Dina ord är dolda. Klicka för att se vad som uppfattas medan du pratar.",
+      "showMineOn": "Dina ord visas medan du pratar, så att du ser vad som uppfattades. Klicka för att dölja dem.",
       "soundOff": "Ljudet är av: svaren kommer bara som text. Klicka för att slå på det.",
       "soundOn": "Ljudet är på: svaren läses upp. Klicka för att stänga av det."
     },

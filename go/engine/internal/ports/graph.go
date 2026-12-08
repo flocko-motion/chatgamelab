@@ -319,6 +319,14 @@ func (g *Graph) ConnectTextOutToSecondary(src TextOut, dst SecondaryTextIn) {
 	})
 }
 
+// ConnectPlayerText wires what the player types into a spoken conversation.
+func (g *Graph) ConnectPlayerText(src TextOut, dst PlayerTextIn) {
+	stream := src.TextOutPort()
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.PlayerTextInPort(), seen)
+	})
+}
+
 // ConnectOpening wires the cue that opens the game.
 func (g *Graph) ConnectOpening(src TextOut, dst OpeningIn) {
 	stream := src.TextOutPort()
