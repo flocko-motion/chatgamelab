@@ -2348,6 +2348,52 @@
       "resuming": "Nastavlja se…",
       "resumingAction": "Razgovor se nastavlja"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Pozivanje ostalih likova…",
+        "clues": "Raspoređivanje tragova…",
+        "corners": "Provjera svakog ćoška…",
+        "details": "Zamišljanje detalja…",
+        "door": "Ostavljanje otvorenih vrata…",
+        "firstScene": "Pisanje prve scene…",
+        "lights": "Paljenje svjetala…",
+        "next": "Odlučivanje šta slijedi…",
+        "paths": "Ucrtavanje puteva…",
+        "pieces": "Postavljanje figura na mjesto…",
+        "ready": "Pripremanje svega za tebe…",
+        "stage": "Postavljanje pozornice…",
+        "surprises": "Skrivanje nekoliko iznenađenja…",
+        "twist": "Smišljanje preokreta…",
+        "whatIf": "Pitanje: „Šta ako…?”",
+        "world": "Gradnja svijeta…"
+      },
+      "discussion": {
+        "arguments": "Oštrenje argumenata…",
+        "commonGround": "Traženje zajedničkog jezika… (ili ne)",
+        "disagree": "Slaganje oko neslaganja…",
+        "facts": "Provjera činjenica…",
+        "microphones": "Testiranje mikrofona…",
+        "notes": "Slaganje bilješki…",
+        "opening": "Uvježbavanje uvodnog govora…",
+        "positions": "Zauzimanje stavova…",
+        "sides": "Biranje strane…",
+        "sleeves": "Zasukivanje rukava…"
+      },
+      "npc": {
+        "backstory": "Prolazi kroz svoju priču…",
+        "breath": "Duboko udiše…",
+        "collar": "Namješta kragnu…",
+        "firstLine": "Razmišlja šta prvo reći…",
+        "look": "Podiže pogled s posla…",
+        "mirror": "Vježba pred ogledalom…",
+        "name": "Prisjeća se vlastitog imena…",
+        "nerves": "Smiruje živce…",
+        "ready": "Sprema se da te upozna…",
+        "role": "Ulazi u ulogu…",
+        "throat": "Pročišćava grlo…",
+        "words": "Traži prave riječi…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
       "adapted-style\u003eimage-style": "zahtjev",

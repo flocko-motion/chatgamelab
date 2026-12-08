@@ -2348,6 +2348,52 @@
       "resuming": "Melanjutkan…",
       "resumingAction": "Percakapan sedang dilanjutkan"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Mengundang tokoh-tokoh lain…",
+        "clues": "Menaruh petunjuk…",
+        "corners": "Memeriksa setiap sudut…",
+        "details": "Membayangkan detailnya…",
+        "door": "Membiarkan pintu terbuka…",
+        "firstScene": "Menulis adegan pertama…",
+        "lights": "Menyalakan lampu…",
+        "next": "Memutuskan apa yang terjadi selanjutnya…",
+        "paths": "Menata jalan-jalannya…",
+        "pieces": "Menata bidak ke tempatnya…",
+        "ready": "Menyiapkan semuanya untukmu…",
+        "stage": "Menyiapkan panggung…",
+        "surprises": "Menyembunyikan beberapa kejutan…",
+        "twist": "Memikirkan kejutan alur…",
+        "whatIf": "Bertanya: “Bagaimana kalau…?”",
+        "world": "Membangun dunia…"
+      },
+      "discussion": {
+        "arguments": "Mempertajam argumen…",
+        "commonGround": "Mencari titik temu… (atau tidak)",
+        "disagree": "Sepakat untuk tidak sepakat…",
+        "facts": "Memeriksa fakta…",
+        "microphones": "Mengetes mikrofon…",
+        "notes": "Merapikan catatan…",
+        "opening": "Berlatih pidato pembuka…",
+        "positions": "Mengambil posisi…",
+        "sides": "Memilih pihak…",
+        "sleeves": "Menyingsingkan lengan baju…"
+      },
+      "npc": {
+        "backstory": "Mengingat kembali kisahnya…",
+        "breath": "Menarik napas dalam-dalam…",
+        "collar": "Merapikan kerah…",
+        "firstLine": "Memikirkan apa yang mau dikatakan dulu…",
+        "look": "Mengangkat pandangan dari pekerjaan…",
+        "mirror": "Berlatih di depan cermin…",
+        "name": "Mengingat namanya sendiri…",
+        "nerves": "Menenangkan diri…",
+        "ready": "Bersiap untuk bertemu denganmu…",
+        "role": "Mendalami peran…",
+        "throat": "Berdeham…",
+        "words": "Mencari kata yang tepat…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "gaya",
       "adapted-style\u003eimage-style": "permintaan",

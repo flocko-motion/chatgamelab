@@ -2348,6 +2348,52 @@
       "resuming": "Fortsætter…",
       "resumingAction": "Samtalen fortsætter"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Inviterer de andre figurer…",
+        "clues": "Placerer sporene…",
+        "corners": "Tjekker hvert hjørne…",
+        "details": "Forestiller sig detaljerne…",
+        "door": "Lader døren stå åben…",
+        "firstScene": "Skriver den første scene…",
+        "lights": "Tænder lyset…",
+        "next": "Beslutter, hvad der sker nu…",
+        "paths": "Lægger stierne ud…",
+        "pieces": "Flytter brikkerne på plads…",
+        "ready": "Gør alt klar til dig…",
+        "stage": "Sætter scenen op…",
+        "surprises": "Gemmer et par overraskelser…",
+        "twist": "Finder på et twist…",
+        "whatIf": "Spørger: „Hvad nu hvis…?“",
+        "world": "Bygger verdenen…"
+      },
+      "discussion": {
+        "arguments": "Skærper argumenterne…",
+        "commonGround": "Leder efter fælles fodslag… (eller ej)",
+        "disagree": "Bliver enige om at være uenige…",
+        "facts": "Tjekker fakta…",
+        "microphones": "Tester mikrofonerne…",
+        "notes": "Sorterer noterne…",
+        "opening": "Øver åbningstalen…",
+        "positions": "Indtager positioner…",
+        "sides": "Vælger side…",
+        "sleeves": "Smøger ærmerne op…"
+      },
+      "npc": {
+        "backstory": "Gennemgår sin baggrundshistorie…",
+        "breath": "Trækker vejret dybt…",
+        "collar": "Retter på kraven…",
+        "firstLine": "Tænker over, hvad der skal siges først…",
+        "look": "Kigger op fra arbejdet…",
+        "mirror": "Øver sig foran spejlet…",
+        "name": "Husker sit eget navn…",
+        "nerves": "Falder til ro…",
+        "ready": "Gør sig klar til at møde dig…",
+        "role": "Går ind i rollen…",
+        "throat": "Rømmer sig…",
+        "words": "Leder efter de rette ord…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
       "adapted-style\u003eimage-style": "anmodning",

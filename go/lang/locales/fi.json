@@ -2348,6 +2348,52 @@
       "resuming": "Jatketaan…",
       "resumingAction": "Keskustelua jatketaan"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Muita hahmoja kutsutaan paikalle…",
+        "clues": "Vihjeitä asetellaan…",
+        "corners": "Jokainen nurkka tarkistetaan…",
+        "details": "Yksityiskohtia kuvitellaan…",
+        "door": "Ovi jätetään raolleen…",
+        "firstScene": "Ensimmäistä kohtausta kirjoitetaan…",
+        "lights": "Valot sytytetään…",
+        "next": "Päätetään, mitä seuraavaksi tapahtuu…",
+        "paths": "Polkuja viitoitetaan…",
+        "pieces": "Palasia siirretään paikoilleen…",
+        "ready": "Kaikkea valmistellaan sinua varten…",
+        "stage": "Lavaa rakennetaan…",
+        "surprises": "Muutamaa yllätystä piilotetaan…",
+        "twist": "Juonenkäännettä keksitään…",
+        "whatIf": "Kysytään: ”Entä jos…?”",
+        "world": "Maailmaa luodaan…"
+      },
+      "discussion": {
+        "arguments": "Argumentteja hiotaan…",
+        "commonGround": "Yhteistä säveltä etsitään… (tai ei)",
+        "disagree": "Sovitaan, että ollaan eri mieltä…",
+        "facts": "Faktoja tarkistetaan…",
+        "microphones": "Mikrofoneja testataan…",
+        "notes": "Muistiinpanoja järjestellään…",
+        "opening": "Avauspuheenvuoroa harjoitellaan…",
+        "positions": "Asemia otetaan…",
+        "sides": "Puolia valitaan…",
+        "sleeves": "Hihoja kääritään…"
+      },
+      "npc": {
+        "backstory": "Käy läpi omaa taustaansa…",
+        "breath": "Vetää syvään henkeä…",
+        "collar": "Suoristaa kaulustaan…",
+        "firstLine": "Miettii, mitä sanoa ensin…",
+        "look": "Nostaa katseensa työstään…",
+        "mirror": "Harjoittelee peilin edessä…",
+        "name": "Muistelee omaa nimeään…",
+        "nerves": "Rauhoittelee hermojaan…",
+        "ready": "Valmistautuu tapaamaan sinut…",
+        "role": "Eläytyy rooliin…",
+        "throat": "Rykäisee…",
+        "words": "Etsii oikeita sanoja…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "tyyli",
       "adapted-style\u003eimage-style": "pyyntö",

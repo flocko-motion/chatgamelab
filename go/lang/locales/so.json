@@ -2348,6 +2348,52 @@
       "resuming": "Waa la sii wadayaa…",
       "resumingAction": "Wada-hadalka waa la sii wadayaa"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Dabeecadaha kale ayaa la casuumayaa…",
+        "clues": "Tilmaamaha ayaa la dhigayaa…",
+        "corners": "Gees kasta ayaa la hubinayaa…",
+        "details": "Faahfaahinta ayaa la qiyaasayaa…",
+        "door": "Albaabka ayaa furan laga tagayaa…",
+        "firstScene": "Muuqaalka koowaad ayaa la qorayaa…",
+        "lights": "Nalalka ayaa la shidayaa…",
+        "next": "Waxaa la go’aaminayaa waxa xiga…",
+        "paths": "Waddooyinka ayaa la samaynayaa…",
+        "pieces": "Qaybaha ayaa meeshooda la dhigayaa…",
+        "ready": "Wax walba adiga ayaa laguu diyaarinayaa…",
+        "stage": "Masraxa ayaa la dhisayaa…",
+        "surprises": "Dhowr yaab ayaa la qarinayaa…",
+        "twist": "Isbeddel lama filaan ah ayaa la fikirayaa…",
+        "whatIf": "Su’aasha: “Haddii ay sidaas tahay…?”",
+        "world": "Adduunka ayaa la abuurayaa…"
+      },
+      "discussion": {
+        "arguments": "Doodaha ayaa la af-tirayaa…",
+        "commonGround": "Meel la isugu yimaado ayaa la raadinayaa… (ama maya)",
+        "disagree": "Waxaa lagu heshiinayaa in aan la heshiin…",
+        "facts": "Xaqiiqooyinka ayaa la hubinayaa…",
+        "microphones": "Makarafoonnada ayaa la tijaabinayaa…",
+        "notes": "Qoraallada ayaa la habaynayaa…",
+        "opening": "Khudbadda furitaanka ayaa lagu tababaranayaa…",
+        "positions": "Mowqifyo ayaa la qaadanayaa…",
+        "sides": "Dhinac ayaa la dooranayaa…",
+        "sleeves": "Gacmaha ayaa la laabayaa…"
+      },
+      "npc": {
+        "backstory": "Sheekadiisa ayuu dib u eegayaa…",
+        "breath": "Neef qoto dheer ayuu qaadanayaa…",
+        "collar": "Kooladiisa ayuu hagaajinayaa…",
+        "firstLine": "Wuxuu ka fikirayaa waxa uu marka hore odhanayo…",
+        "look": "Shaqadiisa ayuu indhaha ka qaadayaa…",
+        "mirror": "Muraayadda horteeda ayuu ku tababaranayaa…",
+        "name": "Magaciisa ayuu xasuusanayaa…",
+        "nerves": "Wuu degayaa…",
+        "ready": "Wuxuu isu diyaarinayaa inuu kula kulmo…",
+        "role": "Doorka ayuu gelayaa…",
+        "throat": "Hunguriga ayuu nadiifinayaa…",
+        "words": "Erayada saxda ah ayuu raadinayaa…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "qaab",
       "adapted-style\u003eimage-style": "codsi",

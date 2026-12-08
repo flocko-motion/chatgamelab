@@ -2348,6 +2348,52 @@
       "resuming": "正在继续…",
       "resumingAction": "正在继续对话"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "正在邀请其他角色……",
+        "clues": "正在布置线索……",
+        "corners": "正在检查每个角落……",
+        "details": "正在想象细节……",
+        "door": "门正半开着……",
+        "firstScene": "正在写第一幕……",
+        "lights": "正在打开灯光……",
+        "next": "正在决定接下来发生什么……",
+        "paths": "正在铺设道路……",
+        "pieces": "正在把棋子摆到位……",
+        "ready": "正在为你准备一切……",
+        "stage": "正在搭建舞台……",
+        "surprises": "正在藏几个惊喜……",
+        "twist": "正在构思一个转折……",
+        "whatIf": "正在想：“如果……会怎样？”",
+        "world": "正在构建世界……"
+      },
+      "discussion": {
+        "arguments": "正在打磨论点……",
+        "commonGround": "正在寻找共同点……（也可能找不到）",
+        "disagree": "正在同意彼此不同意……",
+        "facts": "正在核实事实……",
+        "microphones": "正在测试麦克风……",
+        "notes": "正在整理笔记……",
+        "opening": "正在排练开场陈述……",
+        "positions": "正在表明立场……",
+        "sides": "正在选边站……",
+        "sleeves": "正在撸起袖子……"
+      },
+      "npc": {
+        "backstory": "正在回顾自己的故事……",
+        "breath": "正在深吸一口气……",
+        "collar": "正在整理衣领……",
+        "firstLine": "正在想第一句说什么……",
+        "look": "正从手头的事情中抬起头……",
+        "mirror": "正在对着镜子练习……",
+        "name": "正在回想自己的名字……",
+        "nerves": "正在平复紧张……",
+        "ready": "正准备与你见面……",
+        "role": "正在进入角色……",
+        "throat": "正在清嗓子……",
+        "words": "正在斟酌字句……"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "风格",
       "adapted-style\u003eimage-style": "请求",

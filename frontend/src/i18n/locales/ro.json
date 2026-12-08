@@ -2348,6 +2348,52 @@
       "resuming": "Se reia…",
       "resumingAction": "Conversația se reia"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Sunt invitate celelalte personaje…",
+        "clues": "Se împrăștie indiciile…",
+        "corners": "Se verifică fiecare colț…",
+        "details": "Se imaginează detaliile…",
+        "door": "Ușa rămâne deschisă…",
+        "firstScene": "Se scrie prima scenă…",
+        "lights": "Se aprind luminile…",
+        "next": "Se decide ce urmează…",
+        "paths": "Se trasează drumurile…",
+        "pieces": "Se așază piesele la locul lor…",
+        "ready": "Se pregătește totul pentru tine…",
+        "stage": "Se montează scena…",
+        "surprises": "Se ascund câteva surprize…",
+        "twist": "Se pregătește o întorsătură…",
+        "whatIf": "Ne întrebăm: „Ce-ar fi dacă…?”",
+        "world": "Se construiește lumea…"
+      },
+      "discussion": {
+        "arguments": "Se ascut argumentele…",
+        "commonGround": "Se caută un teren comun… (sau nu)",
+        "disagree": "Se convine asupra dezacordului…",
+        "facts": "Se verifică faptele…",
+        "microphones": "Se testează microfoanele…",
+        "notes": "Se ordonează notițele…",
+        "opening": "Se repetă discursul de deschidere…",
+        "positions": "Se iau poziții…",
+        "sides": "Se aleg taberele…",
+        "sleeves": "Se suflecă mânecile…"
+      },
+      "npc": {
+        "backstory": "Își trece în revistă povestea…",
+        "breath": "Trage aer adânc în piept…",
+        "collar": "Își aranjează gulerul…",
+        "firstLine": "Se gândește ce să spună mai întâi…",
+        "look": "Își ridică privirea de la lucru…",
+        "mirror": "Repetă în fața oglinzii…",
+        "name": "Își amintește cine este…",
+        "nerves": "Își liniștește emoțiile…",
+        "ready": "Se pregătește să te cunoască…",
+        "role": "Intră în rol…",
+        "throat": "Își drege glasul…",
+        "words": "Caută cuvintele potrivite…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
       "adapted-style\u003eimage-style": "cerere",

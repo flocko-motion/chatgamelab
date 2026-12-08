@@ -2348,6 +2348,52 @@
       "resuming": "Pokračuje se…",
       "resumingAction": "V rozhovoru se pokračuje"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Zvou se ostatní postavy…",
+        "clues": "Rozmisťují se stopy…",
+        "corners": "Kontroluje se každý kout…",
+        "details": "Domýšlejí se detaily…",
+        "door": "Dveře zůstávají pootevřené…",
+        "firstScene": "Píše se první scéna…",
+        "lights": "Rozsvěcují se světla…",
+        "next": "Rozhoduje se, co bude dál…",
+        "paths": "Vytyčují se cesty…",
+        "pieces": "Figurky se staví na místo…",
+        "ready": "Všechno se pro tebe chystá…",
+        "stage": "Staví se jeviště…",
+        "surprises": "Schovává se pár překvapení…",
+        "twist": "Vymýšlí se zvrat…",
+        "whatIf": "Ptáme se: „Co kdyby…?“",
+        "world": "Vzniká svět…"
+      },
+      "discussion": {
+        "arguments": "Brousí se argumenty…",
+        "commonGround": "Hledá se společná řeč… (nebo ne)",
+        "disagree": "Shoda na tom, že se neshodneme…",
+        "facts": "Ověřují se fakta…",
+        "microphones": "Zkoušejí se mikrofony…",
+        "notes": "Třídí se poznámky…",
+        "opening": "Zkouší se úvodní řeč…",
+        "positions": "Zaujímají se pozice…",
+        "sides": "Volí se strany…",
+        "sleeves": "Vyhrnují se rukávy…"
+      },
+      "npc": {
+        "backstory": "Prochází si svůj příběh…",
+        "breath": "Zhluboka se nadechuje…",
+        "collar": "Upravuje si límec…",
+        "firstLine": "Přemýšlí, co říct nejdřív…",
+        "look": "Zvedá oči od práce…",
+        "mirror": "Zkouší to před zrcadlem…",
+        "name": "Vzpomíná si na vlastní jméno…",
+        "nerves": "Uklidňuje nervy…",
+        "ready": "Chystá se na setkání s tebou…",
+        "role": "Vžívá se do role…",
+        "throat": "Odkašlává si…",
+        "words": "Hledá ta správná slova…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",
       "adapted-style\u003eimage-style": "požadavek",

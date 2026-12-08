@@ -2348,6 +2348,52 @@
       "resuming": "Hervatten…",
       "resumingAction": "Gesprek wordt hervat"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "De andere personages worden uitgenodigd…",
+        "clues": "De aanwijzingen worden neergelegd…",
+        "corners": "Elke hoek wordt nagekeken…",
+        "details": "De details worden ingekleurd…",
+        "door": "De deur blijft op een kier…",
+        "firstScene": "De eerste scène wordt geschreven…",
+        "lights": "De lichten gaan aan…",
+        "next": "Bedenken wat er hierna gebeurt…",
+        "paths": "De paden worden uitgezet…",
+        "pieces": "Alles wordt op zijn plek gezet…",
+        "ready": "Alles wordt voor je klaargezet…",
+        "stage": "Het decor wordt opgebouwd…",
+        "surprises": "Een paar verrassingen worden verstopt…",
+        "twist": "Een plotwending bedenken…",
+        "whatIf": "Vragen: ‘Wat als…?’",
+        "world": "De wereld wordt gebouwd…"
+      },
+      "discussion": {
+        "arguments": "Argumenten aanscherpen…",
+        "commonGround": "Gemeenschappelijke grond zoeken… (of niet)",
+        "disagree": "Het erover eens worden het oneens te zijn…",
+        "facts": "Feiten checken…",
+        "microphones": "Microfoons testen…",
+        "notes": "Aantekeningen ordenen…",
+        "opening": "De openingsspeech oefenen…",
+        "positions": "Standpunten innemen…",
+        "sides": "Partij kiezen…",
+        "sleeves": "De mouwen opstropen…"
+      },
+      "npc": {
+        "backstory": "Loopt het eigen verhaal nog eens door…",
+        "breath": "Haalt diep adem…",
+        "collar": "Trekt de kraag recht…",
+        "firstLine": "Bedenkt wat eerst te zeggen…",
+        "look": "Kijkt op van het werk…",
+        "mirror": "Oefent voor de spiegel…",
+        "name": "Herinnert zich wie die is…",
+        "nerves": "Kalmeert de zenuwen…",
+        "ready": "Maakt zich klaar om je te ontmoeten…",
+        "role": "Kruipt in de rol…",
+        "throat": "Schraapt de keel…",
+        "words": "Zoekt de juiste woorden…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stijl",
       "adapted-style\u003eimage-style": "verzoek",

@@ -2348,6 +2348,52 @@
       "resuming": "Devam ediliyor…",
       "resumingAction": "Konuşmaya devam ediliyor"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Diğer karakterler davet ediliyor…",
+        "clues": "İpuçları yerleştiriliyor…",
+        "corners": "Her köşe kontrol ediliyor…",
+        "details": "Ayrıntılar hayal ediliyor…",
+        "door": "Kapı aralık bırakılıyor…",
+        "firstScene": "İlk sahne yazılıyor…",
+        "lights": "Işıklar yakılıyor…",
+        "next": "Sırada ne olacağına karar veriliyor…",
+        "paths": "Yollar çiziliyor…",
+        "pieces": "Taşlar yerine konuyor…",
+        "ready": "Her şey senin için hazırlanıyor…",
+        "stage": "Sahne kuruluyor…",
+        "surprises": "Birkaç sürpriz saklanıyor…",
+        "twist": "Bir sürpriz gelişme düşünülüyor…",
+        "whatIf": "Soruluyor: “Ya şöyle olursa…?”",
+        "world": "Dünya inşa ediliyor…"
+      },
+      "discussion": {
+        "arguments": "Argümanlar bileniyor…",
+        "commonGround": "Ortak nokta aranıyor… (ya da değil)",
+        "disagree": "Anlaşamamakta anlaşılıyor…",
+        "facts": "Gerçekler kontrol ediliyor…",
+        "microphones": "Mikrofonlar test ediliyor…",
+        "notes": "Notlar düzenleniyor…",
+        "opening": "Açılış konuşması prova ediliyor…",
+        "positions": "Pozisyonlar alınıyor…",
+        "sides": "Taraf seçiliyor…",
+        "sleeves": "Kollar sıvanıyor…"
+      },
+      "npc": {
+        "backstory": "Kendi hikâyesini gözden geçiriyor…",
+        "breath": "Derin bir nefes alıyor…",
+        "collar": "Yakasını düzeltiyor…",
+        "firstLine": "İlk ne diyeceğini düşünüyor…",
+        "look": "İşinden başını kaldırıyor…",
+        "mirror": "Ayna karşısında prova yapıyor…",
+        "name": "Kendi adını hatırlıyor…",
+        "nerves": "Heyecanını yatıştırıyor…",
+        "ready": "Seninle tanışmaya hazırlanıyor…",
+        "role": "Rolüne giriyor…",
+        "throat": "Boğazını temizliyor…",
+        "words": "Doğru kelimeleri arıyor…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
       "adapted-style\u003eimage-style": "istek",

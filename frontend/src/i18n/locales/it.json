@@ -2348,6 +2348,52 @@
       "resuming": "Ripresa…",
       "resumingAction": "La conversazione riprende"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Invitiamo gli altri personaggi…",
+        "clues": "Sistemiamo gli indizi…",
+        "corners": "Controlliamo ogni angolo…",
+        "details": "Immaginiamo i dettagli…",
+        "door": "Lasciamo la porta aperta…",
+        "firstScene": "Scrittura della prima scena…",
+        "lights": "Accendiamo le luci…",
+        "next": "Decidiamo cosa succede dopo…",
+        "paths": "Tracciamento dei sentieri…",
+        "pieces": "Mettiamo i pezzi al loro posto…",
+        "ready": "Prepariamo tutto per te…",
+        "stage": "Allestimento del palco…",
+        "surprises": "Nascondiamo qualche sorpresa…",
+        "twist": "Pensiamo a un colpo di scena…",
+        "whatIf": "Ci chiediamo: «E se…?»",
+        "world": "Costruzione del mondo…"
+      },
+      "discussion": {
+        "arguments": "Si affilano gli argomenti…",
+        "commonGround": "Si cerca un punto d’incontro… (o forse no)",
+        "disagree": "Ci si accorda sul non essere d’accordo…",
+        "facts": "Si verificano i fatti…",
+        "microphones": "Prova microfoni…",
+        "notes": "Si riordinano gli appunti…",
+        "opening": "Si prova il discorso d’apertura…",
+        "positions": "Si prendono posizioni…",
+        "sides": "Si scelgono le parti…",
+        "sleeves": "Ci si rimbocca le maniche…"
+      },
+      "npc": {
+        "backstory": "Ripassa la propria storia…",
+        "breath": "Fa un respiro profondo…",
+        "collar": "Si sistema il colletto…",
+        "firstLine": "Pensa a cosa dire per primo…",
+        "look": "Alza lo sguardo dal lavoro…",
+        "mirror": "Si esercita davanti allo specchio…",
+        "name": "Ricorda chi è…",
+        "nerves": "Calma i nervi…",
+        "ready": "Si prepara a incontrarti…",
+        "role": "Entra nel personaggio…",
+        "throat": "Si schiarisce la voce…",
+        "words": "Cerca le parole giuste…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stile",
       "adapted-style\u003eimage-style": "richiesta",

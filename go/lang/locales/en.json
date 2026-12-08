@@ -2090,6 +2090,52 @@
       "settingScene": "Setting the scene…",
       "wakingCharacter": "Waking the character…"
     },
+    "waiting": {
+      "adventure": {
+        "stage": "Setting the stage…",
+        "world": "Building the world…",
+        "firstScene": "Writing the first scene…",
+        "paths": "Laying out the paths…",
+        "surprises": "Hiding a few surprises…",
+        "clues": "Placing the clues…",
+        "next": "Deciding what happens next…",
+        "characters": "Inviting the other characters…",
+        "corners": "Checking every corner…",
+        "lights": "Turning on the lights…",
+        "twist": "Thinking up a twist…",
+        "pieces": "Moving the pieces into place…",
+        "ready": "Getting everything ready for you…",
+        "whatIf": "Asking “what if…?”",
+        "door": "Leaving the door open…",
+        "details": "Imagining the details…"
+      },
+      "npc": {
+        "role": "Getting into character…",
+        "throat": "Clearing their throat…",
+        "words": "Finding the right words…",
+        "name": "Remembering who they are…",
+        "collar": "Straightening their collar…",
+        "breath": "Taking a deep breath…",
+        "firstLine": "Thinking about what to say first…",
+        "look": "Looking up from their work…",
+        "mirror": "Practising in the mirror…",
+        "nerves": "Calming their nerves…",
+        "backstory": "Going over the backstory…",
+        "ready": "Getting ready to meet you…"
+      },
+      "discussion": {
+        "positions": "Taking positions…",
+        "arguments": "Sharpening arguments…",
+        "sides": "Picking sides…",
+        "notes": "Shuffling notes…",
+        "sleeves": "Rolling up their sleeves…",
+        "microphones": "Testing the microphones…",
+        "disagree": "Agreeing to disagree…",
+        "commonGround": "Finding common ground… (or not)",
+        "facts": "Checking the facts…",
+        "opening": "Rehearsing the opening statement…"
+      }
+    },
     "talk": {
       "hold": "Hold to talk",
       "recording": "Listening… release to send",
