@@ -55,6 +55,10 @@ type LiveSession struct {
 	// carries, such as a speaker named by seat, or drops it (false). Nil
 	// passes every fragment as it is. Set before Start.
 	Hear func(ports.Fragment) (ports.Fragment, bool)
+	// Sounds writes the sounds the character's text names in brackets, such
+	// as [laugh], in the game's language before the player reads them; nil
+	// shows them as the provider names them. Set before Start.
+	Sounds *SoundTags
 
 	audio ports.AudioBroadcast
 	text  ports.TextBroadcast
@@ -101,6 +105,19 @@ type LiveSession struct {
 
 	// journal is where the conversation's life is noted, for whoever debugs it.
 	journal *ports.Journal
+
+	// shown carries the character's text to the player, in order, while
+	// Sounds writes its sounds; nil without Sounds, which sends at once.
+	// showMu guards the send against the close, shownDone closes once all
+	// of it is sent, and held is a sound begun in one piece and ended in the
+	// next, which only the sender reads.
+	shown     chan string
+	showMu    sync.Mutex
+	showOver  bool
+	shownDone chan struct{}
+	held      string
+	// soundsSpent is what writing the sounds cost so far, per model; guarded by mu.
+	soundsSpent map[string]adapters.Usage
 
 	// drops counts conversations dropped in a row with nothing said; guarded by mu.
 	drops int
@@ -341,6 +358,11 @@ func (b *LiveSession) Connect(ctx context.Context, sdp string) (string, error) {
 
 func (b *LiveSession) Start(ctx context.Context) {
 	b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})
+	if b.Sounds != nil {
+		b.shown = make(chan string, 256)
+		b.shownDone = make(chan struct{})
+		go b.showSounds(ctx)
+	}
 	go b.holdOpening(ctx)
 	go b.holdVoice(ctx)
 	go b.holdStyle(ctx)
@@ -869,7 +891,7 @@ func (b *LiveSession) handle(e adapters.LiveEvent) {
 		b.drops = 0
 		b.mu.Unlock()
 		b.speak(true)
-		b.text.Send(e.Text)
+		b.show(e.Text)
 		b.reschedule(e.Text)
 
 	case adapters.EventAudio:
@@ -956,15 +978,87 @@ func (b *LiveSession) endUtterance() {
 	b.pending = ""
 	b.mu.Unlock()
 
-	b.text.Send("")
+	b.show("")
 	b.speak(false)
 }
 
 // notice is an engine message, an utterance of its own, so the history keeps it.
 func (b *LiveSession) notice(text string) {
 	b.endUtterance()
-	b.text.Send(text)
-	b.text.Send("")
+	b.show(text)
+	b.show("")
+}
+
+// show sends the character's text on to the player, the end of an utterance
+// as an empty one; with Sounds, through shown, so it keeps its order while a
+// sound is written.
+func (b *LiveSession) show(text string) {
+	if b.shown == nil {
+		b.text.Send(text)
+		return
+	}
+	b.showMu.Lock()
+	defer b.showMu.Unlock()
+	if !b.showOver {
+		select {
+		case b.shown <- text:
+		case <-b.shownDone:
+		}
+	}
+}
+
+// showSounds sends what shown carries, its sounds written in the game's
+// language. A sound split across two pieces waits for its end; an utterance's
+// end sends whatever waited as it is.
+func (b *LiveSession) showSounds(ctx context.Context) {
+	defer close(b.shownDone)
+	for {
+		var text string
+		select {
+		case <-ctx.Done():
+			return
+		case next, open := <-b.shown:
+			if !open {
+				if b.held != "" {
+					b.text.Send(b.held)
+				}
+				return
+			}
+			text = next
+		}
+		if text == "" {
+			if b.held != "" {
+				b.text.Send(b.held)
+				b.held = ""
+			}
+			b.text.Send("")
+			continue
+		}
+		out, held := b.Sounds.Pass(ctx, b.held+text, b.chargeSounds)
+		b.held = held
+		if out != "" {
+			b.text.Send(out)
+		}
+	}
+}
+
+// chargeSounds bills a call that wrote a sound, as a running total per model.
+func (b *LiveSession) chargeSounds(used adapters.Usage) {
+	b.mu.Lock()
+	if b.soundsSpent == nil {
+		b.soundsSpent = map[string]adapters.Usage{}
+	}
+	total := b.soundsSpent[used.Model]
+	total.Add(used)
+	b.soundsSpent[used.Model] = total
+	b.mu.Unlock()
+	b.usage.Send(ports.Usage{
+		Node:              b.name,
+		Model:             total.Model,
+		InputTokens:       total.InputTokens,
+		CachedInputTokens: total.CachedInputTokens,
+		OutputTokens:      total.OutputTokens,
+	})
 }
 
 // flush closes an utterance left open when the conversation stops.
@@ -1037,6 +1131,14 @@ func (b *LiveSession) converse(on bool) {
 func (b *LiveSession) closeAll() {
 	b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})
 	b.audio.Close()
+	if b.shown != nil {
+		// What is on its way reaches the player before the text ends.
+		b.showMu.Lock()
+		b.showOver = true
+		close(b.shown)
+		b.showMu.Unlock()
+		<-b.shownDone
+	}
 	b.text.Close()
 	b.heard.Close()
 	b.state.Close()
