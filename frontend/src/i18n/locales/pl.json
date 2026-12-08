@@ -2348,6 +2348,52 @@
       "resuming": "Wznawianie…",
       "resumingAction": "Rozmowa jest wznawiana"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Zapraszanie pozostałych postaci…",
+        "clues": "Rozmieszczanie wskazówek…",
+        "corners": "Sprawdzanie każdego zakamarka…",
+        "details": "Wyobrażanie sobie szczegółów…",
+        "door": "Zostawianie uchylonych drzwi…",
+        "firstScene": "Pisanie pierwszej sceny…",
+        "lights": "Zapalanie świateł…",
+        "next": "Decydowanie, co będzie dalej…",
+        "paths": "Wytyczanie ścieżek…",
+        "pieces": "Ustawianie pionków na miejscach…",
+        "ready": "Przygotowywanie wszystkiego dla ciebie…",
+        "stage": "Przygotowywanie sceny…",
+        "surprises": "Ukrywanie kilku niespodzianek…",
+        "twist": "Wymyślanie zwrotu akcji…",
+        "whatIf": "Pytanie: „A co, jeśli…?”",
+        "world": "Budowanie świata…"
+      },
+      "discussion": {
+        "arguments": "Ostrzenie argumentów…",
+        "commonGround": "Szukanie wspólnego gruntu… (albo i nie)",
+        "disagree": "Zgoda co do niezgody…",
+        "facts": "Sprawdzanie faktów…",
+        "microphones": "Testowanie mikrofonów…",
+        "notes": "Porządkowanie notatek…",
+        "opening": "Próba przemówienia otwierającego…",
+        "positions": "Zajmowanie stanowisk…",
+        "sides": "Wybieranie stron…",
+        "sleeves": "Zakasywanie rękawów…"
+      },
+      "npc": {
+        "backstory": "Przypomina sobie swoją historię…",
+        "breath": "Bierze głęboki oddech…",
+        "collar": "Poprawia kołnierzyk…",
+        "firstLine": "Zastanawia się, co powiedzieć na początek…",
+        "look": "Odrywa wzrok od pracy…",
+        "mirror": "Ćwiczy przed lustrem…",
+        "name": "Przypomina sobie własne imię…",
+        "nerves": "Uspokaja nerwy…",
+        "ready": "Szykuje się na spotkanie z tobą…",
+        "role": "Wchodzi w rolę…",
+        "throat": "Odchrząkuje…",
+        "words": "Szuka właściwych słów…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",
       "adapted-style\u003eimage-style": "żądanie",

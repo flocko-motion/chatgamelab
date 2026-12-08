@@ -2348,6 +2348,52 @@
       "resuming": "Nadaljevanje …",
       "resumingAction": "Pogovor se nadaljuje"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Vabljenje drugih likov…",
+        "clues": "Razporejanje namigov…",
+        "corners": "Preverjanje vsakega kotička…",
+        "details": "Domišljanje podrobnosti…",
+        "door": "Puščanje odprtih vrat…",
+        "firstScene": "Pisanje prvega prizora…",
+        "lights": "Prižiganje luči…",
+        "next": "Odločanje, kaj bo sledilo…",
+        "paths": "Zarisovanje poti…",
+        "pieces": "Postavljanje figur na svoja mesta…",
+        "ready": "Pripravljanje vsega zate…",
+        "stage": "Postavljanje odra…",
+        "surprises": "Skrivanje nekaj presenečenj…",
+        "twist": "Izmišljanje preobrata…",
+        "whatIf": "Vprašanje: »Kaj pa, če …?«",
+        "world": "Gradnja sveta…"
+      },
+      "discussion": {
+        "arguments": "Brušenje argumentov…",
+        "commonGround": "Iskanje skupnega jezika… (ali pa tudi ne)",
+        "disagree": "Strinjanje, da se ne strinjamo…",
+        "facts": "Preverjanje dejstev…",
+        "microphones": "Preizkušanje mikrofonov…",
+        "notes": "Urejanje zapiskov…",
+        "opening": "Vaja uvodnega govora…",
+        "positions": "Zavzemanje stališč…",
+        "sides": "Izbiranje strani…",
+        "sleeves": "Zavihovanje rokavov…"
+      },
+      "npc": {
+        "backstory": "Premleva svojo zgodbo…",
+        "breath": "Globoko vdihne…",
+        "collar": "Si popravlja ovratnik…",
+        "firstLine": "Razmišlja, kaj reči najprej…",
+        "look": "Dvigne pogled od dela…",
+        "mirror": "Vadi pred ogledalom…",
+        "name": "Se spominja lastnega imena…",
+        "nerves": "Pomirja živce…",
+        "ready": "Se pripravlja na srečanje s tabo…",
+        "role": "Se vživlja v vlogo…",
+        "throat": "Si pročiščuje grlo…",
+        "words": "Išče prave besede…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "slog",
       "adapted-style\u003eimage-style": "zahteva",

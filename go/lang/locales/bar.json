@@ -2348,6 +2348,52 @@
       "resuming": "Geht weida …",
       "resumingAction": "Gspräch geht weida"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "De andan Figurn eiladn …",
+        "clues": "De Hinweis vadein …",
+        "corners": "In jedes Eck schaun …",
+        "details": "De Details ausmaln …",
+        "door": "A Tür offn lassn …",
+        "firstScene": "De erste Szene schreibn …",
+        "lights": "As Liacht ozündn …",
+        "next": "Überlegn, wos ois Nächsts passiert …",
+        "paths": "De Weg anlegn …",
+        "pieces": "Ois an sein Platz ruckn …",
+        "ready": "Ois für di herrichtn …",
+        "stage": "De Bühne aufbaun …",
+        "surprises": "A paar Überraschungen vastecka …",
+        "twist": "A Wendung ausdenga …",
+        "whatIf": "Fragn: „Wos waar, wenn …?“",
+        "world": "De Welt erschaffn …"
+      },
+      "discussion": {
+        "arguments": "Argumente schärfa …",
+        "commonGround": "Gemeinsamkeitn suacha … (oda aa ned)",
+        "disagree": "Se drauf einign, dass ma se ned einig san …",
+        "facts": "Fakten prüfa …",
+        "microphones": "Mikrofone testn …",
+        "notes": "Notizn sortiern …",
+        "opening": "De Eröffnungsred probn …",
+        "positions": "Position beziahn …",
+        "sides": "A Seitn wähln …",
+        "sleeves": "D’ Ärmel aufkrempln …"
+      },
+      "npc": {
+        "backstory": "Geht de eigne Gschicht durch …",
+        "breath": "Schnauft amoi tiaf durch …",
+        "collar": "Ruckt an Kragn zrecht …",
+        "firstLine": "Überlegt se an erstn Satz …",
+        "look": "Schaut von da Arbat auf …",
+        "mirror": "Übt vorm Spiagl …",
+        "name": "Erinnert se an an eigna Nam …",
+        "nerves": "Beruhigt d’ Nervn …",
+        "ready": "Macht se bereit für di …",
+        "role": "Schlupft in d’ Roin …",
+        "throat": "Raispat se …",
+        "words": "Suacht de richtign Wörter …"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "Stil",
       "adapted-style\u003eimage-style": "Anfrage",

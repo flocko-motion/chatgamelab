@@ -15,6 +15,7 @@ import {
 } from "../state.js";
 import { blockLabel, text, type TextKey } from "../texts.js";
 import { Flowchart } from "./flowchart.js";
+import { WaitingLines, waitingSet } from "./waiting.js";
 import { applyTheme } from "./theme/apply.js";
 import { mergeTheme, statusEmoji } from "./theme/resolve.js";
 import type { BackgroundAnimation, GameTheme, TextEffect, TextEffectScope } from "./theme/types.js";
@@ -138,6 +139,12 @@ export class View {
   /** The player's choice to be heard only while holding a button, in a live conversation. */
   #pushToTalk = false;
   #flowchart: Flowchart;
+  /** The lines passing while the game gets ready. */
+  #waitingLines = new WaitingLines(() => {
+    if (this.#last) this.render(this.#last);
+  });
+  /** Whether this render asked for a waiting line, so they keep passing. */
+  #waitingAsked = false;
 
   constructor(
     private readonly elements: ViewElements,
@@ -189,11 +196,18 @@ export class View {
     this.#last = state;
 
     // A blocking reason replaces the controls inside the bar, which stays put for the layout.
+    this.#waitingAsked = false;
     const blocked = this.#unavailable(state);
+    if (!this.#waitingAsked) this.#waitingLines.stop();
     show(this.elements.notice, blocked !== null);
     if (blocked !== null) {
+      const changed = this.elements.noticeText.textContent !== blocked.text;
       this.elements.noticeText.textContent = blocked.text;
       this.elements.notice.classList.toggle("waiting", blocked.waiting);
+      // A line that passes fades in, so the change reads as calm, not as a flicker.
+      if (changed && this.#waitingAsked && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        this.elements.noticeText.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out" });
+      }
     }
 
     const audio = audioState(state);
@@ -542,10 +556,20 @@ export class View {
     // Over: no controls at all; the feed's last line says why.
     if (state.over) return stopped(text("status.over"));
     if (state.choosing) return stopped(text("status.choose"));
-    if (!state.started) return waiting(text("status.settingScene"));
+    if (!state.started) return waiting(this.#waitingLine(state) ?? text("status.settingScene"));
     // A live genre waits for the player's audio connection; once its control exists, that speaks.
-    if (voiceMode(state) === "full-duplex" && audio === null) return waiting(text("status.wakingCharacter"));
+    if (voiceMode(state) === "full-duplex" && audio === null) {
+      return waiting(this.#waitingLine(state) ?? text("status.wakingCharacter"));
+    }
     return null;
+  }
+
+  /** A line from the genre's set, passing while the game gets ready; none for a genre without one. */
+  #waitingLine(state: PlaybackEngineState): string | null {
+    const set = waitingSet(state.topology?.name);
+    if (!set) return null;
+    this.#waitingAsked = true;
+    return this.#waitingLines.current(set);
   }
 
   #illustrate(card: HTMLElement, src: string): void {

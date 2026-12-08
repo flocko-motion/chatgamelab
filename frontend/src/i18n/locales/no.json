@@ -2348,6 +2348,52 @@
       "resuming": "Fortsetter…",
       "resumingAction": "Samtalen fortsetter"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Inviterer de andre figurene…",
+        "clues": "Plasserer sporene…",
+        "corners": "Sjekker hvert hjørne…",
+        "details": "Ser for seg detaljene…",
+        "door": "Lar døren stå åpen…",
+        "firstScene": "Skriver den første scenen…",
+        "lights": "Skrur på lyset…",
+        "next": "Bestemmer hva som skjer videre…",
+        "paths": "Legger ut stiene…",
+        "pieces": "Flytter brikkene på plass…",
+        "ready": "Gjør alt klart for deg…",
+        "stage": "Rigger scenen…",
+        "surprises": "Gjemmer noen overraskelser…",
+        "twist": "Finner på en vri…",
+        "whatIf": "Spør: «Hva om…?»",
+        "world": "Bygger verdenen…"
+      },
+      "discussion": {
+        "arguments": "Skjerper argumentene…",
+        "commonGround": "Leter etter felles grunn… (eller ikke)",
+        "disagree": "Blir enige om å være uenige…",
+        "facts": "Sjekker fakta…",
+        "microphones": "Tester mikrofonene…",
+        "notes": "Sorterer notatene…",
+        "opening": "Øver på åpningstalen…",
+        "positions": "Inntar posisjoner…",
+        "sides": "Velger side…",
+        "sleeves": "Bretter opp ermene…"
+      },
+      "npc": {
+        "backstory": "Går gjennom bakgrunnshistorien…",
+        "breath": "Puster dypt inn…",
+        "collar": "Retter på kragen…",
+        "firstLine": "Tenker på hva som skal sies først…",
+        "look": "Ser opp fra arbeidet…",
+        "mirror": "Øver foran speilet…",
+        "name": "Husker sitt eget navn…",
+        "nerves": "Roer nervene…",
+        "ready": "Gjør seg klar til å møte deg…",
+        "role": "Går inn i rollen…",
+        "throat": "Kremter…",
+        "words": "Leter etter de riktige ordene…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
       "adapted-style\u003eimage-style": "forespørsel",

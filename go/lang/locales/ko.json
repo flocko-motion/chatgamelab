@@ -2348,6 +2348,52 @@
       "resuming": "다시 시작 중…",
       "resumingAction": "대화를 다시 시작하는 중"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "다른 등장인물을 부르는 중…",
+        "clues": "단서를 놓는 중…",
+        "corners": "구석구석 살펴보는 중…",
+        "details": "세부를 상상하는 중…",
+        "door": "문을 열어 두는 중…",
+        "firstScene": "첫 장면을 쓰는 중…",
+        "lights": "불을 켜는 중…",
+        "next": "다음에 무슨 일이 일어날지 정하는 중…",
+        "paths": "길을 내는 중…",
+        "pieces": "말들을 제자리에 놓는 중…",
+        "ready": "모든 걸 준비하는 중…",
+        "stage": "무대를 꾸미는 중…",
+        "surprises": "깜짝 선물을 숨기는 중…",
+        "twist": "반전을 궁리하는 중…",
+        "whatIf": "“만약에…?” 하고 묻는 중",
+        "world": "세계를 만드는 중…"
+      },
+      "discussion": {
+        "arguments": "논거를 다듬는 중…",
+        "commonGround": "공통점을 찾는 중… (아닐 수도 있고)",
+        "disagree": "서로 다르다는 데 합의하는 중…",
+        "facts": "사실을 확인하는 중…",
+        "microphones": "마이크를 점검하는 중…",
+        "notes": "메모를 정리하는 중…",
+        "opening": "개회 발언을 연습하는 중…",
+        "positions": "입장을 정하는 중…",
+        "sides": "편을 고르는 중…",
+        "sleeves": "소매를 걷어붙이는 중…"
+      },
+      "npc": {
+        "backstory": "자기 이야기를 되짚는 중…",
+        "breath": "숨을 깊이 들이쉬는 중…",
+        "collar": "옷깃을 여미는 중…",
+        "firstLine": "첫마디를 고민하는 중…",
+        "look": "하던 일에서 고개를 드는 중…",
+        "mirror": "거울 앞에서 연습하는 중…",
+        "name": "자기 이름을 떠올리는 중…",
+        "nerves": "긴장을 푸는 중…",
+        "ready": "당신을 만날 준비를 하는 중…",
+        "role": "역할에 몰입하는 중…",
+        "throat": "목을 가다듬는 중…",
+        "words": "알맞은 말을 고르는 중…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "스타일",
       "adapted-style\u003eimage-style": "요청",

@@ -2348,6 +2348,52 @@
       "resuming": "Retomando…",
       "resumingAction": "Retomando a conversa"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Convidando as outras personagens…",
+        "clues": "Espalhando as pistas…",
+        "corners": "Verificando cada canto…",
+        "details": "Imaginando os detalhes…",
+        "door": "Deixando a porta aberta…",
+        "firstScene": "Escrevendo a primeira cena…",
+        "lights": "Acendendo as luzes…",
+        "next": "Decidindo o que acontece depois…",
+        "paths": "Traçando os caminhos…",
+        "pieces": "Colocando as peças no lugar…",
+        "ready": "Preparando tudo para você…",
+        "stage": "Montando o palco…",
+        "surprises": "Escondendo algumas surpresas…",
+        "twist": "Pensando numa reviravolta…",
+        "whatIf": "Perguntando: “E se…?”",
+        "world": "Construindo o mundo…"
+      },
+      "discussion": {
+        "arguments": "Afiando os argumentos…",
+        "commonGround": "Buscando pontos em comum… (ou não)",
+        "disagree": "Concordando em discordar…",
+        "facts": "Checando os fatos…",
+        "microphones": "Testando os microfones…",
+        "notes": "Organizando as anotações…",
+        "opening": "Ensaiando o discurso de abertura…",
+        "positions": "Tomando posições…",
+        "sides": "Escolhendo lados…",
+        "sleeves": "Arregaçando as mangas…"
+      },
+      "npc": {
+        "backstory": "Repassando a própria história…",
+        "breath": "Respirando fundo…",
+        "collar": "Ajeitando a gola…",
+        "firstLine": "Pensando no que dizer primeiro…",
+        "look": "Tirando os olhos do trabalho…",
+        "mirror": "Ensaiando diante do espelho…",
+        "name": "Lembrando quem é…",
+        "nerves": "Acalmando os nervos…",
+        "ready": "Preparando-se para conhecer você…",
+        "role": "Entrando na personagem…",
+        "throat": "Limpando a garganta…",
+        "words": "Procurando as palavras certas…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",
       "adapted-style\u003eimage-style": "solicitação",

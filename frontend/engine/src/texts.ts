@@ -8,12 +8,16 @@
 import { playbackEngine as english } from "../../src/i18n/locales/en.json";
 
 type Texts = typeof english;
-type Group = keyof Texts;
+/** The groups of single texts; `waiting` holds sets of lines, read by `waitingLine`. */
+type Group = Exclude<keyof Texts, "waiting">;
+type Language = Partial<Record<Group, Partial<Record<string, string>>>> & {
+  waiting?: Partial<Record<WaitingSet, Partial<Record<string, string>>>>;
+};
 
 /** A text by its place in the language file, such as "problems.keyRejected". */
 export type TextKey = { [G in Group]: `${G}.${keyof Texts[G] & string}` }[Group];
 
-let current: Partial<Record<Group, Partial<Record<string, string>>>> = english;
+let current: Language = english;
 
 /** The text for a key in the current language. */
 export function text(key: TextKey): string {
@@ -65,6 +69,20 @@ export function wireLabel(from: string, to: string, kind: string, port?: string)
     if (found) return found;
   }
   return kind;
+}
+
+/** A set of lines said while a game gets ready, one per kind of wait. */
+export type WaitingSet = keyof Texts["waiting"];
+
+/** The names of a set's lines, as English has them. */
+export function waitingKeys(set: WaitingSet): string[] {
+  return Object.keys(english.waiting[set]);
+}
+
+/** One line of a set, in the current language. */
+export function waitingLine(set: WaitingSet, key: string): string {
+  const own = current.waiting?.[set];
+  return own?.[key] ?? (english.waiting[set] as Record<string, string>)[key] ?? key;
 }
 
 /**

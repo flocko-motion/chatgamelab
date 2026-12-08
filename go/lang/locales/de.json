@@ -2090,6 +2090,52 @@
       "settingScene": "Die Szene entsteht…",
       "wakingCharacter": "Die Figur erwacht…"
     },
+    "waiting": {
+      "adventure": {
+        "stage": "Bühne aufbauen…",
+        "world": "Welt erschaffen…",
+        "firstScene": "Erste Szene schreiben…",
+        "paths": "Wege anlegen…",
+        "surprises": "Ein paar Überraschungen verstecken…",
+        "clues": "Hinweise verteilen…",
+        "next": "Überlegen, was als Nächstes passiert…",
+        "characters": "Die anderen Figuren einladen…",
+        "corners": "In jede Ecke schauen…",
+        "lights": "Licht anknipsen…",
+        "twist": "Eine Wendung ausdenken…",
+        "pieces": "Alles an seinen Platz rücken…",
+        "ready": "Alles für dich vorbereiten…",
+        "whatIf": "Fragen: „Was wäre, wenn …?“",
+        "door": "Eine Tür offen lassen…",
+        "details": "Details ausmalen…"
+      },
+      "npc": {
+        "role": "Schlüpft in die Rolle…",
+        "throat": "Räuspert sich…",
+        "words": "Sucht die richtigen Worte…",
+        "name": "Erinnert sich an den eigenen Namen…",
+        "collar": "Rückt den Kragen zurecht…",
+        "breath": "Atmet tief durch…",
+        "firstLine": "Überlegt sich den ersten Satz…",
+        "look": "Blickt von der Arbeit auf…",
+        "mirror": "Übt vor dem Spiegel…",
+        "nerves": "Beruhigt die Nerven…",
+        "backstory": "Geht die eigene Geschichte durch…",
+        "ready": "Macht sich bereit für dich…"
+      },
+      "discussion": {
+        "positions": "Positionen beziehen…",
+        "arguments": "Argumente schärfen…",
+        "sides": "Seiten wählen…",
+        "notes": "Notizen sortieren…",
+        "sleeves": "Ärmel hochkrempeln…",
+        "microphones": "Mikrofone testen…",
+        "disagree": "Sich darauf einigen, uneinig zu sein…",
+        "commonGround": "Gemeinsamkeiten suchen… (oder auch nicht)",
+        "facts": "Fakten prüfen…",
+        "opening": "Eröffnungsrede proben…"
+      }
+    },
     "talk": {
       "hold": "Zum Sprechen gedrückt halten",
       "recording": "Ich höre zu… zum Senden loslassen",

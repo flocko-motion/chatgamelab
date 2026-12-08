@@ -2348,6 +2348,52 @@
       "resuming": "Reanudando…",
       "resumingAction": "Reanudando la conversación"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Invitando a los demás personajes…",
+        "clues": "Colocando las pistas…",
+        "corners": "Revisando cada rincón…",
+        "details": "Imaginando los detalles…",
+        "door": "Dejando la puerta abierta…",
+        "firstScene": "Escribiendo la primera escena…",
+        "lights": "Encendiendo las luces…",
+        "next": "Decidiendo qué pasa después…",
+        "paths": "Trazando los caminos…",
+        "pieces": "Poniendo las piezas en su sitio…",
+        "ready": "Preparándolo todo para ti…",
+        "stage": "Montando el escenario…",
+        "surprises": "Escondiendo algunas sorpresas…",
+        "twist": "Pensando en un giro…",
+        "whatIf": "Preguntándose: «¿Y si…?»",
+        "world": "Construyendo el mundo…"
+      },
+      "discussion": {
+        "arguments": "Afilando argumentos…",
+        "commonGround": "Buscando puntos en común… (o no)",
+        "disagree": "Acordando no estar de acuerdo…",
+        "facts": "Comprobando los hechos…",
+        "microphones": "Probando los micrófonos…",
+        "notes": "Ordenando las notas…",
+        "opening": "Ensayando el discurso de apertura…",
+        "positions": "Tomando posiciones…",
+        "sides": "Eligiendo bando…",
+        "sleeves": "Remangándose…"
+      },
+      "npc": {
+        "backstory": "Repasando su historia…",
+        "breath": "Respirando hondo…",
+        "collar": "Arreglándose el cuello…",
+        "firstLine": "Pensando qué decir primero…",
+        "look": "Levantando la vista del trabajo…",
+        "mirror": "Ensayando frente al espejo…",
+        "name": "Recordando quién es…",
+        "nerves": "Calmando los nervios…",
+        "ready": "Preparándose para conocerte…",
+        "role": "Metiéndose en el papel…",
+        "throat": "Aclarándose la garganta…",
+        "words": "Buscando las palabras adecuadas…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",
       "adapted-style\u003eimage-style": "solicitud",

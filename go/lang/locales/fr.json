@@ -2348,6 +2348,52 @@
       "resuming": "Reprise…",
       "resumingAction": "La conversation reprend"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "On invite les autres personnages…",
+        "clues": "On place les indices…",
+        "corners": "On vérifie chaque recoin…",
+        "details": "On imagine les détails…",
+        "door": "On laisse la porte ouverte…",
+        "firstScene": "Écriture de la première scène…",
+        "lights": "On allume les lumières…",
+        "next": "On décide de la suite…",
+        "paths": "Tracé des chemins…",
+        "pieces": "On met les pièces en place…",
+        "ready": "On prépare tout pour toi…",
+        "stage": "Installation du décor…",
+        "surprises": "On cache quelques surprises…",
+        "twist": "On imagine un rebondissement…",
+        "whatIf": "On se demande : « Et si… ? »",
+        "world": "Construction du monde…"
+      },
+      "discussion": {
+        "arguments": "On affûte les arguments…",
+        "commonGround": "On cherche un terrain d’entente… (ou pas)",
+        "disagree": "On se met d’accord pour ne pas être d’accord…",
+        "facts": "Vérification des faits…",
+        "microphones": "Test des micros…",
+        "notes": "On range ses notes…",
+        "opening": "Répétition du discours d’ouverture…",
+        "positions": "Prise de position…",
+        "sides": "On choisit son camp…",
+        "sleeves": "On retrousse ses manches…"
+      },
+      "npc": {
+        "backstory": "Repasse son histoire…",
+        "breath": "Prend une grande inspiration…",
+        "collar": "Ajuste son col…",
+        "firstLine": "Réfléchit à ce qu’il faut dire en premier…",
+        "look": "Lève les yeux de son travail…",
+        "mirror": "S’entraîne devant le miroir…",
+        "name": "Se rappelle son propre nom…",
+        "nerves": "Calme sa nervosité…",
+        "ready": "Se prépare à te rencontrer…",
+        "role": "Entre dans son rôle…",
+        "throat": "S’éclaircit la voix…",
+        "words": "Cherche les bons mots…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "style",
       "adapted-style\u003eimage-style": "requête",

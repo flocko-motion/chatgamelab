@@ -2348,6 +2348,52 @@
       "resuming": "Po vazhdon…",
       "resumingAction": "Biseda po vazhdon"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Po ftohen personazhet e tjerë…",
+        "clues": "Po vendosen të dhënat…",
+        "corners": "Po kontrollohet çdo cep…",
+        "details": "Po përfytyrohen detajet…",
+        "door": "Dera po lihet e hapur…",
+        "firstScene": "Po shkruhet skena e parë…",
+        "lights": "Po ndizen dritat…",
+        "next": "Po vendoset se çfarë ndodh më pas…",
+        "paths": "Po hapen shtigjet…",
+        "pieces": "Pjesët po vihen në vend…",
+        "ready": "Gjithçka po përgatitet për ty…",
+        "stage": "Po ngrihet skena…",
+        "surprises": "Po fshihen disa surpriza…",
+        "twist": "Po sajohet një kthesë…",
+        "whatIf": "Pyetja: „Po sikur…?”",
+        "world": "Po ndërtohet bota…"
+      },
+      "discussion": {
+        "arguments": "Po mprehen argumentet…",
+        "commonGround": "Po kërkohet një gjuhë e përbashkët… (ose jo)",
+        "disagree": "Po bien dakord të mos bien dakord…",
+        "facts": "Po verifikohen faktet…",
+        "microphones": "Po testohen mikrofonat…",
+        "notes": "Po renditen shënimet…",
+        "opening": "Po provohet fjalimi hapës…",
+        "positions": "Po zihen pozicionet…",
+        "sides": "Po zgjidhen anët…",
+        "sleeves": "Po përvishen mëngët…"
+      },
+      "npc": {
+        "backstory": "Po rikujton historinë e vet…",
+        "breath": "Po merr frymë thellë…",
+        "collar": "Po rregullon jakën…",
+        "firstLine": "Po mendon çfarë të thotë së pari…",
+        "look": "Po ngre sytë nga puna…",
+        "mirror": "Po ushtrohet para pasqyrës…",
+        "name": "Po kujton emrin e vet…",
+        "nerves": "Po qetëson nervat…",
+        "ready": "Po bëhet gati të të takojë…",
+        "role": "Po hyn në rol…",
+        "throat": "Po pastron fytin…",
+        "words": "Po kërkon fjalët e duhura…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stili",
       "adapted-style\u003eimage-style": "kërkesa",

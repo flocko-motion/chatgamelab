@@ -2348,6 +2348,52 @@
       "resuming": "Fortsätter…",
       "resumingAction": "Samtalet fortsätter"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Bjuder in de andra karaktärerna…",
+        "clues": "Placerar ledtrådarna…",
+        "corners": "Kollar varje hörn…",
+        "details": "Föreställer sig detaljerna…",
+        "door": "Lämnar dörren öppen…",
+        "firstScene": "Skriver första scenen…",
+        "lights": "Tänder ljuset…",
+        "next": "Bestämmer vad som händer sen…",
+        "paths": "Lägger ut stigarna…",
+        "pieces": "Flyttar pjäserna på plats…",
+        "ready": "Gör allt klart för dig…",
+        "stage": "Bygger upp scenen…",
+        "surprises": "Gömmer några överraskningar…",
+        "twist": "Hittar på en twist…",
+        "whatIf": "Frågar: ”Tänk om…?”",
+        "world": "Skapar världen…"
+      },
+      "discussion": {
+        "arguments": "Vässar argumenten…",
+        "commonGround": "Letar efter gemensam grund… (eller inte)",
+        "disagree": "Kommer överens om att vara oense…",
+        "facts": "Kollar fakta…",
+        "microphones": "Testar mikrofonerna…",
+        "notes": "Sorterar anteckningarna…",
+        "opening": "Övar på öppningstalet…",
+        "positions": "Intar positioner…",
+        "sides": "Väljer sida…",
+        "sleeves": "Kavlar upp ärmarna…"
+      },
+      "npc": {
+        "backstory": "Går igenom sin bakgrundshistoria…",
+        "breath": "Andas djupt…",
+        "collar": "Rättar till kragen…",
+        "firstLine": "Funderar på vad som ska sägas först…",
+        "look": "Tittar upp från arbetet…",
+        "mirror": "Övar framför spegeln…",
+        "name": "Minns vem hen är…",
+        "nerves": "Lugnar nerverna…",
+        "ready": "Gör sig redo att träffa dig…",
+        "role": "Går in i rollen…",
+        "throat": "Harklar sig…",
+        "words": "Letar efter rätt ord…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",
       "adapted-style\u003eimage-style": "förfrågan",

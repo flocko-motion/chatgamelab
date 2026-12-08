@@ -2348,6 +2348,52 @@
       "resuming": "Folytatás…",
       "resumingAction": "A beszélgetés folytatódik"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "A többi szereplő meghívása…",
+        "clues": "A nyomok elhelyezése…",
+        "corners": "Minden zug átvizsgálása…",
+        "details": "A részletek kigondolása…",
+        "door": "Az ajtó nyitva hagyása…",
+        "firstScene": "Az első jelenet megírása…",
+        "lights": "A fények felkapcsolása…",
+        "next": "Annak eldöntése, mi jön ezután…",
+        "paths": "Az ösvények kijelölése…",
+        "pieces": "A bábuk a helyükre tolása…",
+        "ready": "Minden előkészítése neked…",
+        "stage": "A színpad felállítása…",
+        "surprises": "Néhány meglepetés elrejtése…",
+        "twist": "Egy fordulat kitalálása…",
+        "whatIf": "A kérdés: „Mi lenne, ha…?”",
+        "world": "A világ felépítése…"
+      },
+      "discussion": {
+        "arguments": "Az érvek élezése…",
+        "commonGround": "Közös nevező keresése… (vagy mégsem)",
+        "disagree": "Megegyezés abban, hogy nem értünk egyet…",
+        "facts": "A tények ellenőrzése…",
+        "microphones": "A mikrofonok tesztelése…",
+        "notes": "A jegyzetek rendezése…",
+        "opening": "A nyitóbeszéd próbája…",
+        "positions": "Álláspontok elfoglalása…",
+        "sides": "Oldalválasztás…",
+        "sleeves": "Ingujj feltűrése…"
+      },
+      "npc": {
+        "backstory": "Átveszi a saját történetét…",
+        "breath": "Mély levegőt vesz…",
+        "collar": "Megigazítja a gallérját…",
+        "firstLine": "Azon gondolkodik, mit mondjon először…",
+        "look": "Felnéz a munkájából…",
+        "mirror": "Gyakorol a tükör előtt…",
+        "name": "Felidézi a saját nevét…",
+        "nerves": "Megnyugtatja az idegeit…",
+        "ready": "Készül a veled való találkozásra…",
+        "role": "Beleéli magát a szerepbe…",
+        "throat": "Megköszörüli a torkát…",
+        "words": "Keresi a megfelelő szavakat…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "stílus",
       "adapted-style\u003eimage-style": "kérés",

@@ -2348,6 +2348,52 @@
       "resuming": "Pokračuje sa …",
       "resumingAction": "V rozhovore sa pokračuje"
     },
+    "waiting": {
+      "adventure": {
+        "characters": "Pozývajú sa ostatné postavy…",
+        "clues": "Rozmiestňujú sa stopy…",
+        "corners": "Kontroluje sa každý kút…",
+        "details": "Domýšľajú sa detaily…",
+        "door": "Dvere zostávajú pootvorené…",
+        "firstScene": "Píše sa prvá scéna…",
+        "lights": "Rozsvecujú sa svetlá…",
+        "next": "Rozhoduje sa, čo bude ďalej…",
+        "paths": "Vytyčujú sa cesty…",
+        "pieces": "Figúrky sa stavajú na miesto…",
+        "ready": "Všetko sa pre teba pripravuje…",
+        "stage": "Stavia sa javisko…",
+        "surprises": "Schováva sa pár prekvapení…",
+        "twist": "Vymýšľa sa zvrat…",
+        "whatIf": "Pýtame sa: „Čo keby…?“",
+        "world": "Vzniká svet…"
+      },
+      "discussion": {
+        "arguments": "Brúsia sa argumenty…",
+        "commonGround": "Hľadá sa spoločná reč… (alebo nie)",
+        "disagree": "Zhoda na tom, že sa nezhodneme…",
+        "facts": "Overujú sa fakty…",
+        "microphones": "Skúšajú sa mikrofóny…",
+        "notes": "Triedia sa poznámky…",
+        "opening": "Skúša sa úvodná reč…",
+        "positions": "Zaujímajú sa pozície…",
+        "sides": "Volia sa strany…",
+        "sleeves": "Vyhŕňajú sa rukávy…"
+      },
+      "npc": {
+        "backstory": "Prechádza si svoj príbeh…",
+        "breath": "Zhlboka sa nadychuje…",
+        "collar": "Upravuje si golier…",
+        "firstLine": "Premýšľa, čo povedať najprv…",
+        "look": "Dvíha oči od práce…",
+        "mirror": "Skúša to pred zrkadlom…",
+        "name": "Spomína si na vlastné meno…",
+        "nerves": "Upokojuje nervy…",
+        "ready": "Chystá sa na stretnutie s tebou…",
+        "role": "Vžíva sa do roly…",
+        "throat": "Odkašliava si…",
+        "words": "Hľadá tie správne slová…"
+      }
+    },
     "wires": {
       "adapted-style\u003eimage-prompt": "štýl",
       "adapted-style\u003eimage-style": "požiadavka",
