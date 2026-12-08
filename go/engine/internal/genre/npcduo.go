@@ -179,6 +179,9 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 		Voice: voiceB, Scenario: character(prompts, second, first), Guardrail: cfg.Guardrail,
 	}, cfg.IdleAfter)
 	liveA.Seat, liveB.Seat = SeatFirst, SeatSecond
+	// The sounds the transcript names in English, written in the game's language.
+	liveA.Sounds = soundTags(cfg.Language, cfg.Tool)
+	liveB.Sounds = soundTags(cfg.Language, cfg.Tool)
 	floor := &duoFloor{spoke: map[string]time.Time{}}
 	liveA.Hear = floor.ear(SeatFirst, SeatSecond, true)
 	liveB.Hear = floor.ear(SeatSecond, SeatFirst, false)

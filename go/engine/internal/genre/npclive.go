@@ -192,6 +192,8 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	}, cfg.IdleAfter)
 	// The voice style arrives from the voice block, labelled as the author's.
 	live.VoiceLead = authorLead("Your voice")
+	// The sounds the transcript names in English, written in the game's language.
+	live.Sounds = soundTags(cfg.Language, cfg.Tool)
 
 	observer := blocks.NewObserver("observer", blocks.ObserverConfig{
 		Tool:  cfg.Tool,
@@ -347,6 +349,12 @@ func speakClause(tag string) string {
 		return ""
 	}
 	return "\nSpeak " + languageName(tag) + " with the player."
+}
+
+// soundTags writes a live transcript's sounds, such as [laugh], in the
+// game's language; nil when that is unknown or English.
+func soundTags(tag string, tool adapters.Tool) *blocks.SoundTags {
+	return blocks.NewSoundTags(tag, languageName(tag), tool)
 }
 
 // languageClause asks for the player's language, when it is known.
