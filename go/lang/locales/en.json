@@ -2097,6 +2097,8 @@
       "pushToTalk": "Push to talk",
       "pushToTalkOn": "Push to talk is on: the character hears you only while you hold the button. Click to turn it off.",
       "pushToTalkOff": "Push to talk is off: the character hears you all the time. Click so it hears you only while you hold a button.",
+      "soundOn": "Sound is on: replies are read aloud. Click to turn it off.",
+      "soundOff": "Sound is off: replies come as text only. Click to turn it on.",
       "holdOrTap": "Hold to talk, or tap to start and stop",
       "latched": "Listening… tap to stop",
       "live": "Listening",

@@ -2346,7 +2346,9 @@
       "recording": "Waan dhagaysanayaa… sii daa si aad u dirto",
       "resumeAction": "Sii wad wada-hadalka",
       "resuming": "Waa la sii wadayaa…",
-      "resumingAction": "Wada-hadalka waa la sii wadayaa"
+      "resumingAction": "Wada-hadalka waa la sii wadayaa",
+      "soundOff": "Codku wuu dansan yahay: jawaabuhu waxay u yimaadaan qoraal oo keliya. Guji si aad u shido.",
+      "soundOn": "Codku wuu shidan yahay: jawaabaha kor ayaa loo akhriyaa. Guji si aad u damiso."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "qaab",

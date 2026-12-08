@@ -2346,7 +2346,9 @@
       "recording": "正在聆听…松开即可发送",
       "resumeAction": "继续对话",
       "resuming": "正在继续…",
-      "resumingAction": "正在继续对话"
+      "resumingAction": "正在继续对话",
+      "soundOff": "声音已关闭：回复只以文字显示。点击可开启。",
+      "soundOn": "声音已开启：回复会被朗读出来。点击可关闭。"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "风格",

@@ -2346,7 +2346,9 @@
       "recording": "Počúvam … pusti na odoslanie",
       "resumeAction": "Pokračovať v rozhovore",
       "resuming": "Pokračuje sa …",
-      "resumingAction": "V rozhovore sa pokračuje"
+      "resumingAction": "V rozhovore sa pokračuje",
+      "soundOff": "Zvuk je vypnutý: odpovede prichádzajú len ako text. Klikni, aby si ho zapol.",
+      "soundOn": "Zvuk je zapnutý: odpovede sa čítajú nahlas. Klikni, aby si ho vypol."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "štýl",

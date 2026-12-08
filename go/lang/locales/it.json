@@ -2346,7 +2346,9 @@
       "recording": "In ascolto… rilascia per inviare",
       "resumeAction": "Riprendi la conversazione",
       "resuming": "Ripresa…",
-      "resumingAction": "La conversazione riprende"
+      "resumingAction": "La conversazione riprende",
+      "soundOff": "L'audio è disattivato: le risposte arrivano solo come testo. Fai clic per attivarlo.",
+      "soundOn": "L'audio è attivo: le risposte vengono lette ad alta voce. Fai clic per disattivarlo."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stile",

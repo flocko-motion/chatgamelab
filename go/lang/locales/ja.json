@@ -2346,7 +2346,9 @@
       "recording": "聞き取り中…送信するには指を離してください",
       "resumeAction": "会話を再開",
       "resuming": "再開中…",
-      "resumingAction": "会話を再開しています"
+      "resumingAction": "会話を再開しています",
+      "soundOff": "サウンドがオフです：返答はテキストだけで届きます。クリックするとオンになります。",
+      "soundOn": "サウンドがオンです：返答が読み上げられます。クリックするとオフになります。"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "スタイル",

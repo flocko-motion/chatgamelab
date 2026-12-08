@@ -2346,7 +2346,9 @@
       "recording": "Lyssnar… släpp för att skicka",
       "resumeAction": "Fortsätt samtalet",
       "resuming": "Fortsätter…",
-      "resumingAction": "Samtalet fortsätter"
+      "resumingAction": "Samtalet fortsätter",
+      "soundOff": "Ljudet är av: svaren kommer bara som text. Klicka för att slå på det.",
+      "soundOn": "Ljudet är på: svaren läses upp. Klicka för att stänga av det."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

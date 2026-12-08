@@ -1877,6 +1877,8 @@
   "playbackEngine.talk.resumeAction": "66f8098d2c066165",
   "playbackEngine.talk.resuming": "30859414e316d4e1",
   "playbackEngine.talk.resumingAction": "ecc2d4d884e42ef5",
+  "playbackEngine.talk.soundOff": "f19b3565725128e7",
+  "playbackEngine.talk.soundOn": "88c0e63cd3262f9e",
   "playbackEngine.wires.adapted-style\u003eimage-prompt": "5e4c0d78101ec226",
   "playbackEngine.wires.adapted-style\u003eimage-style": "a372ebf3e7830d84",
   "playbackEngine.wires.adapted-style\u003estart-game": "411fa0362199d7e5",

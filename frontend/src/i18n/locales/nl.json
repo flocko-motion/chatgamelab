@@ -2346,7 +2346,9 @@
       "recording": "Luisteren… loslaten om te verzenden",
       "resumeAction": "Gesprek hervatten",
       "resuming": "Hervatten…",
-      "resumingAction": "Gesprek wordt hervat"
+      "resumingAction": "Gesprek wordt hervat",
+      "soundOff": "Geluid staat uit: antwoorden komen alleen als tekst. Klik om het aan te zetten.",
+      "soundOn": "Geluid staat aan: antwoorden worden voorgelezen. Klik om het uit te zetten."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stijl",

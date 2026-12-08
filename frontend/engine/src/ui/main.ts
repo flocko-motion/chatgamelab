@@ -5,7 +5,7 @@
 import { engineClient, liveURL, refusalOf, type SessionRef } from "../client.js";
 import { PlaybackEngine } from "../playback-engine.js";
 import { create, opening, transientMemory, type Memory, type Opening, type Selector } from "../launch.js";
-import { explain, holdsToTalk } from "../state.js";
+import { explain, holdsToTalk, narration, switches, voiceMode } from "../state.js";
 import { notice, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
@@ -94,6 +94,11 @@ voice.setPushToTalk(pushToTalk);
 playback.setPushToTalk(pushToTalk);
 const typed = required<HTMLInputElement>("#typed");
 const hold = required<HTMLButtonElement>("#hold");
+// Whether a game played in turns speaks its replies is the player's choice
+// too, kept by this browser: someone who turned the sound off finds the next
+// game silent as well. Off, the server makes no voice, which costs nothing.
+const SOUND = "cgl.sound";
+const sound = required<HTMLButtonElement>("#sound");
 
 const details = new Details(
   required<HTMLElement>("#details-title"),
@@ -144,6 +149,7 @@ const view = new View({
   audioLabel: required<HTMLElement>("#audio-label"),
   typed,
   hold,
+  sound,
   ptt: required<HTMLButtonElement>("#ptt"),
   pttLabel: required<HTMLElement>("#ptt-label"),
   holdLive: required<HTMLButtonElement>("#hold-live"),
@@ -215,9 +221,46 @@ const options = new OptionsDialog({
   scene: required<HTMLElement>(".scene-area"),
   pictures: required<HTMLButtonElement>("#pictures"),
 }, {
-  onChoose: (offer, choice) => void playback.choose(session, offer, choice),
+  onChoose: (offer, choice) => {
+    // A choice made in the dialog is the one to remember, where it was offered.
+    const state = playback.state;
+    if (choice && switches(state, "audio-out") && voiceMode(state) !== "full-duplex") {
+      preferences.set(SOUND, choice.toggles["audio-out"] ? "1" : "0");
+    }
+    void playback.choose(session, offer, choice);
+  },
   onToggle: (toggle, on) => void playback.setToggle(session, toggle, on),
+  remembered: (toggle) => (toggle === "audio-out" ? remembered(SOUND) : undefined),
 });
+
+/** A remembered yes or no, or nothing for a choice never made in this browser. */
+function remembered(key: string): boolean | undefined {
+  const kept = preferences.get(key);
+  return kept === "1" ? true : kept === "0" ? false : undefined;
+}
+
+/** Turns the spoken replies on or off: silent at once, and no voice made from the next reply. */
+function setSound(on: boolean): void {
+  if (!on) audio.discard();
+  audio.muted = !on;
+  void playback.setToggle(session, "audio-out", on).then((done) => {
+    // Refused: the speaker follows what the session still does.
+    if (!done) audio.muted = narration(playback.state) === false;
+  });
+}
+
+sound.addEventListener("click", () => {
+  if (sound.disabled) return;
+  const on = sound.dataset.state !== "on";
+  preferences.set(SOUND, on ? "1" : "0");
+  setSound(on);
+});
+
+// What the session last said about its narration, so the speaker follows a
+// change made anywhere: here, in the dialog, or in another tab.
+let narrating: boolean | null = null;
+// The remembered choice applies once, to a session that settled speaking.
+let soundRemembered = false;
 
 // A dropped turn's line goes back into the box once, unless the player has
 // started typing something else, so sending it again is one press.
@@ -251,6 +294,15 @@ required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
 
 playback.subscribe((state) => {
   view.render(state);
+  const now = narration(state);
+  if (now !== narrating) {
+    narrating = now;
+    if (now !== null) audio.muted = !now;
+  }
+  if (!soundRemembered && now !== null) {
+    soundRemembered = true;
+    if (now && remembered(SOUND) === false) setSound(false);
+  }
   // Paused, ended or switched off: whatever was held is let go.
   if (!view.holdsLive) liveHold.cancel();
   // Voice input went off, or the game cannot be played: a recording goes.

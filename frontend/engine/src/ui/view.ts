@@ -7,6 +7,7 @@ import {
   audioState,
   hasStandingImage,
   holdsToTalk,
+  narration,
   overText,
   preparing,
   voiceMode,
@@ -39,6 +40,8 @@ export interface ViewElements {
   typed: HTMLInputElement;
   /** Push-to-talk: held while the player speaks. */
   hold: HTMLButtonElement;
+  /** Beside the microphone in a game played in turns: whether the replies are spoken. */
+  sound: HTMLButtonElement;
   /** Push-to-talk in a live conversation: the switch beside the pause control, and its words. */
   ptt: HTMLButtonElement;
   pttLabel: HTMLElement;
@@ -212,6 +215,7 @@ export class View {
     const talking = blocked === null && holdsToTalk(state);
     show(this.elements.hold, talking);
     this.elements.hold.disabled = !talking;
+    this.#renderSound(blocked === null ? narration(state) : null);
 
     // Push-to-talk in a live conversation: the big button while it is open.
     const liveHold = blocked === null && audio === "live" && this.#pushToTalk;
@@ -263,6 +267,18 @@ export class View {
   /** Whether the big button may be pressed now. */
   get holdsLive(): boolean {
     return !this.elements.holdLive.disabled;
+  }
+
+  /** A speaker, crossed out while the replies come as text only. */
+  #renderSound(on: boolean | null): void {
+    const sound = this.elements.sound;
+    show(sound, on !== null);
+    sound.disabled = on === null;
+    if (on === null) return;
+    sound.dataset.state = on ? "on" : "off";
+    sound.setAttribute("aria-pressed", String(on));
+    sound.title = text(on ? "talk.soundOn" : "talk.soundOff");
+    sound.setAttribute("aria-label", sound.title);
   }
 
   /** The icon shows the state, since a player's first question is whether they are heard. */

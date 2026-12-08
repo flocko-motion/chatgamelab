@@ -20,6 +20,8 @@ export interface OptionsElements {
 export interface OptionsHandlers {
   onChoose(offer: string, choice?: Choice): void;
   onToggle(toggle: ToggleName, on: boolean): void;
+  /** What this browser remembers of a toggle, which wins over the offer's default. */
+  remembered?(toggle: ToggleName): boolean | undefined;
 }
 
 const TOGGLES = Object.keys(TOGGLE_LABELS) as ToggleName[];
@@ -98,6 +100,12 @@ export class OptionsDialog {
     this.#offer = offer.offer;
     this.#tier = offer.default.tier;
     this.#toggles = { ...offer.default.toggles };
+    // A remembered choice stands where the tier allows it.
+    const tier = offer.tiers.find((t) => t.tier === this.#tier);
+    for (const toggle of TOGGLES) {
+      const kept = this.handlers.remembered?.(toggle);
+      if (kept !== undefined && (!kept || tier?.toggles[toggle])) this.#toggles = { ...this.#toggles, [toggle]: kept };
+    }
   }
 
   #draw(): void {

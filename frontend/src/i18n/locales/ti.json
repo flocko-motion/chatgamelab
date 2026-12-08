@@ -2346,7 +2346,9 @@
       "recording": "እሰምዕ ኣለኹ… ንምልኣኽ ልቐቕ",
       "resumeAction": "ዝርርብ ቀጽል",
       "resuming": "ይቕጽል ኣሎ…",
-      "resumingAction": "ዝርርብ ይቕጽል ኣሎ"
+      "resumingAction": "ዝርርብ ይቕጽል ኣሎ",
+      "soundOff": "ድምጺ ጠፊኡ ኣሎ፡ መልስታት ከም ጽሑፍ ጥራይ ይመጹ። ንምውላዕ ጠውቕ።",
+      "soundOn": "ድምጺ ተወሊዑ ኣሎ፡ መልስታት ብዓውታ ይንበቡ። ንምጥፋእ ጠውቕ።"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "ቅዲ",

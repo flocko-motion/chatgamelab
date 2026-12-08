@@ -2346,7 +2346,9 @@
       "recording": "Poslušam … spusti za pošiljanje",
       "resumeAction": "Nadaljuj pogovor",
       "resuming": "Nadaljevanje …",
-      "resumingAction": "Pogovor se nadaljuje"
+      "resumingAction": "Pogovor se nadaljuje",
+      "soundOff": "Zvok je izklopljen: odgovori prihajajo samo kot besedilo. Kliknite, da ga vklopite.",
+      "soundOn": "Zvok je vklopljen: odgovori se berejo na glas. Kliknite, da ga izklopite."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "slog",
