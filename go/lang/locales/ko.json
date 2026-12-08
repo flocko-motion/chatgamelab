@@ -2334,6 +2334,8 @@
       "hearing": "말씀하신 내용을 듣는 중…",
       "hold": "말하려면 누르고 있기",
       "holdOrTap": "누르고 있으면 말하기, 또는 탭하여 시작 및 중지",
+      "keyboard": "말하는 대신 입력하기",
+      "keyboardClose": "다시 말하기: 입력란 닫기",
       "latched": "듣고 있습니다… 탭하여 중지",
       "live": "듣는 중",
       "pauseAction": "대화 일시정지",
@@ -2346,7 +2348,10 @@
       "recording": "듣고 있습니다… 전송하려면 손을 떼세요",
       "resumeAction": "대화 다시 시작",
       "resuming": "다시 시작 중…",
-      "resumingAction": "대화를 다시 시작하는 중"
+      "resumingAction": "대화를 다시 시작하는 중",
+      "showMine": "내 말",
+      "showMineOff": "내 말이 숨겨져 있습니다. 말하는 동안 어떻게 알아듣는지 보려면 클릭하세요.",
+      "showMineOn": "말하는 동안 내 말이 표시되어 어떻게 알아들었는지 볼 수 있습니다. 숨기려면 클릭하세요."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "스타일",

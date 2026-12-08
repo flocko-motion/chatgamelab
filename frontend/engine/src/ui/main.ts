@@ -78,7 +78,12 @@ const audio = new AudioIO(new URL("./mic-worklet.js", import.meta.url).href);
 const transport = new TappedTransport(new WebSocketTransport(liveURL(session, location.origin), () => recover()));
 const openedAt = new Date().toISOString();
 // One connection per seat: a scene of two characters has two.
-const voice = new SeatedVoice(session, (): readonly string[] | undefined => playback.state.topology?.seats);
+// Without a microphone a live conversation still opens, and the player types.
+const voice = new SeatedVoice(
+  session,
+  (): readonly string[] | undefined => playback.state.topology?.seats,
+  (found) => view.setNoMicrophone(!found),
+);
 const playback: PlaybackEngine = new PlaybackEngine(transport, voice, audio);
 
 // Push-to-talk in a live conversation is the player's choice, kept by this
@@ -146,6 +151,9 @@ const view = new View({
   hold,
   ptt: required<HTMLButtonElement>("#ptt"),
   pttLabel: required<HTMLElement>("#ptt-label"),
+  keys: required<HTMLButtonElement>("#keys"),
+  mine: required<HTMLButtonElement>("#mine"),
+  mineLabel: required<HTMLElement>("#mine-label"),
   holdLive: required<HTMLButtonElement>("#hold-live"),
   compose: required<HTMLElement>("#compose"),
   inputs: required<HTMLElement>(".input-wrap"),
@@ -247,6 +255,31 @@ required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
   voice.setPushToTalk(pushToTalk);
   playback.setPushToTalk(pushToTalk);
   view.setPushToTalk(pushToTalk);
+});
+
+// Typing in a live conversation: the keyboard button opens a text field and
+// shuts the microphone meanwhile, so the keys are not heard as speech.
+let keyboard = false;
+function setKeyboard(on: boolean): void {
+  keyboard = on;
+  if (on) liveHold.cancel();
+  voice.setTyping(on);
+  view.setKeyboard(on);
+}
+required<HTMLButtonElement>("#keys").addEventListener("click", () => setKeyboard(!keyboard));
+typed.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && keyboard) setKeyboard(false);
+});
+
+// Whether the player sees their own spoken words, kept by this browser: on
+// unless turned off, as on a screen the whole class can see.
+const SHOW_MINE = "cgl.showMine";
+let showMine = preferences.get(SHOW_MINE) !== "0";
+view.setShowMine(showMine);
+required<HTMLButtonElement>("#mine").addEventListener("click", () => {
+  showMine = !showMine;
+  preferences.set(SHOW_MINE, showMine ? "1" : "0");
+  view.setShowMine(showMine);
 });
 
 playback.subscribe((state) => {

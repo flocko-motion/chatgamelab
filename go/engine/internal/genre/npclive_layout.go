@@ -12,7 +12,8 @@ var npcLiveLayout = ports.Layout{
 	"voice-brief":        {X: 0, Y: 30},
 	"voice":              {X: 0, Y: 100},
 	"start-game":         {X: 110, Y: 151},
-	"player-input-audio": {X: 5, Y: 279},
+	"player-input-audio": {X: 5, Y: 249},
+	"player-input-text":  {X: 5, Y: 309},
 	"live-session":       {X: 110, Y: 279},
 	"observer":           {X: 260, Y: 279},
 }

@@ -2334,6 +2334,8 @@
       "hearing": "Słyszę, co mówisz…",
       "hold": "Przytrzymaj, aby mówić",
       "holdOrTap": "Przytrzymaj, aby mówić, lub stuknij, aby zacząć i zakończyć",
+      "keyboard": "Pisz zamiast mówić",
+      "keyboardClose": "Wróć do mówienia: zamknij pole tekstowe",
       "latched": "Słucham… stuknij, aby zakończyć",
       "live": "Słucha",
       "pauseAction": "Wstrzymaj rozmowę",
@@ -2346,7 +2348,10 @@
       "recording": "Słucham… puść, aby wysłać",
       "resumeAction": "Wznów rozmowę",
       "resuming": "Wznawianie…",
-      "resumingAction": "Rozmowa jest wznawiana"
+      "resumingAction": "Rozmowa jest wznawiana",
+      "showMine": "Moje słowa",
+      "showMineOff": "Twoje słowa są ukryte. Kliknij, aby widzieć, co jest rozumiane, gdy mówisz.",
+      "showMineOn": "Twoje słowa są wyświetlane, gdy mówisz, żebyś widział, co zostało zrozumiane. Kliknij, aby je ukryć."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

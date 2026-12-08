@@ -11,6 +11,7 @@ export type StreamName =
   | "text-b"
   | "cast"
   | "said"
+  | "heard"
   | "audio"
   | "image"
   | "props"
@@ -147,6 +148,7 @@ export interface Refusal {
 
 /** A text frame the playback-engine sends on the live WebSocket: typed input. */
 export interface LiveInput {
+  readonly pushToTalk?: boolean;
   readonly text: string;
 }
 

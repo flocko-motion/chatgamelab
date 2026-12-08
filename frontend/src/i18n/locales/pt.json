@@ -2334,6 +2334,8 @@
       "hearing": "Ouvindo o que você disse…",
       "hold": "Mantenha pressionado para falar",
       "holdOrTap": "Mantenha pressionado para falar, ou toque para iniciar e parar",
+      "keyboard": "Digitar em vez de falar",
+      "keyboardClose": "Voltar a falar: fechar o campo de texto",
       "latched": "Ouvindo… toque para parar",
       "live": "Ouvindo",
       "pauseAction": "Pausar a conversa",
@@ -2346,7 +2348,10 @@
       "recording": "Ouvindo… solte para enviar",
       "resumeAction": "Retomar a conversa",
       "resuming": "Retomando…",
-      "resumingAction": "Retomando a conversa"
+      "resumingAction": "Retomando a conversa",
+      "showMine": "Minhas palavras",
+      "showMineOff": "Suas palavras estão ocultas. Clique para ver o que é entendido enquanto você fala.",
+      "showMineOn": "Suas palavras aparecem enquanto você fala, para você ver o que foi entendido. Clique para ocultá-las."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",

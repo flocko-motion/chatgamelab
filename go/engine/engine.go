@@ -235,7 +235,7 @@ const StreamHeartbeat = "heartbeat"
 
 // StreamNames is every stream a genre can wire, and the source of the generated TypeScript union.
 func StreamNames() []string {
-	return []string{"text", "text-b", "cast", "said", "audio", "image", "props", "state", "usage", "connect", "pause", "settled", "error", "problem", "journal", StreamOver, StreamHeartbeat}
+	return []string{"text", "text-b", "cast", "said", "heard", "audio", "image", "props", "state", "usage", "connect", "pause", "settled", "error", "problem", "journal", StreamOver, StreamHeartbeat}
 }
 
 type Session struct {

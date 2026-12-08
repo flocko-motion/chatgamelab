@@ -1012,9 +1012,74 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
   .hold-live[data-state="latched"] { animation: none; }
 }
 
+/* ── Typing and the player's own words in a live conversation ─────────────
+
+   "My words" sits beside push-to-talk and looks like it, without its red:
+   it changes what is shown, not whether the character hears. The keyboard
+   opens a text field that takes the bar; the pause control stays, as the
+   conversation still runs. Without a microphone the field stays open. */
+.mine-toggle[aria-pressed="true"] {
+  opacity: 0.9;
+  background: rgba(127, 127, 127, 0.16);
+  border-color: currentColor;
+  color: inherit;
+}
+
+.keys-toggle {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1.5px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.keys-toggle:hover { opacity: 1; background: rgba(127, 127, 127, 0.14); }
+.keys-toggle[aria-pressed="true"] {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.2);
+  border-color: currentColor;
+}
+.keys-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.inline-input.keyboard-open .audio-label,
+.inline-input.keyboard-open #ptt,
+.inline-input.keyboard-open #mine,
+.inline-input.keyboard-open .hold-live,
+.inline-input.no-microphone #ptt,
+.inline-input.no-microphone .hold-live { display: none !important; }
+/* The keyboard button goes last, after the field, where it closes it again. */
+.inline-input.keyboard-open .audio-control { display: contents; }
+.inline-input.keyboard-open .keys-toggle { order: 2; }
+.inline-input.keyboard-open .input-wrap { order: 1; min-width: 0; }
+.inline-input.keyboard-open #typed { min-width: 0; }
+/* The microphone is shut while the player types, so its button stops saying
+   "listening": grey and still, until the field closes. */
+.inline-input.keyboard-open .audio-control[data-state="live"] .audio-button {
+  background: rgba(127, 127, 127, 0.16);
+  border-color: transparent;
+  color: inherit;
+  box-shadow: none;
+  animation: none;
+}
+
 /* Narrow: the toggle and the big button keep their icons, and drop their words. */
 @media (max-width: 34rem) {
-  #ptt-label { display: none; }
+  #ptt-label, #mine-label { display: none; }
   .ptt-toggle { padding: 0 0.5rem; }
 }
 @media (max-width: 26rem) {
@@ -1024,6 +1089,19 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 
 /* A spoken line on its way: the bubble stands in its place, faint. */
 .player-action.pending .bubble { opacity: 0.6; font-style: italic; }
+
+/* What the player said in a live conversation, as it was understood: quieter
+   than the character's lines and than a typed one, so the conversation stays
+   the character's. It fills in while the player speaks. Hidden on request. */
+.player-action.heard .bubble {
+  opacity: 0.72;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  box-shadow: none;
+  border-style: dashed;
+}
+.player-action.heard.streaming .bubble { opacity: 0.55; }
+.hide-mine .player-action.heard { display: none; }
 
 /* A reason the game cannot be played is content of the bar, in the place the
    controls would be — not a second bar taking the first one's turn. The bar is

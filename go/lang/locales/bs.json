@@ -2334,6 +2334,8 @@
       "hearing": "Čujem šta govoriš…",
       "hold": "Drži pritisnuto za govor",
       "holdOrTap": "Drži za govor ili dodirni za početak i kraj",
+      "keyboard": "Kucaj umjesto da govoriš",
+      "keyboardClose": "Nazad na govor: zatvori polje za tekst",
       "latched": "Slušam… dodirni za kraj",
       "live": "Sluša",
       "pauseAction": "Pauziraj razgovor",
@@ -2346,7 +2348,10 @@
       "recording": "Slušam… pusti za slanje",
       "resumeAction": "Nastavi razgovor",
       "resuming": "Nastavlja se…",
-      "resumingAction": "Razgovor se nastavlja"
+      "resumingAction": "Razgovor se nastavlja",
+      "showMine": "Moje riječi",
+      "showMineOff": "Tvoje riječi su sakrivene. Klikni da vidiš šta je razumljeno dok govoriš.",
+      "showMineOn": "Tvoje riječi se prikazuju dok govoriš, da vidiš šta je razumljeno. Klikni da ih sakriješ."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

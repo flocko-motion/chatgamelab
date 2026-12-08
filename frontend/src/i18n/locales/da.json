@@ -2334,6 +2334,8 @@
       "hearing": "Hører, hvad du sagde…",
       "hold": "Hold nede for at tale",
       "holdOrTap": "Hold nede for at tale, eller tryk for at starte og stoppe",
+      "keyboard": "Skriv i stedet for at tale",
+      "keyboardClose": "Tilbage til at tale: luk tekstfeltet",
       "latched": "Lytter… tryk for at stoppe",
       "live": "Lytter",
       "pauseAction": "Sæt samtalen på pause",
@@ -2346,7 +2348,10 @@
       "recording": "Lytter… slip for at sende",
       "resumeAction": "Fortsæt samtalen",
       "resuming": "Fortsætter…",
-      "resumingAction": "Samtalen fortsætter"
+      "resumingAction": "Samtalen fortsætter",
+      "showMine": "Mine ord",
+      "showMineOff": "Dine ord er skjult. Klik for at se, hvad der bliver forstået, mens du taler.",
+      "showMineOn": "Dine ord vises, mens du taler, så du kan se, hvad der blev forstået. Klik for at skjule dem."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

@@ -2334,6 +2334,8 @@
       "hearing": "話した内容を聞き取っています…",
       "hold": "長押しして話す",
       "holdOrTap": "長押しで話す、またはタップで開始・停止",
+      "keyboard": "話す代わりに入力する",
+      "keyboardClose": "話すモードに戻る：入力欄を閉じる",
       "latched": "聞き取り中…タップで停止",
       "live": "聞いています",
       "pauseAction": "会話を一時停止",
@@ -2346,7 +2348,10 @@
       "recording": "聞き取り中…送信するには指を離してください",
       "resumeAction": "会話を再開",
       "resuming": "再開中…",
-      "resumingAction": "会話を再開しています"
+      "resumingAction": "会話を再開しています",
+      "showMine": "自分の言葉",
+      "showMineOff": "あなたの言葉は非表示です。クリックすると、話している間にどう聞き取られたかが表示されます。",
+      "showMineOn": "話している間、あなたの言葉が表示されるので、どう聞き取られたか確認できます。クリックすると非表示になります。"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "スタイル",

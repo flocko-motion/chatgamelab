@@ -2334,6 +2334,8 @@
       "hearing": "Îți ascult cuvintele…",
       "hold": "Ține apăsat pentru a vorbi",
       "holdOrTap": "Ține apăsat pentru a vorbi sau atinge pentru a porni și a opri",
+      "keyboard": "Scrie în loc să vorbești",
+      "keyboardClose": "Înapoi la vorbit: închide câmpul de text",
       "latched": "Ascult… atinge pentru a opri",
       "live": "Ascultă",
       "pauseAction": "Întrerupe conversația",
@@ -2346,7 +2348,10 @@
       "recording": "Ascult… eliberează pentru a trimite",
       "resumeAction": "Reia conversația",
       "resuming": "Se reia…",
-      "resumingAction": "Conversația se reia"
+      "resumingAction": "Conversația se reia",
+      "showMine": "Cuvintele mele",
+      "showMineOff": "Cuvintele tale sunt ascunse. Dă clic ca să vezi ce se înțelege cât vorbești.",
+      "showMineOn": "Cuvintele tale apar cât vorbești, ca să vezi ce s-a înțeles. Dă clic ca să le ascunzi."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

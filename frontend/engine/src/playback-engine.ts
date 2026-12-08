@@ -56,6 +56,8 @@ export class PlaybackEngine {
   #said: string | null = null;
   /** Typed lines sent and not yet back on `said`, oldest first. */
   #typed: string[] = [];
+  /** The player's spoken line still being transcribed, in a live conversation. */
+  #heard: Utterance | null = null;
   /** Spoken clips sent whose words have not come back on `said`, nor failed. */
   #clips = 0;
   /** Whether the player holds a button to speak in a live conversation, which the engine is told. */
@@ -102,6 +104,7 @@ export class PlaybackEngine {
     this.#nextUtterance = 1;
     // What was heard of a clip still pending comes back with the history.
     this.#typed = [];
+    this.#heard = null;
     this.#clips = 0;
     this.state.hearing = false;
     this.#notify();
@@ -331,6 +334,9 @@ export class PlaybackEngine {
         break;
       case "said":
         this.#applySaid(event.Value);
+        break;
+      case "heard":
+        this.#applyHeard(event.Value);
         break;
       case "problem":
         this.#applyProblem(event.Value);
@@ -597,6 +603,24 @@ export class PlaybackEngine {
     }
     // Something answered, so a fault reported earlier has passed.
     this.state.fault = null;
+  }
+
+  /**
+   * The player's speech in a live conversation, as it is transcribed: a line
+   * that fills in, after whatever was said before it, closed by an empty delta.
+   */
+  #applyHeard(delta: string): void {
+    if (delta === "") {
+      if (this.#heard) this.#heard.complete = true;
+      this.#heard = null;
+      return;
+    }
+    if (!this.#heard) {
+      this.takeFloor();
+      this.#heard = { id: this.#nextUtterance++, speaker: "player", heard: true, text: "", complete: false };
+      this.state.utterances.push(this.#heard);
+    }
+    this.#heard.text += delta;
   }
 
   /** A key failing during play: told apart from a lost connection, and not blocking. */

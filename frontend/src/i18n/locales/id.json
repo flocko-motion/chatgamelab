@@ -2334,6 +2334,8 @@
       "hearing": "Mendengarkan ucapanmu…",
       "hold": "Tekan dan tahan untuk berbicara",
       "holdOrTap": "Tahan untuk berbicara, atau ketuk untuk mulai dan berhenti",
+      "keyboard": "Ketik alih-alih berbicara",
+      "keyboardClose": "Kembali berbicara: tutup kolom teks",
       "latched": "Sedang mendengarkan… ketuk untuk berhenti",
       "live": "Mendengarkan",
       "pauseAction": "Jeda percakapan",
@@ -2346,7 +2348,10 @@
       "recording": "Sedang mendengarkan… lepaskan untuk mengirim",
       "resumeAction": "Lanjutkan percakapan",
       "resuming": "Melanjutkan…",
-      "resumingAction": "Percakapan sedang dilanjutkan"
+      "resumingAction": "Percakapan sedang dilanjutkan",
+      "showMine": "Kata-kataku",
+      "showMineOff": "Kata-katamu disembunyikan. Klik untuk melihat apa yang dipahami saat kamu berbicara.",
+      "showMineOn": "Kata-katamu ditampilkan saat kamu berbicara, agar kamu melihat apa yang dipahami. Klik untuk menyembunyikannya."
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "gaya",
