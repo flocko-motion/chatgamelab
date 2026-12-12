@@ -187,7 +187,7 @@ func (ProbeEngineModelEndpoint) Auth() schemafapi.AuthLevel {
 }
 func (ProbeEngineModelEndpoint) Handle(ctx context.Context, req ProbeEngineModelReq) (ProbeEngineModelResp, error) {
 	r, err := session.ProbeModel(ctx, req.Platform, req.Type, req.Model)
-	return ProbeEngineModelResp{Answers: r.Answers, Problem: r.Problem, Message: r.Message, Cost: r.Cost, Priced: r.Priced}, err
+	return ProbeEngineModelResp{Answers: r.Answers, Problem: r.Problem, Message: r.Message, CostEUR: r.CostEUR, Priced: r.Priced}, err
 }
 
 // ProbeEngineModelReq is the model to probe and the task it would run.
@@ -197,12 +197,13 @@ type ProbeEngineModelReq struct {
 	Model    string           `json:"model"`
 }
 
-// ProbeEngineModelResp says whether the model answered, and what the probe cost.
+// ProbeEngineModelResp says whether the model answered, and what the probe
+// cost: an estimate in euros, at this month's exchange rate.
 type ProbeEngineModelResp struct {
 	Answers bool    `json:"answers"`
 	Problem string  `json:"problem,omitempty"`
 	Message string  `json:"message,omitempty"`
-	Cost    float64 `json:"cost"`
+	CostEUR float64 `json:"costEur"`
 	Priced  bool    `json:"priced"`
 }
 

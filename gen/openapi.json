@@ -430,6 +430,25 @@
         ],
         "type": "object"
       },
+      "ClassCost": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
+          "costEur": {
+            "type": "number"
+          },
+          "priced": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "class",
+          "costEur",
+          "priced"
+        ],
+        "type": "object"
+      },
       "CompleteRegistrationReq": {
         "properties": {
           "acceptTerms": {
@@ -3614,7 +3633,7 @@
           "answers": {
             "type": "boolean"
           },
-          "cost": {
+          "costEur": {
             "type": "number"
           },
           "message": {
@@ -3629,7 +3648,7 @@
         },
         "required": [
           "answers",
-          "cost",
+          "costEur",
           "priced"
         ],
         "type": "object"
@@ -5200,6 +5219,9 @@
           "cost": {
             "type": "number"
           },
+          "costEur": {
+            "type": "number"
+          },
           "images": {
             "type": "integer"
           },
@@ -5225,12 +5247,19 @@
         "required": [
           "model",
           "cost",
-          "priced"
+          "priced",
+          "costEur"
         ],
         "type": "object"
       },
       "UsageReport": {
         "properties": {
+          "byClass": {
+            "items": {
+              "$ref": "#/components/schemas/ClassCost"
+            },
+            "type": "array"
+          },
           "byModel": {
             "items": {
               "$ref": "#/components/schemas/UsageRecord"
@@ -5246,14 +5275,22 @@
           "complete": {
             "type": "boolean"
           },
+          "priceRead": {
+            "type": "string"
+          },
           "totalCost": {
+            "type": "number"
+          },
+          "totalCostEur": {
             "type": "number"
           }
         },
         "required": [
           "byNode",
           "byModel",
+          "byClass",
           "totalCost",
+          "totalCostEur",
           "complete"
         ],
         "type": "object"

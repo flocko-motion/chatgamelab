@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { ActionButton, CancelButton, GenericButtonWithText, TextButton } from "@components/buttons";
 import { BodyText, HelperText, Label } from "@components/typography";
 import { getAiQualityTierLabel } from "@/common/lib/aiQualityTier";
+import { formatEuros } from "@/common/lib/formatters";
 import type { EngineModelsPlatform } from "@/api/types";
 import { IMAGE_QUALITIES, type EngineModelsPage, type SlotDraft } from "../hooks/useEngineModelsPage";
 
@@ -53,7 +54,7 @@ function AssignForm({
   platform: EngineModelsPlatform;
   onClose: () => void;
 }) {
-  const { t } = useTranslation("common");
+  const { t, i18n } = useTranslation("common");
   const { slot } = draft;
   const [model, setModel] = useState(slot.model);
   const [quality, setQuality] = useState(slot.quality ?? "");
@@ -126,7 +127,9 @@ function AssignForm({
             <Group gap={4}>
               <IconCircleCheck size={16} color="var(--mantine-color-green-6)" />
               <HelperText size="xs" c="green">
-                {t("serverSettings.models.probe.answers", { cost: result.cost.toFixed(4) })}
+                {result.priced
+                  ? t("serverSettings.models.probe.answers", { cost: formatEuros(result.costEur, i18n.language) })
+                  : t("serverSettings.models.probe.answersUnpriced")}
               </HelperText>
             </Group>
           ) : (

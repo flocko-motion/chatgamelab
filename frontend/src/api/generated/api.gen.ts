@@ -283,6 +283,12 @@ export interface ChooseRequest {
   offer: string;
 }
 
+export interface ClassCost {
+  class: ModelClass;
+  costEur: number;
+  priced: boolean;
+}
+
 export interface CompleteRegistrationReq {
   acceptTerms?: boolean;
   ageGroup: string;
@@ -1248,7 +1254,7 @@ export interface ProbeEngineModelReq {
 
 export interface ProbeEngineModelResp {
   answers: boolean;
-  cost: number;
+  costEur: number;
   message?: string;
   priced: boolean;
   problem?: string;
@@ -1749,6 +1755,7 @@ export interface UsageRecord {
   cachedInputTokens?: number;
   class?: ModelClass;
   cost: number;
+  costEur: number;
   images?: number;
   inputTokens?: number;
   model: string;
@@ -1759,10 +1766,13 @@ export interface UsageRecord {
 }
 
 export interface UsageReport {
+  byClass: ClassCost[];
   byModel: UsageRecord[];
   byNode: UsageRecord[];
   complete: boolean;
+  priceRead?: string;
   totalCost: number;
+  totalCostEur: number;
 }
 
 export interface UsageResp {

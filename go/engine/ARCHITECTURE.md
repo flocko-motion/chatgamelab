@@ -856,6 +856,16 @@ model the table lacks is of the class `unknown` and unpriced. An admin's entry
 for a model names its class too; one that names none keeps the code's, or
 takes the class its media suggest.
 
+A report says its cost in **euros** beside the dollars the prices are in: per
+block, per model, per class and in all, with the oldest date a price of its
+models was read. The engine converts, at the exchange rate of the month the
+session started in (UTC); the session keeps its start with its spec, so a
+resumed one converts as before. The platform records a play as started at
+that same moment, and its usage query converts a session at the month it
+started in, so the insights and an overview go by the same rate. A month whose rate is not published yet, as in its first
+days, takes the last known one until its own arrives. The euros a reader
+shows are the report's.
+
 ### Published values
 
 The exchange rate and most prices are values someone else publishes. One

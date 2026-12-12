@@ -1732,7 +1732,8 @@
         "probe": {
           "button": "Testen",
           "none": "Modelle für diese Aufgabe lassen sich noch nicht testen.",
-          "answers": "Antwortet (Kosten ${{cost}})",
+          "answers": "Antwortet (Kosten {{cost}})",
+          "answersUnpriced": "Antwortet (Kosten unbekannt)",
           "failed": "Antwortet nicht: {{message}}"
         },
         "entry": {
@@ -2169,8 +2170,14 @@
       "endOfUtterance": "(Ende der Äußerung)",
       "transcript": "Gespräch",
       "nothingSpent": "Noch nichts verbraucht.",
-      "total": "gesamt",
-      "totalPartly": "gesamt (teils ohne Preis)",
+      "costSoFar": "Kosten bisher",
+      "costNote": "Geschätzt nach Preisstand {{date}}. Die tatsächliche Rechnung des KI-Anbieters kann abweichen.",
+      "costNoteUndated": "Eine Schätzung. Die tatsächliche Rechnung des KI-Anbieters kann abweichen.",
+      "classText": "Text",
+      "classImage": "Bild",
+      "classTextAndAudio": "Text und Audio",
+      "classLive": "Live-Gespräch",
+      "classUnknown": "Unbekannt",
       "fill": "{{share}} % · {{tokens}} von {{window}} Tokens",
       "tokens": "{{n}} Tokens",
       "audioTokens": "{{n}} Audio-Tokens",

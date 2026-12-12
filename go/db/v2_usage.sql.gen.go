@@ -8,6 +8,7 @@ package db
 import (
 	"context"
 	"database/sql"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -91,18 +92,19 @@ func (q *Queries) V2CountPlayTurn(ctx context.Context, sessionID uuid.UUID) erro
 
 const v2CreatePlay = `-- name: V2CreatePlay :exec
 
-INSERT INTO play (session_id, game_id, workshop_id, institution_id, game_share_id)
-SELECT $1::uuid, $2::uuid, $3::uuid,
+INSERT INTO play (session_id, started_at, game_id, workshop_id, institution_id, game_share_id)
+SELECT $1::uuid, $2::timestamptz, $3::uuid, $4::uuid,
   COALESCE(
-    (SELECT w.institution_id FROM workshop w WHERE w.id = $3::uuid),
+    (SELECT w.institution_id FROM workshop w WHERE w.id = $4::uuid),
     (SELECT r.institution_id FROM user_role r
-     WHERE r.user_id = $4::uuid AND r.role IN ('head', 'staff') AND r.institution_id IS NOT NULL
+     WHERE r.user_id = $5::uuid AND r.role IN ('head', 'staff') AND r.institution_id IS NOT NULL
      LIMIT 1)),
-  $5::uuid
+  $6::uuid
 `
 
 type V2CreatePlayParams struct {
 	SessionID   uuid.UUID     `json:"session_id"`
+	StartedAt   time.Time     `json:"started_at"`
 	GameID      uuid.UUID     `json:"game_id"`
 	WorkshopID  uuid.NullUUID `json:"workshop_id"`
 	UserID      uuid.UUID     `json:"user_id"`
@@ -114,9 +116,12 @@ type V2CreatePlayParams struct {
 // (core/usage.go, core/internal/sessionstore), and summed by the usage query.
 // The row a session leaves behind, made with the session. Where it is
 // played: its workshop's organisation, else the player's own (head, staff).
+// It starts when the session does, by the session's own clock, so both
+// convert its cost at the same month's exchange rate.
 func (q *Queries) V2CreatePlay(ctx context.Context, arg V2CreatePlayParams) error {
 	_, err := q.db.ExecContext(ctx, v2CreatePlay,
 		arg.SessionID,
+		arg.StartedAt,
 		arg.GameID,
 		arg.WorkshopID,
 		arg.UserID,

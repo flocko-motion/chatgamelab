@@ -1732,7 +1732,8 @@
         "probe": {
           "button": "Test",
           "none": "Models for this task cannot be tested yet.",
-          "answers": "Answers (cost ${{cost}})",
+          "answers": "Answers (cost {{cost}})",
+          "answersUnpriced": "Answers (cost unknown)",
           "failed": "Does not answer: {{message}}"
         },
         "entry": {
@@ -2169,8 +2170,14 @@
       "endOfUtterance": "(end of utterance)",
       "transcript": "conversation",
       "nothingSpent": "Nothing spent yet.",
-      "total": "total",
-      "totalPartly": "total (partly unpriced)",
+      "costSoFar": "Cost so far",
+      "costNote": "Estimated from prices as of {{date}}. The AI provider's actual bill may differ.",
+      "costNoteUndated": "An estimate. The AI provider's actual bill may differ.",
+      "classText": "Text",
+      "classImage": "Image",
+      "classTextAndAudio": "Text and audio",
+      "classLive": "Live conversation",
+      "classUnknown": "Unknown",
       "fill": "{{share}}% · {{tokens}} of {{window}} tokens",
       "tokens": "{{n}} tokens",
       "audioTokens": "{{n}} audio tokens",

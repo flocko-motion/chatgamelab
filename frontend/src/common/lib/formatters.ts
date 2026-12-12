@@ -78,3 +78,19 @@ export function formatTime(dateString?: string, locale?: string): string {
     minute: '2-digit',
   });
 }
+
+/**
+ * Format a small amount of euros, such as one request's cost, to a hundredth
+ * of a cent in the locale's way of writing money
+ * @param amount - The amount in euros
+ * @param locale - Optional locale (defaults to browser locale)
+ * @returns The amount with the euro sign, e.g. "0,0003 €"
+ */
+export function formatEuros(amount: number, locale?: string): string {
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+  }).format(amount);
+}

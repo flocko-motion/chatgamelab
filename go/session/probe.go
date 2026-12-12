@@ -13,14 +13,15 @@ import (
 	"github.com/google/uuid"
 )
 
-// ProbeResult says whether a model answered a probe, and what the probe cost.
+// ProbeResult says whether a model answered a probe, and what the probe
+// cost, in euros at this month's exchange rate.
 type ProbeResult struct {
 	Answers bool
 	// Problem is the engine's problem when it did not answer ("failed",
 	// "key_rejected", …), or "no_probe" for a model type without a probe.
 	Problem string
 	Message string
-	Cost    float64
+	CostEUR float64
 	Priced  bool
 }
 
@@ -51,7 +52,7 @@ func ProbeModel(ctx context.Context, platform engine.Platform, kind engine.Model
 
 	usage, err := engine.ProbeModel(ctx, chosen.Offer, kind, model)
 	chosen.Payer.RecordUsage(context.WithoutCancel(ctx), usage)
-	result := ProbeResult{Answers: err == nil, Cost: usage.TotalCost, Priced: usage.Complete}
+	result := ProbeResult{Answers: err == nil, CostEUR: usage.TotalCostEUR, Priced: usage.Complete}
 	var refusal *engine.Refusal
 	switch {
 	case err == nil:
@@ -66,6 +67,6 @@ func ProbeModel(ctx context.Context, platform engine.Platform, kind engine.Model
 		result.Problem, result.Message = string(engine.ProblemFailed), err.Error()
 	}
 	log.Info("model probed", "platform", platform, "type", kind, "model", model, "source", chosen.Payer.Source,
-		"answers", result.Answers, "problem", result.Problem, "cost", result.Cost)
+		"answers", result.Answers, "problem", result.Problem, "cost_eur", result.CostEUR)
 	return result, nil
 }
