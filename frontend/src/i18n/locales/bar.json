@@ -1717,6 +1717,7 @@
           },
           "prices": "Preise",
           "pricesHint": "In Dollar, so wia s auf da Preisseitn vom Anbieter steht. Lass a Feld leer, wenn des Modell so ned abgerechnet wird.",
+          "pricesListed": "Werd oamoi am Dog vo {{source}} ghoit, zletzt am {{date}}. Den Preis konnst do ned ändern.",
           "remove": "Modell entfernen",
           "reset": "Zruck zu de Werten von da Engine",
           "takes": "Nimmt",

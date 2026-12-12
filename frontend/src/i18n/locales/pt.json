@@ -1717,6 +1717,7 @@
           },
           "prices": "Preços",
           "pricesHint": "Em dólares, conforme listado na página de preços do provedor. Deixe um campo vazio quando o modelo não for cobrado dessa forma.",
+          "pricesListed": "Obtido uma vez por dia de {{source}}, a última vez em {{date}}. Este preço não pode ser alterado aqui.",
           "remove": "Remover o modelo",
           "reset": "Voltar aos valores da engine",
           "takes": "Recebe",

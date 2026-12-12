@@ -72,16 +72,32 @@ func (s *EngineModelsTestSuite) TestAModelMustFitItsTask() {
 // the code's figures back.
 func (s *EngineModelsTestSuite) TestTheAdminRepricesACodeModel() {
 	admin := s.DevUser()
-	models := Must(admin.AddTextModel("openai", "gpt-5.6-luna", 9, 9, 1_050_000))
-	row, _ := testutil.ModelRow(models, "openai", "gpt-5.6-luna")
+	models := Must(admin.PriceModel("openai", "gpt-audio-1.5", 9, 9))
+	row, _ := testutil.ModelRow(models, "openai", "gpt-audio-1.5")
 	s.True(row.Overridden)
 	s.Equal("admin", row.Facts.Source)
 	s.NotNil(row.Default)
 
-	models = Must(admin.ResetEngineModelEntry("openai", "gpt-5.6-luna"))
-	row, _ = testutil.ModelRow(models, "openai", "gpt-5.6-luna")
+	models = Must(admin.ResetEngineModelEntry("openai", "gpt-audio-1.5"))
+	row, _ = testutil.ModelRow(models, "openai", "gpt-audio-1.5")
 	s.False(row.Overridden)
 	s.NotEqual("admin", row.Facts.Source)
+}
+
+// A model the price list holds has its price read from there: the admin sees
+// where it comes from and cannot set it.
+func (s *EngineModelsTestSuite) TestTheAdminCannotPriceAListedModel() {
+	admin := s.DevUser()
+	row, _ := testutil.ModelRow(Must(admin.EngineModels()), "openai", "gpt-5.6-luna")
+	s.NotNil(row.Facts.PriceListId)
+	s.Equal("https://models.dev/api.json", row.Facts.Source)
+
+	_, err := admin.PriceModel("openai", "gpt-5.6-luna", 9, 9)
+	s.Invalid(err)
+
+	after, _ := testutil.ModelRow(Must(admin.EngineModels()), "openai", "gpt-5.6-luna")
+	s.False(after.Overridden)
+	s.Equal("https://models.dev/api.json", after.Facts.Source)
 }
 
 // Mistral's models are shown, not changed.
@@ -117,11 +133,11 @@ func (s *EngineModelsTestSuite) TestTheAdminSetsAPictureQualityAndResetsTheTiers
 // added models no tier runs.
 func (s *EngineModelsTestSuite) TestResettingTheModelTable() {
 	admin := s.DevUser()
-	Must(admin.AddTextModel("openai", "gpt-5.6-luna", 9, 9, 1_050_000))
+	Must(admin.PriceModel("openai", "gpt-audio-1.5", 9, 9))
 	Must(admin.AddTextModel("openai", "gpt-spare", 1, 1, 100_000))
 
 	models := Must(admin.ResetEngineModels("openai", "entries"))
-	row, _ := testutil.ModelRow(models, "openai", "gpt-5.6-luna")
+	row, _ := testutil.ModelRow(models, "openai", "gpt-audio-1.5")
 	s.False(row.Overridden)
 	_, listed := testutil.ModelRow(models, "openai", "gpt-spare")
 	s.False(listed)

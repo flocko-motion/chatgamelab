@@ -1717,6 +1717,7 @@
           },
           "prices": "Árak",
           "pricesHint": "Dollárban, a szolgáltató árlistáján szereplő módon. Hagyd üresen a mezőt, ha a modellt nem így számlázzák.",
+          "pricesListed": "Naponta egyszer töltődik le innen: {{source}}, legutóbb: {{date}}. Ez az ár itt nem módosítható.",
           "remove": "Modell eltávolítása",
           "reset": "Vissza a motor értékeihez",
           "takes": "Fogad",

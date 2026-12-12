@@ -2494,6 +2494,9 @@
           "price": {
             "$ref": "#/components/schemas/Price"
           },
+          "priceListId": {
+            "type": "string"
+          },
           "read": {
             "type": "string"
           },
@@ -12429,7 +12432,7 @@
     },
     "/api/system/engine-models/entry": {
       "put": {
-        "description": "the model if the table lacks it; admins only.\n\nNull facts give a code model back the code's figures and remove a model\nthe admin added. A model a tier runs a task on cannot leave the table or\nlose what the task needs (400). A change to a code model applies until the\nnext app version. Answers the engine's models as they now are.",
+        "description": "the model if the table lacks it; admins only.\n\nNull facts give a code model back the code's figures and remove a model\nthe admin added. A model a tier runs a task on cannot leave the table or\nlose what the task needs (400). A change to a code model applies until the\nnext app version. Answers the engine's models as they now are.\n\nA model whose facts name a priceListId has its price read from a published\nprice list, once a day: its entry names that price or none, and any other\nprice is refused (400). Its window and media are set as any model's.",
         "operationId": "putApiSystemEngine-modelsEntry",
         "requestBody": {
           "content": {

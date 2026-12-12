@@ -1717,6 +1717,7 @@
           },
           "prices": "Ceny",
           "pricesHint": "W dolarach, zgodnie z cennikiem dostawcy. Pozostaw pole puste, jeśli model nie jest w ten sposób rozliczany.",
+          "pricesListed": "Pobierana raz dziennie z {{source}}, ostatnio {{date}}. Tej ceny nie można tutaj ustawić.",
           "remove": "Usuń model",
           "reset": "Wróć do wartości silnika",
           "takes": "Przyjmuje",

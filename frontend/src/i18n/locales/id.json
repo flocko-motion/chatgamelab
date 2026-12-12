@@ -1717,6 +1717,7 @@
           },
           "prices": "Harga",
           "pricesHint": "Dalam dolar, sesuai yang tercantum di halaman harga penyedia. Biarkan bidang kosong jika model tidak ditagihkan dengan cara tersebut.",
+          "pricesListed": "Diambil sekali sehari dari {{source}}, terakhir pada {{date}}. Harga ini tidak dapat diubah di sini.",
           "remove": "Hapus model",
           "reset": "Kembali ke angka dari engine",
           "takes": "Menerima",

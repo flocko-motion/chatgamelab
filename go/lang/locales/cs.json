@@ -1717,6 +1717,7 @@
           },
           "prices": "Ceny",
           "pricesHint": "V dolarech, jak je uvádí ceník poskytovatele. Pokud se model tímto způsobem neúčtuje, ponechte pole prázdné.",
+          "pricesListed": "Načítá se jednou denně z {{source}}, naposledy {{date}}. Tuto cenu zde nelze nastavit.",
           "remove": "Odebrat model",
           "reset": "Zpět na hodnoty enginu",
           "takes": "Přijímá",

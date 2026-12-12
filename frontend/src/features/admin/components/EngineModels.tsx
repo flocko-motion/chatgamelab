@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ActionIcon, Badge, Group, Loader, Stack, Table, Text, Tooltip, UnstyledButton } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconAlertTriangle, IconArrowBackUp, IconCpu, IconPencil, IconPlus, IconTable } from "@tabler/icons-react";
@@ -6,9 +6,8 @@ import { useTranslation } from "react-i18next";
 import { TextButton } from "@components/buttons";
 import { BodyText, HelperText, Label } from "@components/typography";
 import { getAiQualityTierLabel } from "@/common/lib/aiQualityTier";
-import type { EngineModelsPlatform, ModelSlotView, ModelTableRowView, Price } from "@/api/types";
+import type { EngineModelsPlatform, ModelSlotView, ModelTableRowView } from "@/api/types";
 import {
-  PRICE_FIELDS,
   TIERS,
   useEngineModelsPage,
   type EngineModelsPage,
@@ -18,6 +17,7 @@ import {
 import { SettingsCard } from "./SettingsCard";
 import { AssignModelModal } from "./AssignModelModal";
 import { ModelEntryModal } from "./ModelEntryModal";
+import { PriceLine } from "./PriceLine";
 import classes from "./EngineModels.module.css";
 
 /**
@@ -301,22 +301,5 @@ function ModelTable({
         );
       })}
     </Stack>
-  );
-}
-
-/** A price as one line: every rate the model has, in dollars, each highlighted where it differs from the code's. */
-function PriceLine({ price, changed }: { price: Price; changed: (field: keyof Price) => boolean }) {
-  const { t } = useTranslation("common");
-  const fields = PRICE_FIELDS.filter((f) => price[f] || changed(f));
-  if (fields.length === 0) return <>{t("serverSettings.models.price.none")}</>;
-  return (
-    <>
-      {fields.map((f, i) => (
-        <Fragment key={f}>
-          {i > 0 && " · "}
-          <Changed on={changed(f)}>{t(`serverSettings.models.price.${f}`, { value: `$${price[f] ?? 0}` })}</Changed>
-        </Fragment>
-      ))}
-    </>
   );
 }

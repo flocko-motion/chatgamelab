@@ -452,7 +452,7 @@ runs it on the code's tables.
 - **A configurable platform takes the admin's overrides** (`Configurable`,
   OpenAI's): `engine.SetOverrides` gives a tier's task another model, keeping
   the slot's parameters, and replaces a model's entry in the model table or
-  adds one. Every catalogue read applies them, so a session launched after a
+  adds one; a price read from the price list stays (Usage and cost). Every catalogue read applies them, so a session launched after a
   change runs on it and one already running keeps what it settled on.
   `engine.CheckOverrides` refuses overrides the tables would not hold
   together with, so a model enters a tier only from the model table and
@@ -843,6 +843,41 @@ conversation's open time or a heard clip where the provider bills per minute,
 and pictures per picture. The engine prices them from the platform's model
 table and reports per block and per model, with a flag for whether every model
 was priced.
+
+### Published values
+
+The exchange rate and most prices are values someone else publishes. One
+component (`published`) holds them, and treats every source the same way:
+
+- **A fetch function** per source reads the publisher.
+- **A file in the release** (`published/release/`), written by that fetch
+  function and embedded in the build, is where every site starts.
+- **A running site** fetches at its start and once a day, in the background,
+  and keeps the result in memory. When the publisher does not answer, the
+  last known values stay, and the site asks again the next day.
+- **A fetched value more than tenfold off the release's** is dropped and
+  logged; the release's value stays.
+
+Each source has its own form and its own query:
+
+- **The exchange rate**: the European Central Bank's reference rate of the US
+  dollar to the euro, one rate a month, the first the bank publishes in it.
+  The release holds every month since usage is recorded; a site fetches the
+  months after. The query is the rate of a month; a month the history lacks,
+  as in a month's first days, takes the last month known. Whoever sums usage
+  converts each row at the rate of its month.
+- **The model prices**: models.dev, an open price list. It prices a model for
+  text in, cached text in and text out, at the base price. A model's entry in
+  its model table names its id in the price list; such a model's price, date
+  and source are the fetched ones, and the date is the day of the fetch. The
+  model table keeps by hand what a model takes and makes, its context window,
+  and the price of a model the list lacks. An admin's override sets such a
+  hand-kept price only.
+
+`cmd/published` writes the release's files with the sources' fetch functions,
+and with `-check` fails where a price in a file differs from its source. The
+check passes when the exchange rates lack a month, and passes with a warning
+when a source does not answer.
 
 ## Protocol
 

@@ -1742,6 +1742,7 @@
           "makes": "Makes",
           "prices": "Prices",
           "pricesHint": "In dollars, as the provider's price page lists them. Leave a field empty when the model is not billed that way.",
+          "pricesListed": "Read once a day from {{source}}, last on {{date}}. This price cannot be set here.",
           "price": {
             "inputPerMTok": "Input per million tokens",
             "cachedInputPerMTok": "Cached input per million tokens",

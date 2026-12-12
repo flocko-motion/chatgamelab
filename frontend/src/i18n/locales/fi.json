@@ -1717,6 +1717,7 @@
           },
           "prices": "Hinnat",
           "pricesHint": "Dollareina, sellaisina kuin palveluntarjoajan hinnastosivulla ilmoitetaan. Jätä kenttä tyhjäksi, jos mallia ei laskuteta tällä tavalla.",
+          "pricesListed": "Haetaan kerran päivässä lähteestä {{source}}, viimeksi {{date}}. Tätä hintaa ei voi muuttaa täällä.",
           "remove": "Poista malli",
           "reset": "Takaisin moottorin omiin arvoihin",
           "takes": "Ottaa vastaan",
