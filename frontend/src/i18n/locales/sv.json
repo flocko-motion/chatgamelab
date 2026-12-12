@@ -1717,6 +1717,7 @@
           },
           "prices": "Priser",
           "pricesHint": "I dollar, enligt leverantörens prissida. Lämna ett fält tomt när modellen inte debiteras på det sättet.",
+          "pricesListed": "Hämtas en gång om dagen från {{source}}, senast {{date}}. Det här priset kan inte ändras här.",
           "remove": "Ta bort modellen",
           "reset": "Tillbaka till motorns värden",
           "takes": "Tar emot",

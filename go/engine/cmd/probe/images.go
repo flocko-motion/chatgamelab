@@ -16,6 +16,7 @@ import (
 	"engine/internal/adapters"
 	"engine/internal/adapters/openai"
 	"engine/internal/devconfig"
+	"engine/published"
 )
 
 // probeImagePrompt is the scene every image probe draws: a game's kind of
@@ -58,7 +59,7 @@ func imagePlatforms() []imagePlatform {
 		image: func(k adapters.KeyFunc, model, quality, size string) adapters.Image {
 			return openai.NewImage(k, model, quality, size)
 		},
-		prices: openai.Models,
+		prices: published.ModelPrices.Current().On("openai", openai.Models),
 		tiers:  openai.Platform().Tiers,
 	}}
 }

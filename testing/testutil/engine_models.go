@@ -66,6 +66,14 @@ func (c caller) AddTextModel(platform, model string, inputPerMTok, outputPerMTok
 	})
 }
 
+// PriceModel sets a model's price for text per million tokens, leaving what
+// the model takes and makes as the code says.
+func (c caller) PriceModel(platform, model string, inputPerMTok, outputPerMTok float32) (EngineModels, error) {
+	return c.setEngineModelEntry(platform, model, &apiclient.ModelFactsOverride{
+		Price: apiclient.Price{InputPerMTok: &inputPerMTok, OutputPerMTok: &outputPerMTok},
+	})
+}
+
 // ResetEngineModelEntry gives a code model back the code's entry, and
 // removes a model the admin added.
 func (c caller) ResetEngineModelEntry(platform, model string) (EngineModels, error) {

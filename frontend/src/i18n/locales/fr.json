@@ -1717,6 +1717,7 @@
           },
           "prices": "Tarifs",
           "pricesHint": "En dollars, tels qu'indiqués sur la page tarifaire du fournisseur. Laissez un champ vide lorsque le modèle n'est pas facturé de cette manière.",
+          "pricesListed": "Récupéré une fois par jour depuis {{source}}, la dernière fois le {{date}}. Ce prix ne peut pas être modifié ici.",
           "remove": "Supprimer le modèle",
           "reset": "Revenir aux valeurs du moteur",
           "takes": "Accepte",

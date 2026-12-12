@@ -33,6 +33,7 @@ import (
 	"engine/api"
 	"engine/internal/adapters/mock"
 	"engine/internal/devconfig"
+	"engine/published"
 )
 
 func main() {
@@ -87,6 +88,9 @@ func main() {
 		s.Close()
 		return
 	}
+
+	// The euro's exchange rate and the models' prices, fetched now and once a day.
+	go published.Follow(context.Background())
 
 	// In-memory persistence: sessions are forgotten on exit.
 	store := &engine.MemoryPersist{}

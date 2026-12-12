@@ -1717,6 +1717,7 @@
           },
           "prices": "Qiimayaasha",
           "pricesHint": "Doollar ahaan, sida ku qoran bogga qiimayaasha bixiyaha. Meel bannaan ka tag haddii nooca aan sidaas loo dalacin.",
+          "pricesListed": "Waxaa maalintii hal mar laga soo qaadaa {{source}}, markii ugu dambeysay {{date}}. Qiimahan halkan laguma beddeli karo.",
           "remove": "Ka saar nooca",
           "reset": "Ku noqo tirooyinka matoorka",
           "takes": "Qaataa",

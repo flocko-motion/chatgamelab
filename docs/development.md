@@ -65,6 +65,22 @@ A development token for any user:
 `make help` lists the project's other commands: translations, the roadmap, the
 homepage preview, releases and more.
 
+## Published values
+
+The euro's exchange rate and most model prices come from public sources
+(`go/engine/published`). The release holds them as files, and a running site
+fetches newer ones itself.
+
+```bash
+make published          # fetch both sources and write the files in go/engine/published/release/
+make published-check    # fail if a price in the files differs from its source
+```
+
+Every pull request runs the check. When it fails, a provider changed a price:
+run `make published` and add the changed files to the pull request. A model
+gets its price from the price list by naming its id there in its model table
+(`PriceListID` in `go/engine/internal/adapters/*/models.go`).
+
 ## Running an instance
 
 A ChatGameLab instance runs on its own server and installs released versions;

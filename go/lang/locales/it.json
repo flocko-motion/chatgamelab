@@ -1717,6 +1717,7 @@
           },
           "prices": "Prezzi",
           "pricesHint": "In dollari, come indicato nella pagina dei prezzi del fornitore. Lascia vuoto un campo quando il modello non viene fatturato in quel modo.",
+          "pricesListed": "Recuperato una volta al giorno da {{source}}, l'ultima volta il {{date}}. Questo prezzo non può essere modificato qui.",
           "remove": "Rimuovi il modello",
           "reset": "Torna ai valori del motore",
           "takes": "Riceve",

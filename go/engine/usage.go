@@ -24,8 +24,9 @@ type UsageRecord struct {
 	AudioOutputTokens      int64   `json:"audioOutputTokens,omitempty"`
 	AudioSeconds           float64 `json:"audioSeconds,omitempty"`
 	Images                 int64   `json:"images,omitempty"`
-	// Cost is an estimate from the platform's hand-maintained model table, because providers
-	// do not publish prices through their APIs. Zero when the model is unpriced,
+	// Cost is an estimate from the platform's model table, whose prices are
+	// read from a price list or kept by hand, because providers do not
+	// publish prices through their APIs. Zero when the model is unpriced,
 	// which Priced distinguishes from genuinely free.
 	Cost   float64 `json:"cost"`
 	Priced bool    `json:"priced"`

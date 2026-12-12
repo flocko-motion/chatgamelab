@@ -14,17 +14,25 @@ var (
 	realtimeIn = []adapters.Medium{adapters.MediumText, adapters.MediumAudio, adapters.MediumImage}
 )
 
-// facts is a model's entry, read from the pricing page on a date.
+// facts is the entry of a model priced by hand, read from the pricing page
+// on a date.
 func facts(in, out []adapters.Medium, read string, price adapters.Price) adapters.ModelFacts {
 	return adapters.ModelFacts{In: in, Out: out, Price: price, Read: read, Source: pricing}
+}
+
+// listed is the entry of a model whose price the price list holds under the
+// model's own id.
+func listed(model string, in, out []adapters.Medium) adapters.ModelFacts {
+	return adapters.ModelFacts{In: in, Out: out, PriceListID: model}
 }
 
 // docs is a model's page in OpenAI's docs, where its context window is read.
 func docs(model string) string { return "https://developers.openai.com/api/docs/models/" + model }
 
-// Models is OpenAI's model table: what each model takes and makes, and its
-// price in dollars per million tokens, hand-maintained; a story or speech
-// model's context window as its docs page gives it.
+// Models is OpenAI's model table: what each model takes and makes, and a
+// story or speech model's context window as its docs page gives it. The text
+// models' prices come from the price list; the others' are kept here by hand,
+// in dollars per million tokens.
 //
 // Image models are priced at the text rate, as the engine sends no image in;
 // PerImage stays zero because the reported output tokens already price the
@@ -32,10 +40,10 @@ func docs(model string) string { return "https://developers.openai.com/api/docs/
 // GPT-Live bills per second a session stays open, so a silent minute costs a
 // minute.
 var Models = adapters.ModelTable{
-	"gpt-6.2-sol":   facts(textImage, text, "2026-11-22", adapters.Price{InputPerMTok: 2.00, CachedInputPerMTok: 0.10, OutputPerMTok: 10.00}).Windowed(1_050_000, "2026-11-22", docs("gpt-6.2-sol")),
-	"gpt-6.1-terra": facts(textImage, text, "2026-11-22", adapters.Price{InputPerMTok: 1.00, CachedInputPerMTok: 0.05, OutputPerMTok: 5.00}).Windowed(1_050_000, "2026-11-22", docs("gpt-6.1-terra")),
-	"gpt-6-luna":    facts(textImage, text, "2026-11-25", adapters.Price{InputPerMTok: 0.10, CachedInputPerMTok: 0.01, OutputPerMTok: 0.50}).Windowed(1_050_000, "2026-11-25", docs("gpt-6-luna")),
-	"gpt-5.6-luna":  facts(textImage, text, "2026-08-11", adapters.Price{InputPerMTok: 0.20, CachedInputPerMTok: 0.02, OutputPerMTok: 1.20}).Windowed(1_050_000, "2026-11-22", docs("gpt-5.6-luna")),
+	"gpt-6.2-sol":   listed("gpt-6.2-sol", textImage, text).Windowed(1_050_000, "2026-11-22", docs("gpt-6.2-sol")),
+	"gpt-6.1-terra": listed("gpt-6.1-terra", textImage, text).Windowed(1_050_000, "2026-11-22", docs("gpt-6.1-terra")),
+	"gpt-6-luna":    listed("gpt-6-luna", textImage, text).Windowed(1_050_000, "2026-11-25", docs("gpt-6-luna")),
+	"gpt-5.6-luna":  listed("gpt-5.6-luna", textImage, text).Windowed(1_050_000, "2026-11-22", docs("gpt-5.6-luna")),
 
 	"gpt-image-2.6-flare": facts(textImage, imageOut, "2026-11-24", adapters.Price{InputPerMTok: 5.00, CachedInputPerMTok: 1.25, OutputPerMTok: 30.00}),
 	"gpt-image-2.5-flare": facts(textImage, imageOut, "2026-08-11", adapters.Price{InputPerMTok: 5.00, CachedInputPerMTok: 1.25, OutputPerMTok: 30.00}),

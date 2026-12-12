@@ -1717,6 +1717,7 @@
           },
           "prices": "Fiyatlar",
           "pricesHint": "Sağlayıcının fiyat sayfasında listelendiği şekilde dolar cinsinden. Model bu şekilde ücretlendirilmiyorsa alanı boş bırakın.",
+          "pricesListed": "Günde bir kez {{source}} kaynağından alınır, en son {{date}} tarihinde. Bu fiyat burada değiştirilemez.",
           "remove": "Modeli kaldır",
           "reset": "Motorun değerlerine dön",
           "takes": "Alır",

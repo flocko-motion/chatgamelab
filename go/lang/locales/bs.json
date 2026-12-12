@@ -1717,6 +1717,7 @@
           },
           "prices": "Cijene",
           "pricesHint": "U dolarima, onako kako su navedene na stranici s cijenama pružaoca usluge. Ostavite polje prazno kada se model ne naplaćuje na taj način.",
+          "pricesListed": "Preuzima se jednom dnevno sa {{source}}, posljednji put {{date}}. Ova cijena se ovdje ne može postaviti.",
           "remove": "Ukloni model",
           "reset": "Vrati vrijednosti enginea",
           "takes": "Prima",

@@ -1742,6 +1742,7 @@
           "makes": "Erzeugt",
           "prices": "Preise",
           "pricesHint": "In Dollar, wie auf der Preisseite des Anbieters. Lass ein Feld leer, wenn das Modell so nicht abgerechnet wird.",
+          "pricesListed": "Wird einmal täglich von {{source}} abgerufen, zuletzt am {{date}}. Dieser Preis lässt sich hier nicht ändern.",
           "price": {
             "inputPerMTok": "Eingabe je Million Tokens",
             "cachedInputPerMTok": "Zwischengespeicherte Eingabe je Million Tokens",

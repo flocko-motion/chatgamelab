@@ -1,4 +1,4 @@
-.PHONY: help tools rebase pr release prerelease sync check-clean-tree check-on-feature docs translate translate-claude translate-apply translate-accept translate-check roadmap roadmap-local homepage-local embed-kit
+.PHONY: help tools rebase pr release prerelease sync check-clean-tree check-on-feature docs translate translate-claude translate-apply translate-accept translate-check published published-check roadmap roadmap-local homepage-local embed-kit
 
 # The release line this copy of the file belongs to. Each major version keeps
 # its own copy, so these two lines are what differs from one line to the next:
@@ -20,6 +20,8 @@ help:
 	@echo "make translate-apply  apply the improvements ticked in translation/proposals.md"
 	@echo "make translate-accept check texts translated by hand (or by an agent) and record them"
 	@echo "make translate-check  fail if any UI text still needs translating (what CI runs)"
+	@echo "make published        fetch the euro's exchange rate and the models' prices and write the release's files"
+	@echo "make published-check  fail if a price in the release's files differs from its source (what CI runs)"
 	@echo "make roadmap          rebuild the interactive roadmap from the issues now"
 	@echo "make roadmap-local    the interactive roadmap on http://localhost:8765, from the live issues or the last ones read"
 	@echo "make homepage-local   the homepage on http://localhost:8766, as Pages serves it; edits show on reload"
@@ -76,6 +78,14 @@ translate-accept:
 
 translate-check:
 	go run ./translation --check
+
+# The values others publish (go/engine/published): the release holds them as
+# files, written by the fetch a running site uses.
+published:
+	cd go/engine && go run ./cmd/published
+
+published-check:
+	cd go/engine && go run ./cmd/published -check
 
 # Force-pushes: only ever run this on your own feature branch.
 rebase:

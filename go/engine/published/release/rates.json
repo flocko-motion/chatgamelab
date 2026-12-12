@@ -1,0 +1,10 @@
+{
+  "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A",
+  "months": [
+    {
+      "month": "2026-12",
+      "day": "2026-12-01",
+      "usdPerEur": 1.0907
+    }
+  ]
+}

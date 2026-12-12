@@ -28,7 +28,8 @@ type ModelSlot struct {
 // it: what it takes and makes, its price, its context window (zero:
 // unknown), and the day they set it. It stands for the whole entry: an empty
 // In or Out keeps what the code's entry says, as for a model the admin only
-// prices.
+// prices. The price of a model the price list holds stays the price list's
+// (CheckModelEntry).
 type ModelFactsOverride struct {
 	In     []Medium `json:"in,omitempty"`
 	Out    []Medium `json:"out,omitempty"`
@@ -87,6 +88,25 @@ func SetOverrides(o Overrides) error {
 func CheckOverrides(o Overrides) error {
 	_, err := checked(o)
 	return err
+}
+
+// CheckModelEntry says whether an admin may set a model's entry to f: the
+// price of a model the price list holds (ModelFacts.PriceListID) is fetched,
+// so its entry names that price or none. Nil, a reset, is always taken.
+func CheckModelEntry(platform Platform, model string, f *ModelFactsOverride) error {
+	if f == nil {
+		return nil
+	}
+	for _, p := range defaultEntries() {
+		if Platform(p.ID) != platform {
+			continue
+		}
+		facts := p.Facts[model]
+		if facts.PriceListID != "" && f.Price != (Price{}) && f.Price != facts.Price {
+			return fmt.Errorf("%s %s: its price is read from %s and cannot be set", platform, model, facts.Source)
+		}
+	}
+	return nil
 }
 
 // checked is a copy of o sharing nothing with the caller, or why the engine
@@ -163,7 +183,7 @@ func knownModelType(t ModelType) bool {
 // slot takes the admin's model, and a picture their quality, keeping its
 // other parameters; a model's entry is the admin's,
 // dated and sourced as theirs, keeping the code's media where the admin named
-// none.
+// none, and the price list's price where the model has one.
 func (o Overrides) apply(p adapters.Platform) adapters.Platform {
 	if !p.Configurable {
 		return p
@@ -192,7 +212,9 @@ func (o Overrides) apply(p adapters.Platform) adapters.Platform {
 		if len(f.Out) > 0 {
 			facts.Out = slices.Clone(f.Out)
 		}
-		facts.Price, facts.Read, facts.Source = f.Price, f.Since, OverrideSource
+		if facts.PriceListID == "" {
+			facts.Price, facts.Read, facts.Source = f.Price, f.Since, OverrideSource
+		}
 		facts.Window, facts.WindowRead, facts.WindowSource = f.Window, f.Since, OverrideSource
 		p.Facts[model] = facts
 	}

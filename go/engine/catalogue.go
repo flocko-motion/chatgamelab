@@ -11,6 +11,7 @@ import (
 	"engine/internal/adapters/mock"
 	"engine/internal/adapters/openai"
 	"engine/internal/genre"
+	"engine/published"
 )
 
 // The catalogue's parts, re-exported so a caller can read them without importing internal/.
@@ -64,9 +65,15 @@ type PlatformInfo struct {
 }
 
 // defaultEntries is every platform the engine runs as its code sets it, the
-// mock last.
+// mock last, with the price list's prices as they stand on the models that
+// name their id in it.
 func defaultEntries() []adapters.Platform {
-	return []adapters.Platform{openai.Platform(), mistral.Platform(), mock.Platform()}
+	entries := []adapters.Platform{openai.Platform(), mistral.Platform(), mock.Platform()}
+	prices := published.ModelPrices.Current()
+	for i, p := range entries {
+		entries[i].Facts = prices.On(p.ID, p.Facts)
+	}
+	return entries
 }
 
 // catalogueEntries is every platform the engine runs, with the admin's
