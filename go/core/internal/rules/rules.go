@@ -18,6 +18,7 @@ var Rules = map[Role]Grants{
 			{Read, SiteSettings, Everywhere},
 			{Edit, SiteSettings, Everywhere},
 			{Manage, Site, Everywhere},
+			{Read, Usage, Everywhere},              // what every key paid and how much was played: sums, no player
 			{Create, OrganisationCard, Everywhere}, // with its operator and address
 			{Read, OrganisationCard, Everywhere},
 			{List, OrganisationCard, Everywhere},
@@ -343,6 +344,7 @@ var Rules = map[Role]Grants{
 
 			{List, ApiKeyShare, PaidByOwnKey},
 			{Manage, ApiKeyShare, PaidByOwnKey}, // taking a share back stops what draws from it
+			{Read, Usage, PaidByOwnKey},         // what their keys paid, whoever played
 		},
 		InWorkshop: {
 			{Copy, GameContent, OfCurrentWorkshop}, // reading the workshop's games and creating one

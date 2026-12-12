@@ -156,6 +156,7 @@ var vocabulary = map[string]string{
 	"Active":                     string(rules.Active),
 	"ApiKey":                     string(rules.ApiKey),
 	"ApiKeyShare":                string(rules.ApiKeyShare),
+	"Usage":                      string(rules.Usage),
 	"PaidByOwnKey":               string(rules.PaidByOwnKey),
 	"PaidByOwnOrganisation":      string(rules.PaidByOwnOrganisation),
 	"SharedWithOwnOrganisation":  string(rules.SharedWithOwnOrganisation),

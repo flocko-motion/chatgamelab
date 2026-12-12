@@ -15,7 +15,7 @@ SELECT gs.id, gs.created_at, gs.created_by, gs.token, gs.remaining, gs.ai_qualit
   gs.game_id, g.name AS game_name,
   gs.workshop_id, w.name AS workshop_name,
   gs.api_key_share_id, c.source_share_id,
-  k.id AS key_id, k.name AS key_name, k.platform, k.user_id AS owner_id,
+  k.id AS key_id, k.name AS key_name, k.platform, k.user_id::uuid AS owner_id,
   COALESCE(src.institution_id, gs.institution_id) AS paying_organisation,
   COALESCE(
      (@manage_own::bool          AND gs.created_by = sqlc.narg(caller)::uuid)
@@ -25,8 +25,8 @@ SELECT gs.id, gs.created_at, gs.created_by, gs.token, gs.remaining, gs.ai_qualit
      false)::bool AS may_manage
 FROM game_share gs
 JOIN game g             ON g.id = gs.game_id
-JOIN api_key_share c    ON c.id = gs.api_key_share_id
-JOIN api_key k          ON k.id = c.api_key_id
+JOIN api_key_share c    ON c.id = gs.api_key_share_id AND c.deleted_at IS NULL
+JOIN api_key k          ON k.id = c.api_key_id AND k.deleted_at IS NULL
 LEFT JOIN api_key_share src ON src.id = c.source_share_id
 LEFT JOIN workshop w    ON w.id = gs.workshop_id
 WHERE (sqlc.narg(id)::uuid IS NULL OR gs.id = sqlc.narg(id)::uuid)
@@ -61,8 +61,8 @@ SELECT gs.id, gs.token, gs.enabled, gs.embed_mode, gs.verified_page_id, gs.insti
   gs.api_key_share_id, c.source_share_id,
   k.id AS key_id, k.name AS key_name, k.platform
 FROM game_share gs
-JOIN api_key_share c        ON c.id = gs.api_key_share_id
-JOIN api_key k              ON k.id = c.api_key_id
+JOIN api_key_share c        ON c.id = gs.api_key_share_id AND c.deleted_at IS NULL
+JOIN api_key k              ON k.id = c.api_key_id AND k.deleted_at IS NULL
 LEFT JOIN verified_page vp  ON vp.id = gs.verified_page_id
 WHERE gs.game_id = @game_id::uuid AND gs.embed;
 

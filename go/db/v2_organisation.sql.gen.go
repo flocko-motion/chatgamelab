@@ -295,10 +295,12 @@ func (q *Queries) V2OrganisationNameTaken(ctx context.Context, name string) (boo
 
 const v2OrganisationSharesAndLinks = `-- name: V2OrganisationSharesAndLinks :many
 WITH org_share AS (
-  SELECT k.id FROM api_key_share k WHERE k.institution_id = $1 AND k.game_id IS NULL
+  SELECT k.id FROM api_key_share k
+  WHERE k.institution_id = $1 AND k.game_id IS NULL AND k.deleted_at IS NULL
 ), share AS (
   SELECT id FROM org_share
-  UNION SELECT s.id FROM api_key_share s WHERE s.source_share_id IN (SELECT id FROM org_share)
+  UNION SELECT s.id FROM api_key_share s
+        WHERE s.source_share_id IN (SELECT id FROM org_share) AND s.deleted_at IS NULL
   UNION SELECT gs.api_key_share_id FROM game_share gs
         LEFT JOIN workshop w ON w.id = gs.workshop_id
         WHERE gs.institution_id = $1 OR w.institution_id = $1

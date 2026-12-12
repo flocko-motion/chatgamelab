@@ -48,7 +48,8 @@ func deleteGameRows(ctx context.Context, q *db.Queries, id uuid.UUID, forGood bo
 
 // deleteAccount deletes an account for good: its games, its keys with all
 // they pay for, its favourites, roles and invites, then the account and its
-// sessions.
+// sessions. Its keys stay on record for the usage they paid, without owner
+// and name: they lead to no one.
 func deleteAccount(ctx context.Context, user uuid.UUID) error {
 	q := store.Queries()
 	games, err := q.V2GamesCreatedBy(ctx, uuid.NullUUID{UUID: user, Valid: true})
@@ -86,7 +87,7 @@ func deleteAccount(ctx context.Context, user uuid.UUID) error {
 			func() error { return q.V2ClearDefaultShare(ctx, user) },
 			func() error { return q.V2DeleteFavouritesOf(ctx, user) },
 			func() error { return q.V2DeleteUserRoles(ctx, user) },
-			func() error { return q.V2ClearFreeUseKeyOf(ctx, user) },
+			func() error { return q.V2ForgetKeyOwner(ctx, user) },
 			func() error { return q.V2DeleteInvitesFor(ctx, id) },
 			func() error { return q.V2ClearInvitesAcceptedBy(ctx, id) },
 			func() error { return q.V2ClearOriginalCreator(ctx, id) },

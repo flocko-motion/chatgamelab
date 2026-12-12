@@ -1714,6 +1714,7 @@ type KeyShareView struct {
 	Meta           KeyShareMeta        `json:"meta"`
 	Remaining      *int                `json:"remaining,omitempty"`
 	Self           bool                `json:"self"`
+	Site           bool                `json:"site"`
 	SourceShareId  *openapi_types.UUID `json:"sourceShareId,omitempty"`
 }
 
@@ -1798,24 +1799,26 @@ type ModelClass string
 
 // ModelFacts defines model for ModelFacts.
 type ModelFacts struct {
-	In           []Medium `json:"in"`
-	Out          []Medium `json:"out"`
-	Price        Price    `json:"price"`
-	PriceListId  *string  `json:"priceListId,omitempty"`
-	Read         string   `json:"read"`
-	Source       string   `json:"source"`
-	Window       *int     `json:"window,omitempty"`
-	WindowRead   *string  `json:"windowRead,omitempty"`
-	WindowSource *string  `json:"windowSource,omitempty"`
+	Class        ModelClass `json:"class"`
+	In           []Medium   `json:"in"`
+	Out          []Medium   `json:"out"`
+	Price        Price      `json:"price"`
+	PriceListId  *string    `json:"priceListId,omitempty"`
+	Read         string     `json:"read"`
+	Source       string     `json:"source"`
+	Window       *int       `json:"window,omitempty"`
+	WindowRead   *string    `json:"windowRead,omitempty"`
+	WindowSource *string    `json:"windowSource,omitempty"`
 }
 
 // ModelFactsOverride defines model for ModelFactsOverride.
 type ModelFactsOverride struct {
-	In     *[]Medium `json:"in,omitempty"`
-	Out    *[]Medium `json:"out,omitempty"`
-	Price  Price     `json:"price"`
-	Since  string    `json:"since"`
-	Window *int      `json:"window,omitempty"`
+	Class  *ModelClass `json:"class,omitempty"`
+	In     *[]Medium   `json:"in,omitempty"`
+	Out    *[]Medium   `json:"out,omitempty"`
+	Price  Price       `json:"price"`
+	Since  string      `json:"since"`
+	Window *int        `json:"window,omitempty"`
 }
 
 // ModelSlotView defines model for ModelSlotView.
@@ -2707,18 +2710,20 @@ type UsagePurpose string
 
 // UsageRecord defines model for UsageRecord.
 type UsageRecord struct {
-	AudioInputTokens       *int     `json:"audioInputTokens,omitempty"`
-	AudioOutputTokens      *int     `json:"audioOutputTokens,omitempty"`
-	AudioSeconds           *float32 `json:"audioSeconds,omitempty"`
-	CachedAudioInputTokens *int     `json:"cachedAudioInputTokens,omitempty"`
-	CachedInputTokens      *int     `json:"cachedInputTokens,omitempty"`
-	Cost                   float32  `json:"cost"`
-	Images                 *int     `json:"images,omitempty"`
-	InputTokens            *int     `json:"inputTokens,omitempty"`
-	Model                  string   `json:"model"`
-	Node                   *string  `json:"node,omitempty"`
-	OutputTokens           *int     `json:"outputTokens,omitempty"`
-	Priced                 bool     `json:"priced"`
+	AudioInputTokens       *int        `json:"audioInputTokens,omitempty"`
+	AudioOutputTokens      *int        `json:"audioOutputTokens,omitempty"`
+	AudioSeconds           *float32    `json:"audioSeconds,omitempty"`
+	CachedAudioInputTokens *int        `json:"cachedAudioInputTokens,omitempty"`
+	CachedInputTokens      *int        `json:"cachedInputTokens,omitempty"`
+	Class                  *ModelClass `json:"class,omitempty"`
+	Cost                   float32     `json:"cost"`
+	Images                 *int        `json:"images,omitempty"`
+	InputTokens            *int        `json:"inputTokens,omitempty"`
+	Model                  string      `json:"model"`
+	Node                   *string     `json:"node,omitempty"`
+	OutputTokens           *int        `json:"outputTokens,omitempty"`
+	PriceRead              *string     `json:"priceRead,omitempty"`
+	Priced                 bool        `json:"priced"`
 }
 
 // UsageReport defines model for UsageReport.
@@ -2743,6 +2748,7 @@ type UsageSum struct {
 	AudioSeconds           float32             `json:"audioSeconds"`
 	CachedAudioInputTokens int                 `json:"cachedAudioInputTokens"`
 	CachedInputTokens      int                 `json:"cachedInputTokens"`
+	CostEur                *float32            `json:"costEur,omitempty"`
 	CostUsd                float32             `json:"costUsd"`
 	Day                    *string             `json:"day,omitempty"`
 	GameId                 *openapi_types.UUID `json:"gameId,omitempty"`
@@ -2758,6 +2764,7 @@ type UsageSum struct {
 	Platform               *string             `json:"platform,omitempty"`
 	PriceRead              *string             `json:"priceRead,omitempty"`
 	Priced                 bool                `json:"priced"`
+	RateRead               *string             `json:"rateRead,omitempty"`
 	Sessions               int                 `json:"sessions"`
 	Turns                  int                 `json:"turns"`
 	WorkshopId             *openapi_types.UUID `json:"workshopId,omitempty"`

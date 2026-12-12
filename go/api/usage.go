@@ -1,7 +1,7 @@
 // package: api / schemaf endpoints
 // type:    logic
 // job:     the usage query: what play and editing cost, summed, narrowed and grouped as the caller asks
-// limits:  checks the query's form only; the sums and who sees which are the core's
+// limits:  checks the query's form only; the sums and who sees which are the core's (core/usage.go)
 package api
 
 import (
@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"cgl/core"
 	"engine"
 
 	schemafapi "github.com/flocko-motion/schemaf/api"
@@ -61,12 +62,20 @@ type GetUsageEndpoint struct{}
 func (GetUsageEndpoint) Method() string             { return "GET" }
 func (GetUsageEndpoint) Path() string               { return "/api/usage" }
 func (GetUsageEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
-func (GetUsageEndpoint) Handle(_ context.Context, req UsageReq) (UsageResp, error) {
-	if err := req.check(); err != nil {
+func (GetUsageEndpoint) Handle(ctx context.Context, req UsageReq) (UsageResp, error) {
+	q, err := req.query()
+	if err != nil {
 		return UsageResp{}, err
 	}
-	// The sums are the core's; until it holds usage, there is none to sum.
-	return UsageResp{Rows: []UsageSum{}}, nil
+	sums, err := core.Usage(ctx, q)
+	if err != nil {
+		return UsageResp{}, err
+	}
+	rows := make([]UsageSum, len(sums))
+	for i, s := range sums {
+		rows[i] = usageSum(s)
+	}
+	return UsageResp{Rows: rows}, nil
 }
 
 // UsagePurpose is what usage was for.
@@ -137,52 +146,58 @@ const UsageNone = "none"
 // usageDayLayout is the form of a day in the usage query.
 const usageDayLayout = "2006-01-02"
 
-// check refuses a query whose form is wrong.
-func (r UsageReq) check() error {
-	from, err := parseUsageDay(r.From, "from")
-	if err != nil {
-		return err
+// query is the request as the core's usage query, refusing one whose form
+// is wrong.
+func (r UsageReq) query() (core.UsageQuery, error) {
+	var q core.UsageQuery
+	var err error
+	if q.From, err = parseUsageDay(r.From, "from"); err != nil {
+		return q, err
 	}
-	to, err := parseUsageDay(r.To, "to")
-	if err != nil {
-		return err
+	if q.To, err = parseUsageDay(r.To, "to"); err != nil {
+		return q, err
 	}
-	if r.From != nil && r.To != nil && to.Before(from) {
-		return errBadRequest("to is before from")
+	if q.From != nil && q.To != nil && q.To.Before(*q.From) {
+		return q, errBadRequest("to is before from")
 	}
-	for _, id := range []struct {
+	if q.Key, err = optionalID(r.ApiKeyID, "apiKeyId is no id"); err != nil {
+		return q, err
+	}
+	if q.Share, err = optionalID(r.ApiKeyShareID, "apiKeyShareId is no id"); err != nil {
+		return q, err
+	}
+	for _, ref := range []struct {
 		name string
 		raw  *string
-		// orNone: usage may lack the value, so none may be asked for.
-		orNone bool
+		into *core.UsageRef
 	}{
-		{"apiKeyId", r.ApiKeyID, false}, {"apiKeyShareId", r.ApiKeyShareID, false},
-		{"institutionId", r.InstitutionID, true}, {"payingInstitutionId", r.PayingInstitutionID, true},
-		{"workshopId", r.WorkshopID, true}, {"gameId", r.GameID, true}, {"gameShareId", r.GameShareID, true},
+		{"institutionId", r.InstitutionID, &q.Organisation}, {"payingInstitutionId", r.PayingInstitutionID, &q.PayingOrganisation},
+		{"workshopId", r.WorkshopID, &q.Workshop}, {"gameId", r.GameID, &q.Game}, {"gameShareId", r.GameShareID, &q.Link},
 	} {
-		if id.orNone && opt(id.raw) == UsageNone {
+		if opt(ref.raw) == UsageNone {
+			ref.into.None = true
 			continue
 		}
-		msg := id.name + " is no id"
-		if id.orNone {
-			msg += " and not " + UsageNone
-		}
-		if _, err := optionalID(id.raw, msg); err != nil {
-			return err
+		if ref.into.ID, err = optionalID(ref.raw, ref.name+" is no id and not "+UsageNone); err != nil {
+			return q, err
 		}
 	}
-	if r.Purpose != nil && !slices.Contains(usagePurposes, *r.Purpose) {
-		return errBadRequest("unknown purpose " + string(*r.Purpose) + "; known: " + known(usagePurposes))
+	if r.Purpose != nil {
+		if !slices.Contains(usagePurposes, *r.Purpose) {
+			return q, errBadRequest("unknown purpose " + string(*r.Purpose) + "; known: " + known(usagePurposes))
+		}
+		q.Purpose = string(*r.Purpose)
 	}
 	for i, g := range r.GroupBy {
 		if !slices.Contains(usageGroups, g) {
-			return errBadRequest("unknown grouping " + string(g) + "; known: " + known(usageGroups))
+			return q, errBadRequest("unknown grouping " + string(g) + "; known: " + known(usageGroups))
 		}
 		if slices.Contains(r.GroupBy[:i], g) {
-			return errBadRequest("grouping " + string(g) + " is named twice")
+			return q, errBadRequest("grouping " + string(g) + " is named twice")
 		}
+		q.GroupBy = append(q.GroupBy, core.UsageGroup(g))
 	}
-	return nil
+	return q, nil
 }
 
 // known lists the values a query parameter takes, for a refusal.
@@ -194,16 +209,44 @@ func known[T ~string](values []T) string {
 	return strings.Join(names, ", ")
 }
 
-// parseUsageDay parses the day a query parameter names; none is the zero time.
-func parseUsageDay(raw *string, name string) (time.Time, error) {
+// parseUsageDay parses the day a query parameter names; nil for none.
+func parseUsageDay(raw *string, name string) (*time.Time, error) {
 	if raw == nil {
-		return time.Time{}, nil
+		return nil, nil
 	}
 	day, err := time.Parse(usageDayLayout, *raw)
 	if err != nil {
-		return time.Time{}, errBadRequest(name + " is no day as YYYY-MM-DD")
+		return nil, errBadRequest(name + " is no day as YYYY-MM-DD")
 	}
-	return day, nil
+	return &day, nil
+}
+
+// usageSum is a row of the core's usage query as the API answers it.
+func usageSum(s core.UsageSum) UsageSum {
+	text := func(v string) *string {
+		if v == "" {
+			return nil
+		}
+		return &v
+	}
+	row := UsageSum{
+		Month: text(s.Month), Day: text(s.Day), Platform: text(s.Platform), Model: text(s.Model),
+		InstitutionID: s.Organisation, PayingInstitutionID: s.PayingOrganisation,
+		WorkshopID: s.Workshop, GameID: s.Game, GameShareID: s.Link, ApiKeyID: s.Key, ApiKeyShareID: s.Share,
+		CostUsd: s.CostUSD, Priced: s.Priced, PriceRead: text(s.PriceRead),
+		InputTokens: s.InputTokens, CachedInputTokens: s.CachedInputTokens, OutputTokens: s.OutputTokens,
+		AudioInputTokens: s.AudioInputTokens, CachedAudioInputTokens: s.CachedAudioInputTokens,
+		AudioOutputTokens: s.AudioOutputTokens, AudioSeconds: s.AudioSeconds, Images: s.Images,
+		Sessions: s.Sessions, Turns: s.Turns,
+	}
+	if s.RateRead != "" {
+		row.CostEur, row.RateRead = &s.CostEUR, &s.RateRead
+	}
+	if s.ModelClass != "" {
+		class := engine.ModelClass(s.ModelClass)
+		row.ModelClass = &class
+	}
+	return row
 }
 
 // UsageResp is the usage query's answer: one row per combination of the
@@ -246,6 +289,12 @@ type UsageSum struct {
 	// PriceRead is the oldest date a price in the sum was read, as
 	// YYYY-MM-DD; absent when no model in it had a price.
 	PriceRead *string `json:"priceRead,omitempty"`
+	// CostEur is the estimated cost in euro: each part of the sum converted
+	// at the exchange rate of the month of its day. RateRead is the oldest
+	// date a rate in the sum was read, as YYYY-MM-DD. Both are absent while
+	// the site knows no rate.
+	CostEur  *float64 `json:"costEur,omitempty"`
+	RateRead *string  `json:"rateRead,omitempty"`
 
 	// The amounts, in the engine's units: text tokens in, of those cached,
 	// and out; a speaking or hearing model's audio tokens the same; audio

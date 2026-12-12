@@ -94,6 +94,44 @@ That floor is enforced automatically.
   after an acknowledgement. The bell renders the server's codes and counts
   as i18n texts.
 
+### Usage is two tables that outlive what they count (#502)
+
+- **`play` counts playing, `usage` counts paying.** `play` has one row per
+  session started: start time, game, the organisation and workshop it was
+  played in, the link it came through, its turns. `usage` has what a share
+  paid, per model: a session's total under the day it started (purpose
+  `play`), and everything outside sessions summed per day (purpose `edit`).
+  Both hold counts and ids of things only, apart from every account, name
+  and text.
+- **They hold plain ids.** Game, workshop, organisation and link are ids
+  without a foreign key, so the rows stay when those are deleted. Key and
+  share are foreign keys: both are deleted softly (`deleted_at`; a key's
+  secret is wiped, a deleted account's keys lose owner and name), so usage
+  always leads to a share and its key.
+- **Every payer is a share.** The payer chain (`core/payer.go`) answers
+  with a share for every source, the site's free use included (a share with
+  `site`, set by the admin's choice of key). A session holds the share that
+  pays it now; resuming on another payer sets it anew.
+- **The engine reports totals, the store keeps differences.** A session's
+  usage is the engine's running total per model, priced and classed by the
+  engine's model table. With every saved state the session store
+  (`core/internal/sessionstore`) writes the row of the share paying now as
+  that total less what the session's other shares hold, so a session that
+  changed its payer counts once. Editing reports once per call
+  (`Payer.RecordUsage`) and adds to the day's row. Writing usage never stops
+  a session or a call: a failed write is logged, and the next save holds the
+  totals again.
+- **One query sums both** (`core.Usage`, `GET /api/usage`). The gate opens
+  everything for `{Read, Usage, Everywhere}` and what the caller's own keys
+  paid for `{Read, Usage, PaidByOwnKey}`; the caller's wishes (time span,
+  purpose, key, share, organisation, workshop, game, link) only narrow, and
+  the groupings split the sum. Sessions and turns are counted once per group,
+  whichever models a session used.
+- **Euros are worked out when asked.** The tables hold US dollars. The query
+  sums per month and turns each month's dollars into euros at that month's
+  exchange rate (`engine/published`), then adds the months up; the answer
+  names the oldest day a rate it used is of.
+
 ### Insights are part of playing (#455)
 
 - **Every player has them.** Insights (spec: Insights) show the workings of

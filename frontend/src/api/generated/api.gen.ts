@@ -864,6 +864,7 @@ export interface KeyShareView {
   meta: KeyShareMeta;
   remaining?: number;
   self: boolean;
+  site: boolean;
   /** @format uuid */
   sourceShareId?: string;
 }
@@ -929,6 +930,7 @@ export interface Model {
 }
 
 export interface ModelFacts {
+  class: ModelClass;
   in: Medium[];
   out: Medium[];
   price: Price;
@@ -941,6 +943,7 @@ export interface ModelFacts {
 }
 
 export interface ModelFactsOverride {
+  class?: ModelClass;
   in?: Medium[];
   out?: Medium[];
   price: Price;
@@ -1744,12 +1747,14 @@ export interface UsageRecord {
   audioSeconds?: number;
   cachedAudioInputTokens?: number;
   cachedInputTokens?: number;
+  class?: ModelClass;
   cost: number;
   images?: number;
   inputTokens?: number;
   model: string;
   node?: string;
   outputTokens?: number;
+  priceRead?: string;
   priced: boolean;
 }
 
@@ -1774,6 +1779,7 @@ export interface UsageSum {
   audioSeconds: number;
   cachedAudioInputTokens: number;
   cachedInputTokens: number;
+  costEur?: number;
   costUsd: number;
   day?: string;
   /** @format uuid */
@@ -1793,6 +1799,7 @@ export interface UsageSum {
   platform?: string;
   priceRead?: string;
   priced: boolean;
+  rateRead?: string;
   sessions: number;
   turns: number;
   /** @format uuid */

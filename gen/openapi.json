@@ -2236,6 +2236,9 @@
           "self": {
             "type": "boolean"
           },
+          "site": {
+            "type": "boolean"
+          },
           "sourceShareId": {
             "format": "uuid",
             "type": "string"
@@ -2247,6 +2250,7 @@
           "apiKeyId",
           "apiKey",
           "self",
+          "site",
           "mayShare",
           "mayRevoke"
         ],
@@ -2479,6 +2483,9 @@
       },
       "ModelFacts": {
         "properties": {
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
           "in": {
             "items": {
               "$ref": "#/components/schemas/Medium"
@@ -2516,6 +2523,7 @@
         "required": [
           "in",
           "out",
+          "class",
           "price",
           "read",
           "source"
@@ -2524,6 +2532,9 @@
       },
       "ModelFactsOverride": {
         "properties": {
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
           "in": {
             "items": {
               "$ref": "#/components/schemas/Medium"
@@ -5183,6 +5194,9 @@
           "cachedInputTokens": {
             "type": "integer"
           },
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
           "cost": {
             "type": "number"
           },
@@ -5200,6 +5214,9 @@
           },
           "outputTokens": {
             "type": "integer"
+          },
+          "priceRead": {
+            "type": "string"
           },
           "priced": {
             "type": "boolean"
@@ -5280,6 +5297,9 @@
           "cachedInputTokens": {
             "type": "integer"
           },
+          "costEur": {
+            "type": "number"
+          },
           "costUsd": {
             "type": "number"
           },
@@ -5328,6 +5348,9 @@
           },
           "priced": {
             "type": "boolean"
+          },
+          "rateRead": {
+            "type": "string"
           },
           "sessions": {
             "type": "integer"

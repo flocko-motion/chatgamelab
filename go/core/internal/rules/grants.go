@@ -97,6 +97,10 @@ const (
 	// share, not rules.
 	ApiKeyShare Entity = "api key share"
 
+	// Usage is what keys paid for AI models, and the sessions and turns
+	// played with it: sums, never a player's name or text.
+	Usage Entity = "usage"
+
 	// UserCard is who a user is: id and the name games show as creator.
 	UserCard Entity = "user card"
 	// UserAccount is how an account is set up: language, age group, tier,

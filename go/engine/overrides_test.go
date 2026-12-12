@@ -84,6 +84,10 @@ func TestOverriddenFactsPriceAndWindow(t *testing.T) {
 	if facts.Source != OverrideSource || facts.Read != "2026-11-24" || facts.Window != 400_000 {
 		t.Errorf("facts = %+v", facts)
 	}
+	// entered without a class, it gets the one its media suggest
+	if facts.Class != ModelClassText {
+		t.Errorf("class = %q, want text", facts.Class)
+	}
 
 	ledger := newUsageLedger()
 	ledger.price(PlatformOpenAI)
@@ -94,6 +98,48 @@ func TestOverriddenFactsPriceAndWindow(t *testing.T) {
 	}
 	if ledger.window("gpt-new") != 400_000 {
 		t.Errorf("window = %d", ledger.window("gpt-new"))
+	}
+	if got := report.ByModel[0]; got.Class != ModelClassText || got.PriceRead != "2026-11-24" {
+		t.Errorf("usage of gpt-new = class %q, price read %q; want text, 2026-11-24", got.Class, got.PriceRead)
+	}
+}
+
+// A model's class is the admin's where they name one, the code's where they
+// only price the model; a class the engine does not know is refused. Usage of
+// a model the table lacks is of an unknown class, unpriced.
+func TestModelClass(t *testing.T) {
+	t.Cleanup(func() { _ = SetOverrides(Overrides{}) })
+	text := []Medium{MediumText}
+	err := SetOverrides(Overrides{Facts: map[Platform]map[string]ModelFactsOverride{
+		PlatformOpenAI: {
+			"gpt-talk":     {In: text, Out: text, Class: ModelClassLive, Since: "2026-12-01"},
+			"gpt-live-1.1": {Price: Price{AudioPerMinute: 0.06}, Since: "2026-12-01"},
+		},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	models := platformInfo(t, Platforms(), PlatformOpenAI).Models
+	if got := models["gpt-talk"].Class; got != ModelClassLive {
+		t.Errorf("gpt-talk: class %q, want the admin's live", got)
+	}
+	if got := models["gpt-live-1.1"].Class; got != ModelClassLive {
+		t.Errorf("gpt-live-1.1: class %q, want the code's live", got)
+	}
+
+	err = SetOverrides(Overrides{Facts: map[Platform]map[string]ModelFactsOverride{
+		PlatformOpenAI: {"gpt-odd": {In: text, Out: text, Class: "video", Since: "2026-12-01"}},
+	}})
+	if err == nil {
+		t.Error("a class the engine does not know was taken")
+	}
+
+	ledger := newUsageLedger()
+	ledger.price(PlatformOpenAI)
+	ledger.record(ports.Usage{Node: "n", Model: "gpt-gone", InputTokens: 10})
+	got := ledger.report().ByModel[0]
+	if got.Class != ModelClassUnknown || got.Priced || got.PriceRead != "" {
+		t.Errorf("usage of a model the table lacks = %+v; want unknown, unpriced", got)
 	}
 }
 

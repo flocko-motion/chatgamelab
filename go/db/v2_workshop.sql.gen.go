@@ -111,7 +111,7 @@ SELECT w.id, w.name, w.public_description, w.public_links, w.default_api_key_sha
   w.institution_id, w.created_by, ks.created_by AS key_share_created_by
 FROM workshop w
 JOIN institution i ON i.id = w.institution_id
-LEFT JOIN api_key_share ks ON ks.id = w.default_api_key_share_id
+LEFT JOIN api_key_share ks ON ks.id = w.default_api_key_share_id AND ks.deleted_at IS NULL
 WHERE w.public_slug = $1 AND w.deleted_at IS NULL AND w.public
   AND i.suspended_at IS NULL
   AND NOT institution_consent_lacking(i.id)

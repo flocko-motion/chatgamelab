@@ -487,6 +487,13 @@ func shareLinkGates(ctx context.Context) db.V2ShareLinksParams {
 	}
 }
 
+// usageGates: whose usage the caller may sum: everyone's, or what their own
+// keys paid.
+func usageGates(ctx context.Context) (everywhere, ownKeys bool) {
+	return granted(ctx, rules.Read, rules.Usage, rules.Everywhere),
+		granted(ctx, rules.Read, rules.Usage, rules.PaidByOwnKey)
+}
+
 // payerGrants: which keys may pay for the caller's plays: the workshop's,
 // the organisation's free-use key, their own.
 func payerGrants(ctx context.Context) (workshop, freeUse, own bool) {

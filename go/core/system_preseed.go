@@ -448,12 +448,12 @@ func preseedDevPlatformKeys(ctx context.Context, user uuid.UUID) {
 		keys[platform], madeDefault = id, true
 	}
 	settings, err := q.V2GetSystemSettings(ctx)
-	if err != nil || settings.FreeUseApiKeyID.Valid {
+	if err != nil || settings.FreeUseApiKeyShareID.Valid {
 		return
 	}
 	for _, platform := range devKeyPlatforms {
 		if id, ok := keys[platform]; ok {
-			if err := q.V2UpdateSystemSettingsFreeUseApiKey(ctx, uuid.NullUUID{UUID: id, Valid: true}); err != nil {
+			if err := setSiteFreeUse(ctx, &id, user); err != nil {
 				log.Warn("failed to set the site's free-use key", "error", err)
 			}
 			return

@@ -438,6 +438,16 @@ or take it back. If user is member of an organisation it can shared with that or
 All members of that organisation can then use the key within that organisation 
 and its workshops. 
 
+Every payment runs through a share, the site's free use included. A deleted
+key stops paying; what it paid stays on record.
+
+== Usage
+
+The platform records what each share pays, per model, and how much is
+played: sessions and their turns. A key's owner sees the usage of their keys,
+the admin all of it, summed by time, key, share, organisation, workshop, game
+or class of model. Usage is anonymous.
+
 == Notifications
 
 A bell beside the avatar tells a user about important facts that are true
@@ -460,6 +470,9 @@ users with a role of their own; guests play without it.
 == Data
 
 Erasing a user removes their sessions along with their account.
+
+A session's usage outlives the session, its game, its key and its player's
+account.
 
 == Open questions
 

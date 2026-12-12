@@ -28,14 +28,14 @@ var _ engine.Persist = SessionStore{}
 
 // NewSession is the bookkeeping of a session about to launch, and what its
 // start takes besides: a guest's account, a play of its share link, the
-// player's earlier sessions of the game. All of it happens with the first
+// player's earlier sessions of the game, the row the play leaves behind. All of it happens with the first
 // save, in one transaction, or not at all.
 type NewSession struct {
 	GameID        uuid.UUID
 	UserID        uuid.UUID
 	WorkshopID    *uuid.UUID
 	GameShareID   *uuid.UUID
-	ApiKeyShareID *uuid.UUID
+	ApiKeyShareID uuid.UUID // the share that pays
 	Platform      string
 	Language      string
 
@@ -138,7 +138,7 @@ func (l *launchStore) SaveState(ctx context.Context, sessionID string, stored en
 			UserID:        l.meta.UserID,
 			WorkshopID:    nullUUID(l.meta.WorkshopID),
 			GameShareID:   nullUUID(l.meta.GameShareID),
-			ApiKeyShareID: nullUUID(l.meta.ApiKeyShareID),
+			ApiKeyShareID: uuid.NullUUID{UUID: l.meta.ApiKeyShareID, Valid: true},
 			Platform:      l.meta.Platform,
 			Language:      l.meta.Language,
 			SchemaVersion: int32(stored.Version),
@@ -147,9 +147,15 @@ func (l *launchStore) SaveState(ctx context.Context, sessionID string, stored en
 		}); err != nil {
 			return fmt.Errorf("create session: %w", err)
 		}
-		// Every created session is a play.
+		// Every created session is a play, and leaves a row that stays.
 		if err := q.V2IncrementGamePlayCount(ctx, l.meta.GameID); err != nil {
 			return fmt.Errorf("count the play: %w", err)
+		}
+		if err := q.V2CreatePlay(ctx, db.V2CreatePlayParams{
+			SessionID: id, GameID: l.meta.GameID, UserID: l.meta.UserID,
+			WorkshopID: nullUUID(l.meta.WorkshopID), GameShareID: nullUUID(l.meta.GameShareID),
+		}); err != nil {
+			return fmt.Errorf("record the play: %w", err)
 		}
 		return nil
 	})
@@ -158,6 +164,7 @@ func (l *launchStore) SaveState(ctx context.Context, sessionID string, stored en
 	}
 	l.created = true
 	l.replaced = replaced
+	saveUsage(ctx, id, stored.State.Usage)
 	return nil
 }
 
@@ -192,7 +199,7 @@ func (SessionStore) SaveEvent(ctx context.Context, sessionID string, e engine.Se
 	return store.Queries().V2TouchGameSession(ctx, id)
 }
 
-// SaveState keeps the session's state.
+// SaveState keeps the session's state, and what it has spent.
 func (SessionStore) SaveState(ctx context.Context, sessionID string, stored engine.Stored) error {
 	id, err := uuid.Parse(sessionID)
 	if err != nil {
@@ -214,6 +221,7 @@ func (SessionStore) SaveState(ctx context.Context, sessionID string, stored engi
 	if n == 0 {
 		return unknownSession(sessionID)
 	}
+	saveUsage(ctx, id, stored.State.Usage)
 	return nil
 }
 

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"sort"
 
 	"engine/internal/adapters"
 )
@@ -25,7 +26,8 @@ var threadModelTypes = []ModelType{ModelStory, ModelSpeech}
 // catalogueProblems says what is wrong with a platform's tables, one line
 // each, nothing when they hold together: every model a tier names has an
 // entry in the model table, so it is priced; it takes and makes what its
-// type's work needs; and a model a story thread runs on has a context window.
+// type's work needs; a model a story thread runs on has a context window; and
+// every model in the table has a class.
 // The code's tables must pass it (a test), and so must the code's tables with
 // an admin's overrides on them (SetOverrides).
 func catalogueProblems(p adapters.Platform) []string {
@@ -52,6 +54,16 @@ func catalogueProblems(p adapters.Platform) []string {
 					problems = append(problems, fmt.Sprintf("%s: %s has no context window", where, model.Name))
 				}
 			}
+		}
+	}
+	models := make([]string, 0, len(p.Facts))
+	for model := range p.Facts {
+		models = append(models, model)
+	}
+	sort.Strings(models)
+	for _, model := range models {
+		if !p.Facts[model].Class.Known() {
+			problems = append(problems, fmt.Sprintf("%s: %s has no class", p.ID, model))
 		}
 	}
 	return problems
