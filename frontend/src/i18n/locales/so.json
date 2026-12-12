@@ -538,6 +538,81 @@
     "cancel": "Jooji",
     "close": "Xir",
     "copyGame": "Nuqul Ciyaarta",
+    "costs": {
+      "empty": "Bishan waxba halkan lagama isticmaalin.",
+      "errors": {
+        "loadFailed": "Kharashyada lama soo rari karin."
+      },
+      "levels": {
+        "apiKey": "Furaha bixiyay ahaan",
+        "game": "Ciyaar ahaan",
+        "institution": "Urur ahaan",
+        "modelClass": "Nooca moodeelka ahaan",
+        "workshop": "Aqoon-is-weydaarsi ahaan"
+      },
+      "modelClass": {
+        "image": "Sawir",
+        "live": "Wada-hadal toos ah",
+        "none": "Waxba lama isticmaalin",
+        "text": "Qoraal",
+        "text-and-audio": "Qoraal iyo cod",
+        "unknown": "Lama yaqaan"
+      },
+      "months": {
+        "title": "Laba iyo tobankii bilood ee u dambeeyay"
+      },
+      "note": "Waxaa lagu qiyaasay qiimayaasha {{date}}. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
+      "noteUndated": "Waa qiyaas. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
+      "open": "Muuji kharashyada",
+      "period": "Bil",
+      "rows": {
+        "apiKey": {
+          "deleted": "Fure la tirtiray",
+          "none": "Waxba lama isticmaalin",
+          "other": "Fure kale",
+          "site": "Furaha server-ka",
+          "siteNamed": "Furaha server-ka: {{name}}"
+        },
+        "deletedNamed": "{{name}} (la tirtiray)",
+        "game": {
+          "deleted": "Ciyaar la tirtiray",
+          "none": "Tafatir (sawirro dabool, muunado cod, hubinno)",
+          "other": "Ciyaar kale"
+        },
+        "institution": {
+          "deleted": "Urur la tirtiray",
+          "none": "Ururrada bannaankooda",
+          "other": "Urur kale"
+        },
+        "workshop": {
+          "deleted": "Aqoon-is-weydaarsi la tirtiray",
+          "none": "Aqoon-is-weydaarsiyada bannaankooda",
+          "other": "Aqoon-is-weydaarsi kale"
+        }
+      },
+      "scope": {
+        "apiKey": "Fure API",
+        "apiKeyNamed": "Furaha API: {{name}}",
+        "institution": "Urur",
+        "institutionNamed": "Urur: {{name}}",
+        "site": "Goobta oo dhan",
+        "workshop": "Aqoon-is-weydaarsi",
+        "workshopNamed": "Aqoon-is-weydaarsi: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Waxa furayaasha ururku ka bixiyeen bannaankiisa: ciyaaraha la kafaala-qaaday, isku-xirrada wadaagga, iyo tafatirka sida sawirrada daboolka iyo muunadaha codka.",
+          "title": "Loo bixiyay dadka kale"
+        },
+        "played": {
+          "description": "Kharashka ciyaarta ee aqoon-is-weydaarsiyada ururka iyo tan madaxiisa iyo shaqaalihiisa, fure kasta oo bixiyay ha ahaadee.",
+          "title": "Laga ciyaaray ururka"
+        }
+      },
+      "sessions": "Fadhiyo: {{count}}",
+      "title": "Kharashyada",
+      "turns": "Wareegyo: {{count}}"
+    },
     "create": "Abuur",
     "delete": "Tirtir",
     "deleteGame": "Tirtir Ciyaar",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Gudiga Maamulka",
     "allGames": "Ciyaaraha",
+    "costs": "Kharashyada",
     "create": "Abuur Ciyaartaada",
     "createGame": "Abuur Ciyaar",
     "dashboard": "Dashboard",

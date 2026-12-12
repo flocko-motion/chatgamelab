@@ -538,6 +538,81 @@
     "cancel": "Annulla",
     "close": "Chiudi",
     "copyGame": "Copia gioco",
+    "costs": {
+      "empty": "In questo mese qui non è stato consumato nulla.",
+      "errors": {
+        "loadFailed": "Non è stato possibile caricare i costi."
+      },
+      "levels": {
+        "apiKey": "Per chiave che paga",
+        "game": "Per gioco",
+        "institution": "Per organizzazione",
+        "modelClass": "Per tipo di modello",
+        "workshop": "Per laboratorio"
+      },
+      "modelClass": {
+        "image": "Immagine",
+        "live": "Conversazione dal vivo",
+        "none": "Nessun consumo",
+        "text": "Testo",
+        "text-and-audio": "Testo e audio",
+        "unknown": "Sconosciuto"
+      },
+      "months": {
+        "title": "Gli ultimi dodici mesi"
+      },
+      "note": "Stima in base ai prezzi al {{date}}. La fattura effettiva del fornitore IA può essere diversa.",
+      "noteUndated": "Una stima. La fattura effettiva del fornitore IA può essere diversa.",
+      "open": "Mostra i costi",
+      "period": "Mese",
+      "rows": {
+        "apiKey": {
+          "deleted": "Chiave eliminata",
+          "none": "Nessun consumo",
+          "other": "Un'altra chiave",
+          "site": "Chiave del server",
+          "siteNamed": "Chiave del server: {{name}}"
+        },
+        "deletedNamed": "{{name}} (eliminato)",
+        "game": {
+          "deleted": "Gioco eliminato",
+          "none": "Modifica (copertine, esempi di voce, controlli)",
+          "other": "Un altro gioco"
+        },
+        "institution": {
+          "deleted": "Organizzazione eliminata",
+          "none": "Fuori dalle organizzazioni",
+          "other": "Un'altra organizzazione"
+        },
+        "workshop": {
+          "deleted": "Laboratorio eliminato",
+          "none": "Fuori dai laboratori",
+          "other": "Un altro laboratorio"
+        }
+      },
+      "scope": {
+        "apiKey": "Una chiave API",
+        "apiKeyNamed": "Chiave API: {{name}}",
+        "institution": "Un'organizzazione",
+        "institutionNamed": "Organizzazione: {{name}}",
+        "site": "Tutto il sito",
+        "workshop": "Un laboratorio",
+        "workshopNamed": "Laboratorio: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Ciò che le chiavi dell'organizzazione hanno pagato al di fuori di essa: giochi sponsorizzati, link di condivisione e il lavoro di modifica, come copertine ed esempi di voce.",
+          "title": "Pagato per altri"
+        },
+        "played": {
+          "description": "Quanto è costato giocare nei laboratori dell'organizzazione e da parte dei suoi responsabili, qualunque chiave abbia pagato.",
+          "title": "Giocato nell'organizzazione"
+        }
+      },
+      "sessions": "Sessioni: {{count}}",
+      "title": "Costi",
+      "turns": "Mosse: {{count}}"
+    },
     "create": "Crea",
     "delete": "Elimina",
     "deleteGame": "Elimina gioco",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Pannello amministratore",
     "allGames": "Giochi",
+    "costs": "Costi",
     "create": "Crea il tuo gioco",
     "createGame": "Crea gioco",
     "dashboard": "Dashboard",

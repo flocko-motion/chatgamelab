@@ -538,6 +538,81 @@
     "cancel": "キャンセル",
     "close": "閉じる",
     "copyGame": "ゲームをコピー",
+    "costs": {
+      "empty": "この月はここでの利用がありません。",
+      "errors": {
+        "loadFailed": "コストを読み込めませんでした。"
+      },
+      "levels": {
+        "apiKey": "支払いキー別",
+        "game": "ゲーム別",
+        "institution": "組織別",
+        "modelClass": "モデルの種類別",
+        "workshop": "ワークショップ別"
+      },
+      "modelClass": {
+        "image": "画像",
+        "live": "ライブ会話",
+        "none": "利用なし",
+        "text": "テキスト",
+        "text-and-audio": "テキストと音声",
+        "unknown": "不明"
+      },
+      "months": {
+        "title": "過去12か月"
+      },
+      "note": "{{date}}時点の価格にもとづく推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
+      "noteUndated": "推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
+      "open": "コストを表示",
+      "period": "月",
+      "rows": {
+        "apiKey": {
+          "deleted": "削除されたキー",
+          "none": "利用なし",
+          "other": "別のキー",
+          "site": "サーバーキー",
+          "siteNamed": "サーバーキー：{{name}}"
+        },
+        "deletedNamed": "{{name}}（削除済み）",
+        "game": {
+          "deleted": "削除されたゲーム",
+          "none": "編集（カバー画像、音声サンプル、チェック）",
+          "other": "別のゲーム"
+        },
+        "institution": {
+          "deleted": "削除された組織",
+          "none": "組織外",
+          "other": "別の組織"
+        },
+        "workshop": {
+          "deleted": "削除されたワークショップ",
+          "none": "ワークショップ外",
+          "other": "別のワークショップ"
+        }
+      },
+      "scope": {
+        "apiKey": "APIキー",
+        "apiKeyNamed": "APIキー：{{name}}",
+        "institution": "組織",
+        "institutionNamed": "組織：{{name}}",
+        "site": "サイト全体",
+        "workshop": "ワークショップ",
+        "workshopNamed": "ワークショップ：{{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "組織のキーが組織の外で支払った分です。スポンサー付きゲーム、共有リンク、カバー画像や音声サンプルなどの編集作業が含まれます。",
+          "title": "他者のための支払い"
+        },
+        "played": {
+          "description": "組織のワークショップでのプレイと、組織代表やワークショップリーダーによるプレイにかかったコストです。どのキーで支払ったかは問いません。",
+          "title": "組織内でのプレイ"
+        }
+      },
+      "sessions": "セッション：{{count}}",
+      "title": "コスト",
+      "turns": "ターン：{{count}}"
+    },
     "create": "作成",
     "delete": "削除",
     "deleteGame": "ゲームを削除",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "管理パネル",
     "allGames": "ゲーム",
+    "costs": "コスト",
     "create": "自分のゲームを作る",
     "createGame": "ゲームを作成",
     "dashboard": "ダッシュボード",

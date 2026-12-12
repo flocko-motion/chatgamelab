@@ -538,6 +538,81 @@
     "cancel": "İptal",
     "close": "Kapat",
     "copyGame": "Oyunu Kopyala",
+    "costs": {
+      "empty": "Bu ay burada hiçbir şey kullanılmadı.",
+      "errors": {
+        "loadFailed": "Maliyetler yüklenemedi."
+      },
+      "levels": {
+        "apiKey": "Ödeyen anahtara göre",
+        "game": "Oyuna göre",
+        "institution": "Kuruluşa göre",
+        "modelClass": "Model türüne göre",
+        "workshop": "Atölyeye göre"
+      },
+      "modelClass": {
+        "image": "Görsel",
+        "live": "Canlı konuşma",
+        "none": "Hiçbir şey kullanılmadı",
+        "text": "Metin",
+        "text-and-audio": "Metin ve ses",
+        "unknown": "Bilinmiyor"
+      },
+      "months": {
+        "title": "Son on iki ay"
+      },
+      "note": "{{date}} tarihli fiyatlara göre tahmin edilmiştir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
+      "noteUndated": "Bir tahmindir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
+      "open": "Maliyetleri göster",
+      "period": "Ay",
+      "rows": {
+        "apiKey": {
+          "deleted": "Silinmiş anahtar",
+          "none": "Hiçbir şey kullanılmadı",
+          "other": "Başka bir anahtar",
+          "site": "Sunucu anahtarı",
+          "siteNamed": "Sunucu anahtarı: {{name}}"
+        },
+        "deletedNamed": "{{name}} (silindi)",
+        "game": {
+          "deleted": "Silinmiş oyun",
+          "none": "Düzenleme (kapak görselleri, ses örnekleri, kontroller)",
+          "other": "Başka bir oyun"
+        },
+        "institution": {
+          "deleted": "Silinmiş kuruluş",
+          "none": "Kuruluşların dışında",
+          "other": "Başka bir kuruluş"
+        },
+        "workshop": {
+          "deleted": "Silinmiş atölye",
+          "none": "Atölyelerin dışında",
+          "other": "Başka bir atölye"
+        }
+      },
+      "scope": {
+        "apiKey": "Bir API anahtarı",
+        "apiKeyNamed": "API anahtarı: {{name}}",
+        "institution": "Bir kuruluş",
+        "institutionNamed": "Kuruluş: {{name}}",
+        "site": "Tüm site",
+        "workshop": "Bir atölye",
+        "workshopNamed": "Atölye: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Kuruluşun anahtarlarının kuruluş dışında ödedikleri: sponsorlu oyunlar, paylaşım bağlantıları ve kapak görselleri ile ses örnekleri gibi düzenleme işleri.",
+          "title": "Başkaları için ödenenler"
+        },
+        "played": {
+          "description": "Hangi anahtar ödemiş olursa olsun, kuruluşun atölyelerinde ve yöneticisi ile personeli tarafından oynanan oyunların maliyeti.",
+          "title": "Kuruluşta oynananlar"
+        }
+      },
+      "sessions": "Oturumlar: {{count}}",
+      "title": "Maliyetler",
+      "turns": "Turlar: {{count}}"
+    },
     "create": "Oluştur",
     "delete": "Sil",
     "deleteGame": "Oyunu Sil",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Yönetici Paneli",
     "allGames": "Oyunlar",
+    "costs": "Maliyetler",
     "create": "Kendi Oyununuzu Oluşturun",
     "createGame": "Oyun Oluştur",
     "dashboard": "Pano",

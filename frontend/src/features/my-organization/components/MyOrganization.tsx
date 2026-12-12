@@ -6,10 +6,13 @@ import {
   Tabs,
   Alert,
   Divider,
+  Group,
 } from '@mantine/core';
-import { IconAlertCircle, IconUsers, IconSchool, IconKey, IconShieldLock, IconWorld } from '@tabler/icons-react';
+import { IconAlertCircle, IconCoinEuro, IconUsers, IconSchool, IconKey, IconShieldLock, IconWorld } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { BodyText, HelperText, Label, PageTitle } from '@components/typography';
+import { TextButton } from '@components/buttons';
+import { useOpenCosts } from '@/common/hooks/useOpenCosts';
 import { useOrganisation, useSystemConstraints, useUpdateOrganisation } from '@/api/hooks';
 import { useAuth } from '@/providers/AuthProvider';
 import { getUserInstitutionId } from '@/common/lib/roles';
@@ -50,6 +53,7 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
     canEditSettings,
   });
 
+  const openCosts = useOpenCosts();
   const updateOrganisation = useUpdateOrganisation();
   const orgConstraintEmpty = !institution?.promptConstraints?.trim();
   // The site's fallback, shown while the organisation sets no constraint.
@@ -70,12 +74,23 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
     <Container size="xl" py="xl">
       <Stack gap="lg">
         {/* Header */}
-        <Stack gap={0}>
-          <PageTitle>{t('myOrganization.title')}</PageTitle>
-          {institution?.name && (
-            <HelperText>{institution.name}</HelperText>
+        <Group justify="space-between" align="flex-start">
+          <Stack gap={0}>
+            <PageTitle>{t('myOrganization.title')}</PageTitle>
+            {institution?.name && (
+              <HelperText>{institution.name}</HelperText>
+            )}
+          </Stack>
+          {/* Shown to whoever the server lets see the organisation's costs. */}
+          {institution?.mayReadUsage && (
+            <TextButton
+              leftSection={<IconCoinEuro size={16} />}
+              onClick={() => openCosts({ institutionId })}
+            >
+              {t('costs.title')}
+            </TextButton>
           )}
-        </Stack>
+        </Group>
 
         <OrganisationDeclarationCard />
 

@@ -135,6 +135,10 @@ var Rules = map[Role]Grants{
 			{List, ShareLink, PaidByOwnOrganisation},
 			{Manage, ShareLink, PaidByOwnOrganisation},
 
+			// what the organisation costs, head and staff alike: sums, no player
+			{Read, Usage, OfOwnOrganisation},     // what was played in it, whichever key paid
+			{Read, Usage, PaidByOwnOrganisation}, // what the keys shared with it paid, wherever it was played
+
 			// the organisation's games: made in its workshops, or by its head or
 			// staff while they are; they work on them as their designers do
 			{List, GameCard, OfOwnOrganisation},
@@ -227,6 +231,10 @@ var Rules = map[Role]Grants{
 			{Manage, ApiKeyShare, PaidByOwnOrganisation},
 			{List, ShareLink, PaidByOwnOrganisation},
 			{Manage, ShareLink, PaidByOwnOrganisation},
+
+			// what the organisation costs, head and staff alike: sums, no player
+			{Read, Usage, OfOwnOrganisation},     // what was played in it, whichever key paid
+			{Read, Usage, PaidByOwnOrganisation}, // what the keys shared with it paid, wherever it was played
 
 			// the organisation's games: made in its workshops, or by its head or
 			// staff while they are; they work on them as their designers do

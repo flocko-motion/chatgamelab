@@ -5,6 +5,7 @@ import {
   IconAlertCircle,
   IconCircle,
   IconCircleCheckFilled,
+  IconCoinEuro,
   IconKey,
   IconPlus,
   IconRefresh,
@@ -118,6 +119,13 @@ export function ApiKeyManagement() {
   const actions = (item: OwnApiKey) => (
     <Group gap={2} wrap="nowrap" justify="flex-end">
       {checkButton(item)}
+      <Tooltip label={t("costs.open")} withArrow>
+        <GenericIconButton
+          icon={<IconCoinEuro size={18} />}
+          onClick={() => state.openCosts(item)}
+          aria-label={t("costs.open")}
+        />
+      </Tooltip>
       <DeleteIconButton onClick={() => state.deleteModal.open(item)} aria-label={t("delete")} />
     </Group>
   );
@@ -165,7 +173,7 @@ export function ApiKeyManagement() {
       visibleFrom: "lg",
       render: (item) => <HelperText>{addedOn(item)}</HelperText>,
     },
-    { key: "actions", header: "", render: actions, width: 100, interactive: true },
+    { key: "actions", header: "", render: actions, width: 130, interactive: true },
   ];
 
   const renderCard = (item: OwnApiKey) => (

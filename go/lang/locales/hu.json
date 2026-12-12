@@ -538,6 +538,81 @@
     "cancel": "Mégse",
     "close": "Bezárás",
     "copyGame": "Játék másolása",
+    "costs": {
+      "empty": "Ebben a hónapban itt nem volt felhasználás.",
+      "errors": {
+        "loadFailed": "A költségeket nem sikerült betölteni."
+      },
+      "levels": {
+        "apiKey": "Fizető kulcs szerint",
+        "game": "Játék szerint",
+        "institution": "Szervezet szerint",
+        "modelClass": "Modelltípus szerint",
+        "workshop": "Műhely szerint"
+      },
+      "modelClass": {
+        "image": "Kép",
+        "live": "Élő beszélgetés",
+        "none": "Nincs felhasználás",
+        "text": "Szöveg",
+        "text-and-audio": "Szöveg és hang",
+        "unknown": "Ismeretlen"
+      },
+      "months": {
+        "title": "Az elmúlt tizenkét hónap"
+      },
+      "note": "Becslés a(z) {{date}} napján érvényes árak alapján. Az MI-szolgáltató tényleges számlája eltérhet.",
+      "noteUndated": "Becslés. Az MI-szolgáltató tényleges számlája eltérhet.",
+      "open": "Költségek megjelenítése",
+      "period": "Hónap",
+      "rows": {
+        "apiKey": {
+          "deleted": "Törölt kulcs",
+          "none": "Nincs felhasználás",
+          "other": "Másik kulcs",
+          "site": "Szerverkulcs",
+          "siteNamed": "Szerverkulcs: {{name}}"
+        },
+        "deletedNamed": "{{name}} (törölve)",
+        "game": {
+          "deleted": "Törölt játék",
+          "none": "Szerkesztés (borítóképek, hangminták, ellenőrzések)",
+          "other": "Másik játék"
+        },
+        "institution": {
+          "deleted": "Törölt szervezet",
+          "none": "Szervezeteken kívül",
+          "other": "Másik szervezet"
+        },
+        "workshop": {
+          "deleted": "Törölt műhely",
+          "none": "Műhelyeken kívül",
+          "other": "Másik műhely"
+        }
+      },
+      "scope": {
+        "apiKey": "Egy API-kulcs",
+        "apiKeyNamed": "API-kulcs: {{name}}",
+        "institution": "Egy szervezet",
+        "institutionNamed": "Szervezet: {{name}}",
+        "site": "Az egész oldal",
+        "workshop": "Egy műhely",
+        "workshopNamed": "Műhely: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Amit a szervezet kulcsai a szervezeten kívül fizettek: szponzorált játékok, megosztási linkek és a szerkesztés, például borítóképek és hangminták.",
+          "title": "Másokért fizetve"
+        },
+        "played": {
+          "description": "Mennyibe került a játék a szervezet műhelyeiben, valamint a szervezet vezetőjének és műhelyvezetőinek játéka, bármelyik kulcs fizetett is.",
+          "title": "A szervezetben játszva"
+        }
+      },
+      "sessions": "Munkamenetek: {{count}}",
+      "title": "Költségek",
+      "turns": "Lépések: {{count}}"
+    },
     "create": "Létrehozás",
     "delete": "Törlés",
     "deleteGame": "Játék törlése",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Admin felület",
     "allGames": "Játékok",
+    "costs": "Költségek",
     "create": "Készíts saját játékot",
     "createGame": "Játék létrehozása",
     "dashboard": "Irányítópult",

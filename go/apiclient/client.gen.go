@@ -2042,6 +2042,7 @@ type OrganisationView struct {
 	MayInviteHead        bool                          `json:"mayInviteHead"`
 	MayInviteStaff       bool                          `json:"mayInviteStaff"`
 	MayListApiKeys       bool                          `json:"mayListApiKeys"`
+	MayReadUsage         bool                          `json:"mayReadUsage"`
 	MaySuspend           bool                          `json:"maySuspend"`
 	Members              []UserView                    `json:"members"`
 	Meta                 OrganisationMeta              `json:"meta"`
@@ -2712,6 +2713,19 @@ type UpdateWorkshopReq struct {
 // UsageGroup defines model for UsageGroup.
 type UsageGroup string
 
+// UsageKeyLabel defines model for UsageKeyLabel.
+type UsageKeyLabel struct {
+	Deleted bool    `json:"deleted"`
+	Name    *string `json:"name,omitempty"`
+	Site    bool    `json:"site"`
+}
+
+// UsageLabel defines model for UsageLabel.
+type UsageLabel struct {
+	Deleted bool    `json:"deleted"`
+	Name    *string `json:"name,omitempty"`
+}
+
 // UsagePurpose defines model for UsagePurpose.
 type UsagePurpose string
 
@@ -2752,6 +2766,7 @@ type UsageResp struct {
 
 // UsageSum defines model for UsageSum.
 type UsageSum struct {
+	ApiKey                 *UsageKeyLabel      `json:"apiKey,omitempty"`
 	ApiKeyId               *openapi_types.UUID `json:"apiKeyId,omitempty"`
 	ApiKeyShareId          *openapi_types.UUID `json:"apiKeyShareId,omitempty"`
 	AudioInputTokens       int                 `json:"audioInputTokens"`
@@ -2762,15 +2777,18 @@ type UsageSum struct {
 	CostEur                *float32            `json:"costEur,omitempty"`
 	CostUsd                float32             `json:"costUsd"`
 	Day                    *string             `json:"day,omitempty"`
+	Game                   *UsageLabel         `json:"game,omitempty"`
 	GameId                 *openapi_types.UUID `json:"gameId,omitempty"`
 	GameShareId            *openapi_types.UUID `json:"gameShareId,omitempty"`
 	Images                 int                 `json:"images"`
 	InputTokens            int                 `json:"inputTokens"`
+	Institution            *UsageLabel         `json:"institution,omitempty"`
 	InstitutionId          *openapi_types.UUID `json:"institutionId,omitempty"`
 	Model                  *string             `json:"model,omitempty"`
 	ModelClass             *ModelClass         `json:"modelClass,omitempty"`
 	Month                  *string             `json:"month,omitempty"`
 	OutputTokens           int                 `json:"outputTokens"`
+	PayingInstitution      *UsageLabel         `json:"payingInstitution,omitempty"`
 	PayingInstitutionId    *openapi_types.UUID `json:"payingInstitutionId,omitempty"`
 	Platform               *string             `json:"platform,omitempty"`
 	PriceRead              *string             `json:"priceRead,omitempty"`
@@ -2778,6 +2796,7 @@ type UsageSum struct {
 	RateRead               *string             `json:"rateRead,omitempty"`
 	Sessions               int                 `json:"sessions"`
 	Turns                  int                 `json:"turns"`
+	Workshop               *UsageLabel         `json:"workshop,omitempty"`
 	WorkshopId             *openapi_types.UUID `json:"workshopId,omitempty"`
 }
 
@@ -3033,6 +3052,7 @@ type WorkshopView struct {
 	MayEditCard                bool                      `json:"mayEditCard"`
 	MayEditSettings            bool                      `json:"mayEditSettings"`
 	MayManageParticipants      bool                      `json:"mayManageParticipants"`
+	MayReadUsage               bool                      `json:"mayReadUsage"`
 	Meta                       WorkshopMeta              `json:"meta"`
 	Name                       string                    `json:"name"`
 	Participants               []WorkshopParticipantView `json:"participants"`
@@ -3153,17 +3173,18 @@ type GetApiSessionsParams struct {
 
 // GetApiUsageParams defines parameters for GetApiUsage.
 type GetApiUsageParams struct {
-	From                *string       `form:"from,omitempty" json:"from,omitempty"`
-	To                  *string       `form:"to,omitempty" json:"to,omitempty"`
-	ApiKeyId            *string       `form:"apiKeyId,omitempty" json:"apiKeyId,omitempty"`
-	ApiKeyShareId       *string       `form:"apiKeyShareId,omitempty" json:"apiKeyShareId,omitempty"`
-	InstitutionId       *string       `form:"institutionId,omitempty" json:"institutionId,omitempty"`
-	PayingInstitutionId *string       `form:"payingInstitutionId,omitempty" json:"payingInstitutionId,omitempty"`
-	WorkshopId          *string       `form:"workshopId,omitempty" json:"workshopId,omitempty"`
-	GameId              *string       `form:"gameId,omitempty" json:"gameId,omitempty"`
-	GameShareId         *string       `form:"gameShareId,omitempty" json:"gameShareId,omitempty"`
-	Purpose             *UsagePurpose `form:"purpose,omitempty" json:"purpose,omitempty"`
-	GroupBy             *[]UsageGroup `form:"groupBy,omitempty" json:"groupBy,omitempty"`
+	From                 *string       `form:"from,omitempty" json:"from,omitempty"`
+	To                   *string       `form:"to,omitempty" json:"to,omitempty"`
+	ApiKeyId             *string       `form:"apiKeyId,omitempty" json:"apiKeyId,omitempty"`
+	ApiKeyShareId        *string       `form:"apiKeyShareId,omitempty" json:"apiKeyShareId,omitempty"`
+	InstitutionId        *string       `form:"institutionId,omitempty" json:"institutionId,omitempty"`
+	PayingInstitutionId  *string       `form:"payingInstitutionId,omitempty" json:"payingInstitutionId,omitempty"`
+	OutsideInstitutionId *string       `form:"outsideInstitutionId,omitempty" json:"outsideInstitutionId,omitempty"`
+	WorkshopId           *string       `form:"workshopId,omitempty" json:"workshopId,omitempty"`
+	GameId               *string       `form:"gameId,omitempty" json:"gameId,omitempty"`
+	GameShareId          *string       `form:"gameShareId,omitempty" json:"gameShareId,omitempty"`
+	Purpose              *UsagePurpose `form:"purpose,omitempty" json:"purpose,omitempty"`
+	GroupBy              *[]UsageGroup `form:"groupBy,omitempty" json:"groupBy,omitempty"`
 }
 
 // GetApiUsersParams defines parameters for GetApiUsers.
@@ -5285,7 +5306,9 @@ type ClientInterface interface {
 	// was played without a link, gameId=none the usage of no game. Edit usage has
 	// none of these but the paying organisation, so with none it is summed too
 	// unless purpose=play leaves it out. A key and a share are on all usage and
-	// take an id only.
+	// take an id only. outsideInstitutionId names an organisation and asks for
+	// what was played outside it: in another organisation or in none, edit usage
+	// included.
 	//
 	// groupBy names the groupings, repeated to combine them; the rows come
 	// ordered by their values, in the order the groupings are named. Without
@@ -5294,9 +5317,19 @@ type ClientInterface interface {
 	// the query does not know, a day that is none, a to before its from, and an
 	// id that is none are refused with 400.
 	//
-	// A key's owner gets the usage of their own keys, an admin all usage. Usage
-	// the caller may not see is left out of the sums; a caller who may see none
-	// gets no rows.
+	// A key's owner gets the usage of their own keys, an admin all usage. Head
+	// and staff get the usage of their organisation: what was played in it,
+	// whichever key paid, and what the keys shared with it paid, wherever it was
+	// played. Usage the caller may not see is left out of the sums; a caller who
+	// may see none gets no rows.
+	//
+	// Beside the id of an organisation, a workshop, a game and a key a row is
+	// grouped by, the row names it: its name where the caller may see the entry,
+	// and whether it is deleted. A key is named to the admin, to its owner and
+	// to the organisation it is shared with; the site's key is marked as such. Usage
+	// played in the caller's organisation and paid by a key they may not see
+	// (a member's own key, a sponsor's) is summed in a row that has neither the
+	// key's id nor the share's, and a key named without a name.
 	//
 	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
 	GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9414,7 +9447,9 @@ func (c *Client) PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesR
 // was played without a link, gameId=none the usage of no game. Edit usage has
 // none of these but the paying organisation, so with none it is summed too
 // unless purpose=play leaves it out. A key and a share are on all usage and
-// take an id only.
+// take an id only. outsideInstitutionId names an organisation and asks for
+// what was played outside it: in another organisation or in none, edit usage
+// included.
 //
 // groupBy names the groupings, repeated to combine them; the rows come
 // ordered by their values, in the order the groupings are named. Without
@@ -9423,9 +9458,19 @@ func (c *Client) PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesR
 // the query does not know, a day that is none, a to before its from, and an
 // id that is none are refused with 400.
 //
-// A key's owner gets the usage of their own keys, an admin all usage. Usage
-// the caller may not see is left out of the sums; a caller who may see none
-// gets no rows.
+// A key's owner gets the usage of their own keys, an admin all usage. Head
+// and staff get the usage of their organisation: what was played in it,
+// whichever key paid, and what the keys shared with it paid, wherever it was
+// played. Usage the caller may not see is left out of the sums; a caller who
+// may see none gets no rows.
+//
+// Beside the id of an organisation, a workshop, a game and a key a row is
+// grouped by, the row names it: its name where the caller may see the entry,
+// and whether it is deleted. A key is named to the admin, to its owner and
+// to the organisation it is shared with; the site's key is marked as such. Usage
+// played in the caller's organisation and paid by a key they may not see
+// (a member's own key, a sponsor's) is summed in a row that has neither the
+// key's id nor the share's, and a key named without a name.
 //
 // Corresponds with GET /api/usage (the `GetApiUsage` operationId).
 func (c *Client) GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16139,6 +16184,18 @@ func NewGetApiUsageRequest(server string, params *GetApiUsageParams) (*http.Requ
 
 		}
 
+		if params.OutsideInstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "outsideInstitutionId", *params.OutsideInstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.WorkshopId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workshopId", *params.WorkshopId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -19809,7 +19866,9 @@ type ClientWithResponsesInterface interface {
 	// was played without a link, gameId=none the usage of no game. Edit usage has
 	// none of these but the paying organisation, so with none it is summed too
 	// unless purpose=play leaves it out. A key and a share are on all usage and
-	// take an id only.
+	// take an id only. outsideInstitutionId names an organisation and asks for
+	// what was played outside it: in another organisation or in none, edit usage
+	// included.
 	//
 	// groupBy names the groupings, repeated to combine them; the rows come
 	// ordered by their values, in the order the groupings are named. Without
@@ -19818,9 +19877,19 @@ type ClientWithResponsesInterface interface {
 	// the query does not know, a day that is none, a to before its from, and an
 	// id that is none are refused with 400.
 	//
-	// A key's owner gets the usage of their own keys, an admin all usage. Usage
-	// the caller may not see is left out of the sums; a caller who may see none
-	// gets no rows.
+	// A key's owner gets the usage of their own keys, an admin all usage. Head
+	// and staff get the usage of their organisation: what was played in it,
+	// whichever key paid, and what the keys shared with it paid, wherever it was
+	// played. Usage the caller may not see is left out of the sums; a caller who
+	// may see none gets no rows.
+	//
+	// Beside the id of an organisation, a workshop, a game and a key a row is
+	// grouped by, the row names it: its name where the caller may see the entry,
+	// and whether it is deleted. A key is named to the admin, to its owner and
+	// to the organisation it is shared with; the site's key is marked as such. Usage
+	// played in the caller's organisation and paid by a key they may not see
+	// (a member's own key, a sponsor's) is summed in a row that has neither the
+	// key's id nor the share's, and a key named without a name.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -31448,7 +31517,9 @@ func (c *ClientWithResponses) PostApiUpdatesRequestWithResponse(ctx context.Cont
 // was played without a link, gameId=none the usage of no game. Edit usage has
 // none of these but the paying organisation, so with none it is summed too
 // unless purpose=play leaves it out. A key and a share are on all usage and
-// take an id only.
+// take an id only. outsideInstitutionId names an organisation and asks for
+// what was played outside it: in another organisation or in none, edit usage
+// included.
 //
 // groupBy names the groupings, repeated to combine them; the rows come
 // ordered by their values, in the order the groupings are named. Without
@@ -31457,9 +31528,19 @@ func (c *ClientWithResponses) PostApiUpdatesRequestWithResponse(ctx context.Cont
 // the query does not know, a day that is none, a to before its from, and an
 // id that is none are refused with 400.
 //
-// A key's owner gets the usage of their own keys, an admin all usage. Usage
-// the caller may not see is left out of the sums; a caller who may see none
-// gets no rows.
+// A key's owner gets the usage of their own keys, an admin all usage. Head
+// and staff get the usage of their organisation: what was played in it,
+// whichever key paid, and what the keys shared with it paid, wherever it was
+// played. Usage the caller may not see is left out of the sums; a caller who
+// may see none gets no rows.
+//
+// Beside the id of an organisation, a workshop, a game and a key a row is
+// grouped by, the row names it: its name where the caller may see the entry,
+// and whether it is deleted. A key is named to the admin, to its owner and
+// to the organisation it is shared with; the site's key is marked as such. Usage
+// played in the caller's organisation and paid by a key they may not see
+// (a member's own key, a sponsor's) is summed in a row that has neither the
+// key's id nor the share's, and a key named without a name.
 //
 // Returns a wrapper object for the known response body format(s).
 //

@@ -538,6 +538,81 @@
     "cancel": "Anulo",
     "close": "Mbyll",
     "copyGame": "Kopjo lojën",
+    "costs": {
+      "empty": "Këtë muaj këtu nuk u përdor asgjë.",
+      "errors": {
+        "loadFailed": "Kostot nuk mund të ngarkoheshin."
+      },
+      "levels": {
+        "apiKey": "Sipas çelësit që pagoi",
+        "game": "Sipas lojës",
+        "institution": "Sipas organizatës",
+        "modelClass": "Sipas llojit të modelit",
+        "workshop": "Sipas punëtorisë"
+      },
+      "modelClass": {
+        "image": "Figurë",
+        "live": "Bisedë e drejtpërdrejtë",
+        "none": "Asgjë e përdorur",
+        "text": "Tekst",
+        "text-and-audio": "Tekst dhe audio",
+        "unknown": "I panjohur"
+      },
+      "months": {
+        "title": "Dymbëdhjetë muajt e fundit"
+      },
+      "note": "Vlerësuar sipas çmimeve të datës {{date}}. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
+      "noteUndated": "Një vlerësim. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
+      "open": "Shfaq kostot",
+      "period": "Muaji",
+      "rows": {
+        "apiKey": {
+          "deleted": "Çelës i fshirë",
+          "none": "Asgjë e përdorur",
+          "other": "Çelës tjetër",
+          "site": "Çelësi i serverit",
+          "siteNamed": "Çelësi i serverit: {{name}}"
+        },
+        "deletedNamed": "{{name}} (fshirë)",
+        "game": {
+          "deleted": "Lojë e fshirë",
+          "none": "Redaktim (kopertina, mostra zëri, kontrolle)",
+          "other": "Lojë tjetër"
+        },
+        "institution": {
+          "deleted": "Organizatë e fshirë",
+          "none": "Jashtë organizatave",
+          "other": "Organizatë tjetër"
+        },
+        "workshop": {
+          "deleted": "Punëtori e fshirë",
+          "none": "Jashtë punëtorive",
+          "other": "Punëtori tjetër"
+        }
+      },
+      "scope": {
+        "apiKey": "Një çelës API",
+        "apiKeyNamed": "Çelësi API: {{name}}",
+        "institution": "Një organizatë",
+        "institutionNamed": "Organizata: {{name}}",
+        "site": "E gjithë faqja",
+        "workshop": "Një punëtori",
+        "workshopNamed": "Punëtoria: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Çfarë paguan çelësat e organizatës jashtë saj: lojëra të sponsorizuara, lidhje ndarjeje dhe redaktim, si kopertina dhe mostra zëri.",
+          "title": "Paguar për të tjerët"
+        },
+        "played": {
+          "description": "Sa kushtoi loja në punëtoritë e organizatës dhe nga drejtuesit e stafi i saj, pavarësisht se cili çelës pagoi.",
+          "title": "Luajtur në organizatë"
+        }
+      },
+      "sessions": "Sesione: {{count}}",
+      "title": "Kostot",
+      "turns": "Raunde: {{count}}"
+    },
     "create": "Krijo",
     "delete": "Fshi",
     "deleteGame": "Fshi lojën",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Paneli i administratorit",
     "allGames": "Lojërat",
+    "costs": "Kostot",
     "create": "Krijo lojën tënde",
     "createGame": "Krijo lojë",
     "dashboard": "Paneli",

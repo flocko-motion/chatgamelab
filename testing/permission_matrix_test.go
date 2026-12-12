@@ -348,6 +348,11 @@ func (s *PermissionMatrixTestSuite) TestShareLinksAndKeys() {
 		// what a key paid is its owner's to see, and the admin's
 		{"see what the individual's key paid", []string{"indiv", "admin"},
 			func(c *testutil.UserClient) error { _, err := c.UsageOfShare(w.indivKey); return err }},
+
+		// what an organisation costs is its head's and staff's to see, and
+		// the admin's: the guest's session in workshop A was played in A
+		{"see what was played in organisation A", []string{"headA", "staffA", "admin"},
+			func(c *testutil.UserClient) error { _, err := c.UsageOfOrganisation(w.orgA); return err }},
 	})
 }
 

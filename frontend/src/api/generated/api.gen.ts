@@ -1154,6 +1154,7 @@ export interface OrganisationView {
   mayInviteHead: boolean;
   mayInviteStaff: boolean;
   mayListApiKeys: boolean;
+  mayReadUsage: boolean;
   maySuspend: boolean;
   members: UserView[];
   meta: OrganisationMeta;
@@ -1747,6 +1748,17 @@ export interface UpdateWorkshopReq {
   showPublicGames?: boolean;
 }
 
+export interface UsageKeyLabel {
+  deleted: boolean;
+  name?: string;
+  site: boolean;
+}
+
+export interface UsageLabel {
+  deleted: boolean;
+  name?: string;
+}
+
 export interface UsageRecord {
   audioInputTokens?: number;
   audioOutputTokens?: number;
@@ -1780,6 +1792,7 @@ export interface UsageResp {
 }
 
 export interface UsageSum {
+  apiKey?: UsageKeyLabel;
   /** @format uuid */
   apiKeyId?: string;
   /** @format uuid */
@@ -1792,18 +1805,21 @@ export interface UsageSum {
   costEur?: number;
   costUsd: number;
   day?: string;
+  game?: UsageLabel;
   /** @format uuid */
   gameId?: string;
   /** @format uuid */
   gameShareId?: string;
   images: number;
   inputTokens: number;
+  institution?: UsageLabel;
   /** @format uuid */
   institutionId?: string;
   model?: string;
   modelClass?: ModelClass;
   month?: string;
   outputTokens: number;
+  payingInstitution?: UsageLabel;
   /** @format uuid */
   payingInstitutionId?: string;
   platform?: string;
@@ -1812,6 +1828,7 @@ export interface UsageSum {
   rateRead?: string;
   sessions: number;
   turns: number;
+  workshop?: UsageLabel;
   /** @format uuid */
   workshopId?: string;
 }
@@ -2059,6 +2076,7 @@ export interface WorkshopView {
   mayEditCard: boolean;
   mayEditSettings: boolean;
   mayManageParticipants: boolean;
+  mayReadUsage: boolean;
   meta: WorkshopMeta;
   name: string;
   participants: WorkshopParticipantView[];
@@ -5002,7 +5020,7 @@ export class Api<
       }),
 
     /**
-     * @description dollars, the amounts used, and the sessions and turns played. One query serves every view of usage: the filters narrow what is summed, groupBy splits the sum into rows. Usage has a purpose: play is the playing of a session, edit everything else a key pays for (a cover, a voice sample, a review of the form, the choice of a theme, the admin's model test). A session's usage counts on the day the session started, also when it is played over several days; edit usage counts on the day it was used. Usage of edit belongs to no session, game, workshop, share link or place of play. Every filter is optional, and they combine: from and to bound the days (YYYY-MM-DD, both included), the ids name one key, share, organisation, workshop, game or share link each, purpose one purpose. Usage has two organisations: institutionId is where the session was played (the workshop's organisation, else the player's own), payingInstitutionId the one the paying share of the key belongs to (for a sponsorship or a share link, the share it draws from). gameShareId is the share or embed link the session was played through. In place of an id, none asks for the usage that has no such value: institutionId=none is what was played outside every organisation, payingInstitutionId=none what a key paid that is shared with none, workshopId=none what was played outside workshops, gameShareId=none what was played without a link, gameId=none the usage of no game. Edit usage has none of these but the paying organisation, so with none it is summed too unless purpose=play leaves it out. A key and a share are on all usage and take an id only. groupBy names the groupings, repeated to combine them; the rows come ordered by their values, in the order the groupings are named. Without groupBy the answer is one row, the sum of everything. Where there is neither usage nor a session, there is no row. A filter or grouping the query does not know, a day that is none, a to before its from, and an id that is none are refused with 400. A key's owner gets the usage of their own keys, an admin all usage. Usage the caller may not see is left out of the sums; a caller who may see none gets no rows.
+     * @description dollars, the amounts used, and the sessions and turns played. One query serves every view of usage: the filters narrow what is summed, groupBy splits the sum into rows. Usage has a purpose: play is the playing of a session, edit everything else a key pays for (a cover, a voice sample, a review of the form, the choice of a theme, the admin's model test). A session's usage counts on the day the session started, also when it is played over several days; edit usage counts on the day it was used. Usage of edit belongs to no session, game, workshop, share link or place of play. Every filter is optional, and they combine: from and to bound the days (YYYY-MM-DD, both included), the ids name one key, share, organisation, workshop, game or share link each, purpose one purpose. Usage has two organisations: institutionId is where the session was played (the workshop's organisation, else the player's own), payingInstitutionId the one the paying share of the key belongs to (for a sponsorship or a share link, the share it draws from). gameShareId is the share or embed link the session was played through. In place of an id, none asks for the usage that has no such value: institutionId=none is what was played outside every organisation, payingInstitutionId=none what a key paid that is shared with none, workshopId=none what was played outside workshops, gameShareId=none what was played without a link, gameId=none the usage of no game. Edit usage has none of these but the paying organisation, so with none it is summed too unless purpose=play leaves it out. A key and a share are on all usage and take an id only. outsideInstitutionId names an organisation and asks for what was played outside it: in another organisation or in none, edit usage included. groupBy names the groupings, repeated to combine them; the rows come ordered by their values, in the order the groupings are named. Without groupBy the answer is one row, the sum of everything. Where there is neither usage nor a session, there is no row. A filter or grouping the query does not know, a day that is none, a to before its from, and an id that is none are refused with 400. A key's owner gets the usage of their own keys, an admin all usage. Head and staff get the usage of their organisation: what was played in it, whichever key paid, and what the keys shared with it paid, wherever it was played. Usage the caller may not see is left out of the sums; a caller who may see none gets no rows. Beside the id of an organisation, a workshop, a game and a key a row is grouped by, the row names it: its name where the caller may see the entry, and whether it is deleted. A key is named to the admin, to its owner and to the organisation it is shared with; the site's key is marked as such. Usage played in the caller's organisation and paid by a key they may not see (a member's own key, a sponsor's) is summed in a row that has neither the key's id nor the share's, and a key named without a name.
      *
      * @name GetApiUsage
      * @summary Sums the usage of AI models: the estimated cost in US
@@ -5017,6 +5035,7 @@ export class Api<
         apiKeyShareId?: string;
         institutionId?: string;
         payingInstitutionId?: string;
+        outsideInstitutionId?: string;
         workshopId?: string;
         gameId?: string;
         gameShareId?: string;

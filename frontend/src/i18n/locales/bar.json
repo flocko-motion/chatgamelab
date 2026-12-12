@@ -538,6 +538,81 @@
     "cancel": "Abbrecha",
     "close": "Zumachen",
     "copyGame": "Spui kopiern",
+    "costs": {
+      "empty": "In dem Monat is do nix verbraucht worn.",
+      "errors": {
+        "loadFailed": "De Kosten ham ned gladen werden kenna."
+      },
+      "levels": {
+        "apiKey": "Nachm Schlüssl, der zahlt",
+        "game": "Nach Spui",
+        "institution": "Nach Organisation",
+        "modelClass": "Nach Modellart",
+        "workshop": "Nach Workshop"
+      },
+      "modelClass": {
+        "image": "Buidl",
+        "live": "Live-Gspräch",
+        "none": "Nix verbraucht",
+        "text": "Text",
+        "text-and-audio": "Text und Audio",
+        "unknown": "Unbekannt"
+      },
+      "months": {
+        "title": "De letzten zwölf Monat"
+      },
+      "note": "Gschätzt nachm Preisstand vom {{date}}. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
+      "noteUndated": "A Schätzung. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
+      "open": "Kosten ozoang",
+      "period": "Monat",
+      "rows": {
+        "apiKey": {
+          "deleted": "Glöschter Schlüssl",
+          "none": "Nix verbraucht",
+          "other": "Anderer Schlüssl",
+          "site": "Server-Schlüssl",
+          "siteNamed": "Server-Schlüssl: {{name}}"
+        },
+        "deletedNamed": "{{name}} (glöscht)",
+        "game": {
+          "deleted": "Glöschts Spui",
+          "none": "Bearbeiten (Titelbilder, Hörprobn, Prüfungen)",
+          "other": "Anders Spui"
+        },
+        "institution": {
+          "deleted": "Glöschte Organisation",
+          "none": "Außerhoib vo Organisationen",
+          "other": "Andere Organisation"
+        },
+        "workshop": {
+          "deleted": "Glöschter Workshop",
+          "none": "Außerhoib vo Workshops",
+          "other": "Anderer Workshop"
+        }
+      },
+      "scope": {
+        "apiKey": "A API-Schlüssl",
+        "apiKeyNamed": "API-Schlüssl: {{name}}",
+        "institution": "A Organisation",
+        "institutionNamed": "Organisation: {{name}}",
+        "site": "De ganze Seitn",
+        "workshop": "A Workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Wos de Schlüssl vo da Organisation außerhoib zahlt ham: g'sponserte Spui, Teil-Links und des Bearbeiten, zum Beispui Titelbilder und Hörprobn.",
+          "title": "Für andere zahlt"
+        },
+        "played": {
+          "description": "Wos des Spuin in de Workshops vo da Organisation und durch ihre Leitung und ihre Mitarbeitenden kost hod, wurscht welcher Schlüssl zahlt hod.",
+          "title": "In da Organisation gspuit"
+        }
+      },
+      "sessions": "Sitzungen: {{count}}",
+      "title": "Kosten",
+      "turns": "Spuizüg: {{count}}"
+    },
     "create": "Erstelln",
     "delete": "Löschn",
     "deleteGame": "Spui löschn",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Admin-Bereich",
     "allGames": "Spiele",
+    "costs": "Kosten",
     "create": "Dei eigenes Spui erstellen",
     "createGame": "Spui erstellen",
     "dashboard": "Dashboard",

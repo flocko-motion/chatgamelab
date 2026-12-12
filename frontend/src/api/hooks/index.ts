@@ -29,6 +29,9 @@ export {
   type OrganisationKeyListSort,
 } from "./useApiKeys";
 
+// Usage
+export { useUsage, type UsageQuery } from "./useUsage";
+
 // Games
 export {
   useGames,

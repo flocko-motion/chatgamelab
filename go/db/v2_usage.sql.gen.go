@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/lib/pq"
 )
 
 const v2AddEditUsage = `-- name: V2AddEditUsage :exec
@@ -234,44 +235,166 @@ func (q *Queries) V2SetSessionPayer(ctx context.Context, arg V2SetSessionPayerPa
 	return err
 }
 
+const v2UsageKeys = `-- name: V2UsageKeys :many
+SELECT k.id,
+  COALESCE(CASE WHEN $1::bool
+      OR ($2::bool AND k.user_id = $3::uuid)
+      OR ($4::bool AND EXISTS (
+            SELECT 1 FROM api_key_share s
+            WHERE s.api_key_id = k.id AND s.institution_id = $5::uuid))
+    THEN k.name END, '')::text AS name,
+  (k.deleted_at IS NOT NULL)::bool AS deleted,
+  EXISTS (SELECT 1 FROM api_key_share s WHERE s.api_key_id = k.id AND s.site)::bool AS site
+FROM api_key k
+WHERE k.id = ANY($6::uuid[])
+`
+
+type V2UsageKeysParams struct {
+	NameEverywhere   bool          `json:"name_everywhere"`
+	NameOwn          bool          `json:"name_own"`
+	Caller           uuid.NullUUID `json:"caller"`
+	NameOrganisation bool          `json:"name_organisation"`
+	OwnOrganisation  uuid.NullUUID `json:"own_organisation"`
+	Ids              []uuid.UUID   `json:"ids"`
+}
+
+type V2UsageKeysRow struct {
+	ID      uuid.UUID `json:"id"`
+	Name    string    `json:"name"`
+	Deleted bool      `json:"deleted"`
+	Site    bool      `json:"site"`
+}
+
+// The keys the usage query's rows name, as the caller may know them: the
+// name to whoever sees all usage (name_everywhere), to the key's owner
+// (name_own) and to the organisation a share of it belongs to
+// (name_organisation), whether it is deleted, and whether it is the site's
+// key. Shares taken back count as they did, as usage does.
+func (q *Queries) V2UsageKeys(ctx context.Context, arg V2UsageKeysParams) ([]V2UsageKeysRow, error) {
+	rows, err := q.db.QueryContext(ctx, v2UsageKeys,
+		arg.NameEverywhere,
+		arg.NameOwn,
+		arg.Caller,
+		arg.NameOrganisation,
+		arg.OwnOrganisation,
+		pq.Array(arg.Ids),
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []V2UsageKeysRow
+	for rows.Next() {
+		var i V2UsageKeysRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Name,
+			&i.Deleted,
+			&i.Site,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const v2UsageLive = `-- name: V2UsageLive :many
+SELECT i.id FROM institution i
+WHERE i.id = ANY($1::uuid[]) AND i.deleted_at IS NULL
+UNION ALL
+SELECT w.id FROM workshop w
+WHERE w.id = ANY($2::uuid[]) AND w.deleted_at IS NULL
+UNION ALL
+SELECT g.id FROM game g
+WHERE g.id = ANY($3::uuid[]) AND g.deleted_at IS NULL
+`
+
+type V2UsageLiveParams struct {
+	Organisations []uuid.UUID `json:"organisations"`
+	Workshops     []uuid.UUID `json:"workshops"`
+	Games         []uuid.UUID `json:"games"`
+}
+
+// Which of the organisations, workshops and games the usage query's rows
+// name still exist: the rest are deleted. play keeps their ids as they were.
+func (q *Queries) V2UsageLive(ctx context.Context, arg V2UsageLiveParams) ([]uuid.UUID, error) {
+	rows, err := q.db.QueryContext(ctx, v2UsageLive, pq.Array(arg.Organisations), pq.Array(arg.Workshops), pq.Array(arg.Games))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const v2UsageSessions = `-- name: V2UsageSessions :many
 WITH session AS (
   SELECT DISTINCT
     p.session_id, p.turns,
     to_char(p.started_at AT TIME ZONE 'UTC', 'YYYY-MM')::text AS month,
     COALESCE(CASE WHEN $1::bool THEN to_char(p.started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') END, '')::text AS day,
-    COALESCE(CASE WHEN $2::bool THEN u.platform END, '')::text AS platform,
-    COALESCE(CASE WHEN $2::bool THEN u.model END, '')::text AS model,
+    COALESCE(CASE WHEN $2::bool AND v.shown THEN u.platform END, '')::text AS platform,
+    COALESCE(CASE WHEN $2::bool AND v.shown THEN u.model END, '')::text AS model,
     COALESCE(CASE WHEN $3::bool THEN u.model_class END, '')::text AS model_class,
     COALESCE(CASE WHEN $4::bool THEN p.institution_id::text END, '')::text AS institution_id,
-    COALESCE(CASE WHEN $5::bool THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
+    COALESCE(CASE WHEN $5::bool AND v.shown THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
     COALESCE(CASE WHEN $6::bool THEN p.workshop_id::text END, '')::text AS workshop_id,
     COALESCE(CASE WHEN $7::bool THEN p.game_id::text END, '')::text AS game_id,
     COALESCE(CASE WHEN $8::bool THEN p.game_share_id::text END, '')::text AS game_share_id,
-    COALESCE(CASE WHEN $9::bool THEN u.api_key_id::text END, '')::text AS api_key_id,
-    COALESCE(CASE WHEN $10::bool THEN u.api_key_share_id::text END, '')::text AS api_key_share_id
+    (CASE WHEN NOT $9::bool OR u.id IS NULL THEN '' WHEN v.shown THEN u.api_key_id::text ELSE 'other' END)::text AS api_key_id,
+    (CASE WHEN NOT $10::bool OR u.id IS NULL THEN '' WHEN v.shown THEN u.api_key_share_id::text ELSE 'other' END)::text AS api_key_share_id
   FROM play p
   LEFT JOIN usage u            ON u.session_id = p.session_id AND u.purpose = 'play'
   LEFT JOIN api_key k          ON k.id = u.api_key_id
   LEFT JOIN api_key_share sh   ON sh.id = u.api_key_share_id
   LEFT JOIN api_key_share src  ON src.id = sh.source_share_id
+  CROSS JOIN LATERAL (SELECT COALESCE(
+       $11::bool
+    OR ($12::bool AND k.user_id = $13::uuid)
+    OR ($14::bool AND COALESCE(src.institution_id, sh.institution_id) = $15::uuid)
+    OR ($16::bool AND p.institution_id = $15::uuid AND (sh.site OR COALESCE(src.site, false))),
+    false)::bool AS shown) v
   WHERE
     -- gate
-    ($11::bool OR ($12::bool AND k.user_id = $13::uuid))
+    (   $11::bool
+     OR ($12::bool AND k.user_id = $13::uuid)
+     OR ($16::bool AND p.institution_id = $15::uuid)
+     OR ($14::bool AND COALESCE(src.institution_id, sh.institution_id) = $15::uuid))
     -- wishes
-    AND ($14::date IS NULL OR (p.started_at AT TIME ZONE 'UTC')::date >= $14::date)
-    AND ($15::date IS NULL OR (p.started_at AT TIME ZONE 'UTC')::date <= $15::date)
-    AND ($16::uuid IS NULL OR u.api_key_id = $16::uuid)
-    AND ($17::uuid IS NULL OR u.api_key_share_id = $17::uuid)
-    AND ($18::uuid IS NULL OR p.institution_id = $18::uuid)
-    AND (NOT $19::bool OR p.institution_id IS NULL)
-    AND ($20::uuid IS NULL OR COALESCE(src.institution_id, sh.institution_id) = $20::uuid)
-    AND (NOT $21::bool OR (u.id IS NOT NULL AND COALESCE(src.institution_id, sh.institution_id) IS NULL))
-    AND ($22::uuid IS NULL OR p.workshop_id = $22::uuid)
-    AND (NOT $23::bool OR p.workshop_id IS NULL)
-    AND ($24::uuid IS NULL OR p.game_id = $24::uuid)
-    AND ($25::uuid IS NULL OR p.game_share_id = $25::uuid)
-    AND (NOT $26::bool OR p.game_share_id IS NULL)
+    AND ($17::date IS NULL OR (p.started_at AT TIME ZONE 'UTC')::date >= $17::date)
+    AND ($18::date IS NULL OR (p.started_at AT TIME ZONE 'UTC')::date <= $18::date)
+    AND ($19::uuid IS NULL OR (v.shown AND u.api_key_id = $19::uuid))
+    AND ($20::uuid IS NULL OR (v.shown AND u.api_key_share_id = $20::uuid))
+    AND ($21::uuid IS NULL OR p.institution_id = $21::uuid)
+    AND (NOT $22::bool OR p.institution_id IS NULL)
+    AND ($23::uuid IS NULL OR p.institution_id IS DISTINCT FROM $23::uuid)
+    AND ($24::uuid IS NULL OR (v.shown AND COALESCE(src.institution_id, sh.institution_id) = $24::uuid))
+    AND (NOT $25::bool OR (u.id IS NOT NULL AND v.shown AND COALESCE(src.institution_id, sh.institution_id) IS NULL))
+    AND ($26::uuid IS NULL OR p.workshop_id = $26::uuid)
+    AND (NOT $27::bool OR p.workshop_id IS NULL)
+    AND ($28::uuid IS NULL OR p.game_id = $28::uuid)
+    AND ($29::uuid IS NULL OR p.game_share_id = $29::uuid)
+    AND (NOT $30::bool OR p.game_share_id IS NULL)
 )
 SELECT month, day, platform, model, model_class, institution_id, paying_institution_id, workshop_id, game_id,
   game_share_id, api_key_id, api_key_share_id,
@@ -294,12 +417,16 @@ type V2UsageSessionsParams struct {
 	Everywhere          bool          `json:"everywhere"`
 	OwnKeys             bool          `json:"own_keys"`
 	Caller              uuid.NullUUID `json:"caller"`
+	PaidByOwn           bool          `json:"paid_by_own"`
+	OwnOrganisation     uuid.NullUUID `json:"own_organisation"`
+	PlayedInOwn         bool          `json:"played_in_own"`
 	FromDay             sql.NullTime  `json:"from_day"`
 	ToDay               sql.NullTime  `json:"to_day"`
 	ApiKey              uuid.NullUUID `json:"api_key"`
 	ApiKeyShare         uuid.NullUUID `json:"api_key_share"`
 	Institution         uuid.NullUUID `json:"institution"`
 	NoInstitution       bool          `json:"no_institution"`
+	OutsideInstitution  uuid.NullUUID `json:"outside_institution"`
 	PayingInstitution   uuid.NullUUID `json:"paying_institution"`
 	NoPayingInstitution bool          `json:"no_paying_institution"`
 	Workshop            uuid.NullUUID `json:"workshop"`
@@ -326,11 +453,12 @@ type V2UsageSessionsRow struct {
 	Turns               int64  `json:"turns"`
 }
 
-// The usage query's sessions and turns, grouped as V2UsageSums groups:
-// each session started counts once per row it falls into, with or without
-// usage. Under the gate of own keys, and under a wish or a grouping by key,
-// share, model or paying organisation, a session counts where it has such
-// usage.
+// The usage query's sessions and turns, grouped and gated as V2UsageSums
+// is: each session started counts once per row it falls into, with or
+// without usage. Under the gates of own keys and of what an organisation's
+// shares paid, and under a wish or a grouping by key, share, model or paying
+// organisation, a session counts where it has such usage; one without usage
+// has ” for those. A key that does not show is masked as in the sums.
 func (q *Queries) V2UsageSessions(ctx context.Context, arg V2UsageSessionsParams) ([]V2UsageSessionsRow, error) {
 	rows, err := q.db.QueryContext(ctx, v2UsageSessions,
 		arg.ByDay,
@@ -346,12 +474,16 @@ func (q *Queries) V2UsageSessions(ctx context.Context, arg V2UsageSessionsParams
 		arg.Everywhere,
 		arg.OwnKeys,
 		arg.Caller,
+		arg.PaidByOwn,
+		arg.OwnOrganisation,
+		arg.PlayedInOwn,
 		arg.FromDay,
 		arg.ToDay,
 		arg.ApiKey,
 		arg.ApiKeyShare,
 		arg.Institution,
 		arg.NoInstitution,
+		arg.OutsideInstitution,
 		arg.PayingInstitution,
 		arg.NoPayingInstitution,
 		arg.Workshop,
@@ -400,16 +532,16 @@ const v2UsageSums = `-- name: V2UsageSums :many
 SELECT
   to_char(u.day, 'YYYY-MM')::text AS month,
   COALESCE(CASE WHEN $1::bool THEN to_char(u.day, 'YYYY-MM-DD') END, '')::text AS day,
-  COALESCE(CASE WHEN $2::bool THEN u.platform END, '')::text AS platform,
-  COALESCE(CASE WHEN $2::bool THEN u.model END, '')::text AS model,
+  COALESCE(CASE WHEN $2::bool AND v.shown THEN u.platform END, '')::text AS platform,
+  COALESCE(CASE WHEN $2::bool AND v.shown THEN u.model END, '')::text AS model,
   COALESCE(CASE WHEN $3::bool THEN u.model_class END, '')::text AS model_class,
   COALESCE(CASE WHEN $4::bool THEN p.institution_id::text END, '')::text AS institution_id,
-  COALESCE(CASE WHEN $5::bool THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
+  COALESCE(CASE WHEN $5::bool AND v.shown THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
   COALESCE(CASE WHEN $6::bool THEN p.workshop_id::text END, '')::text AS workshop_id,
   COALESCE(CASE WHEN $7::bool THEN p.game_id::text END, '')::text AS game_id,
   COALESCE(CASE WHEN $8::bool THEN p.game_share_id::text END, '')::text AS game_share_id,
-  COALESCE(CASE WHEN $9::bool THEN u.api_key_id::text END, '')::text AS api_key_id,
-  COALESCE(CASE WHEN $10::bool THEN u.api_key_share_id::text END, '')::text AS api_key_share_id,
+  (CASE WHEN NOT $9::bool THEN '' WHEN v.shown THEN u.api_key_id::text ELSE 'other' END)::text AS api_key_id,
+  (CASE WHEN NOT $10::bool THEN '' WHEN v.shown THEN u.api_key_share_id::text ELSE 'other' END)::text AS api_key_share_id,
   SUM(u.cost_usd)::double precision AS cost_usd,
   bool_and(u.priced)::bool AS priced,
   COALESCE(to_char(MIN(u.price_read), 'YYYY-MM-DD'), '')::text AS price_read,
@@ -426,25 +558,35 @@ JOIN api_key k               ON k.id = u.api_key_id
 JOIN api_key_share sh        ON sh.id = u.api_key_share_id
 LEFT JOIN api_key_share src  ON src.id = sh.source_share_id
 LEFT JOIN play p             ON p.session_id = u.session_id
+CROSS JOIN LATERAL (SELECT COALESCE(
+     $11::bool
+  OR ($12::bool AND k.user_id = $13::uuid)
+  OR ($14::bool AND COALESCE(src.institution_id, sh.institution_id) = $15::uuid)
+  OR ($16::bool AND p.institution_id = $15::uuid AND (sh.site OR COALESCE(src.site, false))),
+  false)::bool AS shown) v
 WHERE
   -- gate
-  ($11::bool OR ($12::bool AND k.user_id = $13::uuid))
+  (   $11::bool
+   OR ($12::bool AND k.user_id = $13::uuid)
+   OR ($16::bool AND p.institution_id = $15::uuid)
+   OR ($14::bool AND COALESCE(src.institution_id, sh.institution_id) = $15::uuid))
   -- wishes
-  AND ($14::date IS NULL OR u.day >= $14::date)
-  AND ($15::date IS NULL OR u.day <= $15::date)
-  AND ($16::text = '' OR u.purpose = $16::text)
-  AND ($17::uuid IS NULL OR u.api_key_id = $17::uuid)
-  AND ($18::uuid IS NULL OR u.api_key_share_id = $18::uuid)
-  AND ($19::uuid IS NULL OR p.institution_id = $19::uuid)
-  AND (NOT $20::bool OR p.institution_id IS NULL)
-  AND ($21::uuid IS NULL OR COALESCE(src.institution_id, sh.institution_id) = $21::uuid)
-  AND (NOT $22::bool OR COALESCE(src.institution_id, sh.institution_id) IS NULL)
-  AND ($23::uuid IS NULL OR p.workshop_id = $23::uuid)
-  AND (NOT $24::bool OR p.workshop_id IS NULL)
-  AND ($25::uuid IS NULL OR p.game_id = $25::uuid)
-  AND (NOT $26::bool OR p.game_id IS NULL)
-  AND ($27::uuid IS NULL OR p.game_share_id = $27::uuid)
-  AND (NOT $28::bool OR p.game_share_id IS NULL)
+  AND ($17::date IS NULL OR u.day >= $17::date)
+  AND ($18::date IS NULL OR u.day <= $18::date)
+  AND ($19::text = '' OR u.purpose = $19::text)
+  AND ($20::uuid IS NULL OR (v.shown AND u.api_key_id = $20::uuid))
+  AND ($21::uuid IS NULL OR (v.shown AND u.api_key_share_id = $21::uuid))
+  AND ($22::uuid IS NULL OR p.institution_id = $22::uuid)
+  AND (NOT $23::bool OR p.institution_id IS NULL)
+  AND ($24::uuid IS NULL OR p.institution_id IS DISTINCT FROM $24::uuid)
+  AND ($25::uuid IS NULL OR (v.shown AND COALESCE(src.institution_id, sh.institution_id) = $25::uuid))
+  AND (NOT $26::bool OR (v.shown AND COALESCE(src.institution_id, sh.institution_id) IS NULL))
+  AND ($27::uuid IS NULL OR p.workshop_id = $27::uuid)
+  AND (NOT $28::bool OR p.workshop_id IS NULL)
+  AND ($29::uuid IS NULL OR p.game_id = $29::uuid)
+  AND (NOT $30::bool OR p.game_id IS NULL)
+  AND ($31::uuid IS NULL OR p.game_share_id = $31::uuid)
+  AND (NOT $32::bool OR p.game_share_id IS NULL)
 GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 `
 
@@ -462,6 +604,9 @@ type V2UsageSumsParams struct {
 	Everywhere          bool          `json:"everywhere"`
 	OwnKeys             bool          `json:"own_keys"`
 	Caller              uuid.NullUUID `json:"caller"`
+	PaidByOwn           bool          `json:"paid_by_own"`
+	OwnOrganisation     uuid.NullUUID `json:"own_organisation"`
+	PlayedInOwn         bool          `json:"played_in_own"`
 	FromDay             sql.NullTime  `json:"from_day"`
 	ToDay               sql.NullTime  `json:"to_day"`
 	Purpose             string        `json:"purpose"`
@@ -469,6 +614,7 @@ type V2UsageSumsParams struct {
 	ApiKeyShare         uuid.NullUUID `json:"api_key_share"`
 	Institution         uuid.NullUUID `json:"institution"`
 	NoInstitution       bool          `json:"no_institution"`
+	OutsideInstitution  uuid.NullUUID `json:"outside_institution"`
 	PayingInstitution   uuid.NullUUID `json:"paying_institution"`
 	NoPayingInstitution bool          `json:"no_paying_institution"`
 	Workshop            uuid.NullUUID `json:"workshop"`
@@ -512,6 +658,15 @@ type V2UsageSumsRow struct {
 // rate. The paying organisation is the one the share belongs to, for a
 // sponsorship or a share link the share it draws from. Deleted keys and
 // shares count as they did.
+//
+// The gate opens all usage (everywhere), what the caller's keys paid
+// (own_keys), what was played in their organisation (played_in_own) and what
+// the shares of their organisation paid (paid_by_own). A key shows (v.shown)
+// to whoever sees all usage, to its owner, to the organisation its share
+// belongs to, and as the site's key to an organisation it paid in. Usage of
+// a key that does not show is summed under the key and share 'other',
+// without its platform, model and paying organisation, and no wish finds it
+// by key, share or paying organisation.
 func (q *Queries) V2UsageSums(ctx context.Context, arg V2UsageSumsParams) ([]V2UsageSumsRow, error) {
 	rows, err := q.db.QueryContext(ctx, v2UsageSums,
 		arg.ByDay,
@@ -527,6 +682,9 @@ func (q *Queries) V2UsageSums(ctx context.Context, arg V2UsageSumsParams) ([]V2U
 		arg.Everywhere,
 		arg.OwnKeys,
 		arg.Caller,
+		arg.PaidByOwn,
+		arg.OwnOrganisation,
+		arg.PlayedInOwn,
 		arg.FromDay,
 		arg.ToDay,
 		arg.Purpose,
@@ -534,6 +692,7 @@ func (q *Queries) V2UsageSums(ctx context.Context, arg V2UsageSumsParams) ([]V2U
 		arg.ApiKeyShare,
 		arg.Institution,
 		arg.NoInstitution,
+		arg.OutsideInstitution,
 		arg.PayingInstitution,
 		arg.NoPayingInstitution,
 		arg.Workshop,

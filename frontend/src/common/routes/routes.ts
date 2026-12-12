@@ -69,6 +69,10 @@ export const ROUTES = {
   ADMIN_ORGANIZATIONS: "/admin/organizations",
   ADMIN_USERS: "/admin/users",
 
+  // What the use of AI models cost, for a key, an organisation, a workshop
+  // (in the search) or the whole site
+  COSTS: "/costs",
+
   // Organization routes
   MY_ORGANIZATION: "/my-organization",
 } as const;

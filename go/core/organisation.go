@@ -116,6 +116,7 @@ func organisationCardOf(ctx context.Context, r db.V2OrganisationsRow) (*Organisa
 	org.mayCreateWorkshop = mayCreateWorkshop(ctx, r.ID)
 	own := ownOrganisation(ctx)
 	org.mayListKeys = keyShareGates(ctx).CardOrganisation && own.Valid && own.UUID == r.ID
+	org.mayReadUsage = mayReadUsageOf(ctx, r.ID)
 	if org.mayReadRecord {
 		if err := org.loadConsentLog(ctx, r.CreatedBy); err != nil {
 			return nil, err
@@ -207,6 +208,7 @@ type OrganisationCard struct {
 	mayInviteHead     bool
 	mayCreateWorkshop bool
 	mayListKeys       bool
+	mayReadUsage      bool
 }
 
 func (o *OrganisationCard) ID() uuid.UUID         { return o.row.id }
@@ -254,6 +256,10 @@ func (o *OrganisationCard) MayCreateWorkshop() bool { return o.mayCreateWorkshop
 // MayListKeys says whether the caller may list the keys given to the
 // organisation: {List, ApiKeyShare, SharedWithOwnOrganisation}, in their own.
 func (o *OrganisationCard) MayListKeys() bool { return o.mayListKeys }
+
+// MayReadUsage says whether the caller sees what the organisation costs:
+// {Read, Usage}, of their own organisation or everywhere.
+func (o *OrganisationCard) MayReadUsage() bool { return o.mayReadUsage }
 
 // AsOrganisationSettings unlocks how the organisation runs: a flag check, no
 // query.

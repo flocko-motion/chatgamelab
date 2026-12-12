@@ -538,6 +538,81 @@
     "cancel": "Annuller",
     "close": "Luk",
     "copyGame": "Kopiér spil",
+    "costs": {
+      "empty": "Der blev ikke brugt noget her i denne måned.",
+      "errors": {
+        "loadFailed": "Omkostningerne kunne ikke indlæses."
+      },
+      "levels": {
+        "apiKey": "Efter betalende nøgle",
+        "game": "Efter spil",
+        "institution": "Efter organisation",
+        "modelClass": "Efter modeltype",
+        "workshop": "Efter workshop"
+      },
+      "modelClass": {
+        "image": "Billede",
+        "live": "Livesamtale",
+        "none": "Intet brugt",
+        "text": "Tekst",
+        "text-and-audio": "Tekst og lyd",
+        "unknown": "Ukendt"
+      },
+      "months": {
+        "title": "De seneste tolv måneder"
+      },
+      "note": "Anslået ud fra priserne pr. {{date}}. AI-udbyderens faktiske regning kan afvige.",
+      "noteUndated": "Et skøn. AI-udbyderens faktiske regning kan afvige.",
+      "open": "Vis omkostninger",
+      "period": "Måned",
+      "rows": {
+        "apiKey": {
+          "deleted": "Slettet nøgle",
+          "none": "Intet brugt",
+          "other": "En anden nøgle",
+          "site": "Servernøgle",
+          "siteNamed": "Servernøgle: {{name}}"
+        },
+        "deletedNamed": "{{name}} (slettet)",
+        "game": {
+          "deleted": "Slettet spil",
+          "none": "Redigering (forsider, stemmeprøver, tjek)",
+          "other": "Et andet spil"
+        },
+        "institution": {
+          "deleted": "Slettet organisation",
+          "none": "Uden for organisationer",
+          "other": "En anden organisation"
+        },
+        "workshop": {
+          "deleted": "Slettet workshop",
+          "none": "Uden for workshops",
+          "other": "En anden workshop"
+        }
+      },
+      "scope": {
+        "apiKey": "En API-nøgle",
+        "apiKeyNamed": "API-nøgle: {{name}}",
+        "institution": "En organisation",
+        "institutionNamed": "Organisation: {{name}}",
+        "site": "Hele siden",
+        "workshop": "En workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Hvad organisationens nøgler har betalt uden for den: sponsorerede spil, delingslinks og redigering, for eksempel forsider og stemmeprøver.",
+          "title": "Betalt for andre"
+        },
+        "played": {
+          "description": "Hvad det har kostet at spille i organisationens workshops og for dens ledelse og medarbejdere, uanset hvilken nøgle der betalte.",
+          "title": "Spillet i organisationen"
+        }
+      },
+      "sessions": "Sessioner: {{count}}",
+      "title": "Omkostninger",
+      "turns": "Træk: {{count}}"
+    },
     "create": "Opret",
     "delete": "Slet",
     "deleteGame": "Slet spil",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spil",
+    "costs": "Omkostninger",
     "create": "Skab dit eget spil",
     "createGame": "Opret spil",
     "dashboard": "Dashboard",

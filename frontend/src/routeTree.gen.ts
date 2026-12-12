@@ -22,6 +22,7 @@ import { Route as MyOrganizationIndexRouteImport } from './routes/my-organizatio
 import { Route as MyGamesIndexRouteImport } from './routes/my-games/index'
 import { Route as GamesIndexRouteImport } from './routes/games/index'
 import { Route as CreationsIndexRouteImport } from './routes/creations/index'
+import { Route as CostsIndexRouteImport } from './routes/costs/index'
 import { Route as CodeIndexRouteImport } from './routes/code/index'
 import { Route as WSlugRouteImport } from './routes/w/$slug'
 import { Route as SessionsSessionIdRouteImport } from './routes/sessions/$sessionId'
@@ -110,6 +111,11 @@ const GamesIndexRoute = GamesIndexRouteImport.update({
 const CreationsIndexRoute = CreationsIndexRouteImport.update({
   id: '/creations/',
   path: '/creations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CostsIndexRoute = CostsIndexRouteImport.update({
+  id: '/costs/',
+  path: '/costs/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CodeIndexRoute = CodeIndexRouteImport.update({
@@ -252,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
   '/code': typeof CodeIndexRoute
+  '/costs': typeof CostsIndexRoute
   '/creations': typeof CreationsIndexRoute
   '/games': typeof GamesIndexRoute
   '/my-games': typeof MyGamesIndexRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
   '/code': typeof CodeIndexRoute
+  '/costs': typeof CostsIndexRoute
   '/creations': typeof CreationsIndexRoute
   '/games': typeof GamesIndexRoute
   '/my-games': typeof MyGamesIndexRoute
@@ -331,6 +339,7 @@ export interface FileRoutesById {
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
   '/code/': typeof CodeIndexRoute
+  '/costs/': typeof CostsIndexRoute
   '/creations/': typeof CreationsIndexRoute
   '/games/': typeof GamesIndexRoute
   '/my-games/': typeof MyGamesIndexRoute
@@ -372,6 +381,7 @@ export interface FileRouteTypes {
     | '/sessions/$sessionId'
     | '/w/$slug'
     | '/code'
+    | '/costs'
     | '/creations'
     | '/games'
     | '/my-games'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/sessions/$sessionId'
     | '/w/$slug'
     | '/code'
+    | '/costs'
     | '/creations'
     | '/games'
     | '/my-games'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/sessions/$sessionId'
     | '/w/$slug'
     | '/code/'
+    | '/costs/'
     | '/creations/'
     | '/games/'
     | '/my-games/'
@@ -490,6 +502,7 @@ export interface RootRouteChildren {
   SessionsSessionIdRoute: typeof SessionsSessionIdRoute
   WSlugRoute: typeof WSlugRoute
   CodeIndexRoute: typeof CodeIndexRoute
+  CostsIndexRoute: typeof CostsIndexRoute
   CreationsIndexRoute: typeof CreationsIndexRoute
   GamesIndexRoute: typeof GamesIndexRoute
   MyGamesIndexRoute: typeof MyGamesIndexRoute
@@ -602,6 +615,13 @@ declare module '@tanstack/react-router' {
       path: '/creations'
       fullPath: '/creations'
       preLoaderRoute: typeof CreationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/costs/': {
+      id: '/costs/'
+      path: '/costs'
+      fullPath: '/costs'
+      preLoaderRoute: typeof CostsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/code/': {
@@ -805,6 +825,7 @@ const rootRouteChildren: RootRouteChildren = {
   SessionsSessionIdRoute: SessionsSessionIdRoute,
   WSlugRoute: WSlugRoute,
   CodeIndexRoute: CodeIndexRoute,
+  CostsIndexRoute: CostsIndexRoute,
   CreationsIndexRoute: CreationsIndexRoute,
   GamesIndexRoute: GamesIndexRoute,
   MyGamesIndexRoute: MyGamesIndexRoute,

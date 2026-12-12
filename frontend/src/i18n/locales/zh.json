@@ -538,6 +538,81 @@
     "cancel": "取消",
     "close": "关闭",
     "copyGame": "复制游戏",
+    "costs": {
+      "empty": "本月此处没有任何用量。",
+      "errors": {
+        "loadFailed": "无法加载费用。"
+      },
+      "levels": {
+        "apiKey": "按付费密钥",
+        "game": "按游戏",
+        "institution": "按组织",
+        "modelClass": "按模型类型",
+        "workshop": "按工作坊"
+      },
+      "modelClass": {
+        "image": "图片",
+        "live": "实时对话",
+        "none": "无用量",
+        "text": "文字",
+        "text-and-audio": "文字和音频",
+        "unknown": "未知"
+      },
+      "months": {
+        "title": "最近十二个月"
+      },
+      "note": "按 {{date}} 的价格估算。AI 服务提供商的实际账单可能有所不同。",
+      "noteUndated": "此为估算。AI 服务提供商的实际账单可能有所不同。",
+      "open": "查看费用",
+      "period": "月份",
+      "rows": {
+        "apiKey": {
+          "deleted": "已删除的密钥",
+          "none": "无用量",
+          "other": "其他密钥",
+          "site": "服务器密钥",
+          "siteNamed": "服务器密钥：{{name}}"
+        },
+        "deletedNamed": "{{name}}（已删除）",
+        "game": {
+          "deleted": "已删除的游戏",
+          "none": "编辑（封面、声音示例、检查）",
+          "other": "其他游戏"
+        },
+        "institution": {
+          "deleted": "已删除的组织",
+          "none": "组织之外",
+          "other": "其他组织"
+        },
+        "workshop": {
+          "deleted": "已删除的工作坊",
+          "none": "工作坊之外",
+          "other": "其他工作坊"
+        }
+      },
+      "scope": {
+        "apiKey": "某个 API 密钥",
+        "apiKeyNamed": "API 密钥：{{name}}",
+        "institution": "某个组织",
+        "institutionNamed": "组织：{{name}}",
+        "site": "整个站点",
+        "workshop": "某个工作坊",
+        "workshopNamed": "工作坊：{{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "组织的密钥在组织之外支付的费用：赞助的游戏、分享链接，以及封面和声音示例等编辑操作。",
+          "title": "为他人支付"
+        },
+        "played": {
+          "description": "组织的工作坊中以及组织负责人和职员游玩所产生的费用，无论由哪个密钥支付。",
+          "title": "在组织内游玩"
+        }
+      },
+      "sessions": "会话：{{count}}",
+      "title": "费用",
+      "turns": "回合：{{count}}"
+    },
     "create": "创建",
     "delete": "删除",
     "deleteGame": "删除游戏",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "管理面板",
     "allGames": "游戏",
+    "costs": "费用",
     "create": "创建你的游戏",
     "createGame": "创建游戏",
     "dashboard": "仪表盘",

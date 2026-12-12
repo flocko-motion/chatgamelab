@@ -5,6 +5,7 @@ import {
   IconHome,
   IconBuilding,
   IconUsers,
+  IconCoinEuro,
   IconSchool,
   IconSettings,
   IconTools,
@@ -55,6 +56,10 @@ function RootComponent() {
   const theme = useMantineTheme();
   const pathname = location.pathname;
   const isHomePage = pathname === ROUTES.HOME;
+  // The costs page opened for the whole site, as the admin panel opens it.
+  const isSiteCosts =
+    pathname.startsWith(ROUTES.COSTS) &&
+    !["apiKeyId", "institutionId", "workshopId"].some((scope) => scope in location.search);
 
   // Workshop mode: Guests OR staff/head who entered workshop mode
   const isInWorkshopUI = isGuest || isInWorkshopMode;
@@ -224,7 +229,8 @@ function RootComponent() {
       active:
         pathname.startsWith(ROUTES.ADMIN_SERVER_SETTINGS) ||
         pathname.startsWith(ROUTES.ADMIN_ORGANIZATIONS) ||
-        pathname.startsWith(ROUTES.ADMIN_USERS),
+        pathname.startsWith(ROUTES.ADMIN_USERS) ||
+        isSiteCosts,
       children: [
         {
           label: t("serverSettings"),
@@ -243,6 +249,12 @@ function RootComponent() {
           icon: <IconUsers size={18} />,
           onClick: () => navigate({ to: ROUTES.ADMIN_USERS as "/" }),
           active: pathname.startsWith(ROUTES.ADMIN_USERS),
+        },
+        {
+          label: t("costs"),
+          icon: <IconCoinEuro size={18} />,
+          onClick: () => navigate({ to: ROUTES.COSTS as "/" }),
+          active: isSiteCosts,
         },
       ],
     });

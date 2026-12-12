@@ -538,6 +538,81 @@
     "cancel": "Otkaži",
     "close": "Zatvori",
     "copyGame": "Kopiraj igru",
+    "costs": {
+      "empty": "U ovom mjesecu ovdje ništa nije potrošeno.",
+      "errors": {
+        "loadFailed": "Troškove nije moguće učitati."
+      },
+      "levels": {
+        "apiKey": "Po ključu koji plaća",
+        "game": "Po igri",
+        "institution": "Po organizaciji",
+        "modelClass": "Po vrsti modela",
+        "workshop": "Po radionici"
+      },
+      "modelClass": {
+        "image": "Slika",
+        "live": "Razgovor uživo",
+        "none": "Ništa nije potrošeno",
+        "text": "Tekst",
+        "text-and-audio": "Tekst i zvuk",
+        "unknown": "Nepoznato"
+      },
+      "months": {
+        "title": "Posljednjih dvanaest mjeseci"
+      },
+      "note": "Procjena prema cijenama od {{date}}. Stvarni račun AI provajdera može se razlikovati.",
+      "noteUndated": "Ovo je procjena. Stvarni račun AI provajdera može se razlikovati.",
+      "open": "Prikaži troškove",
+      "period": "Mjesec",
+      "rows": {
+        "apiKey": {
+          "deleted": "Obrisan ključ",
+          "none": "Ništa nije potrošeno",
+          "other": "Drugi ključ",
+          "site": "Ključ servera",
+          "siteNamed": "Ključ servera: {{name}}"
+        },
+        "deletedNamed": "{{name}} (obrisano)",
+        "game": {
+          "deleted": "Obrisana igra",
+          "none": "Uređivanje (naslovne slike, uzorci glasa, provjere)",
+          "other": "Druga igra"
+        },
+        "institution": {
+          "deleted": "Obrisana organizacija",
+          "none": "Izvan organizacija",
+          "other": "Druga organizacija"
+        },
+        "workshop": {
+          "deleted": "Obrisana radionica",
+          "none": "Izvan radionica",
+          "other": "Druga radionica"
+        }
+      },
+      "scope": {
+        "apiKey": "Jedan API ključ",
+        "apiKeyNamed": "API ključ: {{name}}",
+        "institution": "Jedna organizacija",
+        "institutionNamed": "Organizacija: {{name}}",
+        "site": "Cijela stranica",
+        "workshop": "Jedna radionica",
+        "workshopNamed": "Radionica: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Šta su ključevi organizacije platili izvan nje: sponzorisane igre, linkove za dijeljenje i uređivanje, na primjer naslovne slike i uzorke glasa.",
+          "title": "Plaćeno za druge"
+        },
+        "played": {
+          "description": "Koliko je koštalo igranje u radionicama organizacije te igranje njenog rukovodstva i osoblja, bez obzira na to koji je ključ platio.",
+          "title": "Igrano u organizaciji"
+        }
+      },
+      "sessions": "Sesije: {{count}}",
+      "title": "Troškovi",
+      "turns": "Potezi: {{count}}"
+    },
     "create": "Kreiraj",
     "delete": "Obriši",
     "deleteGame": "Obriši igru",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Admin panel",
     "allGames": "Igre",
+    "costs": "Troškovi",
     "create": "Kreiraj vlastitu igru",
     "createGame": "Kreiraj igru",
     "dashboard": "Kontrolna tabla",

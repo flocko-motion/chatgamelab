@@ -487,11 +487,38 @@ func shareLinkGates(ctx context.Context) db.V2ShareLinksParams {
 	}
 }
 
-// usageGates: whose usage the caller may sum: everyone's, or what their own
-// keys paid.
-func usageGates(ctx context.Context) (everywhere, ownKeys bool) {
-	return granted(ctx, rules.Read, rules.Usage, rules.Everywhere),
-		granted(ctx, rules.Read, rules.Usage, rules.PaidByOwnKey)
+// usageGate is whose usage the caller may sum.
+type usageGate struct {
+	everywhere              bool // everyone's
+	ownKeys                 bool // what their own keys paid
+	playedInOwn             bool // what was played in their organisation, whichever key paid
+	paidByOwn               bool // what the keys shared with their organisation paid
+	caller, ownOrganisation uuid.NullUUID
+}
+
+// usageGates opens the usage query: {Read, Usage}.
+func usageGates(ctx context.Context) usageGate {
+	own := ownOrganisation(ctx)
+	return usageGate{
+		everywhere:      granted(ctx, rules.Read, rules.Usage, rules.Everywhere),
+		ownKeys:         granted(ctx, rules.Read, rules.Usage, rules.PaidByOwnKey) && account(ctx).Valid,
+		playedInOwn:     granted(ctx, rules.Read, rules.Usage, rules.OfOwnOrganisation) && own.Valid,
+		paidByOwn:       granted(ctx, rules.Read, rules.Usage, rules.PaidByOwnOrganisation) && own.Valid,
+		caller:          account(ctx),
+		ownOrganisation: own,
+	}
+}
+
+// none: the caller may see no usage at all.
+func (g usageGate) none() bool {
+	return !g.everywhere && !g.ownKeys && !g.playedInOwn && !g.paidByOwn
+}
+
+// mayReadUsageOf says whether the caller sees what organisation org costs:
+// all usage, or their own organisation's.
+func mayReadUsageOf(ctx context.Context, org uuid.UUID) bool {
+	g := usageGates(ctx)
+	return g.everywhere || (g.playedInOwn && g.ownOrganisation.UUID == org)
 }
 
 // payerGrants: which keys may pay for the caller's plays: the workshop's,

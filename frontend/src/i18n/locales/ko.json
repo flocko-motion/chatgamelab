@@ -538,6 +538,81 @@
     "cancel": "취소",
     "close": "닫기",
     "copyGame": "게임 복사",
+    "costs": {
+      "empty": "이 달에는 여기서 사용된 내역이 없습니다.",
+      "errors": {
+        "loadFailed": "비용을 불러올 수 없습니다."
+      },
+      "levels": {
+        "apiKey": "결제 키별",
+        "game": "게임별",
+        "institution": "기관별",
+        "modelClass": "모델 종류별",
+        "workshop": "워크숍별"
+      },
+      "modelClass": {
+        "image": "이미지",
+        "live": "실시간 대화",
+        "none": "사용 내역 없음",
+        "text": "텍스트",
+        "text-and-audio": "텍스트 및 오디오",
+        "unknown": "알 수 없음"
+      },
+      "months": {
+        "title": "최근 12개월"
+      },
+      "note": "{{date}} 기준 가격으로 추정한 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
+      "noteUndated": "추정 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
+      "open": "비용 보기",
+      "period": "월",
+      "rows": {
+        "apiKey": {
+          "deleted": "삭제된 키",
+          "none": "사용 내역 없음",
+          "other": "다른 키",
+          "site": "서버 키",
+          "siteNamed": "서버 키: {{name}}"
+        },
+        "deletedNamed": "{{name}} (삭제됨)",
+        "game": {
+          "deleted": "삭제된 게임",
+          "none": "편집 (표지, 음성 샘플, 검사)",
+          "other": "다른 게임"
+        },
+        "institution": {
+          "deleted": "삭제된 기관",
+          "none": "기관 외부",
+          "other": "다른 기관"
+        },
+        "workshop": {
+          "deleted": "삭제된 워크숍",
+          "none": "워크숍 외부",
+          "other": "다른 워크숍"
+        }
+      },
+      "scope": {
+        "apiKey": "API 키 하나",
+        "apiKeyNamed": "API 키: {{name}}",
+        "institution": "기관 하나",
+        "institutionNamed": "기관: {{name}}",
+        "site": "사이트 전체",
+        "workshop": "워크숍 하나",
+        "workshopNamed": "워크숍: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "기관의 키가 기관 밖에서 결제한 비용입니다. 후원 게임, 공유 링크, 그리고 표지와 음성 샘플 같은 편집 작업이 포함됩니다.",
+          "title": "다른 곳을 위해 결제"
+        },
+        "played": {
+          "description": "기관의 워크숍에서, 그리고 기관 대표와 워크숍 리더가 플레이하는 데 든 비용입니다. 어느 키로 결제했는지는 상관없습니다.",
+          "title": "기관 내 플레이"
+        }
+      },
+      "sessions": "세션: {{count}}",
+      "title": "비용",
+      "turns": "턴: {{count}}"
+    },
     "create": "생성",
     "delete": "삭제",
     "deleteGame": "게임 삭제",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "관리자 패널",
     "allGames": "게임",
+    "costs": "비용",
     "create": "나만의 게임 만들기",
     "createGame": "게임 만들기",
     "dashboard": "대시보드",

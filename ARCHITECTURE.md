@@ -122,15 +122,42 @@ That floor is enforced automatically.
   a session or a call: a failed write is logged, and the next save holds the
   totals again.
 - **One query sums both** (`core.Usage`, `GET /api/usage`). The gate opens
-  everything for `{Read, Usage, Everywhere}` and what the caller's own keys
-  paid for `{Read, Usage, PaidByOwnKey}`; the caller's wishes (time span,
-  purpose, key, share, organisation, workshop, game, link) only narrow, and
-  the groupings split the sum. Sessions and turns are counted once per group,
-  whichever models a session used.
+  everything for `{Read, Usage, Everywhere}`, what the caller's own keys
+  paid for `{Read, Usage, PaidByOwnKey}`, what was played in the caller's
+  organisation for `{Read, Usage, OfOwnOrganisation}` and what the shares of
+  that organisation paid for `{Read, Usage, PaidByOwnOrganisation}`; the
+  caller's wishes (time span, purpose, key, share, organisation, workshop,
+  game, link) only narrow, and the groupings split the sum. Sessions and
+  turns are counted once per group, whichever models a session used.
+- **A key shows to whoever may know it.** The query decides per row of
+  usage whether its key shows: to the admin, to its owner, to the
+  organisation its share belongs to, and as the site's key where it paid in
+  the caller's organisation. Usage of any other key is summed under a key
+  and share without id, without its platform, model and paying
+  organisation, and a wish for a key, a share or a paying organisation finds
+  only keys that show.
+- **The query names what it groups by.** Beside the id of an organisation,
+  workshop, game or key, a row carries its name and whether it is deleted.
+  The names come through the gates that open the entries' cards, so a row
+  names what the caller may read anyway; a key is named to whoever sees all
+  usage, to its owner and to the organisation it is shared with.
 - **Euros are worked out when asked.** The tables hold US dollars. The query
   sums per month and turns each month's dollars into euros at that month's
   exchange rate (`engine/published`), then adds the months up; the answer
   names the oldest day a rate it used is of.
+
+### The costs page is one view with a scope (#504, #505)
+
+- **One page, four scopes.** `/costs` (`features/costs`) shows usage for a
+  key, an organisation, a workshop (named in the address) or the whole site.
+  A scope is a filter of the usage query and the groupings its sum splits
+  into (`lib/scope.ts`); an organisation has two parts, play in it and what
+  its keys paid outside it (`outsideInstitutionId`).
+- **The page asks, the core decides.** Every sum, every level opened and
+  every split by class of model is one call of the usage query with the
+  scope's filter, the month and one grouping. The page shows the rows it
+  gets as they come, and a scope the caller may not see answers empty. The links to the page follow the server's `mayReadUsage` on
+  an organisation and a workshop.
 
 ### Insights are part of playing (#455)
 

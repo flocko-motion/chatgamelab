@@ -94,3 +94,59 @@ export function formatEuros(amount: number, locale?: string): string {
     maximumFractionDigits: 4,
   }).format(amount);
 }
+
+/**
+ * Formats a cost in euros in the locale's way of writing money; an amount
+ * above nothing and below a cent reads as "< 0,01 €".
+ *
+ * @param euros - The amount in euros
+ * @param locale - The UI language (i18n.language)
+ * @returns The amount with the euro sign, e.g. "0,42 €"
+ */
+export function formatCost(euros: number, locale?: string): string {
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
+  return euros > 0 && euros < 0.01 ? `< ${money.format(0.01)}` : money.format(euros);
+}
+
+/**
+ * Formats an estimated total in euros with the sign that says what kind of
+ * estimate it is, the same in every language: `~` when every model in it had
+ * a price, `≥` when one had none and the total is a lower bound.
+ *
+ * @param euros - The amount in euros
+ * @param priced - Every model in the total had a price
+ * @param locale - The UI language (i18n.language)
+ * @returns e.g. "~ 0,42 €" or "≥ 0,42 €"
+ */
+export function formatEstimate(euros: number, priced: boolean, locale?: string): string {
+  return `${priced ? '~' : '≥'} ${formatCost(euros, locale)}`;
+}
+
+/**
+ * Formats a month (YYYY-MM) as its name and year, e.g. "December 2026".
+ *
+ * @param month - The month as YYYY-MM
+ * @param locale - The UI language (i18n.language)
+ */
+export function formatMonth(month: string, locale?: string): string {
+  const [year, monthNumber] = month.split('-').map(Number);
+  return new Date(Date.UTC(year, monthNumber - 1, 1)).toLocaleDateString(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+/**
+ * Formats a day (YYYY-MM-DD) as a date in the locale's usual form, e.g.
+ * "12.12.2026".
+ *
+ * @param day - The day as YYYY-MM-DD
+ * @param locale - The UI language (i18n.language)
+ */
+export function formatDay(day: string, locale?: string): string {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString(locale, {
+    dateStyle: 'medium',
+    timeZone: 'UTC',
+  });
+}

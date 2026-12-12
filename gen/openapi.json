@@ -3263,6 +3263,9 @@
           "mayListApiKeys": {
             "type": "boolean"
           },
+          "mayReadUsage": {
+            "type": "boolean"
+          },
           "maySuspend": {
             "type": "boolean"
           },
@@ -3318,6 +3321,7 @@
           "mayInviteHead",
           "mayCreateWorkshop",
           "mayListApiKeys",
+          "mayReadUsage",
           "hasSettings",
           "hasDetails",
           "hasRecord",
@@ -5189,6 +5193,38 @@
         ],
         "type": "string"
       },
+      "UsageKeyLabel": {
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "site": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted",
+          "site"
+        ],
+        "type": "object"
+      },
+      "UsageLabel": {
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "type": "object"
+      },
       "UsagePurpose": {
         "enum": [
           "play",
@@ -5311,6 +5347,9 @@
       },
       "UsageSum": {
         "properties": {
+          "apiKey": {
+            "$ref": "#/components/schemas/UsageKeyLabel"
+          },
           "apiKeyId": {
             "format": "uuid",
             "type": "string"
@@ -5343,6 +5382,9 @@
           "day": {
             "type": "string"
           },
+          "game": {
+            "$ref": "#/components/schemas/UsageLabel"
+          },
           "gameId": {
             "format": "uuid",
             "type": "string"
@@ -5356,6 +5398,9 @@
           },
           "inputTokens": {
             "type": "integer"
+          },
+          "institution": {
+            "$ref": "#/components/schemas/UsageLabel"
           },
           "institutionId": {
             "format": "uuid",
@@ -5372,6 +5417,9 @@
           },
           "outputTokens": {
             "type": "integer"
+          },
+          "payingInstitution": {
+            "$ref": "#/components/schemas/UsageLabel"
           },
           "payingInstitutionId": {
             "format": "uuid",
@@ -5394,6 +5442,9 @@
           },
           "turns": {
             "type": "integer"
+          },
+          "workshop": {
+            "$ref": "#/components/schemas/UsageLabel"
           },
           "workshopId": {
             "format": "uuid",
@@ -6207,6 +6258,9 @@
           "mayManageParticipants": {
             "type": "boolean"
           },
+          "mayReadUsage": {
+            "type": "boolean"
+          },
           "meta": {
             "$ref": "#/components/schemas/WorkshopMeta"
           },
@@ -6259,6 +6313,7 @@
           "mayEditSettings",
           "mayDelete",
           "mayManageParticipants",
+          "mayReadUsage",
           "hasSettings",
           "hasParticipants",
           "participants",
@@ -12962,7 +13017,7 @@
     },
     "/api/usage": {
       "get": {
-        "description": "dollars, the amounts used, and the sessions and turns played. One query\nserves every view of usage: the filters narrow what is summed, groupBy\nsplits the sum into rows.\n\nUsage has a purpose: play is the playing of a session, edit everything\nelse a key pays for (a cover, a voice sample, a review of the form, the\nchoice of a theme, the admin's model test). A session's usage counts on\nthe day the session started, also when it is played over several days;\nedit usage counts on the day it was used. Usage of edit belongs to no\nsession, game, workshop, share link or place of play.\n\nEvery filter is optional, and they combine: from and to bound the days\n(YYYY-MM-DD, both included), the ids name one key, share, organisation,\nworkshop, game or share link each, purpose one purpose. Usage has two\norganisations: institutionId is where the session was played (the\nworkshop's organisation, else the player's own), payingInstitutionId the\none the paying share of the key belongs to (for a sponsorship or a share\nlink, the share it draws from). gameShareId is the share or embed link the\nsession was played through.\n\nIn place of an id, none asks for the usage that has no such value:\ninstitutionId=none is what was played outside every organisation,\npayingInstitutionId=none what a key paid that is shared with none,\nworkshopId=none what was played outside workshops, gameShareId=none what\nwas played without a link, gameId=none the usage of no game. Edit usage has\nnone of these but the paying organisation, so with none it is summed too\nunless purpose=play leaves it out. A key and a share are on all usage and\ntake an id only.\n\ngroupBy names the groupings, repeated to combine them; the rows come\nordered by their values, in the order the groupings are named. Without\ngroupBy the answer is one row, the sum of everything. Where there is\nneither usage nor a session, there is no row. A filter or grouping\nthe query does not know, a day that is none, a to before its from, and an\nid that is none are refused with 400.\n\nA key's owner gets the usage of their own keys, an admin all usage. Usage\nthe caller may not see is left out of the sums; a caller who may see none\ngets no rows.",
+        "description": "dollars, the amounts used, and the sessions and turns played. One query\nserves every view of usage: the filters narrow what is summed, groupBy\nsplits the sum into rows.\n\nUsage has a purpose: play is the playing of a session, edit everything\nelse a key pays for (a cover, a voice sample, a review of the form, the\nchoice of a theme, the admin's model test). A session's usage counts on\nthe day the session started, also when it is played over several days;\nedit usage counts on the day it was used. Usage of edit belongs to no\nsession, game, workshop, share link or place of play.\n\nEvery filter is optional, and they combine: from and to bound the days\n(YYYY-MM-DD, both included), the ids name one key, share, organisation,\nworkshop, game or share link each, purpose one purpose. Usage has two\norganisations: institutionId is where the session was played (the\nworkshop's organisation, else the player's own), payingInstitutionId the\none the paying share of the key belongs to (for a sponsorship or a share\nlink, the share it draws from). gameShareId is the share or embed link the\nsession was played through.\n\nIn place of an id, none asks for the usage that has no such value:\ninstitutionId=none is what was played outside every organisation,\npayingInstitutionId=none what a key paid that is shared with none,\nworkshopId=none what was played outside workshops, gameShareId=none what\nwas played without a link, gameId=none the usage of no game. Edit usage has\nnone of these but the paying organisation, so with none it is summed too\nunless purpose=play leaves it out. A key and a share are on all usage and\ntake an id only. outsideInstitutionId names an organisation and asks for\nwhat was played outside it: in another organisation or in none, edit usage\nincluded.\n\ngroupBy names the groupings, repeated to combine them; the rows come\nordered by their values, in the order the groupings are named. Without\ngroupBy the answer is one row, the sum of everything. Where there is\nneither usage nor a session, there is no row. A filter or grouping\nthe query does not know, a day that is none, a to before its from, and an\nid that is none are refused with 400.\n\nA key's owner gets the usage of their own keys, an admin all usage. Head\nand staff get the usage of their organisation: what was played in it,\nwhichever key paid, and what the keys shared with it paid, wherever it was\nplayed. Usage the caller may not see is left out of the sums; a caller who\nmay see none gets no rows.\n\nBeside the id of an organisation, a workshop, a game and a key a row is\ngrouped by, the row names it: its name where the caller may see the entry,\nand whether it is deleted. A key is named to the admin, to its owner and\nto the organisation it is shared with; the site's key is marked as such. Usage\nplayed in the caller's organisation and paid by a key they may not see\n(a member's own key, a sponsor's) is summed in a row that has neither the\nkey's id nor the share's, and a key named without a name.",
         "operationId": "getApiUsage",
         "parameters": [
           {
@@ -13008,6 +13063,14 @@
           {
             "in": "query",
             "name": "payingInstitutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "outsideInstitutionId",
             "required": false,
             "schema": {
               "type": "string"
