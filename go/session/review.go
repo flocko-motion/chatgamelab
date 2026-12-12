@@ -41,6 +41,7 @@ func ReviewGameForm(ctx context.Context, form engine.ReviewSpec) (engine.Review,
 	review, err := engine.ReviewGame(ctx, form, offer)
 	log.Info("game reviewed", "genre", form.Genre, "platform", offer.Platform, "offer", offer.ID, "source", payer.Source,
 		"field", review.Field, "missing", review.Missing, "cost", review.Usage.TotalCost, "priced", review.Usage.Complete, "error", err)
+	payer.RecordUsage(context.WithoutCancel(ctx), review.Usage)
 	if errors.Is(err, engine.ErrKeyRejected) {
 		payer.RecordCheck(ctx, false, string(engine.ProblemKeyRejected))
 	}

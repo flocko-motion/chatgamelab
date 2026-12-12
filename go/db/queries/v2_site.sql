@@ -26,7 +26,7 @@ SELECT
   prompt_constraint_u13,
   prompt_constraint_u13p,
   prompt_constraint_u18,
-  free_use_api_key_id,
+  free_use_api_key_share_id,
   branding,
   session_retention_hours,
   smtp_host,
@@ -87,17 +87,12 @@ SET
   default_ai_quality_tier = $1,
   modified_at = now();
 
--- name: V2UpdateSystemSettingsFreeUseApiKey :exec
+-- name: V2SetSiteFreeUseShare :exec
+-- The share the site's free use pays by; NULL: none.
 UPDATE system_settings
 SET
-  free_use_api_key_id = $1,
+  free_use_api_key_share_id = sqlc.narg(share_id)::uuid,
   modified_at = now();
-
--- name: V2ClearFreeUseKeyOf :exec
--- Clears the site's free-use key if it is one of @user_id's: an admin's own
--- key, gone with their admin role or their account.
-UPDATE system_settings SET free_use_api_key_id = NULL, modified_at = now()
-WHERE free_use_api_key_id IN (SELECT id FROM api_key WHERE user_id = @user_id);
 
 -- Carried over from v1 for the core's system jobs and settings (#344).
 

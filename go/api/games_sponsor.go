@@ -83,11 +83,7 @@ func (ListGameAvailableKeysEndpoint) Handle(ctx context.Context, req GameIDReq) 
 	}
 	keys := make(GameAvailableKeysResp, 0, len(payers))
 	for i, p := range payers {
-		k := obj.AvailableKey{Name: p.KeyName, Platform: p.Platform, Source: p.Source, IsDefault: i == 0}
-		if p.ShareID != nil {
-			k.ShareID = *p.ShareID
-		}
-		keys = append(keys, k)
+		keys = append(keys, obj.AvailableKey{ShareID: p.ShareID, Name: p.KeyName, Platform: p.Platform, Source: p.Source, IsDefault: i == 0})
 	}
 	return keys, nil
 }

@@ -637,9 +637,10 @@ func (q *Queries) V2IsNameTakenByOther(ctx context.Context, arg V2IsNameTakenByO
 }
 
 const v2KeysOf = `-- name: V2KeysOf :many
-SELECT id FROM api_key WHERE user_id = $1
+SELECT id FROM api_key WHERE user_id = $1::uuid AND deleted_at IS NULL
 `
 
+// A user's living keys.
 func (q *Queries) V2KeysOf(ctx context.Context, userID uuid.UUID) ([]uuid.UUID, error) {
 	rows, err := q.db.QueryContext(ctx, v2KeysOf, userID)
 	if err != nil {

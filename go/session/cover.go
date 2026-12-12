@@ -52,6 +52,7 @@ func MakeGameCover(ctx context.Context, gameID uuid.UUID, hint string) (*core.Ga
 	cover, err := engine.MakeCover(ctx, spec, offer)
 	log.Info("cover drawn", "game_id", gameID, "platform", offer.Platform, "offer", offer.ID, "source", payer.Source,
 		"cost", cover.Usage.TotalCost, "priced", cover.Usage.Complete, "error", err)
+	payer.RecordUsage(context.WithoutCancel(ctx), cover.Usage)
 	if errors.Is(err, engine.ErrKeyRejected) {
 		payer.RecordCheck(ctx, false, string(engine.ProblemKeyRejected))
 	}
@@ -106,6 +107,7 @@ func ImportGameCover(ctx context.Context, gameID uuid.UUID, upload []byte, signa
 	verdict, err := engine.CheckCover(ctx, spec, offer)
 	log.Info("cover checked", "game_id", gameID, "platform", offer.Platform, "offer", offer.ID, "source", payer.Source,
 		"complies", verdict.Complies, "reason", verdict.Reason, "cost", verdict.Usage.TotalCost, "priced", verdict.Usage.Complete, "error", err)
+	payer.RecordUsage(context.WithoutCancel(ctx), verdict.Usage)
 	if errors.Is(err, engine.ErrKeyRejected) {
 		payer.RecordCheck(ctx, false, string(engine.ProblemKeyRejected))
 	}

@@ -118,7 +118,8 @@ func launch(ctx context.Context, game *gameFacts, offer engine.Offer, payer core
 // ResumeSession restores a stored session that is not in memory, for a
 // caller the session guard lets play it, on an offer rebuilt as at creation:
 // the link's key for a session from a share link while the link pays,
-// otherwise the caller's payers on the session's platform. The context
+// otherwise the caller's payers on the session's platform; what it spends
+// from here on counts on the payer picked now. The context
 // outlives the request, as the session's lifetime.
 func ResumeSession(ctx context.Context, sessionID uuid.UUID) (*engine.Session, error) {
 	r, err := core.ResumeSession(ctx, sessionID)
@@ -141,6 +142,9 @@ func ResumeSession(ctx context.Context, sessionID uuid.UUID) (*engine.Session, e
 	chosen, err := firstWorking(ctx, offers, refused, core.NoKey)
 	if err != nil {
 		return nil, err
+	}
+	if err := r.PaidBy(ctx, chosen.Payer); err != nil {
+		return nil, core.PlayRefusal(err)
 	}
 	return engine.Resume(ctx, sessionID.String(), r.Store, []engine.Offer{chosen.Offer}, r.Cover)
 }

@@ -844,6 +844,18 @@ and pictures per picture. The engine prices them from the platform's model
 table and reports per block and per model, with a flag for whether every model
 was priced.
 
+A block counts from the moment it starts. A resumed session carries what it
+had spent in its stored state, and a report is that and the blocks' totals
+together: a session's usage is its total over every run.
+
+Every model in the model table has a **class**, set by hand like its price:
+`text` (takes and makes text only), `image` (makes pictures), `text-and-audio`
+(speaks or hears besides its text) or `live` (holds a live conversation). A
+report per model carries the model's class and the date its price was read; a
+model the table lacks is of the class `unknown` and unpriced. An admin's entry
+for a model names its class too; one that names none keeps the code's, or
+takes the class its media suggest.
+
 ### Published values
 
 The exchange rate and most prices are values someone else publishes. One

@@ -78,14 +78,7 @@ func RemoveMember(ctx context.Context, id, user uuid.UUID) error {
 	}
 
 	err = store.InTx(ctx, func(q *db.Queries) error {
-		if err := q.V2DeleteApiKeySharesByOwnerForInstitution(ctx, db.V2DeleteApiKeySharesByOwnerForInstitutionParams{
-			UserID: user, InstitutionID: uuid.NullUUID{UUID: id, Valid: true},
-		}); err != nil {
-			return err
-		}
-		if err := q.V2DeleteApiKeySharesByOwnerForInstitutionWorkshops(ctx, db.V2DeleteApiKeySharesByOwnerForInstitutionWorkshopsParams{
-			UserID: user, InstitutionID: id,
-		}); err != nil {
+		if err := endOwnerSharesInOrganisation(ctx, q, user, id); err != nil {
 			return err
 		}
 		if err := q.V2DeleteUserRoles(ctx, user); err != nil {

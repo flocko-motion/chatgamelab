@@ -7,8 +7,10 @@ import (
 	"fmt"
 	"slices"
 
+	"cgl/core/internal/sessionstore"
 	"cgl/core/internal/store"
 	"cgl/db"
+	"cgl/log"
 	"cgl/obj"
 
 	"engine"
@@ -25,9 +27,11 @@ import (
 //  4. their own default key, at their own tier;
 //  5. the site's free-use key.
 //
-// The workshop's and the organisation's keys are their organisation's own
-// shares (SetWorkshopKey, SetOrganisationFreeUseKey), so whoever may use
-// them may play with them. Without a tier of its own a payer plays at the
+// Every payer pays by a share of its key. The workshop's and the
+// organisation's keys are their organisation's own shares (SetWorkshopKey,
+// SetOrganisationFreeUseKey), so whoever may use them may play with them;
+// the site's free use is a share of the admin's key for the site
+// (SetFreeUseKey). Without a tier of its own a payer plays at the
 // site's default.
 
 // maxPayers caps the candidates a session tries.
@@ -35,7 +39,7 @@ const maxPayers = 3
 
 // Payer is a key that may pay for the caller's session.
 type Payer struct {
-	ShareID  *uuid.UUID // the share it pays by; nil: the site's free use, by the key itself
+	ShareID  uuid.UUID // the share it pays by
 	KeyID    uuid.UUID
 	KeyName  string
 	Platform string
@@ -82,6 +86,27 @@ func (p Payer) RecordCheck(ctx context.Context, worked bool, problem string) {
 	_ = store.Queries().V2UpdateApiKeyLastUsageSuccess(ctx, db.V2UpdateApiKeyLastUsageSuccessParams{
 		ID: p.KeyID, LastUsageSuccess: sql.NullBool{Bool: worked, Valid: true}, LastErrorCode: code,
 	})
+}
+
+// RecordUsage records what the payer's key spent outside a session: a cover, a voice sample, a review of the form, a theme pick, a
+// model test. It adds to the share's sum for today and each model (usage.go).
+// A report that cannot be stored is logged: the work it paid for is done.
+func (p Payer) RecordUsage(ctx context.Context, report engine.UsageReport) {
+	if !p.chosen {
+		return
+	}
+	for _, r := range report.ByModel {
+		if err := store.Queries().V2AddEditUsage(ctx, db.V2AddEditUsageParams{
+			ShareID: p.ShareID, Platform: p.Platform, Model: r.Model, ModelClass: sessionstore.ClassOf(r),
+			Priced: r.Priced, PriceRead: sessionstore.PriceRead(r.PriceRead),
+			InputTokens: r.InputTokens, CachedInputTokens: r.CachedInputTokens, OutputTokens: r.OutputTokens,
+			AudioInputTokens: r.AudioInputTokens, CachedAudioInputTokens: r.CachedAudioInputTokens,
+			AudioOutputTokens: r.AudioOutputTokens, AudioSeconds: r.AudioSeconds, Images: r.Images,
+			CostUsd: r.Cost,
+		}); err != nil {
+			log.Warn("failed to store usage", "share_id", p.ShareID, "model", r.Model, "error", err)
+		}
+	}
 }
 
 // PayerStep is one step of looking for payers, for telemetry.
@@ -186,16 +211,7 @@ func loadCascade(ctx context.Context) (*cascade, error) {
 	}
 
 	// 5. the site's free use
-	site := source{name: obj.ApiKeyTypeSystemFreeUse, skip: "none configured"}
-	if settings.FreeUseApiKeyID.Valid {
-		if k, err := q.V2PayerKey(ctx, settings.FreeUseApiKeyID.UUID); err == nil {
-			p := Payer{KeyID: k.ID, KeyName: k.Name, Platform: k.Platform, Tier: tierOf(settings.FreeUseAiQualityTier)}.
-				lastChecked(k.LastUsageSuccess, k.LastErrorCode)
-			site = source{name: obj.ApiKeyTypeSystemFreeUse, payer: &p}
-		} else {
-			site.skip = "key gone"
-		}
-	}
+	site := c.byShare(ctx, obj.ApiKeyTypeSystemFreeUse, settings.FreeUseApiKeyShareID, tierOf(settings.FreeUseAiQualityTier))
 	c.after = []source{orgFree, ownKey, site}
 	return c, nil
 }
@@ -209,7 +225,7 @@ func (c *cascade) byShare(ctx context.Context, name string, share uuid.NullUUID,
 	if err != nil {
 		return source{name: name, skip: "share gone"}
 	}
-	p := Payer{ShareID: &s.ID, KeyID: s.KeyID, KeyName: s.Name, Platform: s.Platform, Tier: tier}.
+	p := Payer{ShareID: s.ID, KeyID: s.KeyID, KeyName: s.Name, Platform: s.Platform, Tier: tier}.
 		lastChecked(s.LastUsageSuccess, s.LastErrorCode)
 	return source{name: name, payer: &p}
 }

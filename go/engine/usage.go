@@ -30,6 +30,11 @@ type UsageRecord struct {
 	// which Priced distinguishes from genuinely free.
 	Cost   float64 `json:"cost"`
 	Priced bool    `json:"priced"`
+	// Class is the model's class from the model table, unknown for a model
+	// the table lacks. PriceRead is the date the price was read, as
+	// YYYY-MM-DD; empty when the model is unpriced.
+	Class     ModelClass `json:"class,omitempty"`
+	PriceRead string     `json:"priceRead,omitempty"`
 }
 
 // UsageReport is the whole session's spending, both ways round: per block for a
@@ -45,18 +50,22 @@ type UsageReport struct {
 
 // usageLedger keeps the latest total per block and model. Blocks report
 // cumulative totals, so a report is a replacement rather than an addition and a
-// dropped event costs accuracy for an instant rather than permanently.
+// dropped event costs accuracy for an instant rather than permanently. A
+// block counts from the moment it starts: what a stored session had spent
+// before it was resumed is carried beside the blocks' totals, and a report is
+// both together.
 type usageLedger struct {
-	mu     sync.Mutex
-	latest map[usageKey]ports.Usage
-	prices adapters.ModelTable
+	mu      sync.Mutex
+	latest  map[usageKey]ports.Usage
+	carried map[usageKey]ports.Usage
+	prices  adapters.ModelTable
 }
 
 type usageKey struct{ node, model string }
 
 // newUsageLedger prices from the mock's table until the session settles on a platform.
 func newUsageLedger() *usageLedger {
-	return &usageLedger{latest: map[usageKey]ports.Usage{}, prices: mock.Models}
+	return &usageLedger{latest: map[usageKey]ports.Usage{}, carried: map[usageKey]ports.Usage{}, prices: mock.Models}
 }
 
 // price switches to the settled platform's model table.
@@ -83,7 +92,7 @@ func (l *usageLedger) restore(records []UsageRecord) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	for _, r := range records {
-		l.latest[usageKey{node: r.Node, model: r.Model}] = ports.Usage{
+		l.carried[usageKey{node: r.Node, model: r.Model}] = ports.Usage{
 			Node:                   r.Node,
 			Model:                  r.Model,
 			InputTokens:            r.InputTokens,
@@ -104,6 +113,29 @@ func (l *usageLedger) record(u ports.Usage) {
 	l.latest[usageKey{node: u.Node, model: u.Model}] = u
 }
 
+// spent is each block's total per model: what the session carried in and
+// what its blocks have reported since. The caller holds the lock.
+func (l *usageLedger) spent() map[usageKey]ports.Usage {
+	spent := make(map[usageKey]ports.Usage, len(l.latest)+len(l.carried))
+	for key, used := range l.carried {
+		spent[key] = used
+	}
+	for key, used := range l.latest {
+		total := spent[key]
+		total.Node, total.Model = used.Node, used.Model
+		total.InputTokens += used.InputTokens
+		total.CachedInputTokens += used.CachedInputTokens
+		total.OutputTokens += used.OutputTokens
+		total.AudioInputTokens += used.AudioInputTokens
+		total.CachedAudioInputTokens += used.CachedAudioInputTokens
+		total.AudioOutputTokens += used.AudioOutputTokens
+		total.AudioSeconds += used.AudioSeconds
+		total.Images += used.Images
+		spent[key] = total
+	}
+	return spent
+}
+
 func (l *usageLedger) report() UsageReport {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -111,7 +143,7 @@ func (l *usageLedger) report() UsageReport {
 	report := UsageReport{Complete: true}
 	byModel := map[string]*UsageRecord{}
 
-	for key, used := range l.latest {
+	for key, used := range l.spent() {
 		record := l.priced(key.node, key.model, used)
 		report.ByNode = append(report.ByNode, record)
 
@@ -130,6 +162,7 @@ func (l *usageLedger) report() UsageReport {
 		total.Images += record.Images
 		total.Cost += record.Cost
 		total.Priced = record.Priced
+		total.Class, total.PriceRead = record.Class, record.PriceRead
 
 		report.TotalCost += record.Cost
 		if !record.Priced {
@@ -160,11 +193,13 @@ func (l *usageLedger) priced(node, model string, used ports.Usage) UsageRecord {
 		Images:                 used.Images,
 	}
 
+	record.Class = l.prices.Class(model)
 	price, known := l.prices.Price(model)
 	if !known {
 		return record
 	}
 	record.Priced = true
+	record.PriceRead = l.prices[model].Read
 	record.Cost = price.Cost(adapters.Usage{
 		Model:                  model,
 		InputTokens:            used.InputTokens,

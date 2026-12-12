@@ -57,6 +57,7 @@ func SpeakVoiceSample(ctx context.Context, req VoiceSampleRequest) (engine.Voice
 	}, offer)
 	log.Info("voice sample", "genre", genre, "platform", offer.Platform, "offer", offer.ID, "source", payer.Source,
 		"stored", sample.Stored, "renew", req.Renew, "cost", sample.Usage.TotalCost, "priced", sample.Usage.Complete, "error", err)
+	payer.RecordUsage(context.WithoutCancel(ctx), sample.Usage)
 	if errors.Is(err, engine.ErrKeyRejected) {
 		payer.RecordCheck(ctx, false, string(engine.ProblemKeyRejected))
 	}

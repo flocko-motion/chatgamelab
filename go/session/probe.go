@@ -50,6 +50,7 @@ func ProbeModel(ctx context.Context, platform engine.Platform, kind engine.Model
 	chosen := offers[0]
 
 	usage, err := engine.ProbeModel(ctx, chosen.Offer, kind, model)
+	chosen.Payer.RecordUsage(context.WithoutCancel(ctx), usage)
 	result := ProbeResult{Answers: err == nil, Cost: usage.TotalCost, Priced: usage.Complete}
 	var refusal *engine.Refusal
 	switch {

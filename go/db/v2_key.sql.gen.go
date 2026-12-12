@@ -27,7 +27,7 @@ func (q *Queries) V2ClearDefaultKey(ctx context.Context, owner uuid.UUID) error 
 }
 
 const v2CountOwnKeys = `-- name: V2CountOwnKeys :one
-SELECT COUNT(*)::int FROM api_key WHERE user_id = $1
+SELECT COUNT(*)::int FROM api_key WHERE user_id = $1::uuid AND deleted_at IS NULL
 `
 
 func (q *Queries) V2CountOwnKeys(ctx context.Context, owner uuid.UUID) (int32, error) {
@@ -64,9 +64,10 @@ func (q *Queries) V2CreateKey(ctx context.Context, arg V2CreateKeyParams) error 
 }
 
 const v2CreateKeyShare = `-- name: V2CreateKeyShare :one
-INSERT INTO api_key_share (id, created_by, modified_by, api_key_id, user_id, institution_id, game_id, source_share_id)
+INSERT INTO api_key_share (id, created_by, modified_by, api_key_id, user_id, institution_id, game_id, source_share_id, site)
 VALUES (gen_random_uuid(), $1::uuid, $1::uuid, $2,
-        $3::uuid, $4::uuid, $5::uuid, $6::uuid)
+        $3::uuid, $4::uuid, $5::uuid, $6::uuid,
+        $7::bool)
 RETURNING id
 `
 
@@ -77,10 +78,12 @@ type V2CreateKeyShareParams struct {
 	InstitutionID uuid.NullUUID `json:"institution_id"`
 	GameID        uuid.NullUUID `json:"game_id"`
 	SourceShareID uuid.NullUUID `json:"source_share_id"`
+	Site          bool          `json:"site"`
 }
 
 // A share of key @api_key_id: the owner's own (user_id), given to an
-// organisation (institution_id), or drawn for a game (game_id, source).
+// organisation (institution_id), drawn for a game (game_id, source), or the
+// site's for its free use (site).
 func (q *Queries) V2CreateKeyShare(ctx context.Context, arg V2CreateKeyShareParams) (uuid.UUID, error) {
 	row := q.db.QueryRowContext(ctx, v2CreateKeyShare,
 		arg.CreatedBy,
@@ -89,6 +92,7 @@ func (q *Queries) V2CreateKeyShare(ctx context.Context, arg V2CreateKeySharePara
 		arg.InstitutionID,
 		arg.GameID,
 		arg.SourceShareID,
+		arg.Site,
 	)
 	var id uuid.UUID
 	err := row.Scan(&id)
@@ -97,57 +101,28 @@ func (q *Queries) V2CreateKeyShare(ctx context.Context, arg V2CreateKeySharePara
 
 const v2DeleteApiKeySharesByGameID = `-- name: V2DeleteApiKeySharesByGameID :exec
 
-DELETE FROM api_key_share WHERE game_id = $1
+UPDATE api_key_share SET deleted_at = now(), modified_at = now()
+WHERE game_id = $1 AND deleted_at IS NULL
 `
 
 // Carried over from v1 unchanged (#344); the core uses these.
+// The shares drawn for a game that is deleted: deleted as every share is.
 func (q *Queries) V2DeleteApiKeySharesByGameID(ctx context.Context, gameID uuid.NullUUID) error {
 	_, err := q.db.ExecContext(ctx, v2DeleteApiKeySharesByGameID, gameID)
 	return err
 }
 
-const v2DeleteApiKeySharesByOwnerForInstitution = `-- name: V2DeleteApiKeySharesByOwnerForInstitution :exec
-DELETE FROM api_key_share s
-WHERE s.api_key_id IN (SELECT k.id FROM api_key k WHERE k.user_id = $1)
-  AND s.institution_id = $2
-`
-
-type V2DeleteApiKeySharesByOwnerForInstitutionParams struct {
-	UserID        uuid.UUID     `json:"user_id"`
-	InstitutionID uuid.NullUUID `json:"institution_id"`
-}
-
-// Delete all API key shares owned by a user that target a specific institution
-func (q *Queries) V2DeleteApiKeySharesByOwnerForInstitution(ctx context.Context, arg V2DeleteApiKeySharesByOwnerForInstitutionParams) error {
-	_, err := q.db.ExecContext(ctx, v2DeleteApiKeySharesByOwnerForInstitution, arg.UserID, arg.InstitutionID)
-	return err
-}
-
-const v2DeleteApiKeySharesByOwnerForInstitutionWorkshops = `-- name: V2DeleteApiKeySharesByOwnerForInstitutionWorkshops :exec
-DELETE FROM api_key_share s
-WHERE s.api_key_id IN (SELECT k.id FROM api_key k WHERE k.user_id = $1)
-  AND s.workshop_id IN (SELECT w.id FROM workshop w WHERE w.institution_id = $2)
-`
-
-type V2DeleteApiKeySharesByOwnerForInstitutionWorkshopsParams struct {
-	UserID        uuid.UUID `json:"user_id"`
-	InstitutionID uuid.UUID `json:"institution_id"`
-}
-
-// Delete all API key shares owned by a user that target any workshop in a specific institution
-func (q *Queries) V2DeleteApiKeySharesByOwnerForInstitutionWorkshops(ctx context.Context, arg V2DeleteApiKeySharesByOwnerForInstitutionWorkshopsParams) error {
-	_, err := q.db.ExecContext(ctx, v2DeleteApiKeySharesByOwnerForInstitutionWorkshops, arg.UserID, arg.InstitutionID)
-	return err
-}
-
 const v2DeleteKey = `-- name: V2DeleteKey :exec
-WITH cleared_site AS (
-  UPDATE system_settings SET free_use_api_key_id = NULL WHERE free_use_api_key_id = $1::uuid
+WITH gone_voice AS (
+  DELETE FROM voice WHERE api_key_id = $1::uuid
 )
-DELETE FROM api_key WHERE id = $1::uuid
+UPDATE api_key SET deleted_at = now(), key = '', is_default = false, modified_at = now()
+WHERE id = $1::uuid AND deleted_at IS NULL
 `
 
-// Deletes a key whose shares are gone, and the site's free use of it.
+// Deletes a key whose shares are deleted: the row stays, with its name,
+// platform and owner, for the usage it paid; its secret is gone for good,
+// and so are the voices made on it.
 func (q *Queries) V2DeleteKey(ctx context.Context, id uuid.UUID) error {
 	_, err := q.db.ExecContext(ctx, v2DeleteKey, id)
 	return err
@@ -156,24 +131,49 @@ func (q *Queries) V2DeleteKey(ctx context.Context, id uuid.UUID) error {
 const v2DeleteKeyShares = `-- name: V2DeleteKeyShares :exec
 WITH cleared_user AS (
   UPDATE app_user SET default_api_key_share_id = NULL WHERE default_api_key_share_id = ANY($1::uuid[])
-), cleared_session AS (
-  UPDATE game_session SET api_key_share_id = NULL WHERE api_key_share_id = ANY($1::uuid[])
+), cleared_workshop AS (
+  UPDATE workshop SET default_api_key_share_id = NULL WHERE default_api_key_share_id = ANY($1::uuid[])
+), cleared_organisation AS (
+  UPDATE institution SET free_use_api_key_share_id = NULL WHERE free_use_api_key_share_id = ANY($1::uuid[])
+), cleared_game AS (
+  UPDATE game SET public_sponsored_api_key_share_id = NULL WHERE public_sponsored_api_key_share_id = ANY($1::uuid[])
+), cleared_site AS (
+  UPDATE system_settings SET free_use_api_key_share_id = NULL WHERE free_use_api_key_share_id = ANY($1::uuid[])
 )
-DELETE FROM api_key_share WHERE id = ANY($1::uuid[])
+UPDATE api_key_share SET deleted_at = now(), modified_at = now()
+WHERE id = ANY($1::uuid[]) AND deleted_at IS NULL
 `
 
-// Deletes shares, the ones that draw from others first. The pointers of
-// workshops, organisations and games follow them (ON DELETE SET NULL); a
-// user's default and a session's record are cleared here.
+// Deletes shares: they stay as rows, for the usage they paid, and pay no
+// more. Whatever points at them to play with is cleared: a user's default, a
+// workshop's key, an organisation's and the site's free use, a game's
+// sponsor. A session keeps the share it was paid by.
 func (q *Queries) V2DeleteKeyShares(ctx context.Context, ids []uuid.UUID) error {
 	_, err := q.db.ExecContext(ctx, v2DeleteKeyShares, pq.Array(ids))
 	return err
 }
 
-const v2GetApiKeyByID = `-- name: V2GetApiKeyByID :one
-SELECT id, created_by, created_at, modified_by, modified_at, user_id, name, platform, key, is_default, last_usage_success, last_error_code FROM api_key WHERE id = $1
+const v2ForgetKeyOwner = `-- name: V2ForgetKeyOwner :exec
+WITH forgotten_share AS (
+  UPDATE api_key_share s SET user_id = NULL, created_by = NULL, modified_by = NULL
+  FROM api_key k WHERE k.id = s.api_key_id AND k.user_id = $1::uuid
+)
+UPDATE api_key SET user_id = NULL, created_by = NULL, modified_by = NULL, name = ''
+WHERE user_id = $1::uuid
 `
 
+// The keys of a deleted account, all deleted before, lead to no one: no
+// owner, no name. Their shares lose the account too.
+func (q *Queries) V2ForgetKeyOwner(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.ExecContext(ctx, v2ForgetKeyOwner, userID)
+	return err
+}
+
+const v2GetApiKeyByID = `-- name: V2GetApiKeyByID :one
+SELECT id, created_by, created_at, modified_by, modified_at, user_id, name, platform, key, is_default, last_usage_success, last_error_code, deleted_at FROM api_key WHERE id = $1 AND deleted_at IS NULL
+`
+
+// A living key, with its secret.
 func (q *Queries) V2GetApiKeyByID(ctx context.Context, id uuid.UUID) (ApiKey, error) {
 	row := q.db.QueryRowContext(ctx, v2GetApiKeyByID, id)
 	var i ApiKey
@@ -190,13 +190,14 @@ func (q *Queries) V2GetApiKeyByID(ctx context.Context, id uuid.UUID) (ApiKey, er
 		&i.IsDefault,
 		&i.LastUsageSuccess,
 		&i.LastErrorCode,
+		&i.DeletedAt,
 	)
 	return i, err
 }
 
 const v2KeyShareFacts = `-- name: V2KeyShareFacts :one
 SELECT id, api_key_id, institution_id, game_id, source_share_id
-FROM api_key_share WHERE id = $1
+FROM api_key_share WHERE id = $1 AND deleted_at IS NULL
 `
 
 type V2KeyShareFactsRow struct {
@@ -225,11 +226,12 @@ const v2KeyShares = `-- name: V2KeyShares :many
 SELECT s.id, s.created_at, s.created_by, s.api_key_id, s.source_share_id,
   k.name AS key_name, k.platform, right(k.key, 4)::text AS key_tail, k.is_default,
   k.last_usage_success, k.last_error_code, k.created_at AS key_created_at, k.modified_at AS key_modified_at,
-  k.user_id AS owner_id, COALESCE(u.name, '')::text AS owner_name,
+  u.id AS owner_id, COALESCE(u.name, '')::text AS owner_name,
   s.institution_id, o.name AS organisation_name,
   s.game_id, g.name AS game_name,
   gs.id AS link_id, gs.remaining AS link_remaining, gs.workshop_id AS link_workshop_id,
-  (s.user_id = k.user_id AND s.institution_id IS NULL AND s.game_id IS NULL)::bool AS is_self,
+  (NOT s.site AND s.institution_id IS NULL AND s.game_id IS NULL AND s.user_id IS NOT DISTINCT FROM k.user_id)::bool AS is_self,
+  s.site,
   -- the actions
   COALESCE(
      ($1::bool          AND k.user_id = $2::uuid AND s.game_id IS NULL)
@@ -253,6 +255,7 @@ LEFT JOIN institution o  ON o.id = s.institution_id
 LEFT JOIN game g         ON g.id = s.game_id
 LEFT JOIN game_share gs  ON gs.api_key_share_id = s.id
 WHERE ($10::uuid IS NULL OR s.id = $10::uuid)
+  AND s.deleted_at IS NULL
   -- wishes
   AND ($11::uuid IS NULL OR s.api_key_id = $11::uuid)
   AND ($12::uuid IS NULL OR s.institution_id = $12::uuid)
@@ -305,6 +308,7 @@ type V2KeySharesRow struct {
 	LinkRemaining    sql.NullInt32  `json:"link_remaining"`
 	LinkWorkshopID   uuid.NullUUID  `json:"link_workshop_id"`
 	IsSelf           bool           `json:"is_self"`
+	Site             bool           `json:"site"`
 	MayShare         bool           `json:"may_share"`
 	MayRevoke        bool           `json:"may_revoke"`
 }
@@ -362,6 +366,7 @@ func (q *Queries) V2KeyShares(ctx context.Context, arg V2KeySharesParams) ([]V2K
 			&i.LinkRemaining,
 			&i.LinkWorkshopID,
 			&i.IsSelf,
+			&i.Site,
 			&i.MayShare,
 			&i.MayRevoke,
 		); err != nil {
@@ -382,10 +387,10 @@ const v2Keys = `-- name: V2Keys :many
 
 SELECT k.id, k.name, k.platform, right(k.key, 4)::text AS key_tail, k.is_default,
   k.last_usage_success, k.last_error_code, k.created_at, k.modified_at,
-  k.user_id AS owner_id, COALESCE(u.name, '')::text AS owner_name
+  u.id AS owner_id, COALESCE(u.name, '')::text AS owner_name
 FROM api_key k
 JOIN app_user u ON u.id = k.user_id
-WHERE $1::bool AND k.user_id = $2::uuid
+WHERE $1::bool AND k.user_id = $2::uuid AND k.deleted_at IS NULL
   AND ($3::uuid IS NULL OR k.id = $3::uuid)
 ORDER BY k.created_at, k.id
 `
@@ -415,7 +420,9 @@ type V2KeysRow struct {
 // they are told. A share is permission to use a key: the owner's own (the
 // self-share), given to an organisation, or drawn for a sponsored game or a
 // share link (game_id set, source_share_id the share it draws from; NULL:
-// the key itself).
+// the key itself), or the site's for its free use (site). Deleted keys and
+// shares stay as rows (deleted_at), for the usage they paid; every query
+// here reads the living ones only.
 // The keys the caller owns, for a list or for one key (id set). The secret
 // never leaves the database: only its last four characters do.
 func (q *Queries) V2Keys(ctx context.Context, arg V2KeysParams) ([]V2KeysRow, error) {
@@ -456,7 +463,7 @@ func (q *Queries) V2Keys(ctx context.Context, arg V2KeysParams) ([]V2KeysRow, er
 const v2OwnDefaultKeyShare = `-- name: V2OwnDefaultKeyShare :many
 SELECT s.id FROM api_key k
 JOIN api_key_share s ON s.api_key_id = k.id AND s.user_id = k.user_id AND s.institution_id IS NULL AND s.game_id IS NULL
-WHERE k.user_id = $1 AND k.is_default
+WHERE k.user_id = $1::uuid AND k.is_default AND k.deleted_at IS NULL AND s.deleted_at IS NULL
 LIMIT 1
 `
 
@@ -485,7 +492,7 @@ func (q *Queries) V2OwnDefaultKeyShare(ctx context.Context, owner uuid.UUID) ([]
 }
 
 const v2OwnKeyPlatforms = `-- name: V2OwnKeyPlatforms :many
-SELECT id, platform FROM api_key WHERE user_id = $1
+SELECT id, platform FROM api_key WHERE user_id = $1::uuid AND deleted_at IS NULL
 `
 
 type V2OwnKeyPlatformsRow struct {
@@ -517,36 +524,59 @@ func (q *Queries) V2OwnKeyPlatforms(ctx context.Context, userID uuid.UUID) ([]V2
 	return items, nil
 }
 
-const v2PayerKey = `-- name: V2PayerKey :one
-SELECT id, name, platform, last_usage_success, last_error_code FROM api_key WHERE id = $1
+const v2OwnerSharesInOrganisation = `-- name: V2OwnerSharesInOrganisation :many
+WITH given AS (
+  SELECT s.id FROM api_key_share s JOIN api_key k ON k.id = s.api_key_id
+  WHERE k.user_id = $1::uuid AND s.institution_id = $2::uuid
+    AND s.game_id IS NULL AND s.deleted_at IS NULL
+)
+SELECT s.id, gs.id AS link_id
+FROM api_key_share s
+LEFT JOIN game_share gs ON gs.api_key_share_id = s.id
+WHERE s.deleted_at IS NULL
+  AND (s.id IN (SELECT id FROM given) OR s.source_share_id IN (SELECT id FROM given))
 `
 
-type V2PayerKeyRow struct {
-	ID               uuid.UUID      `json:"id"`
-	Name             string         `json:"name"`
-	Platform         string         `json:"platform"`
-	LastUsageSuccess sql.NullBool   `json:"last_usage_success"`
-	LastErrorCode    sql.NullString `json:"last_error_code"`
+type V2OwnerSharesInOrganisationParams struct {
+	UserID         uuid.UUID `json:"user_id"`
+	OrganisationID uuid.UUID `json:"organisation_id"`
 }
 
-// A key as a session pays with it without a share: the site's free use.
-func (q *Queries) V2PayerKey(ctx context.Context, id uuid.UUID) (V2PayerKeyRow, error) {
-	row := q.db.QueryRowContext(ctx, v2PayerKey, id)
-	var i V2PayerKeyRow
-	err := row.Scan(
-		&i.ID,
-		&i.Name,
-		&i.Platform,
-		&i.LastUsageSuccess,
-		&i.LastErrorCode,
-	)
-	return i, err
+type V2OwnerSharesInOrganisationRow struct {
+	ID     uuid.UUID     `json:"id"`
+	LinkID uuid.NullUUID `json:"link_id"`
+}
+
+// The shares a user gave an organisation of their keys, the shares drawn
+// from them, and the share links they pay for: what ends when the user
+// leaves the organisation.
+func (q *Queries) V2OwnerSharesInOrganisation(ctx context.Context, arg V2OwnerSharesInOrganisationParams) ([]V2OwnerSharesInOrganisationRow, error) {
+	rows, err := q.db.QueryContext(ctx, v2OwnerSharesInOrganisation, arg.UserID, arg.OrganisationID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []V2OwnerSharesInOrganisationRow
+	for rows.Next() {
+		var i V2OwnerSharesInOrganisationRow
+		if err := rows.Scan(&i.ID, &i.LinkID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const v2PayerShare = `-- name: V2PayerShare :one
 SELECT s.id, k.id AS key_id, k.name, k.platform, k.last_usage_success, k.last_error_code
 FROM api_key_share s JOIN api_key k ON k.id = s.api_key_id
-WHERE s.id = $1
+WHERE s.id = $1 AND s.deleted_at IS NULL AND k.deleted_at IS NULL
 `
 
 type V2PayerShareRow struct {
@@ -575,8 +605,9 @@ func (q *Queries) V2PayerShare(ctx context.Context, id uuid.UUID) (V2PayerShareR
 
 const v2PromoteOldestKey = `-- name: V2PromoteOldestKey :exec
 UPDATE api_key SET is_default = true, modified_at = now()
-WHERE api_key.id = (SELECT o.id FROM api_key o WHERE o.user_id = $1::uuid ORDER BY o.created_at, o.id LIMIT 1)
-  AND NOT EXISTS (SELECT 1 FROM api_key d WHERE d.user_id = $1::uuid AND d.is_default)
+WHERE api_key.id = (SELECT o.id FROM api_key o WHERE o.user_id = $1::uuid AND o.deleted_at IS NULL
+                    ORDER BY o.created_at, o.id LIMIT 1)
+  AND NOT EXISTS (SELECT 1 FROM api_key d WHERE d.user_id = $1::uuid AND d.is_default AND d.deleted_at IS NULL)
 `
 
 // The owner's oldest key becomes their default, when none is.
@@ -586,7 +617,8 @@ func (q *Queries) V2PromoteOldestKey(ctx context.Context, owner uuid.UUID) error
 }
 
 const v2RenameKey = `-- name: V2RenameKey :exec
-UPDATE api_key SET name = $1::text, modified_by = $2::uuid, modified_at = now() WHERE id = $3
+UPDATE api_key SET name = $1::text, modified_by = $2::uuid, modified_at = now()
+WHERE id = $3 AND deleted_at IS NULL
 `
 
 type V2RenameKeyParams struct {
@@ -601,7 +633,7 @@ func (q *Queries) V2RenameKey(ctx context.Context, arg V2RenameKeyParams) error 
 }
 
 const v2SetDefaultKey = `-- name: V2SetDefaultKey :exec
-UPDATE api_key SET is_default = true, modified_at = now() WHERE id = $1::uuid
+UPDATE api_key SET is_default = true, modified_at = now() WHERE id = $1::uuid AND deleted_at IS NULL
 `
 
 func (q *Queries) V2SetDefaultKey(ctx context.Context, id uuid.UUID) error {
@@ -649,7 +681,7 @@ const v2SharesDrawnFrom = `-- name: V2SharesDrawnFrom :many
 SELECT s.id, gs.id AS link_id
 FROM api_key_share s
 LEFT JOIN game_share gs ON gs.api_key_share_id = s.id
-WHERE s.id = $1::uuid OR s.source_share_id = $1::uuid
+WHERE (s.id = $1::uuid OR s.source_share_id = $1::uuid) AND s.deleted_at IS NULL
 `
 
 type V2SharesDrawnFromRow struct {
@@ -686,7 +718,7 @@ const v2SharesOfKey = `-- name: V2SharesOfKey :many
 SELECT s.id, gs.id AS link_id
 FROM api_key_share s
 LEFT JOIN game_share gs ON gs.api_key_share_id = s.id
-WHERE s.api_key_id = $1::uuid
+WHERE s.api_key_id = $1::uuid AND s.deleted_at IS NULL
 `
 
 type V2SharesOfKeyRow struct {
@@ -709,6 +741,36 @@ func (q *Queries) V2SharesOfKey(ctx context.Context, keyID uuid.UUID) ([]V2Share
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const v2SiteSharesOf = `-- name: V2SiteSharesOf :many
+SELECT s.id FROM api_key_share s JOIN api_key k ON k.id = s.api_key_id
+WHERE s.site AND s.deleted_at IS NULL AND k.user_id = $1::uuid
+`
+
+// The site's free use of a key of @user_id: what ends when they are no
+// longer an admin.
+func (q *Queries) V2SiteSharesOf(ctx context.Context, userID uuid.UUID) ([]uuid.UUID, error) {
+	rows, err := q.db.QueryContext(ctx, v2SiteSharesOf, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
 	}
 	if err := rows.Close(); err != nil {
 		return nil, err

@@ -25,17 +25,19 @@ type ModelSlot struct {
 }
 
 // ModelFactsOverride is a model's entry in the model table as an admin sets
-// it: what it takes and makes, its price, its context window (zero:
-// unknown), and the day they set it. It stands for the whole entry: an empty
-// In or Out keeps what the code's entry says, as for a model the admin only
-// prices. The price of a model the price list holds stays the price list's
-// (CheckModelEntry).
+// it: what it takes and makes, its class, its price, its context window
+// (zero: unknown), and the day they set it. It stands for the whole entry: an
+// empty In, Out or Class keeps what the code's entry says, as for a model the
+// admin only prices; a model the code lacks, entered without a class, gets
+// the one its media suggest. The price of a model the price list holds stays
+// the price list's (CheckModelEntry).
 type ModelFactsOverride struct {
-	In     []Medium `json:"in,omitempty"`
-	Out    []Medium `json:"out,omitempty"`
-	Price  Price    `json:"price"`
-	Window int      `json:"window,omitempty"`
-	Since  string   `json:"since"` // YYYY-MM-DD
+	In     []Medium   `json:"in,omitempty"`
+	Out    []Medium   `json:"out,omitempty"`
+	Class  ModelClass `json:"class,omitempty"`
+	Price  Price      `json:"price"`
+	Window int        `json:"window,omitempty"`
+	Since  string     `json:"since"` // YYYY-MM-DD
 }
 
 // SlotChoice is what an admin assigns to a slot: its model, and for a
@@ -148,6 +150,9 @@ func checked(o Overrides) (Overrides, error) {
 					return Overrides{}, fmt.Errorf("%s %s: unknown medium %q", platform, model, m)
 				}
 			}
+			if f.Class != "" && !f.Class.Known() {
+				return Overrides{}, fmt.Errorf("%s %s: unknown class %q", platform, model, f.Class)
+			}
 			f.In, f.Out = slices.Clone(f.In), slices.Clone(f.Out)
 			copied.Facts[platform][model] = f
 		}
@@ -211,6 +216,11 @@ func (o Overrides) apply(p adapters.Platform) adapters.Platform {
 		}
 		if len(f.Out) > 0 {
 			facts.Out = slices.Clone(f.Out)
+		}
+		if f.Class != "" {
+			facts.Class = f.Class
+		} else if facts.Class == "" {
+			facts.Class = adapters.ClassByMedia(facts.In, facts.Out)
 		}
 		if facts.PriceListID == "" {
 			facts.Price, facts.Read, facts.Source = f.Price, f.Since, OverrideSource

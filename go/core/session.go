@@ -211,10 +211,14 @@ func checkNotPaused(ctx context.Context, workshop *uuid.UUID) error {
 }
 
 // CountMessage counts a player's message in a session the guard let them
-// play (OpenSession).
+// play (OpenSession): on the session, and as a turn on the row the play
+// leaves behind.
 func CountMessage(ctx context.Context, id uuid.UUID) {
 	if err := store.Queries().V2CountGameSessionMessage(ctx, id); err != nil {
 		log.Warn("failed to count a message", "session_id", id, "error", err)
+	}
+	if err := store.Queries().V2CountPlayTurn(ctx, id); err != nil {
+		log.Warn("failed to count a turn", "session_id", id, "error", err)
 	}
 }
 

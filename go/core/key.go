@@ -30,7 +30,13 @@ import (
 //     remove it from the organisation;
 //   - drawn for a sponsored game or a share link: money leaving the
 //     organisation, recorded with the share it draws from. Taking that share
-//     back stops what draws from it.
+//     back stops what draws from it;
+//   - the site's, for its free use: an admin's key paying last for everyone
+//     (SetFreeUseKey).
+//
+// A deleted key and a share taken back stay on record, for the usage they
+// paid (usage.go): the key without its secret, both paying no more. No one
+// lists or reads them as keys.
 //
 // v1's endpoints name keys by one of their shares; so does the core.
 
@@ -46,6 +52,7 @@ type KeyShareCard struct {
 	Key KeySummary
 
 	Self             bool       // the owner's own use of their key
+	Site             bool       // the site's free use of it
 	OrganisationID   *uuid.UUID // given to an organisation
 	OrganisationName *string
 	GameID           *uuid.UUID // drawn for a sponsored game or a share link
@@ -133,6 +140,7 @@ func loadKeyShares(ctx context.Context, p db.V2KeySharesParams) ([]*KeyShareCard
 				CreatedAt: r.KeyCreatedAt, ModifiedAt: r.KeyModifiedAt,
 			},
 			Self:             r.IsSelf,
+			Site:             r.Site,
 			OrganisationID:   ptrUUID(r.InstitutionID),
 			OrganisationName: nullString(r.OrganisationName),
 			GameID:           ptrUUID(r.GameID),
@@ -239,7 +247,7 @@ func CheckKey(ctx context.Context, id uuid.UUID) (*KeyShareCard, error) {
 		return nil, err
 	}
 	offer, ok := OfferFor(Payer{
-		ShareID:  &share.ID,
+		ShareID:  share.ID,
 		KeyID:    share.Key.ID,
 		KeyName:  share.Key.Name,
 		Platform: share.Key.Platform,
@@ -349,7 +357,8 @@ func RevokeKeyShare(ctx context.Context, id uuid.UUID) error {
 
 // DeleteKey deletes the key behind share id, for its owner: every share of
 // it ends, sponsorships and share links included, and the site's free use of
-// it. Their oldest other key becomes their default.
+// it; its secret is gone for good. Their oldest other key becomes their
+// default.
 func DeleteKey(ctx context.Context, id uuid.UUID) error {
 	share, err := ownKey(ctx, id)
 	if err != nil {
@@ -391,10 +400,44 @@ func sharesAndLinks(rows []db.V2SharesDrawnFromRow) []sharedLink {
 	return shares
 }
 
+// endOwnerSharesInOrganisation ends the shares a user gave an organisation
+// of their keys, with what draws from them: they leave it, and a key never
+// crosses organisations.
+func endOwnerSharesInOrganisation(ctx context.Context, q *db.Queries, user, org uuid.UUID) error {
+	rows, err := q.V2OwnerSharesInOrganisation(ctx, db.V2OwnerSharesInOrganisationParams{UserID: user, OrganisationID: org})
+	if err != nil {
+		return err
+	}
+	shares := make([]sharedLink, len(rows))
+	for i, r := range rows {
+		shares[i] = sharedLink{share: r.ID, link: ptrUUID(r.LinkID)}
+	}
+	return endSharesIn(ctx, q, shares)
+}
+
+// endSiteSharesOf ends the site's free use of a user's key: only an admin's
+// key pays for the site.
+func endSiteSharesOf(ctx context.Context, q *db.Queries, user uuid.UUID) error {
+	ids, err := q.V2SiteSharesOf(ctx, user)
+	if err != nil {
+		return err
+	}
+	shares := make([]sharedLink, len(ids))
+	for i, id := range ids {
+		shares[i] = sharedLink{share: id}
+	}
+	return endSharesIn(ctx, q, shares)
+}
+
 // endShares ends shares: the share links they pay for with their guests
-// (v1's guest cleanup), then the shares, those drawn from others first.
+// (v1's guest cleanup), then the shares.
 func endShares(ctx context.Context, shares []sharedLink) error {
-	q := store.Queries()
+	return endSharesIn(ctx, store.Queries(), shares)
+}
+
+// endSharesIn is endShares on q, for a caller that ends shares within a
+// transaction of its own.
+func endSharesIn(ctx context.Context, q *db.Queries, shares []sharedLink) error {
 	ids := make([]uuid.UUID, 0, len(shares))
 	for _, s := range shares {
 		if s.link != nil {
@@ -407,38 +450,10 @@ func endShares(ctx context.Context, shares []sharedLink) error {
 		}
 		ids = append(ids, s.share)
 	}
-	// drawn shares point at their source: delete them before it
-	for _, drawnFirst := range []bool{true, false} {
-		batch := []uuid.UUID{}
-		for _, id := range ids {
-			drawn, err := isDrawn(ctx, id)
-			if err != nil {
-				return err
-			}
-			if drawn == drawnFirst {
-				batch = append(batch, id)
-			}
-		}
-		if len(batch) > 0 {
-			if err := q.V2DeleteKeyShares(ctx, batch); err != nil {
-				return err
-			}
-		}
+	if len(ids) == 0 {
+		return nil
 	}
-	return nil
-}
-
-// isDrawn says whether share id draws from another share; a gone share is
-// not.
-func isDrawn(ctx context.Context, id uuid.UUID) (bool, error) {
-	s, err := store.Queries().V2KeyShareFacts(ctx, id)
-	if errors.Is(err, sql.ErrNoRows) {
-		return false, nil
-	}
-	if err != nil {
-		return false, err
-	}
-	return s.SourceShareID.Valid, nil
+	return q.V2DeleteKeyShares(ctx, ids)
 }
 
 // SetWorkshopKey makes share the key workshop id plays with; nil: none, it

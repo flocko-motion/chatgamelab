@@ -116,3 +116,12 @@ func ModelRow(m EngineModels, platform, model string) (ModelTableRow, bool) {
 	}
 	return ModelTableRow{}, false
 }
+
+// ProbeModel asks whether a platform's model answers, for a task (story,
+// image, …), and says whether it did.
+func (c caller) ProbeModel(platform, task, model string) (bool, error) {
+	probe, err := decode[apiclient.ProbeEngineModelResp](c.api.PostApiSystemEngineModelsProbeWithResponse(ctx(), apiclient.ProbeEngineModelReq{
+		Platform: apiclient.Platform(platform), Type: apiclient.ModelType(task), Model: model,
+	}))
+	return probe.Answers, err
+}

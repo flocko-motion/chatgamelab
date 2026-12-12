@@ -19,13 +19,14 @@ type ApiKey struct {
 	CreatedAt        time.Time      `json:"created_at"`
 	ModifiedBy       uuid.NullUUID  `json:"modified_by"`
 	ModifiedAt       time.Time      `json:"modified_at"`
-	UserID           uuid.UUID      `json:"user_id"`
+	UserID           uuid.NullUUID  `json:"user_id"`
 	Name             string         `json:"name"`
 	Platform         string         `json:"platform"`
 	Key              string         `json:"key"`
 	IsDefault        bool           `json:"is_default"`
 	LastUsageSuccess sql.NullBool   `json:"last_usage_success"`
 	LastErrorCode    sql.NullString `json:"last_error_code"`
+	DeletedAt        sql.NullTime   `json:"deleted_at"`
 }
 
 type ApiKeyShare struct {
@@ -40,6 +41,8 @@ type ApiKeyShare struct {
 	InstitutionID uuid.NullUUID `json:"institution_id"`
 	GameID        uuid.NullUUID `json:"game_id"`
 	SourceShareID uuid.NullUUID `json:"source_share_id"`
+	DeletedAt     sql.NullTime  `json:"deleted_at"`
+	Site          bool          `json:"site"`
 }
 
 type AppUser struct {
@@ -225,6 +228,17 @@ type NotificationAck struct {
 	AckedAt time.Time     `json:"acked_at"`
 }
 
+type Play struct {
+	SessionID     uuid.UUID     `json:"session_id"`
+	StartedAt     time.Time     `json:"started_at"`
+	GameID        uuid.UUID     `json:"game_id"`
+	WorkshopID    uuid.NullUUID `json:"workshop_id"`
+	InstitutionID uuid.NullUUID `json:"institution_id"`
+	GameShareID   uuid.NullUUID `json:"game_share_id"`
+	Turns         int32         `json:"turns"`
+	LastTurnAt    sql.NullTime  `json:"last_turn_at"`
+}
+
 type SystemSetting struct {
 	ID                    uuid.UUID       `json:"id"`
 	CreatedAt             time.Time       `json:"created_at"`
@@ -234,7 +248,6 @@ type SystemSetting struct {
 	PromptConstraintU13   sql.NullString  `json:"prompt_constraint_u13"`
 	PromptConstraintU13p  sql.NullString  `json:"prompt_constraint_u13p"`
 	PromptConstraintU18   sql.NullString  `json:"prompt_constraint_u18"`
-	FreeUseApiKeyID       uuid.NullUUID   `json:"free_use_api_key_id"`
 	Branding              json.RawMessage `json:"branding"`
 	SessionRetentionHours int32           `json:"session_retention_hours"`
 	SmtpHost              string          `json:"smtp_host"`
@@ -243,6 +256,30 @@ type SystemSetting struct {
 	SmtpPassword          string          `json:"smtp_password"`
 	SmtpFrom              string          `json:"smtp_from"`
 	ConsentCopyEmail      string          `json:"consent_copy_email"`
+	FreeUseApiKeyShareID  uuid.NullUUID   `json:"free_use_api_key_share_id"`
+}
+
+type Usage struct {
+	ID                     int64         `json:"id"`
+	Day                    time.Time     `json:"day"`
+	Purpose                string        `json:"purpose"`
+	SessionID              uuid.NullUUID `json:"session_id"`
+	ApiKeyID               uuid.UUID     `json:"api_key_id"`
+	ApiKeyShareID          uuid.UUID     `json:"api_key_share_id"`
+	Platform               string        `json:"platform"`
+	Model                  string        `json:"model"`
+	ModelClass             string        `json:"model_class"`
+	InputTokens            int64         `json:"input_tokens"`
+	CachedInputTokens      int64         `json:"cached_input_tokens"`
+	OutputTokens           int64         `json:"output_tokens"`
+	AudioInputTokens       int64         `json:"audio_input_tokens"`
+	CachedAudioInputTokens int64         `json:"cached_audio_input_tokens"`
+	AudioOutputTokens      int64         `json:"audio_output_tokens"`
+	AudioSeconds           float64       `json:"audio_seconds"`
+	Images                 int64         `json:"images"`
+	CostUsd                float64       `json:"cost_usd"`
+	Priced                 bool          `json:"priced"`
+	PriceRead              sql.NullTime  `json:"price_read"`
 }
 
 type UserFavouriteGame struct {

@@ -16,19 +16,22 @@ const windowSource = "https://api.mistral.ai/v1/models"
 // text per million tokens, the audio it hears per minute.
 var Models = adapters.ModelTable{
 	"mistral-small-2603": {
-		In: []adapters.Medium{adapters.MediumText, adapters.MediumImage}, Out: []adapters.Medium{adapters.MediumText},
+		Class: adapters.ModelClassText,
+		In:    []adapters.Medium{adapters.MediumText, adapters.MediumImage}, Out: []adapters.Medium{adapters.MediumText},
 		PriceListID: "mistral-small-2603",
 		Window:      262_144, WindowRead: "2026-11-22", WindowSource: windowSource,
 	},
 	"mistral-large-4-0": {
-		In: []adapters.Medium{adapters.MediumText, adapters.MediumImage}, Out: []adapters.Medium{adapters.MediumText},
+		Class: adapters.ModelClassText,
+		In:    []adapters.Medium{adapters.MediumText, adapters.MediumImage}, Out: []adapters.Medium{adapters.MediumText},
 		PriceListID: "mistral-large-4",
 		Window:      1_048_576, WindowRead: "2026-11-22", WindowSource: windowSource,
 	},
 	// The only Voxtral that takes audio with instructions; the others only
 	// transcribe. A cached minute, $0.0004, is not counted apart.
 	"voxtral-small-2507": {
-		In: []adapters.Medium{adapters.MediumText, adapters.MediumAudio}, Out: []adapters.Medium{adapters.MediumText},
+		Class: adapters.ModelClassTextAndAudio,
+		In:    []adapters.Medium{adapters.MediumText, adapters.MediumAudio}, Out: []adapters.Medium{adapters.MediumText},
 		Price: adapters.Price{InputPerMTok: 0.10, OutputPerMTok: 0.40, AudioPerMinute: 0.004},
 		Read:  "2026-11-21", Source: pricing,
 	},

@@ -101,9 +101,11 @@ type MailSettings struct {
 	ConsentCopyEmail string
 }
 
-// FreeUseKey is the key that pays last, and whether it worked when last used.
+// FreeUseKey is the key that pays last, and whether it worked when last
+// used. The site pays by a share of it, as every payer does.
 type FreeUseKey struct {
 	ID       uuid.UUID
+	ShareID  uuid.UUID
 	Name     string
 	Platform string
 	Working  *bool // nil: not used yet
@@ -134,15 +136,12 @@ func siteSettings(ctx context.Context) (*SiteSettings, error) {
 			PasswordSet: s.SmtpPasswordSet, ConsentCopyEmail: s.ConsentCopyEmail,
 		},
 	}
-	if s.FreeUseApiKeyID.Valid {
-		key := &FreeUseKey{ID: s.FreeUseApiKeyID.UUID}
-		if k, err := q.V2GetApiKeyByID(ctx, key.ID); err == nil {
-			key.Name, key.Platform = k.Name, k.Platform
-			if k.LastUsageSuccess.Valid {
-				key.Working = &k.LastUsageSuccess.Bool
+	if s.FreeUseApiKeyShareID.Valid {
+		if k, err := q.V2PayerShare(ctx, s.FreeUseApiKeyShareID.UUID); err == nil {
+			settings.FreeUseKey = &FreeUseKey{
+				ID: k.KeyID, ShareID: k.ID, Name: k.Name, Platform: k.Platform, Working: nullBool(k.LastUsageSuccess),
 			}
 		}
-		settings.FreeUseKey = key
 	}
 	return settings, nil
 }
@@ -274,25 +273,56 @@ func EditSiteSettings(ctx context.Context, c SiteSettingsChange) (*SiteSettings,
 
 // SetFreeUseKey sets the key that pays last, or clears it (nil): {Edit,
 // SiteSettings, Everywhere}, the admin, with a key of their own. Someone
-// else's key does not exist for them (ErrNotFound).
+// else's key does not exist for them (ErrNotFound). The site pays by a share
+// of the key made for it; the share it paid by before ends.
 func SetFreeUseKey(ctx context.Context, key *uuid.UUID) (*SiteSettings, error) {
 	if !granted(ctx, rules.Edit, rules.SiteSettings, rules.Everywhere) {
 		return nil, forbidden("only the admin sets the site's free-use key")
 	}
+	me := account(ctx).UUID
 	if key != nil {
 		k, err := store.Queries().V2GetApiKeyByID(ctx, *key)
-		if errors.Is(err, sql.ErrNoRows) || (err == nil && k.UserID != account(ctx).UUID) {
+		if errors.Is(err, sql.ErrNoRows) || (err == nil && (!k.UserID.Valid || k.UserID.UUID != me)) {
 			return nil, ErrNotFound
 		}
 		if err != nil {
 			return nil, err
 		}
 	}
-	if err := store.Queries().V2UpdateSystemSettingsFreeUseApiKey(ctx, nullUUID(key)); err != nil {
+	if err := setSiteFreeUse(ctx, key, me); err != nil {
 		return nil, err
 	}
 	log.Info("site free-use key set", "key_id", key, "by", account(ctx).UUID)
 	return siteSettings(ctx)
+}
+
+// setSiteFreeUse makes the site pay by a share of key, made for it by the
+// user; nil: by none. The share it paid by ends, unless it is of that key.
+func setSiteFreeUse(ctx context.Context, key *uuid.UUID, by uuid.UUID) error {
+	q := store.Queries()
+	s, err := q.V2GetSystemSettings(ctx)
+	if err != nil {
+		return err
+	}
+	if s.FreeUseApiKeyShareID.Valid {
+		current, err := q.V2PayerShare(ctx, s.FreeUseApiKeyShareID.UUID)
+		if err == nil && key != nil && current.KeyID == *key {
+			return nil
+		}
+		if err := endShares(ctx, []sharedLink{{share: s.FreeUseApiKeyShareID.UUID}}); err != nil {
+			return err
+		}
+	}
+	if key == nil {
+		return nil
+	}
+	return store.InTx(ctx, func(q *db.Queries) error {
+		share, err := q.V2CreateKeyShare(ctx, db.V2CreateKeyShareParams{CreatedBy: by, ApiKeyID: *key, Site: true})
+		if err != nil {
+			return err
+		}
+		return q.V2SetSiteFreeUseShare(ctx, uuid.NullUUID{UUID: share, Valid: true})
+	})
 }
 
 // MayRestart refuses restarting the server, unless the caller runs the

@@ -328,6 +328,7 @@ func (s *PermissionMatrixTestSuite) TestShareLinksAndKeys() {
 	newKey := func() string {
 		return Must(w.by["indiv"].AddApiKey("mock-"+testutil.Unique("k"), testutil.Unique("Key"), "mock")).Id.String()
 	}
+	Must(w.by["indiv"].ReviewGame(reviewForm())) // the individual's key pays for something
 	s.check([]cell{
 		// a share link is its maker's, its game's owner's and its key's owner's
 		{"stop the individual's share link", []string{"indiv"},
@@ -343,6 +344,10 @@ func (s *PermissionMatrixTestSuite) TestShareLinksAndKeys() {
 			}},
 		{"delete a key of the individual", []string{"indiv"},
 			fresh(newKey, func(c *testutil.UserClient, id string) error { return c.DeleteApiKey(id, true) })},
+
+		// what a key paid is its owner's to see, and the admin's
+		{"see what the individual's key paid", []string{"indiv", "admin"},
+			func(c *testutil.UserClient) error { _, err := c.UsageOfShare(w.indivKey); return err }},
 	})
 }
 

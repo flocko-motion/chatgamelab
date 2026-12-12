@@ -29,17 +29,19 @@ const (
 )
 
 // ModelFacts is what the engine knows of one model: what it takes, what it
-// makes, its price, read on a date from a source, and, for a model a story
-// thread runs on, its context window, read the same way.
+// makes, its class, its price, read on a date from a source, and, for a model
+// a story thread runs on, its context window, read the same way.
 //
 // A price comes one of two ways, as providers publish none through their
 // APIs. A model the price list holds (package published) names its id there,
 // and its price, date and source are the fetched ones. Any other model's are
 // kept by hand in its model table.
 type ModelFacts struct {
-	In    []Medium `json:"in"`
-	Out   []Medium `json:"out"`
-	Price Price    `json:"price"`
+	In  []Medium `json:"in"`
+	Out []Medium `json:"out"`
+	// Class is the kind of model it is, set by hand like its price.
+	Class ModelClass `json:"class"`
+	Price Price      `json:"price"`
 	// Read is the date the price was read, as YYYY-MM-DD.
 	Read   string `json:"read"`
 	Source string `json:"source"`
@@ -73,6 +75,38 @@ func (f ModelFacts) Makes(m Medium) bool { return slices.Contains(f.Out, m) }
 // model a tier names. The tiers choose the models; the table says what each
 // model is.
 type ModelTable map[string]ModelFacts
+
+// Class reports a model's class, ModelClassUnknown for a model the table
+// lacks.
+func (t ModelTable) Class(model string) ModelClass {
+	facts, ok := t[model]
+	if !ok || facts.Class == "" {
+		return ModelClassUnknown
+	}
+	return facts.Class
+}
+
+// ClassByMedia is the class a model's media suggest, for an entry that names
+// none: it makes pictures, it speaks or hears, or it is a text model. A live
+// model is named as one.
+func ClassByMedia(in, out []Medium) ModelClass {
+	switch {
+	case slices.Contains(out, MediumImage):
+		return ModelClassImage
+	case slices.Contains(in, MediumAudio), slices.Contains(out, MediumAudio):
+		return ModelClassTextAndAudio
+	}
+	return ModelClassText
+}
+
+// Known reports whether the class is one a model's entry may name.
+func (c ModelClass) Known() bool {
+	switch c {
+	case ModelClassText, ModelClassImage, ModelClassTextAndAudio, ModelClassLive:
+		return true
+	}
+	return false
+}
 
 // Price reports a model's price, and whether the table knows the model, so a
 // caller can say "unpriced" over a zero.

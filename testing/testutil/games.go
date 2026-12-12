@@ -502,3 +502,12 @@ func gameFilters(names ...string) []apiclient.GameFilter {
 	}
 	return out
 }
+
+// PickTheme has the theme that fits a game's form picked.
+func (c caller) PickTheme(form ReviewForm) (string, error) {
+	pick, err := decode[apiclient.PickThemeResp](c.api.PostApiGamesThemeWithResponse(ctx(), apiclient.PickThemeReq{
+		Genre: form.Genre, Name: form.Name, Description: form.Description,
+		SystemMessageScenario: form.SystemMessageScenario, ImageStyle: form.ImageStyle,
+	}))
+	return pick.Theme, err
+}

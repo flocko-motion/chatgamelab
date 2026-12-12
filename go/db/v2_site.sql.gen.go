@@ -14,18 +14,6 @@ import (
 	"github.com/google/uuid"
 )
 
-const v2ClearFreeUseKeyOf = `-- name: V2ClearFreeUseKeyOf :exec
-UPDATE system_settings SET free_use_api_key_id = NULL, modified_at = now()
-WHERE free_use_api_key_id IN (SELECT id FROM api_key WHERE user_id = $1)
-`
-
-// Clears the site's free-use key if it is one of @user_id's: an admin's own
-// key, gone with their admin role or their account.
-func (q *Queries) V2ClearFreeUseKeyOf(ctx context.Context, userID uuid.UUID) error {
-	_, err := q.db.ExecContext(ctx, v2ClearFreeUseKeyOf, userID)
-	return err
-}
-
 const v2GetLatestBackup = `-- name: V2GetLatestBackup :one
 
 
@@ -70,7 +58,7 @@ SELECT
   prompt_constraint_u13,
   prompt_constraint_u13p,
   prompt_constraint_u18,
-  free_use_api_key_id,
+  free_use_api_key_share_id,
   branding,
   session_retention_hours,
   smtp_host,
@@ -92,7 +80,7 @@ type V2GetSystemSettingsRow struct {
 	PromptConstraintU13   sql.NullString  `json:"prompt_constraint_u13"`
 	PromptConstraintU13p  sql.NullString  `json:"prompt_constraint_u13p"`
 	PromptConstraintU18   sql.NullString  `json:"prompt_constraint_u18"`
-	FreeUseApiKeyID       uuid.NullUUID   `json:"free_use_api_key_id"`
+	FreeUseApiKeyShareID  uuid.NullUUID   `json:"free_use_api_key_share_id"`
 	Branding              json.RawMessage `json:"branding"`
 	SessionRetentionHours int32           `json:"session_retention_hours"`
 	SmtpHost              string          `json:"smtp_host"`
@@ -115,7 +103,7 @@ func (q *Queries) V2GetSystemSettings(ctx context.Context) (V2GetSystemSettingsR
 		&i.PromptConstraintU13,
 		&i.PromptConstraintU13p,
 		&i.PromptConstraintU18,
-		&i.FreeUseApiKeyID,
+		&i.FreeUseApiKeyShareID,
 		&i.Branding,
 		&i.SessionRetentionHours,
 		&i.SmtpHost,
@@ -169,6 +157,19 @@ func (q *Queries) V2SessionRetentionHours(ctx context.Context) (int32, error) {
 	var session_retention_hours int32
 	err := row.Scan(&session_retention_hours)
 	return session_retention_hours, err
+}
+
+const v2SetSiteFreeUseShare = `-- name: V2SetSiteFreeUseShare :exec
+UPDATE system_settings
+SET
+  free_use_api_key_share_id = $1::uuid,
+  modified_at = now()
+`
+
+// The share the site's free use pays by; NULL: none.
+func (q *Queries) V2SetSiteFreeUseShare(ctx context.Context, shareID uuid.NullUUID) error {
+	_, err := q.db.ExecContext(ctx, v2SetSiteFreeUseShare, shareID)
+	return err
 }
 
 const v2UpdateDefaultAiQualityTier = `-- name: V2UpdateDefaultAiQualityTier :exec
@@ -300,17 +301,5 @@ SET
 // Stores what the admin changed of the site's branding (#573).
 func (q *Queries) V2UpdateSiteBranding(ctx context.Context, branding json.RawMessage) error {
 	_, err := q.db.ExecContext(ctx, v2UpdateSiteBranding, branding)
-	return err
-}
-
-const v2UpdateSystemSettingsFreeUseApiKey = `-- name: V2UpdateSystemSettingsFreeUseApiKey :exec
-UPDATE system_settings
-SET
-  free_use_api_key_id = $1,
-  modified_at = now()
-`
-
-func (q *Queries) V2UpdateSystemSettingsFreeUseApiKey(ctx context.Context, freeUseApiKeyID uuid.NullUUID) error {
-	_, err := q.db.ExecContext(ctx, v2UpdateSystemSettingsFreeUseApiKey, freeUseApiKeyID)
 	return err
 }

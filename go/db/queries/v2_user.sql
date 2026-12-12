@@ -213,7 +213,8 @@ SELECT EXISTS(SELECT 1 FROM app_user WHERE guest_token = @token)::bool AS taken;
 SELECT id FROM game WHERE created_by = @user_id;
 
 -- name: V2KeysOf :many
-SELECT id FROM api_key WHERE user_id = @user_id;
+-- A user's living keys.
+SELECT id FROM api_key WHERE user_id = @user_id::uuid AND deleted_at IS NULL;
 
 -- name: V2ClearDefaultShare :exec
 UPDATE app_user SET default_api_key_share_id = NULL, modified_at = now() WHERE id = @user_id;

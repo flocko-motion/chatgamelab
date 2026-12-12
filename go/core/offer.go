@@ -26,8 +26,7 @@ type PayerOffer struct {
 
 // OfferFor makes a payer an offer: its tier the only one allowed, every
 // toggle its platform has on there by default, and no choice for the player.
-// Its ID is the key share's, or the key's for the site's free-use key, which
-// has no share. The key is read on every call, so a rotated key applies at
+// Its ID is the key share's. The key is read on every call, so a rotated key applies at
 // once. A platform the engine does not run makes none.
 func OfferFor(p Payer) (PayerOffer, bool) {
 	platform := engine.Platform(p.Platform)
@@ -40,15 +39,11 @@ func OfferFor(p Payer) (PayerOffer, bool) {
 	if !tier.Known() {
 		tier = engine.TierMedium
 	}
-	id := p.KeyID.String()
-	if p.ShareID != nil {
-		id = p.ShareID.String()
-	}
 	return PayerOffer{
 		Payer: p,
 		Offer: engine.Offer{
 			Platform: platform,
-			ID:       id,
+			ID:       p.ShareID.String(),
 			Keys:     p.Secret,
 			// The voices made on this key, reused by every game with the same voice style.
 			Voices: VoicesFor(p),

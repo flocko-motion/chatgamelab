@@ -36,6 +36,7 @@ func PickGameTheme(ctx context.Context, form engine.ThemeSpec) (string, error) {
 	pick, err := engine.PickTheme(ctx, form, offer)
 	log.Info("theme picked", "genre", form.Genre, "platform", offer.Platform, "offer", offer.ID, "source", payer.Source,
 		"theme", pick.Theme, "cost", pick.Usage.TotalCost, "priced", pick.Usage.Complete, "error", err)
+	payer.RecordUsage(context.WithoutCancel(ctx), pick.Usage)
 	if errors.Is(err, engine.ErrKeyRejected) {
 		payer.RecordCheck(ctx, false, string(engine.ProblemKeyRejected))
 	}
