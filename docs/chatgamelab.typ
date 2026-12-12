@@ -37,7 +37,15 @@ called the *player*.
 - *Scenario* fills in what that genre needs, such as an adventure's background
   story.
 - *Image style* describes how the game's pictures look.
-- *Theme* picks the look of the playback-engine around the game.
+- *Voice style* describes how the game's voices sound.
+- *Voices*: for each role its genre speaks in, such as a narrator or a
+  character, a choice of male, female or any; or custom, where the genre makes
+  a voice of its own from the voice style. With male, female or any, the
+  session casts a built-in voice that fits the scenario and speaks the
+  player's language, and keeps it for the whole session.
+- *Theme* picks the look of the playback-engine around the game. Left on
+  automatic, the AI picks the theme that fits the game when it is saved; the
+  author can always pick another.
 
 A game has a *cover*: one picture of it, drawn in its image style under the
 youth-protection rule for the youngest players, since anyone who sees the game
@@ -70,9 +78,10 @@ A session runs in the player's preferred language: the game is translated into
 it when the session is created.
 
 Each session has its own ID. A player can leave a session at any time and
-continue it later under that ID, for as long as the session is kept.
-#todo[How long a session is kept.] A finished session can be read back as it
-was played.
+continue it later under that ID, for as long as the session is kept: a
+session not played for the site's retention window is deleted. The admin sets
+the window, in hours; 0 keeps every session. A finished session can be read
+back as it was played.
 
 A session meets *problems*, such as a lost connection; it resolves them by
 itself where it can. A session can also be *over*, for instance when the AI
@@ -81,8 +90,7 @@ and its last line tells the player why.
 
 A session plays on one AI platform at one quality tier (@platforms). The
 optional features *images*, *audio-in* and *audio-out* can be switched off or on
-at any time during play, if available and allowed by the session's tier.
-*Every player may change the prompts* of
+at any time during play, if available and allowed (@paying). *Every player may change the prompts* of
 the game they are playing with the exception of the Guardrail prompt, 
 which only staff, head and admin may change. Changes apply to all API calls.
 Heads and staff may also adapt them before a session starts.
@@ -90,37 +98,55 @@ Heads and staff may also adapt them before a session starts.
 == AI platforms and tiers <platforms>
 
 A session plays on one *AI platform*, such as OpenAI or Mistral, at one
-*quality tier*: 1 High, 2 Balanced, 3 Economy, 4 Minimal or 5 Off. Together
-they pick the AI model for each task in a session.
+*quality tier*: economy, balanced or high. Together they pick the AI model for
+each task in a session:
 
-Which *features* exist depends on the platform: *images* (pictures),
-*audio-out* (spoken narration), *audio-in* (voice input) and *audio-live* (live
-voice). A tier sets how well a session plays and which features it may use; a
-higher number is more economical:
-
-#table(
-  columns: 3,
-  [Tier], [Plays with], [Features],
-  [1 High], [the best models], [all],
-  [2 Balanced], [medium models], [all],
-  [3 Economy], [small models], [images and audio only in turns 1–2],
-  [4 Minimal], [small models], [none — text only],
-  [5 Off], [—], [no new turns],
-)
+A tier changes how well a session plays, never which features it has. Which
+*features* exist depends on the platform: *images* (pictures), *audio-out*
+(spoken narration), *audio-in* (voice input) and *audio-live* (live voice).
 
 The platform shows, for each platform and tier, which AI model runs each task.
+The engine comes with a model for each task and tier; on a configurable
+platform the admin assigns other models, from the platform's model table only.
+
+Every model has a *price*, which comes one of two ways:
+
+- *From a public price list*, where the list holds the model: the site reads
+  the price once a day, and the admin sees it with its source and the day it
+  was read.
+- *From the release*, for every other model: on a configurable platform the
+  admin sets such a price, until they reset it. A price the admin set holds
+  until the next release, which brings its own.
+
+*Costs are estimates, shown in euros.* The providers bill in US dollars, and
+only their bill is exact. A cost is the usage at the model's price, converted
+at the exchange rate of the month it was used in: the first reference rate the
+European Central Bank publishes that month. Every cost names the day its
+prices were read.
 
 == Genres
 
 The genre decides how a game plays. A genre is a game mechanic built into the
 engine.
 
-Each genre needs certain features, and a game plays only when the key share used
-for the session provides them.
+A genre comes as a pair of *halves*: *live*, a conversation by voice as it
+happens, and *rounds*, played in turns. Both halves play the same game and only
+read it differently, so a game is made once, for its genre. A genre may have a
+single half.
+
+- *Each half needs certain features*, and a game plays when the key share used
+  for the session provides them for one of its halves.
+- *The player picks the half* when the game starts, where both fit; where one
+  fits, the game starts straight away. A website that embeds the game may pick
+  for the player. Designers and staff limit the halves only through the key
+  share.
+- *The half stays for the session*: continuing a session continues it in the
+  same half.
 
 === Adventure
 
 The player says or types what their character attempts, and the world reacts.
+Adventure plays in rounds.
 
 - *The game keeps control of outcomes.* The player can try anything; what
   happens is decided by a plausible world reacting to the attempt.
@@ -129,7 +155,11 @@ The player says or types what their character attempts, and the world reacts.
 - *A game can track status* — values the scenario defines, updated as the story
   moves.
 
-=== NPC-Live
+=== NPC
+
+The player talks with one character, live or in rounds.
+
+==== NPC-Live
 
 The player talks by voice with one character.
 
@@ -146,10 +176,33 @@ The player talks by voice with one character.
   with one press, and the character carries on where it left off. Reloading the
   page carries on too, and so does a dropped connection, by itself.
 - *Playing takes a microphone.* The player speaks and the character listens.
+- *Push-to-talk is the player's choice*, for a loud room: the character then
+  hears the player only while they hold to talk, and speaking up interrupts it
+  as always. The browser remembers the choice, and the game's link can set it,
+  so a room of devices can be prepared by link.
 - *Playing takes audio-live*, for the conversation; the picture is the game's
   own, so nothing is painted.
 - *An NPC-Live session keeps* the game's picture and any warnings raised
   during the conversation; the conversation itself is ephemeral.
+
+==== NPC-Rounds
+
+The player and the character take turns, as in a chat.
+
+- *The player sees the game first.* The game's picture appears, then the
+  character speaks first, with opening words written from how the game begins.
+- *The player types or speaks a turn*, and the character answers in writing,
+  read aloud in the game's voice when audio-out is on.
+- *The character holds its line.* The youth-protection rule and what the
+  scenario says it must not concede go with its answers.
+- *Playing needs no feature of the key*; audio-in and audio-out are optional.
+- *An NPC-Rounds session keeps the whole conversation*: it can be continued and
+  read back.
+
+=== Debate
+
+Two characters talk with each other by voice, and the player may join in or
+only listen. Debate plays live.
 
 == Youth protection
 
@@ -183,8 +236,6 @@ alongside the game itself:
 - *Rejecting a turn* — a check that can stop a turn's output, e.g. for a factual
   error. A live character is already speaking as it generates, so this needs a
   decision before NPC-Live ships.
-- *Typing to a live character* — a route for players who cannot or would rather
-  not speak.
 - *Cutting a character off* — whether a youth-protection hit stops the character
   mid-sentence or lets it finish.
 
@@ -196,9 +247,15 @@ run workshops and play.
 == Roles
 
 - *Admin* — runs the site: sets the site-wide youth-protection rules per age
-  group, the AI quality tiers, the site's free-use key and its spend limits
-  (@budgets), and upgrades the
-  site to new releases
+  group, the AI quality tiers, the site's free-use key and how long sessions
+  are kept, sets how the site
+  presents itself (its name, its operator and the operator's legal name, its
+  support address and the links it shows; everyone sees these, also before
+  signing in; a fresh site names no operator), sets the mail server the
+  site's mails go through, chooses the AI model
+  for each task and tier of a configurable platform and sets the price of
+  each model that no public price list holds, and upgrades the site to new
+  releases
 - *Head* — is a user who *is* part of an organisation, leads it, manages its staff, workshops and rules, runs workshops.
 - *Staff* — is a user who *is* part of an organisation, runs workshops within it.
 - *Individual* — is a user who is *not* in an organisation, uses the platform on his own.
@@ -238,8 +295,9 @@ There are rules at three levels:
 
 - *Workshop* — set by a workshop's staff, per workshop.
 - *Organisation* — set by an organisation's head or staff, per organisation.
-- *Site* — set by the admin, per age group: *U13*, *U13p* and *U18*. It is set
-  once when the site is installed and is never empty.
+- *Site* — per age group: *U13*, *U13p* and *U18*. Each is the site's
+  default below until the admin changes it, and the admin gives it back its
+  default at any time; it is never empty.
 
 The site's defaults:
 
@@ -352,20 +410,46 @@ and ends up as the head of the newly founded organisation.
 - He give the *organisations* name, its Träger and its address, and sets its
   youth-protection rule.
 - *The Einverständniserklärung* binds the organisation, in German, in a
-  numbered version. The person agrees to it in the organisation's name; the
-  consent is kept as proof.
+  numbered version, and names the site's operator by their legal name. The
+  person agrees to it in the organisation's name; the consent is kept as
+  proof.
 
-== Paying
+An organisation without a consent (none yet, or withdrawn) is suspended until
+a head agrees. A new version of the declaration suspends no one: the heads of
+an organisation that agreed to an older version are asked to agree to the new
+one, and the admin sees it behind, to talk to it or suspend it.
+
+== Paying <paying>
 
 Whoever pays for a session — a workshop, an organisation or the player — is
-resolved by the platform. Whoever shares a key decides how it may be used: which
-tiers, which features at each tier, a default, and whether players may choose
-within that. Several shared keys can be offered at once, and the player picks
-one. A revoked key stops working on the next turn.
+resolved by the platform. Several shared keys can be offered at once, and the
+player picks one. A revoked key stops working on the next turn, and the next
+payer takes over; where there is none, the session waits until someone pays
+again.
+
+*Limits* say what a session may use: which tiers, and which features at each.
+Every place on the way from a key to the session may narrow them, and the
+session may use what all of them allow:
+
+- *the key*, through its budget (@budgets);
+- *the share*: whoever shares a key decides which tiers and features it
+  allows, and whether players may choose within that;
+- *the workshop*: its staff decide which tiers it allows and whether it allows
+  images and audio, on whichever key pays.
+
+*Preferences* say which tier a session plays at, from the most general to the
+most specific: the site's default, the workshop's tier, the player's own tier,
+and the player's choice before the game begins. The most specific one set
+applies, within the limits. A game whose genre needs a feature the limits leave
+out is paid by the next payer.
+
+When the limits narrow during play, the player hears what changes for them,
+such as that images and audio are gone. Budgets and keys stay the business of
+the key's owner.
 
 Drawing a game's cover is paid like a session of that game, for whoever has it
-drawn. A voice preview and a review of the form are paid like a session, for
-whoever asks for them, but never by a game's sponsor: a sponsor pays only for
+drawn. A voice preview, a review of the form and an automatic theme pick are paid
+like a session, for whoever asks for them, but never by a game's sponsor: a sponsor pays only for
 playing.
 
 *An API-key share is like a credit-line, it allows it's holder to spend money.* 
@@ -374,39 +458,32 @@ or take it back. If user is member of an organisation it can shared with that or
 All members of that organisation can then use the key within that organisation 
 and its workshops. 
 
+Every payment runs through a share, the site's free use included. A deleted
+key stops paying; what it paid stays on record.
+
 === Budgets <budgets>
 
-Before every turn, the platform decides which key pays and at which tier
-(@platforms).
+A key's owner may give the key a monthly budget in euros: two amounts, both
+optional. The month is the calendar month in Europe/Berlin.
 
-- *Budget per key share.* The owner of a key share may give it a monthly
-  budget. A month is a calendar month (Europe/Berlin).
-- *Then the free-use key.* When a share's budget is used up, the site's
-  free-use key pays instead, if the admin allows it; otherwise no new turns
-  start on that share.
-- *Free-use key limits.* The admin may set two monthly limits on the free-use
-  key, both optional, X below Y: from X €, everything it pays for plays at tier
-  4 Minimal; from Y €, no new turns start on it.
-- *Tiers.* The admin sets a default tier per access type: workshop,
-  organisation, individual, shared link. Heads, staff and individuals set their
-  own tiers; a workshop's own tier overrides them.
-- *The payer sets the ceiling.* On the free-use key, a more economical own
-  tier is kept; a better one is lowered to the admin's default. Taking over
-  never raises a tier.
-- *Workshops.* Staff choose which of the organisation's key shares a workshop
-  uses, its tier, and whether images and audio are allowed. These switches
-  hold on any key.
-- *NPC-Live* needs audio-live, so it plays at tiers 1–3, not at tier 4.
-- *Visible.* The key page shows each share's budget, spend and remainder, and
-  what 10 adventure turns or 5 minutes of NPC-Live cost per tier. From 80 %
-  used, the dashboard and the game show a warning; once used up, they show that
-  the free-use key now pays, or that play has stopped. Heads and individuals
-  see what would happen right now if their budget ran out.
-- *Emails.* Key owners get one at 50, 90 and 100 % of the budget. The admin
-  gets one at 50, 90 and 100 % of X and, once X is passed, of Y — each stating
-  X, Y, how much of each is used and the days until the month resets.
-- *Estimates.* Spend is estimated from token use and a price table; the
-  provider's bill is authoritative.
+- *Economical*, from the first amount: the key pays only for the economy tier,
+  text only.
+- *Spent*, from the second amount: the key pays nothing more that month, like a
+  revoked key.
+
+A budget counts everything the key pays, through all its shares, and is
+checked before each turn: a turn that has begun finishes. The site's free-use
+key is the admin's key, with a budget like any other.
+
+The key's card shows its budget, what it spent this month, whether it is
+economical or spent, and what a turn has cost on average lately.
+
+== Usage
+
+The platform records what each share pays, per model, and how much is
+played: sessions and their turns. A key's owner sees the usage of their keys,
+the admin all of it, summed by time, key, share, organisation, workshop, game
+or class of model. Usage is anonymous.
 
 == Notifications
 
@@ -423,6 +500,9 @@ of facts from when they got their role on.
 - *Head and staff* hear that an admin approved their organisation's verified
   page, or turned it down or withdrew the approval. Only an admin's decision
   counts: a change of site by the organisation itself stays silent.
+- *A key's owner* hears that the key became economical, and that it spent its
+  budget (@budgets), also by mail where the site sends mail. The entry goes
+  when the month turns or the budget is raised.
 
 An entry leads to where the user acts on it. The bell is for signed-in
 users with a role of their own; guests play without it.
@@ -430,6 +510,9 @@ users with a role of their own; guests play without it.
 == Data
 
 Erasing a user removes their sessions along with their account.
+
+A session's usage outlives the session, its game, its key and its player's
+account.
 
 == Open questions
 
