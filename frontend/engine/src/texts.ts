@@ -67,12 +67,33 @@ export function wireLabel(from: string, to: string, kind: string, port?: string)
   return kind;
 }
 
+/** A text with its {{placeholders}} filled in. */
+export function filled(key: TextKey, values: Record<string, string | number>): string {
+  return text(key).replace(/\{\{(\w+)\}\}/g, (_, name: string) => String(values[name] ?? ""));
+}
+
+let spoken = "en";
+
+/** Languages whose numbers and dates are written as another's, where a browser knows only that one. */
+const WRITTEN_AS: Record<string, string> = { bar: "de" };
+
+/** The current language's BCP 47 tag, for writing numbers and dates its way. */
+export function language(): string {
+  return spoken;
+}
+
 /**
  * Switches to a language by its BCP 47 tag, read by its primary subtag. A
  * language with no file beside the page, or one that fails to load, leaves
  * English in place.
  */
 export async function useLanguage(tag: string, page: string | URL): Promise<void> {
+  try {
+    const own = Intl.getCanonicalLocales(tag)[0] ?? "en";
+    spoken = Intl.NumberFormat.supportedLocalesOf(own).length ? own : (WRITTEN_AS[own.split("-")[0] ?? ""] ?? "en");
+  } catch {
+    spoken = "en"; // no tag a number could be written by
+  }
   const code = tag.toLowerCase().split("-")[0] ?? "en";
   if (code === "en" || !/^[a-z]{2,3}$/.test(code)) {
     current = english;

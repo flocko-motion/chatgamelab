@@ -5,8 +5,10 @@
 -- name: V2CreatePlay :exec
 -- The row a session leaves behind, made with the session. Where it is
 -- played: its workshop's organisation, else the player's own (head, staff).
-INSERT INTO play (session_id, game_id, workshop_id, institution_id, game_share_id)
-SELECT sqlc.arg(session_id)::uuid, sqlc.arg(game_id)::uuid, sqlc.narg(workshop_id)::uuid,
+-- It starts when the session does, by the session's own clock, so both
+-- convert its cost at the same month's exchange rate.
+INSERT INTO play (session_id, started_at, game_id, workshop_id, institution_id, game_share_id)
+SELECT sqlc.arg(session_id)::uuid, sqlc.arg(started_at)::timestamptz, sqlc.arg(game_id)::uuid, sqlc.narg(workshop_id)::uuid,
   COALESCE(
     (SELECT w.institution_id FROM workshop w WHERE w.id = sqlc.narg(workshop_id)::uuid),
     (SELECT r.institution_id FROM user_role r

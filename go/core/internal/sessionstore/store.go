@@ -152,7 +152,7 @@ func (l *launchStore) SaveState(ctx context.Context, sessionID string, stored en
 			return fmt.Errorf("count the play: %w", err)
 		}
 		if err := q.V2CreatePlay(ctx, db.V2CreatePlayParams{
-			SessionID: id, GameID: l.meta.GameID, UserID: l.meta.UserID,
+			SessionID: id, StartedAt: stored.Spec.StartedAt, GameID: l.meta.GameID, UserID: l.meta.UserID,
 			WorkshopID: nullUUID(l.meta.WorkshopID), GameShareID: nullUUID(l.meta.GameShareID),
 		}); err != nil {
 			return fmt.Errorf("record the play: %w", err)

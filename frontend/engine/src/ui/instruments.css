@@ -301,7 +301,20 @@ aside h2 {
 .kv .k { color: var(--dim); padding-right: 0.75rem; }
 .kv .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--gray-9); }
 
-.total { border-top: 1px solid var(--gray-2); margin-top: 0.35rem; padding-top: 0.35rem; font-weight: 600; }
+/* What the session cost: the total and its note always show, the classes
+   and their models fold out under them. */
+.costs > summary { list-style: none; cursor: pointer; }
+.costs > summary::-webkit-details-marker { display: none; }
+.costs-total { display: flex; gap: 0.75rem; font-weight: 600; }
+.costs-total .v { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--gray-9); }
+.costs-total::after { content: "▸"; color: var(--dim); }
+.costs[open] .costs-total::after { content: "▾"; }
+#usage .costs-note { display: block; margin-top: 0.2rem; font-weight: normal; }
+.costs-list { display: grid; grid-template-columns: 1fr auto auto; column-gap: 0.75rem; row-gap: 0.2rem; margin-top: 0.5rem; }
+.costs-list .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--gray-9); }
+.costs-list .costs-class-cost { grid-column: 3; }
+.costs-list .amount, .costs-list .costs-model { color: var(--dim); }
+.costs-list .costs-model { padding-left: 0.75rem; overflow-wrap: anywhere; }
 
 /* Fixed width comes from the column, so switching between the session's
    figures and one block's never reflows the graph above it. */

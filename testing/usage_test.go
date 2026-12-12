@@ -1,6 +1,7 @@
 package testing
 
 import (
+	"fmt"
 	"testing"
 	"time"
 
@@ -79,6 +80,18 @@ func (s *UsageTestSuite) TestACallerWithoutKeysGetsNoRows() {
 		InstitutionID: none, PayingInstitutionID: none, WorkshopID: none, GameID: none, GameShareID: none,
 	}))
 	s.Empty(usage.Rows)
+}
+
+// A play starts when its session does, to the moment: the usage query and
+// the session's own report convert its cost at the same month's rate.
+func (s *UsageTestSuite) TestAPlayStartsWhenItsSessionDoes() {
+	user, gameID, _ := s.player("usage-start")
+	id := Must(user.CreateSession(testutil.ForGame(gameID)))
+
+	s.Equal(1, s.DatabaseCount(fmt.Sprintf(`SELECT count(*) FROM play p JOIN game_session gs ON gs.id = p.session_id
+		WHERE gs.id = '%s'
+		  AND abs(extract(epoch FROM p.started_at - (gs.spec->>'startedAt')::timestamptz)) < 0.000002`, id)),
+		"the play's start is the session's")
 }
 
 // A started session leaves a play behind that counts its turns, and stays

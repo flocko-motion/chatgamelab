@@ -13,10 +13,10 @@ import type {
   SessionRef,
   ThreadFill,
   TranscriptLine,
-  UsageRecord,
 } from "../client.js";
+import { costView, spent } from "../costs.js";
 import type { PlaybackEngineState } from "../state.js";
-import { blockLabel, promptLabel, settingLabel, text as said, type TextKey } from "../texts.js";
+import { blockLabel, filled, language, promptLabel, settingLabel, text as said, type TextKey } from "../texts.js";
 
 /** How a live model takes an injection; the engine lists the kinds a block takes. */
 type InjectionKind = "direction" | "background" | "speech";
@@ -265,21 +265,31 @@ export class Details {
       return;
     }
 
-    // Go encodes an empty slice as null, which a session that has spent nothing
-    // yet reports.
-    const rows = (usage.byModel ?? []).flatMap((record) => [
-      text("span", "k", record.model),
-      text("span", "v", `${amount(record)} · ${money(record.cost)}`),
-    ]);
+    // The total and its note always show; the classes and their models
+    // fold out under them, and stay as the reader left them while the
+    // figures change.
+    const view = costView(usage, language());
+    const fold = document.createElement("details");
+    fold.className = "costs";
+    fold.open = this.usage.querySelector<HTMLDetailsElement>("details.costs")?.open ?? false;
 
-    const label = text("span", "k total", said(usage.complete ? "insights.total" : "insights.totalPartly"));
-    const total = text("span", "v total", usage.complete ? money(usage.totalCost) : `${money(usage.totalCost)}+`);
+    const total = document.createElement("span");
+    total.className = "costs-total";
+    total.append(text("span", "k", said("insights.costSoFar")), text("span", "v", view.total));
+    const summary = document.createElement("summary");
+    summary.append(total, text("span", "meta costs-note", view.note));
 
     const list = document.createElement("div");
-    list.className = "kv";
-    list.append(...rows, label, total);
+    list.className = "costs-list";
+    for (const group of view.groups) {
+      list.append(text("span", "costs-class", group.label), text("span", "v costs-class-cost", group.cost));
+      for (const line of group.models) {
+        list.append(text("span", "costs-model", line.model), text("span", "v amount", line.amount), text("span", "v", line.cost));
+      }
+    }
 
-    this.usage.replaceChildren(list);
+    fold.append(summary, list);
+    this.usage.replaceChildren(fold);
   }
 
   #stopObserverPoll(): void {
@@ -552,7 +562,7 @@ function facts(detail: NodeDetail): HTMLElement {
   ];
   if (detail.usage?.model) rows.push([said("insights.model"), detail.usage.model]);
   if (detail.thread) rows.push([said("insights.context"), fill(detail.thread)]);
-  if (detail.usage) rows.push([said("insights.spent"), `${amount(detail.usage)} · ${money(detail.usage.cost)}`]);
+  if (detail.usage) rows.push([said("insights.spent"), spent(detail.usage, language())]);
 
   const list = document.createElement("div");
   list.className = "kv";
@@ -565,11 +575,6 @@ function facts(detail: NodeDetail): HTMLElement {
 /** Seconds, to a tenth, from milliseconds, in the reader's own way of writing numbers. */
 function seconds(ms: number): string {
   return `${(ms / 1000).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`;
-}
-
-/** A text with its {{placeholders}} filled in. */
-function filled(key: TextKey, values: Record<string, string | number>): string {
-  return said(key).replace(/\{\{(\w+)\}\}/g, (_, name: string) => String(values[name] ?? ""));
 }
 
 /** How long ago something happened, or that it has not yet. */
@@ -765,25 +770,6 @@ function fill(thread: ThreadFill): string {
   if (!thread.window) return filled("insights.tokens", { n: tokens });
   const share = Math.round((thread.tokens / thread.window) * 100);
   return filled("insights.fill", { share, tokens, window: thread.window.toLocaleString() });
-}
-
-function amount(record: UsageRecord): string {
-  const parts: string[] = [];
-  if (record.images) parts.push(filled("insights.images", { n: record.images }));
-  if (record.audioSeconds) parts.push(`${record.audioSeconds.toFixed(0)}s`);
-  const tokens = (record.inputTokens ?? 0) + (record.cachedInputTokens ?? 0) + (record.outputTokens ?? 0);
-  if (tokens) parts.push(filled("insights.tokens", { n: tokens }));
-  // A speaking model's audio is billed apart from its text, so it is shown apart.
-  const audio = (record.audioInputTokens ?? 0) + (record.cachedAudioInputTokens ?? 0) + (record.audioOutputTokens ?? 0);
-  if (audio) parts.push(filled("insights.audioTokens", { n: audio }));
-  return parts.join(" ") || "—";
-}
-
-/** Cost is an estimate from a hand-maintained table, so it is shown coarsely. */
-function money(cost: number): string {
-  if (!cost) return "—";
-  if (cost < 0.01) return "<$0.01";
-  return `$${cost.toFixed(2)}`;
 }
 
 function text(tag: string, className: string, content: string): HTMLElement {

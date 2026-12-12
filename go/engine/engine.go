@@ -103,6 +103,11 @@ type SessionSpec struct {
 
 	ID string `json:"id,omitempty"`
 
+	// StartedAt is when the session started: stamped at launch where the spec
+	// names none, and kept with it. Its month, in UTC, is the one whose
+	// exchange rate turns the session's cost into euros.
+	StartedAt time.Time `json:"startedAt,omitzero"`
+
 	// Title is handed back on the topology for a client's header.
 	Title string `json:"title,omitempty"`
 
@@ -398,11 +403,17 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 		return nil, err
 	}
 
+	// A session stored before it kept its start counts from this run's.
+	if spec.StartedAt.IsZero() {
+		spec.StartedAt = time.Now()
+	}
+
 	s := &Session{
 		recorder: newRecorder(),
 		hub:      newHub(time.Now()),
 		usage:    newUsageLedger(),
 	}
+	s.usage.startedIn(spec.StartedAt)
 	s.openJournal()
 
 	w, err := s.wire(spec, castingPlatform(spec, offers))

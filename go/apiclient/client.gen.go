@@ -1110,6 +1110,13 @@ type ChooseRequest struct {
 	Offer  string  `json:"offer"`
 }
 
+// ClassCost defines model for ClassCost.
+type ClassCost struct {
+	Class   ModelClass `json:"class"`
+	CostEur float32    `json:"costEur"`
+	Priced  bool       `json:"priced"`
+}
+
 // CompleteRegistrationReq defines model for CompleteRegistrationReq.
 type CompleteRegistrationReq struct {
 	AcceptTerms  *bool                  `json:"acceptTerms,omitempty"`
@@ -2158,7 +2165,7 @@ type ProbeEngineModelReq struct {
 // ProbeEngineModelResp defines model for ProbeEngineModelResp.
 type ProbeEngineModelResp struct {
 	Answers bool    `json:"answers"`
-	Cost    float32 `json:"cost"`
+	CostEur float32 `json:"costEur"`
 	Message *string `json:"message,omitempty"`
 	Priced  bool    `json:"priced"`
 	Problem *string `json:"problem,omitempty"`
@@ -2717,6 +2724,7 @@ type UsageRecord struct {
 	CachedInputTokens      *int        `json:"cachedInputTokens,omitempty"`
 	Class                  *ModelClass `json:"class,omitempty"`
 	Cost                   float32     `json:"cost"`
+	CostEur                float32     `json:"costEur"`
 	Images                 *int        `json:"images,omitempty"`
 	InputTokens            *int        `json:"inputTokens,omitempty"`
 	Model                  string      `json:"model"`
@@ -2728,10 +2736,13 @@ type UsageRecord struct {
 
 // UsageReport defines model for UsageReport.
 type UsageReport struct {
-	ByModel   []UsageRecord `json:"byModel"`
-	ByNode    []UsageRecord `json:"byNode"`
-	Complete  bool          `json:"complete"`
-	TotalCost float32       `json:"totalCost"`
+	ByClass      []ClassCost   `json:"byClass"`
+	ByModel      []UsageRecord `json:"byModel"`
+	ByNode       []UsageRecord `json:"byNode"`
+	Complete     bool          `json:"complete"`
+	PriceRead    *string       `json:"priceRead,omitempty"`
+	TotalCost    float32       `json:"totalCost"`
+	TotalCostEur float32       `json:"totalCostEur"`
 }
 
 // UsageResp defines model for UsageResp.

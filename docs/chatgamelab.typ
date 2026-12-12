@@ -9,10 +9,14 @@
   *About this spec.* It is the source of truth for what ChatGameLab does: a
   feature is specified here before it is built.
 
+  - *Concept level.* The spec says what a feature is for and what it offers,
+    in a sentence or two: "detailed statistics", without naming each filter.
+    It is no diary of decisions and no place for technical details; those
+    live in the architecture documents and the code.
   - *Target state.* The spec describes ChatGameLab as it is meant to be. Where
     the running system differs, the difference is tracked as a GitHub issue.
-  - *Behaviour only.* Each feature is described precisely, by what a user can
-    do and what they observe in return.
+  - *Behaviour only.* Each feature is described by what a user can do and what
+    they observe in return.
   - *Implementation agnostic.* The system is a black box: no code, components,
     technologies, data structures or interfaces between parts.
   - *Human-controlled.* The spec stays short; what goes into it is a
@@ -228,8 +232,8 @@ alongside the game itself:
 
 - *The steps of a turn* — which AI calls run, in which order, with which
   prompts and results, and which are working right now.
-- *What it costs* — a running total while playing, broken down per step and per
-  AI model.
+- *What it costs* — a running estimate in euros while playing, with a
+  breakdown.
 
 == Open questions
 

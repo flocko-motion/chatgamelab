@@ -17,6 +17,7 @@ export type {
   JournalEntry,
   Mode,
   NodeDetail,
+  ModelClass,
   ObserverState,
   OfferOption,
   Options,
