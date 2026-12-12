@@ -485,9 +485,14 @@ economical or spent, and what a turn has cost on average lately.
 == Usage
 
 The platform records what each share pays, per model, and how much is
-played: sessions and their turns. A key's owner sees the usage of their keys,
-the admin all of it, summed by time, key, share, organisation, workshop, game
-or class of model. Usage is anonymous.
+played: sessions and their turns. Usage is anonymous. A key's owner sees
+what their keys paid; head and staff see what their organisation costs: what
+was played in it, whichever key paid, and what its keys paid elsewhere; the
+admin sees all usage. A key someone may not know counts in their sums
+unnamed.
+
+The costs page shows this usage in euros, as an estimate, for a key, an
+organisation, a workshop or the whole site.
 
 == Notifications
 

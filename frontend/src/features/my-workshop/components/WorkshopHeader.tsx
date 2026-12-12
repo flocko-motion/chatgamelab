@@ -14,6 +14,7 @@ import {
   IconPlayerPlay,
   IconLink,
   IconQrcode,
+  IconCoinEuro,
 } from "@tabler/icons-react";
 import { useState } from "react";
 import { useDisclosure } from "@mantine/hooks";
@@ -28,6 +29,7 @@ import {
 import { buildShareUrl } from "@/common/lib/url";
 import { inviteShareLinkPath } from "@/common/lib/wordToken";
 import { useAuth } from "@/providers/AuthProvider";
+import { useOpenCosts } from "@/common/hooks/useOpenCosts";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 
 interface WorkshopHeaderProps {
@@ -52,6 +54,7 @@ export function WorkshopHeader({
   const { data: workshop } = useWorkshop(workshopId);
   const updateWorkshop = useUpdateWorkshop();
   const createInvite = useCreateWorkshopInvite();
+  const openCosts = useOpenCosts();
   const [inviteToken, setInviteToken] = useState<string | null>(null);
   const [inviteOpened, { open: openInvite, close: closeInvite }] =
     useDisclosure(false);
@@ -190,7 +193,7 @@ export function WorkshopHeader({
           </HoverCard>
         )}
       </Group>
-      {(organizationName || showMembers || publicSlug) && (
+      {(organizationName || showMembers || publicSlug || workshop?.mayReadUsage) && (
         <Group gap="xs" align="center">
           {organizationName && (
             <Text size="sm" c="dimmed">
@@ -208,6 +211,20 @@ export function WorkshopHeader({
                 aria-label={t("showInviteLink")}
               >
                 <IconLink size={16} />
+              </ActionIcon>
+            </Tooltip>
+          )}
+          {/* Shown to whoever the server lets see the workshop's costs. */}
+          {workshop?.mayReadUsage && workshopId && (
+            <Tooltip label={tCommon("costs.open")}>
+              <ActionIcon
+                variant="subtle"
+                color="gray"
+                size="sm"
+                onClick={() => openCosts({ workshopId })}
+                aria-label={tCommon("costs.open")}
+              >
+                <IconCoinEuro size={16} />
               </ActionIcon>
             </Tooltip>
           )}

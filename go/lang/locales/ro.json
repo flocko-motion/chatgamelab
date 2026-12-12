@@ -538,6 +538,81 @@
     "cancel": "Anulează",
     "close": "Închide",
     "copyGame": "Copiază jocul",
+    "costs": {
+      "empty": "În această lună nu s-a consumat nimic aici.",
+      "errors": {
+        "loadFailed": "Costurile nu au putut fi încărcate."
+      },
+      "levels": {
+        "apiKey": "După cheia care a plătit",
+        "game": "După joc",
+        "institution": "După organizație",
+        "modelClass": "După tipul de model",
+        "workshop": "După atelier"
+      },
+      "modelClass": {
+        "image": "Imagine",
+        "live": "Conversație live",
+        "none": "Nimic consumat",
+        "text": "Text",
+        "text-and-audio": "Text și audio",
+        "unknown": "Necunoscut"
+      },
+      "months": {
+        "title": "Ultimele douăsprezece luni"
+      },
+      "note": "Estimat după prețurile din {{date}}. Factura reală a furnizorului AI poate fi diferită.",
+      "noteUndated": "O estimare. Factura reală a furnizorului AI poate fi diferită.",
+      "open": "Arată costurile",
+      "period": "Lună",
+      "rows": {
+        "apiKey": {
+          "deleted": "Cheie ștearsă",
+          "none": "Nimic consumat",
+          "other": "Altă cheie",
+          "site": "Cheia serverului",
+          "siteNamed": "Cheia serverului: {{name}}"
+        },
+        "deletedNamed": "{{name}} (șters)",
+        "game": {
+          "deleted": "Joc șters",
+          "none": "Editare (coperte, mostre de voce, verificări)",
+          "other": "Alt joc"
+        },
+        "institution": {
+          "deleted": "Organizație ștearsă",
+          "none": "În afara organizațiilor",
+          "other": "Altă organizație"
+        },
+        "workshop": {
+          "deleted": "Atelier șters",
+          "none": "În afara atelierelor",
+          "other": "Alt atelier"
+        }
+      },
+      "scope": {
+        "apiKey": "O cheie API",
+        "apiKeyNamed": "Cheie API: {{name}}",
+        "institution": "O organizație",
+        "institutionNamed": "Organizație: {{name}}",
+        "site": "Întregul site",
+        "workshop": "Un atelier",
+        "workshopNamed": "Atelier: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Ce au plătit cheile organizației în afara ei: jocuri sponsorizate, linkuri de partajare și editarea, de exemplu coperte și mostre de voce.",
+          "title": "Plătit pentru alții"
+        },
+        "played": {
+          "description": "Cât a costat jocul în atelierele organizației și cel al responsabililor și personalului ei, indiferent ce cheie a plătit.",
+          "title": "Jucat în organizație"
+        }
+      },
+      "sessions": "Sesiuni: {{count}}",
+      "title": "Costuri",
+      "turns": "Runde: {{count}}"
+    },
     "create": "Creează",
     "delete": "Șterge",
     "deleteGame": "Șterge jocul",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Panou de administrare",
     "allGames": "Jocuri",
+    "costs": "Costuri",
     "create": "Creează-ți propriul joc",
     "createGame": "Creează joc",
     "dashboard": "Panou",

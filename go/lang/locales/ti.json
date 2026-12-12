@@ -538,6 +538,81 @@
     "cancel": "ሰርዝ",
     "close": "ዕጽው",
     "copyGame": "ጨዋታ ኮፒ ግበር",
+    "costs": {
+      "empty": "ኣብዚ ወርሒ እዚ ኣብዚ ዋላ ሓንቲ ኣይተጠቐመን።",
+      "errors": {
+        "loadFailed": "ወጻኢታት ክጽዓኑ ኣይከኣሉን።"
+      },
+      "levels": {
+        "apiKey": "ብዝኸፈለ ቁልፊ",
+        "game": "ብጸወታ",
+        "institution": "ብትካል",
+        "modelClass": "ብዓይነት ሞዴል",
+        "workshop": "ብዎርክሾፕ"
+      },
+      "modelClass": {
+        "image": "ስእሊ",
+        "live": "ቀጥታ ዝርርብ",
+        "none": "ዋላ ሓንቲ ኣይተጠቐመን",
+        "text": "ጽሑፍ",
+        "text-and-audio": "ጽሑፍን ኦዲዮን",
+        "unknown": "ዘይፍለጥ"
+      },
+      "months": {
+        "title": "ዝሓለፉ ዓሰርተ ክልተ ኣዋርሕ"
+      },
+      "note": "ብመሰረት ዋጋታት ናይ {{date}} ዝተገመተ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
+      "noteUndated": "ግምት እዩ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
+      "open": "ወጻኢታት ኣርኢ",
+      "period": "ወርሒ",
+      "rows": {
+        "apiKey": {
+          "deleted": "ዝተደምሰሰ ቁልፊ",
+          "none": "ዋላ ሓንቲ ኣይተጠቐመን",
+          "other": "ካልእ ቁልፊ",
+          "site": "ቁልፊ ሰርቨር",
+          "siteNamed": "ቁልፊ ሰርቨር፦ {{name}}"
+        },
+        "deletedNamed": "{{name}} (ዝተደምሰሰ)",
+        "game": {
+          "deleted": "ዝተደምሰሰ ጸወታ",
+          "none": "ምእራም (መሸፈኒ ስእልታት፣ ናሙናታት ድምጺ፣ ምርመራታት)",
+          "other": "ካልእ ጸወታ"
+        },
+        "institution": {
+          "deleted": "ዝተደምሰሰ ትካል",
+          "none": "ካብ ትካላት ወጻኢ",
+          "other": "ካልእ ትካል"
+        },
+        "workshop": {
+          "deleted": "ዝተደምሰሰ ዎርክሾፕ",
+          "none": "ካብ ዎርክሾፓት ወጻኢ",
+          "other": "ካልእ ዎርክሾፕ"
+        }
+      },
+      "scope": {
+        "apiKey": "ሓደ API ቁልፊ",
+        "apiKeyNamed": "API ቁልፊ፦ {{name}}",
+        "institution": "ሓደ ትካል",
+        "institutionNamed": "ትካል፦ {{name}}",
+        "site": "ምሉእ ሳይት",
+        "workshop": "ሓደ ዎርክሾፕ",
+        "workshopNamed": "ዎርክሾፕ፦ {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "ቁልፍታት እቲ ትካል ካብኡ ወጻኢ ዝኸፈልዎ፦ ስፖንሰር ዝተገብረሎም ጸወታታት፣ ማካፈሊ ሊንክታት፣ ከምኡውን ምእራም ከም መሸፈኒ ስእልታትን ናሙናታት ድምጽን።",
+          "title": "ንኻልኦት ዝተኸፍለ"
+        },
+        "played": {
+          "description": "ኣብ ዎርክሾፓት እቲ ትካልን ብሓላፊኡን ሰራሕተኛታቱን ዝተገብረ ጸወታ ዘውጽኦ ወጻኢ፣ ዝኾነ ቁልፊ ይኽፈሎ ብዘየገድስ።",
+          "title": "ኣብቲ ትካል ዝተጻወተ"
+        }
+      },
+      "sessions": "ክፍለ-ግዜታት፦ {{count}}",
+      "title": "ወጻኢታት",
+      "turns": "ተራታት፦ {{count}}"
+    },
     "create": "ፍጠር",
     "delete": "ሰርዝ",
     "deleteGame": "ጨዋታ ሰርዝ",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "ፓነል ኣስመራን",
     "allGames": "ጸወታታት",
+    "costs": "ወጻኢታት",
     "create": "ብራኽትካ ጨዋታ ፍጠር",
     "createGame": "ጨዋታ ፍጠር",
     "dashboard": "ዳሽቦርድ",

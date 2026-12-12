@@ -538,6 +538,81 @@
     "cancel": "Zrušit",
     "close": "Zavřít",
     "copyGame": "Kopírovat hru",
+    "costs": {
+      "empty": "V tomto měsíci se zde nic nespotřebovalo.",
+      "errors": {
+        "loadFailed": "Náklady se nepodařilo načíst."
+      },
+      "levels": {
+        "apiKey": "Podle platícího klíče",
+        "game": "Podle hry",
+        "institution": "Podle organizace",
+        "modelClass": "Podle druhu modelu",
+        "workshop": "Podle workshopu"
+      },
+      "modelClass": {
+        "image": "Obrázek",
+        "live": "Živý rozhovor",
+        "none": "Nic nespotřebováno",
+        "text": "Text",
+        "text-and-audio": "Text a zvuk",
+        "unknown": "Neznámý"
+      },
+      "months": {
+        "title": "Posledních dvanáct měsíců"
+      },
+      "note": "Odhad podle cen k {{date}}. Skutečné vyúčtování od poskytovatele AI se může lišit.",
+      "noteUndated": "Jde o odhad. Skutečné vyúčtování od poskytovatele AI se může lišit.",
+      "open": "Zobrazit náklady",
+      "period": "Měsíc",
+      "rows": {
+        "apiKey": {
+          "deleted": "Smazaný klíč",
+          "none": "Nic nespotřebováno",
+          "other": "Jiný klíč",
+          "site": "Klíč serveru",
+          "siteNamed": "Klíč serveru: {{name}}"
+        },
+        "deletedNamed": "{{name}} (smazáno)",
+        "game": {
+          "deleted": "Smazaná hra",
+          "none": "Úpravy (titulní obrázky, ukázky hlasu, kontroly)",
+          "other": "Jiná hra"
+        },
+        "institution": {
+          "deleted": "Smazaná organizace",
+          "none": "Mimo organizace",
+          "other": "Jiná organizace"
+        },
+        "workshop": {
+          "deleted": "Smazaný workshop",
+          "none": "Mimo workshopy",
+          "other": "Jiný workshop"
+        }
+      },
+      "scope": {
+        "apiKey": "Jeden API klíč",
+        "apiKeyNamed": "API klíč: {{name}}",
+        "institution": "Jedna organizace",
+        "institutionNamed": "Organizace: {{name}}",
+        "site": "Celý web",
+        "workshop": "Jeden workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Co klíče organizace zaplatily mimo ni: sponzorované hry, odkazy ke sdílení a úpravy her, například titulní obrázky a ukázky hlasu.",
+          "title": "Zaplaceno za jiné"
+        },
+        "played": {
+          "description": "Kolik stálo hraní na workshopech organizace a hraní jejího vedení a zaměstnanců, ať už platil kterýkoli klíč.",
+          "title": "Odehráno v organizaci"
+        }
+      },
+      "sessions": "Relace: {{count}}",
+      "title": "Náklady",
+      "turns": "Tahy: {{count}}"
+    },
     "create": "Vytvořit",
     "delete": "Smazat",
     "deleteGame": "Smazat hru",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Admin panel",
     "allGames": "Hry",
+    "costs": "Náklady",
     "create": "Vytvořte vlastní hru",
     "createGame": "Vytvořit hru",
     "dashboard": "Přehled",

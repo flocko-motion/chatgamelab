@@ -538,6 +538,81 @@
     "cancel": "Peruuta",
     "close": "Sulje",
     "copyGame": "Kopioi peli",
+    "costs": {
+      "empty": "Tässä kuussa täällä ei käytetty mitään.",
+      "errors": {
+        "loadFailed": "Kustannuksia ei voitu ladata."
+      },
+      "levels": {
+        "apiKey": "Maksavan avaimen mukaan",
+        "game": "Peleittäin",
+        "institution": "Organisaatioittain",
+        "modelClass": "Mallityypin mukaan",
+        "workshop": "Työpajoittain"
+      },
+      "modelClass": {
+        "image": "Kuva",
+        "live": "Live-keskustelu",
+        "none": "Ei käyttöä",
+        "text": "Teksti",
+        "text-and-audio": "Teksti ja ääni",
+        "unknown": "Tuntematon"
+      },
+      "months": {
+        "title": "Viimeiset kaksitoista kuukautta"
+      },
+      "note": "Arvio {{date}} voimassa olleiden hintojen mukaan. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
+      "noteUndated": "Arvio. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
+      "open": "Näytä kustannukset",
+      "period": "Kuukausi",
+      "rows": {
+        "apiKey": {
+          "deleted": "Poistettu avain",
+          "none": "Ei käyttöä",
+          "other": "Toinen avain",
+          "site": "Palvelimen avain",
+          "siteNamed": "Palvelimen avain: {{name}}"
+        },
+        "deletedNamed": "{{name}} (poistettu)",
+        "game": {
+          "deleted": "Poistettu peli",
+          "none": "Muokkaaminen (kansikuvat, ääninäytteet, tarkistukset)",
+          "other": "Toinen peli"
+        },
+        "institution": {
+          "deleted": "Poistettu organisaatio",
+          "none": "Organisaatioiden ulkopuolella",
+          "other": "Toinen organisaatio"
+        },
+        "workshop": {
+          "deleted": "Poistettu työpaja",
+          "none": "Työpajojen ulkopuolella",
+          "other": "Toinen työpaja"
+        }
+      },
+      "scope": {
+        "apiKey": "Yksi API-avain",
+        "apiKeyNamed": "API-avain: {{name}}",
+        "institution": "Yksi organisaatio",
+        "institutionNamed": "Organisaatio: {{name}}",
+        "site": "Koko sivusto",
+        "workshop": "Yksi työpaja",
+        "workshopNamed": "Työpaja: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Mitä organisaation avaimet maksoivat sen ulkopuolella: sponsoroidut pelit, jakolinkit ja muokkaaminen, kuten kansikuvat ja ääninäytteet.",
+          "title": "Maksettu muiden puolesta"
+        },
+        "played": {
+          "description": "Mitä pelaaminen organisaation työpajoissa sekä sen johtajan ja työpajojen vetäjien pelaaminen maksoi, riippumatta siitä, mikä avain maksoi.",
+          "title": "Pelattu organisaatiossa"
+        }
+      },
+      "sessions": "Istuntoja: {{count}}",
+      "title": "Kustannukset",
+      "turns": "Siirtoja: {{count}}"
+    },
     "create": "Luo",
     "delete": "Poista",
     "deleteGame": "Poista peli",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Ylläpitopaneeli",
     "allGames": "Pelit",
+    "costs": "Kustannukset",
     "create": "Luo oma peli",
     "createGame": "Luo peli",
     "dashboard": "Kojelauta",

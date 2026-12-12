@@ -538,6 +538,81 @@
     "cancel": "Annuler",
     "close": "Fermer",
     "copyGame": "Copier le jeu",
+    "costs": {
+      "empty": "Rien n’a été consommé ici ce mois-ci.",
+      "errors": {
+        "loadFailed": "Les coûts n’ont pas pu être chargés."
+      },
+      "levels": {
+        "apiKey": "Par clé payante",
+        "game": "Par jeu",
+        "institution": "Par organisation",
+        "modelClass": "Par type de modèle",
+        "workshop": "Par atelier"
+      },
+      "modelClass": {
+        "image": "Image",
+        "live": "Conversation en direct",
+        "none": "Rien de consommé",
+        "text": "Texte",
+        "text-and-audio": "Texte et audio",
+        "unknown": "Inconnu"
+      },
+      "months": {
+        "title": "Les douze derniers mois"
+      },
+      "note": "Estimation d’après les prix au {{date}}. La facture réelle du fournisseur d’IA peut différer.",
+      "noteUndated": "Une estimation. La facture réelle du fournisseur d’IA peut différer.",
+      "open": "Afficher les coûts",
+      "period": "Mois",
+      "rows": {
+        "apiKey": {
+          "deleted": "Clé supprimée",
+          "none": "Rien de consommé",
+          "other": "Autre clé",
+          "site": "Clé du serveur",
+          "siteNamed": "Clé du serveur : {{name}}"
+        },
+        "deletedNamed": "{{name}} (supprimé)",
+        "game": {
+          "deleted": "Jeu supprimé",
+          "none": "Édition (couvertures, échantillons de voix, vérifications)",
+          "other": "Autre jeu"
+        },
+        "institution": {
+          "deleted": "Organisation supprimée",
+          "none": "Hors organisations",
+          "other": "Autre organisation"
+        },
+        "workshop": {
+          "deleted": "Atelier supprimé",
+          "none": "Hors ateliers",
+          "other": "Autre atelier"
+        }
+      },
+      "scope": {
+        "apiKey": "Une clé API",
+        "apiKeyNamed": "Clé API : {{name}}",
+        "institution": "Une organisation",
+        "institutionNamed": "Organisation : {{name}}",
+        "site": "Tout le site",
+        "workshop": "Un atelier",
+        "workshopNamed": "Atelier : {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Ce que les clés de l’organisation ont payé en dehors d’elle : jeux sponsorisés, liens de partage et travail d’édition, comme les couvertures et les échantillons de voix.",
+          "title": "Payé pour d’autres"
+        },
+        "played": {
+          "description": "Ce qu’ont coûté les parties jouées dans les ateliers de l’organisation et par ses responsables et animateurs, quelle que soit la clé qui a payé.",
+          "title": "Joué dans l’organisation"
+        }
+      },
+      "sessions": "Sessions : {{count}}",
+      "title": "Coûts",
+      "turns": "Tours de jeu : {{count}}"
+    },
     "create": "Créer",
     "delete": "Supprimer",
     "deleteGame": "Supprimer le jeu",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Panneau admin",
     "allGames": "Jeux",
+    "costs": "Coûts",
     "create": "Créez votre propre jeu",
     "createGame": "Créer un jeu",
     "dashboard": "Tableau de bord",

@@ -110,19 +110,28 @@ DO UPDATE SET
 -- rate. The paying organisation is the one the share belongs to, for a
 -- sponsorship or a share link the share it draws from. Deleted keys and
 -- shares count as they did.
+--
+-- The gate opens all usage (everywhere), what the caller's keys paid
+-- (own_keys), what was played in their organisation (played_in_own) and what
+-- the shares of their organisation paid (paid_by_own). A key shows (v.shown)
+-- to whoever sees all usage, to its owner, to the organisation its share
+-- belongs to, and as the site's key to an organisation it paid in. Usage of
+-- a key that does not show is summed under the key and share 'other',
+-- without its platform, model and paying organisation, and no wish finds it
+-- by key, share or paying organisation.
 SELECT
   to_char(u.day, 'YYYY-MM')::text AS month,
   COALESCE(CASE WHEN sqlc.arg(by_day)::bool THEN to_char(u.day, 'YYYY-MM-DD') END, '')::text AS day,
-  COALESCE(CASE WHEN sqlc.arg(by_model)::bool THEN u.platform END, '')::text AS platform,
-  COALESCE(CASE WHEN sqlc.arg(by_model)::bool THEN u.model END, '')::text AS model,
+  COALESCE(CASE WHEN sqlc.arg(by_model)::bool AND v.shown THEN u.platform END, '')::text AS platform,
+  COALESCE(CASE WHEN sqlc.arg(by_model)::bool AND v.shown THEN u.model END, '')::text AS model,
   COALESCE(CASE WHEN sqlc.arg(by_model_class)::bool THEN u.model_class END, '')::text AS model_class,
   COALESCE(CASE WHEN sqlc.arg(by_institution)::bool THEN p.institution_id::text END, '')::text AS institution_id,
-  COALESCE(CASE WHEN sqlc.arg(by_paying_institution)::bool THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
+  COALESCE(CASE WHEN sqlc.arg(by_paying_institution)::bool AND v.shown THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
   COALESCE(CASE WHEN sqlc.arg(by_workshop)::bool THEN p.workshop_id::text END, '')::text AS workshop_id,
   COALESCE(CASE WHEN sqlc.arg(by_game)::bool THEN p.game_id::text END, '')::text AS game_id,
   COALESCE(CASE WHEN sqlc.arg(by_game_share)::bool THEN p.game_share_id::text END, '')::text AS game_share_id,
-  COALESCE(CASE WHEN sqlc.arg(by_api_key)::bool THEN u.api_key_id::text END, '')::text AS api_key_id,
-  COALESCE(CASE WHEN sqlc.arg(by_api_key_share)::bool THEN u.api_key_share_id::text END, '')::text AS api_key_share_id,
+  (CASE WHEN NOT sqlc.arg(by_api_key)::bool THEN '' WHEN v.shown THEN u.api_key_id::text ELSE 'other' END)::text AS api_key_id,
+  (CASE WHEN NOT sqlc.arg(by_api_key_share)::bool THEN '' WHEN v.shown THEN u.api_key_share_id::text ELSE 'other' END)::text AS api_key_share_id,
   SUM(u.cost_usd)::double precision AS cost_usd,
   bool_and(u.priced)::bool AS priced,
   COALESCE(to_char(MIN(u.price_read), 'YYYY-MM-DD'), '')::text AS price_read,
@@ -139,19 +148,29 @@ JOIN api_key k               ON k.id = u.api_key_id
 JOIN api_key_share sh        ON sh.id = u.api_key_share_id
 LEFT JOIN api_key_share src  ON src.id = sh.source_share_id
 LEFT JOIN play p             ON p.session_id = u.session_id
+CROSS JOIN LATERAL (SELECT COALESCE(
+     sqlc.arg(everywhere)::bool
+  OR (sqlc.arg(own_keys)::bool AND k.user_id = sqlc.narg(caller)::uuid)
+  OR (sqlc.arg(paid_by_own)::bool AND COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(own_organisation)::uuid)
+  OR (sqlc.arg(played_in_own)::bool AND p.institution_id = sqlc.narg(own_organisation)::uuid AND (sh.site OR COALESCE(src.site, false))),
+  false)::bool AS shown) v
 WHERE
   -- gate
-  (sqlc.arg(everywhere)::bool OR (sqlc.arg(own_keys)::bool AND k.user_id = sqlc.narg(caller)::uuid))
+  (   sqlc.arg(everywhere)::bool
+   OR (sqlc.arg(own_keys)::bool AND k.user_id = sqlc.narg(caller)::uuid)
+   OR (sqlc.arg(played_in_own)::bool AND p.institution_id = sqlc.narg(own_organisation)::uuid)
+   OR (sqlc.arg(paid_by_own)::bool AND COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(own_organisation)::uuid))
   -- wishes
   AND (sqlc.narg(from_day)::date IS NULL OR u.day >= sqlc.narg(from_day)::date)
   AND (sqlc.narg(to_day)::date IS NULL OR u.day <= sqlc.narg(to_day)::date)
   AND (sqlc.arg(purpose)::text = '' OR u.purpose = sqlc.arg(purpose)::text)
-  AND (sqlc.narg(api_key)::uuid IS NULL OR u.api_key_id = sqlc.narg(api_key)::uuid)
-  AND (sqlc.narg(api_key_share)::uuid IS NULL OR u.api_key_share_id = sqlc.narg(api_key_share)::uuid)
+  AND (sqlc.narg(api_key)::uuid IS NULL OR (v.shown AND u.api_key_id = sqlc.narg(api_key)::uuid))
+  AND (sqlc.narg(api_key_share)::uuid IS NULL OR (v.shown AND u.api_key_share_id = sqlc.narg(api_key_share)::uuid))
   AND (sqlc.narg(institution)::uuid IS NULL OR p.institution_id = sqlc.narg(institution)::uuid)
   AND (NOT sqlc.arg(no_institution)::bool OR p.institution_id IS NULL)
-  AND (sqlc.narg(paying_institution)::uuid IS NULL OR COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(paying_institution)::uuid)
-  AND (NOT sqlc.arg(no_paying_institution)::bool OR COALESCE(src.institution_id, sh.institution_id) IS NULL)
+  AND (sqlc.narg(outside_institution)::uuid IS NULL OR p.institution_id IS DISTINCT FROM sqlc.narg(outside_institution)::uuid)
+  AND (sqlc.narg(paying_institution)::uuid IS NULL OR (v.shown AND COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(paying_institution)::uuid))
+  AND (NOT sqlc.arg(no_paying_institution)::bool OR (v.shown AND COALESCE(src.institution_id, sh.institution_id) IS NULL))
   AND (sqlc.narg(workshop)::uuid IS NULL OR p.workshop_id = sqlc.narg(workshop)::uuid)
   AND (NOT sqlc.arg(no_workshop)::bool OR p.workshop_id IS NULL)
   AND (sqlc.narg(game)::uuid IS NULL OR p.game_id = sqlc.narg(game)::uuid)
@@ -161,43 +180,54 @@ WHERE
 GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12;
 
 -- name: V2UsageSessions :many
--- The usage query's sessions and turns, grouped as V2UsageSums groups:
--- each session started counts once per row it falls into, with or without
--- usage. Under the gate of own keys, and under a wish or a grouping by key,
--- share, model or paying organisation, a session counts where it has such
--- usage.
+-- The usage query's sessions and turns, grouped and gated as V2UsageSums
+-- is: each session started counts once per row it falls into, with or
+-- without usage. Under the gates of own keys and of what an organisation's
+-- shares paid, and under a wish or a grouping by key, share, model or paying
+-- organisation, a session counts where it has such usage; one without usage
+-- has '' for those. A key that does not show is masked as in the sums.
 WITH session AS (
   SELECT DISTINCT
     p.session_id, p.turns,
     to_char(p.started_at AT TIME ZONE 'UTC', 'YYYY-MM')::text AS month,
     COALESCE(CASE WHEN sqlc.arg(by_day)::bool THEN to_char(p.started_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') END, '')::text AS day,
-    COALESCE(CASE WHEN sqlc.arg(by_model)::bool THEN u.platform END, '')::text AS platform,
-    COALESCE(CASE WHEN sqlc.arg(by_model)::bool THEN u.model END, '')::text AS model,
+    COALESCE(CASE WHEN sqlc.arg(by_model)::bool AND v.shown THEN u.platform END, '')::text AS platform,
+    COALESCE(CASE WHEN sqlc.arg(by_model)::bool AND v.shown THEN u.model END, '')::text AS model,
     COALESCE(CASE WHEN sqlc.arg(by_model_class)::bool THEN u.model_class END, '')::text AS model_class,
     COALESCE(CASE WHEN sqlc.arg(by_institution)::bool THEN p.institution_id::text END, '')::text AS institution_id,
-    COALESCE(CASE WHEN sqlc.arg(by_paying_institution)::bool THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
+    COALESCE(CASE WHEN sqlc.arg(by_paying_institution)::bool AND v.shown THEN COALESCE(src.institution_id, sh.institution_id)::text END, '')::text AS paying_institution_id,
     COALESCE(CASE WHEN sqlc.arg(by_workshop)::bool THEN p.workshop_id::text END, '')::text AS workshop_id,
     COALESCE(CASE WHEN sqlc.arg(by_game)::bool THEN p.game_id::text END, '')::text AS game_id,
     COALESCE(CASE WHEN sqlc.arg(by_game_share)::bool THEN p.game_share_id::text END, '')::text AS game_share_id,
-    COALESCE(CASE WHEN sqlc.arg(by_api_key)::bool THEN u.api_key_id::text END, '')::text AS api_key_id,
-    COALESCE(CASE WHEN sqlc.arg(by_api_key_share)::bool THEN u.api_key_share_id::text END, '')::text AS api_key_share_id
+    (CASE WHEN NOT sqlc.arg(by_api_key)::bool OR u.id IS NULL THEN '' WHEN v.shown THEN u.api_key_id::text ELSE 'other' END)::text AS api_key_id,
+    (CASE WHEN NOT sqlc.arg(by_api_key_share)::bool OR u.id IS NULL THEN '' WHEN v.shown THEN u.api_key_share_id::text ELSE 'other' END)::text AS api_key_share_id
   FROM play p
   LEFT JOIN usage u            ON u.session_id = p.session_id AND u.purpose = 'play'
   LEFT JOIN api_key k          ON k.id = u.api_key_id
   LEFT JOIN api_key_share sh   ON sh.id = u.api_key_share_id
   LEFT JOIN api_key_share src  ON src.id = sh.source_share_id
+  CROSS JOIN LATERAL (SELECT COALESCE(
+       sqlc.arg(everywhere)::bool
+    OR (sqlc.arg(own_keys)::bool AND k.user_id = sqlc.narg(caller)::uuid)
+    OR (sqlc.arg(paid_by_own)::bool AND COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(own_organisation)::uuid)
+    OR (sqlc.arg(played_in_own)::bool AND p.institution_id = sqlc.narg(own_organisation)::uuid AND (sh.site OR COALESCE(src.site, false))),
+    false)::bool AS shown) v
   WHERE
     -- gate
-    (sqlc.arg(everywhere)::bool OR (sqlc.arg(own_keys)::bool AND k.user_id = sqlc.narg(caller)::uuid))
+    (   sqlc.arg(everywhere)::bool
+     OR (sqlc.arg(own_keys)::bool AND k.user_id = sqlc.narg(caller)::uuid)
+     OR (sqlc.arg(played_in_own)::bool AND p.institution_id = sqlc.narg(own_organisation)::uuid)
+     OR (sqlc.arg(paid_by_own)::bool AND COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(own_organisation)::uuid))
     -- wishes
     AND (sqlc.narg(from_day)::date IS NULL OR (p.started_at AT TIME ZONE 'UTC')::date >= sqlc.narg(from_day)::date)
     AND (sqlc.narg(to_day)::date IS NULL OR (p.started_at AT TIME ZONE 'UTC')::date <= sqlc.narg(to_day)::date)
-    AND (sqlc.narg(api_key)::uuid IS NULL OR u.api_key_id = sqlc.narg(api_key)::uuid)
-    AND (sqlc.narg(api_key_share)::uuid IS NULL OR u.api_key_share_id = sqlc.narg(api_key_share)::uuid)
+    AND (sqlc.narg(api_key)::uuid IS NULL OR (v.shown AND u.api_key_id = sqlc.narg(api_key)::uuid))
+    AND (sqlc.narg(api_key_share)::uuid IS NULL OR (v.shown AND u.api_key_share_id = sqlc.narg(api_key_share)::uuid))
     AND (sqlc.narg(institution)::uuid IS NULL OR p.institution_id = sqlc.narg(institution)::uuid)
     AND (NOT sqlc.arg(no_institution)::bool OR p.institution_id IS NULL)
-    AND (sqlc.narg(paying_institution)::uuid IS NULL OR COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(paying_institution)::uuid)
-    AND (NOT sqlc.arg(no_paying_institution)::bool OR (u.id IS NOT NULL AND COALESCE(src.institution_id, sh.institution_id) IS NULL))
+    AND (sqlc.narg(outside_institution)::uuid IS NULL OR p.institution_id IS DISTINCT FROM sqlc.narg(outside_institution)::uuid)
+    AND (sqlc.narg(paying_institution)::uuid IS NULL OR (v.shown AND COALESCE(src.institution_id, sh.institution_id) = sqlc.narg(paying_institution)::uuid))
+    AND (NOT sqlc.arg(no_paying_institution)::bool OR (u.id IS NOT NULL AND v.shown AND COALESCE(src.institution_id, sh.institution_id) IS NULL))
     AND (sqlc.narg(workshop)::uuid IS NULL OR p.workshop_id = sqlc.narg(workshop)::uuid)
     AND (NOT sqlc.arg(no_workshop)::bool OR p.workshop_id IS NULL)
     AND (sqlc.narg(game)::uuid IS NULL OR p.game_id = sqlc.narg(game)::uuid)
@@ -209,3 +239,31 @@ SELECT month, day, platform, model, model_class, institution_id, paying_institut
   COUNT(*)::bigint AS sessions, COALESCE(SUM(turns), 0)::bigint AS turns
 FROM session
 GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12;
+
+-- name: V2UsageKeys :many
+-- The keys the usage query's rows name, as the caller may know them: the
+-- name to the key's owner (name_own) and to the organisation a share of it
+-- belongs to (name_organisation), whether it is deleted, and whether it is
+-- the site's key. Shares taken back count as they did, as usage does.
+SELECT k.id,
+  COALESCE(CASE WHEN (sqlc.arg(name_own)::bool AND k.user_id = sqlc.narg(caller)::uuid)
+      OR (sqlc.arg(name_organisation)::bool AND EXISTS (
+            SELECT 1 FROM api_key_share s
+            WHERE s.api_key_id = k.id AND s.institution_id = sqlc.narg(own_organisation)::uuid))
+    THEN k.name END, '')::text AS name,
+  (k.deleted_at IS NOT NULL)::bool AS deleted,
+  EXISTS (SELECT 1 FROM api_key_share s WHERE s.api_key_id = k.id AND s.site)::bool AS site
+FROM api_key k
+WHERE k.id = ANY(sqlc.arg(ids)::uuid[]);
+
+-- name: V2UsageLive :many
+-- Which of the organisations, workshops and games the usage query's rows
+-- name still exist: the rest are deleted. play keeps their ids as they were.
+SELECT i.id FROM institution i
+WHERE i.id = ANY(sqlc.arg(organisations)::uuid[]) AND i.deleted_at IS NULL
+UNION ALL
+SELECT w.id FROM workshop w
+WHERE w.id = ANY(sqlc.arg(workshops)::uuid[]) AND w.deleted_at IS NULL
+UNION ALL
+SELECT g.id FROM game g
+WHERE g.id = ANY(sqlc.arg(games)::uuid[]) AND g.deleted_at IS NULL;

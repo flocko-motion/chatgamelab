@@ -538,6 +538,81 @@
     "cancel": "Anuluj",
     "close": "Zamknij",
     "copyGame": "Skopiuj grę",
+    "costs": {
+      "empty": "W tym miesiącu nic tu nie zużyto.",
+      "errors": {
+        "loadFailed": "Nie udało się załadować kosztów."
+      },
+      "levels": {
+        "apiKey": "Według płacącego klucza",
+        "game": "Według gry",
+        "institution": "Według organizacji",
+        "modelClass": "Według rodzaju modelu",
+        "workshop": "Według warsztatu"
+      },
+      "modelClass": {
+        "image": "Obraz",
+        "live": "Rozmowa na żywo",
+        "none": "Nic nie zużyto",
+        "text": "Tekst",
+        "text-and-audio": "Tekst i dźwięk",
+        "unknown": "Nieznany"
+      },
+      "months": {
+        "title": "Ostatnie dwanaście miesięcy"
+      },
+      "note": "Oszacowano według cen z dnia {{date}}. Rzeczywisty rachunek dostawcy AI może się różnić.",
+      "noteUndated": "Szacunek. Rzeczywisty rachunek dostawcy AI może się różnić.",
+      "open": "Pokaż koszty",
+      "period": "Miesiąc",
+      "rows": {
+        "apiKey": {
+          "deleted": "Usunięty klucz",
+          "none": "Nic nie zużyto",
+          "other": "Inny klucz",
+          "site": "Klucz serwera",
+          "siteNamed": "Klucz serwera: {{name}}"
+        },
+        "deletedNamed": "{{name}} (usunięto)",
+        "game": {
+          "deleted": "Usunięta gra",
+          "none": "Edycja (okładki, próbki głosu, sprawdzenia)",
+          "other": "Inna gra"
+        },
+        "institution": {
+          "deleted": "Usunięta organizacja",
+          "none": "Poza organizacjami",
+          "other": "Inna organizacja"
+        },
+        "workshop": {
+          "deleted": "Usunięty warsztat",
+          "none": "Poza warsztatami",
+          "other": "Inny warsztat"
+        }
+      },
+      "scope": {
+        "apiKey": "Klucz API",
+        "apiKeyNamed": "Klucz API: {{name}}",
+        "institution": "Organizacja",
+        "institutionNamed": "Organizacja: {{name}}",
+        "site": "Cała strona",
+        "workshop": "Warsztat",
+        "workshopNamed": "Warsztat: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Za co klucze organizacji zapłaciły poza nią: sponsorowane gry, linki udostępniania oraz edycja, na przykład okładki i próbki głosu.",
+          "title": "Opłacone za innych"
+        },
+        "played": {
+          "description": "Ile kosztowało granie w warsztatach organizacji oraz granie jej kierowników i personelu, niezależnie od tego, który klucz zapłacił.",
+          "title": "Rozegrane w organizacji"
+        }
+      },
+      "sessions": "Sesje: {{count}}",
+      "title": "Koszty",
+      "turns": "Tury: {{count}}"
+    },
     "create": "Utwórz",
     "delete": "Usuń",
     "deleteGame": "Usuń grę",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Panel administratora",
     "allGames": "Gry",
+    "costs": "Koszty",
     "create": "Stwórz własną grę",
     "createGame": "Utwórz grę",
     "dashboard": "Pulpit",

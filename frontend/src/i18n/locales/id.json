@@ -538,6 +538,81 @@
     "cancel": "Batal",
     "close": "Tutup",
     "copyGame": "Salin Gim",
+    "costs": {
+      "empty": "Tidak ada pemakaian di sini pada bulan ini.",
+      "errors": {
+        "loadFailed": "Biaya tidak dapat dimuat."
+      },
+      "levels": {
+        "apiKey": "Per kunci yang membayar",
+        "game": "Per gim",
+        "institution": "Per organisasi",
+        "modelClass": "Per jenis model",
+        "workshop": "Per lokakarya"
+      },
+      "modelClass": {
+        "image": "Gambar",
+        "live": "Percakapan langsung",
+        "none": "Tidak ada pemakaian",
+        "text": "Teks",
+        "text-and-audio": "Teks dan audio",
+        "unknown": "Tidak diketahui"
+      },
+      "months": {
+        "title": "Dua belas bulan terakhir"
+      },
+      "note": "Perkiraan berdasarkan harga per {{date}}. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
+      "noteUndated": "Sebuah perkiraan. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
+      "open": "Tampilkan biaya",
+      "period": "Bulan",
+      "rows": {
+        "apiKey": {
+          "deleted": "Kunci yang dihapus",
+          "none": "Tidak ada pemakaian",
+          "other": "Kunci lain",
+          "site": "Kunci server",
+          "siteNamed": "Kunci server: {{name}}"
+        },
+        "deletedNamed": "{{name}} (dihapus)",
+        "game": {
+          "deleted": "Gim yang dihapus",
+          "none": "Penyuntingan (sampul, sampel suara, pemeriksaan)",
+          "other": "Gim lain"
+        },
+        "institution": {
+          "deleted": "Organisasi yang dihapus",
+          "none": "Di luar organisasi",
+          "other": "Organisasi lain"
+        },
+        "workshop": {
+          "deleted": "Lokakarya yang dihapus",
+          "none": "Di luar lokakarya",
+          "other": "Lokakarya lain"
+        }
+      },
+      "scope": {
+        "apiKey": "Satu kunci API",
+        "apiKeyNamed": "Kunci API: {{name}}",
+        "institution": "Satu organisasi",
+        "institutionNamed": "Organisasi: {{name}}",
+        "site": "Seluruh situs",
+        "workshop": "Satu lokakarya",
+        "workshopNamed": "Lokakarya: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Apa yang dibayar kunci organisasi di luar organisasi: gim yang disponsori, tautan berbagi, dan penyuntingan seperti sampul dan sampel suara.",
+          "title": "Dibayar untuk pihak lain"
+        },
+        "played": {
+          "description": "Biaya bermain di lokakarya organisasi serta oleh kepala organisasi dan para pemimpin lokakaryanya, kunci mana pun yang membayar.",
+          "title": "Dimainkan di organisasi"
+        }
+      },
+      "sessions": "Sesi: {{count}}",
+      "title": "Biaya",
+      "turns": "Giliran: {{count}}"
+    },
     "create": "Buat",
     "delete": "Hapus",
     "deleteGame": "Hapus Gim",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Panel Admin",
     "allGames": "Permainan",
+    "costs": "Biaya",
     "create": "Buat Gim Anda Sendiri",
     "createGame": "Buat Gim",
     "dashboard": "Dasbor",

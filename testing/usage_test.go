@@ -117,10 +117,13 @@ func (s *UsageTestSuite) TestAStartedSessionLeavesAPlayThatStays() {
 
 	MustSucceed(user.DeleteSession(id))
 	s.Empty(Must(user.ListSessions()))
-	s.Equal(played.Rows, Must(user.Usage(byGame)).Rows, "the play and its usage stay when the session is deleted")
+	s.Equal(testutil.Sums(played.Rows), testutil.Sums(Must(user.Usage(byGame)).Rows), "the play and its usage stay when the session is deleted")
 
 	MustSucceed(user.DeleteGame(gameID))
-	s.Equal(played.Rows, Must(user.Usage(byGame)).Rows, "and when its game is deleted")
+	after := Must(user.Usage(byGame)).Rows
+	s.Equal(testutil.Sums(played.Rows), testutil.Sums(after), "and when its game is deleted")
+	s.Require().NotNil(after[0].Game)
+	s.True(after[0].Game.Deleted, "the game is named as deleted")
 }
 
 // A session's usage is kept per share and model, under the day it started,
@@ -350,7 +353,12 @@ func (s *UsageTestSuite) TestADeletedKeysUsageStays() {
 	_, err = staff.CreateSession(testutil.ForGame(gameID))
 	s.Refused(err, testutil.CodeNoKey, "it plays no more")
 
-	s.Equal(before.Rows, Must(head.Usage(everyWay)).Rows, "what it paid stays as it was")
+	after := Must(head.Usage(everyWay)).Rows
+	s.Equal(testutil.Sums(before.Rows), testutil.Sums(after), "what it paid stays as it was")
+	for _, row := range after {
+		s.Require().NotNil(row.ApiKey)
+		s.True(row.ApiKey.Deleted, "the key is named as deleted")
+	}
 }
 
 // When an account is deleted, what its keys paid stays, under keys without
@@ -368,7 +376,7 @@ func (s *UsageTestSuite) TestADeletedAccountsUsageStays() {
 
 	MustSucceed(admin.DeleteUser(user.ID))
 
-	s.Equal(before.Rows, Must(admin.Usage(ofKey)).Rows, "what the account's key paid stays as it was")
+	s.Equal(testutil.Sums(before.Rows), testutil.Sums(Must(admin.Usage(ofKey)).Rows), "what the account's key paid stays as it was")
 	s.Equal(1, s.DatabaseCount("SELECT count(*) FROM api_key WHERE id = '"+key.ApiKeyId.String()+
 		"' AND user_id IS NULL AND name = '' AND key = '' AND deleted_at IS NOT NULL"), "the key leads to no one")
 }
@@ -462,6 +470,217 @@ func (s *UsageTestSuite) TestSumsAndWhoSeesThem() {
 	}
 	s.True(seen[key.ApiKeyId.String()] && seen[otherKey.ApiKeyId.String()], "the admin sees every key's usage")
 	s.Equal(whole.InputTokens, testutil.UsageTotal(Must(admin.Usage(testutil.UsageQuery{ApiKeyID: key.ApiKeyId.String()}))).InputTokens)
+}
+
+// Head and staff see what their organisation costs (#505): what was played
+// in it, whichever key paid, and what its keys paid for play outside it. A
+// key they may not see has neither id nor name for them. Names come with the
+// ids, where the caller may see the entry.
+func (s *UsageTestSuite) TestAnOrganisationSeesWhatItCosts() {
+	admin := s.DevUser()
+	siteKey := Must(admin.AddApiKey("mock-usage-org-site", "Site Key", "mock"))
+	siteKeyID := siteKey.ApiKeyId.String()
+	Must(admin.SetSystemFreeUseApiKey(&siteKeyID))
+	s.T().Cleanup(func() { Must(admin.SetSystemFreeUseApiKey(nil)) })
+	public := Must(admin.UploadGame("alien-first-contact"))
+	publicID := public.Id.String()
+	Must(admin.SetGamePublic(publicID, true))
+
+	orgName := testutil.Unique("Usage Cost Org")
+	org := Must(admin.CreateInstitution(orgName))
+	orgID := org.Id.String()
+	head := s.CreateUser("usage-org-head")
+	Must(head.AcceptInvite(Must(admin.InviteToInstitution(orgID, "head", head.ID)).Id.String()))
+	staff := s.CreateUser("usage-org-staff")
+	Must(staff.AcceptInvite(Must(head.InviteToInstitution(orgID, "staff", staff.ID)).Id.String()))
+	keyless := s.CreateUser("usage-org-keyless")
+	Must(keyless.AcceptInvite(Must(head.InviteToInstitution(orgID, "staff", keyless.ID)).Id.String()))
+
+	// the head's key is shared with the organisation and pays its workshop
+	key := Must(head.AddApiKey("mock-usage-org", "Organisation Key", "mock"))
+	keyID := key.ApiKeyId.String()
+	shared := Must(head.ShareApiKeyWithInstitution(key.Id.String(), orgID))
+	sharedID := shared.Id.String()
+	// a game the organisation's key sponsors, played outside it
+	sponsored := Must(head.UploadGame("alien-first-contact"))
+	sponsoredID := sponsored.Id.String()
+	Must(head.SetGamePublic(sponsoredID, true))
+	Must(head.SetGameSponsor(sponsoredID, sharedID))
+	workshop := Must(head.CreateWorkshop(orgID, "Usage Cost Workshop"))
+	workshopID := workshop.Id.String()
+	Must(head.SetWorkshopApiKey(workshopID, &sharedID))
+	Must(head.SetActiveWorkshop(&workshopID))
+	game := Must(head.UploadGame("alien-first-contact"))
+	gameID := game.Id.String()
+
+	// in the workshop, on the organisation's key
+	guest := Must(s.JoinWorkshop(*Must(head.CreateWorkshopInvite(workshopID)).InviteToken))
+	inWorkshop := Must(guest.CreateSession(testutil.ForGame(gameID)))
+	MustSucceed(guest.Say(inWorkshop, "I wave."))
+	// in the organisation, on a member's own key
+	ownKey := Must(staff.AddApiKey("mock-usage-org-own", "Private Key", "mock"))
+	ownGame := Must(staff.UploadGame("alien-first-contact"))
+	ownGameID := ownGame.Id.String()
+	onOwnKey := Must(staff.CreateSession(testutil.ForGame(ownGameID)))
+	MustSucceed(staff.Say(onOwnKey, "I wave."))
+	// in the organisation, on the site's key
+	onSiteKey := Must(keyless.CreateSession(testutil.ForGame(publicID)))
+	MustSucceed(keyless.Say(onSiteKey, "I wave."))
+	// in the organisation, on another organisation's key that sponsors a game
+	otherOrg := Must(admin.CreateInstitution(testutil.Unique("Usage Other Org")))
+	otherOrgID := otherOrg.Id.String()
+	stranger := s.CreateUser("usage-org-stranger")
+	Must(stranger.AcceptInvite(Must(admin.InviteToInstitution(otherOrgID, "head", stranger.ID)).Id.String()))
+	strangerKey := Must(stranger.AddApiKey("mock-usage-org-sponsor", "Sponsor Key", "mock"))
+	strangerShare := Must(stranger.ShareApiKeyWithInstitution(strangerKey.Id.String(), otherOrgID))
+	foreign := Must(stranger.UploadGame("alien-first-contact"))
+	foreignID := foreign.Id.String()
+	Must(stranger.SetGamePublic(foreignID, true))
+	Must(stranger.SetGameSponsor(foreignID, strangerShare.Id.String()))
+	onSponsor := Must(keyless.CreateSession(testutil.ForGame(foreignID)))
+	MustSucceed(keyless.Say(onSponsor, "I wave."))
+	// outside the organisation, on its key
+	outsider := s.CreateUser("usage-org-outsider")
+	outside := Must(outsider.CreateSession(testutil.ForGame(sponsoredID)))
+	MustSucceed(outsider.Say(outside, "I wave."))
+
+	s.settled(admin, guest, inWorkshop, testutil.UsageQuery{GameID: gameID})
+	s.settled(admin, staff, onOwnKey, testutil.UsageQuery{GameID: ownGameID})
+	s.settled(admin, keyless, onSiteKey, testutil.UsageQuery{GameID: publicID, InstitutionID: orgID})
+	s.settled(admin, keyless, onSponsor, testutil.UsageQuery{GameID: foreignID, InstitutionID: orgID})
+	s.settled(admin, outsider, outside, testutil.UsageQuery{GameID: sponsoredID})
+
+	tokens := func(u testutil.Usage) int { return testutil.UsageTotal(u).InputTokens }
+	playedIn := testutil.UsageQuery{InstitutionID: orgID}
+	paidOutside := testutil.UsageQuery{PayingInstitutionID: orgID, OutsideInstitutionID: orgID}
+	all := tokens(Must(admin.Usage(playedIn)))
+	sponsoredTokens := tokens(Must(admin.Usage(testutil.UsageQuery{GameID: sponsoredID})))
+	s.Positive(sponsoredTokens)
+
+	// head and staff alike, with or without a key of their own
+	for name, member := range map[string]*testutil.UserClient{"the head": head, "staff without a key": keyless} {
+		s.Equal(all, tokens(Must(member.Usage(playedIn))), "%s sees all that was played in the organisation", name)
+		s.Equal(4, testutil.UsageTotal(Must(member.Usage(playedIn))).Sessions, name)
+		s.Equal(sponsoredTokens, tokens(Must(member.Usage(paidOutside))), "%s sees what its keys paid outside", name)
+
+		// who paid: the organisation's key by name, the site's key as such,
+		// a member's own key as a key without id and name
+		var own, site, other int
+		for _, row := range Must(member.Usage(testutil.UsageQuery{InstitutionID: orgID, GroupBy: []string{"apiKey", "apiKeyShare"}})).Rows {
+			s.Require().NotNil(row.ApiKey, name)
+			s.NotEqual(ownKey.ApiKeyId.String(), testutil.Ref(row.ApiKeyId), "%s gets no id of a member's own key", name)
+			s.NotEqual(ownKey.Id.String(), testutil.Ref(row.ApiKeyShareId), "%s gets no id of its share", name)
+			switch testutil.Ref(row.ApiKeyId) {
+			case keyID:
+				own++
+				s.Equal("Organisation Key", testutil.Text(row.ApiKey.Name))
+				s.Equal(sharedID, testutil.Ref(row.ApiKeyShareId))
+				s.False(row.ApiKey.Site)
+			case siteKeyID:
+				site++
+				s.True(row.ApiKey.Site)
+				s.Nil(row.ApiKey.Name, "the site's key has no name for %s", name)
+			case "":
+				other++
+				s.Nil(row.ApiKey.Name)
+				s.Empty(testutil.Ref(row.ApiKeyShareId))
+				s.Positive(row.CostUsd)
+				s.Equal(2, row.Sessions, "a member's own key and the sponsor's, as one")
+			}
+		}
+		s.Equal([]int{1, 1, 1}, []int{own, site, other}, "%s: one row per key", name)
+
+		// asking for the hidden key or its share by id finds nothing
+		s.Empty(Must(member.Usage(testutil.UsageQuery{ApiKeyID: ownKey.ApiKeyId.String()})).Rows, name)
+		s.Empty(Must(member.Usage(testutil.UsageQuery{ApiKeyShareID: ownKey.Id.String()})).Rows, name)
+
+		// nor does anything else tell the hidden keys apart: whose share paid,
+		// the platform and the model; the class of model still counts
+		hidden := 0
+		for _, row := range Must(member.Usage(testutil.UsageQuery{InstitutionID: orgID,
+			GroupBy: []string{"apiKey", "payingInstitution", "model", "modelClass"}})).Rows {
+			if testutil.Ref(row.ApiKeyId) != "" {
+				continue
+			}
+			hidden++
+			s.Empty(testutil.Ref(row.PayingInstitutionId), "%s learns no paying organisation of a hidden key", name)
+			s.Empty(testutil.Text(row.Platform), "%s learns no platform of a hidden key", name)
+			s.Empty(testutil.Text(row.Model), "%s learns no model of a hidden key", name)
+			s.NotEmpty(testutil.Text(row.ModelClass), name)
+		}
+		s.Positive(hidden, name)
+		s.Empty(Must(member.Usage(testutil.UsageQuery{PayingInstitutionID: otherOrgID})).Rows,
+			"%s finds nothing by the sponsor's organisation", name)
+
+		// a workshop of theirs, by game, with the names
+		rows := Must(member.Usage(testutil.UsageQuery{WorkshopID: workshopID, GroupBy: []string{"institution", "workshop", "game"}})).Rows
+		s.Require().Len(rows, 1, name)
+		s.Equal(gameID, testutil.Ref(rows[0].GameId))
+		s.Equal(1, rows[0].Sessions)
+		s.Require().NotNil(rows[0].Institution)
+		s.Equal(orgName, testutil.Text(rows[0].Institution.Name))
+		s.Require().NotNil(rows[0].Workshop)
+		s.Equal("Usage Cost Workshop", testutil.Text(rows[0].Workshop.Name))
+		s.False(rows[0].Workshop.Deleted)
+		s.Require().NotNil(rows[0].Game)
+		s.Equal(game.Name, testutil.Text(rows[0].Game.Name))
+
+		s.True(Must(member.GetInstitution(orgID)).MayReadUsage, name)
+		s.True(Must(member.GetWorkshop(workshopID)).MayReadUsage, name)
+	}
+
+	// the member who paid sees their own key
+	theirs := Must(staff.Usage(testutil.UsageQuery{ApiKeyID: ownKey.ApiKeyId.String(), GroupBy: []string{"apiKey"}}))
+	s.Require().Len(theirs.Rows, 1)
+	s.Equal("Private Key", testutil.Text(theirs.Rows[0].ApiKey.Name))
+
+	// the admin sees every key, and names their own
+	for _, row := range Must(admin.Usage(testutil.UsageQuery{InstitutionID: orgID, GroupBy: []string{"apiKey"}})).Rows {
+		s.Require().NotNil(row.ApiKey)
+		s.NotEmpty(testutil.Ref(row.ApiKeyId))
+		if testutil.Ref(row.ApiKeyId) == siteKeyID {
+			s.Equal("Site Key", testutil.Text(row.ApiKey.Name))
+			s.True(row.ApiKey.Site)
+		} else {
+			s.Nil(row.ApiKey.Name, "another's key has no name for the admin")
+		}
+	}
+
+	// nobody else: one without key and organisation, the head of another
+	// organisation without a key, a guest of the workshop
+	thirdOrg := Must(admin.CreateInstitution(testutil.Unique("Usage Third Org")))
+	thirdHead := s.CreateUser("usage-org-third-head")
+	Must(thirdHead.AcceptInvite(Must(admin.InviteToInstitution(thirdOrg.Id.String(), "head", thirdHead.ID)).Id.String()))
+	for name, caller := range map[string]*testutil.UserClient{"an outsider": outsider, "another organisation's head": thirdHead, "a guest": guest} {
+		for scope, q := range map[string]testutil.UsageQuery{
+			"everything": {}, "the organisation": playedIn, "what it paid": {PayingInstitutionID: orgID},
+			"what it paid outside": paidOutside, "the workshop": {WorkshopID: workshopID}, "its key": {ApiKeyID: keyID},
+		} {
+			s.Empty(Must(caller.Usage(q)).Rows, "%s asks for %s", name, scope)
+		}
+	}
+	s.False(Must(guest.GetWorkshop(workshopID)).MayReadUsage)
+
+	// a deleted game and a deleted workshop are named as deleted
+	MustSucceed(head.DeleteGame(gameID))
+	Must(head.SetActiveWorkshop(nil))
+	MustSucceed(head.DeleteWorkshop(workshopID))
+	rows := Must(head.Usage(testutil.UsageQuery{WorkshopID: workshopID, GroupBy: []string{"workshop", "game"}})).Rows
+	s.Require().Len(rows, 1)
+	s.Require().NotNil(rows[0].Workshop)
+	s.True(rows[0].Workshop.Deleted)
+	s.Nil(rows[0].Workshop.Name)
+	s.Require().NotNil(rows[0].Game)
+	s.True(rows[0].Game.Deleted)
+}
+
+// outsideInstitutionId takes an id only.
+func (s *UsageTestSuite) TestOutsideAnOrganisationTakesAnId() {
+	alice := s.CreateUser("usage-outside")
+	for _, value := range []string{"none", "mine"} {
+		_, err := alice.Usage(testutil.UsageQuery{OutsideInstitutionID: value})
+		s.BadRequest(err, value)
+	}
 }
 
 // A caller who is not signed in is refused.

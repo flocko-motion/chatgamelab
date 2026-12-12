@@ -94,6 +94,7 @@ func workshopCardOf(ctx context.Context, r db.V2WorkshopsRow) (*WorkshopCard, er
 		mayEditSettings:       r.MayEditSettings,
 		mayDelete:             r.MayDelete,
 		mayManageParticipants: r.MayManageParticipants,
+		mayReadUsage:          mayReadUsageOf(ctx, r.InstitutionID),
 	}
 	if w.mayListParticipants {
 		rows, err := store.Queries().V2GetWorkshopParticipants(ctx, uuid.NullUUID{UUID: r.ID, Valid: true})
@@ -157,6 +158,7 @@ type WorkshopCard struct {
 	mayEditSettings       bool
 	mayDelete             bool
 	mayManageParticipants bool
+	mayReadUsage          bool
 }
 
 func (w *WorkshopCard) ID() uuid.UUID             { return w.row.id }
@@ -191,6 +193,10 @@ func (w *WorkshopCard) MayDelete() bool { return w.mayDelete }
 // MayManageParticipants says whether the caller may take people out of it:
 // {Manage, WorkshopParticipants}.
 func (w *WorkshopCard) MayManageParticipants() bool { return w.mayManageParticipants }
+
+// MayReadUsage says whether the caller sees what the workshop costs:
+// {Read, Usage}, of their own organisation's workshops or everywhere.
+func (w *WorkshopCard) MayReadUsage() bool { return w.mayReadUsage }
 
 // Participants are who is in it, for a caller who may list them:
 // {List, WorkshopParticipants}; nil otherwise, which HasParticipants tells

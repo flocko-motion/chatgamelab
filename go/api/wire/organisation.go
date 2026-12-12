@@ -95,6 +95,9 @@ type OrganisationView struct {
 	// Whether the caller may create its workshops, and list the keys given to it.
 	MayCreateWorkshop bool `json:"mayCreateWorkshop"`
 	MayListApiKeys    bool `json:"mayListApiKeys"`
+	// MayReadUsage: the caller sees what the organisation's play and keys
+	// cost (the usage query).
+	MayReadUsage bool `json:"mayReadUsage"`
 
 	// HasSettings: the caller sees how the organisation runs.
 	HasSettings          bool       `json:"hasSettings"`
@@ -175,6 +178,7 @@ func organisationView(org *core.OrganisationCard) OrganisationView {
 		MayInviteHead:     org.MayInviteHead(),
 		MayCreateWorkshop: org.MayCreateWorkshop(),
 		MayListApiKeys:    org.MayListKeys(),
+		MayReadUsage:      org.MayReadUsage(),
 	}
 	if s, err := org.AsOrganisationSettings(); err == nil {
 		v.HasSettings = true

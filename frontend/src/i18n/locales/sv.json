@@ -538,6 +538,81 @@
     "cancel": "Avbryt",
     "close": "Stäng",
     "copyGame": "Kopiera spel",
+    "costs": {
+      "empty": "Inget har förbrukats här den här månaden.",
+      "errors": {
+        "loadFailed": "Kostnaderna kunde inte läsas in."
+      },
+      "levels": {
+        "apiKey": "Per betalande nyckel",
+        "game": "Per spel",
+        "institution": "Per organisation",
+        "modelClass": "Per modelltyp",
+        "workshop": "Per workshop"
+      },
+      "modelClass": {
+        "image": "Bild",
+        "live": "Livesamtal",
+        "none": "Inget förbrukat",
+        "text": "Text",
+        "text-and-audio": "Text och ljud",
+        "unknown": "Okänd"
+      },
+      "months": {
+        "title": "De senaste tolv månaderna"
+      },
+      "note": "Uppskattat efter priserna per {{date}}. AI-leverantörens faktiska faktura kan avvika.",
+      "noteUndated": "En uppskattning. AI-leverantörens faktiska faktura kan avvika.",
+      "open": "Visa kostnader",
+      "period": "Månad",
+      "rows": {
+        "apiKey": {
+          "deleted": "Borttagen nyckel",
+          "none": "Inget förbrukat",
+          "other": "Annan nyckel",
+          "site": "Servernyckel",
+          "siteNamed": "Servernyckel: {{name}}"
+        },
+        "deletedNamed": "{{name}} (borttagen)",
+        "game": {
+          "deleted": "Borttaget spel",
+          "none": "Redigering (omslag, röstprov, kontroller)",
+          "other": "Annat spel"
+        },
+        "institution": {
+          "deleted": "Borttagen organisation",
+          "none": "Utanför organisationer",
+          "other": "Annan organisation"
+        },
+        "workshop": {
+          "deleted": "Borttagen workshop",
+          "none": "Utanför workshoppar",
+          "other": "Annan workshop"
+        }
+      },
+      "scope": {
+        "apiKey": "En API-nyckel",
+        "apiKeyNamed": "API-nyckel: {{name}}",
+        "institution": "En organisation",
+        "institutionNamed": "Organisation: {{name}}",
+        "site": "Hela webbplatsen",
+        "workshop": "En workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Vad organisationens nycklar har betalat utanför den: sponsrade spel, delningslänkar och redigering, till exempel omslag och röstprov.",
+          "title": "Betalat för andra"
+        },
+        "played": {
+          "description": "Vad spelandet i organisationens workshoppar och av dess ansvariga och personal har kostat, oavsett vilken nyckel som betalade.",
+          "title": "Spelat i organisationen"
+        }
+      },
+      "sessions": "Sessioner: {{count}}",
+      "title": "Kostnader",
+      "turns": "Spelomgångar: {{count}}"
+    },
     "create": "Skapa",
     "delete": "Ta bort",
     "deleteGame": "Ta bort spel",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spel",
+    "costs": "Kostnader",
     "create": "Skapa ditt eget spel",
     "createGame": "Skapa spel",
     "dashboard": "Instrumentpanel",

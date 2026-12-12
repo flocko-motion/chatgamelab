@@ -872,7 +872,7 @@
         },
         "pages": {
           "card": {
-            "label": "Title & description",
+            "label": "Title \u0026 description",
             "intro": "What players see in the gallery: the title and a short description."
           },
           "story": {
@@ -1864,6 +1864,81 @@
       "consentWanted": "Your organisation's access to {{siteName}} is suspended until one of its heads agrees to the current declaration of consent. Your data is kept.",
       "contact": "If you have questions, please contact",
       "logout": "Log out"
+    },
+    "costs": {
+      "title": "Costs",
+      "open": "Show costs",
+      "period": "Month",
+      "empty": "Nothing was used here in this month.",
+      "sessions": "Sessions: {{count}}",
+      "turns": "Turns: {{count}}",
+      "note": "Estimated from prices as of {{date}}. The AI provider's actual bill may differ.",
+      "noteUndated": "An estimate. The AI provider's actual bill may differ.",
+      "errors": {
+        "loadFailed": "The costs could not be loaded."
+      },
+      "scope": {
+        "site": "The whole site",
+        "apiKey": "An API key",
+        "apiKeyNamed": "API key: {{name}}",
+        "institution": "An organisation",
+        "institutionNamed": "Organisation: {{name}}",
+        "workshop": "A workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "played": {
+          "title": "Played in the organisation",
+          "description": "What play in the organisation's workshops and by its head and staff cost, whichever key paid."
+        },
+        "paidForOthers": {
+          "title": "Paid for others",
+          "description": "What the organisation's keys paid outside it: sponsored games, share links, and editing such as covers and voice samples."
+        }
+      },
+      "months": {
+        "title": "The last twelve months"
+      },
+      "levels": {
+        "institution": "By organisation",
+        "workshop": "By workshop",
+        "game": "By game",
+        "apiKey": "By paying key",
+        "modelClass": "By kind of model"
+      },
+      "modelClass": {
+        "text": "Text",
+        "image": "Image",
+        "text-and-audio": "Text and audio",
+        "live": "Live conversation",
+        "unknown": "Unknown",
+        "none": "Nothing used"
+      },
+      "rows": {
+        "deletedNamed": "{{name}} (deleted)",
+        "institution": {
+          "none": "Outside organisations",
+          "other": "Another organisation",
+          "deleted": "Deleted organisation"
+        },
+        "workshop": {
+          "none": "Outside workshops",
+          "other": "Another workshop",
+          "deleted": "Deleted workshop"
+        },
+        "game": {
+          "none": "Editing (covers, voice samples, checks)",
+          "other": "Another game",
+          "deleted": "Deleted game"
+        },
+        "apiKey": {
+          "none": "Nothing used",
+          "other": "Another key",
+          "deleted": "Deleted key",
+          "site": "Server key",
+          "siteNamed": "Server key: {{name}}"
+        }
+      }
     }
   },
   "dashboard": {
@@ -2040,7 +2115,8 @@
     "serverSettings": "Server Settings",
     "workshopSettings": "Workshop Settings",
     "me": "Me",
-    "mainMenu": "Main menu"
+    "mainMenu": "Main menu",
+    "costs": "Costs"
   },
   "playbackEngine": {
     "over": {

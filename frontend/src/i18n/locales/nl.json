@@ -538,6 +538,81 @@
     "cancel": "Annuleren",
     "close": "Sluiten",
     "copyGame": "Game kopiëren",
+    "costs": {
+      "empty": "In deze maand is hier niets verbruikt.",
+      "errors": {
+        "loadFailed": "De kosten konden niet worden geladen."
+      },
+      "levels": {
+        "apiKey": "Per betalende sleutel",
+        "game": "Per spel",
+        "institution": "Per organisatie",
+        "modelClass": "Per soort model",
+        "workshop": "Per workshop"
+      },
+      "modelClass": {
+        "image": "Afbeelding",
+        "live": "Livegesprek",
+        "none": "Niets verbruikt",
+        "text": "Tekst",
+        "text-and-audio": "Tekst en audio",
+        "unknown": "Onbekend"
+      },
+      "months": {
+        "title": "De laatste twaalf maanden"
+      },
+      "note": "Geschat op basis van de prijzen van {{date}}. De werkelijke factuur van de AI-aanbieder kan afwijken.",
+      "noteUndated": "Een schatting. De werkelijke factuur van de AI-aanbieder kan afwijken.",
+      "open": "Kosten tonen",
+      "period": "Maand",
+      "rows": {
+        "apiKey": {
+          "deleted": "Verwijderde sleutel",
+          "none": "Niets verbruikt",
+          "other": "Andere sleutel",
+          "site": "Serversleutel",
+          "siteNamed": "Serversleutel: {{name}}"
+        },
+        "deletedNamed": "{{name}} (verwijderd)",
+        "game": {
+          "deleted": "Verwijderd spel",
+          "none": "Bewerken (omslagen, stemvoorbeelden, controles)",
+          "other": "Ander spel"
+        },
+        "institution": {
+          "deleted": "Verwijderde organisatie",
+          "none": "Buiten organisaties",
+          "other": "Andere organisatie"
+        },
+        "workshop": {
+          "deleted": "Verwijderde workshop",
+          "none": "Buiten workshops",
+          "other": "Andere workshop"
+        }
+      },
+      "scope": {
+        "apiKey": "Een API-sleutel",
+        "apiKeyNamed": "API-sleutel: {{name}}",
+        "institution": "Een organisatie",
+        "institutionNamed": "Organisatie: {{name}}",
+        "site": "De hele site",
+        "workshop": "Een workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "paidForOthers": {
+          "description": "Wat de sleutels van de organisatie daarbuiten hebben betaald: gesponsorde spellen, deellinks en het bewerken, zoals omslagen en stemvoorbeelden.",
+          "title": "Betaald voor anderen"
+        },
+        "played": {
+          "description": "Wat het spelen in de workshops van de organisatie en door haar hoofd en staf heeft gekost, ongeacht welke sleutel heeft betaald.",
+          "title": "Gespeeld in de organisatie"
+        }
+      },
+      "sessions": "Sessies: {{count}}",
+      "title": "Kosten",
+      "turns": "Beurten: {{count}}"
+    },
     "create": "Aanmaken",
     "delete": "Verwijderen",
     "deleteGame": "Game verwijderen",
@@ -2042,6 +2117,7 @@
   "navigation": {
     "adminPanel": "Beheerpaneel",
     "allGames": "Spellen",
+    "costs": "Kosten",
     "create": "Maak je eigen game",
     "createGame": "Game aanmaken",
     "dashboard": "Dashboard",

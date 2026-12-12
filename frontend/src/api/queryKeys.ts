@@ -21,6 +21,9 @@ export const queryKeys = {
     ["apiKeyGameShares", shareId] as const,
   apiKeyStatus: (gameId: string) => ["apiKeyStatus", gameId] as const,
 
+  // Usage: what play and editing cost
+  usage: (query: Record<string, unknown>) => ["usage", query] as const,
+
   // Platforms
   platforms: ["platforms"] as const,
   genres: ["genres"] as const,

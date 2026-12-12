@@ -45,7 +45,9 @@ import (
 // was played without a link, gameId=none the usage of no game. Edit usage has
 // none of these but the paying organisation, so with none it is summed too
 // unless purpose=play leaves it out. A key and a share are on all usage and
-// take an id only.
+// take an id only. outsideInstitutionId names an organisation and asks for
+// what was played outside it: in another organisation or in none, edit usage
+// included.
 //
 // groupBy names the groupings, repeated to combine them; the rows come
 // ordered by their values, in the order the groupings are named. Without
@@ -54,9 +56,19 @@ import (
 // the query does not know, a day that is none, a to before its from, and an
 // id that is none are refused with 400.
 //
-// A key's owner gets the usage of their own keys, an admin all usage. Usage
-// the caller may not see is left out of the sums; a caller who may see none
-// gets no rows.
+// A key's owner gets the usage of their own keys, an admin all usage. Head
+// and staff get the usage of their organisation: what was played in it,
+// whichever key paid, and what the keys shared with it paid, wherever it was
+// played. Usage the caller may not see is left out of the sums; a caller who
+// may see none gets no rows.
+//
+// Beside the id of an organisation, a workshop, a game and a key a row is
+// grouped by, the row names it: its name where the caller may see the entry,
+// and whether it is deleted. A key is named to its owner and to the
+// organisation it is shared with; the site's key is marked as such. Usage
+// played in the caller's organisation and paid by a key they may not see
+// (a member's own key, a sponsor's) is summed in a row that has neither the
+// key's id nor the share's, and a key named without a name.
 type GetUsageEndpoint struct{}
 
 func (GetUsageEndpoint) Method() string             { return "GET" }
@@ -132,8 +144,11 @@ type UsageReq struct {
 	// the ids after them take none, for the usage without such a value.
 	InstitutionID       *string `query:"institutionId"`
 	PayingInstitutionID *string `query:"payingInstitutionId"`
-	WorkshopID          *string `query:"workshopId"`
-	GameID              *string `query:"gameId"`
+	// OutsideInstitutionID is an organisation the usage was played
+	// outside of: in another or in none. It takes an id only.
+	OutsideInstitutionID *string `query:"outsideInstitutionId"`
+	WorkshopID           *string `query:"workshopId"`
+	GameID               *string `query:"gameId"`
 	// GameShareID is the share or embed link the session was played through.
 	GameShareID *string       `query:"gameShareId"`
 	Purpose     *UsagePurpose `query:"purpose"`
@@ -164,6 +179,9 @@ func (r UsageReq) query() (core.UsageQuery, error) {
 		return q, err
 	}
 	if q.Share, err = optionalID(r.ApiKeyShareID, "apiKeyShareId is no id"); err != nil {
+		return q, err
+	}
+	if q.OutsideOrganisation, err = optionalID(r.OutsideInstitutionID, "outsideInstitutionId is no id"); err != nil {
 		return q, err
 	}
 	for _, ref := range []struct {
@@ -246,13 +264,49 @@ func usageSum(s core.UsageSum) UsageSum {
 		class := engine.ModelClass(s.ModelClass)
 		row.ModelClass = &class
 	}
+	row.Institution, row.PayingInstitution = usageLabel(s.OrganisationLabel), usageLabel(s.PayingOrganisationLabel)
+	row.Workshop, row.Game = usageLabel(s.WorkshopLabel), usageLabel(s.GameLabel)
+	if k := s.KeyLabel; k != nil {
+		row.ApiKey = &UsageKeyLabel{Name: text(k.Name), Deleted: k.Deleted, Site: k.Site}
+	}
 	return row
+}
+
+// usageLabel is the core's name of a row's id as the API answers it.
+func usageLabel(l *core.UsageLabel) *UsageLabel {
+	if l == nil {
+		return nil
+	}
+	label := &UsageLabel{Deleted: l.Deleted}
+	if l.Name != "" {
+		label.Name = &l.Name
+	}
+	return label
 }
 
 // UsageResp is the usage query's answer: one row per combination of the
 // groupings' values that has usage or a session.
 type UsageResp struct {
 	Rows []UsageSum `json:"rows"`
+}
+
+// UsageLabel names what an id of a usage row stands for.
+type UsageLabel struct {
+	// Name is the entry's name; absent where the caller may not see the
+	// entry, and for a deleted one.
+	Name *string `json:"name,omitempty"`
+	// Deleted: the entry is deleted.
+	Deleted bool `json:"deleted"`
+}
+
+// UsageKeyLabel names the key of a usage row.
+type UsageKeyLabel struct {
+	// Name is the key's name; absent where the caller may not see the key.
+	Name *string `json:"name,omitempty"`
+	// Deleted: the key is deleted.
+	Deleted bool `json:"deleted"`
+	// Site: the key pays the site's free use.
+	Site bool `json:"site"`
 }
 
 // UsageSum is one row of the usage query: the values of the groupings asked
@@ -279,6 +333,17 @@ type UsageSum struct {
 	GameShareID   *uuid.UUID `json:"gameShareId,omitempty"`
 	ApiKeyID      *uuid.UUID `json:"apiKeyId,omitempty"`
 	ApiKeyShareID *uuid.UUID `json:"apiKeyShareId,omitempty"`
+
+	// What the ids stand for, each beside the id the row is grouped by:
+	// Institution names institutionId, PayingInstitution
+	// payingInstitutionId, Workshop workshopId, Game gameId, ApiKey apiKeyId.
+	// ApiKey is set on every row of usage grouped by apiKey: without
+	// apiKeyId it is a key the caller may not see.
+	Institution       *UsageLabel    `json:"institution,omitempty"`
+	PayingInstitution *UsageLabel    `json:"payingInstitution,omitempty"`
+	Workshop          *UsageLabel    `json:"workshop,omitempty"`
+	Game              *UsageLabel    `json:"game,omitempty"`
+	ApiKey            *UsageKeyLabel `json:"apiKey,omitempty"`
 
 	// CostUsd is the estimated cost in US dollars, from the prices in the
 	// engine's model table.

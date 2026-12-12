@@ -29,7 +29,16 @@ import (
 //
 // A key's owner sees what their keys paid: {Read, Usage, PaidByOwnKey}, also
 // for a key they deleted. The admin sees all usage: {Read, Usage,
-// Everywhere}. What a caller may not see is left out of every sum.
+// Everywhere}. Head and staff see what their organisation costs: what was
+// played in it, whichever key paid ({Read, Usage, OfOwnOrganisation}), and
+// what the keys shared with it paid, wherever it was played ({Read, Usage,
+// PaidByOwnOrganisation}). What a caller may not see is left out of every
+// sum.
+//
+// Usage played in the caller's organisation may be paid by a key that is
+// none of theirs to know: a member's own, a sponsor's. Its sums count, its
+// key and share stay unnamed: such rows have no key and no share, and no
+// wish finds them by either.
 
 // Usage purposes.
 const (
@@ -68,10 +77,13 @@ type UsageQuery struct {
 	Key, Share         *uuid.UUID // the paying key, the share that paid
 	Organisation       UsageRef   // where the session was played
 	PayingOrganisation UsageRef   // whose share paid
-	Workshop           UsageRef
-	Game               UsageRef
-	Link               UsageRef // the share or embed link played through
-	GroupBy            []UsageGroup
+	// OutsideOrganisation: played outside this organisation, in another or
+	// in none; usage of edit is played in none.
+	OutsideOrganisation *uuid.UUID
+	Workshop            UsageRef
+	Game                UsageRef
+	Link                UsageRef // the share or embed link played through
+	GroupBy             []UsageGroup
 }
 
 // UsageSum is one row of the usage query: the values of the groupings asked
@@ -87,6 +99,15 @@ type UsageSum struct {
 	Link               *uuid.UUID
 	Key, Share         *uuid.UUID
 
+	// What the ids stand for, each set with the grouping of its id. KeyLabel
+	// is set on every row of usage grouped by key: without Key, it is a key
+	// the caller may not know.
+	OrganisationLabel       *UsageLabel
+	PayingOrganisationLabel *UsageLabel
+	WorkshopLabel           *UsageLabel
+	GameLabel               *UsageLabel
+	KeyLabel                *UsageKeyLabel
+
 	CostUSD   float64 // estimated; a lower bound unless Priced
 	CostEUR   float64 // CostUSD in euros, each month's usage at that month's exchange rate
 	RateRead  string  // the oldest day an exchange rate in the sum is of, YYYY-MM-DD; empty: nothing was converted
@@ -101,19 +122,43 @@ type UsageSum struct {
 	Sessions, Turns int64
 }
 
+// UsageLabel names what an id of a usage row stands for: its name where the
+// caller may read the entry (empty otherwise, and for a deleted one), and
+// whether it is deleted.
+type UsageLabel struct {
+	Name    string
+	Deleted bool
+}
+
+// UsageKeyLabel names the key of a usage row: its name to its owner and to
+// the organisation it is shared with, whether it is deleted, and whether it
+// is the site's key.
+type UsageKeyLabel struct {
+	Name    string
+	Deleted bool
+	Site    bool
+}
+
+// usageOtherKey stands, in the queries' answers, for a key or share the
+// caller may not know; its platform, model and paying organisation are
+// left out too.
+const usageOtherKey = "other"
+
 // Usage sums the usage the caller may see, as q narrows and groups it. The
 // rows come ordered by their groupings' values, in the order q names them;
 // without a grouping there is one row, and none where there is neither usage
 // nor a session.
 func Usage(ctx context.Context, q UsageQuery) ([]UsageSum, error) {
-	everywhere, ownKeys := usageGates(ctx)
-	if !everywhere && !ownKeys {
+	gate := usageGates(ctx)
+	if gate.none() {
 		return []UsageSum{}, nil
 	}
 	by := func(g UsageGroup) bool { return slices.Contains(q.GroupBy, g) }
 	p := db.V2UsageSumsParams{
-		Everywhere: everywhere, OwnKeys: ownKeys, Caller: account(ctx),
-		FromDay: nullDay(q.From), ToDay: nullDay(q.To), Purpose: q.Purpose,
+		Everywhere: gate.everywhere, OwnKeys: gate.ownKeys, Caller: gate.caller,
+		PlayedInOwn: gate.playedInOwn, PaidByOwn: gate.paidByOwn, OwnOrganisation: gate.ownOrganisation,
+		OutsideInstitution: nullUUID(q.OutsideOrganisation),
+		FromDay:            nullDay(q.From), ToDay: nullDay(q.To), Purpose: q.Purpose,
 		ApiKey: nullUUID(q.Key), ApiKeyShare: nullUUID(q.Share),
 		Institution: nullUUID(q.Organisation.ID), NoInstitution: q.Organisation.None,
 		PayingInstitution: nullUUID(q.PayingOrganisation.ID), NoPayingInstitution: q.PayingOrganisation.None,
@@ -170,7 +215,9 @@ func Usage(ctx context.Context, q UsageQuery) ([]UsageSum, error) {
 	if q.Purpose != UsageEdit && !q.Game.None {
 		sessions, err := store.Queries().V2UsageSessions(ctx, db.V2UsageSessionsParams{
 			Everywhere: p.Everywhere, OwnKeys: p.OwnKeys, Caller: p.Caller,
-			FromDay: p.FromDay, ToDay: p.ToDay, ApiKey: p.ApiKey, ApiKeyShare: p.ApiKeyShare,
+			PlayedInOwn: p.PlayedInOwn, PaidByOwn: p.PaidByOwn, OwnOrganisation: p.OwnOrganisation,
+			OutsideInstitution: p.OutsideInstitution,
+			FromDay:            p.FromDay, ToDay: p.ToDay, ApiKey: p.ApiKey, ApiKeyShare: p.ApiKeyShare,
 			Institution: p.Institution, NoInstitution: p.NoInstitution,
 			PayingInstitution: p.PayingInstitution, NoPayingInstitution: p.NoPayingInstitution,
 			Workshop: p.Workshop, NoWorkshop: p.NoWorkshop, Game: p.Game,
@@ -198,9 +245,126 @@ func Usage(ctx context.Context, q UsageQuery) ([]UsageSum, error) {
 	}
 	sort.Slice(keys, func(i, j int) bool { return keys[i].less(keys[j], q.GroupBy) })
 	for _, k := range keys {
-		out = append(out, *rows[k])
+		r := rows[k]
+		if by(UsageByKey) && k.key == usageOtherKey {
+			r.KeyLabel = &UsageKeyLabel{}
+		}
+		out = append(out, *r)
+	}
+	if err := labelUsage(ctx, out, by); err != nil {
+		return nil, err
 	}
 	return out, nil
+}
+
+// labelUsage names what the rows' ids stand for, for the groupings asked
+// for. An organisation, a workshop and a game are named to whoever may read
+// their card, by the gates that open it ({Read, OrganisationCard}, {Read,
+// WorkshopCard}, {Read, GameCard}); a key to its owner ({List, ApiKey, Own})
+// and to the organisation it is shared with ({List, ApiKeyShare,
+// SharedWithOwnOrganisation}).
+func labelUsage(ctx context.Context, rows []UsageSum, by func(UsageGroup) bool) error {
+	var organisations, workshops, games, keys []uuid.UUID
+	collect := func(into *[]uuid.UUID, id *uuid.UUID) {
+		if id != nil && !slices.Contains(*into, *id) {
+			*into = append(*into, *id)
+		}
+	}
+	for _, r := range rows {
+		collect(&organisations, r.Organisation)
+		collect(&organisations, r.PayingOrganisation)
+		collect(&workshops, r.Workshop)
+		collect(&games, r.Game)
+		if by(UsageByKey) {
+			collect(&keys, r.Key)
+		}
+	}
+	if len(organisations)+len(workshops)+len(games)+len(keys) == 0 {
+		return nil
+	}
+
+	live, err := store.Queries().V2UsageLive(ctx, db.V2UsageLiveParams{
+		Organisations: organisations, Workshops: workshops, Games: games,
+	})
+	if err != nil {
+		return err
+	}
+	labels := map[uuid.UUID]*UsageLabel{}
+	for _, ids := range [][]uuid.UUID{organisations, workshops, games} {
+		for _, id := range ids {
+			labels[id] = &UsageLabel{Deleted: true}
+		}
+	}
+	for _, id := range live {
+		labels[id].Deleted = false
+	}
+	// Each kind is named by the read its card opens with: a name where the
+	// caller may read the card, none otherwise.
+	for _, kind := range []struct {
+		ids  []uuid.UUID
+		name func(uuid.UUID) (string, error)
+	}{
+		{organisations, func(id uuid.UUID) (string, error) {
+			found, err := store.Queries().V2Organisations(ctx, readOrganisationGates(ctx, id))
+			if err != nil || len(found) == 0 {
+				return "", err
+			}
+			return found[0].Name, nil
+		}},
+		{workshops, func(id uuid.UUID) (string, error) {
+			found, err := store.Queries().V2Workshops(ctx, readWorkshopGates(ctx, id))
+			if err != nil || len(found) == 0 {
+				return "", err
+			}
+			return found[0].Name, nil
+		}},
+		{games, func(id uuid.UUID) (string, error) {
+			found, err := store.Queries().V2GameCards(ctx, readGameCardGates(ctx, id))
+			if err != nil || len(found) == 0 {
+				return "", err
+			}
+			return found[0].Name, nil
+		}},
+	} {
+		for _, id := range kind.ids {
+			if labels[id].Deleted {
+				continue
+			}
+			if labels[id].Name, err = kind.name(id); err != nil {
+				return err
+			}
+		}
+	}
+
+	keyLabels := map[uuid.UUID]*UsageKeyLabel{}
+	if len(keys) > 0 {
+		named, err := store.Queries().V2UsageKeys(ctx, db.V2UsageKeysParams{
+			Ids: keys, Caller: account(ctx), OwnOrganisation: ownOrganisation(ctx),
+			NameOwn: keyGates(ctx).Own, NameOrganisation: keyShareGates(ctx).CardOrganisation,
+		})
+		if err != nil {
+			return err
+		}
+		for _, k := range named {
+			keyLabels[k.ID] = &UsageKeyLabel{Name: k.Name, Deleted: k.Deleted, Site: k.Site}
+		}
+	}
+
+	label := func(id *uuid.UUID) *UsageLabel {
+		if id == nil {
+			return nil
+		}
+		return labels[*id]
+	}
+	for i := range rows {
+		r := &rows[i]
+		r.OrganisationLabel, r.PayingOrganisationLabel = label(r.Organisation), label(r.PayingOrganisation)
+		r.WorkshopLabel, r.GameLabel = label(r.Workshop), label(r.Game)
+		if r.Key != nil {
+			r.KeyLabel = keyLabels[*r.Key]
+		}
+	}
+	return nil
 }
 
 // usageKey is the values of a row's groupings, as the queries answer them:

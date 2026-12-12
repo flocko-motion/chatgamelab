@@ -34,6 +34,9 @@ type WorkshopView struct {
 	MayEditSettings       bool `json:"mayEditSettings"`
 	MayDelete             bool `json:"mayDelete"`
 	MayManageParticipants bool `json:"mayManageParticipants"`
+	// MayReadUsage: the caller sees what the workshop's play cost (the
+	// usage query).
+	MayReadUsage bool `json:"mayReadUsage"`
 
 	// HasSettings: the caller sees how the workshop is set up.
 	HasSettings          bool                     `json:"hasSettings"`
@@ -141,6 +144,7 @@ func workshopView(w *core.WorkshopCard) WorkshopView {
 		MayEditSettings:            w.MayEditSettings(),
 		MayDelete:                  w.MayDelete(),
 		MayManageParticipants:      w.MayManageParticipants(),
+		MayReadUsage:               w.MayReadUsage(),
 		HasParticipants:            w.HasParticipants(),
 		Participants:               []WorkshopParticipantView{},
 		Invites:                    []InviteView{},

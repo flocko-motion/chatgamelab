@@ -872,7 +872,7 @@
         },
         "pages": {
           "card": {
-            "label": "Titel & Beschreibung",
+            "label": "Titel \u0026 Beschreibung",
             "intro": "Was Spielende in der Galerie sehen: den Titel und eine kurze Beschreibung."
           },
           "story": {
@@ -1864,6 +1864,81 @@
       "consentWanted": "Der Zugang deiner Organisation zu {{siteName}} ist ausgesetzt, bis eine ihrer Leitungen der aktuellen Einverständniserklärung zustimmt. Deine Daten bleiben erhalten.",
       "contact": "Bei Fragen wende dich an",
       "logout": "Abmelden"
+    },
+    "costs": {
+      "title": "Kosten",
+      "open": "Kosten anzeigen",
+      "period": "Monat",
+      "empty": "In diesem Monat wurde hier nichts verbraucht.",
+      "sessions": "Sitzungen: {{count}}",
+      "turns": "Spielzüge: {{count}}",
+      "note": "Geschätzt nach Preisstand {{date}}. Die tatsächliche Rechnung des KI-Anbieters kann abweichen.",
+      "noteUndated": "Eine Schätzung. Die tatsächliche Rechnung des KI-Anbieters kann abweichen.",
+      "errors": {
+        "loadFailed": "Die Kosten konnten nicht geladen werden."
+      },
+      "scope": {
+        "site": "Die ganze Seite",
+        "apiKey": "Ein API-Schlüssel",
+        "apiKeyNamed": "API-Schlüssel: {{name}}",
+        "institution": "Eine Organisation",
+        "institutionNamed": "Organisation: {{name}}",
+        "workshop": "Ein Workshop",
+        "workshopNamed": "Workshop: {{name}}"
+      },
+      "sections": {
+        "played": {
+          "title": "In der Organisation gespielt",
+          "description": "Was das Spielen in den Workshops der Organisation und durch ihre Leitung und Mitarbeitenden gekostet hat, gleich welcher Schlüssel bezahlt hat."
+        },
+        "paidForOthers": {
+          "title": "Für andere bezahlt",
+          "description": "Was die Schlüssel der Organisation außerhalb bezahlt haben: gesponserte Spiele, Teilen-Links und das Bearbeiten, etwa Cover und Stimmproben."
+        }
+      },
+      "months": {
+        "title": "Die letzten zwölf Monate"
+      },
+      "levels": {
+        "institution": "Nach Organisation",
+        "workshop": "Nach Workshop",
+        "game": "Nach Spiel",
+        "apiKey": "Nach bezahlendem Schlüssel",
+        "modelClass": "Nach Modellart"
+      },
+      "modelClass": {
+        "text": "Text",
+        "image": "Bild",
+        "text-and-audio": "Text und Audio",
+        "live": "Live-Gespräch",
+        "unknown": "Unbekannt",
+        "none": "Nichts verbraucht"
+      },
+      "rows": {
+        "deletedNamed": "{{name}} (gelöscht)",
+        "institution": {
+          "none": "Außerhalb von Organisationen",
+          "other": "Andere Organisation",
+          "deleted": "Gelöschte Organisation"
+        },
+        "workshop": {
+          "none": "Außerhalb von Workshops",
+          "other": "Anderer Workshop",
+          "deleted": "Gelöschter Workshop"
+        },
+        "game": {
+          "none": "Bearbeiten (Cover, Stimmproben, Prüfungen)",
+          "other": "Anderes Spiel",
+          "deleted": "Gelöschtes Spiel"
+        },
+        "apiKey": {
+          "none": "Nichts verbraucht",
+          "other": "Anderer Schlüssel",
+          "deleted": "Gelöschter Schlüssel",
+          "site": "Server-Schlüssel",
+          "siteNamed": "Server-Schlüssel: {{name}}"
+        }
+      }
     }
   },
   "dashboard": {
@@ -2040,7 +2115,8 @@
     "serverSettings": "Servereinstellungen",
     "workshopSettings": "Workshop-Einstellungen",
     "me": "Ich",
-    "mainMenu": "Hauptmenü"
+    "mainMenu": "Hauptmenü",
+    "costs": "Kosten"
   },
   "playbackEngine": {
     "over": {

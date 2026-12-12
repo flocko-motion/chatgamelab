@@ -15,8 +15,10 @@ type UsageQuery struct {
 	Purpose                            string
 	ApiKeyID, ApiKeyShareID            string
 	InstitutionID, PayingInstitutionID string
-	WorkshopID, GameID, GameShareID    string
-	GroupBy                            []string
+	// OutsideInstitutionID is an organisation the usage was played outside of.
+	OutsideInstitutionID            string
+	WorkshopID, GameID, GameShareID string
+	GroupBy                         []string
 }
 
 // Usage sums the usage the caller may see, as the query narrows and groups
@@ -26,7 +28,8 @@ func (c caller) Usage(q UsageQuery) (Usage, error) {
 		From: someText(q.From), To: someText(q.To),
 		ApiKeyId: someText(q.ApiKeyID), ApiKeyShareId: someText(q.ApiKeyShareID),
 		InstitutionId: someText(q.InstitutionID), PayingInstitutionId: someText(q.PayingInstitutionID),
-		WorkshopId: someText(q.WorkshopID), GameId: someText(q.GameID), GameShareId: someText(q.GameShareID),
+		OutsideInstitutionId: someText(q.OutsideInstitutionID),
+		WorkshopId:           someText(q.WorkshopID), GameId: someText(q.GameID), GameShareId: someText(q.GameShareID),
 	}
 	if q.Purpose != "" {
 		params.Purpose = some(apiclient.UsagePurpose(q.Purpose))
@@ -58,6 +61,17 @@ func UsageTotal(u Usage) UsageRow {
 		total.Turns += r.Turns
 	}
 	return total
+}
+
+// Sums are usage rows without the names of what their ids stand for: the
+// ids and the sums, which stay when what they name is deleted.
+func Sums(rows []UsageRow) []UsageRow {
+	sums := make([]UsageRow, len(rows))
+	for i, r := range rows {
+		r.Institution, r.PayingInstitution, r.Workshop, r.Game, r.ApiKey = nil, nil, nil, nil, nil
+		sums[i] = r
+	}
+	return sums
 }
 
 // Ref is an optional id of a usage row as text, empty when the row has none.
@@ -95,6 +109,16 @@ func Tokens(s Snapshot) (in, out int) {
 // ErrNothingListed when they see none of it.
 func (c caller) UsageOfShare(shareID string) (Usage, error) {
 	usage, err := c.Usage(UsageQuery{ApiKeyShareID: shareID})
+	if err == nil && len(usage.Rows) == 0 {
+		return usage, ErrNothingListed
+	}
+	return usage, err
+}
+
+// UsageOfOrganisation is what was played in an organisation, as the caller
+// may see it; ErrNothingListed when they see none of it.
+func (c caller) UsageOfOrganisation(institutionID string) (Usage, error) {
+	usage, err := c.Usage(UsageQuery{InstitutionID: institutionID})
 	if err == nil && len(usage.Rows) == 0 {
 		return usage, ErrNothingListed
 	}
