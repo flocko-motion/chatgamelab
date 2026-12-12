@@ -94,7 +94,7 @@ and its last line tells the player why.
 
 A session plays on one AI platform at one quality tier (@platforms). The
 optional features *images*, *audio-in* and *audio-out* can be switched off or on
-at any time during play, if available. *Every player may change the prompts* of
+at any time during play, if available and allowed (@paying). *Every player may change the prompts* of
 the game they are playing with the exception of the Guardrail prompt, 
 which only staff, head and admin may change. Changes apply to all API calls.
 Heads and staff may also adapt them before a session starts.
@@ -423,13 +423,33 @@ a head agrees. A new version of the declaration suspends no one: the heads of
 an organisation that agreed to an older version are asked to agree to the new
 one, and the admin sees it behind, to talk to it or suspend it.
 
-== Paying
+== Paying <paying>
 
 Whoever pays for a session — a workshop, an organisation or the player — is
-resolved by the platform. Whoever shares a key decides how it may be used: which
-tiers, which features at each tier, a default, and whether players may choose
-within that. Several shared keys can be offered at once, and the player picks
-one. A revoked key stops working on the next turn.
+resolved by the platform. Several shared keys can be offered at once, and the
+player picks one. A revoked key stops working on the next turn, and the next
+payer takes over; where there is none, the session waits until someone pays
+again.
+
+*Limits* say what a session may use: which tiers, and which features at each.
+Every place on the way from a key to the session may narrow them, and the
+session may use what all of them allow:
+
+- *the key*, through its budget (@budgets);
+- *the share*: whoever shares a key decides which tiers and features it
+  allows, and whether players may choose within that;
+- *the workshop*: its staff decide which tiers it allows and whether it allows
+  images and audio, on whichever key pays.
+
+*Preferences* say which tier a session plays at, from the most general to the
+most specific: the site's default, the workshop's tier, the player's own tier,
+and the player's choice before the game begins. The most specific one set
+applies, within the limits. A game whose genre needs a feature the limits leave
+out is paid by the next payer.
+
+When the limits narrow during play, the player hears what changes for them,
+such as that images and audio are gone. Budgets and keys stay the business of
+the key's owner.
 
 Drawing a game's cover is paid like a session of that game, for whoever has it
 drawn. A voice preview, a review of the form and an automatic theme pick are paid
@@ -444,6 +464,23 @@ and its workshops.
 
 Every payment runs through a share, the site's free use included. A deleted
 key stops paying; what it paid stays on record.
+
+=== Budgets <budgets>
+
+A key's owner may give the key a monthly budget in euros: two amounts, both
+optional. The month is the calendar month in Europe/Berlin.
+
+- *Economical*, from the first amount: the key pays only for the economy tier,
+  text only.
+- *Spent*, from the second amount: the key pays nothing more that month, like a
+  revoked key.
+
+A budget counts everything the key pays, through all its shares, and is
+checked before each turn: a turn that has begun finishes. The site's free-use
+key is the admin's key, with a budget like any other.
+
+The key's card shows its budget, what it spent this month, whether it is
+economical or spent, and what a turn has cost on average lately.
 
 == Usage
 
@@ -467,6 +504,9 @@ of facts from when they got their role on.
 - *Head and staff* hear that an admin approved their organisation's verified
   page, or turned it down or withdrew the approval. Only an admin's decision
   counts: a change of site by the organisation itself stays silent.
+- *A key's owner* hears that the key became economical, and that it spent its
+  budget (@budgets), also by mail where the site sends mail. The entry goes
+  when the month turns or the budget is raised.
 
 An entry leads to where the user acts on it. The bell is for signed-in
 users with a role of their own; guests play without it.
@@ -480,7 +520,6 @@ account.
 
 == Open questions
 
-- *Spend limits* — a ceiling on what one session can cost.
 - *A measure of engagement* — such as turns played next to plays, so games
   people stay with stand out.
 
