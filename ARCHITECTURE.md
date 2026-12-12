@@ -139,8 +139,8 @@ That floor is enforced automatically.
 - **The query names what it groups by.** Beside the id of an organisation,
   workshop, game or key, a row carries its name and whether it is deleted.
   The names come through the gates that open the entries' cards, so a row
-  names what the caller may read anyway; a key is named to its owner and to
-  the organisation it is shared with.
+  names what the caller may read anyway; a key is named to whoever sees all
+  usage, to its owner and to the organisation it is shared with.
 - **Euros are worked out when asked.** The tables hold US dollars. The query
   sums per month and turns each month's dollars into euros at that month's
   exchange rate (`engine/published`), then adds the months up; the answer

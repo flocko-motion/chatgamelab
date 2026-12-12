@@ -5325,8 +5325,8 @@ type ClientInterface interface {
 	//
 	// Beside the id of an organisation, a workshop, a game and a key a row is
 	// grouped by, the row names it: its name where the caller may see the entry,
-	// and whether it is deleted. A key is named to its owner and to the
-	// organisation it is shared with; the site's key is marked as such. Usage
+	// and whether it is deleted. A key is named to the admin, to its owner and
+	// to the organisation it is shared with; the site's key is marked as such. Usage
 	// played in the caller's organisation and paid by a key they may not see
 	// (a member's own key, a sponsor's) is summed in a row that has neither the
 	// key's id nor the share's, and a key named without a name.
@@ -9466,8 +9466,8 @@ func (c *Client) PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesR
 //
 // Beside the id of an organisation, a workshop, a game and a key a row is
 // grouped by, the row names it: its name where the caller may see the entry,
-// and whether it is deleted. A key is named to its owner and to the
-// organisation it is shared with; the site's key is marked as such. Usage
+// and whether it is deleted. A key is named to the admin, to its owner and
+// to the organisation it is shared with; the site's key is marked as such. Usage
 // played in the caller's organisation and paid by a key they may not see
 // (a member's own key, a sponsor's) is summed in a row that has neither the
 // key's id nor the share's, and a key named without a name.
@@ -19885,8 +19885,8 @@ type ClientWithResponsesInterface interface {
 	//
 	// Beside the id of an organisation, a workshop, a game and a key a row is
 	// grouped by, the row names it: its name where the caller may see the entry,
-	// and whether it is deleted. A key is named to its owner and to the
-	// organisation it is shared with; the site's key is marked as such. Usage
+	// and whether it is deleted. A key is named to the admin, to its owner and
+	// to the organisation it is shared with; the site's key is marked as such. Usage
 	// played in the caller's organisation and paid by a key they may not see
 	// (a member's own key, a sponsor's) is summed in a row that has neither the
 	// key's id nor the share's, and a key named without a name.
@@ -31536,8 +31536,8 @@ func (c *ClientWithResponses) PostApiUpdatesRequestWithResponse(ctx context.Cont
 //
 // Beside the id of an organisation, a workshop, a game and a key a row is
 // grouped by, the row names it: its name where the caller may see the entry,
-// and whether it is deleted. A key is named to its owner and to the
-// organisation it is shared with; the site's key is marked as such. Usage
+// and whether it is deleted. A key is named to the admin, to its owner and
+// to the organisation it is shared with; the site's key is marked as such. Usage
 // played in the caller's organisation and paid by a key they may not see
 // (a member's own key, a sponsor's) is summed in a row that has neither the
 // key's id nor the share's, and a key named without a name.

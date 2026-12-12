@@ -130,9 +130,9 @@ type UsageLabel struct {
 	Deleted bool
 }
 
-// UsageKeyLabel names the key of a usage row: its name to its owner and to
-// the organisation it is shared with, whether it is deleted, and whether it
-// is the site's key.
+// UsageKeyLabel names the key of a usage row: its name to whoever sees all
+// usage, to its owner and to the organisation it is shared with, whether it
+// is deleted, and whether it is the site's key.
 type UsageKeyLabel struct {
 	Name    string
 	Deleted bool
@@ -260,8 +260,9 @@ func Usage(ctx context.Context, q UsageQuery) ([]UsageSum, error) {
 // labelUsage names what the rows' ids stand for, for the groupings asked
 // for. An organisation, a workshop and a game are named to whoever may read
 // their card, by the gates that open it ({Read, OrganisationCard}, {Read,
-// WorkshopCard}, {Read, GameCard}); a key to its owner ({List, ApiKey, Own})
-// and to the organisation it is shared with ({List, ApiKeyShare,
+// WorkshopCard}, {Read, GameCard}); a key to whoever sees all usage ({Read,
+// Usage, Everywhere}), to its owner ({List, ApiKey, Own}) and to the
+// organisation it is shared with ({List, ApiKeyShare,
 // SharedWithOwnOrganisation}).
 func labelUsage(ctx context.Context, rows []UsageSum, by func(UsageGroup) bool) error {
 	var organisations, workshops, games, keys []uuid.UUID
@@ -340,7 +341,8 @@ func labelUsage(ctx context.Context, rows []UsageSum, by func(UsageGroup) bool) 
 	if len(keys) > 0 {
 		named, err := store.Queries().V2UsageKeys(ctx, db.V2UsageKeysParams{
 			Ids: keys, Caller: account(ctx), OwnOrganisation: ownOrganisation(ctx),
-			NameOwn: keyGates(ctx).Own, NameOrganisation: keyShareGates(ctx).CardOrganisation,
+			NameEverywhere: usageGates(ctx).everywhere,
+			NameOwn:        keyGates(ctx).Own, NameOrganisation: keyShareGates(ctx).CardOrganisation,
 		})
 		if err != nil {
 			return err

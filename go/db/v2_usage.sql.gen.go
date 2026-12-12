@@ -237,18 +237,20 @@ func (q *Queries) V2SetSessionPayer(ctx context.Context, arg V2SetSessionPayerPa
 
 const v2UsageKeys = `-- name: V2UsageKeys :many
 SELECT k.id,
-  COALESCE(CASE WHEN ($1::bool AND k.user_id = $2::uuid)
-      OR ($3::bool AND EXISTS (
+  COALESCE(CASE WHEN $1::bool
+      OR ($2::bool AND k.user_id = $3::uuid)
+      OR ($4::bool AND EXISTS (
             SELECT 1 FROM api_key_share s
-            WHERE s.api_key_id = k.id AND s.institution_id = $4::uuid))
+            WHERE s.api_key_id = k.id AND s.institution_id = $5::uuid))
     THEN k.name END, '')::text AS name,
   (k.deleted_at IS NOT NULL)::bool AS deleted,
   EXISTS (SELECT 1 FROM api_key_share s WHERE s.api_key_id = k.id AND s.site)::bool AS site
 FROM api_key k
-WHERE k.id = ANY($5::uuid[])
+WHERE k.id = ANY($6::uuid[])
 `
 
 type V2UsageKeysParams struct {
+	NameEverywhere   bool          `json:"name_everywhere"`
 	NameOwn          bool          `json:"name_own"`
 	Caller           uuid.NullUUID `json:"caller"`
 	NameOrganisation bool          `json:"name_organisation"`
@@ -264,11 +266,13 @@ type V2UsageKeysRow struct {
 }
 
 // The keys the usage query's rows name, as the caller may know them: the
-// name to the key's owner (name_own) and to the organisation a share of it
-// belongs to (name_organisation), whether it is deleted, and whether it is
-// the site's key. Shares taken back count as they did, as usage does.
+// name to whoever sees all usage (name_everywhere), to the key's owner
+// (name_own) and to the organisation a share of it belongs to
+// (name_organisation), whether it is deleted, and whether it is the site's
+// key. Shares taken back count as they did, as usage does.
 func (q *Queries) V2UsageKeys(ctx context.Context, arg V2UsageKeysParams) ([]V2UsageKeysRow, error) {
 	rows, err := q.db.QueryContext(ctx, v2UsageKeys,
+		arg.NameEverywhere,
 		arg.NameOwn,
 		arg.Caller,
 		arg.NameOrganisation,

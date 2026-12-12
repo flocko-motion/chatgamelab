@@ -242,11 +242,13 @@ GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12;
 
 -- name: V2UsageKeys :many
 -- The keys the usage query's rows name, as the caller may know them: the
--- name to the key's owner (name_own) and to the organisation a share of it
--- belongs to (name_organisation), whether it is deleted, and whether it is
--- the site's key. Shares taken back count as they did, as usage does.
+-- name to whoever sees all usage (name_everywhere), to the key's owner
+-- (name_own) and to the organisation a share of it belongs to
+-- (name_organisation), whether it is deleted, and whether it is the site's
+-- key. Shares taken back count as they did, as usage does.
 SELECT k.id,
-  COALESCE(CASE WHEN (sqlc.arg(name_own)::bool AND k.user_id = sqlc.narg(caller)::uuid)
+  COALESCE(CASE WHEN sqlc.arg(name_everywhere)::bool
+      OR (sqlc.arg(name_own)::bool AND k.user_id = sqlc.narg(caller)::uuid)
       OR (sqlc.arg(name_organisation)::bool AND EXISTS (
             SELECT 1 FROM api_key_share s
             WHERE s.api_key_id = k.id AND s.institution_id = sqlc.narg(own_organisation)::uuid))

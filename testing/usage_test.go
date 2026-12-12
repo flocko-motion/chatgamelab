@@ -634,17 +634,20 @@ func (s *UsageTestSuite) TestAnOrganisationSeesWhatItCosts() {
 	s.Require().Len(theirs.Rows, 1)
 	s.Equal("Private Key", testutil.Text(theirs.Rows[0].ApiKey.Name))
 
-	// the admin sees every key, and names their own
+	// the admin sees every key, and its name
+	names := map[string]string{}
 	for _, row := range Must(admin.Usage(testutil.UsageQuery{InstitutionID: orgID, GroupBy: []string{"apiKey"}})).Rows {
 		s.Require().NotNil(row.ApiKey)
 		s.NotEmpty(testutil.Ref(row.ApiKeyId))
-		if testutil.Ref(row.ApiKeyId) == siteKeyID {
-			s.Equal("Site Key", testutil.Text(row.ApiKey.Name))
-			s.True(row.ApiKey.Site)
-		} else {
-			s.Nil(row.ApiKey.Name, "another's key has no name for the admin")
-		}
+		names[testutil.Ref(row.ApiKeyId)] = testutil.Text(row.ApiKey.Name)
+		s.Equal(testutil.Ref(row.ApiKeyId) == siteKeyID, row.ApiKey.Site)
 	}
+	s.Equal(map[string]string{
+		siteKeyID:                     "Site Key",
+		key.ApiKeyId.String():         "Organisation Key",
+		ownKey.ApiKeyId.String():      "Private Key",
+		strangerKey.ApiKeyId.String(): "Sponsor Key",
+	}, names, "the admin names every key")
 
 	// nobody else: one without key and organisation, the head of another
 	// organisation without a key, a guest of the workshop
