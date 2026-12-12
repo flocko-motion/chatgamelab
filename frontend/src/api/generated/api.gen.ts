@@ -28,6 +28,21 @@ export type UserSort = "name" | "email" | "role" | "organisation" | "createdAt";
 
 export type UserFilter = "noGuests";
 
+export type UsagePurpose = "play" | "edit";
+
+export type UsageGroup =
+  | "month"
+  | "day"
+  | "model"
+  | "modelClass"
+  | "institution"
+  | "payingInstitution"
+  | "workshop"
+  | "game"
+  | "gameShare"
+  | "apiKey"
+  | "apiKeyShare";
+
 export type Toggle = "images" | "audio-out" | "audio-in" | "audio-live";
 
 export type Tier = "low" | "medium" | "high";
@@ -69,6 +84,13 @@ export type ModelType =
   | "live"
   | "speech"
   | "hearing";
+
+export type ModelClass =
+  | "text"
+  | "image"
+  | "text-and-audio"
+  | "live"
+  | "unknown";
 
 export type Mode = "live" | "rounds";
 
@@ -1735,6 +1757,45 @@ export interface UsageReport {
   byNode: UsageRecord[];
   complete: boolean;
   totalCost: number;
+}
+
+export interface UsageResp {
+  rows: UsageSum[];
+}
+
+export interface UsageSum {
+  /** @format uuid */
+  apiKeyId?: string;
+  /** @format uuid */
+  apiKeyShareId?: string;
+  audioInputTokens: number;
+  audioOutputTokens: number;
+  audioSeconds: number;
+  cachedAudioInputTokens: number;
+  cachedInputTokens: number;
+  costUsd: number;
+  day?: string;
+  /** @format uuid */
+  gameId?: string;
+  /** @format uuid */
+  gameShareId?: string;
+  images: number;
+  inputTokens: number;
+  /** @format uuid */
+  institutionId?: string;
+  model?: string;
+  modelClass?: ModelClass;
+  month?: string;
+  outputTokens: number;
+  /** @format uuid */
+  payingInstitutionId?: string;
+  platform?: string;
+  priceRead?: string;
+  priced: boolean;
+  sessions: number;
+  turns: number;
+  /** @format uuid */
+  workshopId?: string;
 }
 
 export interface User {
@@ -4918,6 +4979,39 @@ export class Api<
         body: data,
         secure: true,
         type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description dollars, the amounts used, and the sessions and turns played. One query serves every view of usage: the filters narrow what is summed, groupBy splits the sum into rows. Usage has a purpose: play is the playing of a session, edit everything else a key pays for (a cover, a voice sample, a review of the form, the choice of a theme, the admin's model test). A session's usage counts on the day the session started, also when it is played over several days; edit usage counts on the day it was used. Usage of edit belongs to no session, game, workshop, share link or place of play. Every filter is optional, and they combine: from and to bound the days (YYYY-MM-DD, both included), the ids name one key, share, organisation, workshop, game or share link each, purpose one purpose. Usage has two organisations: institutionId is where the session was played (the workshop's organisation, else the player's own), payingInstitutionId the one the paying share of the key belongs to (for a sponsorship or a share link, the share it draws from). gameShareId is the share or embed link the session was played through. In place of an id, none asks for the usage that has no such value: institutionId=none is what was played outside every organisation, payingInstitutionId=none what a key paid that is shared with none, workshopId=none what was played outside workshops, gameShareId=none what was played without a link, gameId=none the usage of no game. Edit usage has none of these but the paying organisation, so with none it is summed too unless purpose=play leaves it out. A key and a share are on all usage and take an id only. groupBy names the groupings, repeated to combine them; the rows come ordered by their values, in the order the groupings are named. Without groupBy the answer is one row, the sum of everything. Where there is neither usage nor a session, there is no row. A filter or grouping the query does not know, a day that is none, a to before its from, and an id that is none are refused with 400. A key's owner gets the usage of their own keys, an admin all usage. Usage the caller may not see is left out of the sums; a caller who may see none gets no rows.
+     *
+     * @name GetApiUsage
+     * @summary Sums the usage of AI models: the estimated cost in US
+     * @request GET:/api/usage
+     * @secure
+     */
+    getApiUsage: (
+      query?: {
+        from?: string;
+        to?: string;
+        apiKeyId?: string;
+        apiKeyShareId?: string;
+        institutionId?: string;
+        payingInstitutionId?: string;
+        workshopId?: string;
+        gameId?: string;
+        gameShareId?: string;
+        purpose?: UsagePurpose;
+        groupBy?: UsageGroup[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<UsageResp, Error>({
+        path: `/api/usage`,
+        method: "GET",
+        query: query,
+        secure: true,
         format: "json",
         ...params,
       }),
