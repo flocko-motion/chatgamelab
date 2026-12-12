@@ -1717,6 +1717,7 @@
           },
           "prices": "Ceny",
           "pricesHint": "V dolároch podľa cenníka poskytovateľa. Ak model nie je účtovaný týmto spôsobom, nechajte pole prázdne.",
+          "pricesListed": "Načítava sa raz denne z {{source}}, naposledy {{date}}. Túto cenu tu nemožno nastaviť.",
           "remove": "Odstrániť model",
           "reset": "Späť na hodnoty enginu",
           "takes": "Prijíma",

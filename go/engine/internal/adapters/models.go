@@ -29,9 +29,13 @@ const (
 )
 
 // ModelFacts is what the engine knows of one model: what it takes, what it
-// makes, its price, read on a date from a source, as providers publish no
-// prices through their APIs, and, for a model a story thread runs on, its
-// context window, read the same way.
+// makes, its price, read on a date from a source, and, for a model a story
+// thread runs on, its context window, read the same way.
+//
+// A price comes one of two ways, as providers publish none through their
+// APIs. A model the price list holds (package published) names its id there,
+// and its price, date and source are the fetched ones. Any other model's are
+// kept by hand in its model table.
 type ModelFacts struct {
 	In    []Medium `json:"in"`
 	Out   []Medium `json:"out"`
@@ -39,6 +43,9 @@ type ModelFacts struct {
 	// Read is the date the price was read, as YYYY-MM-DD.
 	Read   string `json:"read"`
 	Source string `json:"source"`
+	// PriceListID is the model's id in the price list its price is fetched
+	// from; empty for a price kept by hand.
+	PriceListID string `json:"priceListId,omitempty"`
 	// Window is the context window in tokens: the most a call's input and
 	// reply may hold together. Zero is unknown, and a thread on the model
 	// never compacts.

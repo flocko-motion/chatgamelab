@@ -6,10 +6,12 @@ package api
 
 import (
 	"context"
+	"net/http"
 	"slices"
 	"time"
 
 	"cgl/core"
+	"cgl/obj"
 	"cgl/session"
 
 	schemafapi "github.com/flocko-motion/schemaf/api"
@@ -144,6 +146,10 @@ type AssignEngineModelReq struct {
 // the admin added. A model a tier runs a task on cannot leave the table or
 // lose what the task needs (400). A change to a code model applies until the
 // next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
 type SetEngineModelEntryEndpoint struct{}
 
 func (SetEngineModelEntryEndpoint) Method() string { return "PUT" }
@@ -152,6 +158,9 @@ func (SetEngineModelEntryEndpoint) Auth() schemafapi.AuthLevel {
 	return schemafapi.AuthRequired
 }
 func (SetEngineModelEntryEndpoint) Handle(ctx context.Context, req SetEngineModelEntryReq) (EngineModelsResp, error) {
+	if err := engine.CheckModelEntry(req.Platform, req.Model, req.Facts); err != nil {
+		return EngineModelsResp{}, coded(http.StatusBadRequest, obj.ErrCodeValidation, err.Error())
+	}
 	return engineModelsView(core.SetModelEntry(ctx, req.Platform, req.Model, req.Facts, RunningVersion()))
 }
 

@@ -1,6 +1,6 @@
 // package: api / startup and shutdown
 // type:    wiring
-// job:     prepares the platform before schemaf serves (telemetry, dev logging); ends the engine's sessions and flushes telemetry at shutdown
+// job:     prepares the platform before schemaf serves (telemetry, dev logging); follows the published values while it serves; ends the engine's sessions and flushes telemetry at shutdown
 // limits:  schemaf opens the database and serves HTTP; the data jobs (preseed, first admin, purge) are the core's (core/system.go)
 package api
 
@@ -14,6 +14,8 @@ import (
 	"cgl/telemetry"
 
 	schemafapi "github.com/flocko-motion/schemaf/api"
+
+	"engine/published"
 )
 
 // Prepare sets up telemetry and, in development mode, debug logging and the
@@ -32,9 +34,12 @@ func Prepare(ctx context.Context) error {
 	return nil
 }
 
-// Shutdown waits for the server to stop, then ends the engine's sessions and
-// flushes telemetry; a schemaf service.
+// Shutdown runs beside the server, a schemaf service. While the server runs
+// it follows the published values, the euro's exchange rate and the models'
+// prices, fetched now and once a day in the background. When the server
+// stops it ends the engine's sessions and flushes telemetry.
 func Shutdown(ctx context.Context) {
+	go published.Follow(ctx)
 	<-ctx.Done()
 	// The server is stopping; the database stays open until the services
 	// return, so every session writes its last checkpoint now.

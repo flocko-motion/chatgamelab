@@ -1717,6 +1717,7 @@
           },
           "prices": "Cene",
           "pricesHint": "V dolarjih, kot so navedene na ceniku ponudnika. Polje pustite prazno, če se model na ta način ne obračunava.",
+          "pricesListed": "Pridobi se enkrat na dan iz {{source}}, nazadnje {{date}}. Te cene tukaj ni mogoče nastaviti.",
           "remove": "Odstrani model",
           "reset": "Nazaj na vrednosti mehanizma",
           "takes": "Sprejema",

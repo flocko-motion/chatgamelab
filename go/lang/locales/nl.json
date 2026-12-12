@@ -1717,6 +1717,7 @@
           },
           "prices": "Prijzen",
           "pricesHint": "In dollars, zoals vermeld op de prijspagina van de aanbieder. Laat een veld leeg als het model niet op die manier wordt gefactureerd.",
+          "pricesListed": "Wordt één keer per dag opgehaald bij {{source}}, voor het laatst op {{date}}. Deze prijs kan hier niet worden gewijzigd.",
           "remove": "Model verwijderen",
           "reset": "Terug naar de waarden van de engine",
           "takes": "Verwerkt",

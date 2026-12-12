@@ -1717,6 +1717,7 @@
           },
           "prices": "Çmimet",
           "pricesHint": "Në dollarë, siç i paraqet faqja e çmimeve të ofruesit. Lëreni një fushë bosh kur modeli nuk faturohet në atë mënyrë.",
+          "pricesListed": "Merret një herë në ditë nga {{source}}, herën e fundit më {{date}}. Ky çmim nuk mund të ndryshohet këtu.",
           "remove": "Hiq modelin",
           "reset": "Kthehu te vlerat e motorit",
           "takes": "Merr",

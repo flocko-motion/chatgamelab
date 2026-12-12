@@ -66,6 +66,7 @@ import (
 	"engine/internal/adapters/openai"
 	"engine/internal/devconfig"
 	"engine/internal/genre"
+	"engine/published"
 )
 
 // shapes each push the model away from the schema, one per round.
@@ -108,7 +109,7 @@ func platforms() []platform {
 				}
 				return openai.NewThread(k, m)
 			},
-			prices: openai.Models,
+			prices: published.ModelPrices.Current().On("openai", openai.Models),
 			tiers:  openai.Platform().Tiers,
 			hearing: map[string]func(adapters.KeyFunc) adapters.Hearing{
 				"gpt-audio-1.5": func(k adapters.KeyFunc) adapters.Hearing { return openai.NewHearing(k, "gpt-audio-1.5") },
@@ -117,7 +118,7 @@ func platforms() []platform {
 		{
 			id:     "mistral",
 			thread: func(k adapters.KeyFunc, m string) adapters.Thread { return mistral.NewThread(k, m) },
-			prices: mistral.Models,
+			prices: published.ModelPrices.Current().On("mistral", mistral.Models),
 			tiers:  mistral.Platform().Tiers,
 			hearing: map[string]func(adapters.KeyFunc) adapters.Hearing{
 				"voxtral-small-2507": func(k adapters.KeyFunc) adapters.Hearing { return mistral.NewHearing(k, "voxtral-small-2507") },

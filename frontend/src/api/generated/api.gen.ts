@@ -932,6 +932,7 @@ export interface ModelFacts {
   in: Medium[];
   out: Medium[];
   price: Price;
+  priceListId?: string;
   read: string;
   source: string;
   window?: number;
@@ -4763,7 +4764,7 @@ export class Api<
       }),
 
     /**
-     * @description the model if the table lacks it; admins only. Null facts give a code model back the code's figures and remove a model the admin added. A model a tier runs a task on cannot leave the table or lose what the task needs (400). A change to a code model applies until the next app version. Answers the engine's models as they now are.
+     * @description the model if the table lacks it; admins only. Null facts give a code model back the code's figures and remove a model the admin added. A model a tier runs a task on cannot leave the table or lose what the task needs (400). A change to a code model applies until the next app version. Answers the engine's models as they now are. A model whose facts name a priceListId has its price read from a published price list, once a day: its entry names that price or none, and any other price is refused (400). Its window and media are set as any model's.
      *
      * @name PutApiSystemEngineModelsEntry
      * @summary Sets a model's entry in the model table, adding

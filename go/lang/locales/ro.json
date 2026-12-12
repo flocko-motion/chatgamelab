@@ -1717,6 +1717,7 @@
           },
           "prices": "Prețuri",
           "pricesHint": "În dolari, așa cum sunt afișate pe pagina de prețuri a furnizorului. Lasă un câmp gol când modelul nu este tarifat în acel mod.",
+          "pricesListed": "Se preia o dată pe zi de la {{source}}, ultima dată la {{date}}. Acest preț nu poate fi modificat aici.",
           "remove": "Elimină modelul",
           "reset": "Revenire la valorile motorului",
           "takes": "Primește",

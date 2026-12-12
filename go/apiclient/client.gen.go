@@ -1801,6 +1801,7 @@ type ModelFacts struct {
 	In           []Medium `json:"in"`
 	Out          []Medium `json:"out"`
 	Price        Price    `json:"price"`
+	PriceListId  *string  `json:"priceListId,omitempty"`
 	Read         string   `json:"read"`
 	Source       string   `json:"source"`
 	Window       *int     `json:"window,omitempty"`
@@ -5042,6 +5043,10 @@ type ClientInterface interface {
 	// lose what the task needs (400). A change to a code model applies until the
 	// next app version. Answers the engine's models as they now are.
 	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
@@ -5055,6 +5060,10 @@ type ClientInterface interface {
 	// the admin added. A model a tier runs a task on cannot leave the table or
 	// lose what the task needs (400). A change to a code model applies until the
 	// next app version. Answers the engine's models as they now are.
+	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8983,6 +8992,10 @@ func (c *Client) PutApiSystemEngineModelsAssignment(ctx context.Context, body Pu
 // lose what the task needs (400). A change to a code model applies until the
 // next app version. Answers the engine's models as they now are.
 //
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
@@ -9006,6 +9019,10 @@ func (c *Client) PutApiSystemEngineModelsEntryWithBody(ctx context.Context, cont
 // the admin added. A model a tier runs a task on cannot leave the table or
 // lose what the task needs (400). A change to a code model applies until the
 // next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -19542,6 +19559,10 @@ type ClientWithResponsesInterface interface {
 	// lose what the task needs (400). A change to a code model applies until the
 	// next app version. Answers the engine's models as they now are.
 	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
@@ -19555,6 +19576,10 @@ type ClientWithResponsesInterface interface {
 	// the admin added. A model a tier runs a task on cannot leave the table or
 	// lose what the task needs (400). A change to a code model applies until the
 	// next app version. Answers the engine's models as they now are.
+	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -31065,6 +31090,10 @@ func (c *ClientWithResponses) PutApiSystemEngineModelsAssignmentWithResponse(ctx
 // lose what the task needs (400). A change to a code model applies until the
 // next app version. Answers the engine's models as they now are.
 //
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
@@ -31084,6 +31113,10 @@ func (c *ClientWithResponses) PutApiSystemEngineModelsEntryWithBodyWithResponse(
 // the admin added. A model a tier runs a task on cannot leave the table or
 // lose what the task needs (400). A change to a code model applies until the
 // next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

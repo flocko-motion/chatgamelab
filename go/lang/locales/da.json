@@ -1717,6 +1717,7 @@
           },
           "prices": "Priser",
           "pricesHint": "I dollar, som de står på udbyderens prisside. Lad et felt stå tomt, når modellen ikke faktureres på den måde.",
+          "pricesListed": "Hentes én gang om dagen fra {{source}}, senest {{date}}. Denne pris kan ikke ændres her.",
           "remove": "Fjern modellen",
           "reset": "Tilbage til motorens tal",
           "takes": "Tager",
