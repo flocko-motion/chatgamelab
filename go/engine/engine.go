@@ -33,6 +33,17 @@ const (
 	TierHigh   = adapters.TierHigh
 )
 
+// ModelClass is re-exported so a caller can name one without importing internal/.
+type ModelClass = adapters.ModelClass
+
+const (
+	ModelClassText         = adapters.ModelClassText
+	ModelClassImage        = adapters.ModelClassImage
+	ModelClassTextAndAudio = adapters.ModelClassTextAndAudio
+	ModelClassLive         = adapters.ModelClassLive
+	ModelClassUnknown      = adapters.ModelClassUnknown
+)
+
 // Platform selects which implementations back the adapter roles.
 type Platform string
 

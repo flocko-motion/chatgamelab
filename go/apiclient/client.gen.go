@@ -308,6 +308,33 @@ func (e Mode) Valid() bool {
 	}
 }
 
+// Defines values for ModelClass.
+const (
+	ModelClassImage        ModelClass = "image"
+	ModelClassLive         ModelClass = "live"
+	ModelClassText         ModelClass = "text"
+	ModelClassTextAndAudio ModelClass = "text-and-audio"
+	ModelClassUnknown      ModelClass = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the ModelClass enum.
+func (e ModelClass) Valid() bool {
+	switch e {
+	case ModelClassImage:
+		return true
+	case ModelClassLive:
+		return true
+	case ModelClassText:
+		return true
+	case ModelClassTextAndAudio:
+		return true
+	case ModelClassUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ModelType.
 const (
 	ModelTypeHearing ModelType = "hearing"
@@ -725,6 +752,69 @@ func (e Toggle) Valid() bool {
 	case ToggleAudioOut:
 		return true
 	case ToggleImages:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageGroup.
+const (
+	UsageGroupApiKey            UsageGroup = "apiKey"
+	UsageGroupApiKeyShare       UsageGroup = "apiKeyShare"
+	UsageGroupDay               UsageGroup = "day"
+	UsageGroupGame              UsageGroup = "game"
+	UsageGroupGameShare         UsageGroup = "gameShare"
+	UsageGroupInstitution       UsageGroup = "institution"
+	UsageGroupModel             UsageGroup = "model"
+	UsageGroupModelClass        UsageGroup = "modelClass"
+	UsageGroupMonth             UsageGroup = "month"
+	UsageGroupPayingInstitution UsageGroup = "payingInstitution"
+	UsageGroupWorkshop          UsageGroup = "workshop"
+)
+
+// Valid indicates whether the value is a known member of the UsageGroup enum.
+func (e UsageGroup) Valid() bool {
+	switch e {
+	case UsageGroupApiKey:
+		return true
+	case UsageGroupApiKeyShare:
+		return true
+	case UsageGroupDay:
+		return true
+	case UsageGroupGame:
+		return true
+	case UsageGroupGameShare:
+		return true
+	case UsageGroupInstitution:
+		return true
+	case UsageGroupModel:
+		return true
+	case UsageGroupModelClass:
+		return true
+	case UsageGroupMonth:
+		return true
+	case UsageGroupPayingInstitution:
+		return true
+	case UsageGroupWorkshop:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsagePurpose.
+const (
+	UsagePurposeEdit UsagePurpose = "edit"
+	UsagePurposePlay UsagePurpose = "play"
+)
+
+// Valid indicates whether the value is a known member of the UsagePurpose enum.
+func (e UsagePurpose) Valid() bool {
+	switch e {
+	case UsagePurposeEdit:
+		return true
+	case UsagePurposePlay:
 		return true
 	default:
 		return false
@@ -1703,6 +1793,9 @@ type Model struct {
 	Params *map[string]string `json:"params,omitempty"`
 }
 
+// ModelClass defines model for ModelClass.
+type ModelClass string
+
 // ModelFacts defines model for ModelFacts.
 type ModelFacts struct {
 	In           []Medium `json:"in"`
@@ -2605,6 +2698,12 @@ type UpdateWorkshopReq struct {
 	ShowPublicGames            *bool                 `json:"showPublicGames,omitempty"`
 }
 
+// UsageGroup defines model for UsageGroup.
+type UsageGroup string
+
+// UsagePurpose defines model for UsagePurpose.
+type UsagePurpose string
+
 // UsageRecord defines model for UsageRecord.
 type UsageRecord struct {
 	AudioInputTokens       *int     `json:"audioInputTokens,omitempty"`
@@ -2627,6 +2726,40 @@ type UsageReport struct {
 	ByNode    []UsageRecord `json:"byNode"`
 	Complete  bool          `json:"complete"`
 	TotalCost float32       `json:"totalCost"`
+}
+
+// UsageResp defines model for UsageResp.
+type UsageResp struct {
+	Rows []UsageSum `json:"rows"`
+}
+
+// UsageSum defines model for UsageSum.
+type UsageSum struct {
+	ApiKeyId               *openapi_types.UUID `json:"apiKeyId,omitempty"`
+	ApiKeyShareId          *openapi_types.UUID `json:"apiKeyShareId,omitempty"`
+	AudioInputTokens       int                 `json:"audioInputTokens"`
+	AudioOutputTokens      int                 `json:"audioOutputTokens"`
+	AudioSeconds           float32             `json:"audioSeconds"`
+	CachedAudioInputTokens int                 `json:"cachedAudioInputTokens"`
+	CachedInputTokens      int                 `json:"cachedInputTokens"`
+	CostUsd                float32             `json:"costUsd"`
+	Day                    *string             `json:"day,omitempty"`
+	GameId                 *openapi_types.UUID `json:"gameId,omitempty"`
+	GameShareId            *openapi_types.UUID `json:"gameShareId,omitempty"`
+	Images                 int                 `json:"images"`
+	InputTokens            int                 `json:"inputTokens"`
+	InstitutionId          *openapi_types.UUID `json:"institutionId,omitempty"`
+	Model                  *string             `json:"model,omitempty"`
+	ModelClass             *ModelClass         `json:"modelClass,omitempty"`
+	Month                  *string             `json:"month,omitempty"`
+	OutputTokens           int                 `json:"outputTokens"`
+	PayingInstitutionId    *openapi_types.UUID `json:"payingInstitutionId,omitempty"`
+	Platform               *string             `json:"platform,omitempty"`
+	PriceRead              *string             `json:"priceRead,omitempty"`
+	Priced                 bool                `json:"priced"`
+	Sessions               int                 `json:"sessions"`
+	Turns                  int                 `json:"turns"`
+	WorkshopId             *openapi_types.UUID `json:"workshopId,omitempty"`
 }
 
 // User defines model for User.
@@ -2997,6 +3130,21 @@ type GetApiInvitesInstitutionInstitutionIdParams struct {
 type GetApiSessionsParams struct {
 	Search *string `form:"search,omitempty" json:"search,omitempty"`
 	SortBy *string `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+}
+
+// GetApiUsageParams defines parameters for GetApiUsage.
+type GetApiUsageParams struct {
+	From                *string       `form:"from,omitempty" json:"from,omitempty"`
+	To                  *string       `form:"to,omitempty" json:"to,omitempty"`
+	ApiKeyId            *string       `form:"apiKeyId,omitempty" json:"apiKeyId,omitempty"`
+	ApiKeyShareId       *string       `form:"apiKeyShareId,omitempty" json:"apiKeyShareId,omitempty"`
+	InstitutionId       *string       `form:"institutionId,omitempty" json:"institutionId,omitempty"`
+	PayingInstitutionId *string       `form:"payingInstitutionId,omitempty" json:"payingInstitutionId,omitempty"`
+	WorkshopId          *string       `form:"workshopId,omitempty" json:"workshopId,omitempty"`
+	GameId              *string       `form:"gameId,omitempty" json:"gameId,omitempty"`
+	GameShareId         *string       `form:"gameShareId,omitempty" json:"gameShareId,omitempty"`
+	Purpose             *UsagePurpose `form:"purpose,omitempty" json:"purpose,omitempty"`
+	GroupBy             *[]UsageGroup `form:"groupBy,omitempty" json:"groupBy,omitempty"`
 }
 
 // GetApiUsersParams defines parameters for GetApiUsers.
@@ -5080,6 +5228,51 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/updates/request (the `PostApiUpdatesRequest` operationId).
 	PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiUsage Sums the usage of AI models: the estimated cost in US
+	//
+	// dollars, the amounts used, and the sessions and turns played. One query
+	// serves every view of usage: the filters narrow what is summed, groupBy
+	// splits the sum into rows.
+	//
+	// Usage has a purpose: play is the playing of a session, edit everything
+	// else a key pays for (a cover, a voice sample, a review of the form, the
+	// choice of a theme, the admin's model test). A session's usage counts on
+	// the day the session started, also when it is played over several days;
+	// edit usage counts on the day it was used. Usage of edit belongs to no
+	// session, game, workshop, share link or place of play.
+	//
+	// Every filter is optional, and they combine: from and to bound the days
+	// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+	// workshop, game or share link each, purpose one purpose. Usage has two
+	// organisations: institutionId is where the session was played (the
+	// workshop's organisation, else the player's own), payingInstitutionId the
+	// one the paying share of the key belongs to (for a sponsorship or a share
+	// link, the share it draws from). gameShareId is the share or embed link the
+	// session was played through.
+	//
+	// In place of an id, none asks for the usage that has no such value:
+	// institutionId=none is what was played outside every organisation,
+	// payingInstitutionId=none what a key paid that is shared with none,
+	// workshopId=none what was played outside workshops, gameShareId=none what
+	// was played without a link, gameId=none the usage of no game. Edit usage has
+	// none of these but the paying organisation, so with none it is summed too
+	// unless purpose=play leaves it out. A key and a share are on all usage and
+	// take an id only.
+	//
+	// groupBy names the groupings, repeated to combine them; the rows come
+	// ordered by their values, in the order the groupings are named. Without
+	// groupBy the answer is one row, the sum of everything. Where there is
+	// neither usage nor a session, there is no row. A filter or grouping
+	// the query does not know, a day that is none, a to before its from, and an
+	// id that is none are refused with 400.
+	//
+	// A key's owner gets the usage of their own keys, an admin all usage. Usage
+	// the caller may not see is left out of the sums; a caller who may see none
+	// gets no rows.
+	//
+	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+	GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiUserMe The authenticated caller
 	//
@@ -9147,6 +9340,61 @@ func (c *Client) PostApiUpdatesRequestWithBody(ctx context.Context, contentType 
 // Corresponds with POST /api/updates/request (the `PostApiUpdatesRequest` operationId).
 func (c *Client) PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostApiUpdatesRequestRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiUsage Sums the usage of AI models: the estimated cost in US
+//
+// dollars, the amounts used, and the sessions and turns played. One query
+// serves every view of usage: the filters narrow what is summed, groupBy
+// splits the sum into rows.
+//
+// Usage has a purpose: play is the playing of a session, edit everything
+// else a key pays for (a cover, a voice sample, a review of the form, the
+// choice of a theme, the admin's model test). A session's usage counts on
+// the day the session started, also when it is played over several days;
+// edit usage counts on the day it was used. Usage of edit belongs to no
+// session, game, workshop, share link or place of play.
+//
+// Every filter is optional, and they combine: from and to bound the days
+// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+// workshop, game or share link each, purpose one purpose. Usage has two
+// organisations: institutionId is where the session was played (the
+// workshop's organisation, else the player's own), payingInstitutionId the
+// one the paying share of the key belongs to (for a sponsorship or a share
+// link, the share it draws from). gameShareId is the share or embed link the
+// session was played through.
+//
+// In place of an id, none asks for the usage that has no such value:
+// institutionId=none is what was played outside every organisation,
+// payingInstitutionId=none what a key paid that is shared with none,
+// workshopId=none what was played outside workshops, gameShareId=none what
+// was played without a link, gameId=none the usage of no game. Edit usage has
+// none of these but the paying organisation, so with none it is summed too
+// unless purpose=play leaves it out. A key and a share are on all usage and
+// take an id only.
+//
+// groupBy names the groupings, repeated to combine them; the rows come
+// ordered by their values, in the order the groupings are named. Without
+// groupBy the answer is one row, the sum of everything. Where there is
+// neither usage nor a session, there is no row. A filter or grouping
+// the query does not know, a day that is none, a to before its from, and an
+// id that is none are refused with 400.
+//
+// A key's owner gets the usage of their own keys, an admin all usage. Usage
+// the caller may not see is left out of the sums; a caller who may see none
+// gets no rows.
+//
+// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+func (c *Client) GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiUsageRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -15756,6 +16004,180 @@ func NewPostApiUpdatesRequestRequestWithBody(server string, contentType string, 
 	return req, nil
 }
 
+// NewGetApiUsageRequest constructs an http.Request for the GetApiUsage method
+func NewGetApiUsageRequest(server string, params *GetApiUsageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/usage")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApiKeyId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apiKeyId", *params.ApiKeyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApiKeyShareId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apiKeyShareId", *params.ApiKeyShareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "institutionId", *params.InstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PayingInstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "payingInstitutionId", *params.PayingInstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WorkshopId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workshopId", *params.WorkshopId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GameId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "gameId", *params.GameId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GameShareId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "gameShareId", *params.GameShareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Purpose != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "purpose", *params.Purpose, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GroupBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "groupBy", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiUserMeRequest constructs an http.Request for the GetApiUserMe method
 func NewGetApiUserMeRequest(server string) (*http.Request, error) {
 	var err error
@@ -19314,6 +19736,53 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/updates/request (the `PostApiUpdatesRequest` operationId).
 	PostApiUpdatesRequestWithResponse(ctx context.Context, body PostApiUpdatesRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiUpdatesRequestResponse, error)
+
+	// GetApiUsageWithResponse Sums the usage of AI models: the estimated cost in US
+	//
+	// dollars, the amounts used, and the sessions and turns played. One query
+	// serves every view of usage: the filters narrow what is summed, groupBy
+	// splits the sum into rows.
+	//
+	// Usage has a purpose: play is the playing of a session, edit everything
+	// else a key pays for (a cover, a voice sample, a review of the form, the
+	// choice of a theme, the admin's model test). A session's usage counts on
+	// the day the session started, also when it is played over several days;
+	// edit usage counts on the day it was used. Usage of edit belongs to no
+	// session, game, workshop, share link or place of play.
+	//
+	// Every filter is optional, and they combine: from and to bound the days
+	// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+	// workshop, game or share link each, purpose one purpose. Usage has two
+	// organisations: institutionId is where the session was played (the
+	// workshop's organisation, else the player's own), payingInstitutionId the
+	// one the paying share of the key belongs to (for a sponsorship or a share
+	// link, the share it draws from). gameShareId is the share or embed link the
+	// session was played through.
+	//
+	// In place of an id, none asks for the usage that has no such value:
+	// institutionId=none is what was played outside every organisation,
+	// payingInstitutionId=none what a key paid that is shared with none,
+	// workshopId=none what was played outside workshops, gameShareId=none what
+	// was played without a link, gameId=none the usage of no game. Edit usage has
+	// none of these but the paying organisation, so with none it is summed too
+	// unless purpose=play leaves it out. A key and a share are on all usage and
+	// take an id only.
+	//
+	// groupBy names the groupings, repeated to combine them; the rows come
+	// ordered by their values, in the order the groupings are named. Without
+	// groupBy the answer is one row, the sum of everything. Where there is
+	// neither usage nor a session, there is no row. A filter or grouping
+	// the query does not know, a day that is none, a to before its from, and an
+	// id that is none are refused with 400.
+	//
+	// A key's owner gets the usage of their own keys, an admin all usage. Usage
+	// the caller may not see is left out of the sums; a caller who may see none
+	// gets no rows.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+	GetApiUsageWithResponse(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*GetApiUsageResponse, error)
 
 	// GetApiUserMeWithResponse The authenticated caller
 	//
@@ -26215,6 +26684,54 @@ func (r PostApiUpdatesRequestResponse) ContentType() string {
 	return ""
 }
 
+type GetApiUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UsageResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiUsageResponse) GetJSON200() *UsageResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiUsageResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiUserMeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30849,6 +31366,59 @@ func (c *ClientWithResponses) PostApiUpdatesRequestWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParsePostApiUpdatesRequestResponse(rsp)
+}
+
+// GetApiUsageWithResponse Sums the usage of AI models: the estimated cost in US
+//
+// dollars, the amounts used, and the sessions and turns played. One query
+// serves every view of usage: the filters narrow what is summed, groupBy
+// splits the sum into rows.
+//
+// Usage has a purpose: play is the playing of a session, edit everything
+// else a key pays for (a cover, a voice sample, a review of the form, the
+// choice of a theme, the admin's model test). A session's usage counts on
+// the day the session started, also when it is played over several days;
+// edit usage counts on the day it was used. Usage of edit belongs to no
+// session, game, workshop, share link or place of play.
+//
+// Every filter is optional, and they combine: from and to bound the days
+// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+// workshop, game or share link each, purpose one purpose. Usage has two
+// organisations: institutionId is where the session was played (the
+// workshop's organisation, else the player's own), payingInstitutionId the
+// one the paying share of the key belongs to (for a sponsorship or a share
+// link, the share it draws from). gameShareId is the share or embed link the
+// session was played through.
+//
+// In place of an id, none asks for the usage that has no such value:
+// institutionId=none is what was played outside every organisation,
+// payingInstitutionId=none what a key paid that is shared with none,
+// workshopId=none what was played outside workshops, gameShareId=none what
+// was played without a link, gameId=none the usage of no game. Edit usage has
+// none of these but the paying organisation, so with none it is summed too
+// unless purpose=play leaves it out. A key and a share are on all usage and
+// take an id only.
+//
+// groupBy names the groupings, repeated to combine them; the rows come
+// ordered by their values, in the order the groupings are named. Without
+// groupBy the answer is one row, the sum of everything. Where there is
+// neither usage nor a session, there is no row. A filter or grouping
+// the query does not know, a day that is none, a to before its from, and an
+// id that is none are refused with 400.
+//
+// A key's owner gets the usage of their own keys, an admin all usage. Usage
+// the caller may not see is left out of the sums; a caller who may see none
+// gets no rows.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+func (c *ClientWithResponses) GetApiUsageWithResponse(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*GetApiUsageResponse, error) {
+	rsp, err := c.GetApiUsage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiUsageResponse(rsp)
 }
 
 // GetApiUserMeWithResponse The authenticated caller
@@ -36027,6 +36597,39 @@ func ParsePostApiUpdatesRequestResponse(rsp *http.Response) (*PostApiUpdatesRequ
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiUsageResponse parses an HTTP response from a GetApiUsageWithResponse call
+func ParseGetApiUsageResponse(rsp *http.Response) (*GetApiUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UsageResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error

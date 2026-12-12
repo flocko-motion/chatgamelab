@@ -41,6 +41,7 @@ type (
 	SystemSettings      = apiclient.SystemSettings
 	Site                = apiclient.SiteResp
 	EngineModels        = apiclient.EngineModelsResp
+	Usage               = apiclient.UsageResp
 	ModelTableRow       = apiclient.ModelTableRowView
 	UpdateState         = apiclient.SchemafUpdateState
 	Genre               = apiclient.GenreInfo

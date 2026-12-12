@@ -11,6 +11,23 @@ const (
 	MediumImage Medium = "image"
 )
 
+// ModelClass is the kind of model a model is, by what it takes and makes;
+// spending is summed by it.
+type ModelClass string
+
+const (
+	// ModelClassText takes and makes text only: the story, the tools.
+	ModelClassText ModelClass = "text"
+	// ModelClassImage makes pictures.
+	ModelClassImage ModelClass = "image"
+	// ModelClassTextAndAudio speaks or hears besides its text.
+	ModelClassTextAndAudio ModelClass = "text-and-audio"
+	// ModelClassLive holds a live conversation.
+	ModelClassLive ModelClass = "live"
+	// ModelClassUnknown is a model the model table lacks.
+	ModelClassUnknown ModelClass = "unknown"
+)
+
 // ModelFacts is what the engine knows of one model: what it takes, what it
 // makes, its price, read on a date from a source, as providers publish no
 // prices through their APIs, and, for a model a story thread runs on, its

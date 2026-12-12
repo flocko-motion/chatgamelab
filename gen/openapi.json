@@ -2467,6 +2467,16 @@
         ],
         "type": "object"
       },
+      "ModelClass": {
+        "enum": [
+          "text",
+          "image",
+          "text-and-audio",
+          "live",
+          "unknown"
+        ],
+        "type": "string"
+      },
       "ModelFacts": {
         "properties": {
           "in": {
@@ -5130,6 +5140,29 @@
         },
         "type": "object"
       },
+      "UsageGroup": {
+        "enum": [
+          "month",
+          "day",
+          "model",
+          "modelClass",
+          "institution",
+          "payingInstitution",
+          "workshop",
+          "game",
+          "gameShare",
+          "apiKey",
+          "apiKeyShare"
+        ],
+        "type": "string"
+      },
+      "UsagePurpose": {
+        "enum": [
+          "play",
+          "edit"
+        ],
+        "type": "string"
+      },
       "UsageRecord": {
         "properties": {
           "audioInputTokens": {
@@ -5202,6 +5235,121 @@
           "byModel",
           "totalCost",
           "complete"
+        ],
+        "type": "object"
+      },
+      "UsageResp": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/UsageSum"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "UsageSum": {
+        "properties": {
+          "apiKeyId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "apiKeyShareId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "audioInputTokens": {
+            "type": "integer"
+          },
+          "audioOutputTokens": {
+            "type": "integer"
+          },
+          "audioSeconds": {
+            "type": "number"
+          },
+          "cachedAudioInputTokens": {
+            "type": "integer"
+          },
+          "cachedInputTokens": {
+            "type": "integer"
+          },
+          "costUsd": {
+            "type": "number"
+          },
+          "day": {
+            "type": "string"
+          },
+          "gameId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "gameShareId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "images": {
+            "type": "integer"
+          },
+          "inputTokens": {
+            "type": "integer"
+          },
+          "institutionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modelClass": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
+          "month": {
+            "type": "string"
+          },
+          "outputTokens": {
+            "type": "integer"
+          },
+          "payingInstitutionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "priceRead": {
+            "type": "string"
+          },
+          "priced": {
+            "type": "boolean"
+          },
+          "sessions": {
+            "type": "integer"
+          },
+          "turns": {
+            "type": "integer"
+          },
+          "workshopId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "costUsd",
+          "priced",
+          "inputTokens",
+          "cachedInputTokens",
+          "outputTokens",
+          "audioInputTokens",
+          "cachedAudioInputTokens",
+          "audioOutputTokens",
+          "audioSeconds",
+          "images",
+          "sessions",
+          "turns"
         ],
         "type": "object"
       },
@@ -12747,6 +12895,138 @@
           }
         ],
         "summary": "Request the install of a version"
+      }
+    },
+    "/api/usage": {
+      "get": {
+        "description": "dollars, the amounts used, and the sessions and turns played. One query\nserves every view of usage: the filters narrow what is summed, groupBy\nsplits the sum into rows.\n\nUsage has a purpose: play is the playing of a session, edit everything\nelse a key pays for (a cover, a voice sample, a review of the form, the\nchoice of a theme, the admin's model test). A session's usage counts on\nthe day the session started, also when it is played over several days;\nedit usage counts on the day it was used. Usage of edit belongs to no\nsession, game, workshop, share link or place of play.\n\nEvery filter is optional, and they combine: from and to bound the days\n(YYYY-MM-DD, both included), the ids name one key, share, organisation,\nworkshop, game or share link each, purpose one purpose. Usage has two\norganisations: institutionId is where the session was played (the\nworkshop's organisation, else the player's own), payingInstitutionId the\none the paying share of the key belongs to (for a sponsorship or a share\nlink, the share it draws from). gameShareId is the share or embed link the\nsession was played through.\n\nIn place of an id, none asks for the usage that has no such value:\ninstitutionId=none is what was played outside every organisation,\npayingInstitutionId=none what a key paid that is shared with none,\nworkshopId=none what was played outside workshops, gameShareId=none what\nwas played without a link, gameId=none the usage of no game. Edit usage has\nnone of these but the paying organisation, so with none it is summed too\nunless purpose=play leaves it out. A key and a share are on all usage and\ntake an id only.\n\ngroupBy names the groupings, repeated to combine them; the rows come\nordered by their values, in the order the groupings are named. Without\ngroupBy the answer is one row, the sum of everything. Where there is\nneither usage nor a session, there is no row. A filter or grouping\nthe query does not know, a day that is none, a to before its from, and an\nid that is none are refused with 400.\n\nA key's owner gets the usage of their own keys, an admin all usage. Usage\nthe caller may not see is left out of the sums; a caller who may see none\ngets no rows.",
+        "operationId": "getApiUsage",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "apiKeyId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "apiKeyShareId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "institutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payingInstitutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workshopId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "gameId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "gameShareId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "purpose",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/UsagePurpose"
+            }
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "groupBy",
+            "required": false,
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/UsageGroup"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Sums the usage of AI models: the estimated cost in US"
       }
     },
     "/api/user/me": {
