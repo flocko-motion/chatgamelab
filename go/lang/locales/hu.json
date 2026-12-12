@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "511c1a97217e633a",
   "auth": {
     "ageGroup": {
       "description": "Ez segít, hogy a megfelelő védelmi és tartalmi irányelveket alkalmazzuk a fiókodra.",
       "label": "Életkor és védelmi csoport",
       "u13": "13–17 éves, szülői beleegyezés nélkül",
-      "u13Description": "Használhatod a ChatGameLabot. Erősebb védelmi beállítások vonatkoznak a fiókodra.",
+      "u13Description": "Használhatod a(z) {{siteName}} oldalt. A fiókodra szigorúbb védelmi beállítások vonatkoznak.",
       "u13p": "13–17 éves, szülői beleegyezéssel",
-      "u13pDescription": "Használhatod a ChatGameLabot, ha a szüleid beleegyeznek.",
+      "u13pDescription": "Használhatod a(z) {{siteName}} oldalt, ha a szüleid hozzájárulnak.",
       "u18": "18 éves vagy idősebb",
-      "u18Description": "Használhatod a ChatGameLabot.",
+      "u18Description": "Használhatod a(z) {{siteName}} oldalt.",
       "under13": "13 év alatt",
-      "under13Blocker": "Még nem hozhatsz létre saját fiókot. Ha 13 év alatti vagy, csak ifjúsági szervezeten keresztül használhatod a ChatGameLabot.",
-      "under13Description": "Még nem hozhatsz létre saját fiókot. Ha 13 év alatti vagy, csak ifjúsági szervezeten keresztül használhatod a ChatGameLabot."
+      "under13Blocker": "Még nem hozhatsz létre saját fiókot. Ha 13 év alatti vagy, a(z) {{siteName}} oldalt csak ifjúsági szervezeten keresztül használhatod.",
+      "under13Description": "Még nem hozhatsz létre saját fiókot. Ha 13 év alatti vagy, a(z) {{siteName}} oldalt csak ifjúsági szervezeten keresztül használhatod."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Kérjük, várj, amíg átirányítunk a bejelentkezési oldalra.",
         "title": "Átirányítás Auth0-ra..."
       },
-      "role": {
-        "admin": "Bejelentkezés adminisztrátorként",
-        "guest": "Bejelentkezés vendégként",
-        "student": "Bejelentkezés diákként",
-        "teacher": "Bejelentkezés tanárként"
-      },
       "unavailable": {
         "message": "Ezen a példányon nincs bejelentkezés. A műhely vendégei ehelyett megadhatják a kódjukat.",
         "title": "A bejelentkezés nem érhető el"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "Így jelensz meg a ChatGameLabban (legfeljebb 24 karakter).",
+      "accountNameDescription": "Így jelensz meg a(z) {{siteName}} oldalon (legfeljebb 24 karakter).",
       "accountNameLabel": "Megjelenített név",
       "cityLabel": "Település",
       "confirmAdult": "Legalább 18 éves vagyok.",
@@ -60,9 +53,10 @@
         "emailDescription": "Erre a címre küldjük a nyilatkozat szövegét tartalmazó visszaigazolást.",
         "introExisting": "A „{{name}}” szervezeteteknek mostantól online visszaigazolt nyilatkozata van. Ez felváltja a korábban aláírt felhasználási megállapodást. Kérjük, olvasd el, és intézményetek nevében fogadd el.",
         "introNewVersion": "A nyilatkozat frissült ({{version}}. verzió). Kérjük, olvasd el az új változatot, és a „{{name}}” szervezetetek nevében fogadd el.",
-        "introWithdrawn": "A „{{name}}” szervezetetek nyilatkozathoz adott hozzájárulását visszavonták, ezért a szervezet fel van függesztve. Kérjük, olvasd el a nyilatkozatot, és intézményetek nevében fogadd el, hogy ismét használhassátok a ChatGameLabot.",
+        "introWithdrawn": "A „{{name}}” szervezetetek visszavonta a nyilatkozathoz adott hozzájárulását, ezért a szervezet felfüggesztett állapotba került. Kérjük, olvasd el a nyilatkozatot, és az intézményetek nevében járulj hozzá a(z) {{siteName}} ismételt használatához.",
+        "later": "Később",
         "logout": "Kijelentkezés",
-        "oneHeadIsEnough": "Elegendő, ha a szervezet egyik vezetője elfogadja. Addig a szervezetetek fel van függesztve: tagjai nem használhatják a ChatGameLabot.",
+        "oneHeadIsEnough": "Elég, ha a szervezet egyik vezetője hozzájárul. Addig a szervezetetek felfüggesztett állapotban van: tagjai nem használhatják a(z) {{siteName}} oldalt.",
         "submit": "Elfogadom",
         "title": "A nyilatkozat megerősítése"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Legfeljebb {{max}} karakter. Kérjük, rövidítsd le, vagy válassz egy javaslatot."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Műhely elhagyása",
-        "message": "Biztosan el akarod hagyni ezt a műhelyt? Új meghívó linkre lesz szükséged a visszacsatlakozáshoz.",
-        "title": "Elhagyod a műhelyt?"
-      },
-      "leaveWorkshop": "Műhely elhagyása",
-      "organization": "Szervezet",
-      "role": "Műhelyrésztvevő",
-      "workshop": "Műhely"
-    },
     "profile": {
-      "ageGroup": "Korosztály",
-      "ageGroupDescription": "Meghatározza, milyen tartalmi irányelvek vonatkoznak a játékaidra. Ezt bármikor módosíthatod.",
       "ageGroupSection": "Életkor és védelmi csoport",
-      "ageGroupU13": "13–17 éves",
-      "ageGroupU18": "18+",
       "gamesCreated": "Létrehozott játékok",
       "gamesPlayed": "Lejátszott játékok",
       "guestCode": {
@@ -154,19 +133,12 @@
       "noRole": "Nincs szerepkör megadva",
       "organization": "Szervezet",
       "organizationSection": "Szervezet és szerepkör",
-      "participantCode": {
-        "error": "A hozzáférési kód nem tölthető be.",
-        "hint": "Készíts fényképet erről a kódról, vagy írd le, és tartsd titokban. Segítségével bármikor, bármilyen eszközön visszajuthatsz a fiókodba: írd be a kezdőlapon a „Kód megadása” alatt található mezőbe, vagy olvasd be a QR-kódot.",
-        "longTokenHint": "Készíts fényképet a QR-kódról, vagy mentsd el a hivatkozást, és tartsd titokban. Segítségével bármikor visszajuthatsz a fiókodba. A műhelyvezető egy rövid, négy szóból álló kódot adhat a hozzáférés visszaállításával.",
-        "title": "A hozzáférési kódod"
-      },
       "role": "Szerepkör",
       "roles": {
         "admin": "Adminisztrátor",
         "guest": "Vendég",
         "head": "Szervezetvezető",
         "individual": "Egyéni",
-        "participant": "Résztvevő",
         "staff": "Műhelyvezető"
       },
       "statisticsSection": "Statisztikák",
@@ -175,12 +147,6 @@
       "workshopSection": "Műhely és szervezet"
     },
     "register": {
-      "ageGroupLabel": "Korosztály",
-      "ageGroupRequired": "Kérjük, válaszd ki a korosztályodat",
-      "ageGroupU13": "13–17 éves",
-      "ageGroupU18": "18 éves vagy idősebb",
-      "ageGroupUnder13": "13 év alatt",
-      "ageGroupUnder13Error": "A ChatGameLab használatához legalább 13 évesnek kell lenned.",
       "cancelButton": "Mégse",
       "emailDescription": "Nem kötelező. Fontos értesítésekhez fogjuk használni.",
       "emailLabel": "E-mail-cím",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Már van fiókod?",
       "backButton": "Vissza",
-      "chooseType": "Hogyan szeretnéd használni a ChatGameLabot?",
+      "chooseType": "Hogyan szeretnéd használni a(z) {{siteName}} oldalt?",
       "continueButton": "Tovább a regisztrációhoz",
       "description": "Az Auth0-t használjuk hitelesítési szolgáltatóként a felhasználói fiókok kezeléséhez. Át fogunk irányítani az Auth0-ra a fiók létrehozásához, majd ide visszatérve fejezheted be a profilodat.",
-      "educatorDescription": "Használd a ChatGameLabot műhelymunkákon, tanórákon vagy a szervezetedben",
-      "educatorModal": {
-        "closeButton": "Bezárás",
-        "copied": "Másolva!",
-        "copyEmail": "E-mail cím másolása",
-        "eduInfo": "Tudj meg többet a ChatGameLab oktatási célú használatáról:",
-        "intro": "Ha a ChatGameLabot a szervezeteddel (iskola, egyetem, intézmény) szeretnéd használni, kövesd az alábbi lépéseket:",
-        "registerButton": "Személyes fiók létrehozása",
-        "step1": "1. Hozz létre egy személyes fiókot",
-        "step1Description": "Először hozd létre a személyes fiókodat. Ez lesz a bejelentkezésed a platformra.",
-        "step2": "2. Küldj nekünk e-mailt",
-        "step2Description": "Írj egy e-mailt ide:",
-        "step2Item1": "A regisztrált e-mail címed",
-        "step2Item2": "A szervezeted neve (iskola, intézmény stb.)",
-        "step2WithInfo": "amely tartalmazza:",
-        "step3": "3. Beállítjuk a szervezetedet",
-        "step3Description": "Létrehozzuk a szervezetedet, és téged jelölünk ki vezetőnek. Ezután meghívhatod a kollégákat, és beállíthatsz műhelyeket.",
-        "title": "Oktatói és szakmai hozzáférés"
-      },
-      "educatorTitle": "Oktató / szakember",
+      "educatorDescription": "Használd a(z) {{siteName}} oldalt műhelyfoglalkozásokon, tanórákon vagy a szervezetetekben",
       "individualDescription": "Készíts és játssz mesterséges intelligenciával támogatott szöveges kalandokat",
       "individualTitle": "Személyes fiók",
       "loginLink": "Bejelentkezés",
       "organizationExistingAccount": "A szervezetek új bejelentkezéssel regisztrálnak. Már van fiókod?",
-      "organizationIntro": "Ifjúsági központok, iskolák és más intézmények számára, amelyek műhelyekben szeretnék használni a ChatGameLabot.",
+      "organizationIntro": "Ifjúsági központoknak, iskoláknak és más intézményeknek, amelyek műhelyfoglalkozásokon szeretnék használni a(z) {{siteName}} oldalt.",
       "organizationStep1": "Az Auth0 segítségével létrehozod a bejelentkezésedet (e-mail-cím és jelszó).",
       "organizationStep2": "Megadod a saját és az intézményed adatait, beállítod a gyermekvédelmi szabályt, és elfogadod a nyilatkozatot.",
       "organizationStep3": "Az űrlap elküldése után a szervezet azonnal aktiválódik, és műhelyeket hozhatsz létre.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Fiók",
-      "ageGroupDescription": "Meghatározza, milyen tartalmi irányelvek vonatkoznak a játékaidra.",
-      "ageGroupLabel": "Korosztály",
-      "ageGroupU13": "13–17 éves",
-      "ageGroupU18": "18 éves vagy idősebb",
-      "emailChangeNote": "Az e-mail-cím módosításához vedd fel a kapcsolatot az oldal adminisztrátorával.",
       "emailDescription": "Opcionális. A szervezetek ezen keresztül hívhatják meg; másik fiók nem használhatja.",
       "emailLabel": "E-mail",
       "emailPlaceholder": "te@pelda.hu",
@@ -288,9 +230,7 @@
           "title": "Meghívó törlése"
         },
         "role": "Szerepkör",
-        "searchPlaceholder": "Keresés e-mail, szerepkör, státusz vagy szervezet szerint...",
         "sort": {
-          "label": "Rendezés",
           "modifiedAt-asc": "Módosítva (legrégebbi)",
           "modifiedAt-desc": "Módosítva (legújabb)",
           "organization-asc": "Szervezet (A–Z)",
@@ -347,7 +287,6 @@
         "postalCode": "Irányítószám",
         "removeMember": "Tag eltávolítása",
         "removeMemberConfirm": "Biztosan eltávolítod {{name}}-t ebből a szervezetből?",
-        "searchPlaceholder": "Keresés a szervezetek között...",
         "sendInvite": "Meghívó küldése",
         "status": "Állapot és hozzájárulás",
         "statusActive": "Aktív",
@@ -364,16 +303,6 @@
         "title": "Szervezetek kezelése"
       },
       "registrations": {
-        "bell": {
-          "empty": "Az elmúlt két hétben egyetlen szervezet sem regisztrált.",
-          "intro_one": "Ez a szervezet az elmúlt két hétben regisztrált, és már aktiválva van.",
-          "intro_other": "Ez a {{count}} szervezet az elmúlt két hétben regisztrált, és már aktiválva van.",
-          "label": "Új szervezetek",
-          "later": "Később",
-          "open": "Áttekintés megnyitása",
-          "suspendHint": "Az e-mail-címek jelenleg nincsenek megerősítve. Nézd át röviden az új szervezeteket, és függeszd fel őket az áttekintésben, ha valami nincs rendben.",
-          "title": "Új szervezetek"
-        },
         "date": "Regisztrálva",
         "description": "Az elmúlt két hétben önállóan regisztrált szervezetek. Az e-mail-cím megerősítése nélkül is azonnal aktívak; nézd át őket, és függessz fel egyet, ha valami nincs rendben.",
         "empty": "Az elmúlt két hétben egyetlen szervezet sem regisztrált önállóan.",
@@ -396,8 +325,6 @@
           "all": "Minden felhasználó",
           "noGuests": "Vendégek nélkül"
         },
-        "hideGuests": "Vendégek elrejtése ({{count}})",
-        "hideGuestsShort": "Vendégek ({{count}})",
         "joined": "Csatlakozott",
         "loadError": "Nem sikerült betölteni a felhasználókat",
         "makeAdmin": "Adminná tesz",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Admin szerepkör eltávolítása",
         "removeAdminWarning": "A felhasználó elveszíti minden adminisztrátori jogosultságát.",
         "role": "Szerepkör",
-        "searchPlaceholder": "Keresés név, e-mail, szerepkör vagy szervezet alapján...",
-        "showing": "{{count}} / {{total}} felhasználó megjelenítve",
         "signUpInProgress": "Regisztráció folyamatban",
         "signingUp": "Regisztrálás",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "E-mail (Z–A)",
           "joined-asc": "Csatlakozás (legrégebbi)",
           "joined-desc": "Csatlakozás (legújabb)",
-          "label": "Rendezés",
           "name-asc": "Név (A–Z)",
           "name-desc": "Név (Z–A)",
           "organization-asc": "Szervezet (A–Z)",
@@ -458,7 +382,6 @@
       "high": "Magas",
       "label": "MI minőségi szint",
       "low": "Takarékos",
-      "max": "Max (Prémium + Hang)",
       "medium": "Kiegyensúlyozott",
       "newSessionsOnly": "Ez a szint csak az új munkamenetekre vonatkozik. A meglévők megtartják a kezdéskor beállított szintet.",
       "serverDefault": "Szerver alapértelmezett"
@@ -470,7 +393,6 @@
         "message": "Ez létrehozza a(z) „{{name}}” játék másolatát a játékaid között.",
         "title": "Játék másolása"
       },
-      "copyGame": "Játék másolása",
       "empty": {
         "conditions": {
           "favorites": "a kedvenceid között",
@@ -581,8 +503,6 @@
         "toggle": "Megosztások és szponzorációk",
         "unknownGame": "Ismeretlen játék",
         "unknownOrg": "Ismeretlen szervezet",
-        "unknownUser": "Ismeretlen felhasználó",
-        "unknownWorkshop": "Ismeretlen műhely",
         "unlimited": "Korlátlan felhasználás"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "pl. alma vidra torony",
       "submit": "Folytatás",
       "title": "Kód megadása",
-      "unknown": "Ezzel most nem sikerült belépni. Először ellenőrizd a helyesírást, szóról szóra. A kötőjelek és a szóközök nem számítanak. Ha a kód helyes, lehet, hogy már nem érvényes: a kódokat lecserélhetik, és a hozzáférés a workshop után megszűnik. Kérj ezután új kódot a workshop vezetőjétől.",
+      "unknown": "Ezzel most nem sikerült belépni. Először ellenőrizd a helyesírást, szóról szóra. A kötőjelek és a szóközök nem számítanak. Ha a kód helyes, lehet, hogy már nem érvényes: a kódokat lecserélhetik, vagy a workshop vezetője lezárhatta a workshopot (ez a workshop után bármikor megtörténhet). Kérj ezután új kódot a workshop vezetőjétől.",
       "wrongLength": "A kód három- vagy négyszavas."
     },
     "error": "Hiba",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institut für Medienpädagogik",
       "programmedBy": "Programozta"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "Hamarosan újra játszhatsz itt.",
-        "title": "A játékfelületet újraépítjük"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Törlés",
-        "edit": "Szerkesztés",
-        "export": "Exportálás",
-        "play": "Játék",
-        "view": "Megtekintés"
-      },
       "badges": {
         "myGame": "Saját játék",
         "public": "Nyilvános",
@@ -686,7 +591,6 @@
         "namePlaceholder": "pl. Űrkaland",
         "publicDescription": "A nyilvános játékok minden felhasználó számára láthatók és játszhatók ezen a platformon.",
         "publicLabel": "Játék nyilvánossá tétele",
-        "publicOwnerOnly": "Csak a játék létrehozója teheti nyilvánossá a játékot.",
         "submit": "Játék létrehozása",
         "title": "Új játék létrehozása"
       },
@@ -716,6 +620,7 @@
         "statusFields": "Játékértékek",
         "statusFieldsHint": "Mit kövessen a játék? Például élet, pontok vagy lőszer. A játék megjegyzi és frissíti ezeket az értékeket játék közben.",
         "theme": "Téma",
+        "themeAuto": "Automatikus (a játékhoz illő)",
         "themeDefault": "Alapértelmezett megjelenés",
         "themeHint": "A játék megjelenése.",
         "voiceStyle": "Hangstílus",
@@ -764,7 +669,7 @@
           "keep": "Megtartom",
           "keepFile": "Tartsd meg a fájlt, így később újra importálhatod a játékot ide vagy egy másik ChatGameLab-szerverre.",
           "label": "Játék törlése",
-          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a kártyája, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
+          "whatGoes": "A(z) „{{name}}” végleg eltűnik: a címe, története, képei és megosztási hivatkozásai. A játékosok többé nem indíthatják el. Ez nem vonható vissza."
         },
         "done": "kész",
         "doneButton": "Kész",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Kódrészlet másolása",
           "incomplete": "Válaszd ki, mi fizet a kódrészletért.",
+          "mode": "Hogyan zajlik a játék",
+          "modeChoose": "A játékos választ",
+          "modeHint": "Ez a játék élőben vagy felváltva játszható. Válassz ki előre egy lehetőséget a kérdés kihagyásához; ha a kulcs csak az egyik módot támogatja, az lesz használva.",
           "noKeys": "Nincs használható MI-kulcsod a fizetéshez. Adj hozzá egyet, vagy kérj egyet a szervezetedtől.",
           "noOrganisation": "A beágyazás szervezetek játékaihoz használható: a műhelyeikben vagy a vezetőik és munkatársaik által írt játékokhoz. Ez a játék nem tartozik szervezethez.",
           "noPages": "Először regisztráld a szervezeted webhelyét: azt az oldalt, ahol a játékaitok futni fognak. Egy adminisztrátor jóváhagyja, ezután a játék ott is elindulhat.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "A szervered beilleszti a látogató és az oldalmegtekintés azonosítóját; az oldalad callbackje mindkettőt megkapja.",
           "styleLink": "Formázd saját CSS-sel →",
           "toggle": "Beágyazás webhelyre",
-          "toggleHint": "Megjeleníti ezt a játékot a szervezeted ellenőrzött oldalán, a ChatGameLab körítése nélkül. A látogatók vendégként játszanak; a választott kulcs fizet.",
+          "toggleHint": "Megjeleníti ezt a játékot a szervezetetek ellenőrzött oldalán, a(z) {{siteName}} körítését nélkülözve. A látogatók vendégként játszanak; a választott kulcs fizet.",
           "waitingForApproval": "A szervezet oldala egy adminisztrátor jóváhagyására vár. Addig a játék nem indul el ott."
         },
         "fillIn": "Töltsd ki a szakaszokat, amíg mind zöld nem lesz.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Ezt látják a játékosok a galériában: a címet és a rövid leírást.",
-            "label": "Kártya"
+            "label": "Cím és leírás"
           },
           "look": {
             "intro": "Így néznek ki a játék képei és az oldala.",
@@ -834,6 +742,14 @@
             "label": "Hang"
           },
           "story": {
+            "duo": {
+              "intro": "Kik a szereplők, és hol kezdődik a beszélgetésük.",
+              "label": "Szereplők"
+            },
+            "encounter": {
+              "intro": "Ki a szereplő, és hogyan köszönti a játékost.",
+              "label": "Szereplő"
+            },
             "intro": "Mi történik a játékban, és hogyan kezdődik.",
             "label": "Történet"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Milyen a történet hangzása, amikor felolvassák."
           },
           "builtInVoice": "Beépített hang",
+          "choices": {
+            "any": "Bármilyen",
+            "custom": "Egyéni",
+            "female": "Női",
+            "male": "Férfi"
+          },
+          "choicesHint": "Férfi, női vagy bármilyen: a történethez illő beépített hang.",
+          "customHint": "Egyéni: saját hang, amelyet a leírás alapján hozunk létre.",
           "duo": {
             "voiceStyle": "A szereplők hangjai",
             "voiceStyleHint": "Minden szereplő saját hangot kap."
@@ -895,10 +819,16 @@
             "greeting": "Üdvözöllek! Gyere be, ülj le, és mondd el, mi szél hozott ide.",
             "narration": "A történet egy csendes reggelen kezdődik, amikor egy keskeny ösvény az ismeretlenbe vezet."
           },
+          "slots": {
+            "a": "Első szereplő",
+            "b": "Második szereplő",
+            "character": "Szereplő",
+            "narrator": "Narrátor"
+          },
           "status": {
             "builtIn": "Még nincs leírás: a játék beépített hangon szólal meg, amíg le nem írod a hangot.",
-            "ownVoice": "Ehhez a leíráshoz saját hang készült az MI-kulcsoddal.",
-            "steered": "A történetet egy beépített hang olvassa fel a leírásnak megfelelően."
+            "cast": "A játék indulásakor kiválasztja a választott típusú, a történethez legjobban illő beépített hangot. A leírás határozza meg, hogyan beszél.",
+            "ownVoice": "Ehhez a leíráshoz saját hang készült az MI-kulcsoddal."
           },
           "stop": "Hangminta leállítása"
         },
@@ -939,10 +869,6 @@
         "titleView": "Játék",
         "untitled": "Cím nélküli játék"
       },
-      "empty": {
-        "description": "Hozd létre az első játékodat, és induljon az interaktív MI-kaland!",
-        "title": "Még nincs játék"
-      },
       "errors": {
         "loadFailed": "Nem sikerült betölteni a játékokat. Próbáld újra.",
         "nameRequired": "A játék neve kötelező",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Létrehozva",
         "creator": "Készítő",
-        "me": "Én",
         "modified": "Módosítva",
         "name": "Név",
         "playCount": "Lejátszások",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Kaland",
-        "npc-duo": "Beszélgetés",
-        "npc-live": "Szereplő"
+        "discussion": "Vita",
+        "npc": "Karakter"
       },
       "importExport": {
         "coverFailed": "A játék importálása sikerült, de a borítóját nem sikerült ellenőrizni. A szerkesztőben újat rajzoltathatsz.",
@@ -982,7 +907,6 @@
         "importButton": "Játék importálása"
       },
       "newGame": "Új játék",
-      "playNow": "Játssz most",
       "privacyHint": "A játék neve és leírása nyilvánosan láthatóvá válhat. Kérjük, ne használj valódi neveket.",
       "privacyHintShort": "Nyilvánosan láthatóvá válhat – kérjük, ne használj valódi neveket.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Aktív",
         "privateShareLink": "Privát megosztási link",
         "privateShareLinkDescription": "A privát megosztási linkeket továbbadhatod másoknak. Akinek megvan a link, fiók nélkül, névtelenül játszhatja a játékot. A költségek fedezéséhez ki kell választani egy API-kulcsot.",
-        "publicGameWorkshopHint": "Ez egy nyilvános játék, és nem része a műhelyednek. Műhely módban a nyilvános játékokhoz nem érhetők el megosztási beállítások.",
         "publicSponsoring": "Nyilvános szponzorálás",
         "publicSponsoringDescription": "A platform minden felhasználója ingyen játszhat ezzel a játékkal – a hozzárendelt API-kulcsod fedezi a költséget.",
         "sectionTitle": "Megosztási lehetőségek",
-        "sectionTitleShareOnly": "Megosztási lehetőségek",
-        "workshopShareRequiresPublic": "A játékot nyilvánossá kell tenni, mielőtt megosztható lenne a műhelyben."
+        "sectionTitleShareOnly": "Megosztási lehetőségek"
       },
       "sort": {
         "createdAt-asc": "Létrehozva (legrégebbi)",
@@ -1145,7 +1067,6 @@
           "zombie": "Zombi"
         }
       },
-      "title": "Általam létrehozott játékok",
       "viewModal": {
         "readOnlyNotice": "Ezt a játékot más felhasználó hozta létre. A részleteket megtekintheted, de nem szerkesztheted. A „Másolás” gombbal készíthetsz saját szerkeszthető verziót.",
         "title": "Játék részletei"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API-kulcsok",
       "closeNavigation": "Navigációs menü bezárása",
       "contact": "Kapcsolat",
+      "contactHint": "Vedd fel a kapcsolatot a(z) {{siteName}} csapatával",
       "goToDashboard": "Ugrás az irányítópultra",
       "leaveWorkshopMode": "Műhely mód elhagyása",
       "leaveWorkshopModeTooltip": "Lépj ki a műhely módból és térj vissza a normál nézetbe",
@@ -1172,25 +1094,6 @@
     "help": "Súgó",
     "home": {
       "codeCta": "Kód megadása",
-      "features": {
-        "create": {
-          "description": "Készíts interaktív, MI által vezérelt szöveges kalandokat",
-          "title": "Kalandok létrehozása"
-        },
-        "learn": {
-          "description": "Tökéletes oktatási műhelyekhez és tanórai foglalkozásokhoz",
-          "title": "Tanulás és tanítás"
-        },
-        "play": {
-          "description": "Csatlakozz barátaidhoz közös történetmesélő kalandokban",
-          "title": "Játsszatok együtt"
-        },
-        "title": "Miért a ChatGameLab?",
-        "understand": {
-          "description": "Fedezd fel, hogyan hoznak létre történeteket az MI modellek, és tanuld meg a működésüket",
-          "title": "Értsd meg az MI-t"
-        }
-      },
       "loginCta": "Jelentkezz be és fedezd fel",
       "splashDescription": "Oktatási platform MI által vezérelt szöveges kalandjátékok készítéséhez és lejátszásához. Tökéletes tanároknak, diákoknak és kreatív történetmesélőknek."
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "Bejelentkeztetünk..."
       },
-      "participant": {
-        "loggingIn": "Bejelentkeztetés..."
-      },
       "success": {
         "message": "Sikeresen csatlakoztál a műhelyhez. Átirányítás...",
         "title": "Üdvözlünk!"
-      },
-      "switchWorkshop": {
-        "message": "A jelenlegi műhelyben lévő játékaid és előrehaladásod megmarad, de nem férsz hozzá, amíg nem csatlakozol újra.",
-        "stayButton": "Maradás a jelenlegi műhelyben",
-        "switchButton": "Műhely váltása",
-        "title": "Műhelyt váltasz?",
-        "warning": "Jelenleg a(z) „{{currentWorkshop}}” műhelyben vagy. A(z) „{{newWorkshop}}” műhelyhez csatlakozva kilépsz a mostaniból."
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "Kijelentkezés",
     "me": "Én",
     "myGames": {
-      "continue": "Játék",
       "copyConfirm": {
         "confirm": "Játék másolása",
         "message": "Ez létrehozza a(z) „{{name}}” játék másolatát a játékaid között.",
         "title": "Játék másolása"
       },
-      "copyGame": "Játék másolása",
       "empty": {
         "description": "Hozd létre az első játékod, és induljon az interaktív MI-kaland!",
         "title": "Még nincs játék"
       },
-      "favorite": "Hozzáadás a kedvencekhez",
       "filters": {
         "all": "Összes",
         "favorites": "Kedvencek"
       },
-      "play": "Játék",
-      "restart": "Újrakezdés",
       "restartConfirm": {
         "confirm": "Újrakezdés",
         "message": "Biztosan újra szeretnéd kezdeni a(z) „{{game}}” játékot? Az eddigi előrehaladásod el fog veszni.",
         "title": "Játék újrakezdése"
       },
-      "title": "Saját játékaim",
-      "unfavorite": "Eltávolítás a kedvencekből"
+      "title": "Saját játékaim"
     },
     "myOrganization": {
       "actions": "Műveletek",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "Minden platform",
         "allowPublicSponsoring": "Nyilvános szponzoráció engedélyezése",
         "allowPublicSponsoringDesc": "Ez a kulcs használható játékok nyilvános szponzorálására.",
-        "filterByPlatform": "Szűrés platform szerint",
         "freeUseKey": {
           "description": "Állíts be egy ingyenes használatú kulcsot, hogy a szervezet minden tagja saját API-kulcs nélkül is játszhasson.",
           "remove": "Eltávolítás",
@@ -1330,13 +1216,10 @@
         "platform": "Platform",
         "publicSponsoring": "Nyilvános szponzoráció",
         "removeShare": "Eltávolítás a szervezetből",
-        "searchPlaceholder": "Keresés név vagy tulajdonos alapján...",
         "selectKey": "API-kulcs kiválasztása",
         "selectKeyPlaceholder": "Válassz megosztandó kulcsot...",
         "share": "Megosztás",
-        "shareKey": "Kulcs megosztása",
         "shareKeyTitle": "API-kulcs hozzáadása a szervezethez",
-        "showDetails": "Részletek megjelenítése",
         "title": "Szervezeti API-kulcsok"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "Személyes kulcsok"
       },
       "declaration": {
+        "agree": "Elolvasom és elfogadom",
         "consented": "A szervezetetek {{date}} dátummal elfogadta a {{version}}. verziót.",
+        "goAgree": "Ugrás a szervezethez",
+        "newVersion": "Elérhető a hozzájárulási nyilatkozat új, {{version}}. verziója. A szervezetetek aktív marad; kérjük, olvassátok el, és fogadjátok el a nevében.",
         "title": "Hozzájárulási nyilatkozat",
         "withdraw": "Hozzájárulás visszavonása",
-        "withdrawConfirm": "Hozzájárulás nélkül a szervezetetek fel van függesztve: egyetlen tag sem használhatja a ChatGameLabot, amíg valamelyik vezető újra el nem fogadja a nyilatkozatot. Az adatok megmaradnak.",
+        "withdrawConfirm": "Hozzájárulás nélkül a szervezetetek felfüggesztett állapotba kerül: egyetlen tag sem használhatja a(z) {{siteName}} oldalt, amíg egy vezető ismét hozzá nem járul. Az adataitok megmaradnak.",
         "withdrawFailed": "Ez nem sikerült. Kérjük, próbáld újra.",
         "withdrawTitle": "Visszavonod a hozzájárulást?"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "Tanár meghívása",
       "inviteTeacherDescription": "Küldj meghívót, hogy egy tanár csatlakozhasson a szervezethez.",
       "inviteTeacherTitle": "Tanár meghívása",
-      "inviteUser": "Felhasználó meghívása",
-      "inviteUserDescription": "Küldj meghívót egy felhasználónak szerepkör nélküli csatlakozáshoz.",
-      "inviteUserTitle": "Felhasználó meghívása",
       "lastHeadError": "Te vagy az utolsó vezető ebben a szervezetben. Ha távozni szeretnél, fordulj az oldal adminisztrátoraihoz.",
       "leaveConfirm": "Biztosan elhagyod a(z) „{{name}}” szervezetet?",
       "leaveError": "Nem sikerült elhagyni a szervezetet. Próbáld újra.",
@@ -1433,7 +1316,6 @@
       "removeTitle": "Tag eltávolítása",
       "removeWarning": "A felhasználó elveszíti a szervezethez való hozzáférést.",
       "role": "Szerepkör",
-      "searchPlaceholder": "Keresés a tagok között...",
       "showing": "{{count}} tag",
       "sort": {
         "label": "Rendezés",
@@ -1449,15 +1331,16 @@
         "approved": "Jóváhagyva",
         "callbackShown": "Callback: {{url}}",
         "callbackUrl": "Callback-cím",
-        "callbackUrlHint": "Itt kérdez a ChatGameLab minden indítás előtt. Néhány másodpercen belül válaszolnia kell.",
+        "callbackUrlHint": "Itt kérdez rá a(z) {{siteName}} minden indítás előtt. Néhány másodpercen belül válaszolnia kell.",
         "copied": "Másolva",
         "copy": "Oldalazonosító másolása",
         "edit": "Oldal módosítása",
         "editReapproval": "Ez a cím egy másik webhelyen található, amely ismét adminisztrátori jóváhagyásra vár; addig a játékok ott nem indulnak el. Ugyanazon a webhelyen egy másik port vagy útvonal továbbra is jóváhagyott marad.",
         "editTitle": "Az oldal módosítása",
         "empty": "Még nincs ellenőrzött oldal.",
-        "intro": "Az ellenőrzött oldal a szervezeted webhelyének olyan oldala, amely megjelenítheti a beágyazott játékokat. Mielőtt egy játék ott elindulna, a ChatGameLab megkérdezi az oldal callbackjét, hogy elindulhat-e, az alábbi oldalazonosítóval, valamint a látogató és a kérés azonosítójával, amelyeket az oldalad továbbít. A játékot csak a {\"ok\": true} válasz indítja el.",
+        "intro": "Az ellenőrzött oldal a szervezetetek webhelyének olyan oldala, amely megjelenítheti a beágyazott játékaitokat. Mielőtt ott elindulna egy játék, a(z) {{siteName}} megkérdezi az oldal callbackjét, hogy elindítsa-e, és átadja az alábbi oldalazonosítót, valamint a látogató és a kérés azonosítóját, amelyeket az oldalatok továbbít. Csak a {\"ok\": true} válasz indítja el a játékot.",
         "pageId": "Oldalazonosító",
+        "pageIdStays": "Az oldalazonosító a címek módosításakor is megmarad, így az oldalatok kódján nem kell változtatni.",
         "pageUrl": "Oldalcím",
         "pageUrlHint": "Az oldal, amelybe a játékaid be vannak ágyazva. Csak annak webhelye jelenítheti meg őket.",
         "remove": "Oldal eltávolítása",
@@ -1471,20 +1354,12 @@
         "active": "Aktív",
         "activeDescription": "Az aktív műhelyhez a résztvevők csatlakozhatnak és játékokat hozhatnak létre.",
         "activeLabel": "Aktív",
-        "addIndividual": "Szervezeti tag hozzáadása",
         "addIndividualError": "Nem sikerült tagot hozzáadni a műhelyhez.",
-        "addIndividualHint": "Egy felhasználó hozzáadása automatikusan műhely módba helyezi őt. A műhely nézetet fogja látni a megszokott irányítópult helyett. Csak akkor tedd, ha ez a cél.",
-        "addIndividualStaffNote": "A vezetőknek és tanároknak saját maguknak kell csatlakozniuk a műhelyekhez a műhelylistán keresztül – itt nem szerepelnek.",
-        "addIndividualSuccess": "Tag hozzáadva",
-        "addIndividualSuccessMessage": "{{name}} csatlakozott a műhelyhez.",
-        "addIndividualTitle": "Egyéni felhasználó hozzáadása a műhelyhez",
         "addToWorkshop": "Hozzáadás a műhelyhez",
         "aiQualityTierHint": "MI válaszok minőségi szintje. A magasabb szintek többe kerülnek, de jobb minőséget adhatnak. Üresen hagyva a szerver alapértelmezést használja.",
         "allowGameSharing": "Játékmegosztás engedélyezése",
         "allowGameSharingHint": "Ha engedélyezed, a résztvevők létrehozhatnak megosztási linkeket a játékaikhoz a műhely API-kulcsával",
-        "anonymousParticipant": "Névtelen résztvevő",
         "create": "Műhely létrehozása",
-        "createFirst": "Hozd létre az első műhelyed",
         "createInviteLink": "Meghívó link létrehozása",
         "createTitle": "Műhely létrehozása",
         "deactivate": "Deaktiválás",
@@ -1507,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "Meghívót hoztunk létre. A felhasználó a függő meghívások között látja.",
         "inviteByEmailTitle": "Felhasználó meghívása a műhelybe",
         "inviteCreatedAt": "Létrehozva",
-        "inviteDescription": "Generálj meghívó linket, amellyel a résztvevők csatlakozhatnak a műhelyhez.",
         "inviteExpiresAt": "Lejár",
         "inviteLink": "Meghívó link",
-        "inviteLinkDescription": "Oszd meg ezt a linket a résztvevőkkel, hogy csatlakozhassanak a műhelyhez.",
         "inviteLinkTitle": "Meghívóhivatkozás résztvevőknek – {{name}}",
         "inviteUsage": "Felhasználás",
         "isPaused": "Műhely szüneteltetése",
@@ -1526,14 +1399,11 @@
         "noDefaultModel": "Platform alapértelmezés használata",
         "noGuestToken": "Ennek a tagnak nincs újra-bejelentkezési linkje. Ilyennel csak a vendégek rendelkeznek.",
         "noIndividuals": "Nincsenek egyéni felhasználók ebben a szervezetben.",
-        "noParticipantToken": "Ennek a résztvevőnek nincs meghívó linkje. Csak a névtelen résztvevők (vendégek) rendelkeznek újrafelhasználható meghívó linkkel.",
         "noParticipants": "Még nincs résztvevő",
         "noResults": "Egyetlen műhely sem felel meg a keresésnek vagy a szűrőnek.",
         "notAuthorized": "Nincs jogosultságod a műhelyek kezeléséhez. Csak vezetők és tanárok érhetik el ezt az oldalt.",
         "participantGames": "{{count}} játék",
         "participantJoined": "Csatlakozott ekkor: {{date}}",
-        "participantLinkTitle": "Újrabejelentkezési hivatkozás",
-        "participantLinkTitleNamed": "Újrabejelentkezési hivatkozás – {{name}}",
         "participantName": "Résztvevő neve",
         "participants": "Résztvevők",
         "promptConstraintsFallbackOrg": "A szervezet gyermekvédelmi szabályának használata alapértelmezettként: {{constraint}}",
@@ -1557,7 +1427,6 @@
         "selectApiKey": "Válassz API-kulcsot",
         "settings": "Beállítások",
         "shareGuestLink": "Újra-bejelentkezési link megjelenítése",
-        "shareParticipantLink": "Újrabejelentkezési hivatkozás megjelenítése",
         "showOtherParticipantsGames": "Mutassa más résztvevők játékait",
         "showOtherParticipantsGamesHint": "A vezetők és a stáb mindig láthatják az összes résztvevő játékát moderáció céljából",
         "showPublicGames": "Nyilvános játékok mutatása a résztvevőknek",
@@ -1591,7 +1460,6 @@
       "decline": "Elutasítás",
       "declineConfirm": "Biztosan elutasítod ezt a meghívót?",
       "declineTitle": "Meghívó elutasítása",
-      "empty": "Nincsenek új értesítések.",
       "inviteDescription": "{{role}} szerepkörrel hívtak meg.",
       "inviteToJoin": "Szervezeti meghívó",
       "nothingNew": "Nincs új értesítés",
@@ -1610,8 +1478,8 @@
       "workshopInviteDescription": "Meghívtak, hogy csatlakozz ehhez a műhelyhez."
     },
     "organisationSuspended": {
-      "byAdmin": "Az üzemeltető felfüggesztette a szervezeted ChatGameLab-hozzáférését. Az adataid megmaradnak.",
-      "consentWanted": "A szervezeted ChatGameLab-hozzáférése fel van függesztve, amíg valamelyik vezetője el nem fogadja az aktuális hozzájárulási nyilatkozatot. Az adataid megmaradnak.",
+      "byAdmin": "Az üzemeltető felfüggesztette a szervezetetek hozzáférését a(z) {{siteName}} oldalhoz. Az adataitok megmaradnak.",
+      "consentWanted": "A szervezetetek hozzáférése a(z) {{siteName}} oldalhoz fel van függesztve, amíg egyik vezetőtök nem járul hozzá az aktuális hozzájárulási nyilatkozathoz. Az adataitok megmaradnak.",
       "contact": "Kérdés esetén fordulj hozzá:",
       "logout": "Kijelentkezés",
       "title": "Szervezet felfüggesztve"
@@ -1643,12 +1511,16 @@
         "backToGames": "Vissza a játékokhoz",
         "cannotOpen": "Ez a játék nem folytatható",
         "cannotStart": "Ez a játék nem indítható el",
+        "chooseMode": "Hogyan szeretnél játszani?",
+        "chooseModeHint": "Beszélgess élőben a szereplővel, vagy játsszatok felváltva, gépelve vagy beszélve.",
         "continue": "Folytatás",
         "inProgress": "Van egy folyamatban lévő játékod",
         "inProgressHint": "Folytasd ott, ahol abbahagytad, vagy kezdd újra az elejétől.",
+        "live": "Élő beszélgetés",
         "noPlaysLeft": "Ezen a linken már nincs több játékalkalom, ezért a játék nem indítható újra.",
         "offline": "A játékszerver nem érhető el.",
         "opening": "A játék megnyitása…",
+        "rounds": "Felváltva",
         "startAnew": "Kezdés elölről",
         "startAnewUsesPlay": "Az újrakezdés felhasznál egyet a linken elérhető játékalkalmak közül.",
         "starting": "A játék indítása…",
@@ -1683,16 +1555,16 @@
       "about": {
         "details": "A készítőik saját szavaikkal mutatják be a világot, a szereplőket és a szabályokat. Játék közben egy mesterséges intelligencia folytatja élőben a történetet: reagál mindenre, amit beírsz, és hozzá illő képeket talál ki — ezért nincs két egyforma játékmenet. Ha te magad készítesz egyet, gyorsan meglátod, milyen erősen formálják a saját utasításaid az eredményt, és hol éri el a mesterséges intelligencia a határait. Pont ez a lényeg: nem elmagyarázzuk neked a mesterséges intelligenciát, hanem kipróbálod.",
         "less": "Kevesebb",
-        "link": "További információ a ChatGameLabről",
+        "link": "További információ a(z) {{siteName}} oldalról",
         "more": "Tudj meg többet",
-        "oneLiner": "Ezek a szöveges kalandok a ChatGameLabbal készültek: kézzel építve, programozás nélkül, egy mesterséges intelligencia élő történetmesélésével."
+        "oneLiner": "Ezek a szöveges kalandok a(z) {{siteName}} segítségével készültek: alkotóik által készítve, programozás nélkül, egy MI által élőben elmesélve."
       },
       "copy": "Másolás",
       "copyLogin": "Jelentkezz be a másoláshoz",
       "cta": {
         "button": "Kezdd el ingyen",
         "text": "Saját szöveges kalandot készíteni ingyenes, és csak néhány percet vesz igénybe.",
-        "title": "Készítsd el saját ChatGameLab-játékodat"
+        "title": "Készíts saját játékot a(z) {{siteName}} segítségével"
       },
       "download": "Letöltés",
       "gamesTitle": "A műhely játékai",
@@ -1719,18 +1591,54 @@
     "search": "Keresés",
     "searchPlaceholder": "Keresés a tagok között...",
     "serverSettings": {
+      "branding": {
+        "changed": "Módosítva",
+        "description": "Így jeleníti meg magát ez az oldal: a neve a böngészőlapokon és a szövegekben, az üzemeltetője, valamint a megjelenített hivatkozások. A hivatkozás elrejtéséhez hagyd üresen a mezőt.",
+        "errors": {
+          "nameRequired": "Az oldalnak nevet kell adni.",
+          "notEmail": "Ez nem e-mail-cím.",
+          "notUrl": "Ez nem webcím. A https:// vagy http:// előtaggal kell kezdődnie."
+        },
+        "fields": {
+          "aiInsightsUrl": "Az MI által nyújtott betekintésekről",
+          "apiKeyFaqUrl": "Kérdések az MI-kulcsokról",
+          "contactUrl": "Kapcsolat",
+          "creditName": "Programozta",
+          "creditUrl": "A webhelye",
+          "educatorInfoUrl": "Információ oktatóknak",
+          "gameTipsUrl": "Tippek játékkészítéshez",
+          "helpUrl": "Súgó",
+          "operatorLegalName": "Az üzemeltető jogi neve (jogi szövegekhez)",
+          "operatorName": "Üzemeltető",
+          "operatorUrl": "Az üzemeltető webhelye",
+          "privacyUrl": "Adatvédelmi szabályzat",
+          "reportGameUrl": "Játék bejelentése",
+          "siteName": "Az oldal neve",
+          "supportEmail": "Támogatási e-mail-cím",
+          "termsUrl": "Felhasználási feltételek",
+          "websiteUrl": "Webhely"
+        },
+        "groups": {
+          "credit": "Készítői megjegyzés a láblécben",
+          "identity": "Név és üzemeltető",
+          "links": "Hivatkozások"
+        },
+        "hidden": "Rejtve",
+        "reset": "Vissza az alapértelmezetthez",
+        "resetTo": "Vissza az alapértelmezetthez: {{value}}",
+        "title": "Megjelenés"
+      },
       "constraints": {
-        "description": "Határozz meg kötelező MI-szabályokat a játékos életkori csoportja alapján. Ezek a gyermekvédelmi szabályok minden MI-hívással együtt továbbításra kerülnek. A műhelymódon kívül minden bejelentkezett felhasználóra érvényesek.",
+        "changed": "Módosítva",
+        "description": "A játékos korcsoportja szerinti kötelező MI-szabályok. A workshopmódon kívül minden bejelentkezett felhasználó MI-hívására érvényesek. Mindegyik az oldal alapértelmezett értékével indul; bármikor módosíthatod, és visszatérhetsz az alapértelmezéshez.",
+        "reset": "Vissza az alapértelmezéshez",
         "title": "Életkori csoportok szerinti gyermekvédelmi szabályok",
         "u13Hint": "Beillesztve minden AI promptba a bejelentkezett, 13–17 éves, szülői beleegyezéssel nem rendelkező felhasználók számára.",
         "u13Label": "Gyermekvédelmi szabály a 13–17 éves, szülői hozzájárulással nem rendelkező felhasználókhoz (U13)",
-        "u13Placeholder": "Pl.: A tartalom legyen szigorúan tinédzsereknek megfelelő. Ne legyen erőszak, romantikus vagy horror tartalom.",
         "u13pHint": "Beillesztve minden AI promptba a bejelentkezett, 13–17 éves, szülői beleegyezéssel rendelkező felhasználók számára.",
         "u13pLabel": "Gyermekvédelmi szabály a 13–17 éves, szülői hozzájárulással rendelkező felhasználókhoz (U13p)",
-        "u13pPlaceholder": "pl. Korosztályuknak megfelelő tartalom olyan tinédzsereknek, akiknek a szülei beleegyeztek. Néhány érettebb téma engedélyezett, explicit tartalom nem.",
         "u18Hint": "Minden 18 éves vagy idősebb bejelentkezett felhasználó AI-promptjába befecskendezve.",
-        "u18Label": "Gyermekvédelmi szabály a 18 éves és idősebb felhasználókhoz (U18)",
-        "u18Placeholder": "Pl.: Maradjon megfelelő a tartalom. Kerüld a nyílt erőszakot vagy szexuális tartalmat."
+        "u18Label": "Gyermekvédelmi szabály a 18 éves és idősebb felhasználókhoz (U18)"
       },
       "defaultTier": {
         "description": "A szerver szintű tartalék minőségi szint, amely akkor használatos, ha nincs konkrét szint beállítva a műhely, intézmény vagy felhasználó szintjén. A magasabb szintek többe kerülnek, de jobb minőséget adhatnak.",
@@ -1752,7 +1660,151 @@
         "description": "Az a minőségi szint, amely a szabadon használható API-kulcsnál érvényes. A magasabb szintek többe kerülnek, de jobb minőséget adhatnak. Hagyd üresen az alapértelmezett szint használatához.",
         "title": "Szabadon használható MI minőségi szint"
       },
+      "mail": {
+        "clearPassword": "Jelszó törlése",
+        "consentCopy": "A hozzájárulások másolata ide",
+        "consentCopyHint": "Minden szervezet hozzájárulásáról másolatot kap. Üresen: a támogatási e-mail-cím.",
+        "description": "A szerver, amelyen keresztül a(z) {{siteName}} leveleket küld, például egy szervezet hozzájárulásának visszaigazolását. Szerver nélkül a levelek csak a naplóba kerülnek.",
+        "from": "Feladó",
+        "fromHint": "Üresen: a felhasználónév a feladó.",
+        "fromPlaceholder": "Név \u003cnoreply@example.org\u003e",
+        "host": "Szerver",
+        "hostHint": "Csak a gépnév, port nélkül. Üresen: a levelek csak a naplóba kerülnek.",
+        "password": "Jelszó",
+        "passwordNone": "Nincs jelszó beállítva.",
+        "passwordSet": "Be van állítva jelszó. Hagyd üresen, ha meg akarod tartani.",
+        "port": "Port",
+        "portHint": "587 STARTTLS-sel, 465 TLS-sel.",
+        "save": "Mentés",
+        "saveFailed": "A mentés nem sikerült. Kérjük, ellenőrizd a mezőket.",
+        "title": "Levelezőszerver",
+        "user": "Felhasználónév"
+      },
+      "mode": {
+        "development": "Fejlesztői",
+        "label": "Mód",
+        "production": "Éles"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Másik modell hozzárendelése",
+          "model": "Modell",
+          "modelHint": "Csak a modelltáblázat feladathoz illő modelljei. Alapértelmezett: {{model}}",
+          "quality": "Képminőség",
+          "qualityHint": "A kép költségét és elkészítési idejét leginkább befolyásoló tényező. Alapértelmezett: {{quality}}",
+          "reset": "Vissza az alapértelmezéshez",
+          "title": "Modell hozzárendelése",
+          "where": "{{task}} a(z) {{tier}} szinten"
+        },
+        "assignments": {
+          "description": "Melyik minőségi szint melyik modellt használja az egyes feladatokhoz. Kattints egy modellre, hogy a modelltáblázatból másikat rendelj hozzá. Az új munkamenetek a módosítást használják, a futó munkamenetek megtartják modelljeiket.",
+          "title": "{{platform}}: modellek szintenként"
+        },
+        "entry": {
+          "codeRead": "A motor saját értékei: {{date}} dátummal, forrás: {{source}}",
+          "makes": "Generál",
+          "model": "Modell neve",
+          "modelHint": "Pontosan úgy, ahogy a szolgáltató nevezi, pl. gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Audio-bemenet millió tokenenként",
+            "audioOutputPerMTok": "Audio-kimenet millió tokenenként",
+            "audioPerMinute": "Audio percenként",
+            "cachedAudioInputPerMTok": "Gyorsítótárazott audio-bemenet millió tokenenként",
+            "cachedInputPerMTok": "Gyorsítótárazott bemenet millió tokenenként",
+            "inputPerMTok": "Bemenet millió tokenenként",
+            "outputPerMTok": "Kimenet millió tokenenként",
+            "perImage": "Képenként"
+          },
+          "prices": "Árak",
+          "pricesHint": "Dollárban, a szolgáltató árlistáján szereplő módon. Hagyd üresen a mezőt, ha a modellt nem így számlázzák.",
+          "pricesListed": "Naponta egyszer töltődik le innen: {{source}}, legutóbb: {{date}}. Ez az ár itt nem módosítható.",
+          "remove": "Modell eltávolítása",
+          "reset": "Vissza a motor értékeihez",
+          "takes": "Fogad",
+          "window": "Kontextusablak (token)",
+          "windowHint": "Mekkora tartalmat képes egy hívás kezelni. A történet- és narrációs modelleknek szükségük van rá, különben egy hosszú történet soha nem lesz lerövidítve."
+        },
+        "fixed": "Ennek a platformnak a modelljeit a motor állítja be, ezért itt nem módosíthatók.",
+        "media": {
+          "audio": "audio",
+          "image": "képek",
+          "text": "szöveg"
+        },
+        "price": {
+          "audioInputPerMTok": "audio be {{value}}/M",
+          "audioOutputPerMTok": "audio ki {{value}}/M",
+          "audioPerMinute": "{{value}}/perc",
+          "cachedAudioInputPerMTok": "gyorsítótárazott audio {{value}}/M",
+          "cachedInputPerMTok": "gyorsítótárazott {{value}}/M",
+          "inputPerMTok": "bemenet {{value}}/M",
+          "none": "Nincs ár",
+          "outputPerMTok": "kimenet {{value}}/M",
+          "perImage": "{{value}}/kép"
+        },
+        "probe": {
+          "answers": "Válaszol (költség: {{cost}})",
+          "answersUnpriced": "Válaszol (költség ismeretlen)",
+          "button": "Tesztelés",
+          "failed": "Nem válaszol: {{message}}",
+          "none": "Az ehhez a feladathoz tartozó modellek még nem tesztelhetők."
+        },
+        "quality": {
+          "high": "magas",
+          "low": "alacsony",
+          "medium": "közepes"
+        },
+        "refused": "A motor elutasította ezt a módosítást",
+        "resetAll": {
+          "assignments": {
+            "message": "Minden szint ismét a motor saját modelljét használja minden feladathoz, a képek pedig a motor saját minőségét. Az új munkamenetek az alapértelmezéseket használják, a futó munkamenetek megtartják modelljeiket.",
+            "title": "{{platform}}: visszaállítás az alapértelmezett modellekre?"
+          },
+          "button": "Minden visszaállítása alapértelmezettre",
+          "confirm": "Visszaállítás",
+          "entries": {
+            "message": "A motor minden modellje visszakapja a motor saját értékeit, és az eltávolításra kerülnek a hozzáadott modellek, amelyeket egyetlen szint sem használ. A valamelyik szint által használt hozzáadott modellek bejegyzései megmaradnak.",
+            "title": "{{platform}}: visszaállítás a motor modelltáblázatára?"
+          }
+        },
+        "table": {
+          "add": "Modell hozzáadása",
+          "added": "Hozzáadva",
+          "description": "Az egyes modellek által fogadott és generált tartalom, áraik dollárban, valamint a kontextusablakuk. A költségek ezekből az értékekből kerülnek kiszámításra. A szürkén megjelenő modelleket egyetlen szint sem használja. A motor saját modelljeinek módosításai a következő alkalmazásverzióig érvényesek.",
+          "edit": "Bejegyzés szerkesztése",
+          "makes": "generál",
+          "read": "Ár {{date}} dátummal, forrás: {{source}}",
+          "stale": "Frissítés visszaállította",
+          "takes": "Fogad",
+          "title": "{{platform}}: modelltáblázat",
+          "unused": "Nincs használatban",
+          "windowValue": "ablak: {{tokens}} token"
+        },
+        "task": "Feladat",
+        "types": {
+          "hearing": "Hangbevitel",
+          "image": "Képek",
+          "live": "Élő hang",
+          "speech": "Narráció",
+          "story": "Történet",
+          "tooling": "Eszközhasználat"
+        },
+        "unpriced": "Ennek a modellnek nincs bejegyzése a modelltáblázatban: a költségei nem kerülnek kiszámításra, és a rajta futó történet soha nem lesz lerövidítve."
+      },
       "notAuthorized": "Nincs jogosultságod a szerverbeállításokhoz. Admin jogosultság szükséges.",
+      "sessionRetention": {
+        "description": "Azok a munkamenetek törlődnek, amelyeket ennyi ideje nem játszottak. A 0 az összes munkamenetet megőrzi.",
+        "hint": "Egy órán belül érvénybe lép.",
+        "label": "Óra",
+        "title": "Munkamenetek megőrzése"
+      },
+      "tabs": {
+        "ai": "MI és kulcsok",
+        "branding": "Megjelenés",
+        "general": "Általános",
+        "mail": "E-mail",
+        "models": "MI-modellek",
+        "youthProtection": "Ifjúságvédelem"
+      },
       "title": "Szerver beállítások",
       "updates": {
         "checkNow": "Frissítések keresése",
@@ -1815,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Médiapedagógiai munka a ChatGameLabbal",
-          "title": "A ChatGameLabról"
-        },
-        "jff": {
-          "description": "Projektkoordinátor és vezető szervezet.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Tudj meg többet a platform mögötti oktatási projektről.",
-          "title": "ChatGameLab projekt"
-        },
-        "title": "A ChatGameLab-ról"
-      },
-      "lastPlayed": {
-        "empty": "Még nincs játékelőzmény. Kezdj el játszani egy játékkal!",
-        "title": "Legutóbb játszott",
-        "viewAll": "Összes játék"
-      },
-      "myGames": {
-        "empty": "Még nincs játékod. Hozd létre az elsőt!",
-        "title": "Saját játékaim",
-        "viewAll": "Összes alkotás"
-      },
-      "myWorkshops": {
-        "empty": "Nincsenek aktív műhelyek. Hozz létre egyet a szervezetedben!",
-        "title": "Műhelyeim",
-        "viewAll": "Összes műhely"
-      },
-      "newGames": {
-        "empty": "Még nincsenek elérhető játékok.",
-        "title": "Új játékok",
-        "viewAll": "Összes játék"
-      },
-      "popularGames": {
-        "empty": "Még nincsenek elérhető játékok.",
-        "plays": "{{count}} lejátszás",
-        "title": "Népszerű játékok",
-        "viewAll": "Összes játék"
-      }
-    },
     "continue": {
       "go": "Folytatás",
       "hint": "folytasd onnan, ahol abbahagytad",
       "messages_one": "{{count}} üzenet",
       "messages_other": "{{count}} üzenet",
-      "title": "Játék folytatása"
+      "title": "Játssz tovább"
     },
     "fresh": {
-      "by": "{{name}} játéka",
       "empty": "Még nincsenek új játékok.",
       "title": "Új játékok",
       "viewAll": "Galéria megtekintése"
     },
     "hero": {
       "create": "Létrehozás",
-      "greeting": "Szia, {{name}}! Mit \u0003cmark\u0003építsünk\u0003c/mark\u0003 ma?",
-      "greetingNoName": "Szia! Mit \u0003cmark\u0003építsünk\u0003c/mark\u0003 ma?",
-      "journal": "Labor­napló · {{date}}",
+      "greeting": "Szia, {{name}}! Mit \u003cmark\u003eépítsünk\u003c/mark\u003e ma?",
+      "greetingNoName": "Szia! Mit \u003cmark\u003eépítsünk\u003c/mark\u003e ma?",
       "promptLabel": "Írj le egy játékötletet",
-      "promptPlaceholder": "Írj le egy játékötletet… az MI segít kidolgozni"
+      "promptPlaceholder": "Írd le a játékötletedet…"
     },
     "lab": {
       "gamesCreated": "általad kitalált játék",
@@ -1886,9 +1893,8 @@
       "title": "Az eddigi laborod"
     },
     "links": {
-      "about": "A ChatGameLabről",
-      "educators": "Oktatóknak",
-      "jff": "JFF – Médiapedagógiai Intézet"
+      "about": "A(z) {{siteName}} oldalról",
+      "educators": "Oktatóknak"
     },
     "ownGames": {
       "empty": "Még nincsenek játékok. Írj le fent egy ötletet, és hozd létre az első játékodat!",
@@ -1901,20 +1907,11 @@
       "plays_other": "{{count}} lejátszás",
       "title": "Legnépszerűbb"
     },
-    "quickActions": {
-      "createNewGame": "Új játék létrehozása",
-      "createWorkshop": "Műhely létrehozása",
-      "importGame": "Játék importálása",
-      "inviteMembers": "Tagok meghívása",
-      "startNewGame": "Új játék indítása",
-      "title": "Gyors műveletek"
-    },
-    "someone": "valaki",
     "untitled": "Névtelen",
     "untitledGame": "Névtelen játék",
     "version": {
       "mismatch": {
-        "message": "A kliens verziója \u0003cfrontendVersion\u0003e{{frontendVersion}}\u0003c/frontendVersion\u0003e nem egyezik a szerver verziójával \u0003cbackendVersion\u0003e{{backendVersion}}\u0003c/backendVersion\u0003e. Ez váratlan működést okozhat. Ha a probléma fennáll, fordulj a támogatáshoz.",
+        "message": "A kliens verziója \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e nem egyezik a szerver verziójával \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e. Ez váratlan működést okozhat. Ha a probléma fennáll, fordulj a támogatáshoz.",
         "title": "Verzióeltérés észlelve"
       }
     },
@@ -1927,6 +1924,8 @@
     "aiError": "Az MI szolgáltatás hibát észlelt. Próbáld újra.",
     "backendUserFetch": "Nem sikerült betölteni a felhasználói adatokat a szerverről. Próbáld újra.",
     "billingNotActive": "Az OpenAI-fiókod nem aktív. Ellenőrizd a számlázási adataidat: https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "A callbacknek az oldal webhelyén kell lennie: azonos séma és azonos host, például mindkettőnél https://example.org.",
+    "callbackUrlInvalid": "Add meg a teljes callback-címet, például https://example.org/chatgamelab-callback.",
     "checkRunning": "Már folyamatban van egy új verziók keresése.",
     "checkTooSoon": "Az előző keresés kevesebb mint egy perce történt. Próbáld meg újra egy kis idő múlva.",
     "conflict": "Ez a művelet ütközik a meglévő adatokkal. Próbáld újra.",
@@ -1948,6 +1947,7 @@
     "notFound": "A kért erőforrás nem található.",
     "orgVerificationRequired": "Az OpenAI szervezetednek hitelesítésre van szüksége a képgeneráló funkció használatához. Hitelesíts itt: https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "A szervezeted fel van függesztve. Az adataid megmaradnak.",
+    "pageUrlInvalid": "Add meg az oldal teljes címét, például https://example.org/play.",
     "previousResponseNotFound": "Az MI elvesztette a beszélgetés fonalát. Ez előfordulhat, ha a munkamenet hosszabb ideje inaktív. Kezdj új munkamenetet a folytatáshoz.",
     "publicDescriptionTooLong": "A leírás legfeljebb 2000 karakter hosszú lehet.",
     "publicSlugInvalid": "Használj a–z betűket, 0–9 számokat és önálló kötőjeleket, 3–60 karakterben.",
@@ -1994,11 +1994,11 @@
       "greeting": "Szia, {{name}}!",
       "operator": "Fenntartó",
       "organisation": "Szervezet",
-      "registered": "a „{{organisation}}” szervezet mostantól aktív a ChatGameLabban. Te vagy a vezetője, és mostantól műhelyeket hozhatsz létre.",
-      "renewed": "köszönjük! A „{{organisation}}” szervezet mostantól hozzájárult az aktuális hozzájárulási nyilatkozathoz a ChatGameLabban.",
-      "signature": "A ChatGameLab csapata\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: a „{{organisation}}” szervezet aktív – hozzájárulási nyilatkozat",
-      "subjectRenewed": "ChatGameLab: a „{{organisation}}” hozzájárulási nyilatkozata megerősítve ({{version}}. verzió)",
+      "registered": "a „{{organisation}}” szervezet mostantól aktív a(z) {{siteName}} oldalon. Te vagy a szervezet vezetője, és mostantól műhelyfoglalkozásokat hozhatsz létre.",
+      "renewed": "köszönjük! A(z) {{siteName}} mostantól rendelkezik a „{{organisation}}” szervezet hozzájárulásával az aktuális hozzájárulási nyilatkozathoz.",
+      "signature": "A(z) {{siteName}} csapata\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: a „{{organisation}}” szervezet aktív – hozzájárulási nyilatkozat",
+      "subjectRenewed": "{{siteName}}: a „{{organisation}}” szervezet hozzájárulási nyilatkozata megerősítve ({{version}}. verzió)",
       "version": "Verzió",
       "versionValue": "{{version}} (állapot: {{date}})"
     }
@@ -2011,10 +2011,8 @@
     "filters": {
       "all": "Összes játék",
       "mine": "Saját játékaim",
-      "public": "Nyilvános játékok",
-      "workshop": "Műhelyjátékok"
+      "public": "Nyilvános játékok"
     },
-    "gameType": "Játék",
     "infoModal": {
       "body": "Beléptél a műhely módba. Ebben a módban minden tevékenységed ehhez a műhelyhez kapcsolódik – a létrehozott játékok, játékmenetek és megosztási linkek.\n\nBármikor kiléphetsz. A kilépés nem szünteti meg a műhelyt, és semmit sem töröl abból, amit létrehoztál.",
       "dontShowAgain": "Ne jelenjen meg többé",
@@ -2039,8 +2037,7 @@
     },
     "showInviteLink": "Meghívóhivatkozás megjelenítése",
     "showPublicPageLink": "Nyilvános oldal hivatkozásának megjelenítése",
-    "title": "Saját műhelyem",
-    "you": "Te"
+    "title": "Saját műhelyem"
   },
   "navigation": {
     "adminPanel": "Admin felület",
@@ -2072,12 +2069,14 @@
       "adapted-style": "Stílus",
       "cast": "Hangok kiosztása",
       "cast-brief": "Szereplők",
+      "character": "Szereplő",
       "condense-scenario": "Forgatókönyv rövidítése",
       "condensed-scenario": "Forgatókönyv",
       "director": "Rendező",
       "expand": "Elbeszélés",
       "gallery-image": "Galériakép",
       "greeting": "Szöveg generálása",
+      "hearing": "Beszéd megértése",
       "image": "Kép készítése",
       "image-prompt": "Kép leírása",
       "image-style": "Stílus módosítása",
@@ -2087,8 +2086,6 @@
       "observer": "Rendező",
       "opening-brief": "Így kezdődik",
       "outline": "Jelenet megtervezése",
-      "portrait": "Portré készítése",
-      "portrait-prompt": "Portré leírása",
       "props-store": "Játékállás",
       "rephrase": "Cselekvés újrafogalmazása",
       "rephrase-audio": "Beszéd megértése",
@@ -2190,29 +2187,69 @@
       "sourceUnknown": "Ismeretlen"
     },
     "insights": {
+      "audioTokens": "{{n}} audiotoken",
+      "blockFailed": "{{name}} nem olvasható: {{error}}",
+      "blockNoDetail": "Nincs részlet ehhez: {{name}}.",
+      "carries": "továbbít",
+      "classImage": "Kép",
+      "classLive": "Élő beszélgetés",
+      "classText": "Szöveg",
+      "classTextAndAudio": "Szöveg és hang",
+      "classUnknown": "Ismeretlen",
       "close": "Bezárás",
       "collapse": "Összecsukás",
+      "context": "kontextus",
+      "costNote": "Becslés a(z) {{date}} napján érvényes árak alapján. Az MI-szolgáltató tényleges számlája eltérhet.",
+      "costNoteUndated": "Ez becslés. Az MI-szolgáltató tényleges számlája eltérhet.",
+      "costSoFar": "Eddigi költség",
       "empty": "Eddig még semmi sem futott le.",
+      "endOfUtterance": "(a megszólalás vége)",
       "expand": "Kibontás",
       "feed": "Előzmények",
+      "fill": "{{share}}% · {{tokens}} / {{window}} token",
       "hide": "Betekintések elrejtése",
+      "images": "{{n}} kép",
       "label": "Betekintések",
+      "lastCarried": "legutóbb továbbított",
+      "lastInputs": "legutóbbi bemenetek",
+      "lastOutputs": "legutóbbi kimenetek",
+      "loading": "betöltés…",
+      "model": "modell",
+      "newLines": "Új",
+      "newestFirst": "{{title}} – a legújabb elöl",
       "noProblems": "Eddig nincs probléma.",
+      "nothingSpent": "Még semmi sincs elköltve.",
       "pickBlock": "Kattints egy blokkra vagy kapcsolatra a folyamatban, hogy lásd, mit csinált.",
+      "role": "szerep",
       "settingEmpty": "A játék üresen hagyja ezt.",
       "show": "Betekintések megjelenítése",
+      "spent": "elköltve",
+      "state": "állapot",
       "tabGuardrail": "Védőkorlát",
       "tabProblems": "Problémák",
       "tabSelected": "Kiválasztva",
-      "tabUsage": "Használat"
+      "tabUsage": "Használat",
+      "tokens": "{{n}} token",
+      "transcript": "beszélgetés",
+      "type": "típus",
+      "wireEmpty": "Ezen a kapcsolaton még semmi sem haladt át.",
+      "wireFailed": "A kapcsolat nem olvasható: {{error}}",
+      "wireNoDetail": "Ehhez a kapcsolathoz nincs részlet."
     },
     "launch": {
+      "chooseMode": "Hogyan szeretnél játszani?",
+      "live": "Élő beszélgetés",
       "noGame": "Ennek az oldalnak szüksége van egy játékra: nyisd meg egy játék oldaláról.",
+      "rounds": "Felváltva, gépelve vagy beszélve",
       "starting": "A játék indítása…"
     },
     "over": {
       "contentPolicy": "Ezt a játékot az MI-szolgáltató leállította: a beszélgetés olyan irányba ment, amelyet a biztonsági szabályai nem engedélyeznek. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz.",
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
+    },
+    "picture": {
+      "enlarge": "Kép nagyítása",
+      "scene": "A jelenet képe"
     },
     "pipeline": {
       "compact": "Szál tömörítése",
@@ -2234,6 +2271,7 @@
       "injectionSent": "Elküldve a beszélgetésbe"
     },
     "problems": {
+      "chooseMode": "Ez a játék élőben vagy felváltva játszható: válassz egy módot.",
       "denied": "Nem játszhatsz ezzel a játékkal.",
       "failed": "Valami hiba történt, a játék nem folytatódhat.",
       "genre": "A rendelkezésre álló API-kulcs nem tudja futtatni ezt a játéktípust.",
@@ -2249,12 +2287,15 @@
       "unreachable": "A mesterségesintelligencia-szolgáltató jelenleg nem válaszol, ezért a játék nem folytatódhat. Próbáld meg újra néhány perc múlva."
     },
     "promptNames": {
+      "character": "A szereplő (rendszerüzenet)",
       "condense-scenario": "Szenárió rövidítése",
       "conversation-policy": "Ahogyan a szereplő beszél",
       "director": "Rendező",
       "expand": "Egy forduló elbeszélése",
       "game-master": "Játékmester (rendszerüzenet)",
       "greeting": "Első szavak",
+      "hear-player": "Beszéd megértése",
+      "hold-the-line": "Tartsd a vonalat",
       "image-style": "Stílus módosítása",
       "opening": "Kezdés",
       "opening-expand": "A kezdés elbeszélése",
@@ -2300,56 +2341,66 @@
     "talk": {
       "hearing": "Hallgatom, amit mondasz…",
       "hold": "A beszédhez tartsd lenyomva",
-      "recording": "Hallgatom… a küldéshez engedd el"
+      "holdOrTap": "Tartsd lenyomva a beszédhez, vagy koppints az indításhoz és leállításhoz",
+      "latched": "Hallgatom… koppints a leállításhoz",
+      "live": "Figyel",
+      "pauseAction": "Beszélgetés szüneteltetése",
+      "paused": "Szünet",
+      "pausing": "Szüneteltetés…",
+      "pausingAction": "A beszélgetés szünetel",
+      "pushToTalk": "Nyomd és beszélj",
+      "pushToTalkOff": "A „Nyomd és beszélj” ki van kapcsolva: a szereplő folyamatosan hall. Kattints, hogy csak akkor halljon, amíg lenyomva tartasz egy gombot.",
+      "pushToTalkOn": "A „Nyomd és beszélj” be van kapcsolva: a szereplő csak akkor hall, amíg lenyomva tartod a gombot. Kattints a kikapcsoláshoz.",
+      "recording": "Hallgatom… a küldéshez engedd el",
+      "resumeAction": "Beszélgetés folytatása",
+      "resuming": "Folytatás…",
+      "resumingAction": "A beszélgetés folytatódik"
     },
     "wires": {
-      "adapted-style\u00003eimage-prompt": "stílus",
-      "adapted-style\u00003eimage-style": "kérés",
-      "adapted-style\u00003estart-game": "kész",
-      "cast\u0003elive-a:voiceA": "hang",
-      "cast\u0003elive-b:voiceB": "hang",
-      "cast\u0003estart-game": "kész",
-      "cast-brief\u0003ccast": "szereplők",
-      "condense-scenario\u00003econdensed-scenario": "válasz",
-      "condensed-scenario\u00003econdense-scenario": "kérés",
-      "condensed-scenario\u00003eimage-prompt": "forgatókönyv",
-      "condensed-scenario\u00003estart-game": "kész",
-      "director\u0003elive-a": "közbeszólás",
-      "director\u0003elive-b": "közbeszólás",
-      "gallery-image\u0003estart-game": "kész",
-      "greeting\u0003elive-a": "első szavak",
-      "greeting\u0003elive-session": "első szavak",
-      "greeting\u0003estart-game": "kész",
-      "image-prompt\u00003eimage": "prompt",
-      "image-style\u00003eadapted-style": "válasz",
-      "live-a\u0003edirector": "átirat",
-      "live-b\u0003edirector": "átirat",
-      "live-session\u00003eobserver": "átirat",
-      "observer\u00003elive-session": "tipp",
-      "observer\u0003elive-session": "beadás",
-      "opening-brief\u0003egreeting": "útmutató",
-      "outline\u00003eexpand": "terv",
-      "outline\u00003eimage-prompt": "jelenet",
-      "outline\u00003eprops-store": "változások",
-      "player-input-audio\u00003elive-session": "beszéd",
-      "player-input-audio\u00003erephrase-audio": "beszéd",
-      "player-input-audio\u0003elive-a": "beszéd",
-      "player-input-audio\u0003elive-b": "beszéd",
-      "player-input-text\u00003erephrase": "cselekvés",
-      "portrait\u00003estart-game": "kész",
-      "portrait-prompt\u00003eportrait": "prompt",
-      "props-store\u00003eoutline": "állapot",
-      "rephrase\u00003eoutline": "cselekvés",
-      "rephrase-audio\u00003eoutline": "cselekvés",
-      "start-game\u00003elive-session": "felvezetés",
-      "start-game\u00003eoutline": "prompt",
-      "start-game\u0003elive-a": "jelzés",
-      "start-game\u0003elive-b": "jelzés",
-      "voice\u0003elive-session:secondary": "hangstílus",
-      "voice\u0003elive-session:voice": "hang",
-      "voice\u0003estart-game": "kész",
-      "voice-brief\u0003evoice:description": "leírás",
-      "voice-brief\u0003evoice:voice": "helyettesítő hang"
+      "adapted-style\u003eimage-prompt": "stílus",
+      "adapted-style\u003eimage-style": "kérés",
+      "adapted-style\u003estart-game": "kész",
+      "cast-brief\u003ecast": "szereplők",
+      "cast\u003elive-a:voiceA": "hang",
+      "cast\u003elive-b:voiceB": "hang",
+      "cast\u003estart-game": "kész",
+      "condense-scenario\u003econdensed-scenario": "válasz",
+      "condensed-scenario\u003econdense-scenario": "kérés",
+      "condensed-scenario\u003eimage-prompt": "forgatókönyv",
+      "condensed-scenario\u003estart-game": "kész",
+      "director\u003elive-a": "beillesztés",
+      "director\u003elive-b": "beillesztés",
+      "gallery-image\u003estart-game": "kész",
+      "greeting\u003elive-a": "első szavak",
+      "greeting\u003elive-session": "első szavak",
+      "greeting\u003estart-game": "kész",
+      "image-prompt\u003eimage": "prompt",
+      "image-style\u003eadapted-style": "válasz",
+      "live-a\u003edirector": "átirat",
+      "live-b\u003edirector": "átirat",
+      "live-session\u003eobserver": "átirat",
+      "observer\u003elive-session": "beillesztés",
+      "opening-brief\u003egreeting": "útmutató",
+      "outline\u003eexpand": "terv",
+      "outline\u003eimage-prompt": "jelenet",
+      "outline\u003eprops-store": "változtatások",
+      "player-input-audio\u003elive-a": "beszéd",
+      "player-input-audio\u003elive-b": "beszéd",
+      "player-input-audio\u003elive-session": "beszéd",
+      "player-input-audio\u003erephrase-audio": "beszéd",
+      "player-input-text\u003erephrase": "művelet",
+      "props-store\u003eoutline": "állapot",
+      "rephrase-audio\u003eoutline": "művelet",
+      "rephrase\u003eoutline": "művelet",
+      "start-game\u003elive-a": "indítójel",
+      "start-game\u003elive-b": "indítójel",
+      "start-game\u003elive-session": "indítójel",
+      "start-game\u003eoutline": "prompt",
+      "voice-brief\u003evoice:description": "leírás",
+      "voice-brief\u003evoice:voice": "tartalék hang",
+      "voice\u003elive-session:secondary": "hangstílus",
+      "voice\u003elive-session:voice": "hang",
+      "voice\u003estart-game": "kész"
     }
   }
 }

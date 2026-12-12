@@ -1,4 +1,4 @@
-.PHONY: help rebase pr release prerelease sync check-clean-tree check-on-feature docs translate translate-check roadmap roadmap-local embed-kit
+.PHONY: help tools rebase pr release prerelease sync check-clean-tree check-on-feature docs translate translate-claude translate-apply translate-accept translate-check published published-check roadmap roadmap-local homepage-local embed-kit
 
 # The release line this copy of the file belongs to. Each major version keeps
 # its own copy, so these two lines are what differs from one line to the next:
@@ -13,12 +13,30 @@ help:
 	@echo "make release [YES=1]  $(DEV) -> $(MAIN), back into $(DEV), then cut the release from $(MAIN); YES=1 skips the prompt"
 	@echo "make prerelease       cut a prerelease (x.y.z-dev.N) from $(DEV)"
 	@echo "make sync             merge $(MAIN) back into $(DEV) through a pull request"
+	@echo "make tools            build the hand-run dev tools (probe, models, seedcovers, debug-relay) into bin/"
 	@echo "make docs             render the spec in docs/ to PDF in docs/build/"
-	@echo "make translate        translate changed UI texts into every language (before pushing)"
+	@echo "make translate        translate changed UI texts into every language with OpenAI (before pushing)"
+	@echo "make translate-claude the same with your local Claude Code login; also proposes improvements"
+	@echo "make translate-apply  apply the improvements ticked in translation/proposals.md"
+	@echo "make translate-accept check texts translated by hand (or by an agent) and record them"
 	@echo "make translate-check  fail if any UI text still needs translating (what CI runs)"
+	@echo "make published        fetch the euro's exchange rate and the models' prices and write the release's files"
+	@echo "make published-check  fail if a price in the release's files differs from its source (what CI runs)"
 	@echo "make roadmap          rebuild the interactive roadmap from the issues now"
 	@echo "make roadmap-local    the interactive roadmap on http://localhost:8765, from the live issues or the last ones read"
+	@echo "make homepage-local   the homepage on http://localhost:8766, as Pages serves it; edits show on reload"
 	@echo "make embed-kit        a blank website on http://localhost:8000 to try an embedded game on, with a verified page's callback"
+
+# The dev tools run by hand, compiled into bin/ (gitignored). Each is a Go
+# command of the workspace (go.work), so it builds from the repo root.
+TOOLS := go/engine/cmd/probe go/engine/cmd/models go/engine/cmd/debug-relay go/cmd/seedcovers
+
+tools:
+	@mkdir -p bin
+	@for t in $(TOOLS); do \
+		echo "bin/$$(basename $$t)"; \
+		go build -o bin/$$(basename $$t) ./$$t || exit 1; \
+	done
 
 # The spec is Typst; the PDFs are build output.
 docs:
@@ -39,12 +57,35 @@ translate:
 		echo "                  security add-generic-password -U -a \"\$$USER\" -s openai-api-key -w \"\$$(pbpaste)\"" >&2; \
 		echo "  pass:           pass insert openai/api-key" >&2; \
 		echo "  or export OPENAI_API_KEY for this shell." >&2; \
+		if command -v claude >/dev/null; then echo "Or translate with your Claude Code login: make translate-claude" >&2; fi; \
 		exit 1; \
 	fi; \
 	OPENAI_API_KEY="$$key" go run ./translation
 
+# The same with the local Claude Code CLI, on its user's login: no key. Claude
+# may also propose improvements to existing texts, each with its reason, into
+# translation/proposals.md; tick the ones to take, then make translate-apply.
+translate-claude:
+	go run ./translation --engine claude
+
+translate-apply:
+	go run ./translation --apply
+
+# For texts translated in the files directly (CLAUDE.md, "Translations"):
+# checks them and records them as translated.
+translate-accept:
+	go run ./translation --accept
+
 translate-check:
 	go run ./translation --check
+
+# The values others publish (go/engine/published): the release holds them as
+# files, written by the fetch a running site uses.
+published:
+	cd go/engine && go run ./cmd/published
+
+published-check:
+	cd go/engine && go run ./cmd/published -check
 
 # Force-pushes: only ever run this on your own feature branch.
 rebase:
@@ -330,7 +371,7 @@ roadmap:
 ROADMAP_LOCAL := $(or $(TMPDIR),/tmp)/cgl-roadmap
 roadmap-local:
 	@mkdir -p "$(ROADMAP_LOCAL)"
-	cp roadmap/index.html "$(ROADMAP_LOCAL)/"
+	cp roadmap/index.html roadmap/favicon.svg "$(ROADMAP_LOCAL)/"
 	@json="$(ROADMAP_LOCAL)/roadmap.json"; fresh=; \
 	if [ -s "$$json" ]; then \
 		age=$$(( ($$(date +%s) - $$(date -r "$$json" +%s)) / 60 )); \
@@ -340,6 +381,21 @@ roadmap-local:
 	(sleep 1 && while ! curl -sf -o /dev/null http://localhost:8765/api/local; do sleep 1; done; \
 	 open http://localhost:8765 2>/dev/null || xdg-open http://localhost:8765 2>/dev/null || true) & \
 	python3 roadmap/serve.py "$(ROADMAP_LOCAL)" 8765 $$fresh
+
+# The homepage on this machine, laid out as Pages serves it: homepage/ at the
+# root with the wordmark, the roadmap under /roadmap/ (with the issues
+# of the last make roadmap-local, if any). The files are linked, not copied, so
+# an edit shows on reload. Ctrl-C stops it.
+HOMEPAGE_LOCAL := $(or $(TMPDIR),/tmp)/cgl-homepage
+homepage-local:
+	@rm -rf "$(HOMEPAGE_LOCAL)" && mkdir -p "$(HOMEPAGE_LOCAL)/roadmap"
+	@for f in homepage/* frontend/public/og-image.png; do \
+		ln -s "$(CURDIR)/$$f" "$(HOMEPAGE_LOCAL)/"; done
+	@ln -s "$(CURDIR)/roadmap/index.html" "$(CURDIR)/roadmap/favicon.svg" "$(HOMEPAGE_LOCAL)/roadmap/"
+	@[ -s "$(ROADMAP_LOCAL)/roadmap.json" ] && ln -s "$(ROADMAP_LOCAL)/roadmap.json" "$(HOMEPAGE_LOCAL)/roadmap/" \
+		|| echo "No issues read yet: run make roadmap-local once for the roadmap's data."
+	@(sleep 1 && open http://localhost:8766 2>/dev/null || xdg-open http://localhost:8766 2>/dev/null || true) &
+	python3 -m http.server 8766 --bind 127.0.0.1 --directory "$(HOMEPAGE_LOCAL)"
 
 embed-kit:
 	python3 scripts/embed-kit/kit.py

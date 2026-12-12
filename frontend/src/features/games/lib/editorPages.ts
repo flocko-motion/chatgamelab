@@ -12,14 +12,14 @@ export type EditorPage = "card" | "story" | "look" | "sound" | "sharing";
 const ORDER: EditorPage[] = ["card", "story", "look", "sound", "sharing"];
 
 /**
- * The sections the editor offers: Sound when the genre reads a voice style,
- * Sharing once the game is saved.
+ * The sections the editor offers: Sound when the genre speaks (it has voices
+ * to choose) or reads a voice style, Sharing once the game is saved.
  */
-export function editorPages(saved: boolean, shows: (field: GameField) => boolean): EditorPage[] {
+export function editorPages(saved: boolean, shows: (field: GameField) => boolean, speaks = false): EditorPage[] {
   return ORDER.filter((page) => {
     switch (page) {
       case "sound":
-        return shows("voiceStyle");
+        return speaks || shows("voiceStyle");
       case "sharing":
         return saved;
       default:
@@ -85,9 +85,20 @@ export const STATUS_FIELDS_MAX = 5;
  * own) of a world.
  */
 export function genreWording(genre: string): "adventure" | "encounter" | "duo" {
-  if (genre === "npc-live") return "encounter";
-  if (genre === "npc-duo") return "duo";
+  if (genre === "npc") return "encounter";
+  if (genre === "discussion") return "duo";
   return "adventure";
+}
+
+/**
+ * The translation key under which a section's name and intro stand for a
+ * genre: the story is the character in an Encounter and the two characters
+ * in a Duo; every other section is named alike in every genre.
+ */
+export function pageTextKey(page: EditorPage, genre: string): string {
+  const wording = genreWording(genre);
+  if (page === "story" && wording !== "adventure") return `games.editor.pages.story.${wording}`;
+  return `games.editor.pages.${page}`;
 }
 
 /**
@@ -127,7 +138,7 @@ export function pageSummary(page: EditorPage, values: GameFormFields): { text: s
     case "story": {
       // A Duo's two characters, side by side.
       const scenario =
-        values.genre === "npc-duo"
+        values.genre === "discussion"
           ? splitDuo(values.systemMessageScenario).filter((c) => c.trim()).join(" — ")
           : values.systemMessageScenario;
       return written(scenario) ?? { key: "games.editor.pages.story.intro" };

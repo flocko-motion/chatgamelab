@@ -24,6 +24,7 @@ const (
 	CodeInvalidInput             = "invalid_input"
 	CodeInvalidPlatform          = "invalid_platform"
 	CodeDuplicateName            = "duplicate_name"
+	CodeVoiceNotCustom           = "voice_not_custom"
 	CodeNameTooLong              = "name_too_long"
 	CodeProfaneName              = "profane_name"
 	CodeLastHead                 = "last_head"
@@ -57,10 +58,16 @@ const (
 	CodeStale       = "stale"
 	CodeKeyRejected = "key_rejected"
 	CodeGenre       = "genre"
+	CodeChooseMode  = "choose_mode"
 	// CodeHostRefused: the page a game is embedded in did not let it start.
 	CodeHostRefused = "host_refused"
 	// CodeVerifiedPageExists: the organisation has its one verified page already.
 	CodeVerifiedPageExists = "verified_page_exists"
+	// A verified page's addresses: no full web address, a callback on
+	// another site.
+	CodePageURLInvalid     = "page_url_invalid"
+	CodeCallbackURLInvalid = "callback_url_invalid"
+	CodeCallbackOffSite    = "callback_off_site"
 )
 
 // Playable is a game's playability when the caller can start it; otherwise

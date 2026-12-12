@@ -4,8 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"testing"
-
-	"engine/internal/adapters"
 )
 
 func noKey(context.Context) (string, error) { return "k", nil }
@@ -28,17 +26,22 @@ var live = Toggles{Images: true, AudioLive: true}
 // A session's models come from its platform's tier table for the settled tier,
 // and nowhere else.
 func TestModelsComeFromTheSettledTier(t *testing.T) {
-	spec := game{spec: SessionSpec{Genre: GenreNPCLive}, offers: []Offer{oneOffer(PlatformOpenAI, TierHigh, live)}}
+	spec := game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{oneOffer(PlatformOpenAI, TierHigh, live)}}
 	if issues := check(spec); hasError(issues) {
 		t.Fatal(issues)
 	}
 	settled, _, _ := spec.opening()
 
+	if settled.Tier != TierHigh {
+		t.Fatalf("settled on %s, want high", settled.Tier)
+	}
 	entry, _ := catalogueEntry(PlatformOpenAI)
 	want, _ := entry.Models(TierHigh)
+	low, _ := entry.Models(TierLow)
 	got, _ := entry.Models(settled.Tier)
-	if got[ModelImage].Name != want[ModelImage].Name || got[ModelImage].Params[adapters.ParamQuality] != "high" {
-		t.Errorf("image = %+v, want the high tier's %+v", got[ModelImage], want[ModelImage])
+	// The story model tells the tiers apart: every tier draws the same picture.
+	if got[ModelStory].Name != want[ModelStory].Name || got[ModelStory].Name == low[ModelStory].Name {
+		t.Errorf("story = %s, want the high tier's %s", got[ModelStory].Name, want[ModelStory].Name)
 	}
 }
 
@@ -52,7 +55,7 @@ func TestMaxIsReadAsHigh(t *testing.T) {
 	if err := json.Unmarshal([]byte(blob), &offers); err != nil {
 		t.Fatal(err)
 	}
-	spec := game{spec: SessionSpec{Genre: GenreNPCLive}, offers: offers}
+	spec := game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: offers}
 
 	issues := check(spec)
 	if hasError(issues) {
@@ -77,7 +80,7 @@ func TestMaxIsReadAsHigh(t *testing.T) {
 }
 
 func TestUnknownTierIsRefused(t *testing.T) {
-	spec := game{spec: SessionSpec{Genre: GenreNPCLive}, offers: []Offer{oneOffer(PlatformMock, "luxurious", live)}}
+	spec := game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{oneOffer(PlatformMock, "luxurious", live)}}
 	issues := check(spec)
 	if !hasWarningAt(issues, "offers[0].caveats.allow.luxurious") || !hasErrorAt(issues, "offers") {
 		t.Errorf("issues = %v, want the offer left out for its unknown tier", issues)

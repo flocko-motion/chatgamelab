@@ -10,11 +10,7 @@ import (
 )
 
 func candidate(platform, tier string, shareID uuid.UUID) Payer {
-	p := Payer{KeyID: uuid.New(), KeyName: platform + " key", Platform: platform, Tier: tier}
-	if shareID != uuid.Nil {
-		p.ShareID = &shareID
-	}
-	return p
+	return Payer{ShareID: shareID, KeyID: uuid.New(), KeyName: platform + " key", Platform: platform, Tier: tier}
 }
 
 // checked is a payer whose key's last recorded check worked or failed with problem.
@@ -56,12 +52,12 @@ func TestOfferForAllowsTheResolvedTierOnly(t *testing.T) {
 	}
 }
 
-// The system free-use key has no share, so its offer is named by the key.
-func TestOfferForTheSystemKeyIsNamedByTheKey(t *testing.T) {
-	c := candidate("openai", "max", uuid.Nil)
+// An offer is named by the share that pays, and reads the tier max as high.
+func TestOfferIsNamedByItsShare(t *testing.T) {
+	c := candidate("openai", "max", uuid.New())
 	o, _ := OfferFor(c)
-	if o.Offer.ID != c.KeyID.String() {
-		t.Errorf("offer ID %q, want the key's %q", o.Offer.ID, c.KeyID)
+	if o.Offer.ID != c.ShareID.String() {
+		t.Errorf("offer ID %q, want the share's %q", o.Offer.ID, c.ShareID)
 	}
 	if _, ok := o.Offer.Caveats.Allow[engine.TierHigh]; !ok {
 		t.Errorf("max is not read as high: %v", o.Offer.Caveats.Allow)

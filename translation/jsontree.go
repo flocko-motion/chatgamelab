@@ -4,6 +4,7 @@ package main
 // named by its dotted path, such as "auth.ageGroup.label".
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -25,6 +26,24 @@ func mustIndent(v any) string {
 		panic(err)
 	}
 	return string(b) + "\n"
+}
+
+// plainJSON is s as a model reads it: indented, with &, < and > as
+// themselves. The locale files keep Go's \u0026-style escapes, which models
+// garble into control characters (v1 d378e4ff, #464).
+func plainJSON(s string) (string, error) {
+	v, err := parse(s)
+	if err != nil {
+		return "", err
+	}
+	var b bytes.Buffer
+	enc := json.NewEncoder(&b)
+	enc.SetEscapeHTML(false)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(v); err != nil {
+		return "", err
+	}
+	return b.String(), nil
 }
 
 func indentJSON(s string) (string, error) {
@@ -253,4 +272,30 @@ func findPlaceholders(s, placeholder string) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// pruneFields drops from s the leaves the source src lacks, and names them.
+func pruneFields(s, src string) (pruned string, dropped []string, err error) {
+	keep, err := leaves(src)
+	if err != nil {
+		return "", nil, err
+	}
+	have, err := leaves(s)
+	if err != nil {
+		return "", nil, err
+	}
+	paths := map[string]bool{}
+	for p := range have {
+		if _, ok := keep[p]; ok {
+			paths[p] = true
+		} else {
+			dropped = append(dropped, p)
+		}
+	}
+	sort.Strings(dropped)
+	if len(dropped) == 0 {
+		return s, nil, nil
+	}
+	pruned, err = extractPaths(s, paths)
+	return pruned, dropped, err
 }

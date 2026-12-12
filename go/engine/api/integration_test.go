@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http/httptest"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -16,6 +17,26 @@ import (
 	"engine/internal/adapters/mock"
 )
 
+// headless is node and the headless playback-engine in the built bundle. A
+// missing one fails the test, naming what to do: the bundle is build output
+// (frontend/package.json's build:go), and a test that skips would pass
+// without testing anything.
+func headless(t *testing.T) (node, harness string) {
+	t.Helper()
+	node, err := exec.LookPath("node")
+	if err != nil {
+		t.Fatal("node is required to run the headless playback-engine; install Node 22 or newer")
+	}
+	harness, err = filepath.Abs("../web/dist/play.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(harness); err != nil {
+		t.Fatalf("%s is missing; run the engine build first: npm run build:go in frontend/", harness)
+	}
+	return node, harness
+}
+
 // The headless playback-engine follows a real session against a real engine, with no
 // browser. Go drives: it owns the server, so there is no port to guess and no
 // readiness to poll, and `go test` stays the one command that runs everything.
@@ -26,25 +47,14 @@ import (
 // prove is everything up to the moment a player would join — the wiring is
 // served, the portrait is shown, the gate opens, and somebody is invited to
 // connect — which is the whole init stem running with nobody acting.
-//
-// Skipped when node is absent, because the Go build never requires a JavaScript
-// toolchain — web/dist is committed.
 func TestHeadlessPlaybackEngineFollowsASession(t *testing.T) {
-	node, err := exec.LookPath("node")
-	if err != nil {
-		t.Skip("node not installed; skipping the headless playback-engine integration test")
-	}
-
-	harness, err := filepath.Abs("../web/dist/play.js")
-	if err != nil {
-		t.Fatal(err)
-	}
+	node, harness := headless(t)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
 	session, err := engine.Launch(ctx, engine.SessionSpec{
-		Genre:        engine.GenreNPCLive,
+		Subgenre:     engine.SubgenreNPCLive,
 		ID:           "integration",
 		Scenario:     "You are the keeper of a bridge. You never concede passage.",
 		Guardrail:    "Suitable for a 13-year-old.",
@@ -86,20 +96,13 @@ func TestHeadlessPlaybackEngineFollowsASession(t *testing.T) {
 // session's connection, heard by the mock, comes back as the player's line,
 // and the story replies.
 func TestHeadlessPlaybackEngineSpeaksATurn(t *testing.T) {
-	node, err := exec.LookPath("node")
-	if err != nil {
-		t.Skip("node not installed; skipping the headless playback-engine integration test")
-	}
-	harness, err := filepath.Abs("../web/dist/play.js")
-	if err != nil {
-		t.Fatal(err)
-	}
+	node, harness := headless(t)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
 	session, err := engine.Launch(ctx, engine.SessionSpec{
-		Genre:     engine.GenreAdventure,
+		Subgenre:  engine.SubgenreAdventureRounds,
 		ID:        "spoken",
 		Scenario:  "A troll guards a bridge.",
 		Guardrail: "Suitable for a 13-year-old.",
@@ -136,14 +139,7 @@ func TestHeadlessPlaybackEngineSpeaksATurn(t *testing.T) {
 // choosing, has a choice outside the caveats refused, reloads and finds the
 // dialog again, then chooses and follows the game as before.
 func TestHeadlessPlaybackEngineChooses(t *testing.T) {
-	node, err := exec.LookPath("node")
-	if err != nil {
-		t.Skip("node not installed; skipping the headless playback-engine integration test")
-	}
-	harness, err := filepath.Abs("../web/dist/play.js")
-	if err != nil {
-		t.Fatal(err)
-	}
+	node, harness := headless(t)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -157,7 +153,7 @@ func TestHeadlessPlaybackEngineChooses(t *testing.T) {
 		Customizable: true,
 	}
 	session, err := engine.Launch(ctx, engine.SessionSpec{
-		Genre:        engine.GenreNPCLive,
+		Subgenre:     engine.SubgenreNPCLive,
 		ID:           "choosing",
 		Scenario:     "You are the keeper of a bridge.",
 		Guardrail:    "Suitable for a 13-year-old.",
@@ -199,14 +195,7 @@ func TestHeadlessPlaybackEngineChooses(t *testing.T) {
 // ?new&game=…: it creates one, sees the same one answer a repeated one-time
 // key, rebuilds as a reload would, and follows the game.
 func TestHeadlessPlaybackEngineCreates(t *testing.T) {
-	node, err := exec.LookPath("node")
-	if err != nil {
-		t.Skip("node not installed; skipping the headless playback-engine integration test")
-	}
-	harness, err := filepath.Abs("../web/dist/play.js")
-	if err != nil {
-		t.Fatal(err)
-	}
+	node, harness := headless(t)
 
 	store := &engine.MemoryPersist{}
 	var launches atomic.Int32
@@ -215,7 +204,7 @@ func TestHeadlessPlaybackEngineCreates(t *testing.T) {
 		Create: func(ctx context.Context, req api.CreateRequest) (*engine.Session, error) {
 			n := launches.Add(1)
 			return engine.Launch(context.WithoutCancel(ctx), engine.SessionSpec{
-				Genre:        engine.GenreNPCLive,
+				Subgenre:     engine.SubgenreNPCLive,
 				ID:           fmt.Sprintf("%s-%d", req.Game, n),
 				Scenario:     "You are the keeper of a bridge.",
 				GalleryImage: mock.GalleryImage("bridge"),

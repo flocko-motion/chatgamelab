@@ -39,6 +39,10 @@ type (
 	ApiKeyInfo          = apiclient.ApiKeyInfoResp
 	ApiKeyGameShare     = apiclient.ShareLinkView
 	SystemSettings      = apiclient.SystemSettings
+	Site                = apiclient.SiteResp
+	EngineModels        = apiclient.EngineModelsResp
+	Usage               = apiclient.UsageResp
+	ModelTableRow       = apiclient.ModelTableRowView
 	UpdateState         = apiclient.SchemafUpdateState
 	Genre               = apiclient.GenreInfo
 	Theme               = apiclient.ThemeInfo
@@ -55,6 +59,8 @@ type (
 	GameTemplate      = apiclient.GameTemplate
 	UserUpdate        = apiclient.UpdateUserReq
 	SettingsUpdate    = apiclient.UpdateSystemSettingsReq
+	MailSettingsReq   = apiclient.MailSettingsReq
+	MailSettings      = apiclient.MailSettings
 	WorkshopInvite    = apiclient.CreateWorkshopInviteReq
 	InstitutionCreate = apiclient.CreateInstitutionReq
 )

@@ -2,6 +2,7 @@ package testing
 
 import (
 	"testing"
+	"time"
 
 	"cgl/testing/testutil"
 
@@ -225,4 +226,193 @@ func (s *SystemSettingsTestSuite) TestAdminSetsOnlyTheirOwnKeyAsFreeUse() {
 	_, err := admin.SetSystemFreeUseApiKey(&key)
 	s.NotFound(err, "an admin may not make someone else's key pay for the site")
 	s.Equal(before.FreeUseApiKeyId, Must(admin.GetSystemSettings()).FreeUseApiKeyId, "the site's key stays")
+}
+
+// A site rule is the site's default until the admin changes it, and the
+// default again once they clear it or set it to the default's text: the site
+// rule is never empty.
+func (s *SystemSettingsTestSuite) TestSiteRulesStartAsTheDefaultAndGoBack() {
+	admin := s.DevUser()
+	settings := Must(admin.GetSystemSettings())
+	def := settings.PromptConstraintDefaults.U18
+	s.NotEmpty(def)
+	s.Require().NotNil(settings.PromptConstraintU18)
+	s.Equal(def, *settings.PromptConstraintU18, "an unset level is its default")
+
+	own := "Nur Rätsel, keine Kämpfe."
+	settings = Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{PromptConstraintU18: &own}))
+	s.Equal(own, *settings.PromptConstraintU18)
+
+	cleared := ""
+	settings = Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{PromptConstraintU18: &cleared}))
+	s.Require().NotNil(settings.PromptConstraintU18)
+	s.Equal(def, *settings.PromptConstraintU18, "a cleared level is its default again")
+
+	settings = Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{PromptConstraintU18: &def}))
+	s.Equal(def, *settings.PromptConstraintU18)
+	s.Equal(0, s.DatabaseCount("SELECT count(*) FROM system_settings WHERE prompt_constraint_u18 IS NOT NULL"),
+		"the default's text stores nothing, so the default keeps applying")
+}
+
+// --- A fresh instance and its mail ---
+
+// operators are names a fresh instance must not show: the software is
+// neutral, and an instance's operator brands it.
+var operators = []string{"JFF", "Jugend Film Fernsehen", "Aktion Jugendschutz", "chatgamelab.eu"}
+
+// A fresh instance names no operator: its branding is the site's name and
+// the software's credit, and the declaration names no one.
+func (s *SystemSettingsTestSuite) TestAFreshInstanceNamesNoOperator() {
+	site := Must(s.Public().GetSite())
+	s.Equal("ChatGameLab", site.Branding.SiteName)
+	s.Empty(site.Branding.OperatorName)
+	s.Empty(site.Branding.OperatorLegalName)
+	s.Empty(site.Branding.SupportEmail)
+	s.Empty(site.Branding.PrivacyUrl)
+
+	branding := testutil.AsSent(site.Branding)
+	declaration := Must(s.Public().GetDeclaration())
+	for _, name := range operators {
+		s.NotContains(branding, name, "the branding")
+		s.NotContains(declaration.Declaration.Text, name, "the declaration")
+	}
+}
+
+// The declaration names the site's operator by their legal name, else by
+// their name.
+func (s *SystemSettingsTestSuite) TestTheDeclarationNamesTheOperator() {
+	admin := s.DevUser()
+	Must(admin.SetSiteBranding(map[string]string{"operatorName": "Muster", "operatorLegalName": ""}))
+	s.Contains(Must(s.Public().GetDeclaration()).Declaration.Text, "Datenschutzerklärung von Muster (Anbieter)")
+
+	Must(admin.SetSiteBranding(map[string]string{"operatorLegalName": "Verein Muster e.V."}))
+	s.Contains(Must(s.Public().GetDeclaration()).Declaration.Text, "Datenschutzerklärung von Verein Muster e.V. (Anbieter)")
+}
+
+// The admin sets the mail server; its password is written, never read back.
+func (s *SystemSettingsTestSuite) TestTheMailServerKeepsItsPassword() {
+	admin := s.DevUser()
+	mail := Must(admin.GetSystemSettings()).Mail
+	s.Empty(mail.Host, "a fresh instance only logs mails")
+	s.Equal(587, mail.Port)
+	s.False(mail.PasswordSet)
+
+	password := "geheim-123"
+	set := func(m testutil.MailSettingsReq) testutil.MailSettings {
+		return Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{Mail: &m})).Mail
+	}
+	mail = set(testutil.MailSettingsReq{Host: "smtp.example.org", Port: 465, User: "post@example.org",
+		From: "Muster <noreply@example.org>", ConsentCopyEmail: "kopie@example.org", Password: &password})
+	s.Equal("smtp.example.org", mail.Host)
+	s.Equal(465, mail.Port)
+	s.Equal("Muster <noreply@example.org>", mail.From)
+	s.Equal("kopie@example.org", mail.ConsentCopyEmail)
+	s.True(mail.PasswordSet)
+
+	s.NotContains(testutil.AsSent(Must(admin.GetSystemSettings())), password, "no answer carries the password")
+
+	mail = set(testutil.MailSettingsReq{Host: "smtp.example.org", Port: 587, User: "post@example.org"})
+	s.True(mail.PasswordSet, "a change without a password keeps it")
+	s.Empty(mail.ConsentCopyEmail)
+
+	cleared := ""
+	mail = set(testutil.MailSettingsReq{Password: &cleared})
+	s.False(mail.PasswordSet, "an empty password clears it")
+	s.Empty(mail.Host, "and an empty host only logs mails again")
+
+	for name, bad := range map[string]testutil.MailSettingsReq{
+		"a port out of range": {Host: "smtp.example.org", Port: 70000},
+		"a host with a port":  {Host: "smtp.example.org:25"},
+		"a broken sender":     {Host: "smtp.example.org", From: "kein Absender"},
+		"a broken copy":       {Host: "smtp.example.org", ConsentCopyEmail: "kopie"},
+	} {
+		_, err := admin.UpdateSystemSettings(testutil.SettingsUpdate{Mail: &bad})
+		s.Invalid(err, name)
+	}
+
+	head := s.CreateUser("head")
+	_, err := head.UpdateSystemSettings(testutil.SettingsUpdate{Mail: &testutil.MailSettingsReq{Host: "evil.example.org"}})
+	s.Forbidden(err, "only the admin sets the mail server")
+}
+
+// --- Session retention ---
+
+// retention sets the site's session retention, in hours.
+func (s *SystemSettingsTestSuite) retention(hours int) {
+	s.T().Helper()
+	settings := Must(s.DevUser().UpdateSystemSettings(testutil.SettingsUpdate{SessionRetentionHours: &hours}))
+	s.Require().Equal(hours, settings.SessionRetentionHours)
+}
+
+// session is a session of a fresh player.
+func (s *SystemSettingsTestSuite) session() string {
+	s.T().Helper()
+	player := s.CreateUser(testutil.Unique("idle"))
+	Must(player.AddApiKey("mock-"+testutil.Unique("k"), testutil.Unique("Key"), "mock"))
+	game := Must(player.UploadGame("alien-first-contact"))
+	return Must(player.CreateSession(testutil.ForGame(game.Id.String())))
+}
+
+// idleFor makes the sessions look not played for those many hours. The
+// backend restarts first: the engine stores a session it plays as it goes,
+// and after a restart it holds none.
+func (s *SystemSettingsTestSuite) idleFor(hours map[string]int) {
+	s.T().Helper()
+	s.RestartBackend()
+	for id, h := range hours {
+		s.SessionIdleFor(id, h)
+	}
+}
+
+// janitorPass restarts the backend, whose janitor makes its first pass at
+// start, and waits until done answers true.
+func (s *SystemSettingsTestSuite) janitorPass(done func() bool) {
+	s.T().Helper()
+	s.RestartBackend()
+	deadline := time.Now().Add(15 * time.Second)
+	for !done() && time.Now().Before(deadline) {
+		time.Sleep(200 * time.Millisecond)
+	}
+	s.Require().True(done(), "the janitor's pass is done")
+}
+
+// A site keeps sessions not played for 48 hours until the admin sets another
+// window.
+func (s *SystemSettingsTestSuite) TestSessionRetentionIs48HoursByDefault() {
+	s.Equal(48, Must(s.DevUser().GetSystemSettings()).SessionRetentionHours)
+}
+
+// The retention is whole hours, 0 or more.
+func (s *SystemSettingsTestSuite) TestSessionRetentionIsNeverNegative() {
+	hours := -1
+	_, err := s.DevUser().UpdateSystemSettings(testutil.SettingsUpdate{SessionRetentionHours: &hours})
+	s.Refused(err, testutil.CodeValidation)
+	s.Equal(48, Must(s.DevUser().GetSystemSettings()).SessionRetentionHours)
+}
+
+// The janitor deletes the sessions not played for the window the admin set.
+func (s *SystemSettingsTestSuite) TestTheJanitorDeletesSessionsByTheStoredWindow() {
+	defer s.retention(48)
+	s.retention(2)
+	stale, recent := s.session(), s.session()
+	s.idleFor(map[string]int{stale: 3, recent: 1})
+
+	s.janitorPass(func() bool { return !s.SessionStored(stale) })
+
+	s.True(s.SessionStored(recent), "a session played within the window stays")
+}
+
+// A window of 0 keeps every session.
+func (s *SystemSettingsTestSuite) TestRetentionZeroKeepsEverySession() {
+	defer s.retention(48)
+	s.retention(0)
+	old := s.session()
+	s.idleFor(map[string]int{old: 1000})
+	// the same pass removes sign-ups left for a day, after the sessions
+	signUp := s.CreateRegisteringUser()
+	s.SignUpStartedHoursAgo(signUp.ID, 25)
+
+	s.janitorPass(func() bool { return !s.AccountStored(signUp.ID) })
+
+	s.True(s.SessionStored(old), "with retention 0 the janitor deletes no session")
 }

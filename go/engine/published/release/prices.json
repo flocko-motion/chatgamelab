@@ -1,0 +1,57 @@
+{
+  "source": "https://models.dev/api.json",
+  "models": {
+    "mistral": {
+      "mistral-large-4-0": {
+        "price": {
+          "inputPerMTok": 0.7,
+          "cachedInputPerMTok": 0.07,
+          "outputPerMTok": 2.1
+        },
+        "read": "2026-12-12"
+      },
+      "mistral-small-2603": {
+        "price": {
+          "inputPerMTok": 0.15,
+          "cachedInputPerMTok": 0.015,
+          "outputPerMTok": 0.6
+        },
+        "read": "2026-12-12"
+      }
+    },
+    "openai": {
+      "gpt-5.6-luna": {
+        "price": {
+          "inputPerMTok": 0.2,
+          "cachedInputPerMTok": 0.02,
+          "outputPerMTok": 1.2
+        },
+        "read": "2026-12-12"
+      },
+      "gpt-6-luna": {
+        "price": {
+          "inputPerMTok": 0.1,
+          "cachedInputPerMTok": 0.01,
+          "outputPerMTok": 0.5
+        },
+        "read": "2026-12-12"
+      },
+      "gpt-6.1-terra": {
+        "price": {
+          "inputPerMTok": 1,
+          "cachedInputPerMTok": 0.05,
+          "outputPerMTok": 5
+        },
+        "read": "2026-12-12"
+      },
+      "gpt-6.2-sol": {
+        "price": {
+          "inputPerMTok": 2,
+          "cachedInputPerMTok": 0.1,
+          "outputPerMTok": 10
+        },
+        "read": "2026-12-12"
+      }
+    }
+  }
+}

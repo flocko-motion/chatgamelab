@@ -57,6 +57,7 @@ func SpeakVoiceSample(ctx context.Context, req VoiceSampleRequest) (engine.Voice
 	}, offer)
 	log.Info("voice sample", "genre", genre, "platform", offer.Platform, "offer", offer.ID, "source", payer.Source,
 		"stored", sample.Stored, "renew", req.Renew, "cost", sample.Usage.TotalCost, "priced", sample.Usage.Complete, "error", err)
+	payer.RecordUsage(context.WithoutCancel(ctx), sample.Usage)
 	if errors.Is(err, engine.ErrKeyRejected) {
 		payer.RecordCheck(ctx, false, string(engine.ProblemKeyRejected))
 	}
@@ -84,7 +85,7 @@ func editorPayer(ctx context.Context, fits func(core.PayerOffer) error, none str
 // an opening narration otherwise.
 func sampleLine(language string, genre engine.Genre) string {
 	key := "common.games.editor.sound.sampleLine.narration"
-	if genre == engine.GenreNPCLive || genre == engine.GenreNPCDuo {
+	if genre == engine.GenreNPC || genre == engine.GenreDiscussion {
 		key = "common.games.editor.sound.sampleLine.greeting"
 	}
 	return lang.Text(language, key, nil)

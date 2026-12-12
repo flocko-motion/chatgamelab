@@ -33,6 +33,17 @@ const (
 	TierHigh   = adapters.TierHigh
 )
 
+// ModelClass is re-exported so a caller can name one without importing internal/.
+type ModelClass = adapters.ModelClass
+
+const (
+	ModelClassText         = adapters.ModelClassText
+	ModelClassImage        = adapters.ModelClassImage
+	ModelClassTextAndAudio = adapters.ModelClassTextAndAudio
+	ModelClassLive         = adapters.ModelClassLive
+	ModelClassUnknown      = adapters.ModelClassUnknown
+)
+
 // Platform selects which implementations back the adapter roles.
 type Platform string
 
@@ -42,21 +53,60 @@ const (
 	PlatformMistral Platform = "mistral"
 )
 
+// Genre is a game's genre, as the game stores it: a container of two
+// halves, <genre>-live and <genre>-rounds, which play the same game and only
+// read it differently. A genre may offer one half for now.
 type Genre string
 
 const (
 	GenreAdventure Genre = "adventure"
-	GenreNPCLive   Genre = "npc-live"
-	// GenreNPCDuo is two live characters talking to each other, with the
-	// player free to join in.
-	GenreNPCDuo Genre = "npc-duo"
+	// GenreNPC is one character to talk to.
+	GenreNPC Genre = "npc"
+	// GenreDiscussion is two characters talking to each other, with the player
+	// free to join in.
+	GenreDiscussion Genre = "discussion"
+)
+
+// Mode is a half of a genre: live, a full-duplex conversation, or rounds,
+// played in turns.
+type Mode string
+
+const (
+	ModeLive   Mode = "live"
+	ModeRounds Mode = "rounds"
+)
+
+// Subgenre is one half of a genre, named <genre>-<mode>: what a session
+// plays, chosen at launch and fixed for the session.
+type Subgenre string
+
+const (
+	SubgenreAdventureRounds Subgenre = "adventure-rounds"
+	SubgenreNPCLive         Subgenre = "npc-live"
+	// SubgenreNPCRounds is the character in turns, typed or spoken: the
+	// chatbot.
+	SubgenreNPCRounds Subgenre = "npc-rounds"
+	// SubgenreDiscussionLive is two live characters talking to each other.
+	SubgenreDiscussionLive Subgenre = "discussion-live"
 )
 
 // SessionSpec is everything a session needs, fully resolved so the engine never calls back into the platform.
 type SessionSpec struct {
-	Genre Genre `json:"genre"`
+	// Genre is the game's genre. Subgenre is the half of it the session
+	// plays: picked at launch from the genre and the player's Mode where the
+	// spec names none (PickSubgenre), and fixed for the session.
+	Genre    Genre    `json:"genre,omitempty"`
+	Subgenre Subgenre `json:"subgenre,omitempty"`
+	// Mode is the player's wish, live or rounds, for a genre whose halves
+	// both fit the offers; a wish, never a lock.
+	Mode Mode `json:"mode,omitempty"`
 
 	ID string `json:"id,omitempty"`
+
+	// StartedAt is when the session started: stamped at launch where the spec
+	// names none, and kept with it. Its month, in UTC, is the one whose
+	// exchange rate turns the session's cost into euros.
+	StartedAt time.Time `json:"startedAt,omitzero"`
 
 	// Title is handed back on the topology for a client's header.
 	Title string `json:"title,omitempty"`
@@ -119,10 +169,12 @@ type SessionSpec struct {
 	// rebuilt from the platform's key cascade on every launch and resume.
 	Preference *Preference `json:"preference,omitempty"`
 
-	// Voice is a provider built-in voice name, fixed once the session exists:
-	// one the genre's speaking model knows, gpt-realtime's for Adventure's
-	// narration and GPT-Live's for NPC-Live. Empty takes the tier's.
-	Voice string `json:"voice,omitempty"`
+	// Voices is the game's choice for each voice its genre speaks in, by the
+	// voice's name (Genre.VoiceSlots): a built-in voice of a gender, any the
+	// cast finds fitting, or, where the half makes one, a voice of its own.
+	// A voice it chose nothing for is any. Which voice each one speaks in is
+	// cast once and kept with the session.
+	Voices map[string]VoiceChoice `json:"voices,omitempty"`
 
 	// PromptOverride replaces a genre prompt by name; an unknown name errors so a typo cannot pass silently.
 	PromptOverride map[string]string `json:"promptOverride,omitempty"`
@@ -140,6 +192,28 @@ type SessionSpec struct {
 	Script []string `json:"script,omitempty"`
 	// ScriptIntervalMs is an int because a time.Duration would read a JSON number as nanoseconds.
 	ScriptIntervalMs int `json:"scriptIntervalMs,omitempty"`
+}
+
+// resolved is the spec with the half it plays: the one it names, or the one
+// PickSubgenre finds for its genre and mode on the offers. The genre follows
+// from the half where the spec names none.
+func (spec SessionSpec) resolved(offers []Offer) (SessionSpec, error) {
+	// A genre that names a half, as a stored spec may, plays that half.
+	if half := Subgenre(spec.Genre); spec.Subgenre == "" && slices.Contains(Subgenres(), half) {
+		spec.Subgenre, spec.Genre = half, ""
+	}
+	spec.Genre = GenreNamed(string(spec.Genre))
+	if spec.Subgenre == "" && spec.Genre != "" {
+		s, err := PickSubgenre(spec.Genre, spec.Mode, offers)
+		if err != nil {
+			return spec, err
+		}
+		spec.Subgenre = s
+	}
+	if spec.Genre == "" {
+		spec.Genre = spec.Subgenre.Genre()
+	}
+	return spec, nil
 }
 
 // GuardrailSource is the level of the platform's fallback chain a guardrail
@@ -194,6 +268,9 @@ type Session struct {
 	changes []string
 	// toldRejected says the slots have told the player their key was rejected.
 	toldRejected bool
+	// pushToTalk is whether the player speaks by holding a button, as the page
+	// last said.
+	pushToTalk bool
 	// ended says a problem sink has ended the session, so it ends once.
 	ended sync.Once
 	// pending holds events posted under mu, until flush hands them to the sender.
@@ -299,7 +376,7 @@ type resumption struct {
 // session's first state is saved before Launch returns, and a failed save
 // refuses the launch.
 func Launch(ctx context.Context, spec SessionSpec, offers []Offer) (*Session, error) {
-	if spec.Genre == GenreAdventure && len(spec.Dice) == 0 {
+	if spec.Subgenre == SubgenreAdventureRounds && len(spec.Dice) == 0 {
 		spec.Dice = rollDice()
 	}
 	return launch(ctx, spec, offers, nil)
@@ -318,8 +395,17 @@ func rollDice() []int {
 }
 
 func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumption) (*Session, error) {
+	spec, err := spec.resolved(offers)
+	if err != nil {
+		return nil, err
+	}
 	if err := refusal(Validate(spec, offers)); err != nil {
 		return nil, err
+	}
+
+	// A session stored before it kept its start counts from this run's.
+	if spec.StartedAt.IsZero() {
+		spec.StartedAt = time.Now()
 	}
 
 	s := &Session{
@@ -327,9 +413,10 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 		hub:      newHub(time.Now()),
 		usage:    newUsageLedger(),
 	}
+	s.usage.startedIn(spec.StartedAt)
 	s.openJournal()
 
-	w, err := s.wire(spec)
+	w, err := s.wire(spec, castingPlatform(spec, offers))
 	if err != nil {
 		return nil, err
 	}
@@ -374,9 +461,9 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 		return nil, fmt.Errorf("store the session: %w", err)
 	}
 	if from != nil {
-		s.journal.Note(JournalSession, "resumed", fmt.Sprintf("genre %s, %d history events", spec.Genre, len(s.recorder.replay())))
+		s.journal.Note(JournalSession, "resumed", fmt.Sprintf("genre %s, %d history events", spec.Subgenre, len(s.recorder.replay())))
 	} else {
-		s.journal.Note(JournalSession, "launched", "genre "+string(spec.Genre))
+		s.journal.Note(JournalSession, "launched", "genre "+string(spec.Subgenre))
 	}
 	go s.keep()
 	go s.keepJournal()
@@ -621,7 +708,7 @@ func (s *Session) Connect(ctx context.Context, offer, seat string) (string, erro
 		return "", fmt.Errorf("no seat %q", seat)
 	}
 	if live == nil {
-		return "", fmt.Errorf("genre %q holds no live conversation at seat %q", s.spec.Genre, seat)
+		return "", fmt.Errorf("genre %q holds no live conversation at seat %q", s.spec.Subgenre, seat)
 	}
 	s.journal.Note(JournalClient, "connect", "the browser offers to open the audio connection "+seat)
 	answer, err := live.Connect(ctx, offer)
@@ -799,6 +886,23 @@ func (s *Session) Inject(block, kind, text string) error {
 	return s.wiring.Inject(block, ports.InjectionKind(kind), text)
 }
 
+// SetPushToTalk says whether the player speaks by holding a button, which the
+// page decides; the director then takes their long pauses for normal (the
+// observers' patient player). A genre
+// without a director ignores it. The page says it on every socket it opens,
+// so only a change is journalled.
+func (s *Session) SetPushToTalk(on bool) {
+	s.mu.Lock()
+	changed := s.pushToTalk != on
+	s.pushToTalk = on
+	s.mu.Unlock()
+	if !changed {
+		return
+	}
+	s.wiring.SetPatientPlayer(on)
+	s.Note(JournalClient, "push-to-talk", fmt.Sprintf("the page says push-to-talk is %t", on))
+}
+
 // InspectEdge reports what one wire has carried.
 func (s *Session) InspectEdge(from, to, kind string) (ports.EdgeDetail, bool) {
 	return s.wiring.Graph.InspectEdge(from, to, kind)
@@ -826,7 +930,7 @@ func (s *Session) Say(text string) error {
 		return err
 	}
 	if s.wiring.Say == nil {
-		return fmt.Errorf("genre %q takes no typed input", s.spec.Genre)
+		return fmt.Errorf("genre %q takes no typed input", s.spec.Subgenre)
 	}
 	s.wiring.Say(text)
 	return nil
@@ -840,7 +944,7 @@ func (s *Session) Speak(audio []byte) error {
 		return err
 	}
 	if s.wiring.Speak == nil {
-		return fmt.Errorf("genre %q takes no audio input", s.spec.Genre)
+		return fmt.Errorf("genre %q takes no audio input", s.spec.Subgenre)
 	}
 	s.journal.Note(JournalClient, "speak", fmt.Sprintf("a clip of %d bytes", len(audio)))
 	err := s.wiring.Speak(audio)
@@ -856,7 +960,7 @@ func (s *Session) Pause() error {
 		return err
 	}
 	if s.wiring.Live == nil {
-		return fmt.Errorf("genre %q holds no live conversation", s.spec.Genre)
+		return fmt.Errorf("genre %q holds no live conversation", s.spec.Subgenre)
 	}
 	s.wiring.Live.Pause()
 	if s.wiring.Partner != nil {
@@ -960,6 +1064,9 @@ func (s *Session) Mermaid() string { return s.wiring.Graph.Mermaid() }
 // ID is the session's ID, the handle that plays it.
 func (s *Session) ID() string { return s.spec.ID }
 
+// Subgenre is the half of its genre the session plays, fixed at launch.
+func (s *Session) Subgenre() Subgenre { return s.spec.Subgenre }
+
 // release closes the adapters once the session has ended.
 func (s *Session) release() {
 	<-s.ctx.Done()
@@ -1008,14 +1115,6 @@ func (spec SessionSpec) idleAfter() time.Duration {
 	default:
 		return time.Duration(spec.IdleSeconds) * time.Second
 	}
-}
-
-// voice is what a speaking model speaks in: the spec's, or the tier's.
-func (spec SessionSpec) voice(model adapters.Model) string {
-	if spec.Voice != "" {
-		return spec.Voice
-	}
-	return model.Params[adapters.ParamVoice]
 }
 
 // equipment is the adapters a settlement runs on, one per slot. The story
@@ -1082,7 +1181,7 @@ func (spec SessionSpec) adapters(settled settlement) (equipment, error) {
 			tool:    openai.NewTool(keys, models[adapters.ModelTooling].Name),
 			image:   openai.NewImage(keys, picture.Name, picture.Params[adapters.ParamQuality], picture.Params[adapters.ParamSize]),
 			thread:  openai.NewThread(keys, story.Name),
-			speech:  openai.NewRealtime(keys, speech.Name, spec.voice(speech)),
+			speech:  openai.NewRealtime(keys, speech.Name, speech.Params[adapters.ParamVoice]),
 			hearing: openai.NewHearing(keys, models[adapters.ModelHearing].Name),
 		}
 	case PlatformMistral:
@@ -1099,10 +1198,35 @@ func (spec SessionSpec) adapters(settled settlement) (equipment, error) {
 	return kit, nil
 }
 
+// castingPlatform is the platform whose built-in voices a session's voices
+// are cast from: the one the player's preference names, else the first
+// offer's. The graph is wired before the offer is settled, and a session
+// never changes platform.
+func castingPlatform(spec SessionSpec, offers []Offer) Platform {
+	if spec.Preference != nil && spec.Preference.Platform != "" {
+		return spec.Preference.Platform
+	}
+	if len(offers) > 0 {
+		return offers[0].Platform
+	}
+	return PlatformOpenAI
+}
+
+// builtinVoices are the voices a platform's speaking model of a type speaks
+// in; OpenAI's for a platform that lists none.
+func builtinVoices(platform Platform, model adapters.ModelType) []adapters.BuiltinVoice {
+	if entry, ok := catalogueEntry(platform); ok && len(entry.Voices[model]) > 0 {
+		return entry.Voices[model]
+	}
+	return openai.Platform().Voices[model]
+}
+
 // wire builds the spec's genre on the session's slots: its graph, unstarted.
-func (s *Session) wire(spec SessionSpec) (*genre.Wiring, error) {
-	switch spec.Genre {
-	case GenreAdventure:
+// Its voices are cast from the platform's built-in voices.
+func (s *Session) wire(spec SessionSpec, platform Platform) (*genre.Wiring, error) {
+	live := builtinVoices(platform, adapters.ModelLive)
+	switch spec.Subgenre {
+	case SubgenreAdventureRounds:
 		return genre.NewAdventure(genre.AdventureConfig{
 			Tool:                &s.slots.tool,
 			Hearing:             &s.slots.hearing,
@@ -1114,6 +1238,8 @@ func (s *Session) wire(spec SessionSpec) (*genre.Wiring, error) {
 			Description:         spec.Description,
 			ImageStyle:          spec.ImageStyle,
 			VoiceStyle:          spec.VoiceStyle,
+			SpeechVoices:        builtinVoices(platform, adapters.ModelSpeech),
+			VoiceChoices:        spec.Voices,
 			StartingMessage:     spec.InitPrompt,
 			Status:              spec.Status,
 			Language:            spec.Language,
@@ -1121,24 +1247,41 @@ func (s *Session) wire(spec SessionSpec) (*genre.Wiring, error) {
 			PromptOverride:      spec.PromptOverride,
 			ConstraintFrequency: spec.ConstraintFrequency,
 		})
-	case GenreNPCLive:
+	case SubgenreNPCLive:
 		return genre.NewNPCLive(genre.NPCLiveConfig{
 			Live:           &s.slots.live,
 			GalleryImage:   spec.GalleryImage,
 			Tool:           &s.slots.tool,
 			GameStart:      spec.InitPrompt,
 			Language:       spec.Language,
-			Voice:          spec.Voice,
 			VoiceStyle:     spec.VoiceStyle,
+			VoiceChoices:   spec.Voices,
 			Voices:         &s.slots.voices,
-			BuiltinVoices:  openai.LiveVoices,
+			BuiltinVoices:  live,
 			Guardrail:      spec.guardrail(),
 			Scenario:       spec.Scenario,
 			InitPrompt:     spec.initPrompt(),
 			PromptOverride: spec.PromptOverride,
 			IdleAfter:      spec.idleAfter(),
 		})
-	case GenreNPCDuo:
+	case SubgenreNPCRounds:
+		return genre.NewNPCRounds(genre.NPCRoundsConfig{
+			Thread:              &s.slots.thread,
+			Hearing:             &s.slots.hearing,
+			Window:              s.usage.window,
+			GalleryImage:        spec.GalleryImage,
+			Scenario:            spec.Scenario,
+			Guardrail:           spec.guardrail(),
+			GameStart:           spec.InitPrompt,
+			VoiceStyle:          spec.VoiceStyle,
+			Tool:                &s.slots.tool,
+			SpeechVoices:        builtinVoices(platform, adapters.ModelSpeech),
+			VoiceChoices:        spec.Voices,
+			Language:            spec.Language,
+			PromptOverride:      spec.PromptOverride,
+			ConstraintFrequency: spec.ConstraintFrequency,
+		})
+	case SubgenreDiscussionLive:
 		return genre.NewNPCDuo(genre.NPCDuoConfig{
 			Live:           &s.slots.live,
 			Tool:           &s.slots.tool,
@@ -1146,11 +1289,12 @@ func (s *Session) wire(spec SessionSpec) (*genre.Wiring, error) {
 			Scenario:       spec.Scenario,
 			Guardrail:      spec.Guardrail,
 			GameStart:      spec.InitPrompt,
-			BuiltinVoices:  openai.LiveVoices,
+			BuiltinVoices:  live,
+			VoiceChoices:   spec.Voices,
 			Language:       spec.Language,
 			IdleAfter:      spec.idleAfter(),
 			PromptOverride: spec.PromptOverride,
 		})
 	}
-	return nil, fmt.Errorf("unknown genre %q", spec.Genre)
+	return nil, fmt.Errorf("unknown genre %q", spec.Subgenre)
 }

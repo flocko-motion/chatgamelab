@@ -30,8 +30,8 @@ type KeyMeta struct {
 }
 
 // KeyShareView is a share of a key as the caller sees it: the owner's own
-// use of it (self), given to an organisation, or drawn for a sponsored game
-// or a share link. Field names follow v1's share.
+// use of it (self), given to an organisation, drawn for a sponsored game or
+// a share link, or the site's for its free use (site). Field names follow v1's share.
 type KeyShareView struct {
 	ID            uuid.UUID    `json:"id"`
 	Meta          KeyShareMeta `json:"meta"`
@@ -39,6 +39,7 @@ type KeyShareView struct {
 	ApiKey        ApiKeyView   `json:"apiKey"`
 	SourceShareID *uuid.UUID   `json:"sourceShareId,omitempty"`
 	Self          bool         `json:"self"`
+	Site          bool         `json:"site"`
 	Institution   *NamedRef    `json:"institution,omitempty"`
 	Game          *NamedRef    `json:"game,omitempty"`
 	// IsPrivateShare: it pays for a share link (gameShareId), with
@@ -98,6 +99,7 @@ func keyShareView(s *core.KeyShareCard) KeyShareView {
 		ApiKey:         ApiKeyViewOf(s),
 		SourceShareID:  s.Source,
 		Self:           s.Self,
+		Site:           s.Site,
 		Institution:    namedRef(s.OrganisationID, s.OrganisationName),
 		Game:           namedRef(s.GameID, s.GameName),
 		IsPrivateShare: s.LinkID != nil,

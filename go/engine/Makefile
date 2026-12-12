@@ -2,7 +2,7 @@
 # so its build and test commands live with it rather than in the root Makefile.
 
 .PHONY: help all build test race vet fmt check run dev describe probe tidy clean \
-        port-free web web-dev web-test web-deps web-toolchain web-clean protocol protocol-check \
+        port-free web web-bundle web-dev web-test web-deps web-toolchain web-clean protocol protocol-check \
         lint lint-md lint-go
 
 # A bare `make` explains itself rather than doing something unasked.
@@ -31,16 +31,16 @@ all: check
 
 check: fmt lint protocol-check test race ## Everything a change must pass before it is committed
 
-build: ## Compile every package
+build: web-bundle ## Compile every package
 	go build ./...
 
-test: ## Run the tests
+test: web-bundle ## Run the tests
 	go test ./... -count=1
 
-race: ## Run the tests under the race detector, which a concurrent graph is not optional about
+race: web-bundle ## Run the tests under the race detector, which a concurrent graph is not optional about
 	go test ./... -count=1 -race
 
-vet: ## Report suspicious constructs
+vet: web-bundle ## Report suspicious constructs
 	go vet ./...
 
 fmt: ## Format the Go sources in place
@@ -59,7 +59,7 @@ ifndef MARKDOWNLINT
 	@echo "          or: npm install -g markdownlint-cli"                      >&2
 	@exit 1
 endif
-	markdownlint --ignore web/node_modules '**/*.md'
+	markdownlint '**/*.md'
 
 # brokkr's full gate reports as a warning for now; only comment length fails
 # the build.
@@ -79,7 +79,7 @@ endif
 dev: web port-free ## Build the playback-engine, then serve it with a session ready to play
 	@go run ./cmd/engineserver -addr $(ADDR) $(SPEC)
 
-run: port-free ## Serve a session without rebuilding the playback-engine
+run: web-bundle port-free ## Serve a session, the playback-engine bundled but not checked
 	@go run ./cmd/engineserver -addr $(ADDR) $(SPEC)
 
 # The port is usually held by a server from the last run, so the useful thing is
@@ -116,7 +116,7 @@ port-free: ## Report whatever holds the dev port, and offer to end it
 		sleep 0.3; \
 	fi
 
-describe: ## Print a genre's wiring and exit
+describe: web-bundle ## Print a genre's wiring and exit
 	@go run ./cmd/engineserver -describe $(SPEC)
 
 # Real calls on the keys in ~/.chatgamelab/config.yaml, so it costs money and
@@ -129,39 +129,47 @@ probe: ## Measure how reliably each story model answers a structured turn (real 
 # --- Protocol ---------------------------------------------------------------
 # The session protocol is a WebSocket, which OpenAPI cannot describe, so the
 # contract that matters is the event message. It is generated from the Go types
-# that define it rather than mirrored by hand.
+# that define it rather than mirrored by hand. The generator compiles the
+# engine, which embeds the bundle, so the bundle is built first, from the
+# protocol as it stands; `web` bundles again once it is regenerated.
 
-protocol: ## Regenerate the TypeScript view of the wire protocol
+protocol: web-bundle ## Regenerate the TypeScript view of the wire protocol
 	go run ./cmd/gen-protocol
 
-protocol-check: ## Fail if the generated protocol is stale
+protocol-check: web-bundle ## Fail if the generated protocol is stale
 	@go run ./cmd/gen-protocol -check
 
 # --- Playback-engine --------------------------------------------------------
-# Sources live in web/src and build into web/dist, which is committed: the Go
-# module embeds dist, so building the engine never requires a JS toolchain.
-# Only changing the playback-engine does.
+# Sources live in frontend/engine, with the frontend's packages, and build into
+# web/dist, which Go embeds. dist is gitignored build output, so every target
+# that compiles Go builds it first; schemaf's own commands do the same through
+# build:go in frontend/package.json.
 
+FRONTEND := ../../frontend
 NODE := $(shell command -v node 2>/dev/null)
 NPM  := $(shell command -v npm 2>/dev/null)
 
 web: protocol web-deps ## Typecheck, test and bundle the playback-engine into web/dist
-	@cd web && npm run build
+	@cd $(FRONTEND) && npm run engine:typecheck && npm run engine:test && npm run build:go
+
+web-bundle: web-deps ## Bundle the playback-engine into web/dist, nothing else
+	@cd $(FRONTEND) && npm run --silent build:go
 
 web-test: protocol web-deps ## Run the playback-engine's own tests
-	@cd web && npm test
+	@cd $(FRONTEND) && npm run engine:test
 
 web-dev: protocol web-deps ## Bundle the playback-engine unminified, for reading a stack trace
-	@cd web && DEV=1 npm run build
+	@cd $(FRONTEND) && DEV=1 npm run build:go
 
+# npm writes node_modules/.package-lock.json on every install, so a lockfile
+# newer than it has changed since.
 web-deps: web-toolchain
-	@cd web && [ -d node_modules ] || npm install
+	@cd $(FRONTEND) && [ node_modules/.package-lock.json -nt package-lock.json ] || npm ci
 
 web-toolchain:
 ifndef NODE
 	@echo "node is required to build the playback-engine, and was not found." >&2
-	@echo "  install Node 20 or newer: https://nodejs.org/"                   >&2
-	@echo "  the Go build does not need it — web/dist is committed."          >&2
+	@echo "  install Node 22 or newer: https://nodejs.org/"                   >&2
 	@exit 1
 endif
 ifndef NPM
@@ -176,8 +184,8 @@ endif
 tidy: ## Tidy the module's dependencies
 	go mod tidy
 
-web-clean: ## Remove the player's build output and installed toolchain
-	rm -rf web/node_modules web/dist
+web-clean: ## Remove the playback-engine's build output and compiled tests
+	rm -rf web/dist $(FRONTEND)/engine/.test
 
 clean: ## Clear the Go build and test caches
 	go clean -cache -testcache ./...

@@ -40,6 +40,7 @@ export {
   useDeleteGame,
   useNewVoice,
   useReviewGame,
+  usePickTheme,
   useVoiceSample,
   type VoiceSample,
   useExportGameFile,
@@ -96,6 +97,8 @@ export {
   useUpdateSystemSettings,
   useSetSystemFreeUseKey,
   useVersion,
+  useServerMode,
+  type ServerMode,
   useSystemConstraints,
   useUpdates,
   useRequestUpgrade,
@@ -108,6 +111,18 @@ export {
   checkRefused,
 } from "./useSystem";
 export type { CheckMark, CheckRefused } from "./useSystem";
+
+// The site's branding
+export { useSite, useUpdateSiteBranding } from "./useSite";
+
+// The engine's models and model table (admin)
+export {
+  useEngineModels,
+  useAssignEngineModel,
+  useSetEngineModelEntry,
+  useProbeEngineModel,
+  useResetEngineModels,
+} from "./useEngineModels";
 
 // Notifications
 export {
@@ -205,6 +220,8 @@ export {
   useApproveVerifiedPage,
   type VerifiedPageListFilter,
   type VerifiedPageListSort,
+  verifiedPageFieldError,
+  type VerifiedPageField,
 } from "./useVerifiedPages";
 
 // A game's embed link on another website

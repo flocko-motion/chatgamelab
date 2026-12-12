@@ -206,5 +206,13 @@ func (w *Wiring) Inject(block string, kind ports.InjectionKind, text string) err
 	return b.Inject(kind, text)
 }
 
+// SetPatientPlayer tells every observer whether the player's long pauses are
+// normal; a genre without one has nobody to tell.
+func (w *Wiring) SetPatientPlayer(on bool) {
+	for _, o := range w.Observers {
+		o.SetPatientPlayer(on)
+	}
+}
+
 // Sinks is the event schema, read off the graph so outputs follow their edges.
 func (w *Wiring) Sinks() []ports.Sink { return w.Graph.Sinks() }

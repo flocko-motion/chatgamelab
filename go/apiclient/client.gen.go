@@ -20,6 +20,24 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for EngineModelsReset.
+const (
+	EngineModelsResetAssignments EngineModelsReset = "assignments"
+	EngineModelsResetEntries     EngineModelsReset = "entries"
+)
+
+// Valid indicates whether the value is a known member of the EngineModelsReset enum.
+func (e EngineModelsReset) Valid() bool {
+	switch e {
+	case EngineModelsResetAssignments:
+		return true
+	case EngineModelsResetEntries:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EventType.
 const (
 	EventTypeConnected       EventType = "connected"
@@ -139,9 +157,9 @@ func (e GameSort) Valid() bool {
 
 // Defines values for Genre.
 const (
-	GenreAdventure Genre = "adventure"
-	GenreNpcDuo    Genre = "npc-duo"
-	GenreNpcLive   Genre = "npc-live"
+	GenreAdventure  Genre = "adventure"
+	GenreDiscussion Genre = "discussion"
+	GenreNpc        Genre = "npc"
 )
 
 // Valid indicates whether the value is a known member of the Genre enum.
@@ -149,9 +167,9 @@ func (e Genre) Valid() bool {
 	switch e {
 	case GenreAdventure:
 		return true
-	case GenreNpcDuo:
+	case GenreDiscussion:
 		return true
-	case GenreNpcLive:
+	case GenreNpc:
 		return true
 	default:
 		return false
@@ -266,6 +284,81 @@ func (e MemberSort) Valid() bool {
 	case MemberSortName:
 		return true
 	case MemberSortRole:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for Mode.
+const (
+	ModeLive   Mode = "live"
+	ModeRounds Mode = "rounds"
+)
+
+// Valid indicates whether the value is a known member of the Mode enum.
+func (e Mode) Valid() bool {
+	switch e {
+	case ModeLive:
+		return true
+	case ModeRounds:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelClass.
+const (
+	ModelClassImage        ModelClass = "image"
+	ModelClassLive         ModelClass = "live"
+	ModelClassText         ModelClass = "text"
+	ModelClassTextAndAudio ModelClass = "text-and-audio"
+	ModelClassUnknown      ModelClass = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the ModelClass enum.
+func (e ModelClass) Valid() bool {
+	switch e {
+	case ModelClassImage:
+		return true
+	case ModelClassLive:
+		return true
+	case ModelClassText:
+		return true
+	case ModelClassTextAndAudio:
+		return true
+	case ModelClassUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ModelType.
+const (
+	ModelTypeHearing ModelType = "hearing"
+	ModelTypeImage   ModelType = "image"
+	ModelTypeLive    ModelType = "live"
+	ModelTypeSpeech  ModelType = "speech"
+	ModelTypeStory   ModelType = "story"
+	ModelTypeTooling ModelType = "tooling"
+)
+
+// Valid indicates whether the value is a known member of the ModelType enum.
+func (e ModelType) Valid() bool {
+	switch e {
+	case ModelTypeHearing:
+		return true
+	case ModelTypeImage:
+		return true
+	case ModelTypeLive:
+		return true
+	case ModelTypeSpeech:
+		return true
+	case ModelTypeStory:
+		return true
+	case ModelTypeTooling:
 		return true
 	default:
 		return false
@@ -596,6 +689,30 @@ func (e SortDir) Valid() bool {
 	}
 }
 
+// Defines values for Subgenre.
+const (
+	SubgenreAdventureRounds Subgenre = "adventure-rounds"
+	SubgenreDiscussionLive  Subgenre = "discussion-live"
+	SubgenreNpcLive         Subgenre = "npc-live"
+	SubgenreNpcRounds       Subgenre = "npc-rounds"
+)
+
+// Valid indicates whether the value is a known member of the Subgenre enum.
+func (e Subgenre) Valid() bool {
+	switch e {
+	case SubgenreAdventureRounds:
+		return true
+	case SubgenreDiscussionLive:
+		return true
+	case SubgenreNpcLive:
+		return true
+	case SubgenreNpcRounds:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Tier.
 const (
 	TierHigh   Tier = "high"
@@ -635,6 +752,69 @@ func (e Toggle) Valid() bool {
 	case ToggleAudioOut:
 		return true
 	case ToggleImages:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageGroup.
+const (
+	UsageGroupApiKey            UsageGroup = "apiKey"
+	UsageGroupApiKeyShare       UsageGroup = "apiKeyShare"
+	UsageGroupDay               UsageGroup = "day"
+	UsageGroupGame              UsageGroup = "game"
+	UsageGroupGameShare         UsageGroup = "gameShare"
+	UsageGroupInstitution       UsageGroup = "institution"
+	UsageGroupModel             UsageGroup = "model"
+	UsageGroupModelClass        UsageGroup = "modelClass"
+	UsageGroupMonth             UsageGroup = "month"
+	UsageGroupPayingInstitution UsageGroup = "payingInstitution"
+	UsageGroupWorkshop          UsageGroup = "workshop"
+)
+
+// Valid indicates whether the value is a known member of the UsageGroup enum.
+func (e UsageGroup) Valid() bool {
+	switch e {
+	case UsageGroupApiKey:
+		return true
+	case UsageGroupApiKeyShare:
+		return true
+	case UsageGroupDay:
+		return true
+	case UsageGroupGame:
+		return true
+	case UsageGroupGameShare:
+		return true
+	case UsageGroupInstitution:
+		return true
+	case UsageGroupModel:
+		return true
+	case UsageGroupModelClass:
+		return true
+	case UsageGroupMonth:
+		return true
+	case UsageGroupPayingInstitution:
+		return true
+	case UsageGroupWorkshop:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsagePurpose.
+const (
+	UsagePurposeEdit UsagePurpose = "edit"
+	UsagePurposePlay UsagePurpose = "play"
+)
+
+// Valid indicates whether the value is a known member of the UsagePurpose enum.
+func (e UsagePurpose) Valid() bool {
+	switch e {
+	case UsagePurposeEdit:
+		return true
+	case UsagePurposePlay:
 		return true
 	default:
 		return false
@@ -716,6 +896,30 @@ func (e VerifiedPageSort) Valid() bool {
 	case VerifiedPageSortOrganisation:
 		return true
 	case VerifiedPageSortStatus:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceChoice.
+const (
+	VoiceChoiceAny    VoiceChoice = "any"
+	VoiceChoiceCustom VoiceChoice = "custom"
+	VoiceChoiceFemale VoiceChoice = "female"
+	VoiceChoiceMale   VoiceChoice = "male"
+)
+
+// Valid indicates whether the value is a known member of the VoiceChoice enum.
+func (e VoiceChoice) Valid() bool {
+	switch e {
+	case VoiceChoiceAny:
+		return true
+	case VoiceChoiceCustom:
+		return true
+	case VoiceChoiceFemale:
+		return true
+	case VoiceChoiceMale:
 		return true
 	default:
 		return false
@@ -830,6 +1034,15 @@ type ApproveVerifiedPageReq struct {
 	Approved bool `json:"approved"`
 }
 
+// AssignEngineModelReq defines model for AssignEngineModelReq.
+type AssignEngineModelReq struct {
+	Model    string    `json:"model"`
+	Platform Platform  `json:"platform"`
+	Quality  *string   `json:"quality,omitempty"`
+	Tier     Tier      `json:"tier"`
+	Type     ModelType `json:"type"`
+}
+
 // AvailableKey defines model for AvailableKey.
 type AvailableKey struct {
 	IsDefault bool               `json:"isDefault"`
@@ -858,6 +1071,27 @@ type BlockPrompt struct {
 	Text    string `json:"text"`
 }
 
+// Branding defines model for Branding.
+type Branding struct {
+	AiInsightsUrl     string `json:"aiInsightsUrl"`
+	ApiKeyFaqUrl      string `json:"apiKeyFaqUrl"`
+	ContactUrl        string `json:"contactUrl"`
+	CreditName        string `json:"creditName"`
+	CreditUrl         string `json:"creditUrl"`
+	EducatorInfoUrl   string `json:"educatorInfoUrl"`
+	GameTipsUrl       string `json:"gameTipsUrl"`
+	HelpUrl           string `json:"helpUrl"`
+	OperatorLegalName string `json:"operatorLegalName"`
+	OperatorName      string `json:"operatorName"`
+	OperatorUrl       string `json:"operatorUrl"`
+	PrivacyUrl        string `json:"privacyUrl"`
+	ReportGameUrl     string `json:"reportGameUrl"`
+	SiteName          string `json:"siteName"`
+	SupportEmail      string `json:"supportEmail"`
+	TermsUrl          string `json:"termsUrl"`
+	WebsiteUrl        string `json:"websiteUrl"`
+}
+
 // CheckNameResp defines model for CheckNameResp.
 type CheckNameResp struct {
 	Available bool  `json:"available"`
@@ -874,6 +1108,13 @@ type Choice struct {
 type ChooseRequest struct {
 	Choice *Choice `json:"choice,omitempty"`
 	Offer  string  `json:"offer"`
+}
+
+// ClassCost defines model for ClassCost.
+type ClassCost struct {
+	Class   ModelClass `json:"class"`
+	CostEur float32    `json:"costEur"`
+	Priced  bool       `json:"priced"`
 }
 
 // CompleteRegistrationReq defines model for CompleteRegistrationReq.
@@ -935,21 +1176,22 @@ type CreateApiKeyReq struct {
 
 // CreateGameReq defines model for CreateGameReq.
 type CreateGameReq struct {
-	Css                    *string `json:"css,omitempty"`
-	Description            *string `json:"description,omitempty"`
-	FirstImage             *[]byte `json:"firstImage,omitempty"`
-	FirstMessage           *string `json:"firstMessage,omitempty"`
-	FirstStatus            *string `json:"firstStatus,omitempty"`
-	Genre                  *string `json:"genre,omitempty"`
-	Icon                   *[]byte `json:"icon,omitempty"`
-	ImageStyle             *string `json:"imageStyle,omitempty"`
-	Name                   *string `json:"name,omitempty"`
-	Public                 *bool   `json:"public,omitempty"`
-	StatusFields           *string `json:"statusFields,omitempty"`
-	SystemMessageGameStart *string `json:"systemMessageGameStart,omitempty"`
-	SystemMessageScenario  *string `json:"systemMessageScenario,omitempty"`
-	Theme                  *string `json:"theme,omitempty"`
-	VoiceStyle             *string `json:"voiceStyle,omitempty"`
+	Css                    *string            `json:"css,omitempty"`
+	Description            *string            `json:"description,omitempty"`
+	FirstImage             *[]byte            `json:"firstImage,omitempty"`
+	FirstMessage           *string            `json:"firstMessage,omitempty"`
+	FirstStatus            *string            `json:"firstStatus,omitempty"`
+	Genre                  *string            `json:"genre,omitempty"`
+	Icon                   *[]byte            `json:"icon,omitempty"`
+	ImageStyle             *string            `json:"imageStyle,omitempty"`
+	Name                   *string            `json:"name,omitempty"`
+	Public                 *bool              `json:"public,omitempty"`
+	StatusFields           *string            `json:"statusFields,omitempty"`
+	SystemMessageGameStart *string            `json:"systemMessageGameStart,omitempty"`
+	SystemMessageScenario  *string            `json:"systemMessageScenario,omitempty"`
+	Theme                  *string            `json:"theme,omitempty"`
+	VoiceStyle             *string            `json:"voiceStyle,omitempty"`
+	Voices                 *map[string]string `json:"voices,omitempty"`
 }
 
 // CreateGameShareReq defines model for CreateGameShareReq.
@@ -981,6 +1223,7 @@ type CreateInstitutionReq struct {
 type CreateRequest struct {
 	Game           *string            `json:"game,omitempty"`
 	Language       *string            `json:"language,omitempty"`
+	Mode           *Mode              `json:"mode,omitempty"`
 	Once           string             `json:"once"`
 	Player         *string            `json:"player,omitempty"`
 	PromptOverride *map[string]string `json:"promptOverride,omitempty"`
@@ -1063,6 +1306,23 @@ type EdgeDetail struct {
 	To     string   `json:"to"`
 }
 
+// EngineModelsPlatform defines model for EngineModelsPlatform.
+type EngineModelsPlatform struct {
+	Assignments  []ModelSlotView     `json:"assignments"`
+	Configurable bool                `json:"configurable"`
+	Id           Platform            `json:"id"`
+	Models       []ModelTableRowView `json:"models"`
+	Name         string              `json:"name"`
+}
+
+// EngineModelsReset defines model for EngineModelsReset.
+type EngineModelsReset string
+
+// EngineModelsResp defines model for EngineModelsResp.
+type EngineModelsResp struct {
+	Platforms []EngineModelsPlatform `json:"platforms"`
+}
+
 // Error defines model for Error.
 type Error struct {
 	// Code Machine-readable code: an app code, or the default code of the status (bad_request, unauthorized, forbidden, not_found, conflict, gone, precondition_failed, too_large, unprocessable, too_many_requests, not_implemented, bad_gateway, unavailable, gateway_timeout, internal, method_not_allowed, not_acceptable, unsupported_media_type).
@@ -1116,6 +1376,7 @@ type Game struct {
 	Tags                         []GameTag           `json:"tags"`
 	Theme                        *string             `json:"theme,omitempty"`
 	VoiceStyle                   string              `json:"voiceStyle"`
+	Voices                       *map[string]string  `json:"voices,omitempty"`
 	WorkshopId                   *openapi_types.UUID `json:"workshopId,omitempty"`
 }
 
@@ -1159,6 +1420,7 @@ type GameFile struct {
 	SystemMessageScenario  string             `json:"system_message_scenario"`
 	Theme                  *string            `json:"theme,omitempty"`
 	VoiceStyle             *string            `json:"voice_style,omitempty"`
+	Voices                 *map[string]string `json:"voices,omitempty"`
 }
 
 // GameFilter defines model for GameFilter.
@@ -1189,25 +1451,26 @@ type GameTag struct {
 
 // GameTemplate defines model for GameTemplate.
 type GameTemplate struct {
-	Css                    *string `json:"css,omitempty"`
-	Description            string  `json:"description"`
-	FirstImage             *[]byte `json:"firstImage,omitempty"`
-	FirstMessage           *string `json:"firstMessage,omitempty"`
-	FirstStatus            *string `json:"firstStatus,omitempty"`
-	Genre                  string  `json:"genre"`
-	HasContent             bool    `json:"hasContent"`
-	Icon                   []byte  `json:"icon"`
-	ImageStyle             *string `json:"imageStyle,omitempty"`
-	MayEditCard            bool    `json:"mayEditCard"`
-	MayEditContent         bool    `json:"mayEditContent"`
-	MayPublish             bool    `json:"mayPublish"`
-	Name                   string  `json:"name"`
-	Public                 bool    `json:"public"`
-	StatusFields           *string `json:"statusFields,omitempty"`
-	SystemMessageGameStart *string `json:"systemMessageGameStart,omitempty"`
-	SystemMessageScenario  *string `json:"systemMessageScenario,omitempty"`
-	Theme                  *string `json:"theme,omitempty"`
-	VoiceStyle             *string `json:"voiceStyle,omitempty"`
+	Css                    *string            `json:"css,omitempty"`
+	Description            string             `json:"description"`
+	FirstImage             *[]byte            `json:"firstImage,omitempty"`
+	FirstMessage           *string            `json:"firstMessage,omitempty"`
+	FirstStatus            *string            `json:"firstStatus,omitempty"`
+	Genre                  string             `json:"genre"`
+	HasContent             bool               `json:"hasContent"`
+	Icon                   []byte             `json:"icon"`
+	ImageStyle             *string            `json:"imageStyle,omitempty"`
+	MayEditCard            bool               `json:"mayEditCard"`
+	MayEditContent         bool               `json:"mayEditContent"`
+	MayPublish             bool               `json:"mayPublish"`
+	Name                   string             `json:"name"`
+	Public                 bool               `json:"public"`
+	StatusFields           *string            `json:"statusFields,omitempty"`
+	SystemMessageGameStart *string            `json:"systemMessageGameStart,omitempty"`
+	SystemMessageScenario  *string            `json:"systemMessageScenario,omitempty"`
+	Theme                  *string            `json:"theme,omitempty"`
+	VoiceStyle             *string            `json:"voiceStyle,omitempty"`
+	Voices                 *map[string]string `json:"voices,omitempty"`
 }
 
 // GameView defines model for GameView.
@@ -1249,6 +1512,7 @@ type GameView struct {
 	SystemMessageScenario        *string             `json:"systemMessageScenario,omitempty"`
 	Theme                        *string             `json:"theme,omitempty"`
 	VoiceStyle                   *string             `json:"voiceStyle,omitempty"`
+	Voices                       *map[string]string  `json:"voices,omitempty"`
 	WorkshopId                   *openapi_types.UUID `json:"workshopId,omitempty"`
 }
 
@@ -1263,11 +1527,11 @@ type Genre string
 
 // GenreInfo defines model for GenreInfo.
 type GenreInfo struct {
-	Fields      []GameField   `json:"fields"`
-	Id          Genre         `json:"id"`
-	MakesVoices bool          `json:"makesVoices"`
-	Needs       []Toggle      `json:"needs"`
-	Prompts     []GenrePrompt `json:"prompts"`
+	Fields     []GameField    `json:"fields"`
+	Id         Genre          `json:"id"`
+	Needs      []Toggle       `json:"needs"`
+	Subgenres  []SubgenreInfo `json:"subgenres"`
+	VoiceSlots []VoiceSlot    `json:"voiceSlots"`
 }
 
 // GenrePrompt defines model for GenrePrompt.
@@ -1457,6 +1721,7 @@ type KeyShareView struct {
 	Meta           KeyShareMeta        `json:"meta"`
 	Remaining      *int                `json:"remaining,omitempty"`
 	Self           bool                `json:"self"`
+	Site           bool                `json:"site"`
 	SourceShareId  *openapi_types.UUID `json:"sourceShareId,omitempty"`
 }
 
@@ -1474,6 +1739,26 @@ type Language struct {
 
 // Level defines model for Level.
 type Level string
+
+// MailSettings defines model for MailSettings.
+type MailSettings struct {
+	ConsentCopyEmail string `json:"consentCopyEmail"`
+	From             string `json:"from"`
+	Host             string `json:"host"`
+	PasswordSet      bool   `json:"passwordSet"`
+	Port             int    `json:"port"`
+	User             string `json:"user"`
+}
+
+// MailSettingsReq defines model for MailSettingsReq.
+type MailSettingsReq struct {
+	ConsentCopyEmail string  `json:"consentCopyEmail"`
+	From             string  `json:"from"`
+	Host             string  `json:"host"`
+	Password         *string `json:"password,omitempty"`
+	Port             int     `json:"port"`
+	User             string  `json:"user"`
+}
 
 // MakeGameCoverReq defines model for MakeGameCoverReq.
 type MakeGameCoverReq struct {
@@ -1507,23 +1792,67 @@ type Meta struct {
 	ModifiedBy *openapi_types.UUID `json:"modifiedBy"`
 }
 
+// Mode defines model for Mode.
+type Mode string
+
 // Model defines model for Model.
 type Model struct {
 	Name   string             `json:"name"`
 	Params *map[string]string `json:"params,omitempty"`
 }
 
+// ModelClass defines model for ModelClass.
+type ModelClass string
+
 // ModelFacts defines model for ModelFacts.
 type ModelFacts struct {
-	In           []Medium `json:"in"`
-	Out          []Medium `json:"out"`
-	Price        Price    `json:"price"`
-	Read         string   `json:"read"`
-	Source       string   `json:"source"`
-	Window       *int     `json:"window,omitempty"`
-	WindowRead   *string  `json:"windowRead,omitempty"`
-	WindowSource *string  `json:"windowSource,omitempty"`
+	Class        ModelClass `json:"class"`
+	In           []Medium   `json:"in"`
+	Out          []Medium   `json:"out"`
+	Price        Price      `json:"price"`
+	PriceListId  *string    `json:"priceListId,omitempty"`
+	Read         string     `json:"read"`
+	Source       string     `json:"source"`
+	Window       *int       `json:"window,omitempty"`
+	WindowRead   *string    `json:"windowRead,omitempty"`
+	WindowSource *string    `json:"windowSource,omitempty"`
 }
+
+// ModelFactsOverride defines model for ModelFactsOverride.
+type ModelFactsOverride struct {
+	Class  *ModelClass `json:"class,omitempty"`
+	In     *[]Medium   `json:"in,omitempty"`
+	Out    *[]Medium   `json:"out,omitempty"`
+	Price  Price       `json:"price"`
+	Since  string      `json:"since"`
+	Window *int        `json:"window,omitempty"`
+}
+
+// ModelSlotView defines model for ModelSlotView.
+type ModelSlotView struct {
+	Assigned       bool       `json:"assigned"`
+	Default        string     `json:"default"`
+	DefaultQuality *string    `json:"defaultQuality,omitempty"`
+	Model          string     `json:"model"`
+	ModifiedAt     *time.Time `json:"modifiedAt,omitempty"`
+	Quality        *string    `json:"quality,omitempty"`
+	Tier           Tier       `json:"tier"`
+	Type           ModelType  `json:"type"`
+}
+
+// ModelTableRowView defines model for ModelTableRowView.
+type ModelTableRowView struct {
+	Default    *ModelFacts `json:"default,omitempty"`
+	Facts      ModelFacts  `json:"facts"`
+	InUse      bool        `json:"inUse"`
+	Model      string      `json:"model"`
+	ModifiedAt *time.Time  `json:"modifiedAt,omitempty"`
+	Overridden bool        `json:"overridden"`
+	Stale      bool        `json:"stale"`
+}
+
+// ModelType defines model for ModelType.
+type ModelType string
 
 // NamedRef defines model for NamedRef.
 type NamedRef struct {
@@ -1766,6 +2095,20 @@ type ParticipantMeta struct {
 // ParticipantSort defines model for ParticipantSort.
 type ParticipantSort string
 
+// PickThemeReq defines model for PickThemeReq.
+type PickThemeReq struct {
+	Description           string `json:"description"`
+	Genre                 string `json:"genre"`
+	ImageStyle            string `json:"imageStyle"`
+	Name                  string `json:"name"`
+	SystemMessageScenario string `json:"systemMessageScenario"`
+}
+
+// PickThemeResp defines model for PickThemeResp.
+type PickThemeResp struct {
+	Theme string `json:"theme"`
+}
+
 // Place defines model for Place.
 type Place struct {
 	X int `json:"x"`
@@ -1777,13 +2120,14 @@ type Platform string
 
 // PlatformInfo defines model for PlatformInfo.
 type PlatformInfo struct {
-	Genres   []Genre               `json:"genres"`
-	Id       Platform              `json:"id"`
-	Models   map[string]ModelFacts `json:"models"`
-	Name     string                `json:"name"`
-	Tiers    []TierModels          `json:"tiers"`
-	Toggles  Toggles               `json:"toggles"`
-	UserKeys bool                  `json:"userKeys"`
+	Configurable bool                  `json:"configurable"`
+	Genres       []Genre               `json:"genres"`
+	Id           Platform              `json:"id"`
+	Models       map[string]ModelFacts `json:"models"`
+	Name         string                `json:"name"`
+	Tiers        []TierModels          `json:"tiers"`
+	Toggles      Toggles               `json:"toggles"`
+	UserKeys     bool                  `json:"userKeys"`
 }
 
 // Preference defines model for Preference.
@@ -1809,6 +2153,22 @@ type Price struct {
 // PrivateShareStatusResp defines model for PrivateShareStatusResp.
 type PrivateShareStatusResp struct {
 	Shares []ShareLinkView `json:"shares"`
+}
+
+// ProbeEngineModelReq defines model for ProbeEngineModelReq.
+type ProbeEngineModelReq struct {
+	Model    string    `json:"model"`
+	Platform Platform  `json:"platform"`
+	Type     ModelType `json:"type"`
+}
+
+// ProbeEngineModelResp defines model for ProbeEngineModelResp.
+type ProbeEngineModelResp struct {
+	Answers bool    `json:"answers"`
+	CostEur float32 `json:"costEur"`
+	Message *string `json:"message,omitempty"`
+	Priced  bool    `json:"priced"`
+	Problem *string `json:"problem,omitempty"`
 }
 
 // PromptEditRequest defines model for PromptEditRequest.
@@ -1845,6 +2205,12 @@ type PublicWorkshopPlay struct {
 	Limit     int    `json:"limit"`
 	Remaining int    `json:"remaining"`
 	Token     string `json:"token"`
+}
+
+// ResetEngineModelsReq defines model for ResetEngineModelsReq.
+type ResetEngineModelsReq struct {
+	Platform Platform          `json:"platform"`
+	What     EngineModelsReset `json:"what"`
 }
 
 // ReviewGameReq defines model for ReviewGameReq.
@@ -2008,6 +2374,13 @@ type SetActiveWorkshopReq struct {
 	WorkshopId *openapi_types.UUID `json:"workshopId,omitempty"`
 }
 
+// SetEngineModelEntryReq defines model for SetEngineModelEntryReq.
+type SetEngineModelEntryReq struct {
+	Facts    *ModelFactsOverride `json:"facts,omitempty"`
+	Model    string              `json:"model"`
+	Platform Platform            `json:"platform"`
+}
+
 // SetGameEmbedReq defines model for SetGameEmbedReq.
 type SetGameEmbedReq struct {
 	Enabled           bool                `json:"enabled"`
@@ -2076,6 +2449,19 @@ type ShareLinkView struct {
 	WorkshopName  *string             `json:"workshopName,omitempty"`
 }
 
+// SiteResp defines model for SiteResp.
+type SiteResp struct {
+	Branding Branding `json:"branding"`
+	Defaults Branding `json:"defaults"`
+}
+
+// SiteRuleTexts defines model for SiteRuleTexts.
+type SiteRuleTexts struct {
+	U13  string `json:"u13"`
+	U13p string `json:"u13p"`
+	U18  string `json:"u18"`
+}
+
 // Snapshot defines model for Snapshot.
 type Snapshot struct {
 	Choosing     bool              `json:"choosing"`
@@ -2091,6 +2477,18 @@ type Snapshot struct {
 // SortDir defines model for SortDir.
 type SortDir string
 
+// Subgenre defines model for Subgenre.
+type Subgenre string
+
+// SubgenreInfo defines model for SubgenreInfo.
+type SubgenreInfo struct {
+	Id         Subgenre      `json:"id"`
+	Mode       Mode          `json:"mode"`
+	Needs      []Toggle      `json:"needs"`
+	Prompts    []GenrePrompt `json:"prompts"`
+	VoiceSlots []VoiceSlot   `json:"voiceSlots"`
+}
+
 // SuspendOrganisationReq defines model for SuspendOrganisationReq.
 type SuspendOrganisationReq struct {
 	Reason *string `json:"reason,omitempty"`
@@ -2105,18 +2503,21 @@ type SystemConstraintsResp struct {
 
 // SystemSettings defines model for SystemSettings.
 type SystemSettings struct {
-	CreatedAt             *time.Time          `json:"createdAt,omitempty"`
-	DefaultAiQualityTier  string              `json:"defaultAiQualityTier"`
-	FreeUseAiQualityTier  *string             `json:"freeUseAiQualityTier,omitempty"`
-	FreeUseApiKeyId       *openapi_types.UUID `json:"freeUseApiKeyId,omitempty"`
-	FreeUseApiKeyName     *string             `json:"freeUseApiKeyName,omitempty"`
-	FreeUseApiKeyPlatform *string             `json:"freeUseApiKeyPlatform,omitempty"`
-	FreeUseApiKeyWorking  *bool               `json:"freeUseApiKeyWorking,omitempty"`
-	Id                    openapi_types.UUID  `json:"id"`
-	ModifiedAt            *time.Time          `json:"modifiedAt,omitempty"`
-	PromptConstraintU13   *string             `json:"promptConstraintU13,omitempty"`
-	PromptConstraintU13p  *string             `json:"promptConstraintU13p,omitempty"`
-	PromptConstraintU18   *string             `json:"promptConstraintU18,omitempty"`
+	CreatedAt                *time.Time          `json:"createdAt,omitempty"`
+	DefaultAiQualityTier     string              `json:"defaultAiQualityTier"`
+	FreeUseAiQualityTier     *string             `json:"freeUseAiQualityTier,omitempty"`
+	FreeUseApiKeyId          *openapi_types.UUID `json:"freeUseApiKeyId,omitempty"`
+	FreeUseApiKeyName        *string             `json:"freeUseApiKeyName,omitempty"`
+	FreeUseApiKeyPlatform    *string             `json:"freeUseApiKeyPlatform,omitempty"`
+	FreeUseApiKeyWorking     *bool               `json:"freeUseApiKeyWorking,omitempty"`
+	Id                       openapi_types.UUID  `json:"id"`
+	Mail                     MailSettings        `json:"mail"`
+	ModifiedAt               *time.Time          `json:"modifiedAt,omitempty"`
+	PromptConstraintDefaults SiteRuleTexts       `json:"promptConstraintDefaults"`
+	PromptConstraintU13      *string             `json:"promptConstraintU13,omitempty"`
+	PromptConstraintU13p     *string             `json:"promptConstraintU13p,omitempty"`
+	PromptConstraintU18      *string             `json:"promptConstraintU18,omitempty"`
+	SessionRetentionHours    int                 `json:"sessionRetentionHours"`
 }
 
 // ThemeInfo defines model for ThemeInfo.
@@ -2209,21 +2610,22 @@ type UpdateApiKeyReq struct {
 
 // UpdateGameReq defines model for UpdateGameReq.
 type UpdateGameReq struct {
-	Css                    *string `json:"css,omitempty"`
-	Description            *string `json:"description,omitempty"`
-	FirstImage             *[]byte `json:"firstImage,omitempty"`
-	FirstMessage           *string `json:"firstMessage,omitempty"`
-	FirstStatus            *string `json:"firstStatus,omitempty"`
-	Genre                  *string `json:"genre,omitempty"`
-	Icon                   *[]byte `json:"icon,omitempty"`
-	ImageStyle             *string `json:"imageStyle,omitempty"`
-	Name                   *string `json:"name,omitempty"`
-	Public                 *bool   `json:"public,omitempty"`
-	StatusFields           *string `json:"statusFields,omitempty"`
-	SystemMessageGameStart *string `json:"systemMessageGameStart,omitempty"`
-	SystemMessageScenario  *string `json:"systemMessageScenario,omitempty"`
-	Theme                  *string `json:"theme,omitempty"`
-	VoiceStyle             *string `json:"voiceStyle,omitempty"`
+	Css                    *string            `json:"css,omitempty"`
+	Description            *string            `json:"description,omitempty"`
+	FirstImage             *[]byte            `json:"firstImage,omitempty"`
+	FirstMessage           *string            `json:"firstMessage,omitempty"`
+	FirstStatus            *string            `json:"firstStatus,omitempty"`
+	Genre                  *string            `json:"genre,omitempty"`
+	Icon                   *[]byte            `json:"icon,omitempty"`
+	ImageStyle             *string            `json:"imageStyle,omitempty"`
+	Name                   *string            `json:"name,omitempty"`
+	Public                 *bool              `json:"public,omitempty"`
+	StatusFields           *string            `json:"statusFields,omitempty"`
+	SystemMessageGameStart *string            `json:"systemMessageGameStart,omitempty"`
+	SystemMessageScenario  *string            `json:"systemMessageScenario,omitempty"`
+	Theme                  *string            `json:"theme,omitempty"`
+	VoiceStyle             *string            `json:"voiceStyle,omitempty"`
+	Voices                 *map[string]string `json:"voices,omitempty"`
 }
 
 // UpdateGameShareReq defines model for UpdateGameShareReq.
@@ -2245,6 +2647,7 @@ type UpdateGameYAMLReq struct {
 	SystemMessageScenario  string             `json:"system_message_scenario"`
 	Theme                  *string            `json:"theme,omitempty"`
 	VoiceStyle             *string            `json:"voice_style,omitempty"`
+	Voices                 *map[string]string `json:"voices,omitempty"`
 }
 
 // UpdateInstitutionReq defines model for UpdateInstitutionReq.
@@ -2258,13 +2661,20 @@ type UpdateMyLanguageReq struct {
 	Language string `json:"language"`
 }
 
+// UpdateSiteBrandingReq defines model for UpdateSiteBrandingReq.
+type UpdateSiteBrandingReq struct {
+	Branding map[string]string `json:"branding"`
+}
+
 // UpdateSystemSettingsReq defines model for UpdateSystemSettingsReq.
 type UpdateSystemSettingsReq struct {
-	DefaultAiQualityTier *string `json:"defaultAiQualityTier,omitempty"`
-	FreeUseAiQualityTier *string `json:"freeUseAiQualityTier,omitempty"`
-	PromptConstraintU13  *string `json:"promptConstraintU13,omitempty"`
-	PromptConstraintU13p *string `json:"promptConstraintU13p,omitempty"`
-	PromptConstraintU18  *string `json:"promptConstraintU18,omitempty"`
+	DefaultAiQualityTier  *string          `json:"defaultAiQualityTier,omitempty"`
+	FreeUseAiQualityTier  *string          `json:"freeUseAiQualityTier,omitempty"`
+	Mail                  *MailSettingsReq `json:"mail,omitempty"`
+	PromptConstraintU13   *string          `json:"promptConstraintU13,omitempty"`
+	PromptConstraintU13p  *string          `json:"promptConstraintU13p,omitempty"`
+	PromptConstraintU18   *string          `json:"promptConstraintU18,omitempty"`
+	SessionRetentionHours *int             `json:"sessionRetentionHours,omitempty"`
 }
 
 // UpdateUserReq defines model for UpdateUserReq.
@@ -2299,28 +2709,76 @@ type UpdateWorkshopReq struct {
 	ShowPublicGames            *bool                 `json:"showPublicGames,omitempty"`
 }
 
+// UsageGroup defines model for UsageGroup.
+type UsageGroup string
+
+// UsagePurpose defines model for UsagePurpose.
+type UsagePurpose string
+
 // UsageRecord defines model for UsageRecord.
 type UsageRecord struct {
-	AudioInputTokens       *int     `json:"audioInputTokens,omitempty"`
-	AudioOutputTokens      *int     `json:"audioOutputTokens,omitempty"`
-	AudioSeconds           *float32 `json:"audioSeconds,omitempty"`
-	CachedAudioInputTokens *int     `json:"cachedAudioInputTokens,omitempty"`
-	CachedInputTokens      *int     `json:"cachedInputTokens,omitempty"`
-	Cost                   float32  `json:"cost"`
-	Images                 *int     `json:"images,omitempty"`
-	InputTokens            *int     `json:"inputTokens,omitempty"`
-	Model                  string   `json:"model"`
-	Node                   *string  `json:"node,omitempty"`
-	OutputTokens           *int     `json:"outputTokens,omitempty"`
-	Priced                 bool     `json:"priced"`
+	AudioInputTokens       *int        `json:"audioInputTokens,omitempty"`
+	AudioOutputTokens      *int        `json:"audioOutputTokens,omitempty"`
+	AudioSeconds           *float32    `json:"audioSeconds,omitempty"`
+	CachedAudioInputTokens *int        `json:"cachedAudioInputTokens,omitempty"`
+	CachedInputTokens      *int        `json:"cachedInputTokens,omitempty"`
+	Class                  *ModelClass `json:"class,omitempty"`
+	Cost                   float32     `json:"cost"`
+	CostEur                float32     `json:"costEur"`
+	Images                 *int        `json:"images,omitempty"`
+	InputTokens            *int        `json:"inputTokens,omitempty"`
+	Model                  string      `json:"model"`
+	Node                   *string     `json:"node,omitempty"`
+	OutputTokens           *int        `json:"outputTokens,omitempty"`
+	PriceRead              *string     `json:"priceRead,omitempty"`
+	Priced                 bool        `json:"priced"`
 }
 
 // UsageReport defines model for UsageReport.
 type UsageReport struct {
-	ByModel   []UsageRecord `json:"byModel"`
-	ByNode    []UsageRecord `json:"byNode"`
-	Complete  bool          `json:"complete"`
-	TotalCost float32       `json:"totalCost"`
+	ByClass      []ClassCost   `json:"byClass"`
+	ByModel      []UsageRecord `json:"byModel"`
+	ByNode       []UsageRecord `json:"byNode"`
+	Complete     bool          `json:"complete"`
+	PriceRead    *string       `json:"priceRead,omitempty"`
+	TotalCost    float32       `json:"totalCost"`
+	TotalCostEur float32       `json:"totalCostEur"`
+}
+
+// UsageResp defines model for UsageResp.
+type UsageResp struct {
+	Rows []UsageSum `json:"rows"`
+}
+
+// UsageSum defines model for UsageSum.
+type UsageSum struct {
+	ApiKeyId               *openapi_types.UUID `json:"apiKeyId,omitempty"`
+	ApiKeyShareId          *openapi_types.UUID `json:"apiKeyShareId,omitempty"`
+	AudioInputTokens       int                 `json:"audioInputTokens"`
+	AudioOutputTokens      int                 `json:"audioOutputTokens"`
+	AudioSeconds           float32             `json:"audioSeconds"`
+	CachedAudioInputTokens int                 `json:"cachedAudioInputTokens"`
+	CachedInputTokens      int                 `json:"cachedInputTokens"`
+	CostEur                *float32            `json:"costEur,omitempty"`
+	CostUsd                float32             `json:"costUsd"`
+	Day                    *string             `json:"day,omitempty"`
+	GameId                 *openapi_types.UUID `json:"gameId,omitempty"`
+	GameShareId            *openapi_types.UUID `json:"gameShareId,omitempty"`
+	Images                 int                 `json:"images"`
+	InputTokens            int                 `json:"inputTokens"`
+	InstitutionId          *openapi_types.UUID `json:"institutionId,omitempty"`
+	Model                  *string             `json:"model,omitempty"`
+	ModelClass             *ModelClass         `json:"modelClass,omitempty"`
+	Month                  *string             `json:"month,omitempty"`
+	OutputTokens           int                 `json:"outputTokens"`
+	PayingInstitutionId    *openapi_types.UUID `json:"payingInstitutionId,omitempty"`
+	Platform               *string             `json:"platform,omitempty"`
+	PriceRead              *string             `json:"priceRead,omitempty"`
+	Priced                 bool                `json:"priced"`
+	RateRead               *string             `json:"rateRead,omitempty"`
+	Sessions               int                 `json:"sessions"`
+	Turns                  int                 `json:"turns"`
+	WorkshopId             *openapi_types.UUID `json:"workshopId,omitempty"`
 }
 
 // User defines model for User.
@@ -2462,10 +2920,14 @@ type VerifiedPagesResp struct {
 	Pages []VerifiedPageView `json:"pages"`
 }
 
+// VoiceChoice defines model for VoiceChoice.
+type VoiceChoice string
+
 // VoiceSampleReq defines model for VoiceSampleReq.
 type VoiceSampleReq struct {
 	Genre      string `json:"genre"`
 	Scenario   string `json:"scenario"`
+	Voice      string `json:"voice"`
 	VoiceStyle string `json:"voiceStyle"`
 }
 
@@ -2475,6 +2937,12 @@ type VoiceSampleResp struct {
 	ContentType string `json:"contentType"`
 	OwnVoice    bool   `json:"ownVoice"`
 	Stored      bool   `json:"stored"`
+}
+
+// VoiceSlot defines model for VoiceSlot.
+type VoiceSlot struct {
+	Choices []VoiceChoice `json:"choices"`
+	Name    string        `json:"name"`
 }
 
 // Workshop defines model for Workshop.
@@ -2683,6 +3151,21 @@ type GetApiSessionsParams struct {
 	SortBy *string `form:"sortBy,omitempty" json:"sortBy,omitempty"`
 }
 
+// GetApiUsageParams defines parameters for GetApiUsage.
+type GetApiUsageParams struct {
+	From                *string       `form:"from,omitempty" json:"from,omitempty"`
+	To                  *string       `form:"to,omitempty" json:"to,omitempty"`
+	ApiKeyId            *string       `form:"apiKeyId,omitempty" json:"apiKeyId,omitempty"`
+	ApiKeyShareId       *string       `form:"apiKeyShareId,omitempty" json:"apiKeyShareId,omitempty"`
+	InstitutionId       *string       `form:"institutionId,omitempty" json:"institutionId,omitempty"`
+	PayingInstitutionId *string       `form:"payingInstitutionId,omitempty" json:"payingInstitutionId,omitempty"`
+	WorkshopId          *string       `form:"workshopId,omitempty" json:"workshopId,omitempty"`
+	GameId              *string       `form:"gameId,omitempty" json:"gameId,omitempty"`
+	GameShareId         *string       `form:"gameShareId,omitempty" json:"gameShareId,omitempty"`
+	Purpose             *UsagePurpose `form:"purpose,omitempty" json:"purpose,omitempty"`
+	GroupBy             *[]UsageGroup `form:"groupBy,omitempty" json:"groupBy,omitempty"`
+}
+
 // GetApiUsersParams defines parameters for GetApiUsers.
 type GetApiUsersParams struct {
 	Filter  *[]UserFilter `form:"filter,omitempty" json:"filter,omitempty"`
@@ -2787,6 +3270,9 @@ type PostApiGamesNewJSONRequestBody = CreateGameReq
 // PostApiGamesReviewJSONRequestBody defines body for PostApiGamesReview for application/json ContentType.
 type PostApiGamesReviewJSONRequestBody = ReviewGameReq
 
+// PostApiGamesThemeJSONRequestBody defines body for PostApiGamesTheme for application/json ContentType.
+type PostApiGamesThemeJSONRequestBody = PickThemeReq
+
 // PostApiGamesIdJSONRequestBody defines body for PostApiGamesId for application/json ContentType.
 type PostApiGamesIdJSONRequestBody = UpdateGameReq
 
@@ -2838,8 +3324,23 @@ type PostApiInvitesWorkshopEmailJSONRequestBody = CreateWorkshopEmailInviteReq
 // PostApiNotificationsAcknowledgeJSONRequestBody defines body for PostApiNotificationsAcknowledge for application/json ContentType.
 type PostApiNotificationsAcknowledgeJSONRequestBody = AcknowledgeNotificationReq
 
+// PutApiSystemEngineModelsAssignmentJSONRequestBody defines body for PutApiSystemEngineModelsAssignment for application/json ContentType.
+type PutApiSystemEngineModelsAssignmentJSONRequestBody = AssignEngineModelReq
+
+// PutApiSystemEngineModelsEntryJSONRequestBody defines body for PutApiSystemEngineModelsEntry for application/json ContentType.
+type PutApiSystemEngineModelsEntryJSONRequestBody = SetEngineModelEntryReq
+
+// PostApiSystemEngineModelsProbeJSONRequestBody defines body for PostApiSystemEngineModelsProbe for application/json ContentType.
+type PostApiSystemEngineModelsProbeJSONRequestBody = ProbeEngineModelReq
+
+// PostApiSystemEngineModelsResetJSONRequestBody defines body for PostApiSystemEngineModelsReset for application/json ContentType.
+type PostApiSystemEngineModelsResetJSONRequestBody = ResetEngineModelsReq
+
 // PatchApiSystemSettingsJSONRequestBody defines body for PatchApiSystemSettings for application/json ContentType.
 type PatchApiSystemSettingsJSONRequestBody = UpdateSystemSettingsReq
+
+// PatchApiSystemSettingsBrandingJSONRequestBody defines body for PatchApiSystemSettingsBranding for application/json ContentType.
+type PatchApiSystemSettingsBrandingJSONRequestBody = UpdateSiteBrandingReq
 
 // PatchApiSystemSettingsFreeUseKeyJSONRequestBody defines body for PatchApiSystemSettingsFreeUseKey for application/json ContentType.
 type PatchApiSystemSettingsFreeUseKeyJSONRequestBody = SetSystemFreeUseApiKeyReq
@@ -3674,6 +4175,40 @@ type ClientInterface interface {
 	// Corresponds with POST /api/games/review (the `PostApiGamesReview` operationId).
 	PostApiGamesReview(ctx context.Context, body PostApiGamesReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// PostApiGamesThemeWithBody Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesThemeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiGamesTheme Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesTheme(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteApiGamesId Deletes a game and answers with it as it was. Deleting
 	//
 	// takes mayDelete (403 otherwise).
@@ -4458,6 +4993,14 @@ type ClientInterface interface {
 	// Corresponds with DELETE /api/sessions/{id} (the `DeleteApiSessionsId` operationId).
 	DeleteApiSessionsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiSite Returns how the site presents itself.
+	//
+	// Public: the login page shows it before anyone signs in. The branding as it
+	// applies, and the defaults a field the admin never set shows.
+	//
+	// Corresponds with GET /api/site (the `GetApiSite` operationId).
+	GetApiSite(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiStatus Service status
 	//
 	// Mode (development or production), uptime, last backup, active identity providers, and every registered status provider.
@@ -4475,6 +5018,126 @@ type ClientInterface interface {
 	// Corresponds with GET /api/system/constraints (the `GetApiSystemConstraints` operationId).
 	GetApiSystemConstraints(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiSystemEngineModels Shows the admin the engine's models: per platform
+	//
+	// the model each tier runs each task on, and the model table, each as it
+	// runs and as the code sets it, with the admin's changes marked.
+	//
+	// Corresponds with GET /api/system/engine-models (the `GetApiSystemEngineModels` operationId).
+	GetApiSystemEngineModels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSystemEngineModelsAssignmentWithBody Assigns a model to a tier's task; admins only.
+	//
+	// The model must be in the platform's model table and fit the task: a
+	// hearing model takes audio, an image model makes pictures, a story or
+	// speech model has a context window (400 otherwise). A picture takes a
+	// quality (low, medium, high; empty keeps the tier's). An empty model gives
+	// the task back its default. Answers the engine's models as they now are.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+	PutApiSystemEngineModelsAssignmentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSystemEngineModelsAssignment Assigns a model to a tier's task; admins only.
+	//
+	// The model must be in the platform's model table and fit the task: a
+	// hearing model takes audio, an image model makes pictures, a story or
+	// speech model has a context window (400 otherwise). A picture takes a
+	// quality (low, medium, high; empty keeps the tier's). An empty model gives
+	// the task back its default. Answers the engine's models as they now are.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+	PutApiSystemEngineModelsAssignment(ctx context.Context, body PutApiSystemEngineModelsAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSystemEngineModelsEntryWithBody Sets a model's entry in the model table, adding
+	//
+	// the model if the table lacks it; admins only.
+	//
+	// Null facts give a code model back the code's figures and remove a model
+	// the admin added. A model a tier runs a task on cannot leave the table or
+	// lose what the task needs (400). A change to a code model applies until the
+	// next app version. Answers the engine's models as they now are.
+	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+	PutApiSystemEngineModelsEntryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSystemEngineModelsEntry Sets a model's entry in the model table, adding
+	//
+	// the model if the table lacks it; admins only.
+	//
+	// Null facts give a code model back the code's figures and remove a model
+	// the admin added. A model a tier runs a task on cannot leave the table or
+	// lose what the task needs (400). A change to a code model applies until the
+	// next app version. Answers the engine's models as they now are.
+	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+	PutApiSystemEngineModelsEntry(ctx context.Context, body PutApiSystemEngineModelsEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiSystemEngineModelsProbeWithBody Asks whether a model answers, with the smallest
+	//
+	// request its type takes; admins only.
+	//
+	// Paid by the admin's own payers on the platform (400 no_api_key without
+	// one). Text and image models only for now; any other type answers
+	// problem "no_probe". A model that does not answer is a result, with the
+	// provider's message.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+	PostApiSystemEngineModelsProbeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiSystemEngineModelsProbe Asks whether a model answers, with the smallest
+	//
+	// request its type takes; admins only.
+	//
+	// Paid by the admin's own payers on the platform (400 no_api_key without
+	// one). Text and image models only for now; any other type answers
+	// problem "no_probe". A model that does not answer is a result, with the
+	// provider's message.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+	PostApiSystemEngineModelsProbe(ctx context.Context, body PostApiSystemEngineModelsProbeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiSystemEngineModelsResetWithBody Gives a platform's tasks back their default
+	//
+	// models ("assignments"), or its model table back the code's figures
+	// ("entries", keeping the entries of added models a tier runs); admins only.
+	// Answers the engine's models as they now are.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+	PostApiSystemEngineModelsResetWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiSystemEngineModelsReset Gives a platform's tasks back their default
+	//
+	// models ("assignments"), or its model table back the code's figures
+	// ("entries", keeping the entries of added models a tier runs); admins only.
+	// Answers the engine's models as they now are.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+	PostApiSystemEngineModelsReset(ctx context.Context, body PostApiSystemEngineModelsResetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiSystemSettings Returns the site-wide settings to an admin.
 	//
 	// Corresponds with GET /api/system/settings (the `GetApiSystemSettings` operationId).
@@ -4483,8 +5146,11 @@ type ClientInterface interface {
 	// PatchApiSystemSettingsWithBody Updates the site-wide settings; admins only.
 	//
 	// Only the fields sent change. The default AI quality tier cannot be empty;
-	// an empty free-use tier or constraint clears it. Answers with the settings
-	// as stored.
+	// an empty free-use tier clears it; a constraint emptied, or set to its
+	// default, is the default again. The session retention is whole hours, 0 or
+	// more. The mail server changes as a whole, but for its password: absent, it
+	// stays; empty, it is cleared. Answers with the settings as they apply; the
+	// password never.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4494,13 +5160,38 @@ type ClientInterface interface {
 	// PatchApiSystemSettings Updates the site-wide settings; admins only.
 	//
 	// Only the fields sent change. The default AI quality tier cannot be empty;
-	// an empty free-use tier or constraint clears it. Answers with the settings
-	// as stored.
+	// an empty free-use tier clears it; a constraint emptied, or set to its
+	// default, is the default again. The session retention is whole hours, 0 or
+	// more. The mail server changes as a whole, but for its password: absent, it
+	// stays; empty, it is cleared. Answers with the settings as they apply; the
+	// password never.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /api/system/settings (the `PatchApiSystemSettings` operationId).
 	PatchApiSystemSettings(ctx context.Context, body PatchApiSystemSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiSystemSettingsBrandingWithBody Changes the site's branding; admins only.
+	//
+	// Fields by name: a value sets the field (an empty one hides a link or
+	// address; the site name cannot be empty), null gives it back its default.
+	// Fields not sent stay. Answers how the site now presents itself.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+	PatchApiSystemSettingsBrandingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiSystemSettingsBranding Changes the site's branding; admins only.
+	//
+	// Fields by name: a value sets the field (an empty one hides a link or
+	// address; the site name cannot be empty), null gives it back its default.
+	// Fields not sent stay. Answers how the site now presents itself.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+	PatchApiSystemSettingsBranding(ctx context.Context, body PatchApiSystemSettingsBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchApiSystemSettingsFreeUseKeyWithBody Sets or clears the site-wide free-use API
 	//
@@ -4564,6 +5255,51 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/updates/request (the `PostApiUpdatesRequest` operationId).
 	PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiUsage Sums the usage of AI models: the estimated cost in US
+	//
+	// dollars, the amounts used, and the sessions and turns played. One query
+	// serves every view of usage: the filters narrow what is summed, groupBy
+	// splits the sum into rows.
+	//
+	// Usage has a purpose: play is the playing of a session, edit everything
+	// else a key pays for (a cover, a voice sample, a review of the form, the
+	// choice of a theme, the admin's model test). A session's usage counts on
+	// the day the session started, also when it is played over several days;
+	// edit usage counts on the day it was used. Usage of edit belongs to no
+	// session, game, workshop, share link or place of play.
+	//
+	// Every filter is optional, and they combine: from and to bound the days
+	// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+	// workshop, game or share link each, purpose one purpose. Usage has two
+	// organisations: institutionId is where the session was played (the
+	// workshop's organisation, else the player's own), payingInstitutionId the
+	// one the paying share of the key belongs to (for a sponsorship or a share
+	// link, the share it draws from). gameShareId is the share or embed link the
+	// session was played through.
+	//
+	// In place of an id, none asks for the usage that has no such value:
+	// institutionId=none is what was played outside every organisation,
+	// payingInstitutionId=none what a key paid that is shared with none,
+	// workshopId=none what was played outside workshops, gameShareId=none what
+	// was played without a link, gameId=none the usage of no game. Edit usage has
+	// none of these but the paying organisation, so with none it is summed too
+	// unless purpose=play leaves it out. A key and a share are on all usage and
+	// take an id only.
+	//
+	// groupBy names the groupings, repeated to combine them; the rows come
+	// ordered by their values, in the order the groupings are named. Without
+	// groupBy the answer is one row, the sum of everything. Where there is
+	// neither usage nor a session, there is no row. A filter or grouping
+	// the query does not know, a day that is none, a to before its from, and an
+	// id that is none are refused with 400.
+	//
+	// A key's owner gets the usage of their own keys, an admin all usage. Usage
+	// the caller may not see is left out of the sums; a caller who may see none
+	// gets no rows.
+	//
+	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+	GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiUserMe The authenticated caller
 	//
@@ -4828,9 +5564,9 @@ type ClientInterface interface {
 	//
 	// answers its sample, as VoiceSampleEndpoint does. The voice made before for
 	// that key and style, and its sample, are deleted: every game with exactly
-	// this voice style on this key speaks in the new voice from now on. A genre
-	// that makes no voices of its own, or an empty voice style, makes none and
-	// only plays the built-in voice.
+	// this voice style on this key speaks in the new voice from now on. Only for
+	// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+	// none and only plays the built-in voice.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4841,26 +5577,28 @@ type ClientInterface interface {
 	//
 	// answers its sample, as VoiceSampleEndpoint does. The voice made before for
 	// that key and style, and its sample, are deleted: every game with exactly
-	// this voice style on this key speaks in the new voice from now on. A genre
-	// that makes no voices of its own, or an empty voice style, makes none and
-	// only plays the built-in voice.
+	// this voice style on this key speaks in the new voice from now on. Only for
+	// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+	// none and only plays the built-in voice.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/voices/new (the `PostApiVoicesNew` operationId).
 	PostApiVoicesNew(ctx context.Context, body PostApiVoicesNewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiVoicesSampleWithBody Has the voice a game of the genre speaks in say a
+	// PostApiVoicesSampleWithBody Has the voice made for a game's voice style say a
 	//
 	// neutral sample line, the same for every game, in the caller's language,
 	// and answers it as audio. It reads the form as it is, so a game not yet
 	// saved is heard too.
 	//
-	// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-	// in the voice made for the voice style on the paying key: the first sample
-	// makes the voice when there is none and keeps the sample, and later ones
-	// play it without asking the provider (stored: true). Otherwise, and with an
-	// empty voice style, a built-in voice speaks, as the style steers it.
+	// Only a voice set to custom, in a genre that offers it, is heard (a choice
+	// in voiceSlots of /api/genres): with a built-in choice the session casts its
+	// own voice, so a sample would mislead, and anything else is refused with
+	// 400 voice_not_custom. The voice made for the voice style on the paying key
+	// speaks: the first sample makes the voice when there is none and keeps the
+	// sample, and later ones play it without asking the provider (stored: true).
+	// With an empty voice style a built-in voice speaks.
 	//
 	// The caller pays with their own keys, as in the editor: workshop,
 	// organisation, own, site; never a game's sponsor. None that speaks live:
@@ -4872,17 +5610,19 @@ type ClientInterface interface {
 	// Corresponds with POST /api/voices/sample (the `PostApiVoicesSample` operationId).
 	PostApiVoicesSampleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiVoicesSample Has the voice a game of the genre speaks in say a
+	// PostApiVoicesSample Has the voice made for a game's voice style say a
 	//
 	// neutral sample line, the same for every game, in the caller's language,
 	// and answers it as audio. It reads the form as it is, so a game not yet
 	// saved is heard too.
 	//
-	// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-	// in the voice made for the voice style on the paying key: the first sample
-	// makes the voice when there is none and keeps the sample, and later ones
-	// play it without asking the provider (stored: true). Otherwise, and with an
-	// empty voice style, a built-in voice speaks, as the style steers it.
+	// Only a voice set to custom, in a genre that offers it, is heard (a choice
+	// in voiceSlots of /api/genres): with a built-in choice the session casts its
+	// own voice, so a sample would mislead, and anything else is refused with
+	// 400 voice_not_custom. The voice made for the voice style on the paying key
+	// speaks: the first sample makes the voice when there is none and keeps the
+	// sample, and later ones play it without asking the provider (stored: true).
+	// With an empty voice style a built-in voice speaks.
 	//
 	// The caller pays with their own keys, as in the editor: workshop,
 	// organisation, own, site; never a game's sponsor. None that speaks live:
@@ -6464,6 +7204,60 @@ func (c *Client) PostApiGamesReviewWithBody(ctx context.Context, contentType str
 // Corresponds with POST /api/games/review (the `PostApiGamesReview` operationId).
 func (c *Client) PostApiGamesReview(ctx context.Context, body PostApiGamesReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostApiGamesReviewRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiGamesThemeWithBody Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *Client) PostApiGamesThemeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiGamesThemeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiGamesTheme Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *Client) PostApiGamesTheme(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiGamesThemeRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8088,6 +8882,24 @@ func (c *Client) DeleteApiSessionsId(ctx context.Context, id string, reqEditors 
 	return c.Client.Do(req)
 }
 
+// GetApiSite Returns how the site presents itself.
+//
+// Public: the login page shows it before anyone signs in. The branding as it
+// applies, and the defaults a field the admin never set shows.
+//
+// Corresponds with GET /api/site (the `GetApiSite` operationId).
+func (c *Client) GetApiSite(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiSiteRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiStatus Service status
 //
 // Mode (development or production), uptime, last backup, active identity providers, and every registered status provider.
@@ -8125,6 +8937,216 @@ func (c *Client) GetApiSystemConstraints(ctx context.Context, reqEditors ...Requ
 	return c.Client.Do(req)
 }
 
+// GetApiSystemEngineModels Shows the admin the engine's models: per platform
+//
+// the model each tier runs each task on, and the model table, each as it
+// runs and as the code sets it, with the admin's changes marked.
+//
+// Corresponds with GET /api/system/engine-models (the `GetApiSystemEngineModels` operationId).
+func (c *Client) GetApiSystemEngineModels(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiSystemEngineModelsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSystemEngineModelsAssignmentWithBody Assigns a model to a tier's task; admins only.
+//
+// The model must be in the platform's model table and fit the task: a
+// hearing model takes audio, an image model makes pictures, a story or
+// speech model has a context window (400 otherwise). A picture takes a
+// quality (low, medium, high; empty keeps the tier's). An empty model gives
+// the task back its default. Answers the engine's models as they now are.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+func (c *Client) PutApiSystemEngineModelsAssignmentWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSystemEngineModelsAssignmentRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSystemEngineModelsAssignment Assigns a model to a tier's task; admins only.
+//
+// The model must be in the platform's model table and fit the task: a
+// hearing model takes audio, an image model makes pictures, a story or
+// speech model has a context window (400 otherwise). A picture takes a
+// quality (low, medium, high; empty keeps the tier's). An empty model gives
+// the task back its default. Answers the engine's models as they now are.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+func (c *Client) PutApiSystemEngineModelsAssignment(ctx context.Context, body PutApiSystemEngineModelsAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSystemEngineModelsAssignmentRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSystemEngineModelsEntryWithBody Sets a model's entry in the model table, adding
+//
+// the model if the table lacks it; admins only.
+//
+// Null facts give a code model back the code's figures and remove a model
+// the admin added. A model a tier runs a task on cannot leave the table or
+// lose what the task needs (400). A change to a code model applies until the
+// next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+func (c *Client) PutApiSystemEngineModelsEntryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSystemEngineModelsEntryRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSystemEngineModelsEntry Sets a model's entry in the model table, adding
+//
+// the model if the table lacks it; admins only.
+//
+// Null facts give a code model back the code's figures and remove a model
+// the admin added. A model a tier runs a task on cannot leave the table or
+// lose what the task needs (400). A change to a code model applies until the
+// next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+func (c *Client) PutApiSystemEngineModelsEntry(ctx context.Context, body PutApiSystemEngineModelsEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSystemEngineModelsEntryRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiSystemEngineModelsProbeWithBody Asks whether a model answers, with the smallest
+//
+// request its type takes; admins only.
+//
+// Paid by the admin's own payers on the platform (400 no_api_key without
+// one). Text and image models only for now; any other type answers
+// problem "no_probe". A model that does not answer is a result, with the
+// provider's message.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+func (c *Client) PostApiSystemEngineModelsProbeWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiSystemEngineModelsProbeRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiSystemEngineModelsProbe Asks whether a model answers, with the smallest
+//
+// request its type takes; admins only.
+//
+// Paid by the admin's own payers on the platform (400 no_api_key without
+// one). Text and image models only for now; any other type answers
+// problem "no_probe". A model that does not answer is a result, with the
+// provider's message.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+func (c *Client) PostApiSystemEngineModelsProbe(ctx context.Context, body PostApiSystemEngineModelsProbeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiSystemEngineModelsProbeRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiSystemEngineModelsResetWithBody Gives a platform's tasks back their default
+//
+// models ("assignments"), or its model table back the code's figures
+// ("entries", keeping the entries of added models a tier runs); admins only.
+// Answers the engine's models as they now are.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+func (c *Client) PostApiSystemEngineModelsResetWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiSystemEngineModelsResetRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiSystemEngineModelsReset Gives a platform's tasks back their default
+//
+// models ("assignments"), or its model table back the code's figures
+// ("entries", keeping the entries of added models a tier runs); admins only.
+// Answers the engine's models as they now are.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+func (c *Client) PostApiSystemEngineModelsReset(ctx context.Context, body PostApiSystemEngineModelsResetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiSystemEngineModelsResetRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiSystemSettings Returns the site-wide settings to an admin.
 //
 // Corresponds with GET /api/system/settings (the `GetApiSystemSettings` operationId).
@@ -8143,8 +9165,11 @@ func (c *Client) GetApiSystemSettings(ctx context.Context, reqEditors ...Request
 // PatchApiSystemSettingsWithBody Updates the site-wide settings; admins only.
 //
 // Only the fields sent change. The default AI quality tier cannot be empty;
-// an empty free-use tier or constraint clears it. Answers with the settings
-// as stored.
+// an empty free-use tier clears it; a constraint emptied, or set to its
+// default, is the default again. The session retention is whole hours, 0 or
+// more. The mail server changes as a whole, but for its password: absent, it
+// stays; empty, it is cleared. Answers with the settings as they apply; the
+// password never.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8164,14 +9189,59 @@ func (c *Client) PatchApiSystemSettingsWithBody(ctx context.Context, contentType
 // PatchApiSystemSettings Updates the site-wide settings; admins only.
 //
 // Only the fields sent change. The default AI quality tier cannot be empty;
-// an empty free-use tier or constraint clears it. Answers with the settings
-// as stored.
+// an empty free-use tier clears it; a constraint emptied, or set to its
+// default, is the default again. The session retention is whole hours, 0 or
+// more. The mail server changes as a whole, but for its password: absent, it
+// stays; empty, it is cleared. Answers with the settings as they apply; the
+// password never.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /api/system/settings (the `PatchApiSystemSettings` operationId).
 func (c *Client) PatchApiSystemSettings(ctx context.Context, body PatchApiSystemSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPatchApiSystemSettingsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiSystemSettingsBrandingWithBody Changes the site's branding; admins only.
+//
+// Fields by name: a value sets the field (an empty one hides a link or
+// address; the site name cannot be empty), null gives it back its default.
+// Fields not sent stay. Answers how the site now presents itself.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+func (c *Client) PatchApiSystemSettingsBrandingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiSystemSettingsBrandingRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiSystemSettingsBranding Changes the site's branding; admins only.
+//
+// Fields by name: a value sets the field (an empty one hides a link or
+// address; the site name cannot be empty), null gives it back its default.
+// Fields not sent stay. Answers how the site now presents itself.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+func (c *Client) PatchApiSystemSettingsBranding(ctx context.Context, body PatchApiSystemSettingsBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiSystemSettingsBrandingRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8305,6 +9375,61 @@ func (c *Client) PostApiUpdatesRequestWithBody(ctx context.Context, contentType 
 // Corresponds with POST /api/updates/request (the `PostApiUpdatesRequest` operationId).
 func (c *Client) PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostApiUpdatesRequestRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiUsage Sums the usage of AI models: the estimated cost in US
+//
+// dollars, the amounts used, and the sessions and turns played. One query
+// serves every view of usage: the filters narrow what is summed, groupBy
+// splits the sum into rows.
+//
+// Usage has a purpose: play is the playing of a session, edit everything
+// else a key pays for (a cover, a voice sample, a review of the form, the
+// choice of a theme, the admin's model test). A session's usage counts on
+// the day the session started, also when it is played over several days;
+// edit usage counts on the day it was used. Usage of edit belongs to no
+// session, game, workshop, share link or place of play.
+//
+// Every filter is optional, and they combine: from and to bound the days
+// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+// workshop, game or share link each, purpose one purpose. Usage has two
+// organisations: institutionId is where the session was played (the
+// workshop's organisation, else the player's own), payingInstitutionId the
+// one the paying share of the key belongs to (for a sponsorship or a share
+// link, the share it draws from). gameShareId is the share or embed link the
+// session was played through.
+//
+// In place of an id, none asks for the usage that has no such value:
+// institutionId=none is what was played outside every organisation,
+// payingInstitutionId=none what a key paid that is shared with none,
+// workshopId=none what was played outside workshops, gameShareId=none what
+// was played without a link, gameId=none the usage of no game. Edit usage has
+// none of these but the paying organisation, so with none it is summed too
+// unless purpose=play leaves it out. A key and a share are on all usage and
+// take an id only.
+//
+// groupBy names the groupings, repeated to combine them; the rows come
+// ordered by their values, in the order the groupings are named. Without
+// groupBy the answer is one row, the sum of everything. Where there is
+// neither usage nor a session, there is no row. A filter or grouping
+// the query does not know, a day that is none, a to before its from, and an
+// id that is none are refused with 400.
+//
+// A key's owner gets the usage of their own keys, an admin all usage. Usage
+// the caller may not see is left out of the sums; a caller who may see none
+// gets no rows.
+//
+// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+func (c *Client) GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiUsageRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8848,9 +9973,9 @@ func (c *Client) GetApiVersion(ctx context.Context, reqEditors ...RequestEditorF
 //
 // answers its sample, as VoiceSampleEndpoint does. The voice made before for
 // that key and style, and its sample, are deleted: every game with exactly
-// this voice style on this key speaks in the new voice from now on. A genre
-// that makes no voices of its own, or an empty voice style, makes none and
-// only plays the built-in voice.
+// this voice style on this key speaks in the new voice from now on. Only for
+// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+// none and only plays the built-in voice.
 //
 // Takes any type of body and a specified content type.
 //
@@ -8871,9 +9996,9 @@ func (c *Client) PostApiVoicesNewWithBody(ctx context.Context, contentType strin
 //
 // answers its sample, as VoiceSampleEndpoint does. The voice made before for
 // that key and style, and its sample, are deleted: every game with exactly
-// this voice style on this key speaks in the new voice from now on. A genre
-// that makes no voices of its own, or an empty voice style, makes none and
-// only plays the built-in voice.
+// this voice style on this key speaks in the new voice from now on. Only for
+// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+// none and only plays the built-in voice.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -8890,17 +10015,19 @@ func (c *Client) PostApiVoicesNew(ctx context.Context, body PostApiVoicesNewJSON
 	return c.Client.Do(req)
 }
 
-// PostApiVoicesSampleWithBody Has the voice a game of the genre speaks in say a
+// PostApiVoicesSampleWithBody Has the voice made for a game's voice style say a
 //
 // neutral sample line, the same for every game, in the caller's language,
 // and answers it as audio. It reads the form as it is, so a game not yet
 // saved is heard too.
 //
-// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-// in the voice made for the voice style on the paying key: the first sample
-// makes the voice when there is none and keeps the sample, and later ones
-// play it without asking the provider (stored: true). Otherwise, and with an
-// empty voice style, a built-in voice speaks, as the style steers it.
+// Only a voice set to custom, in a genre that offers it, is heard (a choice
+// in voiceSlots of /api/genres): with a built-in choice the session casts its
+// own voice, so a sample would mislead, and anything else is refused with
+// 400 voice_not_custom. The voice made for the voice style on the paying key
+// speaks: the first sample makes the voice when there is none and keeps the
+// sample, and later ones play it without asking the provider (stored: true).
+// With an empty voice style a built-in voice speaks.
 //
 // The caller pays with their own keys, as in the editor: workshop,
 // organisation, own, site; never a game's sponsor. None that speaks live:
@@ -8922,17 +10049,19 @@ func (c *Client) PostApiVoicesSampleWithBody(ctx context.Context, contentType st
 	return c.Client.Do(req)
 }
 
-// PostApiVoicesSample Has the voice a game of the genre speaks in say a
+// PostApiVoicesSample Has the voice made for a game's voice style say a
 //
 // neutral sample line, the same for every game, in the caller's language,
 // and answers it as audio. It reads the form as it is, so a game not yet
 // saved is heard too.
 //
-// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-// in the voice made for the voice style on the paying key: the first sample
-// makes the voice when there is none and keeps the sample, and later ones
-// play it without asking the provider (stored: true). Otherwise, and with an
-// empty voice style, a built-in voice speaks, as the style steers it.
+// Only a voice set to custom, in a genre that offers it, is heard (a choice
+// in voiceSlots of /api/genres): with a built-in choice the session casts its
+// own voice, so a sample would mislead, and anything else is refused with
+// 400 voice_not_custom. The voice made for the voice style on the paying key
+// speaks: the first sample makes the voice when there is none and keeps the
+// sample, and later ones play it without asking the provider (stored: true).
+// With an empty voice style a built-in voice speaks.
 //
 // The caller pays with their own keys, as in the editor: workshop,
 // organisation, own, site; never a game's sponsor. None that speaks live:
@@ -11467,6 +12596,46 @@ func NewPostApiGamesReviewRequestWithBody(server string, contentType string, bod
 	}
 
 	operationPath := fmt.Sprintf("/api/games/review")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostApiGamesThemeRequest calls the generic PostApiGamesTheme builder with application/json body
+func NewPostApiGamesThemeRequest(server string, body PostApiGamesThemeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiGamesThemeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiGamesThemeRequestWithBody constructs an http.Request for the PostApiGamesTheme method, with any body, and a specified content type
+func NewPostApiGamesThemeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/games/theme")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -14334,6 +15503,33 @@ func NewDeleteApiSessionsIdRequest(server string, id string) (*http.Request, err
 	return req, nil
 }
 
+// NewGetApiSiteRequest constructs an http.Request for the GetApiSite method
+func NewGetApiSiteRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/site")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiStatusRequest constructs an http.Request for the GetApiStatus method
 func NewGetApiStatusRequest(server string) (*http.Request, error) {
 	var err error
@@ -14388,6 +15584,193 @@ func NewGetApiSystemConstraintsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetApiSystemEngineModelsRequest constructs an http.Request for the GetApiSystemEngineModels method
+func NewGetApiSystemEngineModelsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/engine-models")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutApiSystemEngineModelsAssignmentRequest calls the generic PutApiSystemEngineModelsAssignment builder with application/json body
+func NewPutApiSystemEngineModelsAssignmentRequest(server string, body PutApiSystemEngineModelsAssignmentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiSystemEngineModelsAssignmentRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPutApiSystemEngineModelsAssignmentRequestWithBody constructs an http.Request for the PutApiSystemEngineModelsAssignment method, with any body, and a specified content type
+func NewPutApiSystemEngineModelsAssignmentRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/engine-models/assignment")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPutApiSystemEngineModelsEntryRequest calls the generic PutApiSystemEngineModelsEntry builder with application/json body
+func NewPutApiSystemEngineModelsEntryRequest(server string, body PutApiSystemEngineModelsEntryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiSystemEngineModelsEntryRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPutApiSystemEngineModelsEntryRequestWithBody constructs an http.Request for the PutApiSystemEngineModelsEntry method, with any body, and a specified content type
+func NewPutApiSystemEngineModelsEntryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/engine-models/entry")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostApiSystemEngineModelsProbeRequest calls the generic PostApiSystemEngineModelsProbe builder with application/json body
+func NewPostApiSystemEngineModelsProbeRequest(server string, body PostApiSystemEngineModelsProbeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiSystemEngineModelsProbeRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiSystemEngineModelsProbeRequestWithBody constructs an http.Request for the PostApiSystemEngineModelsProbe method, with any body, and a specified content type
+func NewPostApiSystemEngineModelsProbeRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/engine-models/probe")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostApiSystemEngineModelsResetRequest calls the generic PostApiSystemEngineModelsReset builder with application/json body
+func NewPostApiSystemEngineModelsResetRequest(server string, body PostApiSystemEngineModelsResetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiSystemEngineModelsResetRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiSystemEngineModelsResetRequestWithBody constructs an http.Request for the PostApiSystemEngineModelsReset method, with any body, and a specified content type
+func NewPostApiSystemEngineModelsResetRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/engine-models/reset")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetApiSystemSettingsRequest constructs an http.Request for the GetApiSystemSettings method
 func NewGetApiSystemSettingsRequest(server string) (*http.Request, error) {
 	var err error
@@ -14436,6 +15819,46 @@ func NewPatchApiSystemSettingsRequestWithBody(server string, contentType string,
 	}
 
 	operationPath := fmt.Sprintf("/api/system/settings")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPatchApiSystemSettingsBrandingRequest calls the generic PatchApiSystemSettingsBranding builder with application/json body
+func NewPatchApiSystemSettingsBrandingRequest(server string, body PatchApiSystemSettingsBrandingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchApiSystemSettingsBrandingRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPatchApiSystemSettingsBrandingRequestWithBody constructs an http.Request for the PatchApiSystemSettingsBranding method, with any body, and a specified content type
+func NewPatchApiSystemSettingsBrandingRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/settings/branding")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -14612,6 +16035,180 @@ func NewPostApiUpdatesRequestRequestWithBody(server string, contentType string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiUsageRequest constructs an http.Request for the GetApiUsage method
+func NewGetApiUsageRequest(server string, params *GetApiUsageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/usage")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApiKeyId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apiKeyId", *params.ApiKeyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ApiKeyShareId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "apiKeyShareId", *params.ApiKeyShareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "institutionId", *params.InstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PayingInstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "payingInstitutionId", *params.PayingInstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WorkshopId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workshopId", *params.WorkshopId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GameId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "gameId", *params.GameId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GameShareId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "gameShareId", *params.GameShareId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Purpose != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "purpose", *params.Purpose, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.GroupBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "groupBy", *params.GroupBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -16988,6 +18585,40 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/games/review (the `PostApiGamesReview` operationId).
 	PostApiGamesReviewWithResponse(ctx context.Context, body PostApiGamesReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiGamesReviewResponse, error)
 
+	// PostApiGamesThemeWithBodyWithResponse Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesThemeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error)
+
+	// PostApiGamesThemeWithResponse Picks the theme that fits a game.
+	//
+	// The game as the editor holds it, saved or not; the theme is one of those
+	// GET /api/themes lists. The editor asks for it when an author saves a game
+	// whose theme is left on automatic, and saves the game with the theme
+	// picked. Nothing is stored here.
+	//
+	// The caller pays with their own keys, as for a review: workshop,
+	// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+	// key its provider rejects: 400 invalid_api_key; a provider that fails or
+	// takes too long: 503 ai_error.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+	PostApiGamesThemeWithResponse(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error)
+
 	// DeleteApiGamesIdWithResponse Deletes a game and answers with it as it was. Deleting
 	//
 	// takes mayDelete (403 otherwise).
@@ -17870,6 +19501,16 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /api/sessions/{id} (the `DeleteApiSessionsId` operationId).
 	DeleteApiSessionsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiSessionsIdResponse, error)
 
+	// GetApiSiteWithResponse Returns how the site presents itself.
+	//
+	// Public: the login page shows it before anyone signs in. The branding as it
+	// applies, and the defaults a field the admin never set shows.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/site (the `GetApiSite` operationId).
+	GetApiSiteWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiSiteResponse, error)
+
 	// GetApiStatusWithResponse Service status
 	//
 	// Mode (development or production), uptime, last backup, active identity providers, and every registered status provider.
@@ -17891,6 +19532,128 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/system/constraints (the `GetApiSystemConstraints` operationId).
 	GetApiSystemConstraintsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiSystemConstraintsResponse, error)
 
+	// GetApiSystemEngineModelsWithResponse Shows the admin the engine's models: per platform
+	//
+	// the model each tier runs each task on, and the model table, each as it
+	// runs and as the code sets it, with the admin's changes marked.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/system/engine-models (the `GetApiSystemEngineModels` operationId).
+	GetApiSystemEngineModelsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiSystemEngineModelsResponse, error)
+
+	// PutApiSystemEngineModelsAssignmentWithBodyWithResponse Assigns a model to a tier's task; admins only.
+	//
+	// The model must be in the platform's model table and fit the task: a
+	// hearing model takes audio, an image model makes pictures, a story or
+	// speech model has a context window (400 otherwise). A picture takes a
+	// quality (low, medium, high; empty keeps the tier's). An empty model gives
+	// the task back its default. Answers the engine's models as they now are.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+	PutApiSystemEngineModelsAssignmentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsAssignmentResponse, error)
+
+	// PutApiSystemEngineModelsAssignmentWithResponse Assigns a model to a tier's task; admins only.
+	//
+	// The model must be in the platform's model table and fit the task: a
+	// hearing model takes audio, an image model makes pictures, a story or
+	// speech model has a context window (400 otherwise). A picture takes a
+	// quality (low, medium, high; empty keeps the tier's). An empty model gives
+	// the task back its default. Answers the engine's models as they now are.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+	PutApiSystemEngineModelsAssignmentWithResponse(ctx context.Context, body PutApiSystemEngineModelsAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsAssignmentResponse, error)
+
+	// PutApiSystemEngineModelsEntryWithBodyWithResponse Sets a model's entry in the model table, adding
+	//
+	// the model if the table lacks it; admins only.
+	//
+	// Null facts give a code model back the code's figures and remove a model
+	// the admin added. A model a tier runs a task on cannot leave the table or
+	// lose what the task needs (400). A change to a code model applies until the
+	// next app version. Answers the engine's models as they now are.
+	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+	PutApiSystemEngineModelsEntryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsEntryResponse, error)
+
+	// PutApiSystemEngineModelsEntryWithResponse Sets a model's entry in the model table, adding
+	//
+	// the model if the table lacks it; admins only.
+	//
+	// Null facts give a code model back the code's figures and remove a model
+	// the admin added. A model a tier runs a task on cannot leave the table or
+	// lose what the task needs (400). A change to a code model applies until the
+	// next app version. Answers the engine's models as they now are.
+	//
+	// A model whose facts name a priceListId has its price read from a published
+	// price list, once a day: its entry names that price or none, and any other
+	// price is refused (400). Its window and media are set as any model's.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+	PutApiSystemEngineModelsEntryWithResponse(ctx context.Context, body PutApiSystemEngineModelsEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsEntryResponse, error)
+
+	// PostApiSystemEngineModelsProbeWithBodyWithResponse Asks whether a model answers, with the smallest
+	//
+	// request its type takes; admins only.
+	//
+	// Paid by the admin's own payers on the platform (400 no_api_key without
+	// one). Text and image models only for now; any other type answers
+	// problem "no_probe". A model that does not answer is a result, with the
+	// provider's message.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+	PostApiSystemEngineModelsProbeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsProbeResponse, error)
+
+	// PostApiSystemEngineModelsProbeWithResponse Asks whether a model answers, with the smallest
+	//
+	// request its type takes; admins only.
+	//
+	// Paid by the admin's own payers on the platform (400 no_api_key without
+	// one). Text and image models only for now; any other type answers
+	// problem "no_probe". A model that does not answer is a result, with the
+	// provider's message.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+	PostApiSystemEngineModelsProbeWithResponse(ctx context.Context, body PostApiSystemEngineModelsProbeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsProbeResponse, error)
+
+	// PostApiSystemEngineModelsResetWithBodyWithResponse Gives a platform's tasks back their default
+	//
+	// models ("assignments"), or its model table back the code's figures
+	// ("entries", keeping the entries of added models a tier runs); admins only.
+	// Answers the engine's models as they now are.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+	PostApiSystemEngineModelsResetWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsResetResponse, error)
+
+	// PostApiSystemEngineModelsResetWithResponse Gives a platform's tasks back their default
+	//
+	// models ("assignments"), or its model table back the code's figures
+	// ("entries", keeping the entries of added models a tier runs); admins only.
+	// Answers the engine's models as they now are.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+	PostApiSystemEngineModelsResetWithResponse(ctx context.Context, body PostApiSystemEngineModelsResetJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsResetResponse, error)
+
 	// GetApiSystemSettingsWithResponse Returns the site-wide settings to an admin.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -17901,8 +19664,11 @@ type ClientWithResponsesInterface interface {
 	// PatchApiSystemSettingsWithBodyWithResponse Updates the site-wide settings; admins only.
 	//
 	// Only the fields sent change. The default AI quality tier cannot be empty;
-	// an empty free-use tier or constraint clears it. Answers with the settings
-	// as stored.
+	// an empty free-use tier clears it; a constraint emptied, or set to its
+	// default, is the default again. The session retention is whole hours, 0 or
+	// more. The mail server changes as a whole, but for its password: absent, it
+	// stays; empty, it is cleared. Answers with the settings as they apply; the
+	// password never.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -17912,13 +19678,38 @@ type ClientWithResponsesInterface interface {
 	// PatchApiSystemSettingsWithResponse Updates the site-wide settings; admins only.
 	//
 	// Only the fields sent change. The default AI quality tier cannot be empty;
-	// an empty free-use tier or constraint clears it. Answers with the settings
-	// as stored.
+	// an empty free-use tier clears it; a constraint emptied, or set to its
+	// default, is the default again. The session retention is whole hours, 0 or
+	// more. The mail server changes as a whole, but for its password: absent, it
+	// stays; empty, it is cleared. Answers with the settings as they apply; the
+	// password never.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /api/system/settings (the `PatchApiSystemSettings` operationId).
 	PatchApiSystemSettingsWithResponse(ctx context.Context, body PatchApiSystemSettingsJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiSystemSettingsResponse, error)
+
+	// PatchApiSystemSettingsBrandingWithBodyWithResponse Changes the site's branding; admins only.
+	//
+	// Fields by name: a value sets the field (an empty one hides a link or
+	// address; the site name cannot be empty), null gives it back its default.
+	// Fields not sent stay. Answers how the site now presents itself.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+	PatchApiSystemSettingsBrandingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiSystemSettingsBrandingResponse, error)
+
+	// PatchApiSystemSettingsBrandingWithResponse Changes the site's branding; admins only.
+	//
+	// Fields by name: a value sets the field (an empty one hides a link or
+	// address; the site name cannot be empty), null gives it back its default.
+	// Fields not sent stay. Answers how the site now presents itself.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+	PatchApiSystemSettingsBrandingWithResponse(ctx context.Context, body PatchApiSystemSettingsBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiSystemSettingsBrandingResponse, error)
 
 	// PatchApiSystemSettingsFreeUseKeyWithBodyWithResponse Sets or clears the site-wide free-use API
 	//
@@ -17988,6 +19779,53 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/updates/request (the `PostApiUpdatesRequest` operationId).
 	PostApiUpdatesRequestWithResponse(ctx context.Context, body PostApiUpdatesRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiUpdatesRequestResponse, error)
+
+	// GetApiUsageWithResponse Sums the usage of AI models: the estimated cost in US
+	//
+	// dollars, the amounts used, and the sessions and turns played. One query
+	// serves every view of usage: the filters narrow what is summed, groupBy
+	// splits the sum into rows.
+	//
+	// Usage has a purpose: play is the playing of a session, edit everything
+	// else a key pays for (a cover, a voice sample, a review of the form, the
+	// choice of a theme, the admin's model test). A session's usage counts on
+	// the day the session started, also when it is played over several days;
+	// edit usage counts on the day it was used. Usage of edit belongs to no
+	// session, game, workshop, share link or place of play.
+	//
+	// Every filter is optional, and they combine: from and to bound the days
+	// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+	// workshop, game or share link each, purpose one purpose. Usage has two
+	// organisations: institutionId is where the session was played (the
+	// workshop's organisation, else the player's own), payingInstitutionId the
+	// one the paying share of the key belongs to (for a sponsorship or a share
+	// link, the share it draws from). gameShareId is the share or embed link the
+	// session was played through.
+	//
+	// In place of an id, none asks for the usage that has no such value:
+	// institutionId=none is what was played outside every organisation,
+	// payingInstitutionId=none what a key paid that is shared with none,
+	// workshopId=none what was played outside workshops, gameShareId=none what
+	// was played without a link, gameId=none the usage of no game. Edit usage has
+	// none of these but the paying organisation, so with none it is summed too
+	// unless purpose=play leaves it out. A key and a share are on all usage and
+	// take an id only.
+	//
+	// groupBy names the groupings, repeated to combine them; the rows come
+	// ordered by their values, in the order the groupings are named. Without
+	// groupBy the answer is one row, the sum of everything. Where there is
+	// neither usage nor a session, there is no row. A filter or grouping
+	// the query does not know, a day that is none, a to before its from, and an
+	// id that is none are refused with 400.
+	//
+	// A key's owner gets the usage of their own keys, an admin all usage. Usage
+	// the caller may not see is left out of the sums; a caller who may see none
+	// gets no rows.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+	GetApiUsageWithResponse(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*GetApiUsageResponse, error)
 
 	// GetApiUserMeWithResponse The authenticated caller
 	//
@@ -18278,9 +20116,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// answers its sample, as VoiceSampleEndpoint does. The voice made before for
 	// that key and style, and its sample, are deleted: every game with exactly
-	// this voice style on this key speaks in the new voice from now on. A genre
-	// that makes no voices of its own, or an empty voice style, makes none and
-	// only plays the built-in voice.
+	// this voice style on this key speaks in the new voice from now on. Only for
+	// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+	// none and only plays the built-in voice.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -18291,26 +20129,28 @@ type ClientWithResponsesInterface interface {
 	//
 	// answers its sample, as VoiceSampleEndpoint does. The voice made before for
 	// that key and style, and its sample, are deleted: every game with exactly
-	// this voice style on this key speaks in the new voice from now on. A genre
-	// that makes no voices of its own, or an empty voice style, makes none and
-	// only plays the built-in voice.
+	// this voice style on this key speaks in the new voice from now on. Only for
+	// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+	// none and only plays the built-in voice.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/voices/new (the `PostApiVoicesNew` operationId).
 	PostApiVoicesNewWithResponse(ctx context.Context, body PostApiVoicesNewJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiVoicesNewResponse, error)
 
-	// PostApiVoicesSampleWithBodyWithResponse Has the voice a game of the genre speaks in say a
+	// PostApiVoicesSampleWithBodyWithResponse Has the voice made for a game's voice style say a
 	//
 	// neutral sample line, the same for every game, in the caller's language,
 	// and answers it as audio. It reads the form as it is, so a game not yet
 	// saved is heard too.
 	//
-	// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-	// in the voice made for the voice style on the paying key: the first sample
-	// makes the voice when there is none and keeps the sample, and later ones
-	// play it without asking the provider (stored: true). Otherwise, and with an
-	// empty voice style, a built-in voice speaks, as the style steers it.
+	// Only a voice set to custom, in a genre that offers it, is heard (a choice
+	// in voiceSlots of /api/genres): with a built-in choice the session casts its
+	// own voice, so a sample would mislead, and anything else is refused with
+	// 400 voice_not_custom. The voice made for the voice style on the paying key
+	// speaks: the first sample makes the voice when there is none and keeps the
+	// sample, and later ones play it without asking the provider (stored: true).
+	// With an empty voice style a built-in voice speaks.
 	//
 	// The caller pays with their own keys, as in the editor: workshop,
 	// organisation, own, site; never a game's sponsor. None that speaks live:
@@ -18322,17 +20162,19 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/voices/sample (the `PostApiVoicesSample` operationId).
 	PostApiVoicesSampleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiVoicesSampleResponse, error)
 
-	// PostApiVoicesSampleWithResponse Has the voice a game of the genre speaks in say a
+	// PostApiVoicesSampleWithResponse Has the voice made for a game's voice style say a
 	//
 	// neutral sample line, the same for every game, in the caller's language,
 	// and answers it as audio. It reads the form as it is, so a game not yet
 	// saved is heard too.
 	//
-	// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-	// in the voice made for the voice style on the paying key: the first sample
-	// makes the voice when there is none and keeps the sample, and later ones
-	// play it without asking the provider (stored: true). Otherwise, and with an
-	// empty voice style, a built-in voice speaks, as the style steers it.
+	// Only a voice set to custom, in a genre that offers it, is heard (a choice
+	// in voiceSlots of /api/genres): with a built-in choice the session casts its
+	// own voice, so a sample would mislead, and anything else is refused with
+	// 400 voice_not_custom. The voice made for the voice style on the paying key
+	// speaks: the first sample makes the voice when there is none and keeps the
+	// sample, and later ones play it without asking the provider (stored: true).
+	// With an empty voice style a built-in voice speaks.
 	//
 	// The caller pays with their own keys, as in the editor: workshop,
 	// organisation, own, site; never a game's sponsor. None that speaks live:
@@ -20909,6 +22751,54 @@ func (r PostApiGamesReviewResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiGamesReviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiGamesThemeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PickThemeResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiGamesThemeResponse) GetJSON200() *PickThemeResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiGamesThemeResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiGamesThemeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiGamesThemeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiGamesThemeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiGamesThemeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24076,6 +25966,54 @@ func (r DeleteApiSessionsIdResponse) ContentType() string {
 	return ""
 }
 
+type GetApiSiteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SiteResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiSiteResponse) GetJSON200() *SiteResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiSiteResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiSiteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiSiteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiSiteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiSiteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiStatusResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -24172,6 +26110,246 @@ func (r GetApiSystemConstraintsResponse) ContentType() string {
 	return ""
 }
 
+type GetApiSystemEngineModelsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EngineModelsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiSystemEngineModelsResponse) GetJSON200() *EngineModelsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiSystemEngineModelsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiSystemEngineModelsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiSystemEngineModelsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiSystemEngineModelsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiSystemEngineModelsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiSystemEngineModelsAssignmentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EngineModelsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiSystemEngineModelsAssignmentResponse) GetJSON200() *EngineModelsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiSystemEngineModelsAssignmentResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiSystemEngineModelsAssignmentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiSystemEngineModelsAssignmentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiSystemEngineModelsAssignmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiSystemEngineModelsAssignmentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiSystemEngineModelsEntryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EngineModelsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiSystemEngineModelsEntryResponse) GetJSON200() *EngineModelsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiSystemEngineModelsEntryResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiSystemEngineModelsEntryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiSystemEngineModelsEntryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiSystemEngineModelsEntryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiSystemEngineModelsEntryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiSystemEngineModelsProbeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ProbeEngineModelResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiSystemEngineModelsProbeResponse) GetJSON200() *ProbeEngineModelResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiSystemEngineModelsProbeResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiSystemEngineModelsProbeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiSystemEngineModelsProbeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiSystemEngineModelsProbeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiSystemEngineModelsProbeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiSystemEngineModelsResetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EngineModelsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiSystemEngineModelsResetResponse) GetJSON200() *EngineModelsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiSystemEngineModelsResetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiSystemEngineModelsResetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiSystemEngineModelsResetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiSystemEngineModelsResetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiSystemEngineModelsResetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiSystemSettingsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -24262,6 +26440,54 @@ func (r PatchApiSystemSettingsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PatchApiSystemSettingsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchApiSystemSettingsBrandingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SiteResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchApiSystemSettingsBrandingResponse) GetJSON200() *SiteResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PatchApiSystemSettingsBrandingResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchApiSystemSettingsBrandingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchApiSystemSettingsBrandingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchApiSystemSettingsBrandingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchApiSystemSettingsBrandingResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -24495,6 +26721,54 @@ func (r PostApiUpdatesRequestResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiUpdatesRequestResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UsageResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiUsageResponse) GetJSON200() *UsageResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiUsageResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiUsageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27296,6 +29570,52 @@ func (c *ClientWithResponses) PostApiGamesReviewWithResponse(ctx context.Context
 	return ParsePostApiGamesReviewResponse(rsp)
 }
 
+// PostApiGamesThemeWithBodyWithResponse Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *ClientWithResponses) PostApiGamesThemeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error) {
+	rsp, err := c.PostApiGamesThemeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiGamesThemeResponse(rsp)
+}
+
+// PostApiGamesThemeWithResponse Picks the theme that fits a game.
+//
+// The game as the editor holds it, saved or not; the theme is one of those
+// GET /api/themes lists. The editor asks for it when an author saves a game
+// whose theme is left on automatic, and saves the game with the theme
+// picked. Nothing is stored here.
+//
+// The caller pays with their own keys, as for a review: workshop,
+// organisation, own, site; never a game's sponsor. None: 400 no_api_key; a
+// key its provider rejects: 400 invalid_api_key; a provider that fails or
+// takes too long: 503 ai_error.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/games/theme (the `PostApiGamesTheme` operationId).
+func (c *ClientWithResponses) PostApiGamesThemeWithResponse(ctx context.Context, body PostApiGamesThemeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiGamesThemeResponse, error) {
+	rsp, err := c.PostApiGamesTheme(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiGamesThemeResponse(rsp)
+}
+
 // DeleteApiGamesIdWithResponse Deletes a game and answers with it as it was. Deleting
 //
 // takes mayDelete (403 otherwise).
@@ -28676,6 +30996,22 @@ func (c *ClientWithResponses) DeleteApiSessionsIdWithResponse(ctx context.Contex
 	return ParseDeleteApiSessionsIdResponse(rsp)
 }
 
+// GetApiSiteWithResponse Returns how the site presents itself.
+//
+// Public: the login page shows it before anyone signs in. The branding as it
+// applies, and the defaults a field the admin never set shows.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/site (the `GetApiSite` operationId).
+func (c *ClientWithResponses) GetApiSiteWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiSiteResponse, error) {
+	rsp, err := c.GetApiSite(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiSiteResponse(rsp)
+}
+
 // GetApiStatusWithResponse Service status
 //
 // Mode (development or production), uptime, last backup, active identity providers, and every registered status provider.
@@ -28709,6 +31045,182 @@ func (c *ClientWithResponses) GetApiSystemConstraintsWithResponse(ctx context.Co
 	return ParseGetApiSystemConstraintsResponse(rsp)
 }
 
+// GetApiSystemEngineModelsWithResponse Shows the admin the engine's models: per platform
+//
+// the model each tier runs each task on, and the model table, each as it
+// runs and as the code sets it, with the admin's changes marked.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/system/engine-models (the `GetApiSystemEngineModels` operationId).
+func (c *ClientWithResponses) GetApiSystemEngineModelsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiSystemEngineModelsResponse, error) {
+	rsp, err := c.GetApiSystemEngineModels(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiSystemEngineModelsResponse(rsp)
+}
+
+// PutApiSystemEngineModelsAssignmentWithBodyWithResponse Assigns a model to a tier's task; admins only.
+//
+// The model must be in the platform's model table and fit the task: a
+// hearing model takes audio, an image model makes pictures, a story or
+// speech model has a context window (400 otherwise). A picture takes a
+// quality (low, medium, high; empty keeps the tier's). An empty model gives
+// the task back its default. Answers the engine's models as they now are.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+func (c *ClientWithResponses) PutApiSystemEngineModelsAssignmentWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsAssignmentResponse, error) {
+	rsp, err := c.PutApiSystemEngineModelsAssignmentWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSystemEngineModelsAssignmentResponse(rsp)
+}
+
+// PutApiSystemEngineModelsAssignmentWithResponse Assigns a model to a tier's task; admins only.
+//
+// The model must be in the platform's model table and fit the task: a
+// hearing model takes audio, an image model makes pictures, a story or
+// speech model has a context window (400 otherwise). A picture takes a
+// quality (low, medium, high; empty keeps the tier's). An empty model gives
+// the task back its default. Answers the engine's models as they now are.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/system/engine-models/assignment (the `PutApiSystemEngineModelsAssignment` operationId).
+func (c *ClientWithResponses) PutApiSystemEngineModelsAssignmentWithResponse(ctx context.Context, body PutApiSystemEngineModelsAssignmentJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsAssignmentResponse, error) {
+	rsp, err := c.PutApiSystemEngineModelsAssignment(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSystemEngineModelsAssignmentResponse(rsp)
+}
+
+// PutApiSystemEngineModelsEntryWithBodyWithResponse Sets a model's entry in the model table, adding
+//
+// the model if the table lacks it; admins only.
+//
+// Null facts give a code model back the code's figures and remove a model
+// the admin added. A model a tier runs a task on cannot leave the table or
+// lose what the task needs (400). A change to a code model applies until the
+// next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+func (c *ClientWithResponses) PutApiSystemEngineModelsEntryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsEntryResponse, error) {
+	rsp, err := c.PutApiSystemEngineModelsEntryWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSystemEngineModelsEntryResponse(rsp)
+}
+
+// PutApiSystemEngineModelsEntryWithResponse Sets a model's entry in the model table, adding
+//
+// the model if the table lacks it; admins only.
+//
+// Null facts give a code model back the code's figures and remove a model
+// the admin added. A model a tier runs a task on cannot leave the table or
+// lose what the task needs (400). A change to a code model applies until the
+// next app version. Answers the engine's models as they now are.
+//
+// A model whose facts name a priceListId has its price read from a published
+// price list, once a day: its entry names that price or none, and any other
+// price is refused (400). Its window and media are set as any model's.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/system/engine-models/entry (the `PutApiSystemEngineModelsEntry` operationId).
+func (c *ClientWithResponses) PutApiSystemEngineModelsEntryWithResponse(ctx context.Context, body PutApiSystemEngineModelsEntryJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSystemEngineModelsEntryResponse, error) {
+	rsp, err := c.PutApiSystemEngineModelsEntry(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSystemEngineModelsEntryResponse(rsp)
+}
+
+// PostApiSystemEngineModelsProbeWithBodyWithResponse Asks whether a model answers, with the smallest
+//
+// request its type takes; admins only.
+//
+// Paid by the admin's own payers on the platform (400 no_api_key without
+// one). Text and image models only for now; any other type answers
+// problem "no_probe". A model that does not answer is a result, with the
+// provider's message.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+func (c *ClientWithResponses) PostApiSystemEngineModelsProbeWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsProbeResponse, error) {
+	rsp, err := c.PostApiSystemEngineModelsProbeWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiSystemEngineModelsProbeResponse(rsp)
+}
+
+// PostApiSystemEngineModelsProbeWithResponse Asks whether a model answers, with the smallest
+//
+// request its type takes; admins only.
+//
+// Paid by the admin's own payers on the platform (400 no_api_key without
+// one). Text and image models only for now; any other type answers
+// problem "no_probe". A model that does not answer is a result, with the
+// provider's message.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/system/engine-models/probe (the `PostApiSystemEngineModelsProbe` operationId).
+func (c *ClientWithResponses) PostApiSystemEngineModelsProbeWithResponse(ctx context.Context, body PostApiSystemEngineModelsProbeJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsProbeResponse, error) {
+	rsp, err := c.PostApiSystemEngineModelsProbe(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiSystemEngineModelsProbeResponse(rsp)
+}
+
+// PostApiSystemEngineModelsResetWithBodyWithResponse Gives a platform's tasks back their default
+//
+// models ("assignments"), or its model table back the code's figures
+// ("entries", keeping the entries of added models a tier runs); admins only.
+// Answers the engine's models as they now are.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+func (c *ClientWithResponses) PostApiSystemEngineModelsResetWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsResetResponse, error) {
+	rsp, err := c.PostApiSystemEngineModelsResetWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiSystemEngineModelsResetResponse(rsp)
+}
+
+// PostApiSystemEngineModelsResetWithResponse Gives a platform's tasks back their default
+//
+// models ("assignments"), or its model table back the code's figures
+// ("entries", keeping the entries of added models a tier runs); admins only.
+// Answers the engine's models as they now are.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/system/engine-models/reset (the `PostApiSystemEngineModelsReset` operationId).
+func (c *ClientWithResponses) PostApiSystemEngineModelsResetWithResponse(ctx context.Context, body PostApiSystemEngineModelsResetJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSystemEngineModelsResetResponse, error) {
+	rsp, err := c.PostApiSystemEngineModelsReset(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiSystemEngineModelsResetResponse(rsp)
+}
+
 // GetApiSystemSettingsWithResponse Returns the site-wide settings to an admin.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -28725,8 +31237,11 @@ func (c *ClientWithResponses) GetApiSystemSettingsWithResponse(ctx context.Conte
 // PatchApiSystemSettingsWithBodyWithResponse Updates the site-wide settings; admins only.
 //
 // Only the fields sent change. The default AI quality tier cannot be empty;
-// an empty free-use tier or constraint clears it. Answers with the settings
-// as stored.
+// an empty free-use tier clears it; a constraint emptied, or set to its
+// default, is the default again. The session retention is whole hours, 0 or
+// more. The mail server changes as a whole, but for its password: absent, it
+// stays; empty, it is cleared. Answers with the settings as they apply; the
+// password never.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28742,8 +31257,11 @@ func (c *ClientWithResponses) PatchApiSystemSettingsWithBodyWithResponse(ctx con
 // PatchApiSystemSettingsWithResponse Updates the site-wide settings; admins only.
 //
 // Only the fields sent change. The default AI quality tier cannot be empty;
-// an empty free-use tier or constraint clears it. Answers with the settings
-// as stored.
+// an empty free-use tier clears it; a constraint emptied, or set to its
+// default, is the default again. The session retention is whole hours, 0 or
+// more. The mail server changes as a whole, but for its password: absent, it
+// stays; empty, it is cleared. Answers with the settings as they apply; the
+// password never.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -28754,6 +31272,40 @@ func (c *ClientWithResponses) PatchApiSystemSettingsWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParsePatchApiSystemSettingsResponse(rsp)
+}
+
+// PatchApiSystemSettingsBrandingWithBodyWithResponse Changes the site's branding; admins only.
+//
+// Fields by name: a value sets the field (an empty one hides a link or
+// address; the site name cannot be empty), null gives it back its default.
+// Fields not sent stay. Answers how the site now presents itself.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+func (c *ClientWithResponses) PatchApiSystemSettingsBrandingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiSystemSettingsBrandingResponse, error) {
+	rsp, err := c.PatchApiSystemSettingsBrandingWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiSystemSettingsBrandingResponse(rsp)
+}
+
+// PatchApiSystemSettingsBrandingWithResponse Changes the site's branding; admins only.
+//
+// Fields by name: a value sets the field (an empty one hides a link or
+// address; the site name cannot be empty), null gives it back its default.
+// Fields not sent stay. Answers how the site now presents itself.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/system/settings/branding (the `PatchApiSystemSettingsBranding` operationId).
+func (c *ClientWithResponses) PatchApiSystemSettingsBrandingWithResponse(ctx context.Context, body PatchApiSystemSettingsBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiSystemSettingsBrandingResponse, error) {
+	rsp, err := c.PatchApiSystemSettingsBranding(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiSystemSettingsBrandingResponse(rsp)
 }
 
 // PatchApiSystemSettingsFreeUseKeyWithBodyWithResponse Sets or clears the site-wide free-use API
@@ -28865,6 +31417,59 @@ func (c *ClientWithResponses) PostApiUpdatesRequestWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParsePostApiUpdatesRequestResponse(rsp)
+}
+
+// GetApiUsageWithResponse Sums the usage of AI models: the estimated cost in US
+//
+// dollars, the amounts used, and the sessions and turns played. One query
+// serves every view of usage: the filters narrow what is summed, groupBy
+// splits the sum into rows.
+//
+// Usage has a purpose: play is the playing of a session, edit everything
+// else a key pays for (a cover, a voice sample, a review of the form, the
+// choice of a theme, the admin's model test). A session's usage counts on
+// the day the session started, also when it is played over several days;
+// edit usage counts on the day it was used. Usage of edit belongs to no
+// session, game, workshop, share link or place of play.
+//
+// Every filter is optional, and they combine: from and to bound the days
+// (YYYY-MM-DD, both included), the ids name one key, share, organisation,
+// workshop, game or share link each, purpose one purpose. Usage has two
+// organisations: institutionId is where the session was played (the
+// workshop's organisation, else the player's own), payingInstitutionId the
+// one the paying share of the key belongs to (for a sponsorship or a share
+// link, the share it draws from). gameShareId is the share or embed link the
+// session was played through.
+//
+// In place of an id, none asks for the usage that has no such value:
+// institutionId=none is what was played outside every organisation,
+// payingInstitutionId=none what a key paid that is shared with none,
+// workshopId=none what was played outside workshops, gameShareId=none what
+// was played without a link, gameId=none the usage of no game. Edit usage has
+// none of these but the paying organisation, so with none it is summed too
+// unless purpose=play leaves it out. A key and a share are on all usage and
+// take an id only.
+//
+// groupBy names the groupings, repeated to combine them; the rows come
+// ordered by their values, in the order the groupings are named. Without
+// groupBy the answer is one row, the sum of everything. Where there is
+// neither usage nor a session, there is no row. A filter or grouping
+// the query does not know, a day that is none, a to before its from, and an
+// id that is none are refused with 400.
+//
+// A key's owner gets the usage of their own keys, an admin all usage. Usage
+// the caller may not see is left out of the sums; a caller who may see none
+// gets no rows.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
+func (c *ClientWithResponses) GetApiUsageWithResponse(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*GetApiUsageResponse, error) {
+	rsp, err := c.GetApiUsage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiUsageResponse(rsp)
 }
 
 // GetApiUserMeWithResponse The authenticated caller
@@ -29318,9 +31923,9 @@ func (c *ClientWithResponses) GetApiVersionWithResponse(ctx context.Context, req
 //
 // answers its sample, as VoiceSampleEndpoint does. The voice made before for
 // that key and style, and its sample, are deleted: every game with exactly
-// this voice style on this key speaks in the new voice from now on. A genre
-// that makes no voices of its own, or an empty voice style, makes none and
-// only plays the built-in voice.
+// this voice style on this key speaks in the new voice from now on. Only for
+// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+// none and only plays the built-in voice.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29337,9 +31942,9 @@ func (c *ClientWithResponses) PostApiVoicesNewWithBodyWithResponse(ctx context.C
 //
 // answers its sample, as VoiceSampleEndpoint does. The voice made before for
 // that key and style, and its sample, are deleted: every game with exactly
-// this voice style on this key speaks in the new voice from now on. A genre
-// that makes no voices of its own, or an empty voice style, makes none and
-// only plays the built-in voice.
+// this voice style on this key speaks in the new voice from now on. Only for
+// a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes
+// none and only plays the built-in voice.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -29352,17 +31957,19 @@ func (c *ClientWithResponses) PostApiVoicesNewWithResponse(ctx context.Context, 
 	return ParsePostApiVoicesNewResponse(rsp)
 }
 
-// PostApiVoicesSampleWithBodyWithResponse Has the voice a game of the genre speaks in say a
+// PostApiVoicesSampleWithBodyWithResponse Has the voice made for a game's voice style say a
 //
 // neutral sample line, the same for every game, in the caller's language,
 // and answers it as audio. It reads the form as it is, so a game not yet
 // saved is heard too.
 //
-// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-// in the voice made for the voice style on the paying key: the first sample
-// makes the voice when there is none and keeps the sample, and later ones
-// play it without asking the provider (stored: true). Otherwise, and with an
-// empty voice style, a built-in voice speaks, as the style steers it.
+// Only a voice set to custom, in a genre that offers it, is heard (a choice
+// in voiceSlots of /api/genres): with a built-in choice the session casts its
+// own voice, so a sample would mislead, and anything else is refused with
+// 400 voice_not_custom. The voice made for the voice style on the paying key
+// speaks: the first sample makes the voice when there is none and keeps the
+// sample, and later ones play it without asking the provider (stored: true).
+// With an empty voice style a built-in voice speaks.
 //
 // The caller pays with their own keys, as in the editor: workshop,
 // organisation, own, site; never a game's sponsor. None that speaks live:
@@ -29380,17 +31987,19 @@ func (c *ClientWithResponses) PostApiVoicesSampleWithBodyWithResponse(ctx contex
 	return ParsePostApiVoicesSampleResponse(rsp)
 }
 
-// PostApiVoicesSampleWithResponse Has the voice a game of the genre speaks in say a
+// PostApiVoicesSampleWithResponse Has the voice made for a game's voice style say a
 //
 // neutral sample line, the same for every game, in the caller's language,
 // and answers it as audio. It reads the form as it is, so a game not yet
 // saved is heard too.
 //
-// A genre that makes voices of its own (makesVoices in /api/genres) speaks
-// in the voice made for the voice style on the paying key: the first sample
-// makes the voice when there is none and keeps the sample, and later ones
-// play it without asking the provider (stored: true). Otherwise, and with an
-// empty voice style, a built-in voice speaks, as the style steers it.
+// Only a voice set to custom, in a genre that offers it, is heard (a choice
+// in voiceSlots of /api/genres): with a built-in choice the session casts its
+// own voice, so a sample would mislead, and anything else is refused with
+// 400 voice_not_custom. The voice made for the voice style on the paying key
+// speaks: the first sample makes the voice when there is none and keeps the
+// sample, and later ones play it without asking the provider (stored: true).
+// With an empty voice style a built-in voice speaks.
 //
 // The caller pays with their own keys, as in the editor: workshop,
 // organisation, own, site; never a game's sponsor. None that speaks live:
@@ -31295,6 +33904,39 @@ func ParsePostApiGamesReviewResponse(rsp *http.Response) (*PostApiGamesReviewRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ReviewGameResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiGamesThemeResponse parses an HTTP response from a PostApiGamesThemeWithResponse call
+func ParsePostApiGamesThemeResponse(rsp *http.Response) (*PostApiGamesThemeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiGamesThemeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PickThemeResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -33495,6 +36137,39 @@ func ParseDeleteApiSessionsIdResponse(rsp *http.Response) (*DeleteApiSessionsIdR
 	return response, nil
 }
 
+// ParseGetApiSiteResponse parses an HTTP response from a GetApiSiteWithResponse call
+func ParseGetApiSiteResponse(rsp *http.Response) (*GetApiSiteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiSiteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SiteResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiStatusResponse parses an HTTP response from a GetApiStatusWithResponse call
 func ParseGetApiStatusResponse(rsp *http.Response) (*GetApiStatusResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -33561,6 +36236,171 @@ func ParseGetApiSystemConstraintsResponse(rsp *http.Response) (*GetApiSystemCons
 	return response, nil
 }
 
+// ParseGetApiSystemEngineModelsResponse parses an HTTP response from a GetApiSystemEngineModelsWithResponse call
+func ParseGetApiSystemEngineModelsResponse(rsp *http.Response) (*GetApiSystemEngineModelsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiSystemEngineModelsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EngineModelsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiSystemEngineModelsAssignmentResponse parses an HTTP response from a PutApiSystemEngineModelsAssignmentWithResponse call
+func ParsePutApiSystemEngineModelsAssignmentResponse(rsp *http.Response) (*PutApiSystemEngineModelsAssignmentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiSystemEngineModelsAssignmentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EngineModelsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiSystemEngineModelsEntryResponse parses an HTTP response from a PutApiSystemEngineModelsEntryWithResponse call
+func ParsePutApiSystemEngineModelsEntryResponse(rsp *http.Response) (*PutApiSystemEngineModelsEntryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiSystemEngineModelsEntryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EngineModelsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiSystemEngineModelsProbeResponse parses an HTTP response from a PostApiSystemEngineModelsProbeWithResponse call
+func ParsePostApiSystemEngineModelsProbeResponse(rsp *http.Response) (*PostApiSystemEngineModelsProbeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiSystemEngineModelsProbeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ProbeEngineModelResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiSystemEngineModelsResetResponse parses an HTTP response from a PostApiSystemEngineModelsResetWithResponse call
+func ParsePostApiSystemEngineModelsResetResponse(rsp *http.Response) (*PostApiSystemEngineModelsResetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiSystemEngineModelsResetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EngineModelsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiSystemSettingsResponse parses an HTTP response from a GetApiSystemSettingsWithResponse call
 func ParseGetApiSystemSettingsResponse(rsp *http.Response) (*GetApiSystemSettingsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -33610,6 +36450,39 @@ func ParsePatchApiSystemSettingsResponse(rsp *http.Response) (*PatchApiSystemSet
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SystemSettings
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchApiSystemSettingsBrandingResponse parses an HTTP response from a PatchApiSystemSettingsBrandingWithResponse call
+func ParsePatchApiSystemSettingsBrandingResponse(rsp *http.Response) (*PatchApiSystemSettingsBrandingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchApiSystemSettingsBrandingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SiteResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -33775,6 +36648,39 @@ func ParsePostApiUpdatesRequestResponse(rsp *http.Response) (*PostApiUpdatesRequ
 			return nil, err
 		}
 		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiUsageResponse parses an HTTP response from a GetApiUsageWithResponse call
+func ParseGetApiUsageResponse(rsp *http.Response) (*GetApiUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UsageResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error

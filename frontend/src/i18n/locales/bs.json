@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "511c1a97217e633a",
   "auth": {
     "ageGroup": {
       "description": "Ovo nam pomaže da primijenimo odgovarajuće smjernice zaštite i sadržaja na tvoj račun.",
       "label": "Dobna i zaštitna grupa",
       "u13": "13–17 godina, bez saglasnosti roditelja",
-      "u13Description": "Možeš koristiti ChatGameLab. Na tvoj račun će se primijeniti jače postavke zaštite.",
+      "u13Description": "Možeš koristiti {{siteName}}. Za tvoj račun primjenjivat će se strožije postavke zaštite.",
       "u13p": "13–17 godina, uz saglasnost roditelja",
-      "u13pDescription": "Možeš koristiti ChatGameLab ako tvoji roditelji daju saglasnost.",
+      "u13pDescription": "Možeš koristiti {{siteName}} ako se tvoji roditelji slažu.",
       "u18": "18 godina ili više",
-      "u18Description": "Možeš koristiti ChatGameLab.",
+      "u18Description": "Možeš koristiti {{siteName}}.",
       "under13": "Ispod 13 godina",
-      "under13Blocker": "Još uvijek ne možeš napraviti vlastiti račun. Ako imaš manje od 13 godina, ChatGameLab možeš koristiti samo preko omladinske organizacije.",
-      "under13Description": "Još uvijek ne možeš napraviti vlastiti račun. Ako imaš manje od 13 godina, ChatGameLab možeš koristiti samo preko omladinske organizacije."
+      "under13Blocker": "Još ne možeš kreirati vlastiti račun. Ako imaš manje od 13 godina, {{siteName}} možeš koristiti samo preko omladinske organizacije.",
+      "under13Description": "Još ne možeš kreirati vlastiti račun. Ako imaš manje od 13 godina, {{siteName}} možeš koristiti samo preko omladinske organizacije."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Molimo sačekajte dok vas preusmjeravamo na prijavnu stranicu.",
         "title": "Preusmjeravanje na Auth0..."
       },
-      "role": {
-        "admin": "Prijava kao administrator",
-        "guest": "Prijava kao gost",
-        "student": "Prijava kao učenik",
-        "teacher": "Prijava kao nastavnik"
-      },
       "unavailable": {
         "message": "Ova instanca ne omogućava prijavljivanje. Gosti u radionici umjesto toga mogu unijeti svoj kod.",
         "title": "Prijava nije dostupna"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "Ovako se prikazuješ u ChatGameLabu (najviše 24 znaka).",
+      "accountNameDescription": "Ovako se prikazuješ na {{siteName}} (najviše 24 znaka).",
       "accountNameLabel": "Ime za prikaz",
       "cityLabel": "Grad",
       "confirmAdult": "Imam najmanje 18 godina.",
@@ -60,9 +53,10 @@
         "emailDescription": "Potvrdu s tekstom izjave šaljemo na ovu adresu.",
         "introExisting": "Vaša organizacija „{{name}}“ sada ima izjavu o saglasnosti koja je potvrđena na internetu. Ona zamjenjuje korisnički sporazum koji ste ranije potpisali. Pročitajte je i dajte saglasnost u ime svoje ustanove.",
         "introNewVersion": "Izjava je ažurirana (verzija {{version}}). Pročitajte novu verziju i dajte saglasnost u ime svoje organizacije „{{name}}“.",
-        "introWithdrawn": "Saglasnost vaše organizacije „{{name}}“ s izjavom je povučena, zbog čega je organizacija suspendovana. Pročitajte izjavu i dajte saglasnost u ime svoje ustanove kako biste ponovo koristili ChatGameLab.",
+        "introWithdrawn": "Saglasnost vaše organizacije „{{name}}“ s izjavom je povučena, pa je organizacija suspendovana. Pročitajte izjavu i saglasite se u ime svoje ustanove kako biste ponovo koristili {{siteName}}.",
+        "later": "Kasnije",
         "logout": "Odjavi se",
-        "oneHeadIsEnough": "Dovoljno je da saglasnost da jedna osoba iz rukovodstva organizacije. Do tada je vaša organizacija suspendovana: njeni članovi ne mogu koristiti ChatGameLab.",
+        "oneHeadIsEnough": "Dovoljno je da se saglasi jedna osoba iz rukovodstva organizacije. Do tada je vaša organizacija suspendovana: njeni članovi ne mogu koristiti {{siteName}}.",
         "submit": "Daj saglasnost",
         "title": "Potvrdi izjavu"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Najviše {{max}} znakova. Skraćujte tekst ili odaberite prijedlog."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Napusti radionicu",
-        "message": "Jeste li sigurni da želite napustiti ovu radionicu? Trebat će vam novi link za ponovni pristup.",
-        "title": "Napustiti radionicu?"
-      },
-      "leaveWorkshop": "Napusti radionicu",
-      "organization": "Organizacija",
-      "role": "Učesnik radionice",
-      "workshop": "Radionica"
-    },
     "profile": {
-      "ageGroup": "Dobna grupa",
-      "ageGroupDescription": "Određuje koja pravila sadržaja se primjenjuju na vaše igre. Ovo možete promijeniti u bilo kojem trenutku.",
       "ageGroupSection": "Dobna i zaštitna grupa",
-      "ageGroupU13": "13-17 godina",
-      "ageGroupU18": "18+",
       "gamesCreated": "Kreirane igre",
       "gamesPlayed": "Odigrane igre",
       "guestCode": {
@@ -153,20 +132,13 @@
       "noOrganization": "Nema organizacije",
       "noRole": "Uloga nije dodijeljena",
       "organization": "Organizacija",
-      "organizationSection": "Organizacija \u0002 Uloga",
-      "participantCode": {
-        "error": "Vaš pristupni kod nije moguće učitati.",
-        "hint": "Fotografišite ovaj kod ili ga zapišite i nemojte ga dijeliti. Omogućava vam da se u bilo kojem trenutku, na bilo kojem uređaju, ponovo prijavite na svoj račun: unesite riječi pod „Unesite kod“ na početnoj stranici ili skenirajte QR kod.",
-        "longTokenHint": "Fotografišite QR kod ili sačuvajte link i nemojte ga dijeliti. Omogućava vam da se u bilo kojem trenutku ponovo prijavite na svoj račun. Voditelj radionice može vam dati kratki kod od četiri riječi tako što će poništiti vaš pristup.",
-        "title": "Vaš pristupni kod"
-      },
+      "organizationSection": "Organizacija \u0026 Uloga",
       "role": "Uloga",
       "roles": {
         "admin": "Administrator",
         "guest": "Gost",
         "head": "Voditelj organizacije",
         "individual": "Pojedinac",
-        "participant": "Učesnik",
         "staff": "Voditelj radionice"
       },
       "statisticsSection": "Statistika",
@@ -175,12 +147,6 @@
       "workshopSection": "Radionica i organizacija"
     },
     "register": {
-      "ageGroupLabel": "Dobna grupa",
-      "ageGroupRequired": "Molimo odaberite svoju dobnu grupu",
-      "ageGroupU13": "13-17 godina",
-      "ageGroupU18": "18 ili više",
-      "ageGroupUnder13": "Ispod 13",
-      "ageGroupUnder13Error": "Morate imati najmanje 13 godina da biste koristili ChatGameLab.",
       "cancelButton": "Otkaži",
       "emailDescription": "Opcionalno. Koristit ćemo ga za važne obavijesti.",
       "emailLabel": "Email adresa",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Već imate račun?",
       "backButton": "Nazad",
-      "chooseType": "Kako želite koristiti ChatGameLab?",
+      "chooseType": "Kako želite koristiti {{siteName}}?",
       "continueButton": "Nastavi na registraciju",
       "description": "Auth0 koristimo kao našeg pružaoca autentifikacije za upravljanje korisničkim računima. Bit ćete preusmjereni na Auth0 da kreirate svoj račun, a zatim vraćeni ovdje da dovršite profil.",
-      "educatorDescription": "Koristite ChatGameLab na radionicama, u učionicama ili svojoj organizaciji",
-      "educatorModal": {
-        "closeButton": "Zatvori",
-        "copied": "Kopirano!",
-        "copyEmail": "Kopiraj e-poštu",
-        "eduInfo": "Saznajte više o korištenju ChatGameLab-a u edukativne svrhe:",
-        "intro": "Ako želite koristiti ChatGameLab u svojoj organizaciji (škola, univerzitet, ustanova), slijedite ove korake:",
-        "registerButton": "Kreiraj lični račun",
-        "step1": "1. Kreiraj lični račun",
-        "step1Description": "Prvo kreirajte svoj lični račun. To će biti vaš pristup platformi.",
-        "step2": "2. Pošaljite nam e-poštu",
-        "step2Description": "Napišite e-poštu na",
-        "step2Item1": "Vaša registrovana e-mail adresa",
-        "step2Item2": "Naziv vaše organizacije (škola, ustanova itd.)",
-        "step2WithInfo": "sa:",
-        "step3": "3. Mi ćemo postaviti vašu organizaciju",
-        "step3Description": "Kreirat ćemo vašu organizaciju i imenovati vas za voditelja. Potom možete pozivati kolege i organizovati radionice.",
-        "title": "Pristup za edukatore i profesionalce"
-      },
-      "educatorTitle": "Edukator / Profesionalac",
+      "educatorDescription": "Koristite {{siteName}} na radionicama, nastavi ili u svojoj organizaciji",
       "individualDescription": "Kreirajte i igrajte tekstualne avanture pokretane vještačkom inteligencijom",
       "individualTitle": "Lični račun",
       "loginLink": "Prijavi se",
       "organizationExistingAccount": "Organizacije se registruju novom prijavom. Već imate nalog?",
-      "organizationIntro": "Za omlinske centre, škole i druge ustanove koje žele koristiti ChatGameLab u radionicama.",
+      "organizationIntro": "Za omladinske centre, škole i druge ustanove koje žele koristiti {{siteName}} na radionicama.",
       "organizationStep1": "Kreirate svoju prijavu putem Auth0-a (e-pošta i lozinka).",
       "organizationStep2": "Unosite podatke o sebi i svojoj ustanovi, postavljate pravilo zaštite maloljetnika i prihvatate izjavu.",
       "organizationStep3": "Nakon slanja obrasca organizacija se odmah aktivira i možete kreirati radionice.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Nalog",
-      "ageGroupDescription": "Određuje koja pravila sadržaja se primjenjuju na vaše igre.",
-      "ageGroupLabel": "Dobna grupa",
-      "ageGroupU13": "13-17 godina",
-      "ageGroupU18": "18 ili više",
-      "emailChangeNote": "Za promjenu email adrese kontaktirajte administratora stranice.",
       "emailDescription": "Opcionalno. Organizacije vas putem nje pozivaju; nijedan drugi nalog je ne smije koristiti.",
       "emailLabel": "E-mail",
       "emailPlaceholder": "vi@primjer.org",
@@ -288,9 +230,7 @@
           "title": "Obriši pozivnicu"
         },
         "role": "Uloga",
-        "searchPlaceholder": "Pretražite po emailu, ulozi, statusu ili organizaciji...",
         "sort": {
-          "label": "Sortiraj po",
           "modifiedAt-asc": "Izmijenjeno (najstarije)",
           "modifiedAt-desc": "Izmijenjeno (najnovije)",
           "organization-asc": "Organizacija (A-Ž)",
@@ -347,7 +287,6 @@
         "postalCode": "Poštanski broj",
         "removeMember": "Ukloni člana",
         "removeMemberConfirm": "Jeste li sigurni da želite ukloniti {{name}} iz ove organizacije?",
-        "searchPlaceholder": "Pretraži organizacije...",
         "sendInvite": "Pošalji pozivnicu",
         "status": "Status i saglasnost",
         "statusActive": "Aktivna",
@@ -364,16 +303,6 @@
         "title": "Upravljaj organizacijama"
       },
       "registrations": {
-        "bell": {
-          "empty": "Nijedna organizacija se nije registrovala u posljednje dvije sedmice.",
-          "intro_one": "Ova organizacija se registrovala u posljednje dvije sedmice i već je aktivirana.",
-          "intro_other": "Ovih {{count}} organizacija registrovalo se u posljednje dvije sedmice i već su aktivirane.",
-          "label": "Nove organizacije",
-          "later": "Kasnije",
-          "open": "Idi na pregled",
-          "suspendHint": "Adrese e-pošte trenutno nisu potvrđene. Brzo pregledajte nove organizacije i suspendujte ih u pregledu ako nešto nije u redu.",
-          "title": "Nove organizacije"
-        },
         "date": "Registrovana",
         "description": "Organizacije koje su se same registrovale u posljednje dvije sedmice. Odmah su aktivne, bez potvrde adrese e-pošte; pregledajte ih i suspendujte neku ako nešto nije u redu.",
         "empty": "Nijedna organizacija se nije sama registrovala u posljednje dvije sedmice.",
@@ -396,8 +325,6 @@
           "all": "Svi korisnici",
           "noGuests": "Bez gostiju"
         },
-        "hideGuests": "Sakrij goste ({{count}})",
-        "hideGuestsShort": "Gosti ({{count}})",
         "joined": "Pridružio se",
         "loadError": "Neuspješno učitavanje korisnika",
         "makeAdmin": "Postavi za admina",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Ukloni administratorsku ulogu",
         "removeAdminWarning": "Ovaj korisnik će izgubiti sva administrativna prava.",
         "role": "Uloga",
-        "searchPlaceholder": "Pretražite po imenu, emailu, ulozi ili organizaciji...",
-        "showing": "Prikazano {{count}} od {{total}} korisnika",
         "signUpInProgress": "Registracija je u toku",
         "signingUp": "Registruje se",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "Email (Ž-A)",
           "joined-asc": "Pridružio se (najranije)",
           "joined-desc": "Pridružio se (najkasnije)",
-          "label": "Sortiraj po",
           "name-asc": "Ime (A-Ž)",
           "name-desc": "Ime (Ž-A)",
           "organization-asc": "Organizacija (A-Ž)",
@@ -458,7 +382,6 @@
       "high": "Visoka",
       "label": "AI nivo kvaliteta",
       "low": "Štedljiva",
-      "max": "Maks (Premium + Audio)",
       "medium": "Uravnotežena",
       "newSessionsOnly": "Ovaj nivo se primjenjuje samo na nove sesije. Postojeće sesije zadržavaju nivo s kojim su započele.",
       "serverDefault": "Podrazumijevano na serveru"
@@ -470,7 +393,6 @@
         "message": "Ovo će kreirati kopiju \"{{name}}\" u tvojim igrama.",
         "title": "Kopiraj igru"
       },
-      "copyGame": "Kopiraj igru",
       "empty": {
         "conditions": {
           "favorites": "jedan od vaših favorita",
@@ -578,11 +500,9 @@
         "revokeGameShare": "Poništi link za dijeljenje",
         "revokePrivateShare": "Poništi link za dijeljenje",
         "sponsorships": "Sponzorstva igara",
-        "toggle": "Dijeljenja \u0002 Sponzorstva",
+        "toggle": "Dijeljenja \u0026 Sponzorstva",
         "unknownGame": "Nepoznata igra",
         "unknownOrg": "Nepoznata organizacija",
-        "unknownUser": "Nepoznat korisnik",
-        "unknownWorkshop": "Nepoznata radionica",
         "unlimited": "Neograničeno korištenja"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "npr. apfel otter turm",
       "submit": "Nastavi",
       "title": "Unesite kod",
-      "unknown": "Ovako trenutno ne možete ući. Prvo provjerite pravopis – riječ po riječ. Crtice i razmaci nisu važni. Ako je kôd ispravan, možda više ne važi: kôdovi se mogu zamijeniti, a pristup prestaje nakon radionice. Zatim zatražite novi kôd od voditelja radionice.",
+      "unknown": "Ovako trenutno ne možete ući. Prvo provjerite pravopis – riječ po riječ. Crtice i razmaci nisu važni. Ako je kôd ispravan, možda više ne važi: kôdovi se mogu zamijeniti, ili je voditelj radionice možda završio radionicu (to se može dogoditi bilo kada nakon radionice). Zatim zatražite novi kôd od voditelja radionice.",
       "wrongLength": "Kod se sastoji od tri ili četiri riječi."
     },
     "error": "Greška",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institut za istraživanje i inovaciju u obrazovanju",
       "programmedBy": "Programirao"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "Uskoro ćete ovdje ponovo moći igrati.",
-        "title": "Prikaz igre se ponovo izrađuje"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Obriši",
-        "edit": "Uredi",
-        "export": "Izvezi",
-        "play": "Igraj",
-        "view": "Pogledaj"
-      },
       "badges": {
         "myGame": "Moja igra",
         "public": "Javna",
@@ -686,7 +591,6 @@
         "namePlaceholder": "npr. Svemirska avantura",
         "publicDescription": "Javne igre su vidljive i igrive svim korisnicima na ovoj platformi.",
         "publicLabel": "Učini ovu igru javnom",
-        "publicOwnerOnly": "Samo tvorac igre može učiniti igru javnom.",
         "submit": "Kreiraj igru",
         "title": "Kreiraj novu igru"
       },
@@ -711,11 +615,12 @@
         "imageStyleHint": "Na primjer: crtani, realističan, pixel art, akvarel...",
         "name": "Naziv igre",
         "scenario": "O čemu je igra?",
-        "scenarioHint": "Ukratko opišite: Kako igra funkcioniše? Kakav je svijet igre? Jezik \u00026 ton (npr. španski za učenike šestog razreda)?\nKoju ulogu ima igrač? Napišite \"Igrač ...\".\nAko želite da AI preuzme ulogu određene osobe, napišite \"Ti si ...\".\nKoji je cilj? Kako igrač zna da je pobijedio?",
+        "scenarioHint": "Ukratko opišite: Kako igra funkcioniše? Kakav je svijet igre? Jezik \u0026 ton (npr. španski za učenike šestog razreda)?\nKoju ulogu ima igrač? Napišite \"Igrač ...\".\nAko želite da AI preuzme ulogu određene osobe, napišite \"Ti si ...\".\nKoji je cilj? Kako igrač zna da je pobijedio?",
         "scenarioPlaceholder": "Ti si istraživač u tajanstvenoj šumi. Tvoj cilj je pronaći skriveno blago...",
         "statusFields": "Vrijednosti igre",
         "statusFieldsHint": "Šta bi igra trebala pratiti? Na primjer zdravlje, bodove ili municiju. Igra pamti te vrijednosti i ažurira ih tokom igranja.",
         "theme": "Tema",
+        "themeAuto": "Automatski (u skladu s igrom)",
         "themeDefault": "Zadani izgled",
         "themeHint": "Izgled u kojem se igra igra.",
         "voiceStyle": "Stil glasa",
@@ -764,7 +669,7 @@
           "keep": "Zadrži",
           "keepFile": "Zadrži datoteku i kasnije možeš ponovo uvesti igru, ovdje ili na drugom ChatGameLab serveru.",
           "label": "Izbriši igru",
-          "whatGoes": "\"{{name}}\" će biti trajno uklonjena: njena kartica, priča, slike i linkovi za dijeljenje. Igrači je više neće moći pokrenuti. Ovo se ne može poništiti."
+          "whatGoes": "\"{{name}}\" će biti trajno uklonjena: njen naslov, priča, slike i linkovi za dijeljenje. Igrači je više neće moći pokrenuti. Ovo se ne može poništiti."
         },
         "done": "završeno",
         "doneButton": "Završi",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Kopiraj isječak",
           "incomplete": "Odaberite šta će platiti kako biste dobili isječak koda.",
+          "mode": "Način igranja igre",
+          "modeChoose": "Igrač bira",
+          "modeHint": "Ova igra se može igrati uživo ili naizmjenično. Odaberite jednu opciju unaprijed kako biste preskočili pitanje; ako ključ podržava samo jednu opciju, ona će se koristiti.",
           "noKeys": "Nemaš nijedan ispravan AI ključ za plaćanje. Dodaj jedan ili pitaj svoju organizaciju za njega.",
           "noOrganisation": "Ugrađivanje je namijenjeno igrama organizacije: igrama napisanim na njenim radionicama ili od strane njenog rukovodstva i osoblja. Ova igra ne pripada nijednoj organizaciji.",
           "noPages": "Prvo registrujte web-stranicu svoje organizacije: stranicu na kojoj će se vaše igre pokretati. Administrator je odobrava, nakon čega se igra tamo može pokrenuti.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "Tvoj server dodaje ID posjetioca i ID ovog prikaza stranice; povratni poziv tvoje stranice dobija oba.",
           "styleLink": "Uredi izgled vlastitim CSS-om →",
           "toggle": "Ugradi na web-stranicu",
-          "toggleHint": "Prikazuje ovu igru na verifikovanoj stranici tvoje organizacije, bez ičega iz ChatGameLaba oko nje. Posjetioci igraju kao gosti; odabrani ključ plaća.",
+          "toggleHint": "Prikazuje ovu igru na verifikovanoj stranici vaše organizacije, bez ikakvih elemenata {{siteName}} oko nje. Posjetioci igraju kao gosti; odabrani ključ plaća.",
           "waitingForApproval": "Stranica organizacije čeka odobrenje administratora. Do tada se igra tamo ne može pokrenuti."
         },
         "fillIn": "Popuni odjeljke dok svi ne postanu zeleni.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Ono što igrači vide u galeriji: naslov i kratak opis.",
-            "label": "Kartica"
+            "label": "Naslov i opis"
           },
           "look": {
             "intro": "Kako izgledaju slike igre i njena stranica.",
@@ -834,6 +742,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Ko su dva lika i gdje počinje njihov razgovor.",
+              "label": "Likovi"
+            },
+            "encounter": {
+              "intro": "Ko je lik i kako pozdravlja igrača.",
+              "label": "Lik"
+            },
             "intro": "Šta se dešava u igri i kako počinje.",
             "label": "Priča"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Kako priča zvuči kada se čita naglas."
           },
           "builtInVoice": "Ugrađeni glas",
+          "choices": {
+            "any": "Bilo koji",
+            "custom": "Prilagođeni",
+            "female": "Ženski",
+            "male": "Muški"
+          },
+          "choicesHint": "Muški, ženski ili bilo koji: ugrađeni glas koji odgovara priči.",
+          "customHint": "Prilagođeni: vlastiti glas napravljen na osnovu opisa.",
           "duo": {
             "voiceStyle": "Glasovi likova",
             "voiceStyleHint": "Svaki lik dobija vlastiti glas."
@@ -895,10 +819,16 @@
             "greeting": "Zdravo! Uđi, sjedni i reci mi šta te dovodi ovamo.",
             "narration": "Priča počinje jednog tihog jutra, dok uska staza vodi u nepoznato."
           },
+          "slots": {
+            "a": "Prvi lik",
+            "b": "Drugi lik",
+            "character": "Lik",
+            "narrator": "Pripovjedač"
+          },
           "status": {
             "builtIn": "Još nema opisa: igra govori ugrađenim glasom dok ne opišeš glas.",
-            "ownVoice": "Vlastiti glas za ovaj opis, napravljen na tvom AI ključu.",
-            "steered": "Ugrađeni glas čita priču onako kako opis nalaže."
+            "cast": "Kada igra počne, bira ugrađeni glas odabrane vrste koji najbolje odgovara priči. Opis usmjerava način na koji govori.",
+            "ownVoice": "Vlastiti glas za ovaj opis, napravljen na tvom AI ključu."
           },
           "stop": "Zaustavi uzorak"
         },
@@ -939,10 +869,6 @@
         "titleView": "Igra",
         "untitled": "Igra bez naslova"
       },
-      "empty": {
-        "description": "Kreirajte svoju prvu igru i započnite interaktivne AI avanture.",
-        "title": "Još nema igara"
-      },
       "errors": {
         "loadFailed": "Neuspješno učitavanje igara. Pokušajte ponovo.",
         "nameRequired": "Naziv igre je obavezan",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Kreirano",
         "creator": "Autor",
-        "me": "Ja",
         "modified": "Izmijenjeno",
         "name": "Naziv",
         "playCount": "Broj igranja",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Avantura",
-        "npc-duo": "Diskusija",
-        "npc-live": "Lik"
+        "discussion": "Debata",
+        "npc": "Lik"
       },
       "importExport": {
         "coverFailed": "Igra je uvezena, ali naslovna slika nije mogla biti provjerena. Novu možeš nacrtati u uređivaču.",
@@ -982,7 +907,6 @@
         "importButton": "Uvezi igru"
       },
       "newGame": "Nova igra",
-      "playNow": "Igraj odmah",
       "privacyHint": "Naziv i opis igre mogu postati javno vidljivi. Nemojte koristiti prava imena.",
       "privacyHintShort": "Može postati javno vidljivo – nemojte koristiti prava imena.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Aktivno",
         "privateShareLink": "Privatni link za dijeljenje",
         "privateShareLinkDescription": "Privatne linkove za dijeljenje možete podijeliti s drugima. Svako ko ima link može igrati igru anonimno bez računa. Mora se odabrati API ključ koji pokriva troškove.",
-        "publicGameWorkshopHint": "Ovo je javna igra i nije dio vaše radionice. Opcije dijeljenja nisu dostupne za javne igre u načinu radionice.",
         "publicSponsoring": "Javno sponzorstvo",
         "publicSponsoringDescription": "Svi korisnici na platformi mogu igrati ovu igru besplatno – dodijeljeni API ključ pokriva trošak.",
         "sectionTitle": "Opcije dijeljenja",
-        "sectionTitleShareOnly": "Opcije dijeljenja",
-        "workshopShareRequiresPublic": "Ova igra mora biti javna prije nego što se može dijeliti u radionici."
+        "sectionTitleShareOnly": "Opcije dijeljenja"
       },
       "sort": {
         "createdAt-asc": "Kreirano (najstarije)",
@@ -1091,7 +1013,7 @@
         "basicInfo": "Opće informacije o igri. Samo za vas i ne utiče na igru.",
         "importExport": "Uvoz/Izvoz",
         "quickStart": "Brzi početak",
-        "story": "Priča \u0002 AI",
+        "story": "Priča \u0026 AI",
         "storyInfo": "Sve ovdje se šalje AI-u da oblikuje vaš svijet i priču.",
         "style": "Dizajn",
         "styleInfo": "Opcione postavke izgleda igre tokom igranja."
@@ -1145,7 +1067,6 @@
           "zombie": "Zombi"
         }
       },
-      "title": "Moje kreirane igre",
       "viewModal": {
         "readOnlyNotice": "Ovu igru je kreirao drugi korisnik. Možete pregledati detalje, ali ne i uređivati. Koristite \"Kopiraj\" da napravite vlastitu verziju.",
         "title": "Detalji igre"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API ključevi",
       "closeNavigation": "Zatvori navigacioni meni",
       "contact": "Kontakt",
+      "contactHint": "Kontaktirajte tim {{siteName}}",
       "goToDashboard": "Idi na kontrolnu tablu",
       "leaveWorkshopMode": "Napusti režim radionice",
       "leaveWorkshopModeTooltip": "Napusti režim radionice i vrati se na normalan prikaz",
@@ -1172,25 +1094,6 @@
     "help": "Pomoć",
     "home": {
       "codeCta": "Unesite kod",
-      "features": {
-        "create": {
-          "description": "Dizajnirajte interaktivne tekstualne avanture pokretane AI-em",
-          "title": "Kreiraj avanture"
-        },
-        "learn": {
-          "description": "Savršeno za edukativne radionice i školske aktivnosti",
-          "title": "Uči \u0002 predaj"
-        },
-        "play": {
-          "description": "Pridružite se prijateljima u zajedničkom pripovijedanju",
-          "title": "Igrajte zajedno"
-        },
-        "title": "Zašto izabrati ChatGameLab?",
-        "understand": {
-          "description": "Istražite kako AI modeli stvaraju priče i naučite kako funkcionišu",
-          "title": "Razumijte AI"
-        }
-      },
       "loginCta": "Prijavite se i istražite",
       "splashDescription": "Obrazovna platforma za kreiranje i igranje AI tekstualnih avantura. Savršena za nastavnike, učenike i kreativne pripovjedače."
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "Prijavljivanje u toku..."
       },
-      "participant": {
-        "loggingIn": "Prijavljujemo vas..."
-      },
       "success": {
         "message": "Uspješno ste se pridružili radionici. Preusmjeravanje...",
         "title": "Dobrodošli!"
-      },
-      "switchWorkshop": {
-        "message": "Vaše igre i napredak u trenutnoj radionici ostaju sačuvani, ali nećete im moći pristupiti dok se ponovo ne pridružite.",
-        "stayButton": "Ostani u trenutnoj radionici",
-        "switchButton": "Promijeni radionicu",
-        "title": "Promijeniti radionicu?",
-        "warning": "Trenutno ste u radionici \"{{currentWorkshop}}\". Pridruživanje \"{{newWorkshop}}\" uklonit će vas iz trenutne radionice."
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "Odjava",
     "me": "Ja",
     "myGames": {
-      "continue": "Igraj",
       "copyConfirm": {
         "confirm": "Kopiraj igru",
         "message": "Ovo će kreirati kopiju \"{{name}}\" u tvojim igrama.",
         "title": "Kopiraj igru"
       },
-      "copyGame": "Kopiraj igru",
       "empty": {
         "description": "Kreirajte svoju prvu igru i započnite interaktivne AI avanture.",
         "title": "Još nema igara"
       },
-      "favorite": "Dodaj u favorite",
       "filters": {
         "all": "Sve",
         "favorites": "Favoriti"
       },
-      "play": "Igraj",
-      "restart": "Ponovo pokreni",
       "restartConfirm": {
         "confirm": "Ponovo pokreni",
         "message": "Jeste li sigurni da želite ponovo pokrenuti igru „{{game}}“? Vaš trenutni napredak bit će izgubljen.",
         "title": "Ponovo pokreni igru"
       },
-      "title": "Moje igre",
-      "unfavorite": "Ukloni iz favorita"
+      "title": "Moje igre"
     },
     "myOrganization": {
       "actions": "Akcije",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "Sve platforme",
         "allowPublicSponsoring": "Dozvoli javno sponzorstvo",
         "allowPublicSponsoringDesc": "Ovaj ključ može sponzorisati igre za sve korisnike.",
-        "filterByPlatform": "Filtriraj po platformi",
         "freeUseKey": {
           "description": "Postavite ključ za besplatno korištenje kako bi svi članovi organizacije mogli igrati igre bez vlastitog API ključa.",
           "remove": "Ukloni",
@@ -1330,13 +1216,10 @@
         "platform": "Platforma",
         "publicSponsoring": "Javno sponzorstvo",
         "removeShare": "Ukloni iz organizacije",
-        "searchPlaceholder": "Pretraži po nazivu ili vlasniku...",
         "selectKey": "Odaberite API ključ",
         "selectKeyPlaceholder": "Odaberite ključ za dijeljenje...",
         "share": "Podijeli",
-        "shareKey": "Podijeli ključ",
         "shareKeyTitle": "Dodaj API ključ organizaciji",
-        "showDetails": "Prikaži detalje",
         "title": "API ključevi organizacije"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "Lični ključevi"
       },
       "declaration": {
+        "agree": "Pročitaj i saglasi se",
         "consented": "Vaša organizacija prihvatila je verziju {{version}} dana {{date}}.",
+        "goAgree": "Idi na organizaciju",
+        "newVersion": "Postoji nova verzija {{version}} izjave o saglasnosti. Vaša organizacija ostaje aktivna; pročitajte je i dajte saglasnost u njeno ime.",
         "title": "Izjava o saglasnosti",
         "withdraw": "Povuci saglasnost",
-        "withdrawConfirm": "Bez saglasnosti vaša organizacija bit će suspendovana: nijedan član neće moći koristiti ChatGameLab dok rukovodilac ponovo ne da saglasnost. Podaci ostaju sačuvani.",
+        "withdrawConfirm": "Bez saglasnosti vaša organizacija je suspendovana: nijedan član ne može koristiti {{siteName}} dok se neko iz rukovodstva ponovo ne saglasi. Podaci se čuvaju.",
         "withdrawFailed": "To nije uspjelo. Pokušajte ponovo.",
         "withdrawTitle": "Povući saglasnost?"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "Pozovi nastavnika",
       "inviteTeacherDescription": "Pošaljite pozivnicu nastavniku da se pridruži vašoj organizaciji.",
       "inviteTeacherTitle": "Pozovi nastavnika",
-      "inviteUser": "Pozovi korisnika",
-      "inviteUserDescription": "Pošaljite pozivnicu korisniku da se pridruži vašoj organizaciji bez posebne uloge.",
-      "inviteUserTitle": "Pozovi korisnika",
       "lastHeadError": "Vi ste posljednji voditelj ove organizacije. Kontaktirajte administratore sajta ako morate otići.",
       "leaveConfirm": "Jeste li sigurni da želite napustiti \"{{name}}\"?",
       "leaveError": "Napustanje organizacije nije uspjelo. Pokušajte ponovo.",
@@ -1433,7 +1316,6 @@
       "removeTitle": "Ukloni člana",
       "removeWarning": "Ovaj korisnik će izgubiti pristup organizaciji.",
       "role": "Uloga",
-      "searchPlaceholder": "Pretraži članove...",
       "showing": "{{count}} članova",
       "sort": {
         "label": "Sortiraj po",
@@ -1449,15 +1331,16 @@
         "approved": "Odobreno",
         "callbackShown": "Povratni poziv: {{url}}",
         "callbackUrl": "Adresa povratnog poziva",
-        "callbackUrlHint": "Ovdje ChatGameLab pita prije svakog pokretanja. Stranica mora odgovoriti u roku od nekoliko sekundi.",
+        "callbackUrlHint": "Ovdje {{siteName}} pita prije svakog pokretanja. Stranica mora odgovoriti u roku od nekoliko sekundi.",
         "copied": "Kopirano",
         "copy": "Kopiraj ID stranice",
         "edit": "Promijeni stranicu",
         "editReapproval": "Ova adresa je na drugoj web-stranici i ponovo čeka odobrenje administratora; do tada se igre tamo neće pokretati. Drugi port ili putanja na istoj web-stranici ostaju odobreni.",
         "editTitle": "Promijeni stranicu",
         "empty": "Još nema verifikovanih stranica.",
-        "intro": "Verifikovana stranica je stranica na web-stranici tvoje organizacije koja smije prikazivati ugrađene igre. Prije nego što se igra tamo pokrene, ChatGameLab pita povratni poziv stranice da li da je pokrene, koristeći ID stranice ispod te ID-jeve posjetioca i zahtjeva koje tvoja stranica prosljeđuje. Igru pokreće samo odgovor {\"ok\": true}.",
+        "intro": "Verifikovana stranica je stranica na web-stranici vaše organizacije koja smije prikazivati vaše ugrađene igre. Prije nego što se igra tamo pokrene, {{siteName}} pita povratni poziv stranice da li da je pokrene, zajedno s ID-jem stranice u nastavku i ID-jevima posjetioca i zahtjeva koje vaša stranica prosljeđuje. Igru pokreće samo odgovor {\"ok\": true}.",
         "pageId": "ID stranice",
+        "pageIdStays": "ID stranice ostaje isti kada promijenite adrese, pa kod vaše stranice ne treba mijenjati.",
         "pageUrl": "Adresa stranice",
         "pageUrlHint": "Stranica u koju su ugrađene tvoje igre. Samo njena web-stranica smije ih prikazivati.",
         "remove": "Ukloni stranicu",
@@ -1471,20 +1354,12 @@
         "active": "Aktivna",
         "activeDescription": "Aktivne radionice omogućavaju učesnicima da se pridruže i kreiraju igre.",
         "activeLabel": "Aktivna",
-        "addIndividual": "Dodaj člana organizacije",
         "addIndividualError": "Dodavanje člana u radionicu nije uspjelo.",
-        "addIndividualHint": "Dodavanje korisnika automatski će ih prebaciti u način radionice. Vidjet će prikaz radionice umjesto svoje uobičajene nadzorne ploče. Uradite ovo samo ako je namijenjeno.",
-        "addIndividualStaffNote": "Voditelji i nastavnici treba da se radionicama pridruže putem vlastite liste radionica – nisu navedeni ovdje.",
-        "addIndividualSuccess": "Član je dodat",
-        "addIndividualSuccessMessage": "{{name}} je dodat u radionicu.",
-        "addIndividualTitle": "Dodaj osobu u radionicu",
         "addToWorkshop": "Dodaj u radionicu",
         "aiQualityTierHint": "Nivo kvaliteta AI odgovora. Viši nivoi koštaju više, ali mogu imati bolji kvalitet. Prazno koristi podrazumijevani nivo servera.",
         "allowGameSharing": "Dopusti dijeljenje igara",
         "allowGameSharingHint": "Kada je omogućeno, učesnici mogu kreirati linkove za dijeljenje svojih igara koristeći API ključ radionice",
-        "anonymousParticipant": "Anonimni učesnik",
         "create": "Kreiraj radionicu",
-        "createFirst": "Kreiraj svoju prvu radionicu",
         "createInviteLink": "Kreiraj link za pozivanje",
         "createTitle": "Kreiraj radionicu",
         "deactivate": "Deaktiviraj",
@@ -1507,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "Poziv je kreiran. Korisnik će ga vidjeti u svojim pozivima na čekanju.",
         "inviteByEmailTitle": "Pozovi korisnika u radionicu",
         "inviteCreatedAt": "Kreirano",
-        "inviteDescription": "Generišite link pozivnice koji učesnici mogu koristiti da bi se pridružili ovoj radionici.",
         "inviteExpiresAt": "Ističe",
         "inviteLink": "Link za pozivnicu",
-        "inviteLinkDescription": "Podijelite ovaj link s učesnicima da bi se pridružili radionici.",
         "inviteLinkTitle": "Link za pozivanje učesnika – {{name}}",
         "inviteUsage": "Korištenje",
         "isPaused": "Pauziraj radionicu",
@@ -1526,14 +1399,11 @@
         "noDefaultModel": "Koristi podrazumijevani model platforme",
         "noGuestToken": "Ovaj član nema poveznicu za ponovnu prijavu. Samo gosti je imaju.",
         "noIndividuals": "Nema pojedinačnih korisnika u ovoj organizaciji.",
-        "noParticipantToken": "Ovaj učesnik nema link pozivnice. Samo anonimni učesnici (gosti) imaju višekratne linkove.",
         "noParticipants": "Još nema učesnika",
         "noResults": "Nijedna radionica ne odgovara vašoj pretrazi ili filteru.",
         "notAuthorized": "Nemate dozvolu za upravljanje radionicama. Samo voditelji i nastavnici mogu pristupiti ovoj stranici.",
         "participantGames": "{{count}} igara",
         "participantJoined": "Pridružio se {{date}}",
-        "participantLinkTitle": "Link za ponovnu prijavu",
-        "participantLinkTitleNamed": "Link za ponovnu prijavu za {{name}}",
         "participantName": "Ime učesnika",
         "participants": "Učesnici",
         "promptConstraintsFallbackOrg": "Pravilo zaštite maloljetnika organizacije koristi se kao zadano: {{constraint}}",
@@ -1557,7 +1427,6 @@
         "selectApiKey": "Odaberite API ključ",
         "settings": "Postavke",
         "shareGuestLink": "Prikaži poveznicu za ponovnu prijavu",
-        "shareParticipantLink": "Prikaži link za ponovnu prijavu",
         "showOtherParticipantsGames": "Prikaži igre drugih učesnika",
         "showOtherParticipantsGamesHint": "Voditelji i osoblje uvijek mogu vidjeti sve igre učesnika radi moderacije",
         "showPublicGames": "Prikaži javne igre učesnicima",
@@ -1591,7 +1460,6 @@
       "decline": "Odbij",
       "declineConfirm": "Jeste li sigurni da želite odbiti ovu pozivnicu?",
       "declineTitle": "Odbij pozivnicu",
-      "empty": "Nema novih obavijesti.",
       "inviteDescription": "Pozvani ste da se pridružite kao {{role}}.",
       "inviteToJoin": "Pozivnica u organizaciju",
       "nothingNew": "Nema novih obavijesti",
@@ -1610,8 +1478,8 @@
       "workshopInviteDescription": "Pozvani ste da se pridružite ovoj radionici."
     },
     "organisationSuspended": {
-      "byAdmin": "Operator je suspendovao pristup vaše organizacije ChatGameLabu. Vaši podaci ostaju sačuvani.",
-      "consentWanted": "Pristup vaše organizacije ChatGameLabu suspendovan je dok jedan od njenih rukovodilaca ne prihvati važeću izjavu o saglasnosti. Vaši podaci ostaju sačuvani.",
+      "byAdmin": "Operator je suspendovao pristup vaše organizacije usluzi {{siteName}}. Vaši podaci se čuvaju.",
+      "consentWanted": "Pristup vaše organizacije usluzi {{siteName}} suspendovan je dok se neko iz njenog rukovodstva ne saglasi s važećom izjavom o saglasnosti. Vaši podaci se čuvaju.",
       "contact": "Ako imate pitanja, obratite se",
       "logout": "Odjavi se",
       "title": "Organizacija suspendovana"
@@ -1643,12 +1511,16 @@
         "backToGames": "Nazad na igre",
         "cannotOpen": "Ova igra se ne može nastaviti",
         "cannotStart": "Ova igra ne može početi",
+        "chooseMode": "Kako želite igrati?",
+        "chooseModeHint": "Razgovarajte uživo s likom ili igrajte naizmjenično, kucanjem ili govorom.",
         "continue": "Nastavi",
         "inProgress": "Imate igru u toku",
         "inProgressHint": "Nastavite gdje ste stali ili počnite ponovo od početka.",
+        "live": "Razgovor uživo",
         "noPlaysLeft": "Ovom linku nisu preostala igranja, pa se igra ne može pokrenuti iznova.",
         "offline": "Nije moguće povezati se sa serverom igre.",
         "opening": "Otvaranje igre…",
+        "rounds": "Naizmjenično",
         "startAnew": "Počni iznova",
         "startAnewUsesPlay": "Početak iznova koristi jedno od igranja ovog linka.",
         "starting": "Pokretanje igre…",
@@ -1683,16 +1555,16 @@
       "about": {
         "details": "Njihovi tvorci opisuju svijet, likove i pravila vlastitim riječima. Dok igrate, AI uživo nastavlja pričati priču: reaguje na sve što upišete i izmišlja odgovarajuće slike — zato se nijedno igranje ne odvija na isti način. Kada sami napravite jednu igru, brzo ćete vidjeti koliko vaše upute oblikuju rezultat i gdje AI doseže svoje granice. Upravo je to svrha: ne slušati objašnjenje o AI-u, već ga isprobati.",
         "less": "Manje",
-        "link": "Više o ChatGameLabu",
+        "link": "Više o {{siteName}}",
         "more": "Saznajte više",
-        "oneLiner": "Ove tekstualne avanture napravljene su uz ChatGameLab: ručno izrađene, bez programiranja, a AI ih uživo pripovijeda."
+        "oneLiner": "Ove tekstualne avanture napravljene su uz {{siteName}}: koje su napravili njihovi autori, bez programiranja, a uživo ih pripovijeda vještačka inteligencija."
       },
       "copy": "Kopiraj",
       "copyLogin": "Prijavite se da biste kopirali",
       "cta": {
         "button": "Počni besplatno",
         "text": "Izrada vlastite tekstualne avanture je besplatna i traje samo nekoliko minuta.",
-        "title": "Napravite vlastitu ChatGameLab igru"
+        "title": "Napravite vlastitu igru uz {{siteName}}"
       },
       "download": "Preuzmi",
       "gamesTitle": "Igre iz ove radionice",
@@ -1719,18 +1591,54 @@
     "search": "Pretraga",
     "searchPlaceholder": "Pretraži članove...",
     "serverSettings": {
+      "branding": {
+        "changed": "Izmijenjeno",
+        "description": "Kako se ova stranica predstavlja: njen naziv u kartici preglednika i tekstovima, ko njome upravlja i koje linkove prikazuje. Ostavite link prazan da biste ga sakrili.",
+        "errors": {
+          "nameRequired": "Stranica mora imati naziv.",
+          "notEmail": "Ovo nije adresa e-pošte.",
+          "notUrl": "Ovo nije web-adresa. Počinje s https:// ili http://."
+        },
+        "fields": {
+          "aiInsightsUrl": "O uvidima vještačke inteligencije",
+          "apiKeyFaqUrl": "Pitanja o ključevima za vještačku inteligenciju",
+          "contactUrl": "Kontakt",
+          "creditName": "Programirao/la",
+          "creditUrl": "Njihova web-stranica",
+          "educatorInfoUrl": "Informacije za edukatore",
+          "gameTipsUrl": "Savjeti za izradu igara",
+          "helpUrl": "Pomoć",
+          "operatorLegalName": "Pravni naziv operatora (za pravne tekstove)",
+          "operatorName": "Operator",
+          "operatorUrl": "Web-stranica operatora",
+          "privacyUrl": "Politika privatnosti",
+          "reportGameUrl": "Prijavi igru",
+          "siteName": "Naziv stranice",
+          "supportEmail": "E-pošta za podršku",
+          "termsUrl": "Uslovi korištenja",
+          "websiteUrl": "Web-stranica"
+        },
+        "groups": {
+          "credit": "Napomena u podnožju",
+          "identity": "Naziv i operator",
+          "links": "Linkovi"
+        },
+        "hidden": "Sakriveno",
+        "reset": "Vrati na zadano",
+        "resetTo": "Vrati na zadano: {{value}}",
+        "title": "Izgled"
+      },
       "constraints": {
-        "description": "Definišite obavezna AI pravila na osnovu dobne grupe igrača. Ova pravila zaštite maloljetnika dodaju se svakom AI pozivu. Primjenjuju se na sve prijavljene korisnike izvan režima radionice.",
+        "changed": "Izmijenjeno",
+        "description": "Obavezna AI pravila prema dobnoj grupi igrača. Primjenjuju se pri svakom AI pozivu prijavljenih korisnika izvan režima radionice. Svako pravilo počinje kao zadano na stranici; možete ga promijeniti i u bilo kojem trenutku vratiti na zadano.",
+        "reset": "Vrati na zadano",
         "title": "Pravila zaštite maloljetnika prema dobnim grupama",
         "u13Hint": "Ubacuje se u svaki AI upit za prijavljene korisnike uzrasta 13-17 bez evidentirane saglasnosti roditelja.",
         "u13Label": "Pravilo zaštite maloljetnika za korisnike od 13 do 17 godina, bez saglasnosti roditelja (U13)",
-        "u13Placeholder": "npr. Neka sav sadržaj bude strogo primjeren tinejdžerima. Bez nasilja, romantičnog sadržaja ili horor tema.",
         "u13pHint": "Ubacuje se u svaki AI upit za prijavljene korisnike uzrasta 13-17 sa evidentiranom saglasnošću roditelja.",
         "u13pLabel": "Pravilo zaštite maloljetnika za korisnike od 13 do 17 godina, uz saglasnost roditelja (U13p)",
-        "u13pPlaceholder": "npr. Sadržaj primjeren uzrastu za tinejdžere čiji su roditelji dali saglasnost. Dozvoljene su neke zrelije teme, bez eksplicitnog sadržaja.",
         "u18Hint": "Ubacuje se u svaki AI prompt za prijavljene korisnike od 18 godina i više.",
-        "u18Label": "Pravilo zaštite maloljetnika za korisnike od 18 godina i starije (U18)",
-        "u18Placeholder": "npr. Neka sadržaj bude primjeren. Izbjegavaj eksplicitno nasilje ili seksualni sadržaj."
+        "u18Label": "Pravilo zaštite maloljetnika za korisnike od 18 godina i starije (U18)"
       },
       "defaultTier": {
         "description": "Podrazumijevani nivo kvaliteta na nivou servera koji se koristi kada nije podešen na nivou radionice, institucije ili korisnika. Viši nivoi koštaju više, ali mogu imati bolji kvalitet.",
@@ -1752,7 +1660,151 @@
         "description": "Nivo kvaliteta koji se koristi kada je aktivan API ključ za besplatno korištenje. Viši nivoi koštaju više, ali mogu imati bolji kvalitet. Ostavite prazno za podrazumijevani nivo.",
         "title": "AI nivo kvaliteta za besplatno korištenje"
       },
+      "mail": {
+        "clearPassword": "Ukloni lozinku",
+        "consentCopy": "Kopije saglasnosti na",
+        "consentCopyHint": "Prima kopiju saglasnosti svake organizacije. Prazno: e-pošta za podršku.",
+        "description": "Server preko kojeg {{siteName}} šalje e-poštu, na primjer potvrdu saglasnosti organizacije. Bez servera se poruke samo upisuju u zapisnik.",
+        "from": "Pošiljalac",
+        "fromHint": "Prazno: pošiljalac je korisničko ime.",
+        "fromPlaceholder": "Ime \u003cnoreply@example.org\u003e",
+        "host": "Server",
+        "hostHint": "Samo naziv hosta, bez porta. Prazno: poruke se samo bilježe.",
+        "password": "Lozinka",
+        "passwordNone": "Lozinka nije postavljena.",
+        "passwordSet": "Lozinka je postavljena. Ostavite prazno da je zadržite.",
+        "port": "Port",
+        "portHint": "587 sa STARTTLS, 465 sa TLS.",
+        "save": "Sačuvaj",
+        "saveFailed": "Čuvanje nije uspjelo. Provjerite polja.",
+        "title": "Server e-pošte",
+        "user": "Korisničko ime"
+      },
+      "mode": {
+        "development": "Razvoj",
+        "label": "Način rada",
+        "production": "Produkcija"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Dodijeli drugi model",
+          "model": "Model",
+          "modelHint": "Samo modeli iz tabele modela koji odgovaraju ovom zadatku. Zadano: {{model}}",
+          "quality": "Kvalitet slike",
+          "qualityHint": "Glavni faktor koji utiče na cijenu i trajanje izrade slike. Zadano: {{quality}}",
+          "reset": "Vrati na zadano",
+          "title": "Dodijeli model",
+          "where": "{{task}} na nivou {{tier}}"
+        },
+        "assignments": {
+          "description": "Koji model koristi svaki nivo kvaliteta za pojedini zadatak. Kliknite na model da biste dodijelili drugi iz tabele modela. Nove sesije koriste izmjenu, a sesije koje su u toku zadržavaju svoje modele.",
+          "title": "{{platform}}: modeli po nivou"
+        },
+        "entry": {
+          "codeRead": "Vrijednosti enginea: od {{date}}, izvor: {{source}}",
+          "makes": "Proizvodi",
+          "model": "Naziv modela",
+          "modelHint": "Tačno onako kako ga pružalac usluge naziva, npr. gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Audio ulaz po milionu tokena",
+            "audioOutputPerMTok": "Audio izlaz po milionu tokena",
+            "audioPerMinute": "Audio po minuti",
+            "cachedAudioInputPerMTok": "Keširani audio ulaz po milionu tokena",
+            "cachedInputPerMTok": "Keširani ulaz po milionu tokena",
+            "inputPerMTok": "Ulaz po milionu tokena",
+            "outputPerMTok": "Izlaz po milionu tokena",
+            "perImage": "Po slici"
+          },
+          "prices": "Cijene",
+          "pricesHint": "U dolarima, onako kako su navedene na stranici s cijenama pružaoca usluge. Ostavite polje prazno kada se model ne naplaćuje na taj način.",
+          "pricesListed": "Preuzima se jednom dnevno sa {{source}}, posljednji put {{date}}. Ova cijena se ovdje ne može postaviti.",
+          "remove": "Ukloni model",
+          "reset": "Vrati vrijednosti enginea",
+          "takes": "Prima",
+          "window": "Kontekstni prozor (tokeni)",
+          "windowHint": "Koliko jedan poziv može sadržavati. Modelima za priče i pripovijedanje je potreban; u suprotnom se duga priča nikada ne skraćuje."
+        },
+        "fixed": "Modele ove platforme određuje engine i ovdje ih nije moguće mijenjati.",
+        "media": {
+          "audio": "audio",
+          "image": "slike",
+          "text": "tekst"
+        },
+        "price": {
+          "audioInputPerMTok": "audio ulaz {{value}}/M",
+          "audioOutputPerMTok": "audio izlaz {{value}}/M",
+          "audioPerMinute": "{{value}}/min",
+          "cachedAudioInputPerMTok": "keširani audio {{value}}/M",
+          "cachedInputPerMTok": "keširani ulaz {{value}}/M",
+          "inputPerMTok": "ulaz {{value}}/M",
+          "none": "Nema cijene",
+          "outputPerMTok": "izlaz {{value}}/M",
+          "perImage": "{{value}}/slika"
+        },
+        "probe": {
+          "answers": "Odgovara (trošak {{cost}})",
+          "answersUnpriced": "Odgovara (trošak nepoznat)",
+          "button": "Testiraj",
+          "failed": "Ne odgovara: {{message}}",
+          "none": "Modele za ovaj zadatak još nije moguće testirati."
+        },
+        "quality": {
+          "high": "visoka",
+          "low": "niska",
+          "medium": "srednja"
+        },
+        "refused": "Engine je odbio ovu izmjenu",
+        "resetAll": {
+          "assignments": {
+            "message": "Svaki nivo ponovo koristi model enginea za svaki zadatak, a slike koriste kvalitet enginea. Nove sesije koriste zadane vrijednosti, dok sesije koje su u toku zadržavaju svoje modele.",
+            "title": "{{platform}}: vratiti standardne modele?"
+          },
+          "button": "Vrati sve na zadano",
+          "confirm": "Vrati",
+          "entries": {
+            "message": "Svaki model enginea ponovo dobija vrijednosti enginea, a dodani modeli koje nijedan nivo ne koristi se uklanjaju. Dodani modeli koje neki nivo koristi zadržavaju svoje unose.",
+            "title": "{{platform}}: vratiti tabelu modela enginea?"
+          }
+        },
+        "table": {
+          "add": "Dodaj model",
+          "added": "Dodano",
+          "description": "Šta svaki model prima i proizvodi, njegove cijene u dolarima i njegov kontekstni prozor. Troškovi se izračunavaju na osnovu ovih vrijednosti. Modeli koje nijedan nivo ne koristi prikazani su zasivljeno. Izmjene modela enginea važe do sljedeće verzije aplikacije.",
+          "edit": "Uredi unos",
+          "makes": "proizvodi",
+          "read": "Cijena od {{date}}, izvor: {{source}}",
+          "stale": "Resetovano ažuriranjem",
+          "takes": "Prima",
+          "title": "{{platform}}: tabela modela",
+          "unused": "Ne koristi se",
+          "windowValue": "prozor {{tokens}} tokena"
+        },
+        "task": "Zadatak",
+        "types": {
+          "hearing": "Glasovni unos",
+          "image": "Slike",
+          "live": "Glas uživo",
+          "speech": "Pripovijedanje",
+          "story": "Priča",
+          "tooling": "Alati"
+        },
+        "unpriced": "Ovaj model nema unos u tabeli modela: njegovi troškovi se ne izračunavaju, a priča na njemu se nikada ne skraćuje."
+      },
       "notAuthorized": "Nemate dozvolu za pristup postavkama servera. Potreban je administratorski pristup.",
+      "sessionRetention": {
+        "description": "Sesije koje se ne igraju ovoliko dugo se brišu. 0 zadržava sve sesije.",
+        "hint": "Promjena stupa na snagu u roku od jednog sata.",
+        "label": "Sati",
+        "title": "Zadržavanje sesija"
+      },
+      "tabs": {
+        "ai": "Vještačka inteligencija i ključevi",
+        "branding": "Izgled",
+        "general": "Općenito",
+        "mail": "E-pošta",
+        "models": "AI modeli",
+        "youthProtection": "Zaštita mladih"
+      },
       "title": "Postavke servera",
       "updates": {
         "checkNow": "Provjeri ima li ažuriranja",
@@ -1815,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Medijsko-pedagoški rad sa ChatGameLab-om",
-          "title": "O ChatGameLab-u"
-        },
-        "jff": {
-          "description": "Koordinator projekta i vodeća organizacija.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Saznajte više o obrazovnom projektu iza ove platforme.",
-          "title": "ChatGameLab projekat"
-        },
-        "title": "O ChatGameLab-u"
-      },
-      "lastPlayed": {
-        "empty": "Još nema historije igranja. Počnite igrati igru!",
-        "title": "Posljednje igrano",
-        "viewAll": "Sve igre"
-      },
-      "myGames": {
-        "empty": "Još nema igara. Kreirajte svoju prvu igru!",
-        "title": "Moje igre",
-        "viewAll": "Sve kreacije"
-      },
-      "myWorkshops": {
-        "empty": "Nema aktivnih radionica. Kreirajte radionicu u svojoj organizaciji!",
-        "title": "Moje radionice",
-        "viewAll": "Sve radionice"
-      },
-      "newGames": {
-        "empty": "Još nema dostupnih igara.",
-        "title": "Nove igre",
-        "viewAll": "Sve igre"
-      },
-      "popularGames": {
-        "empty": "Još nema dostupnih igara.",
-        "plays": "{{count}} igranja",
-        "title": "Popularne igre",
-        "viewAll": "Sve igre"
-      }
-    },
     "continue": {
       "go": "Nastavi",
       "hint": "nastavite tamo gdje ste stali",
       "messages_one": "{{count}} poruka",
       "messages_other": "{{count}} poruka",
-      "title": "Nastavi igru"
+      "title": "Nastavi igrati"
     },
     "fresh": {
-      "by": "autor: {{name}}",
       "empty": "Još nema novih igara.",
       "title": "Nove igre",
       "viewAll": "Pogledaj galeriju"
     },
     "hero": {
       "create": "Kreiraj",
-      "greeting": "Zdravo {{name}}. Šta ćemo danas \u0003cmark\u0003eizgraditi\u0003c/mark\u0003e?",
-      "greetingNoName": "Zdravo. Šta ćemo danas \u0003cmark\u0003eizgraditi\u0003c/mark\u0003e?",
-      "journal": "Laboratorijski dnevnik · {{date}}",
+      "greeting": "Zdravo {{name}}. Šta ćemo danas \u003cmark\u003eizgraditi\u003c/mark\u003e?",
+      "greetingNoName": "Zdravo. Šta ćemo danas \u003cmark\u003eizgraditi\u003c/mark\u003e?",
       "promptLabel": "Opišite ideju za igru",
-      "promptPlaceholder": "Opišite ideju za igru… AI će vam pomoći da je oblikujete"
+      "promptPlaceholder": "Opiši svoju ideju za igru…"
     },
     "lab": {
       "gamesCreated": "igara koje ste osmislili",
@@ -1886,9 +1893,8 @@
       "title": "Vaša laboratorija do sada"
     },
     "links": {
-      "about": "O ChatGameLabu",
-      "educators": "Za edukatore",
-      "jff": "JFF – Institut za medijsku pedagogiju"
+      "about": "O usluzi {{siteName}}",
+      "educators": "Za edukatore"
     },
     "ownGames": {
       "empty": "Još nema igara. Opišite ideju iznad i kreirajte svoju prvu!",
@@ -1901,20 +1907,11 @@
       "plays_other": "{{count}} igranja",
       "title": "Najpopularnije"
     },
-    "quickActions": {
-      "createNewGame": "Kreiraj novu igru",
-      "createWorkshop": "Kreiraj radionicu",
-      "importGame": "Uvezi igru",
-      "inviteMembers": "Pozovi članove",
-      "startNewGame": "Pokreni novu igru",
-      "title": "Brze akcije"
-    },
-    "someone": "neko",
     "untitled": "Neimenovano",
     "untitledGame": "Igra bez naslova",
     "version": {
       "mismatch": {
-        "message": "Verzija frontenda \u0003frontendVersion\u0004{{frontendVersion}}\u0003/frontendVersion\u0004 ne odgovara verziji backenda \u0003backendVersion\u0004{{backendVersion}}\u0003/backendVersion\u0004. Ovo može uzrokovati neočekivano ponašanje. Kontaktirajte podršku ako se problem nastavi.",
+        "message": "Verzija frontenda \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e ne odgovara verziji backenda \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e. Ovo može uzrokovati neočekivano ponašanje. Kontaktirajte podršku ako se problem nastavi.",
         "title": "Otkriven nesklad verzija"
       }
     },
@@ -1927,6 +1924,8 @@
     "aiError": "AI servis je naišao na grešku. Pokušajte ponovo.",
     "backendUserFetch": "Neuspješno učitavanje podataka korisnika sa servera. Pokušajte ponovo.",
     "billingNotActive": "Vaš OpenAI nalog nije aktivan. Provjerite podatke o naplati na https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "Povratni poziv mora biti na web-stranici stranice: ista shema i isti host, npr. https://example.org za oboje.",
+    "callbackUrlInvalid": "Unesite punu adresu povratnog poziva, npr. https://example.org/chatgamelab-callback.",
     "checkRunning": "Provjera novih verzija je već u toku.",
     "checkTooSoon": "Posljednja provjera je obavljena prije manje od minute. Pokušajte ponovo uskoro.",
     "conflict": "Ova radnja je u sukobu s postojećim podacima. Pokušajte ponovo.",
@@ -1948,6 +1947,7 @@
     "notFound": "Traženi resurs nije pronađen.",
     "orgVerificationRequired": "Vaša OpenAI organizacija mora biti verifikovana za korištenje funkcije generisanja slika. Verifikujte na https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Vaša organizacija je suspendovana. Vaši podaci ostaju sačuvani.",
+    "pageUrlInvalid": "Unesite punu adresu stranice, npr. https://example.org/play.",
     "previousResponseNotFound": "AI je izgubio tok ove konverzacije. Ovo se može desiti kada sesija dugo miruje. Pokrenite novu sesiju da nastavite igrati.",
     "publicDescriptionTooLong": "Opis može sadržavati najviše 2000 znakova.",
     "publicSlugInvalid": "Koristite a–z, 0–9 i pojedinačne crtice, od 3 do 60 znakova.",
@@ -1994,11 +1994,11 @@
       "greeting": "Pozdrav {{name}},",
       "operator": "Osnivač",
       "organisation": "Organizacija",
-      "registered": "organizacija „{{organisation}}“ sada je aktivna na ChatGameLabu. Vi ste njen rukovodilac i sada možete kreirati radionice.",
-      "renewed": "hvala vam! ChatGameLab sada ima saglasnost organizacije „{{organisation}}“ s važećom izjavom o saglasnosti.",
-      "signature": "Vaš ChatGameLab tim\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: organizacija „{{organisation}}“ je aktivna – izjava o saglasnosti",
-      "subjectRenewed": "ChatGameLab: potvrđena izjava o saglasnosti za „{{organisation}}“ (verzija {{version}})",
+      "registered": "organizacija „{{organisation}}“ sada je aktivna na usluzi {{siteName}}. Vi ste njen rukovodilac i sada možete kreirati radionice.",
+      "renewed": "hvala! {{siteName}} sada ima saglasnost organizacije „{{organisation}}“ s važećom izjavom o saglasnosti.",
+      "signature": "Vaš tim {{siteName}}\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: organizacija „{{organisation}}“ je aktivna – izjava o saglasnosti",
+      "subjectRenewed": "{{siteName}}: izjava o saglasnosti za „{{organisation}}“ potvrđena (verzija {{version}})",
       "version": "Verzija",
       "versionValue": "{{version}} (od {{date}})"
     }
@@ -2011,10 +2011,8 @@
     "filters": {
       "all": "Sve igre",
       "mine": "Moje igre",
-      "public": "Javne igre",
-      "workshop": "Igre radionice"
+      "public": "Javne igre"
     },
-    "gameType": "Igra",
     "infoModal": {
       "body": "Ušli ste u način radionice. Dok ste u ovom načinu, sve što radite povezano je s ovom radionicom – igre koje kreirate, sesije igranja i linkovi za dijeljenje.\n\nMožete otići u bilo kojem trenutku. Odlazak neće završiti radionicu niti ukloniti ono što ste stvorili.",
       "dontShowAgain": "Ne prikazuj više ovo",
@@ -2039,8 +2037,7 @@
     },
     "showInviteLink": "Prikaži link za pozivanje",
     "showPublicPageLink": "Prikaži link javne stranice",
-    "title": "Moja radionica",
-    "you": "Ti"
+    "title": "Moja radionica"
   },
   "navigation": {
     "adminPanel": "Admin panel",
@@ -2072,12 +2069,14 @@
       "adapted-style": "Stil",
       "cast": "Dodijeli glasove",
       "cast-brief": "Likovi",
+      "character": "Lik",
       "condense-scenario": "Skrati scenarij",
       "condensed-scenario": "Scenarij",
       "director": "Režija",
       "expand": "Pripovijedaj",
       "gallery-image": "Slika iz galerije",
       "greeting": "Generiši tekst",
+      "hearing": "Razumijevanje govora",
       "image": "Nacrtaj sliku",
       "image-prompt": "Opiši sliku",
       "image-style": "Prilagodi stil",
@@ -2087,8 +2086,6 @@
       "observer": "Režija",
       "opening-brief": "Kako počinje",
       "outline": "Isplaniraj scenu",
-      "portrait": "Nacrtaj portret",
-      "portrait-prompt": "Opiši portret",
       "props-store": "Stanje igre",
       "rephrase": "Prepričaj radnju",
       "rephrase-audio": "Razumij govor",
@@ -2190,29 +2187,69 @@
       "sourceUnknown": "Nepoznato"
     },
     "insights": {
+      "audioTokens": "{{n}} audio tokena",
+      "blockFailed": "{{name}} se nije mogao pročitati: {{error}}",
+      "blockNoDetail": "Za {{name}} nema detalja.",
+      "carries": "prenosi",
+      "classImage": "Slika",
+      "classLive": "Razgovor uživo",
+      "classText": "Tekst",
+      "classTextAndAudio": "Tekst i zvuk",
+      "classUnknown": "Nepoznato",
       "close": "Zatvori",
       "collapse": "Skupi",
+      "context": "kontekst",
+      "costNote": "Procjena prema cijenama od {{date}}. Stvarni račun AI pružaoca usluge može se razlikovati.",
+      "costNoteUndated": "Ovo je procjena. Stvarni račun AI pružaoca usluge može se razlikovati.",
+      "costSoFar": "Troškovi do sada",
       "empty": "Još ništa nije pokrenuto.",
+      "endOfUtterance": "(kraj izgovora)",
       "expand": "Proširi",
       "feed": "Historija",
+      "fill": "{{share}} % · {{tokens}} od {{window}} tokena",
       "hide": "Sakrij uvide",
+      "images": "{{n}} slika",
       "label": "Uvidi",
+      "lastCarried": "posljednje preneseno",
+      "lastInputs": "posljednji ulazi",
+      "lastOutputs": "posljednji izlazi",
+      "loading": "učitava se…",
+      "model": "model",
+      "newLines": "Novo",
+      "newestFirst": "{{title}} – najnovije prvo",
       "noProblems": "Zasad nema problema.",
+      "nothingSpent": "Još ništa nije potrošeno.",
       "pickBlock": "Klikni na blok ili vezu u toku rada da pročitaš šta je uradio.",
+      "role": "uloga",
       "settingEmpty": "Igra ovo ostavlja praznim.",
       "show": "Prikaži uvide",
+      "spent": "potrošeno",
+      "state": "stanje",
       "tabGuardrail": "Zaštitno pravilo",
       "tabProblems": "Problemi",
       "tabSelected": "Odabrano",
-      "tabUsage": "Upotreba"
+      "tabUsage": "Upotreba",
+      "tokens": "{{n}} tokena",
+      "transcript": "razgovor",
+      "type": "tip",
+      "wireEmpty": "Ovom vezom još ništa nije prošlo.",
+      "wireFailed": "Veza se nije mogla pročitati: {{error}}",
+      "wireNoDetail": "Za ovu vezu nema detalja."
     },
     "launch": {
+      "chooseMode": "Kako želite igrati?",
+      "live": "Razgovor uživo",
       "noGame": "Ovoj stranici je potrebna igra: otvori je sa stranice neke igre.",
+      "rounds": "Naizmjenično, kucanjem ili govorom",
       "starting": "Igra se pokreće…"
     },
     "over": {
       "contentPolicy": "Ovu igru je zaustavio AI provajder: razgovor je otišao u smjeru koji njegova sigurnosna pravila ne dozvoljavaju. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš.",
       "unknown": "Ova igra je završena. I dalje možeš pročitati sve što je rečeno i započeti novu igru kad god želiš."
+    },
+    "picture": {
+      "enlarge": "Povećaj sliku",
+      "scene": "Slika scene"
     },
     "pipeline": {
       "compact": "Sažmi nit",
@@ -2234,6 +2271,7 @@
       "injectionSent": "Poslano u razgovor"
     },
     "problems": {
+      "chooseMode": "Ova igra se može igrati uživo ili naizmjenično: odaberite jednu opciju.",
       "denied": "Ne smiješ igrati ovu igru.",
       "failed": "Nešto je pošlo po zlu i igra ne može nastaviti.",
       "genre": "Dostupni AI ključ ne može pokrenuti ovu vrstu igre.",
@@ -2249,12 +2287,15 @@
       "unreachable": "AI provajder trenutno ne odgovara, pa igra ne može nastaviti. Pokušaj ponovo za nekoliko minuta."
     },
     "promptNames": {
+      "character": "Lik (sistemska poruka)",
       "condense-scenario": "Skrati scenarij",
       "conversation-policy": "Kako lik govori",
       "director": "Režija",
       "expand": "Ispričaj potez",
       "game-master": "Voditelj igre (sistemska poruka)",
       "greeting": "Prve riječi",
+      "hear-player": "Razumijevanje govora",
+      "hold-the-line": "Ostani uporan",
       "image-style": "Prilagodi stil",
       "opening": "Uvod",
       "opening-expand": "Ispričaj uvod",
@@ -2300,56 +2341,66 @@
     "talk": {
       "hearing": "Čujem šta govoriš…",
       "hold": "Drži pritisnuto za govor",
-      "recording": "Slušam… pusti za slanje"
+      "holdOrTap": "Drži za govor ili dodirni za početak i kraj",
+      "latched": "Slušam… dodirni za kraj",
+      "live": "Sluša",
+      "pauseAction": "Pauziraj razgovor",
+      "paused": "Pauza",
+      "pausing": "Pauzira se…",
+      "pausingAction": "Razgovor se pauzira",
+      "pushToTalk": "Pritisni za govor",
+      "pushToTalkOff": "Pritisni za govor je isključeno: lik te čuje sve vrijeme. Klikni da te čuje samo dok držiš dugme.",
+      "pushToTalkOn": "Pritisni za govor je uključeno: lik te čuje samo dok držiš dugme. Klikni da isključiš.",
+      "recording": "Slušam… pusti za slanje",
+      "resumeAction": "Nastavi razgovor",
+      "resuming": "Nastavlja se…",
+      "resumingAction": "Razgovor se nastavlja"
     },
     "wires": {
-      "adapted-style\u001eimage-prompt": "stil",
-      "adapted-style\u001eimage-style": "zahtjev",
-      "adapted-style\u001estart-game": "spremno",
-      "cast\u0003clive-a:voiceA": "glas",
-      "cast\u0003clive-b:voiceB": "glas",
-      "cast\u0003cstart-game": "spremno",
-      "cast-brief\u0003ccast": "likovi",
-      "condense-scenario\u001econdensed-scenario": "odgovor",
-      "condensed-scenario\u001econdense-scenario": "zahtjev",
-      "condensed-scenario\u001eimage-prompt": "scenarij",
-      "condensed-scenario\u001estart-game": "spremno",
-      "director\u0003clive-a": "ubacivanje",
-      "director\u0003clive-b": "ubacivanje",
-      "gallery-image\u0003estart-game": "spremno",
-      "greeting\u0003clive-a": "prve riječi",
-      "greeting\u0003elive-session": "prve riječi",
-      "greeting\u0003estart-game": "spremno",
-      "image-prompt\u001eimage": "prompt",
-      "image-style\u001eadapted-style": "odgovor",
-      "live-a\u0003cdirector": "transkript",
-      "live-b\u0003cdirector": "transkript",
-      "live-session\u001eobserver": "transkript",
-      "observer\u0003elive-session": "unos",
-      "observer\u001elive-session": "nagovještaj",
-      "opening-brief\u0003egreeting": "uputa",
-      "outline\u001eexpand": "plan",
-      "outline\u001eimage-prompt": "scena",
-      "outline\u001eprops-store": "promjene",
-      "player-input-audio\u0003clive-a": "govor",
-      "player-input-audio\u0003clive-b": "govor",
-      "player-input-audio\u001elive-session": "govor",
-      "player-input-audio\u001erephrase-audio": "govor",
-      "player-input-text\u001erephrase": "radnja",
-      "portrait\u001estart-game": "spremno",
-      "portrait-prompt\u001eportrait": "prompt",
-      "props-store\u001eoutline": "status",
-      "rephrase\u001eoutline": "radnja",
-      "rephrase-audio\u001eoutline": "radnja",
-      "start-game\u0003clive-a": "signal za početak",
-      "start-game\u0003clive-b": "signal za početak",
-      "start-game\u001elive-session": "uvod",
-      "start-game\u001eoutline": "prompt",
-      "voice\u0003elive-session:secondary": "stil glasa",
-      "voice\u0003elive-session:voice": "glas",
-      "voice\u0003estart-game": "spremno",
-      "voice-brief\u0003evoice:description": "opis",
-      "voice-brief\u0003evoice:voice": "zamjenski glas"
+      "adapted-style\u003eimage-prompt": "stil",
+      "adapted-style\u003eimage-style": "zahtjev",
+      "adapted-style\u003estart-game": "spremno",
+      "cast-brief\u003ecast": "likovi",
+      "cast\u003elive-a:voiceA": "glas",
+      "cast\u003elive-b:voiceB": "glas",
+      "cast\u003estart-game": "spremno",
+      "condense-scenario\u003econdensed-scenario": "odgovor",
+      "condensed-scenario\u003econdense-scenario": "zahtjev",
+      "condensed-scenario\u003eimage-prompt": "scenarij",
+      "condensed-scenario\u003estart-game": "spremno",
+      "director\u003elive-a": "ubacivanje",
+      "director\u003elive-b": "ubacivanje",
+      "gallery-image\u003estart-game": "spremno",
+      "greeting\u003elive-a": "prve riječi",
+      "greeting\u003elive-session": "prve riječi",
+      "greeting\u003estart-game": "spremno",
+      "image-prompt\u003eimage": "upit",
+      "image-style\u003eadapted-style": "odgovor",
+      "live-a\u003edirector": "transkript",
+      "live-b\u003edirector": "transkript",
+      "live-session\u003eobserver": "transkript",
+      "observer\u003elive-session": "ubacivanje",
+      "opening-brief\u003egreeting": "smjernice",
+      "outline\u003eexpand": "plan",
+      "outline\u003eimage-prompt": "scena",
+      "outline\u003eprops-store": "promjene",
+      "player-input-audio\u003elive-a": "govor",
+      "player-input-audio\u003elive-b": "govor",
+      "player-input-audio\u003elive-session": "govor",
+      "player-input-audio\u003erephrase-audio": "govor",
+      "player-input-text\u003erephrase": "radnja",
+      "props-store\u003eoutline": "stanje",
+      "rephrase-audio\u003eoutline": "radnja",
+      "rephrase\u003eoutline": "radnja",
+      "start-game\u003elive-a": "znak za početak",
+      "start-game\u003elive-b": "znak za početak",
+      "start-game\u003elive-session": "znak za početak",
+      "start-game\u003eoutline": "upit",
+      "voice-brief\u003evoice:description": "opis",
+      "voice-brief\u003evoice:voice": "rezervni glas",
+      "voice\u003elive-session:secondary": "stil glasa",
+      "voice\u003elive-session:voice": "glas",
+      "voice\u003estart-game": "spremno"
     }
   }
 }

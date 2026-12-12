@@ -2,7 +2,8 @@
 """Reads the repo's roadmap from the issues and prints it as JSON, for the
 interactive page (roadmap/index.html).
 
-Epics are issues with sub-issues; milestones (GitHub's field) group them into
+Epics are the issues titled "Epic: …", their sub-issues the work in them; an
+epic may still be empty. Milestones (GitHub's field) group them into
 phases; the order comes from "blocked by" relations, priority from the labels
 P1/P2/P3. Everything is read live through gh.
 
@@ -20,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -33,11 +35,21 @@ REPO = ARGS.repo
 CACHE = ARGS.cache
 
 
-def fetch(path):
-    out = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/{path}"],
-                         check=True, capture_output=True, text=True).stdout
-    # --paginate concatenates JSON arrays; normalise.
-    return json.loads(out.replace("][", ","))
+def fetch(path, tries=4):
+    """GitHub's answer for path. GitHub answers a burst of calls now and then
+    with a 5xx or a rate limit; such a call is asked again, after 2, 4 and 8
+    seconds. Any other refusal stops the run at once, with GitHub's words."""
+    for attempt in range(tries):
+        run = subprocess.run(["gh", "api", "--paginate", f"repos/{REPO}/{path}"],
+                             capture_output=True, text=True)
+        if run.returncode == 0:
+            # --paginate concatenates JSON arrays; normalise.
+            return json.loads(run.stdout.replace("][", ","))
+        transient = re.search(r"HTTP (5\d\d|429)|rate limit|timeout|Something went wrong",
+                              run.stderr, re.I)
+        if not transient or attempt == tries - 1:
+            sys.exit(f"gh api {path}: {run.stderr.strip()}")
+        time.sleep(2 ** (attempt + 1))
 
 
 def cached(path):
@@ -136,10 +148,10 @@ def priority(issue):
     return 4
 
 
-# Every open issue; the epics among them are those with sub-issues, oldest first.
+# Every open issue; the epics among them are those titled "Epic: …", oldest first.
 prefetch(["issues?state=open&per_page=100", "milestones?state=open&per_page=100"])
 OPEN = [i for i in gh("issues?state=open&per_page=100") if "pull_request" not in i]
-EPICS = sorted(i["number"] for i in OPEN if (i.get("sub_issues_summary") or {}).get("total", 0) > 0)
+EPICS = sorted(i["number"] for i in OPEN if i["title"].startswith("Epic:"))
 
 _deps = {}
 
@@ -170,10 +182,18 @@ prefetch([f"issues/{n}/dependencies/blocked_by" for n in issues])
 MILESTONES = sorted(gh("milestones?state=open&per_page=100"),
                     key=lambda m: (m.get("due_on") or "9999", m["title"]))
 ms_order = {m["number"]: k for k, m in enumerate(MILESTONES)}
+
+
+def own_milestone(e):
+    """The milestone set on epic e itself; it places an epic without issues."""
+    m = _open_by_number[e].get("milestone")
+    return m["number"] if m and m["number"] in ms_order else None
+
+
 epic_ms = {}  # epic -> the earliest phase it has issues in, for ordering
 for e in EPICS:
     ks = [ms_order.get((x.get("milestone") or {}).get("number"), len(MILESTONES)) for x in subs_of[e]]
-    epic_ms[e] = min(ks) if ks else len(MILESTONES)
+    epic_ms[e] = min(ks) if ks else ms_order.get(own_milestone(e), len(MILESTONES))
 
 
 def milestone_of(n):
@@ -276,8 +296,9 @@ def state(n):
 
 def gate_state(g):
     """An epic is done when all its issues are, blocked while something it
-    waits for is open, else ready."""
-    if all(not is_open(m) for m in issues if phase_of.get(m) == g):
+    waits for is open, else ready. An epic without issues is not done yet."""
+    mine = [m for m in issues if phase_of.get(m) == g]
+    if mine and all(not is_open(m) for m in mine):
         return "done"
     return "blocked" if gate_work(g) else "ready"
 
@@ -308,20 +329,25 @@ while pending:
 
 people = lambda n: [u["login"] for u in issues[n].get("assignees") or []]
 tags = lambda n: [l["name"] for l in issues[n].get("labels") or []]
-ready = sorted((n for n in open_nums if state(n) == "ready"), key=tiebreak)
 
-
-def past_milestone(n):
-    """Whether issue n's milestone was due before today: such issues stay on
-    the roadmap but leave "next up"."""
-    due = (issues[n].get("milestone") or {}).get("due_on")
-    return bool(due) and due[:10] < date.today().isoformat()
-
-# Backlog: open issues outside every open epic, the epics themselves aside.
-backlog = [i for i in OPEN if i["number"] not in issues and i["number"] not in EPICS]
-backlog.sort(key=lambda i: (priority(i), i["number"]))
-for i in backlog:
+# Without epic: open issues outside every open epic, the epics themselves aside.
+unfiled = [i for i in OPEN if i["number"] not in issues and i["number"] not in EPICS]
+unfiled.sort(key=lambda i: (priority(i), i["number"]))
+for i in unfiled:
     issues[i["number"]] = i
+# The roadmap shows them too, in their milestone beside the epics, so their
+# blocked-by counts like an epic issue's, in both directions.
+prefetch([f"issues/{i['number']}/dependencies/blocked_by" for i in unfiled])
+for n in issues:
+    for b in deps(n):
+        if b["number"] in issues:
+            blockers[n].add(b["number"])
+
+
+def unfiled_state(n):
+    if not is_open(n):
+        return "done"
+    return "blocked" if open_blockers(n) else "ready"
 
 # The roadmap as data, for the interactive page.
 import re
@@ -348,14 +374,14 @@ def item(n):
         "number": n,
         "title": i["title"],
         "url": i["html_url"],
-        "state": state(n) if n in phase_of else ("done" if i["state"] != "open" else "backlog"),
+        "state": state(n) if n in phase_of else unfiled_state(n),
         "epic": phase_of.get(n),
         "assignees": people(n),
         "labels": tags(n),
         "priority": priority(i) if priority(i) < 4 else None,
         "closedAt": i.get("closed_at"),
-        "blockedBy": sorted(open_blockers(n)) if n in phase_of and is_open(n) else [],
-        "milestone": milestone_of(n) if n in phase_of else None,
+        "blockedBy": sorted(open_blockers(n)) if is_open(n) else [],
+        "milestone": milestone_of(n),
     }
 
 data = {
@@ -371,6 +397,7 @@ data = {
         "waitsOn": sorted(waits_on[epic["number"]]),
         "state": gate_state(epic["number"]),
         "issues": nums,
+        "milestone": own_milestone(epic["number"]),
     } for epic, nums in phases],
     "issues": [item(n) for n in phase_of],
     "milestones": [{
@@ -382,8 +409,7 @@ data = {
         "closed": m["closed_issues"],
     } for k, m in enumerate(MILESTONES)],
     "order": order,
-    "next": [n for n in ready if not past_milestone(n)][:5],
-    "backlog": [item(i["number"]) for i in backlog],
+    "unfiled": [item(i["number"]) for i in unfiled],
 }
 json.dump(data, sys.stdout, indent=1)
 print()

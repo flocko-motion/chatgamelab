@@ -33,6 +33,7 @@ import (
 	"engine/api"
 	"engine/internal/adapters/mock"
 	"engine/internal/devconfig"
+	"engine/published"
 )
 
 func main() {
@@ -88,6 +89,9 @@ func main() {
 		return
 	}
 
+	// The euro's exchange rate and the models' prices, fetched now and once a day.
+	go published.Follow(context.Background())
+
 	// In-memory persistence: sessions are forgotten on exit.
 	store := &engine.MemoryPersist{}
 	name := strings.TrimSuffix(filepath.Base(flag.Arg(0)), filepath.Ext(flag.Arg(0)))
@@ -101,6 +105,7 @@ func main() {
 			spec := spec
 			spec.ID = newID()
 			spec.Language = req.Language
+			spec.Mode = req.Mode
 			spec.Persist = store
 			if len(req.PromptOverride) > 0 {
 				spec.PromptOverride = req.PromptOverride

@@ -209,6 +209,32 @@
         ],
         "type": "object"
       },
+      "AssignEngineModelReq": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/Tier"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ModelType"
+          }
+        },
+        "required": [
+          "platform",
+          "tier",
+          "type",
+          "model"
+        ],
+        "type": "object"
+      },
       "AvailableKey": {
         "properties": {
           "isDefault": {
@@ -286,6 +312,81 @@
         ],
         "type": "object"
       },
+      "Branding": {
+        "properties": {
+          "aiInsightsUrl": {
+            "type": "string"
+          },
+          "apiKeyFaqUrl": {
+            "type": "string"
+          },
+          "contactUrl": {
+            "type": "string"
+          },
+          "creditName": {
+            "type": "string"
+          },
+          "creditUrl": {
+            "type": "string"
+          },
+          "educatorInfoUrl": {
+            "type": "string"
+          },
+          "gameTipsUrl": {
+            "type": "string"
+          },
+          "helpUrl": {
+            "type": "string"
+          },
+          "operatorLegalName": {
+            "type": "string"
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "operatorUrl": {
+            "type": "string"
+          },
+          "privacyUrl": {
+            "type": "string"
+          },
+          "reportGameUrl": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "supportEmail": {
+            "type": "string"
+          },
+          "termsUrl": {
+            "type": "string"
+          },
+          "websiteUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "siteName",
+          "operatorName",
+          "operatorLegalName",
+          "operatorUrl",
+          "supportEmail",
+          "websiteUrl",
+          "contactUrl",
+          "privacyUrl",
+          "termsUrl",
+          "educatorInfoUrl",
+          "helpUrl",
+          "gameTipsUrl",
+          "apiKeyFaqUrl",
+          "aiInsightsUrl",
+          "reportGameUrl",
+          "creditName",
+          "creditUrl"
+        ],
+        "type": "object"
+      },
       "CheckNameResp": {
         "properties": {
           "available": {
@@ -326,6 +427,25 @@
         },
         "required": [
           "offer"
+        ],
+        "type": "object"
+      },
+      "ClassCost": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
+          "costEur": {
+            "type": "number"
+          },
+          "priced": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "class",
+          "costEur",
+          "priced"
         ],
         "type": "object"
       },
@@ -536,6 +656,12 @@
           },
           "voiceStyle": {
             "type": "string"
+          },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           }
         },
         "type": "object"
@@ -610,6 +736,9 @@
           },
           "language": {
             "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/Mode"
           },
           "once": {
             "type": "string"
@@ -838,6 +967,60 @@
         ],
         "type": "object"
       },
+      "EngineModelsPlatform": {
+        "properties": {
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/ModelSlotView"
+            },
+            "type": "array"
+          },
+          "configurable": {
+            "type": "boolean"
+          },
+          "id": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelTableRowView"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "configurable",
+          "assignments",
+          "models"
+        ],
+        "type": "object"
+      },
+      "EngineModelsReset": {
+        "enum": [
+          "assignments",
+          "entries"
+        ],
+        "type": "string"
+      },
+      "EngineModelsResp": {
+        "properties": {
+          "platforms": {
+            "items": {
+              "$ref": "#/components/schemas/EngineModelsPlatform"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "platforms"
+        ],
+        "type": "object"
+      },
       "Error": {
         "properties": {
           "code": {
@@ -982,6 +1165,12 @@
           "voiceStyle": {
             "type": "string"
           },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
           "workshopId": {
             "format": "uuid",
             "type": "string"
@@ -1119,6 +1308,12 @@
           },
           "voice_style": {
             "type": "string"
+          },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           }
         },
         "required": [
@@ -1274,6 +1469,12 @@
           },
           "voiceStyle": {
             "type": "string"
+          },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           }
         },
         "required": [
@@ -1410,6 +1611,12 @@
           "voiceStyle": {
             "type": "string"
           },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
           "workshopId": {
             "format": "uuid",
             "type": "string"
@@ -1461,8 +1668,8 @@
       "Genre": {
         "enum": [
           "adventure",
-          "npc-live",
-          "npc-duo"
+          "npc",
+          "discussion"
         ],
         "type": "string"
       },
@@ -1477,18 +1684,21 @@
           "id": {
             "$ref": "#/components/schemas/Genre"
           },
-          "makesVoices": {
-            "type": "boolean"
-          },
           "needs": {
             "items": {
               "$ref": "#/components/schemas/Toggle"
             },
             "type": "array"
           },
-          "prompts": {
+          "subgenres": {
             "items": {
-              "$ref": "#/components/schemas/GenrePrompt"
+              "$ref": "#/components/schemas/SubgenreInfo"
+            },
+            "type": "array"
+          },
+          "voiceSlots": {
+            "items": {
+              "$ref": "#/components/schemas/VoiceSlot"
             },
             "type": "array"
           }
@@ -1497,8 +1707,8 @@
           "id",
           "needs",
           "fields",
-          "makesVoices",
-          "prompts"
+          "voiceSlots",
+          "subgenres"
         ],
         "type": "object"
       },
@@ -2045,6 +2255,9 @@
           "self": {
             "type": "boolean"
           },
+          "site": {
+            "type": "boolean"
+          },
           "sourceShareId": {
             "format": "uuid",
             "type": "string"
@@ -2056,6 +2269,7 @@
           "apiKeyId",
           "apiKey",
           "self",
+          "site",
           "mayShare",
           "mayRevoke"
         ],
@@ -2101,6 +2315,67 @@
           "error"
         ],
         "type": "string"
+      },
+      "MailSettings": {
+        "properties": {
+          "consentCopyEmail": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "passwordSet": {
+            "type": "boolean"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "user": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "port",
+          "user",
+          "from",
+          "passwordSet",
+          "consentCopyEmail"
+        ],
+        "type": "object"
+      },
+      "MailSettingsReq": {
+        "properties": {
+          "consentCopyEmail": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "port": {
+            "type": "integer"
+          },
+          "user": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "port",
+          "user",
+          "from",
+          "consentCopyEmail"
+        ],
+        "type": "object"
       },
       "MakeGameCoverReq": {
         "properties": {
@@ -2191,6 +2466,13 @@
         ],
         "type": "object"
       },
+      "Mode": {
+        "enum": [
+          "live",
+          "rounds"
+        ],
+        "type": "string"
+      },
       "Model": {
         "properties": {
           "name": {
@@ -2208,8 +2490,21 @@
         ],
         "type": "object"
       },
+      "ModelClass": {
+        "enum": [
+          "text",
+          "image",
+          "text-and-audio",
+          "live",
+          "unknown"
+        ],
+        "type": "string"
+      },
       "ModelFacts": {
         "properties": {
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
           "in": {
             "items": {
               "$ref": "#/components/schemas/Medium"
@@ -2224,6 +2519,9 @@
           },
           "price": {
             "$ref": "#/components/schemas/Price"
+          },
+          "priceListId": {
+            "type": "string"
           },
           "read": {
             "type": "string"
@@ -2244,11 +2542,127 @@
         "required": [
           "in",
           "out",
+          "class",
           "price",
           "read",
           "source"
         ],
         "type": "object"
+      },
+      "ModelFactsOverride": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
+          "in": {
+            "items": {
+              "$ref": "#/components/schemas/Medium"
+            },
+            "type": "array"
+          },
+          "out": {
+            "items": {
+              "$ref": "#/components/schemas/Medium"
+            },
+            "type": "array"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "since": {
+            "type": "string"
+          },
+          "window": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "price",
+          "since"
+        ],
+        "type": "object"
+      },
+      "ModelSlotView": {
+        "properties": {
+          "assigned": {
+            "type": "boolean"
+          },
+          "default": {
+            "type": "string"
+          },
+          "defaultQuality": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/Tier"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ModelType"
+          }
+        },
+        "required": [
+          "tier",
+          "type",
+          "model",
+          "default",
+          "assigned"
+        ],
+        "type": "object"
+      },
+      "ModelTableRowView": {
+        "properties": {
+          "default": {
+            "$ref": "#/components/schemas/ModelFacts"
+          },
+          "facts": {
+            "$ref": "#/components/schemas/ModelFacts"
+          },
+          "inUse": {
+            "type": "boolean"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "overridden": {
+            "type": "boolean"
+          },
+          "stale": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "facts",
+          "overridden",
+          "stale",
+          "inUse"
+        ],
+        "type": "object"
+      },
+      "ModelType": {
+        "enum": [
+          "tooling",
+          "story",
+          "image",
+          "live",
+          "speech",
+          "hearing"
+        ],
+        "type": "string"
       },
       "NamedRef": {
         "properties": {
@@ -3021,6 +3435,44 @@
         ],
         "type": "string"
       },
+      "PickThemeReq": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "imageStyle": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "systemMessageScenario": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "genre",
+          "name",
+          "description",
+          "systemMessageScenario",
+          "imageStyle"
+        ],
+        "type": "object"
+      },
+      "PickThemeResp": {
+        "properties": {
+          "theme": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "theme"
+        ],
+        "type": "object"
+      },
       "Place": {
         "properties": {
           "x": {
@@ -3046,6 +3498,9 @@
       },
       "PlatformInfo": {
         "properties": {
+          "configurable": {
+            "type": "boolean"
+          },
           "genres": {
             "items": {
               "$ref": "#/components/schemas/Genre"
@@ -3081,6 +3536,7 @@
           "id",
           "name",
           "userKeys",
+          "configurable",
           "toggles",
           "genres",
           "tiers",
@@ -3150,6 +3606,50 @@
         },
         "required": [
           "shares"
+        ],
+        "type": "object"
+      },
+      "ProbeEngineModelReq": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "type": {
+            "$ref": "#/components/schemas/ModelType"
+          }
+        },
+        "required": [
+          "platform",
+          "type",
+          "model"
+        ],
+        "type": "object"
+      },
+      "ProbeEngineModelResp": {
+        "properties": {
+          "answers": {
+            "type": "boolean"
+          },
+          "costEur": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string"
+          },
+          "priced": {
+            "type": "boolean"
+          },
+          "problem": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answers",
+          "costEur",
+          "priced"
         ],
         "type": "object"
       },
@@ -3253,6 +3753,21 @@
           "token",
           "remaining",
           "limit"
+        ],
+        "type": "object"
+      },
+      "ResetEngineModelsReq": {
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "what": {
+            "$ref": "#/components/schemas/EngineModelsReset"
+          }
+        },
+        "required": [
+          "platform",
+          "what"
         ],
         "type": "object"
       },
@@ -3707,6 +4222,24 @@
         },
         "type": "object"
       },
+      "SetEngineModelEntryReq": {
+        "properties": {
+          "facts": {
+            "$ref": "#/components/schemas/ModelFactsOverride"
+          },
+          "model": {
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          }
+        },
+        "required": [
+          "platform",
+          "model"
+        ],
+        "type": "object"
+      },
       "SetGameEmbedReq": {
         "properties": {
           "enabled": {
@@ -3900,6 +4433,40 @@
         ],
         "type": "object"
       },
+      "SiteResp": {
+        "properties": {
+          "branding": {
+            "$ref": "#/components/schemas/Branding"
+          },
+          "defaults": {
+            "$ref": "#/components/schemas/Branding"
+          }
+        },
+        "required": [
+          "branding",
+          "defaults"
+        ],
+        "type": "object"
+      },
+      "SiteRuleTexts": {
+        "properties": {
+          "u13": {
+            "type": "string"
+          },
+          "u13p": {
+            "type": "string"
+          },
+          "u18": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "u13",
+          "u13p",
+          "u18"
+        ],
+        "type": "object"
+      },
       "Snapshot": {
         "properties": {
           "choosing": {
@@ -3948,6 +4515,51 @@
           "desc"
         ],
         "type": "string"
+      },
+      "Subgenre": {
+        "enum": [
+          "adventure-rounds",
+          "npc-live",
+          "npc-rounds",
+          "discussion-live"
+        ],
+        "type": "string"
+      },
+      "SubgenreInfo": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Subgenre"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/Mode"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/Toggle"
+            },
+            "type": "array"
+          },
+          "prompts": {
+            "items": {
+              "$ref": "#/components/schemas/GenrePrompt"
+            },
+            "type": "array"
+          },
+          "voiceSlots": {
+            "items": {
+              "$ref": "#/components/schemas/VoiceSlot"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "mode",
+          "needs",
+          "voiceSlots",
+          "prompts"
+        ],
+        "type": "object"
       },
       "SuspendOrganisationReq": {
         "properties": {
@@ -4000,9 +4612,15 @@
             "format": "uuid",
             "type": "string"
           },
+          "mail": {
+            "$ref": "#/components/schemas/MailSettings"
+          },
           "modifiedAt": {
             "format": "date-time",
             "type": "string"
+          },
+          "promptConstraintDefaults": {
+            "$ref": "#/components/schemas/SiteRuleTexts"
           },
           "promptConstraintU13": {
             "type": "string"
@@ -4012,11 +4630,17 @@
           },
           "promptConstraintU18": {
             "type": "string"
+          },
+          "sessionRetentionHours": {
+            "type": "integer"
           }
         },
         "required": [
           "id",
-          "defaultAiQualityTier"
+          "defaultAiQualityTier",
+          "promptConstraintDefaults",
+          "sessionRetentionHours",
+          "mail"
         ],
         "type": "object"
       },
@@ -4327,6 +4951,12 @@
           },
           "voiceStyle": {
             "type": "string"
+          },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           }
         },
         "type": "object"
@@ -4377,6 +5007,12 @@
           },
           "voice_style": {
             "type": "string"
+          },
+          "voices": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
           }
         },
         "required": [
@@ -4414,6 +5050,20 @@
         ],
         "type": "object"
       },
+      "UpdateSiteBrandingReq": {
+        "properties": {
+          "branding": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "branding"
+        ],
+        "type": "object"
+      },
       "UpdateSystemSettingsReq": {
         "properties": {
           "defaultAiQualityTier": {
@@ -4421,6 +5071,9 @@
           },
           "freeUseAiQualityTier": {
             "type": "string"
+          },
+          "mail": {
+            "$ref": "#/components/schemas/MailSettingsReq"
           },
           "promptConstraintU13": {
             "type": "string"
@@ -4430,6 +5083,9 @@
           },
           "promptConstraintU18": {
             "type": "string"
+          },
+          "sessionRetentionHours": {
+            "type": "integer"
           }
         },
         "type": "object"
@@ -4517,6 +5173,29 @@
         },
         "type": "object"
       },
+      "UsageGroup": {
+        "enum": [
+          "month",
+          "day",
+          "model",
+          "modelClass",
+          "institution",
+          "payingInstitution",
+          "workshop",
+          "game",
+          "gameShare",
+          "apiKey",
+          "apiKeyShare"
+        ],
+        "type": "string"
+      },
+      "UsagePurpose": {
+        "enum": [
+          "play",
+          "edit"
+        ],
+        "type": "string"
+      },
       "UsageRecord": {
         "properties": {
           "audioInputTokens": {
@@ -4534,7 +5213,13 @@
           "cachedInputTokens": {
             "type": "integer"
           },
+          "class": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
           "cost": {
+            "type": "number"
+          },
+          "costEur": {
             "type": "number"
           },
           "images": {
@@ -4552,6 +5237,9 @@
           "outputTokens": {
             "type": "integer"
           },
+          "priceRead": {
+            "type": "string"
+          },
           "priced": {
             "type": "boolean"
           }
@@ -4559,12 +5247,19 @@
         "required": [
           "model",
           "cost",
-          "priced"
+          "priced",
+          "costEur"
         ],
         "type": "object"
       },
       "UsageReport": {
         "properties": {
+          "byClass": {
+            "items": {
+              "$ref": "#/components/schemas/ClassCost"
+            },
+            "type": "array"
+          },
           "byModel": {
             "items": {
               "$ref": "#/components/schemas/UsageRecord"
@@ -4580,15 +5275,144 @@
           "complete": {
             "type": "boolean"
           },
+          "priceRead": {
+            "type": "string"
+          },
           "totalCost": {
+            "type": "number"
+          },
+          "totalCostEur": {
             "type": "number"
           }
         },
         "required": [
           "byNode",
           "byModel",
+          "byClass",
           "totalCost",
+          "totalCostEur",
           "complete"
+        ],
+        "type": "object"
+      },
+      "UsageResp": {
+        "properties": {
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/UsageSum"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      },
+      "UsageSum": {
+        "properties": {
+          "apiKeyId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "apiKeyShareId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "audioInputTokens": {
+            "type": "integer"
+          },
+          "audioOutputTokens": {
+            "type": "integer"
+          },
+          "audioSeconds": {
+            "type": "number"
+          },
+          "cachedAudioInputTokens": {
+            "type": "integer"
+          },
+          "cachedInputTokens": {
+            "type": "integer"
+          },
+          "costEur": {
+            "type": "number"
+          },
+          "costUsd": {
+            "type": "number"
+          },
+          "day": {
+            "type": "string"
+          },
+          "gameId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "gameShareId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "images": {
+            "type": "integer"
+          },
+          "inputTokens": {
+            "type": "integer"
+          },
+          "institutionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modelClass": {
+            "$ref": "#/components/schemas/ModelClass"
+          },
+          "month": {
+            "type": "string"
+          },
+          "outputTokens": {
+            "type": "integer"
+          },
+          "payingInstitutionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "priceRead": {
+            "type": "string"
+          },
+          "priced": {
+            "type": "boolean"
+          },
+          "rateRead": {
+            "type": "string"
+          },
+          "sessions": {
+            "type": "integer"
+          },
+          "turns": {
+            "type": "integer"
+          },
+          "workshopId": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "costUsd",
+          "priced",
+          "inputTokens",
+          "cachedInputTokens",
+          "outputTokens",
+          "audioInputTokens",
+          "cachedAudioInputTokens",
+          "audioOutputTokens",
+          "audioSeconds",
+          "images",
+          "sessions",
+          "turns"
         ],
         "type": "object"
       },
@@ -5024,6 +5848,15 @@
         ],
         "type": "object"
       },
+      "VoiceChoice": {
+        "enum": [
+          "male",
+          "female",
+          "any",
+          "custom"
+        ],
+        "type": "string"
+      },
       "VoiceSampleReq": {
         "properties": {
           "genre": {
@@ -5032,12 +5865,16 @@
           "scenario": {
             "type": "string"
           },
+          "voice": {
+            "type": "string"
+          },
           "voiceStyle": {
             "type": "string"
           }
         },
         "required": [
           "genre",
+          "voice",
           "voiceStyle",
           "scenario"
         ],
@@ -5064,6 +5901,24 @@
           "contentType",
           "stored",
           "ownVoice"
+        ],
+        "type": "object"
+      },
+      "VoiceSlot": {
+        "properties": {
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/VoiceChoice"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "choices"
         ],
         "type": "object"
       },
@@ -8061,6 +8916,53 @@
           }
         ],
         "summary": "Reviews a game's form as the editor holds it, saved or"
+      }
+    },
+    "/api/games/theme": {
+      "post": {
+        "description": "The game as the editor holds it, saved or not; the theme is one of those\nGET /api/themes lists. The editor asks for it when an author saves a game\nwhose theme is left on automatic, and saves the game with the theme\npicked. Nothing is stored here.\n\nThe caller pays with their own keys, as for a review: workshop,\norganisation, own, site; never a game's sponsor. None: 400 no_api_key; a\nkey its provider rejects: 400 invalid_api_key; a provider that fails or\ntakes too long: 503 ai_error.",
+        "operationId": "postApiGamesTheme",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickThemeReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PickThemeResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Picks the theme that fits a game."
       }
     },
     "/api/games/{id}": {
@@ -11408,6 +12310,35 @@
         "summary": "Deletes one of the caller's sessions; someone"
       }
     },
+    "/api/site": {
+      "get": {
+        "description": "Public: the login page shows it before anyone signs in. The branding as it\napplies, and the defaults a field the admin never set shows.",
+        "operationId": "getApiSite",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Returns how the site presents itself."
+      }
+    },
     "/api/status": {
       "get": {
         "description": "Mode (development or production), uptime, last backup, active identity providers, and every registered status provider.",
@@ -11475,6 +12406,231 @@
         "summary": "Returns the three site-wide age-based prompt"
       }
     },
+    "/api/system/engine-models": {
+      "get": {
+        "description": "the model each tier runs each task on, and the model table, each as it\nruns and as the code sets it, with the admin's changes marked.",
+        "operationId": "getApiSystemEngine-models",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineModelsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Shows the admin the engine's models: per platform"
+      }
+    },
+    "/api/system/engine-models/assignment": {
+      "put": {
+        "description": "The model must be in the platform's model table and fit the task: a\nhearing model takes audio, an image model makes pictures, a story or\nspeech model has a context window (400 otherwise). A picture takes a\nquality (low, medium, high; empty keeps the tier's). An empty model gives\nthe task back its default. Answers the engine's models as they now are.",
+        "operationId": "putApiSystemEngine-modelsAssignment",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignEngineModelReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineModelsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Assigns a model to a tier's task; admins only."
+      }
+    },
+    "/api/system/engine-models/entry": {
+      "put": {
+        "description": "the model if the table lacks it; admins only.\n\nNull facts give a code model back the code's figures and remove a model\nthe admin added. A model a tier runs a task on cannot leave the table or\nlose what the task needs (400). A change to a code model applies until the\nnext app version. Answers the engine's models as they now are.\n\nA model whose facts name a priceListId has its price read from a published\nprice list, once a day: its entry names that price or none, and any other\nprice is refused (400). Its window and media are set as any model's.",
+        "operationId": "putApiSystemEngine-modelsEntry",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetEngineModelEntryReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineModelsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Sets a model's entry in the model table, adding"
+      }
+    },
+    "/api/system/engine-models/probe": {
+      "post": {
+        "description": "request its type takes; admins only.\n\nPaid by the admin's own payers on the platform (400 no_api_key without\none). Text and image models only for now; any other type answers\nproblem \"no_probe\". A model that does not answer is a result, with the\nprovider's message.",
+        "operationId": "postApiSystemEngine-modelsProbe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProbeEngineModelReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProbeEngineModelResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Asks whether a model answers, with the smallest"
+      }
+    },
+    "/api/system/engine-models/reset": {
+      "post": {
+        "description": "models (\"assignments\"), or its model table back the code's figures\n(\"entries\", keeping the entries of added models a tier runs); admins only.\nAnswers the engine's models as they now are.",
+        "operationId": "postApiSystemEngine-modelsReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetEngineModelsReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineModelsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Gives a platform's tasks back their default"
+      }
+    },
     "/api/system/settings": {
       "get": {
         "operationId": "getApiSystemSettings",
@@ -11511,7 +12667,7 @@
         "summary": "Returns the site-wide settings to an admin."
       },
       "patch": {
-        "description": "Only the fields sent change. The default AI quality tier cannot be empty;\nan empty free-use tier or constraint clears it. Answers with the settings\nas stored.",
+        "description": "Only the fields sent change. The default AI quality tier cannot be empty;\nan empty free-use tier clears it; a constraint emptied, or set to its\ndefault, is the default again. The session retention is whole hours, 0 or\nmore. The mail server changes as a whole, but for its password: absent, it\nstays; empty, it is cleared. Answers with the settings as they apply; the\npassword never.",
         "operationId": "patchApiSystemSettings",
         "requestBody": {
           "content": {
@@ -11554,6 +12710,53 @@
           }
         ],
         "summary": "Updates the site-wide settings; admins only."
+      }
+    },
+    "/api/system/settings/branding": {
+      "patch": {
+        "description": "Fields by name: a value sets the field (an empty one hides a link or\naddress; the site name cannot be empty), null gives it back its default.\nFields not sent stay. Answers how the site now presents itself.",
+        "operationId": "patchApiSystemSettingsBranding",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSiteBrandingReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Changes the site's branding; admins only."
       }
     },
     "/api/system/settings/free-use-key": {
@@ -11755,6 +12958,138 @@
           }
         ],
         "summary": "Request the install of a version"
+      }
+    },
+    "/api/usage": {
+      "get": {
+        "description": "dollars, the amounts used, and the sessions and turns played. One query\nserves every view of usage: the filters narrow what is summed, groupBy\nsplits the sum into rows.\n\nUsage has a purpose: play is the playing of a session, edit everything\nelse a key pays for (a cover, a voice sample, a review of the form, the\nchoice of a theme, the admin's model test). A session's usage counts on\nthe day the session started, also when it is played over several days;\nedit usage counts on the day it was used. Usage of edit belongs to no\nsession, game, workshop, share link or place of play.\n\nEvery filter is optional, and they combine: from and to bound the days\n(YYYY-MM-DD, both included), the ids name one key, share, organisation,\nworkshop, game or share link each, purpose one purpose. Usage has two\norganisations: institutionId is where the session was played (the\nworkshop's organisation, else the player's own), payingInstitutionId the\none the paying share of the key belongs to (for a sponsorship or a share\nlink, the share it draws from). gameShareId is the share or embed link the\nsession was played through.\n\nIn place of an id, none asks for the usage that has no such value:\ninstitutionId=none is what was played outside every organisation,\npayingInstitutionId=none what a key paid that is shared with none,\nworkshopId=none what was played outside workshops, gameShareId=none what\nwas played without a link, gameId=none the usage of no game. Edit usage has\nnone of these but the paying organisation, so with none it is summed too\nunless purpose=play leaves it out. A key and a share are on all usage and\ntake an id only.\n\ngroupBy names the groupings, repeated to combine them; the rows come\nordered by their values, in the order the groupings are named. Without\ngroupBy the answer is one row, the sum of everything. Where there is\nneither usage nor a session, there is no row. A filter or grouping\nthe query does not know, a day that is none, a to before its from, and an\nid that is none are refused with 400.\n\nA key's owner gets the usage of their own keys, an admin all usage. Usage\nthe caller may not see is left out of the sums; a caller who may see none\ngets no rows.",
+        "operationId": "getApiUsage",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "apiKeyId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "apiKeyShareId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "institutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "payingInstitutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workshopId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "gameId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "gameShareId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "purpose",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/UsagePurpose"
+            }
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "groupBy",
+            "required": false,
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/UsageGroup"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Sums the usage of AI models: the estimated cost in US"
       }
     },
     "/api/user/me": {
@@ -12749,7 +14084,7 @@
     },
     "/api/voices/new": {
       "post": {
-        "description": "answers its sample, as VoiceSampleEndpoint does. The voice made before for\nthat key and style, and its sample, are deleted: every game with exactly\nthis voice style on this key speaks in the new voice from now on. A genre\nthat makes no voices of its own, or an empty voice style, makes none and\nonly plays the built-in voice.",
+        "description": "answers its sample, as VoiceSampleEndpoint does. The voice made before for\nthat key and style, and its sample, are deleted: every game with exactly\nthis voice style on this key speaks in the new voice from now on. Only for\na voice set to custom, as VoiceSampleEndpoint; an empty voice style makes\nnone and only plays the built-in voice.",
         "operationId": "postApiVoicesNew",
         "requestBody": {
           "content": {
@@ -12796,7 +14131,7 @@
     },
     "/api/voices/sample": {
       "post": {
-        "description": "neutral sample line, the same for every game, in the caller's language,\nand answers it as audio. It reads the form as it is, so a game not yet\nsaved is heard too.\n\nA genre that makes voices of its own (makesVoices in /api/genres) speaks\nin the voice made for the voice style on the paying key: the first sample\nmakes the voice when there is none and keeps the sample, and later ones\nplay it without asking the provider (stored: true). Otherwise, and with an\nempty voice style, a built-in voice speaks, as the style steers it.\n\nThe caller pays with their own keys, as in the editor: workshop,\norganisation, own, site; never a game's sponsor. None that speaks live:\n400 no_api_key; a key its provider rejects: 400 invalid_api_key; a\nprovider that fails: 503 ai_error.",
+        "description": "neutral sample line, the same for every game, in the caller's language,\nand answers it as audio. It reads the form as it is, so a game not yet\nsaved is heard too.\n\nOnly a voice set to custom, in a genre that offers it, is heard (a choice\nin voiceSlots of /api/genres): with a built-in choice the session casts its\nown voice, so a sample would mislead, and anything else is refused with\n400 voice_not_custom. The voice made for the voice style on the paying key\nspeaks: the first sample makes the voice when there is none and keeps the\nsample, and later ones play it without asking the provider (stored: true).\nWith an empty voice style a built-in voice speaks.\n\nThe caller pays with their own keys, as in the editor: workshop,\norganisation, own, site; never a game's sponsor. None that speaks live:\n400 no_api_key; a key its provider rejects: 400 invalid_api_key; a\nprovider that fails: 503 ai_error.",
         "operationId": "postApiVoicesSample",
         "requestBody": {
           "content": {
@@ -12838,7 +14173,7 @@
             "cookieAuth": []
           }
         ],
-        "summary": "Has the voice a game of the genre speaks in say a"
+        "summary": "Has the voice made for a game's voice style say a"
       }
     },
     "/api/workshops": {

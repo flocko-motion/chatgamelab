@@ -13,7 +13,6 @@ import (
 	"cgl/core/internal/store"
 	"cgl/db"
 	"cgl/functional"
-	"cgl/legal"
 	"cgl/obj"
 
 	"engine"
@@ -103,10 +102,7 @@ type linkPlayRow struct {
 
 // linkPlay loads a share link by its token or its id, with its payer.
 func linkPlay(ctx context.Context, token sql.NullString, id uuid.NullUUID) (*linkPlayRow, error) {
-	declaration := legal.CurrentDeclaration()
-	rows, err := store.Queries().V2ShareLinkPlay(ctx, db.V2ShareLinkPlayParams{
-		Token: token, ID: id, DeclarationVersion: declaration.Version, DeclarationHash: declaration.Hash,
-	})
+	rows, err := store.Queries().V2ShareLinkPlay(ctx, db.V2ShareLinkPlayParams{Token: token, ID: id})
 	if err != nil {
 		return nil, err
 	}
@@ -142,7 +138,7 @@ func linkPlay(ctx context.Context, token sql.NullString, id uuid.NullUUID) (*lin
 			LinkID: r.ID, WorkshopID: ptrUUID(r.WorkshopID), OrganisationID: ptrUUID(r.InstitutionID),
 			AuthorID: ptrUUID(r.CreatedBy),
 			Payer: Payer{
-				ShareID: &k.ID, KeyID: k.KeyID, KeyName: k.Name, Platform: k.Platform,
+				ShareID: k.ID, KeyID: k.KeyID, KeyName: k.Name, Platform: k.Platform,
 				Tier: tier.String, Source: obj.ApiKeyTypeSponsor, chosen: true,
 			}.lastChecked(k.LastUsageSuccess, k.LastErrorCode),
 		},
@@ -218,10 +214,11 @@ func ReadPlayRuleFacts(ctx context.Context, link *LinkPlay) (PlayRuleFacts, erro
 	if err != nil {
 		return facts, err
 	}
+	site := siteRulesOf(settings)
 	facts.Site = map[string]*string{
-		obj.AgeGroupU13:  nullString(settings.PromptConstraintU13),
-		obj.AgeGroupU13p: nullString(settings.PromptConstraintU13p),
-		obj.AgeGroupU18:  nullString(settings.PromptConstraintU18),
+		obj.AgeGroupU13:  site.U13,
+		obj.AgeGroupU13p: site.U13p,
+		obj.AgeGroupU18:  site.U18,
 	}
 	return facts, nil
 }
@@ -302,6 +299,7 @@ var ErrNoPlaysLeft = sessionstore.ErrNoPlaysLeft
 
 // Resuming is a stored session as its resume needs it.
 type Resuming struct {
+	id       uuid.UUID
 	GameID   uuid.UUID
 	Platform string
 	LinkPays *Payer // the link's key, while the link exists and its key is on the session's platform
@@ -321,7 +319,7 @@ func ResumeSession(ctx context.Context, id uuid.UUID) (*Resuming, error) {
 	if err != nil {
 		return nil, engine.Refuse(engine.ProblemUnknown, "there is no session "+id.String())
 	}
-	r := &Resuming{GameID: row.GameID, Platform: row.Platform, Store: sessionstore.SessionStore{}}
+	r := &Resuming{id: id, GameID: row.GameID, Platform: row.Platform, Store: sessionstore.SessionStore{}}
 	if cover, err := store.Queries().V2GameCover(ctx, row.GameID); err == nil {
 		r.Cover = cover.Image
 	} else if !errors.Is(err, sql.ErrNoRows) {
@@ -334,6 +332,16 @@ func ResumeSession(ctx context.Context, id uuid.UUID) (*Resuming, error) {
 		}
 	}
 	return r, nil
+}
+
+// PaidBy settles who pays for the resumed session from here on: each resume
+// picks a payer anew, and what the session spends counts on its share. Only
+// a payer the core picked pays.
+func (r *Resuming) PaidBy(ctx context.Context, p Payer) error {
+	if !p.chosen {
+		return forbidden("this key is not yours to use")
+	}
+	return store.Queries().V2SetSessionPayer(ctx, db.V2SetSessionPayerParams{ID: r.id, ShareID: p.ShareID})
 }
 
 // guestName is like "guest-red-dragon-a1b2": the suffix keeps it unique, as

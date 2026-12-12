@@ -25,6 +25,8 @@ import type {
   PrivateShareStatusResp,
   ReviewGameReq,
   ReviewGameResp,
+  PickThemeReq,
+  PickThemeResp,
   VoiceSampleReq,
   VoiceSampleResp,
 } from "../generated/api.gen";
@@ -322,6 +324,17 @@ export function useNewVoice() {
 export function useReviewGame() {
   return useMutation<ReviewGameResp, ApiError, ReviewGameReq>({
     mutationFn: (req) => api.postApiGamesReview(req).then((response) => response.data),
+  });
+}
+
+/**
+ * Picks the theme that fits a game, as the editor holds it, saved or not;
+ * paid with the caller's own keys. Nothing is cached: the editor asks once,
+ * when it saves a game whose theme is left on automatic.
+ */
+export function usePickTheme() {
+  return useMutation<PickThemeResp, ApiError, PickThemeReq>({
+    mutationFn: (req) => api.postApiGamesTheme(req).then((response) => response.data),
   });
 }
 

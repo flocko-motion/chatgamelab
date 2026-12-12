@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "511c1a97217e633a",
   "auth": {
     "ageGroup": {
       "description": "To nám pomáhá uplatňovat správnou ochranu a obsahové pokyny pro váš účet.",
       "label": "Věková a ochranná skupina",
       "u13": "13–17 let, bez souhlasu rodičů",
-      "u13Description": "Můžete používat ChatGameLab. Na váš účet se budou vztahovat přísnější ochranná nastavení.",
+      "u13Description": "Můžeš používat {{siteName}}. Pro tvůj účet budou platit přísnější nastavení ochrany.",
       "u13p": "13–17 let, se souhlasem rodičů",
-      "u13pDescription": "Můžete používat ChatGameLab, pokud s tím rodiče souhlasí.",
+      "u13pDescription": "Můžeš používat {{siteName}}, pokud s tím souhlasí tvoji rodiče.",
       "u18": "18 let a více",
-      "u18Description": "Můžete používat ChatGameLab.",
+      "u18Description": "Můžeš používat {{siteName}}.",
       "under13": "Mladší 13 let",
-      "under13Blocker": "Ještě si nemůžete vytvořit vlastní účet. Pokud vám je méně než 13 let, můžete ChatGameLab používat pouze prostřednictvím mládežnické organizace.",
-      "under13Description": "Ještě si nemůžete vytvořit vlastní účet. Pokud vám je méně než 13 let, můžete ChatGameLab používat pouze prostřednictvím mládežnické organizace."
+      "under13Blocker": "Zatím si nemůžeš vytvořit vlastní účet. Pokud ti ještě nebylo 13 let, můžeš {{siteName}} používat pouze prostřednictvím organizace pro děti a mládež.",
+      "under13Description": "Zatím si nemůžeš vytvořit vlastní účet. Pokud ti ještě nebylo 13 let, můžeš {{siteName}} používat pouze prostřednictvím organizace pro děti a mládež."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Počkejte prosím, než vás přesměrujeme na přihlašovací stránku.",
         "title": "Přesměrování na Auth0..."
       },
-      "role": {
-        "admin": "Přihlásit se jako administrátor",
-        "guest": "Přihlásit se jako host",
-        "student": "Přihlásit se jako student",
-        "teacher": "Přihlásit se jako učitel"
-      },
       "unavailable": {
         "message": "Tato instance nenabízí přihlašování. Hosté ve workshopu mohou místo toho zadat svůj kód.",
         "title": "Přihlášení není k dispozici"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "Takto se zobrazujete v ChatGameLab (nejvýše 24 znaků).",
+      "accountNameDescription": "Takto se zobrazíš v {{siteName}} (maximálně 24 znaků).",
       "accountNameLabel": "Zobrazované jméno",
       "cityLabel": "Město",
       "confirmAdult": "Je mi alespoň 18 let.",
@@ -60,9 +53,10 @@
         "emailDescription": "Na tuto adresu zašleme potvrzení s textem prohlášení.",
         "introExisting": "Vaše organizace „{{name}}“ nyní má prohlášení, které je potvrzeno online. Nahrazuje uživatelskou smlouvu, kterou jste dříve podepsali. Přečtěte si ho a souhlaste s ním jménem své instituce.",
         "introNewVersion": "Prohlášení bylo aktualizováno (verze {{version}}). Přečtěte si novou verzi a souhlaste s ní jménem své organizace „{{name}}“.",
-        "introWithdrawn": "Souhlas vaší organizace „{{name}}“ s prohlášením byl odvolán, proto je pozastavena. Přečtěte si prohlášení a souhlaste s ním jménem své instituce, abyste mohli ChatGameLab znovu používat.",
+        "introWithdrawn": "Souhlas vaší organizace „{{name}}“ s prohlášením byl odvolán, proto je její přístup pozastaven. Přečtěte si prosím prohlášení a jménem vaší instituce s ním znovu souhlaste, abyste mohli {{siteName}} opět používat.",
+        "later": "Později",
         "logout": "Odhlásit se",
-        "oneHeadIsEnough": "Stačí, když souhlasí jeden vedoucí organizace. Do té doby je vaše organizace pozastavena: její členové nemohou ChatGameLab používat.",
+        "oneHeadIsEnough": "Stačí, když souhlas udělí jedna osoba z vedení organizace. Do té doby je přístup vaší organizace pozastaven: její členové nemohou používat {{siteName}}.",
         "submit": "Souhlasit",
         "title": "Potvrdit prohlášení"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Nejvýše {{max}} znaků. Zkraťte text nebo vyberte návrh."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Opustit workshop",
-        "message": "Opravdu chcete opustit tento workshop? Pro znovupřipojení budete potřebovat nový odkaz s pozvánkou.",
-        "title": "Opustit workshop?"
-      },
-      "leaveWorkshop": "Opustit workshop",
-      "organization": "Organizace",
-      "role": "Účastník workshopu",
-      "workshop": "Workshop"
-    },
     "profile": {
-      "ageGroup": "Věková skupina",
-      "ageGroupDescription": "Určuje, která pravidla pro obsah se na vaše hry vztahují. Můžete to kdykoli změnit.",
       "ageGroupSection": "Věková a ochranná skupina",
-      "ageGroupU13": "13–17 let",
-      "ageGroupU18": "18+",
       "gamesCreated": "Vytvořené hry",
       "gamesPlayed": "Odehrané hry",
       "guestCode": {
@@ -153,20 +132,13 @@
       "noOrganization": "Žádná organizace",
       "noRole": "Není přiřazena žádná role",
       "organization": "Organizace",
-      "organizationSection": "Organizace \u00026 role",
-      "participantCode": {
-        "error": "Přístupový kód se nepodařilo načíst.",
-        "hint": "Vyfoťte si tento kód nebo si ho zapište a nikomu ho neukazujte. Kdykoli a na jakémkoli zařízení se s ním můžete vrátit ke svému účtu: na domovské stránce zadejte slova pod „Zadat kód“ nebo naskenujte QR kód.",
-        "longTokenHint": "Vyfoťte si QR kód nebo si uložte odkaz a nikomu ho neukazujte. Kdykoli se s ním můžete vrátit ke svému účtu. Vedoucí workshopu vám může po obnovení přístupu poskytnout krátký čtyřslovný kód.",
-        "title": "Váš přístupový kód"
-      },
+      "organizationSection": "Organizace \u0026 role",
       "role": "Role",
       "roles": {
         "admin": "Administrátor",
         "guest": "Host",
         "head": "Vedoucí organizace",
         "individual": "Jednotlivec",
-        "participant": "Účastník",
         "staff": "Vedoucí workshopu"
       },
       "statisticsSection": "Statistiky",
@@ -175,12 +147,6 @@
       "workshopSection": "Workshop a organizace"
     },
     "register": {
-      "ageGroupLabel": "Věková skupina",
-      "ageGroupRequired": "Vyberte prosím svou věkovou skupinu",
-      "ageGroupU13": "13–17 let",
-      "ageGroupU18": "18 nebo více",
-      "ageGroupUnder13": "Méně než 13",
-      "ageGroupUnder13Error": "Abyste mohli ChatGameLab používat, musíte být starší 13 let.",
       "cancelButton": "Zrušit",
       "emailDescription": "Volitelné. Použijeme ho pro důležitá upozornění.",
       "emailLabel": "E-mailová adresa",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Už máte účet?",
       "backButton": "Zpět",
-      "chooseType": "Jak chcete ChatGameLab používat?",
+      "chooseType": "Jak chceš {{siteName}} používat?",
       "continueButton": "Pokračovat k registraci",
       "description": "Jako poskytovatele ověřování používáme Auth0 ke správě uživatelských účtů. Budete přesměrováni na Auth0, kde si účet vytvoříte, a poté se vrátíte sem k dokončení profilu.",
-      "educatorDescription": "Používejte ChatGameLab na workshopech, ve třídách nebo ve vaší organizaci",
-      "educatorModal": {
-        "closeButton": "Zavřít",
-        "copied": "Zkopírováno!",
-        "copyEmail": "Zkopírovat e-mail",
-        "eduInfo": "Získejte více informací o používání ChatGameLab pro vzdělávací účely:",
-        "intro": "Chcete-li používat ChatGameLab ve vaší organizaci (škole, univerzitě, instituci), postupujte takto:",
-        "registerButton": "Vytvořit osobní účet",
-        "step1": "1. Vytvořte osobní účet",
-        "step1Description": "Nejprve si vytvořte osobní účet. Bude sloužit jako vaše přihlášení do platformy.",
-        "step2": "2. Pošlete nám e-mail",
-        "step2Description": "Napište e-mail na",
-        "step2Item1": "Vaši registrovanou e-mailovou adresu",
-        "step2Item2": "Název vaší organizace (škola, instituce atd.)",
-        "step2WithInfo": "s:",
-        "step3": "3. My nastavíme vaši organizaci",
-        "step3Description": "Vytvoříme vaši organizaci a nastavíme vás jako vedoucího. Poté můžete zvát kolegy a připravovat workshopy.",
-        "title": "Přístup pro pedagogy a profesionály"
-      },
-      "educatorTitle": "Pedagog / profesionál",
+      "educatorDescription": "Používej {{siteName}} na workshopech, ve třídě nebo ve své organizaci",
       "individualDescription": "Vytvářejte a hrajte textová dobrodružství poháněná AI",
       "individualTitle": "Osobní účet",
       "loginLink": "Přihlásit se",
       "organizationExistingAccount": "Organizace se registrují s novým přihlášením. Máte již účet?",
-      "organizationIntro": "Pro střediska pro mládež, školy a další instituce, které chtějí ChatGameLab používat při workshopech.",
+      "organizationIntro": "Pro centra pro děti a mládež, školy a další instituce, které chtějí {{siteName}} používat na workshopech.",
       "organizationStep1": "Vytvoříte si přihlášení pomocí Auth0 (e-mail a heslo).",
       "organizationStep2": "Zadáte údaje o sobě a své instituci, stanovíte pravidlo ochrany dětí a mládeže a souhlasíte s prohlášením.",
       "organizationStep3": "Po odeslání formuláře bude organizace ihned aktivována a vy můžete vytvářet workshopy.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Účet",
-      "ageGroupDescription": "Určuje, která pravidla pro obsah se na vaše hry vztahují.",
-      "ageGroupLabel": "Věková skupina",
-      "ageGroupU13": "13–17 let",
-      "ageGroupU18": "18 nebo více",
-      "emailChangeNote": "Pro změnu e-mailové adresy kontaktujte administrátora webu.",
       "emailDescription": "Volitelné. Organizace vás prostřednictvím této adresy zvou; žádný jiný účet ji nesmí používat.",
       "emailLabel": "E-mail",
       "emailPlaceholder": "vy@example.org",
@@ -288,9 +230,7 @@
           "title": "Smazat pozvánku"
         },
         "role": "Role",
-        "searchPlaceholder": "Hledejte podle e-mailu, role, stavu nebo organizace...",
         "sort": {
-          "label": "Řadit podle",
           "modifiedAt-asc": "Upraveno (nejstarší)",
           "modifiedAt-desc": "Upraveno (nejnovější)",
           "organization-asc": "Organizace (A–Z)",
@@ -347,7 +287,6 @@
         "postalCode": "PSČ",
         "removeMember": "Odebrat člena",
         "removeMemberConfirm": "Opravdu chcete odstranit {{name}} z této organizace?",
-        "searchPlaceholder": "Hledat organizace...",
         "sendInvite": "Poslat pozvánku",
         "status": "Stav a souhlas",
         "statusActive": "Aktivní",
@@ -364,16 +303,6 @@
         "title": "Správa organizací"
       },
       "registrations": {
-        "bell": {
-          "empty": "V posledních dvou týdnech se nezaregistrovala žádná organizace.",
-          "intro_one": "Tato organizace se zaregistrovala v posledních dvou týdnech a již byla aktivována.",
-          "intro_other": "Těchto {{count}} organizací se zaregistrovalo v posledních dvou týdnech a již byly aktivovány.",
-          "label": "Nové organizace",
-          "later": "Později",
-          "open": "Přejít na přehled",
-          "suspendHint": "E-mailové adresy se v současnosti nepotvrzují. Krátce zkontrolujte nové organizace a v přehledu je pozastavte, pokud je něco v nepořádku.",
-          "title": "Nové organizace"
-        },
         "date": "Registrováno",
         "description": "Organizace, které se samy zaregistrovaly v posledních dvou týdnech. Jsou ihned aktivní bez potvrzení e-mailové adresy; prohlédněte si je a případně některou pozastavte.",
         "empty": "V posledních dvou týdnech se sama nezaregistrovala žádná organizace.",
@@ -396,8 +325,6 @@
           "all": "Všichni uživatelé",
           "noGuests": "Bez hostů"
         },
-        "hideGuests": "Skrýt hosty ({{count}})",
-        "hideGuestsShort": "Hosté ({{count}})",
         "joined": "Připojil se",
         "loadError": "Nepodařilo se načíst uživatele",
         "makeAdmin": "Udělá admina",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Odebrat roli administrátora",
         "removeAdminWarning": "Tento uživatel přijde o všechna administrátorská oprávnění.",
         "role": "Role",
-        "searchPlaceholder": "Hledejte podle jména, e-mailu, role nebo organizace...",
-        "showing": "Zobrazuje se {{count}} z {{total}} uživatelů",
         "signUpInProgress": "Registrace probíhá",
         "signingUp": "Registruje se",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "E-mail (Z–A)",
           "joined-asc": "Připojen (nejstarší)",
           "joined-desc": "Připojen (nejnovější)",
-          "label": "Řadit podle",
           "name-asc": "Jméno (A–Z)",
           "name-desc": "Jméno (Z–A)",
           "organization-asc": "Organizace (A–Z)",
@@ -458,7 +382,6 @@
       "high": "Vysoká",
       "label": "Úroveň kvality AI",
       "low": "Úsporná",
-      "max": "Max (Premium + Audio)",
       "medium": "Vyvážená",
       "newSessionsOnly": "Tato úroveň se vztahuje pouze na nové relace. Stávající relace si ponechají úroveň, se kterou začaly.",
       "serverDefault": "Výchozí serveru"
@@ -470,7 +393,6 @@
         "message": "Vytvoří se kopie hry „{{name}}“ ve vaší knihovně.",
         "title": "Kopírovat hru"
       },
-      "copyGame": "Kopírovat hru",
       "empty": {
         "conditions": {
           "favorites": "mezi vašimi oblíbenými",
@@ -578,11 +500,9 @@
         "revokeGameShare": "Zrušit odkaz ke sdílení",
         "revokePrivateShare": "Zrušit odkaz ke sdílení",
         "sponsorships": "Sponzorování her",
-        "toggle": "Sdílení \u00026 sponzorování",
+        "toggle": "Sdílení \u0026 sponzorování",
         "unknownGame": "Neznámá hra",
         "unknownOrg": "Neznámá organizace",
-        "unknownUser": "Neznámý uživatel",
-        "unknownWorkshop": "Neznámý workshop",
         "unlimited": "Neomezený počet použití"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "např. jablko vydra věž",
       "submit": "Pokračovat",
       "title": "Zadat kód",
-      "unknown": "Takto se dovnitř nedostanete. Nejprve zkontrolujte pravopis – slovo po slovu. Na pomlčkách ani mezerách nezáleží. Pokud je kód správně, možná už není platný: kódy lze změnit a po skončení workshopu přístup končí. Požádejte pak vedoucího workshopu o nový kód.",
+      "unknown": "Takto se dovnitř nedostanete. Nejprve zkontrolujte pravopis – slovo po slovu. Na pomlčkách ani mezerách nezáleží. Pokud je kód správně, možná už není platný: kódy lze změnit nebo vedoucí workshop mohl ukončit (to se může stát kdykoli po workshopu). Požádejte pak vedoucího workshopu o nový kód.",
       "wrongLength": "Kód se skládá ze tří nebo čtyř slov."
     },
     "error": "Chyba",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institute for Educational Research and Innovation",
       "programmedBy": "Programoval"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "Brzy si tu budete moci znovu zahrát.",
-        "title": "Herní přehrávač se přepracovává"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Smazat",
-        "edit": "Upravit",
-        "export": "Exportovat",
-        "play": "Hrát",
-        "view": "Zobrazit"
-      },
       "badges": {
         "myGame": "Moje hra",
         "public": "Veřejná",
@@ -686,7 +591,6 @@
         "namePlaceholder": "např. Vesmírné dobrodružství",
         "publicDescription": "Veřejné hry jsou viditelné a hratelné pro všechny uživatele na této platformě.",
         "publicLabel": "Zpřístupnit hru veřejně",
-        "publicOwnerOnly": "Hru může zveřejnit pouze její tvůrce.",
         "submit": "Vytvořit hru",
         "title": "Vytvořit novou hru"
       },
@@ -711,11 +615,12 @@
         "imageStyleHint": "Například: kreslený, realistický, pixel art, akvarel...",
         "name": "Název hry",
         "scenario": "O čem je hra?",
-        "scenarioHint": "Stručně popište: Jak hra funguje? Jaký je herní svět? Jazyk \u0002a6 tón (např. španělština pro žáky šesté třídy)?\nJakou roli má hráč? Napište „Hráč …“.\nPokud chcete, aby AI převzala roli konkrétní osoby, napište „Jste …“.\nJaký je cíl? Jak hráč pozná, že vyhrál?",
+        "scenarioHint": "Stručně popište: Jak hra funguje? Jaký je herní svět? Jazyk \u0026 tón (např. španělština pro žáky šesté třídy)?\nJakou roli má hráč? Napište „Hráč …“.\nPokud chcete, aby AI převzala roli konkrétní osoby, napište „Jste …“.\nJaký je cíl? Jak hráč pozná, že vyhrál?",
         "scenarioPlaceholder": "Jste průzkumník v tajemném lese. Vaším cílem je najít ukrytý poklad...",
         "statusFields": "Hodnoty hry",
         "statusFieldsHint": "Co má hra sledovat? Například zdraví, body nebo munici. Hra si tyto hodnoty pamatuje a během hraní je aktualizuje.",
         "theme": "Vzhled",
+        "themeAuto": "Automaticky (podle hry)",
         "themeDefault": "Výchozí vzhled",
         "themeHint": "Vzhled, ve kterém se hra hraje.",
         "voiceStyle": "Styl hlasu",
@@ -764,7 +669,7 @@
           "keep": "Ponechat",
           "keepFile": "Ponechte si soubor a hru můžete později znovu importovat sem nebo na jiný server ChatGameLab.",
           "label": "Smazat hru",
-          "whatGoes": "„{{name}}“ bude nadobro pryč: její karta, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
+          "whatGoes": "„{{name}}“ bude nadobro pryč: její název, příběh, obrázky i odkazy pro sdílení. Hráči ji už nebudou moci spustit. Tuto akci nelze vrátit zpět."
         },
         "done": "hotovo",
         "doneButton": "Hotovo",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Kopírovat úryvek kódu",
           "incomplete": "Vyberte, co se má zaplatit, abyste získali úryvek kódu.",
+          "mode": "Jak se hra hraje",
+          "modeChoose": "Hráč vybírá",
+          "modeHint": "Tuto hru lze hrát živě nebo střídavě na tahy. Předem vyber jednu možnost a přeskoč otázku; pokud klíč podporuje jen jednu možnost, použije se ta.",
           "noKeys": "Nemáte žádný funkční klíč AI, kterým by bylo možné platit. Přidejte nějaký nebo o něj požádejte svou organizaci.",
           "noOrganisation": "Vkládání je určeno pro hry organizace: hry vytvořené na jejích workshopech nebo jejím vedením a zaměstnanci. Tato hra nepatří žádné organizaci.",
           "noPages": "Nejprve zaregistrujte web své organizace: stránku, na které budou vaše hry spuštěny. Administrátor ji schválí a poté tam bude možné hru spustit.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "Váš server doplní ID návštěvníka a tohoto zobrazení stránky; callback vaší stránky obdrží obě.",
           "styleLink": "Upravte vzhled vlastním CSS →",
           "toggle": "Vložit na web",
-          "toggleHint": "Zobrazí tuto hru na ověřené stránce vaší organizace bez čehokoli od ChatGameLab kolem ní. Návštěvníci hrají jako hosté; vybraný klíč platí.",
+          "toggleHint": "Zobrazí tuto hru na ověřené stránce vaší organizace bez okolí {{siteName}}. Návštěvníci hrají jako hosté; platí klíč, který vyberete.",
           "waitingForApproval": "Stránka organizace čeká na schválení administrátorem. Do té doby se na ní hra nespustí."
         },
         "fillIn": "Vyplňte jednotlivé části, dokud nebudou všechny zelené.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Co hráči uvidí v galerii: název a krátký popis.",
-            "label": "Karta"
+            "label": "Název a popis"
           },
           "look": {
             "intro": "Jak vypadají obrázky hry a její stránka.",
@@ -834,6 +742,14 @@
             "label": "Zvuk"
           },
           "story": {
+            "duo": {
+              "intro": "Kdo jsou obě postavy a kde jejich rozhovor začíná.",
+              "label": "Postavy"
+            },
+            "encounter": {
+              "intro": "Kdo je postava a jak hráče přivítá.",
+              "label": "Postava"
+            },
             "intro": "Co se ve hře děje a jak začíná.",
             "label": "Příběh"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Jak zní příběh při předčítání."
           },
           "builtInVoice": "Vestavěný hlas",
+          "choices": {
+            "any": "Libovolný",
+            "custom": "Vlastní",
+            "female": "Ženský",
+            "male": "Mužský"
+          },
+          "choicesHint": "Mužský, ženský nebo libovolný: vestavěný hlas, který se hodí k příběhu.",
+          "customHint": "Vlastní: samostatný hlas vytvořený podle popisu.",
           "duo": {
             "voiceStyle": "Hlasy postav",
             "voiceStyleHint": "Každá postava dostane vlastní hlas."
@@ -895,10 +819,16 @@
             "greeting": "Dobrý den! Pojďte dál, posaďte se a řekněte mi, co vás sem přivádí.",
             "narration": "Příběh začíná tichého rána, kdy úzká stezka vede do neznáma."
           },
+          "slots": {
+            "a": "První postava",
+            "b": "Druhá postava",
+            "character": "Postava",
+            "narrator": "Vypravěč"
+          },
           "status": {
             "builtIn": "Zatím bez popisu: hra mluví vestavěným hlasem, dokud hlas nepopíšete.",
-            "ownVoice": "Vlastní hlas pro tento popis, vytvořený na vašem klíči AI.",
-            "steered": "Příběh předčítá vestavěný hlas podle zadaného popisu."
+            "cast": "Při spuštění hra vybere vestavěný hlas zvoleného typu, který se k příběhu hodí nejlépe. Popis určuje, jak hlas mluví.",
+            "ownVoice": "Vlastní hlas pro tento popis, vytvořený na vašem klíči AI."
           },
           "stop": "Zastavit ukázku"
         },
@@ -939,10 +869,6 @@
         "titleView": "Hra",
         "untitled": "Hra bez názvu"
       },
-      "empty": {
-        "description": "Vytvořte svou první hru a začněte s interaktivními dobrodružstvími poháněnými AI.",
-        "title": "Zatím žádné hry"
-      },
       "errors": {
         "loadFailed": "Nepodařilo se načíst hry. Zkuste to prosím znovu.",
         "nameRequired": "Název hry je povinný",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Vytvořeno",
         "creator": "Autor",
-        "me": "Já",
         "modified": "Upraveno",
         "name": "Název",
         "playCount": "Počet odehrání",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Dobrodružství",
-        "npc-duo": "Diskuse",
-        "npc-live": "Postava"
+        "discussion": "Debata",
+        "npc": "Postava"
       },
       "importExport": {
         "coverFailed": "Hra byla importována, ale její titulní obrázek se nepodařilo ověřit. V editoru můžeš vytvořit nový.",
@@ -982,7 +907,6 @@
         "importButton": "Importovat hru"
       },
       "newGame": "Nová hra",
-      "playNow": "Hrát hned",
       "privacyHint": "Název a popis hry se mohou stát veřejně viditelnými. Nepoužívejte prosím skutečná jména.",
       "privacyHintShort": "Může se stát veřejně viditelným – nepoužívejte prosím skutečná jména.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Aktivní",
         "privateShareLink": "Soukromý odkaz ke sdílení",
         "privateShareLinkDescription": "Soukromé odkazy ke sdílení můžete sdílet s ostatními. Kdokoli s odkazem může hrát hru anonymně bez účtu. Je nutné vybrat klíč API, který pokryje náklady.",
-        "publicGameWorkshopHint": "Toto je veřejná hra a není součástí vašeho workshopu. Možnosti sdílení nejsou ve workshopovém režimu pro veřejné hry k dispozici.",
         "publicSponsoring": "Veřejné sponzorování",
         "publicSponsoringDescription": "Všichni uživatelé na platformě mohou tuto hru hrát zdarma – náklady pokrývá vámi přiřazený klíč API.",
         "sectionTitle": "Možnosti sdílení",
-        "sectionTitleShareOnly": "Možnosti sdílení",
-        "workshopShareRequiresPublic": "Tato hra musí být před sdílením ve workshopu veřejná."
+        "sectionTitleShareOnly": "Možnosti sdílení"
       },
       "sort": {
         "createdAt-asc": "Vytvořeno (nejstarší)",
@@ -1091,7 +1013,7 @@
         "basicInfo": "Obecné informace o hře. Jsou jen pro vás a neovlivní hraní.",
         "importExport": "Import/Export",
         "quickStart": "Rychlý start",
-        "story": "Příběh \u00026 AI",
+        "story": "Příběh \u0026 AI",
         "storyInfo": "Vše zde se posílá AI, aby utvářela svět a příběh hry.",
         "style": "Design",
         "styleInfo": "Volitelná nastavení vzhledu hry během hraní."
@@ -1145,7 +1067,6 @@
           "zombie": "Zombie"
         }
       },
-      "title": "Mnou vytvořené hry",
       "viewModal": {
         "readOnlyNotice": "Tuto hru vytvořil jiný uživatel. Můžete si prohlédnout detaily, ale upravovat ji nelze. Pomocí „Kopírovat“ si vytvoříte vlastní editovatelnou verzi.",
         "title": "Detaily hry"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API klíče",
       "closeNavigation": "Zavřít navigační menu",
       "contact": "Kontakt",
+      "contactHint": "Kontaktujte tým {{siteName}}",
       "goToDashboard": "Přejít na přehled",
       "leaveWorkshopMode": "Opustit režim workshopu",
       "leaveWorkshopModeTooltip": "Opustit režim workshopu a vrátit se do běžného zobrazení",
@@ -1172,25 +1094,6 @@
     "help": "Nápověda",
     "home": {
       "codeCta": "Zadat kód",
-      "features": {
-        "create": {
-          "description": "Navrhujte interaktivní textová dobrodružství poháněná AI",
-          "title": "Vytvářejte dobrodružství"
-        },
-        "learn": {
-          "description": "Ideální pro vzdělávací workshopy a školní aktivity",
-          "title": "Učte \u00026 vzdělávejte"
-        },
-        "play": {
-          "description": "Přidejte se k přátelům při společném vyprávění příběhů",
-          "title": "Hrajte společně"
-        },
-        "title": "Proč si vybrat ChatGameLab?",
-        "understand": {
-          "description": "Zkoumejte, jak AI modely vytvářejí příběhy, a pochopte, jak fungují",
-          "title": "Poznejte AI"
-        }
-      },
       "loginCta": "Přihlaste se a prozkoumejte",
       "splashDescription": "Vzdělávací platforma pro tvorbu a hraní textových dobrodružství poháněných AI. Ideální pro učitele, studenty i kreativní vypravěče."
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "Probíhá přihlašování..."
       },
-      "participant": {
-        "loggingIn": "Přihlašujeme vás..."
-      },
       "success": {
         "message": "Úspěšně jste se připojili k workshopu. Přesměrovávám...",
         "title": "Vítejte!"
-      },
-      "switchWorkshop": {
-        "message": "Vaše hry a postup v současném workshopu zůstanou zachovány, ale nebudete je moci zobrazit, dokud se znovu nepřipojíte.",
-        "stayButton": "Zůstat v aktuálním workshopu",
-        "switchButton": "Přepnout workshop",
-        "title": "Přepnout workshop?",
-        "warning": "Momentálně jste v workshopu „{{currentWorkshop}}“. Připojením k „{{newWorkshop}}“ tento workshop opustíte."
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "Odhlásit se",
     "me": "Já",
     "myGames": {
-      "continue": "Hrát",
       "copyConfirm": {
         "confirm": "Kopírovat hru",
         "message": "Vytvoří se kopie hry „{{name}}“ ve vaší knihovně.",
         "title": "Kopírovat hru"
       },
-      "copyGame": "Kopírovat hru",
       "empty": {
         "description": "Vytvořte svou první hru a začněte s interaktivními dobrodružstvími poháněnými AI.",
         "title": "Zatím žádné hry"
       },
-      "favorite": "Přidat do oblíbených",
       "filters": {
         "all": "Vše",
         "favorites": "Oblíbené"
       },
-      "play": "Hrát",
-      "restart": "Restartovat",
       "restartConfirm": {
         "confirm": "Restartovat",
         "message": "Opravdu chcete restartovat hru „{{game}}“? Váš aktuální postup bude ztracen.",
         "title": "Restartovat hru"
       },
-      "title": "Moje hry",
-      "unfavorite": "Odebrat z oblíbených"
+      "title": "Moje hry"
     },
     "myOrganization": {
       "actions": "Akce",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "Všechny platformy",
         "allowPublicSponsoring": "Povolit veřejné sponzorování",
         "allowPublicSponsoringDesc": "Tento klíč lze použít ke sponzorování her pro všechny uživatele.",
-        "filterByPlatform": "Filtrovat podle platformy",
         "freeUseKey": {
           "description": "Nastavte klíč pro bezplatné použití, aby všichni členové organizace mohli hrát hry, aniž by potřebovali vlastní klíč API.",
           "remove": "Odebrat",
@@ -1330,13 +1216,10 @@
         "platform": "Platforma",
         "publicSponsoring": "Veřejné sponzorování",
         "removeShare": "Odebrat z organizace",
-        "searchPlaceholder": "Hledat podle názvu nebo vlastníka...",
         "selectKey": "Vybrat API klíč",
         "selectKeyPlaceholder": "Zvolte klíč ke sdílení...",
         "share": "Sdílet",
-        "shareKey": "Sdílet klíč",
         "shareKeyTitle": "Přidat API klíč organizaci",
-        "showDetails": "Zobrazit podrobnosti",
         "title": "API klíče organizace"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "Osobní klíče"
       },
       "declaration": {
+        "agree": "Přečíst a souhlasit",
         "consented": "Vaše organizace souhlasila s verzí {{version}} dne {{date}}.",
+        "goAgree": "K vaší organizaci",
+        "newVersion": "Existuje nová verze {{version}} prohlášení o souhlasu. Vaše organizace zůstává aktivní; přečtěte si ho prosím a souhlaste s ním jejím jménem.",
         "title": "Prohlášení o souhlasu",
         "withdraw": "Odvolat souhlas",
-        "withdrawConfirm": "Bez souhlasu je vaše organizace pozastavena: žádný člen nemůže používat ChatGameLab, dokud vedoucí znovu neudělí souhlas. Její data zůstanou zachována.",
+        "withdrawConfirm": "Bez souhlasu je přístup vaší organizace pozastaven: žádný člen nemůže používat {{siteName}}, dokud vedení znovu neudělí souhlas. Její data zůstanou zachována.",
         "withdrawFailed": "To se nepodařilo. Zkuste to prosím znovu.",
         "withdrawTitle": "Odvolat souhlas?"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "Pozvat učitele",
       "inviteTeacherDescription": "Pošlete pozvánku učiteli, aby se přidal do vaší organizace.",
       "inviteTeacherTitle": "Pozvat učitele",
-      "inviteUser": "Pozvat uživatele",
-      "inviteUserDescription": "Pošlete pozvánku uživateli, aby se přidal do vaší organizace bez specifické role.",
-      "inviteUserTitle": "Pozvat uživatele",
       "lastHeadError": "Jste poslední vedoucí této organizace. Pokud potřebujete odejít, kontaktujte administrátory webu.",
       "leaveConfirm": "Opravdu chcete opustit „{{name}}“?",
       "leaveError": "Nepodařilo se opustit organizaci. Zkuste to prosím znovu.",
@@ -1433,7 +1316,6 @@
       "removeTitle": "Odebrat člena",
       "removeWarning": "Tento uživatel ztratí přístup k organizaci.",
       "role": "Role",
-      "searchPlaceholder": "Hledat členy...",
       "showing": "{{count}} členů",
       "sort": {
         "label": "Řadit podle",
@@ -1449,15 +1331,16 @@
         "approved": "Schváleno",
         "callbackShown": "Callback: {{url}}",
         "callbackUrl": "Adresa callbacku",
-        "callbackUrlHint": "Zde se ChatGameLab ptá před každým spuštěním. Stránka musí odpovědět během několika sekund.",
+        "callbackUrlHint": "Na této adrese se {{siteName}} ptá před každým spuštěním. Musí odpovědět během několika sekund.",
         "copied": "Zkopírováno",
         "copy": "Kopírovat ID stránky",
         "edit": "Změnit stránku",
         "editReapproval": "Tato adresa je na jiném webu, který musí znovu schválit administrátor; do té doby se tam hry nespustí. Jiný port nebo cesta na stejném webu zůstává schválená.",
         "editTitle": "Změnit stránku",
         "empty": "Zatím žádné ověřené stránky.",
-        "intro": "Ověřená stránka je stránka na webu vaší organizace, která může zobrazovat vaše vložené hry. Než se na ní hra spustí, ChatGameLab se callbacku stránky zeptá, zda ji má spustit, a předá mu níže uvedené ID stránky a ID návštěvníka a požadavku, která vaše stránka předává dál. Hru spustí pouze odpověď {\"ok\": true}.",
+        "intro": "Ověřená stránka je stránka na webu vaší organizace, která může zobrazovat vaše vložené hry. Než se na ní hra spustí, {{siteName}} se callbacku stránky zeptá, zda ji má spustit, a předá mu níže uvedené ID stránky a ID návštěvníka a požadavku, která vaše stránka předá dál. Hru spustí pouze odpověď {\"ok\": true}.",
         "pageId": "ID stránky",
+        "pageIdStays": "ID stránky zůstává stejné, když změníte adresy, takže kód vaší stránky nepotřebuje žádnou změnu.",
         "pageUrl": "Adresa stránky",
         "pageUrlHint": "Stránka, do které jsou vloženy vaše hry. Zobrazovat je smí pouze její web.",
         "remove": "Odebrat stránku",
@@ -1471,20 +1354,12 @@
         "active": "Aktivní",
         "activeDescription": "Aktivní workshopy umožňují účastníkům připojit se a vytvářet hry.",
         "activeLabel": "Aktivní",
-        "addIndividual": "Přidat člena organizace",
         "addIndividualError": "Nepodařilo se přidat člena do workshopu.",
-        "addIndividualHint": "Přidáním uživatele jej automaticky přepnete do režimu workshopu. Místo svého běžného panelu tak uvidí zobrazení workshopu. Dělejte to pouze tehdy, pokud je to záměr.",
-        "addIndividualStaffNote": "Vedoucí a učitelé by se měli k workshopům připojovat sami prostřednictvím seznamu workshopů – nejsou zde uvedeni.",
-        "addIndividualSuccess": "Člen přidán",
-        "addIndividualSuccessMessage": "{{name}} byl přidán do workshopu.",
-        "addIndividualTitle": "Přidat osobu do workshopu",
         "addToWorkshop": "Přidat do workshopu",
         "aiQualityTierHint": "Úroveň kvality odpovědí AI. Vyšší úrovně jsou dražší, ale mohou mít vyšší kvalitu. Prázdné = výchozí serveru.",
         "allowGameSharing": "Povolit sdílení her",
         "allowGameSharingHint": "Když je tato možnost zapnutá, účastníci mohou vytvářet odkazy na sdílení svých her s využitím klíče API workshopu",
-        "anonymousParticipant": "Anonymní účastník",
         "create": "Vytvořit workshop",
-        "createFirst": "Vytvořte svůj první workshop",
         "createInviteLink": "Vytvořit odkaz s pozvánkou",
         "createTitle": "Vytvořit workshop",
         "deactivate": "Deaktivovat",
@@ -1507,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "Pozvánka byla vytvořena. Uživatel ji uvidí ve svých čekajících pozvánkách.",
         "inviteByEmailTitle": "Pozvat uživatele do workshopu",
         "inviteCreatedAt": "Vytvořeno",
-        "inviteDescription": "Vygenerujte odkaz, který účastníci mohou použít k připojení do tohoto workshopu.",
         "inviteExpiresAt": "Platnost do",
         "inviteLink": "Odkaz s pozvánkou",
-        "inviteLinkDescription": "Sdílejte tento odkaz s účastníky, aby se mohli připojit k workshopu.",
         "inviteLinkTitle": "Pozvánkový odkaz pro účastníky – {{name}}",
         "inviteUsage": "Využití",
         "isPaused": "Pozastavit workshop",
@@ -1526,14 +1399,11 @@
         "noDefaultModel": "Použít výchozí platformy",
         "noGuestToken": "Tento člen nemá odkaz pro opětovné přihlášení. Takový odkaz mají pouze hosté.",
         "noIndividuals": "V této organizaci nejsou žádní jednotliví uživatelé.",
-        "noParticipantToken": "Tento účastník nemá odkaz s pozvánkou. Opakovaně použitelné odkazy mají pouze anonymní účastníci (hosté).",
         "noParticipants": "Zatím žádní účastníci",
         "noResults": "Vyhledávání ani filtr neodpovídá žádným workshopům.",
         "notAuthorized": "Nemáte oprávnění spravovat workshopy. Přístup mají pouze vedoucí a učitelé.",
         "participantGames": "{{count}} her",
         "participantJoined": "Připojen {{date}}",
-        "participantLinkTitle": "Odkaz pro opětovné přihlášení",
-        "participantLinkTitleNamed": "Odkaz pro opětovné přihlášení pro {{name}}",
         "participantName": "Jméno účastníka",
         "participants": "Účastníci",
         "promptConstraintsFallbackOrg": "Jako výchozí se používá pravidlo ochrany dětí a mládeže organizace: {{constraint}}",
@@ -1557,7 +1427,6 @@
         "selectApiKey": "Vyberte API klíč",
         "settings": "Nastavení",
         "shareGuestLink": "Zobrazit odkaz pro opětovné přihlášení",
-        "shareParticipantLink": "Zobrazit odkaz pro opětovné přihlášení",
         "showOtherParticipantsGames": "Zobrazit hry ostatních účastníků",
         "showOtherParticipantsGamesHint": "Vedoucí a personál vždy vidí všechny hry účastníků kvůli moderování",
         "showPublicGames": "Zobrazit účastníkům veřejné hry",
@@ -1591,7 +1460,6 @@
       "decline": "Odmítnout",
       "declineConfirm": "Opravdu chcete odmítnout tuto pozvánku?",
       "declineTitle": "Odmítnout pozvánku",
-      "empty": "Žádná nová oznámení.",
       "inviteDescription": "Byli jste pozváni, abyste se připojili jako {{role}}.",
       "inviteToJoin": "Pozvánka do organizace",
       "nothingNew": "Nic nového",
@@ -1610,8 +1478,8 @@
       "workshopInviteDescription": "Byli jste pozváni, abyste se připojili k tomuto workshopu."
     },
     "organisationSuspended": {
-      "byAdmin": "Provozovatel pozastavil přístup vaší organizace ke službě ChatGameLab. Vaše data zůstanou zachována.",
-      "consentWanted": "Přístup vaší organizace ke službě ChatGameLab je pozastaven, dokud jeden z jejích vedoucích neodsouhlasí aktuální prohlášení o souhlasu. Vaše data zůstanou zachována.",
+      "byAdmin": "Provozovatel pozastavil přístup vaší organizace k {{siteName}}. Vaše data zůstanou zachována.",
+      "consentWanted": "Přístup vaší organizace k {{siteName}} je pozastaven, dokud někdo z jejího vedení neudělí souhlas s aktuálním prohlášením o souhlasu. Vaše data zůstanou zachována.",
       "contact": "V případě dotazů kontaktujte",
       "logout": "Odhlásit se",
       "title": "Organizace pozastavena"
@@ -1643,12 +1511,16 @@
         "backToGames": "Zpět ke hrám",
         "cannotOpen": "Tuto hru nelze spustit",
         "cannotStart": "Tuto hru nelze začít",
+        "chooseMode": "Jak chceš hrát?",
+        "chooseModeHint": "Mluv s postavou živě, nebo se střídejte na tahy při psaní či mluvení.",
         "continue": "Pokračovat",
         "inProgress": "Máte rozehranou hru",
         "inProgressHint": "Pokračujte tam, kde jste skončili, nebo začněte znovu od začátku.",
+        "live": "Mluvit živě",
         "noPlaysLeft": "Tento odkaz už nemá žádná zbývající hraní, takže hru nelze začít znovu.",
         "offline": "Nelze se připojit k hernímu serveru.",
         "opening": "Hra se otevírá…",
+        "rounds": "Střídat se",
         "startAnew": "Začít znovu",
         "startAnewUsesPlay": "Začátek od začátku využije jedno z hraní tohoto odkazu.",
         "starting": "Hra se spouští…",
@@ -1683,16 +1555,16 @@
       "about": {
         "details": "Jejich tvůrci popisují svět, postavy a pravidla vlastními slovy. Při hraní AI živě pokračuje ve vyprávění příběhu: reaguje na vše, co napíšete, a vymýšlí k tomu odpovídající obrázky — žádné dvě hraní proto neproběhnou stejně. Když si jeden vytvoříte sami, rychle zjistíte, jak silně vaše vlastní pokyny ovlivňují výsledek a kde AI naráží na své limity. Právě o to jde: nenechat si AI vysvětlit, ale vyzkoušet si ji.",
         "less": "Méně",
-        "link": "Více o ChatGameLabu",
+        "link": "Více o {{siteName}}",
         "more": "Zjistit více",
-        "oneLiner": "Tato textová dobrodružství vznikla v ChatGameLabu: vytvořená ručně, bez programování, a živě vyprávěná AI."
+        "oneLiner": "Tato textová dobrodružství vznikla v {{siteName}}: vytvořená svými tvůrci bez programování a živě vyprávěná umělou inteligencí."
       },
       "copy": "Kopírovat",
       "copyLogin": "Pro kopírování se přihlaste",
       "cta": {
         "button": "Začněte zdarma",
         "text": "Vytvoření vlastního textového dobrodružství je zdarma a zabere jen několik minut.",
-        "title": "Vytvořte si vlastní hru v ChatGameLabu"
+        "title": "Vytvoř si vlastní hru s {{siteName}}"
       },
       "download": "Stáhnout",
       "gamesTitle": "Hry z tohoto workshopu",
@@ -1719,18 +1591,54 @@
     "search": "Hledat",
     "searchPlaceholder": "Hledat členy...",
     "serverSettings": {
+      "branding": {
+        "changed": "Změněno",
+        "description": "Jak se tento web prezentuje: jeho název v kartě prohlížeče a v textech, kdo ho provozuje a které odkazy zobrazuje. Pokud odkaz ponecháte prázdný, skryje se.",
+        "errors": {
+          "nameRequired": "Web potřebuje název.",
+          "notEmail": "Toto není e-mailová adresa.",
+          "notUrl": "Toto není webová adresa. Začíná na https:// nebo http://."
+        },
+        "fields": {
+          "aiInsightsUrl": "O poznatcích umělé inteligence",
+          "apiKeyFaqUrl": "Otázky k AI klíčům",
+          "contactUrl": "Kontakt",
+          "creditName": "Programoval(a)",
+          "creditUrl": "Jejich web",
+          "educatorInfoUrl": "Informace pro vzdělavatele",
+          "gameTipsUrl": "Tipy pro tvorbu her",
+          "helpUrl": "Nápověda",
+          "operatorLegalName": "Právní název provozovatele (pro právní texty)",
+          "operatorName": "Provozovatel",
+          "operatorUrl": "Web provozovatele",
+          "privacyUrl": "Zásady ochrany osobních údajů",
+          "reportGameUrl": "Nahlásit hru",
+          "siteName": "Název webu",
+          "supportEmail": "E-mail podpory",
+          "termsUrl": "Podmínky použití",
+          "websiteUrl": "Web"
+        },
+        "groups": {
+          "credit": "Označení v zápatí",
+          "identity": "Název a provozovatel",
+          "links": "Odkazy"
+        },
+        "hidden": "Skryto",
+        "reset": "Zpět na výchozí",
+        "resetTo": "Zpět na výchozí: {{value}}",
+        "title": "Vzhled"
+      },
       "constraints": {
-        "description": "Definujte závazná pravidla AI podle věkové skupiny hráče. Tato pravidla ochrany dětí a mládeže se připojují ke každému volání AI. Platí pro všechny přihlášené uživatele mimo režim workshopu.",
+        "changed": "Změněno",
+        "description": "Povinná pravidla AI podle věkové skupiny hráče. Uplatňují se při každém volání AI přihlášených uživatelů mimo režim workshopu. Každé začíná jako výchozí nastavení webu; můžete je změnit a kdykoli se vrátit k výchozímu nastavení.",
+        "reset": "Zpět na výchozí",
         "title": "Pravidla ochrany dětí a mládeže podle věku",
         "u13Hint": "Vkládá se do každého AI promptu pro přihlášené uživatele ve věku 13–17 let bez záznamu o rodičovském souhlasu.",
         "u13Label": "Pravidlo ochrany dětí a mládeže pro uživatele ve věku 13–17 let bez souhlasu rodičů (U13)",
-        "u13Placeholder": "např. Udržujte veškerý obsah přísně vhodný pro teenagery. Žádné násilí, žádný romantický obsah, žádné hororové motivy.",
         "u13pHint": "Vkládá se do každého AI promptu pro přihlášené uživatele ve věku 13–17 let se záznamem o rodičovském souhlasu.",
         "u13pLabel": "Pravidlo ochrany dětí a mládeže pro uživatele ve věku 13–17 let se souhlasem rodičů (U13p)",
-        "u13pPlaceholder": "např. Obsah vhodný pro teenagery, jejichž rodiče dali souhlas. Některá vyspělejší témata povolena, žádný explicitní obsah.",
         "u18Hint": "Vkládá se do každého promptu AI pro přihlášené uživatele ve věku 18 let a více.",
-        "u18Label": "Pravidlo ochrany dětí a mládeže pro uživatele od 18 let (U18)",
-        "u18Placeholder": "např. Udržujte obsah vhodný. Vyhněte se explicitnímu násilí nebo sexuálnímu obsahu."
+        "u18Label": "Pravidlo ochrany dětí a mládeže pro uživatele od 18 let (U18)"
       },
       "defaultTier": {
         "description": "Celoserverová záložní úroveň používaná, když není konkrétní úroveň nastavena na úrovni workshopu, instituce nebo uživatele. Vyšší úrovně jsou dražší, ale mohou mít vyšší kvalitu.",
@@ -1752,7 +1660,151 @@
         "description": "Úroveň kvality používaná, když je aktivní API klíč pro volné používání. Vyšší úrovně jsou dražší, ale mohou mít vyšší kvalitu. Nechte prázdné pro výchozí úroveň.",
         "title": "Úroveň kvality AI pro volné používání"
       },
+      "mail": {
+        "clearPassword": "Odebrat heslo",
+        "consentCopy": "Kopie souhlasů na",
+        "consentCopyHint": "Dostává kopii souhlasu každé organizace. Prázdné: e-mail podpory.",
+        "description": "Server, přes který {{siteName}} odesílá e-maily, například potvrzení souhlasu organizace. Bez serveru se e-maily pouze zapisují do protokolu.",
+        "from": "Odesílatel",
+        "fromHint": "Prázdné: odesílatelem je uživatelské jméno.",
+        "fromPlaceholder": "Jméno \u003cnoreply@example.org\u003e",
+        "host": "Server",
+        "hostHint": "Pouze název hostitele, bez portu. Prázdné: e-maily se pouze zaznamenávají.",
+        "password": "Heslo",
+        "passwordNone": "Heslo není nastaveno.",
+        "passwordSet": "Heslo je nastaveno. Pro ponechání nechte prázdné.",
+        "port": "Port",
+        "portHint": "587 se STARTTLS, 465 s TLS.",
+        "save": "Uložit",
+        "saveFailed": "Uložení se nezdařilo. Zkontrolujte prosím pole.",
+        "title": "Poštovní server",
+        "user": "Uživatelské jméno"
+      },
+      "mode": {
+        "development": "Vývoj",
+        "label": "Režim",
+        "production": "Produkce"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Přiřadit jiný model",
+          "model": "Model",
+          "modelHint": "Pouze modely z tabulky modelů, které se hodí pro tuto úlohu. Výchozí: {{model}}",
+          "quality": "Kvalita obrázku",
+          "qualityHint": "Hlavní faktor ovlivňující cenu a dobu vytváření obrázku. Výchozí: {{quality}}",
+          "reset": "Zpět na výchozí",
+          "title": "Přiřadit model",
+          "where": "{{task}} na úrovni {{tier}}"
+        },
+        "assignments": {
+          "description": "Který model používá každá úroveň kvality pro jednotlivé úlohy. Kliknutím na model přiřadíte jiný z tabulky modelů. Nové relace použijí změnu, probíhající relace si ponechají své modely.",
+          "title": "{{platform}}: modely podle úrovní"
+        },
+        "entry": {
+          "codeRead": "Hodnoty enginu: z {{date}}, zdroj: {{source}}",
+          "makes": "Vytváří",
+          "model": "Název modelu",
+          "modelHint": "Přesně podle názvu poskytovatele, např. gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Vstupní audio na milion tokenů",
+            "audioOutputPerMTok": "Výstupní audio na milion tokenů",
+            "audioPerMinute": "Audio za minutu",
+            "cachedAudioInputPerMTok": "Ukládaný vstupní audio obsah na milion tokenů",
+            "cachedInputPerMTok": "Ukládaný vstup na milion tokenů",
+            "inputPerMTok": "Vstup na milion tokenů",
+            "outputPerMTok": "Výstup na milion tokenů",
+            "perImage": "Za obrázek"
+          },
+          "prices": "Ceny",
+          "pricesHint": "V dolarech, jak je uvádí ceník poskytovatele. Pokud se model tímto způsobem neúčtuje, ponechte pole prázdné.",
+          "pricesListed": "Načítá se jednou denně z {{source}}, naposledy {{date}}. Tuto cenu zde nelze nastavit.",
+          "remove": "Odebrat model",
+          "reset": "Zpět na hodnoty enginu",
+          "takes": "Přijímá",
+          "window": "Kontextové okno (tokeny)",
+          "windowHint": "Kolik toho může jedno volání obsahovat. Modely pro příběhy a vyprávění ho potřebují, jinak se dlouhý příběh nikdy nezkrátí."
+        },
+        "fixed": "Modely této platformy určuje engine a zde je nelze změnit.",
+        "media": {
+          "audio": "audio",
+          "image": "obrázky",
+          "text": "text"
+        },
+        "price": {
+          "audioInputPerMTok": "vstupní audio {{value}}/M",
+          "audioOutputPerMTok": "výstupní audio {{value}}/M",
+          "audioPerMinute": "{{value}}/min",
+          "cachedAudioInputPerMTok": "uložené audio {{value}}/M",
+          "cachedInputPerMTok": "uložený vstup {{value}}/M",
+          "inputPerMTok": "vstup {{value}}/M",
+          "none": "Bez ceny",
+          "outputPerMTok": "výstup {{value}}/M",
+          "perImage": "{{value}}/obrázek"
+        },
+        "probe": {
+          "answers": "Odpovídá (cena {{cost}})",
+          "answersUnpriced": "Odpovídá (cena neznámá)",
+          "button": "Testovat",
+          "failed": "Neodpovídá: {{message}}",
+          "none": "Modely pro tuto úlohu zatím nelze testovat."
+        },
+        "quality": {
+          "high": "vysoká",
+          "low": "nízká",
+          "medium": "střední"
+        },
+        "refused": "Engine tuto změnu odmítl",
+        "resetAll": {
+          "assignments": {
+            "message": "Každá úroveň bude pro každou úlohu znovu používat vlastní model enginu a obrázky vlastní kvalitu enginu. Nové relace použijí výchozí nastavení, probíhající relace si ponechají své modely.",
+            "title": "{{platform}}: vrátit se ke standardním modelům?"
+          },
+          "button": "Obnovit vše na výchozí",
+          "confirm": "Obnovit",
+          "entries": {
+            "message": "Každý model enginu znovu získá vlastní hodnoty enginu a přidané modely, které nepoužívá žádná úroveň, budou odebrány. Přidané modely používané některou úrovní si zachovají své záznamy.",
+            "title": "{{platform}}: vrátit se k tabulce modelů enginu?"
+          }
+        },
+        "table": {
+          "add": "Přidat model",
+          "added": "Přidáno",
+          "description": "Co každý model přijímá a vytváří, jeho ceny v dolarech a jeho kontextové okno. Z těchto údajů se vypočítávají náklady. Modely, které nepoužívá žádná úroveň, jsou zašedlé. Změny vlastních modelů enginu platí do vydání další verze aplikace.",
+          "edit": "Upravit záznam",
+          "makes": "vytváří",
+          "read": "Cena z {{date}}, zdroj: {{source}}",
+          "stale": "Obnoveno aktualizací",
+          "takes": "Přijímá",
+          "title": "{{platform}}: tabulka modelů",
+          "unused": "Nepoužívá se",
+          "windowValue": "okno {{tokens}} tokenů"
+        },
+        "task": "Úloha",
+        "types": {
+          "hearing": "Hlasový vstup",
+          "image": "Obrázky",
+          "live": "Živý hlas",
+          "speech": "Vyprávění",
+          "story": "Příběh",
+          "tooling": "Nástroje"
+        },
+        "unpriced": "Tento model nemá záznam v tabulce modelů: jeho náklady se nevypočítávají a příběh vytvořený pomocí tohoto modelu se nikdy nezkrátí."
+      },
       "notAuthorized": "Nemáte oprávnění k přístupu do nastavení serveru. Je vyžadován přístup administrátora.",
+      "sessionRetention": {
+        "description": "Relace, které se po tuto dobu nehrají, budou smazány. 0 zachová všechny relace.",
+        "hint": "Projeví se do hodiny.",
+        "label": "Hodiny",
+        "title": "Uchovávání relací"
+      },
+      "tabs": {
+        "ai": "Umělá inteligence a klíče",
+        "branding": "Vzhled",
+        "general": "Obecné",
+        "mail": "E-mail",
+        "models": "Modely AI",
+        "youthProtection": "Ochrana dětí a mládeže"
+      },
       "title": "Nastavení serveru",
       "updates": {
         "checkNow": "Zkontrolovat aktualizace",
@@ -1815,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Mediální pedagogika s ChatGameLab",
-          "title": "O ChatGameLab"
-        },
-        "jff": {
-          "description": "Koordinátor projektu a vedoucí organizace.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Zjistěte více o vzdělávacím projektu stojícím za touto platformou.",
-          "title": "Projekt ChatGameLab"
-        },
-        "title": "O ChatGameLab"
-      },
-      "lastPlayed": {
-        "empty": "Zatím žádná historie hraní. Začněte hrát hru!",
-        "title": "Naposledy hráno",
-        "viewAll": "Všechny hry"
-      },
-      "myGames": {
-        "empty": "Zatím žádné hry. Vytvořte svou první!",
-        "title": "Moje hry",
-        "viewAll": "Všechny výtvory"
-      },
-      "myWorkshops": {
-        "empty": "Žádné aktivní workshopy. Vytvořte workshop ve své organizaci!",
-        "title": "Moje workshopy",
-        "viewAll": "Všechny workshopy"
-      },
-      "newGames": {
-        "empty": "Zatím nejsou dostupné žádné hry.",
-        "title": "Nové hry",
-        "viewAll": "Všechny hry"
-      },
-      "popularGames": {
-        "empty": "Zatím nejsou dostupné žádné hry.",
-        "plays": "{{count}} odehrání",
-        "title": "Populární hry",
-        "viewAll": "Všechny hry"
-      }
-    },
     "continue": {
       "go": "Pokračovat",
       "hint": "pokračujte tam, kde jste skončili",
       "messages_one": "{{count}} zpráva",
       "messages_other": "{{count}} zpráv",
-      "title": "Pokračovat ve hře"
+      "title": "Hrát dál"
     },
     "fresh": {
-      "by": "od {{name}}",
       "empty": "Zatím žádné nové hry.",
       "title": "Nové hry",
       "viewAll": "Zobrazit galerii"
     },
     "hero": {
       "create": "Vytvořit",
-      "greeting": "Ahoj, {{name}}. Co dnes \u0003cmark\u0003vytvoříme\u0003c/mark\u0003?",
-      "greetingNoName": "Ahoj. Co dnes \u0003cmark\u0003vytvoříme\u0003c/mark\u0003?",
-      "journal": "Laboratorní deník · {{date}}",
+      "greeting": "Ahoj, {{name}}. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
+      "greetingNoName": "Ahoj. Co dnes \u003cmark\u003evytvoříme\u003c/mark\u003e?",
       "promptLabel": "Popište nápad na hru",
-      "promptPlaceholder": "Popište nápad na hru… AI vám pomůže ho rozvinout"
+      "promptPlaceholder": "Popiš svůj nápad na hru…"
     },
     "lab": {
       "gamesCreated": "her, které jste vymysleli",
@@ -1886,9 +1893,8 @@
       "title": "Vaše dosavadní laboratoř"
     },
     "links": {
-      "about": "O ChatGameLab",
-      "educators": "Pro pedagogy",
-      "jff": "JFF – Institut pro mediální pedagogiku"
+      "about": "O {{siteName}}",
+      "educators": "Pro pedagogy"
     },
     "ownGames": {
       "empty": "Zatím žádné hry. Popište výše svůj nápad a vytvořte svou první hru!",
@@ -1901,20 +1907,11 @@
       "plays_other": "{{count}} hraní",
       "title": "Nejoblíbenější"
     },
-    "quickActions": {
-      "createNewGame": "Vytvořit novou hru",
-      "createWorkshop": "Vytvořit workshop",
-      "importGame": "Importovat hru",
-      "inviteMembers": "Pozvat členy",
-      "startNewGame": "Spustit novou hru",
-      "title": "Rychlé akce"
-    },
-    "someone": "někdo",
     "untitled": "Bez názvu",
     "untitledGame": "Nepojmenovaná hra",
     "version": {
       "mismatch": {
-        "message": "Verze frontendu \u0003cfrontendVersion\u0003e{{frontendVersion}}\u0003c/frontendVersion\u0003e neodpovídá verzi backendu \u0003cbackendVersion\u0003e{{backendVersion}}\u0003c/backendVersion\u0003e. To může způsobit neočekávané chování. Pokud problémy přetrvávají, kontaktujte podporu.",
+        "message": "Verze frontendu \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e neodpovídá verzi backendu \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e. To může způsobit neočekávané chování. Pokud problémy přetrvávají, kontaktujte podporu.",
         "title": "Zjištěna nekompatibilita verzí"
       }
     },
@@ -1927,6 +1924,8 @@
     "aiError": "Služba AI narazila na chybu. Zkuste to prosím znovu.",
     "backendUserFetch": "Nepodařilo se načíst uživatelská data ze serveru. Zkuste to prosím znovu.",
     "billingNotActive": "Váš účet OpenAI není aktivní. Zkontrolujte fakturační údaje na https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "Callback musí být na webu stránky: stejné schéma a stejný host, například u obou https://example.org.",
+    "callbackUrlInvalid": "Zadejte úplnou adresu callbacku, například https://example.org/chatgamelab-callback.",
     "checkRunning": "Kontrola nových verzí již probíhá.",
     "checkTooSoon": "Od poslední kontroly ještě neuplynula minuta. Zkuste to znovu za chvíli.",
     "conflict": "Tato akce koliduje s existujícími daty. Zkuste to prosím znovu.",
@@ -1948,6 +1947,7 @@
     "notFound": "Požadovaný zdroj nebyl nalezen.",
     "orgVerificationRequired": "Vaše organizace OpenAI musí být ověřena pro použití funkce generování obrázků. Ověřte ji na https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Vaše organizace je pozastavena. Vaše data zůstanou zachována.",
+    "pageUrlInvalid": "Zadejte úplnou adresu stránky, například https://example.org/play.",
     "previousResponseNotFound": "AI ztratila přehled o této konverzaci. Může se to stát, když bylo sezení delší dobu neaktivní. Začněte nové sezení, abyste mohli pokračovat ve hře.",
     "publicDescriptionTooLong": "Popis může mít nejvýše 2000 znaků.",
     "publicSlugInvalid": "Použijte a–z, 0–9 a jednotlivé pomlčky, 3 až 60 znaků.",
@@ -1994,11 +1994,11 @@
       "greeting": "Dobrý den, {{name}},",
       "operator": "Zřizovatel",
       "organisation": "Organizace",
-      "registered": "organizace „{{organisation}}“ je nyní aktivní v ChatGameLab. Jste jejím vedoucím a nyní můžete vytvářet workshopy.",
-      "renewed": "děkujeme! ChatGameLab nyní eviduje souhlas organizace „{{organisation}}“ s aktuálním prohlášením o souhlasu.",
-      "signature": "Váš tým ChatGameLab\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: organizace „{{organisation}}“ je aktivní – prohlášení o souhlasu",
-      "subjectRenewed": "ChatGameLab: prohlášení o souhlasu pro „{{organisation}}“ potvrzeno (verze {{version}})",
+      "registered": "organizace „{{organisation}}“ je nyní aktivní v {{siteName}}. Jste jejím vedoucím a nyní můžete vytvářet workshopy.",
+      "renewed": "děkujeme! {{siteName}} nyní má souhlas organizace „{{organisation}}“ s aktuálním prohlášením o souhlasu.",
+      "signature": "Váš tým {{siteName}}\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: organizace „{{organisation}}“ je aktivní – prohlášení o souhlasu",
+      "subjectRenewed": "{{siteName}}: prohlášení o souhlasu pro „{{organisation}}“ potvrzeno (verze {{version}})",
       "version": "Verze",
       "versionValue": "{{version}} (stav k {{date}})"
     }
@@ -2011,10 +2011,8 @@
     "filters": {
       "all": "Všechny hry",
       "mine": "Moje hry",
-      "public": "Veřejné hry",
-      "workshop": "Workshopové hry"
+      "public": "Veřejné hry"
     },
-    "gameType": "Hra",
     "infoModal": {
       "body": "Přepli jste se do režimu workshopu. V tomto režimu se vše, co děláte – hry, které vytváříte, herní relace i odkazy ke sdílení – váže k tomuto workshopu.\n\nMůžete kdykoli odejít. Odchod neukončí workshop ani neodstraní nic, co jste vytvořili.",
       "dontShowAgain": "Příště nezobrazovat",
@@ -2039,8 +2037,7 @@
     },
     "showInviteLink": "Zobrazit pozvánkový odkaz",
     "showPublicPageLink": "Zobrazit odkaz na veřejnou stránku",
-    "title": "Můj workshop",
-    "you": "Vy"
+    "title": "Můj workshop"
   },
   "navigation": {
     "adminPanel": "Admin panel",
@@ -2072,12 +2069,14 @@
       "adapted-style": "Styl",
       "cast": "Obsadit hlasy",
       "cast-brief": "Postavy",
+      "character": "Postava",
       "condense-scenario": "Zkrátit scénář",
       "condensed-scenario": "Scénář",
       "director": "Režie",
       "expand": "Vyprávět",
       "gallery-image": "Galerijní obrázek",
       "greeting": "Generovat text",
+      "hearing": "Porozumění řeči",
       "image": "Nakreslit obrázek",
       "image-prompt": "Popsat obrázek",
       "image-style": "Upravit styl",
@@ -2087,8 +2086,6 @@
       "observer": "Režie",
       "opening-brief": "Jak začít",
       "outline": "Naplánovat scénu",
-      "portrait": "Nakreslit portrét",
-      "portrait-prompt": "Popsat portrét",
       "props-store": "Stav hry",
       "rephrase": "Přeformulovat akci",
       "rephrase-audio": "Porozumět řeči",
@@ -2190,29 +2187,69 @@
       "sourceUnknown": "Neznámý zdroj"
     },
     "insights": {
+      "audioTokens": "{{n}} zvukových tokenů",
+      "blockFailed": "{{name}} se nepodařilo přečíst: {{error}}",
+      "blockNoDetail": "K {{name}} nejsou žádné podrobnosti.",
+      "carries": "přenáší",
+      "classImage": "Obrázek",
+      "classLive": "Živý rozhovor",
+      "classText": "Text",
+      "classTextAndAudio": "Text a zvuk",
+      "classUnknown": "Neznámé",
       "close": "Zavřít",
       "collapse": "Sbalit",
+      "context": "kontext",
+      "costNote": "Odhad podle cen ke dni {{date}}. Skutečné vyúčtování od poskytovatele AI se může lišit.",
+      "costNoteUndated": "Jde o odhad. Skutečné vyúčtování od poskytovatele AI se může lišit.",
+      "costSoFar": "Dosavadní náklady",
       "empty": "Zatím nic neproběhlo.",
+      "endOfUtterance": "(konec promluvy)",
       "expand": "Rozbalit",
       "feed": "Historie",
+      "fill": "{{share}} % · {{tokens}} z {{window}} tokenů",
       "hide": "Skrýt přehled",
+      "images": "{{n}} obrázků",
       "label": "Přehled",
+      "lastCarried": "naposledy přeneseno",
+      "lastInputs": "poslední vstupy",
+      "lastOutputs": "poslední výstupy",
+      "loading": "načítání…",
+      "model": "model",
+      "newLines": "Nové",
+      "newestFirst": "{{title}} – nejnovější nahoře",
       "noProblems": "Zatím žádné problémy.",
+      "nothingSpent": "Zatím nic nespotřebováno.",
       "pickBlock": "Kliknutím na blok nebo spojení v procesu si přečteš, co udělalo.",
+      "role": "role",
       "settingEmpty": "Hra toto pole ponechává prázdné.",
       "show": "Zobrazit přehled",
+      "spent": "spotřebováno",
+      "state": "stav",
       "tabGuardrail": "Ochranné pravidlo",
       "tabProblems": "Problémy",
       "tabSelected": "Vybrané",
-      "tabUsage": "Využití"
+      "tabUsage": "Využití",
+      "tokens": "{{n}} tokenů",
+      "transcript": "konverzace",
+      "type": "typ",
+      "wireEmpty": "Tímto spojením zatím nic neprošlo.",
+      "wireFailed": "Spojení se nepodařilo přečíst: {{error}}",
+      "wireNoDetail": "K tomuto spojení nejsou žádné podrobnosti."
     },
     "launch": {
+      "chooseMode": "Jak chceš hrát?",
+      "live": "Mluvit živě",
       "noGame": "Tato stránka potřebuje hru: otevři ji ze stránky hry.",
+      "rounds": "Střídat se, psát nebo mluvit",
       "starting": "Hra se spouští…"
     },
     "over": {
       "contentPolicy": "Tuto hru ukončil poskytovatel AI: konverzace se vydala směrem, který jeho bezpečnostní pravidla nepovolují. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru.",
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
+    },
+    "picture": {
+      "enlarge": "Zvětšit obrázek",
+      "scene": "Obrázek scény"
     },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",
@@ -2234,6 +2271,7 @@
       "injectionSent": "Odesláno do konverzace"
     },
     "problems": {
+      "chooseMode": "Tuto hru lze hrát živě nebo střídavě na tahy: vyber jednu možnost.",
       "denied": "Tuto hru nesmíš hrát.",
       "failed": "Něco se pokazilo a hra nemůže pokračovat.",
       "genre": "Dostupný klíč AI nemůže spustit tento typ hry.",
@@ -2249,12 +2287,15 @@
       "unreachable": "Poskytovatel AI právě neodpovídá, takže hra nemůže pokračovat. Zkus to znovu za několik minut."
     },
     "promptNames": {
+      "character": "Postava (systémová zpráva)",
       "condense-scenario": "Zkrátit scénář",
       "conversation-policy": "Jak postava mluví",
       "director": "Režie",
       "expand": "Vyprávět tah",
       "game-master": "Herní vypravěč (systémová zpráva)",
       "greeting": "První slova",
+      "hear-player": "Porozumění řeči",
+      "hold-the-line": "Zůstat pevný",
       "image-style": "Upravit styl",
       "opening": "Úvod",
       "opening-expand": "Vyprávět úvod",
@@ -2300,56 +2341,66 @@
     "talk": {
       "hearing": "Slyším, co říkáte…",
       "hold": "Podržením tlačítka mluvte",
-      "recording": "Poslouchám… uvolněním odešlete"
+      "holdOrTap": "Podržením mluvte, nebo klepnutím spusťte a zastavte",
+      "latched": "Poslouchám… klepnutím zastavíte",
+      "live": "Poslouchá",
+      "pauseAction": "Pozastavit rozhovor",
+      "paused": "Pozastaveno",
+      "pausing": "Pozastavuje se…",
+      "pausingAction": "Rozhovor se pozastavuje",
+      "pushToTalk": "Mluvení tlačítkem",
+      "pushToTalkOff": "Mluvení tlačítkem je vypnuté: postava vás slyší pořád. Klikněte, aby vás slyšela, jen když držíte tlačítko.",
+      "pushToTalkOn": "Mluvení tlačítkem je zapnuté: postava vás slyší, jen když držíte tlačítko. Kliknutím ho vypnete.",
+      "recording": "Poslouchám… uvolněním odešlete",
+      "resumeAction": "Pokračovat v rozhovoru",
+      "resuming": "Pokračuje se…",
+      "resumingAction": "V rozhovoru se pokračuje"
     },
     "wires": {
-      "adapted-style\u001eimage-prompt": "styl",
-      "adapted-style\u001eimage-style": "požadavek",
-      "adapted-style\u001estart-game": "připraveno",
-      "cast\u0003elive-a:voiceA": "hlas",
-      "cast\u0003elive-b:voiceB": "hlas",
-      "cast\u0003estart-game": "připraveno",
-      "cast-brief\u0003ecast": "postavy",
-      "condense-scenario\u001econdensed-scenario": "odpověď",
-      "condensed-scenario\u001econdense-scenario": "požadavek",
-      "condensed-scenario\u001eimage-prompt": "scénář",
-      "condensed-scenario\u001estart-game": "připraveno",
-      "director\u0003elive-a": "vstup",
-      "director\u0003elive-b": "vstup",
-      "gallery-image\u0003estart-game": "připraveno",
-      "greeting\u0003elive-a": "první slova",
-      "greeting\u0003elive-session": "první slova",
-      "greeting\u0003estart-game": "připraveno",
-      "image-prompt\u001eimage": "prompt",
-      "image-style\u001eadapted-style": "odpověď",
-      "live-a\u0003edirector": "přepis",
-      "live-b\u0003edirector": "přepis",
-      "live-session\u001eobserver": "přepis",
-      "observer\u0003elive-session": "vložení",
-      "observer\u001elive-session": "nápověda",
-      "opening-brief\u0003egreeting": "zadání",
-      "outline\u001eexpand": "plán",
-      "outline\u001eimage-prompt": "scéna",
-      "outline\u001eprops-store": "změny",
-      "player-input-audio\u0003elive-a": "řeč",
-      "player-input-audio\u0003elive-b": "řeč",
-      "player-input-audio\u001elive-session": "řeč",
-      "player-input-audio\u001erephrase-audio": "řeč",
-      "player-input-text\u001erephrase": "akce",
-      "portrait\u001estart-game": "připraveno",
-      "portrait-prompt\u001eportrait": "prompt",
-      "props-store\u001eoutline": "stav",
-      "rephrase\u001eoutline": "akce",
-      "rephrase-audio\u001eoutline": "akce",
-      "start-game\u0003elive-a": "pokyn",
-      "start-game\u0003elive-b": "pokyn",
-      "start-game\u001elive-session": "podnět",
-      "start-game\u001eoutline": "prompt",
-      "voice\u0003elive-session:secondary": "styl hlasu",
-      "voice\u0003elive-session:voice": "hlas",
-      "voice\u0003estart-game": "připraveno",
-      "voice-brief\u0003evoice:description": "popis",
-      "voice-brief\u0003evoice:voice": "náhradní hlas"
+      "adapted-style\u003eimage-prompt": "styl",
+      "adapted-style\u003eimage-style": "požadavek",
+      "adapted-style\u003estart-game": "hotovo",
+      "cast-brief\u003ecast": "postavy",
+      "cast\u003elive-a:voiceA": "hlas",
+      "cast\u003elive-b:voiceB": "hlas",
+      "cast\u003estart-game": "hotovo",
+      "condense-scenario\u003econdensed-scenario": "odpověď",
+      "condensed-scenario\u003econdense-scenario": "požadavek",
+      "condensed-scenario\u003eimage-prompt": "scénář",
+      "condensed-scenario\u003estart-game": "hotovo",
+      "director\u003elive-a": "vložení",
+      "director\u003elive-b": "vložení",
+      "gallery-image\u003estart-game": "hotovo",
+      "greeting\u003elive-a": "první slova",
+      "greeting\u003elive-session": "první slova",
+      "greeting\u003estart-game": "hotovo",
+      "image-prompt\u003eimage": "zadání",
+      "image-style\u003eadapted-style": "odpověď",
+      "live-a\u003edirector": "přepis",
+      "live-b\u003edirector": "přepis",
+      "live-session\u003eobserver": "přepis",
+      "observer\u003elive-session": "vložení",
+      "opening-brief\u003egreeting": "pokyny",
+      "outline\u003eexpand": "plán",
+      "outline\u003eimage-prompt": "scéna",
+      "outline\u003eprops-store": "změny",
+      "player-input-audio\u003elive-a": "řeč",
+      "player-input-audio\u003elive-b": "řeč",
+      "player-input-audio\u003elive-session": "řeč",
+      "player-input-audio\u003erephrase-audio": "řeč",
+      "player-input-text\u003erephrase": "akce",
+      "props-store\u003eoutline": "stav",
+      "rephrase-audio\u003eoutline": "akce",
+      "rephrase\u003eoutline": "akce",
+      "start-game\u003elive-a": "startovní signál",
+      "start-game\u003elive-b": "startovní signál",
+      "start-game\u003elive-session": "startovní signál",
+      "start-game\u003eoutline": "zadání",
+      "voice-brief\u003evoice:description": "popis",
+      "voice-brief\u003evoice:voice": "náhradní hlas",
+      "voice\u003elive-session:secondary": "styl hlasu",
+      "voice\u003elive-session:voice": "hlas",
+      "voice\u003estart-game": "hotovo"
     }
   }
 }

@@ -39,7 +39,7 @@ SELECT o.id, o.name, o.created_by, o.created_at, o.modified_at,
   -- record
   o.suspended_at, o.suspended_reason,
   (o.suspended_at IS NOT NULL
-   OR institution_consent_missing(o.id, @declaration_version::text, @declaration_hash::text))::bool AS suspended,
+   OR institution_consent_lacking(o.id))::bool AS suspended,
   -- the sections: NULL (no caller, no organisation) is false
   COALESCE(
      (@settings_organisation::bool AND o.id = sqlc.narg(own_organisation)::uuid)
@@ -172,10 +172,12 @@ SELECT DISTINCT user_id FROM user_role WHERE institution_id = @organisation_id A
 -- shares given to it, the shares drawn from them, and every share link of
 -- it or its workshops, with the share each draws.
 WITH org_share AS (
-  SELECT k.id FROM api_key_share k WHERE k.institution_id = @organisation_id AND k.game_id IS NULL
+  SELECT k.id FROM api_key_share k
+  WHERE k.institution_id = @organisation_id AND k.game_id IS NULL AND k.deleted_at IS NULL
 ), share AS (
   SELECT id FROM org_share
-  UNION SELECT s.id FROM api_key_share s WHERE s.source_share_id IN (SELECT id FROM org_share)
+  UNION SELECT s.id FROM api_key_share s
+        WHERE s.source_share_id IN (SELECT id FROM org_share) AND s.deleted_at IS NULL
   UNION SELECT gs.api_key_share_id FROM game_share gs
         LEFT JOIN workshop w ON w.id = gs.workshop_id
         WHERE gs.institution_id = @organisation_id OR w.institution_id = @organisation_id

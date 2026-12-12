@@ -40,6 +40,10 @@ export const ErrorCodes = {
   INSTALL_RUNNING: "install_running",
   CHECK_RUNNING: "check_running",
   CHECK_TOO_SOON: "check_too_soon",
+  // A verified page's addresses (server: core.checkPageURLs)
+  PAGE_URL_INVALID: "page_url_invalid",
+  CALLBACK_URL_INVALID: "callback_url_invalid",
+  CALLBACK_OFF_SITE: "callback_off_site",
   // AI-related error codes
   INVALID_API_KEY: "invalid_api_key",
   NO_API_KEY: "no_api_key",
@@ -119,5 +123,19 @@ export function extractRawErrorCode(error: unknown): string | null {
     return error.code;
   }
 
+  return null;
+}
+
+/**
+ * The message of an API refusal ({ error: { error, code } }), as the server
+ * wrote it: for detail beside a translated text, never as the text itself.
+ */
+export function extractRawErrorMessage(error: unknown): string | null {
+  if (!error || typeof error !== "object" || !("error" in error)) return null;
+  const nested = (error as { error?: unknown }).error;
+  if (nested && typeof nested === "object" && "error" in nested) {
+    const message = (nested as { error?: unknown }).error;
+    return typeof message === "string" ? message : null;
+  }
   return null;
 }

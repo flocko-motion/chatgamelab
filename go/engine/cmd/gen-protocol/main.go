@@ -7,8 +7,10 @@
 // TypeScript sides of those from drifting: the live frames, the payloads only
 // events carry, and the problems a refusal names.
 //
-//	go run ./cmd/gen-protocol            # write web/src/protocol.ts
+//	go run ./cmd/gen-protocol            # write frontend/engine/src/protocol.ts
 //	go run ./cmd/gen-protocol -check     # fail if it is stale
+//
+// Run it in go/engine; the file is the playback-engine's, under frontend/.
 package main
 
 import (
@@ -24,7 +26,7 @@ import (
 	"engine/api"
 )
 
-const output = "web/src/protocol.ts"
+const output = "../../frontend/engine/src/protocol.ts"
 
 func main() {
 	check := flag.Bool("check", false, "fail if the generated file is out of date")

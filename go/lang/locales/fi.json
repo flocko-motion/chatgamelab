@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "98425c3aa434b7f9",
   "auth": {
     "ageGroup": {
       "description": "Tämä auttaa meitä soveltamaan oikeat suojaus- ja sisältöohjeet tiliisi.",
       "label": "Ikä- ja suojaryhmä",
       "u13": "13–17-vuotiaat, ilman huoltajan suostumusta",
-      "u13Description": "Voit käyttää ChatGameLabia. Tiliisi sovelletaan tiukempia suojausasetuksia.",
+      "u13Description": "Voit käyttää palvelua {{siteName}}. Tililläsi on käytössä vahvemmat suojausasetukset.",
       "u13p": "13–17-vuotiaat, huoltajan suostumuksella",
-      "u13pDescription": "Voit käyttää ChatGameLabia, jos vanhempasi hyväksyvät sen.",
+      "u13pDescription": "Voit käyttää palvelua {{siteName}}, jos vanhempasi antavat siihen luvan.",
       "u18": "18-vuotiaat tai vanhemmat",
-      "u18Description": "Voit käyttää ChatGameLabia.",
+      "u18Description": "Voit käyttää palvelua {{siteName}}.",
       "under13": "Alle 13-vuotiaat",
-      "under13Blocker": "Et voi vielä luoda omaa tiliä. Jos olet alle 13-vuotias, voit käyttää ChatGameLabia vain nuorisojärjestön kautta.",
-      "under13Description": "Et voi vielä luoda omaa tiliä. Jos olet alle 13-vuotias, voit käyttää ChatGameLabia vain nuorisojärjestön kautta."
+      "under13Blocker": "Et voi vielä luoda omaa tiliä. Jos olet alle 13-vuotias, voit käyttää palvelua {{siteName}} vain nuorisojärjestön kautta.",
+      "under13Description": "Et voi vielä luoda omaa tiliä. Jos olet alle 13-vuotias, voit käyttää palvelua {{siteName}} vain nuorisojärjestön kautta."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Odota hetki, kun ohjaamme sinut kirjautumissivulle.",
         "title": "Ohjataan Auth0:aan..."
       },
-      "role": {
-        "admin": "Kirjaudu ylläpitäjänä",
-        "guest": "Kirjaudu vieraana",
-        "student": "Kirjaudu opiskelijana",
-        "teacher": "Kirjaudu opettajana"
-      },
       "unavailable": {
         "message": "Tässä palvelussa ei ole kirjautumista. Työpajan vieraat voivat syöttää koodinsa sen sijaan.",
         "title": "Kirjautuminen ei ole käytettävissä"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "Tällä nimellä näyt ChatGameLabissa (enintään 24 merkkiä).",
+      "accountNameDescription": "Tällä nimellä näyt palvelussa {{siteName}} (enintään 24 merkkiä).",
       "accountNameLabel": "Näyttönimi",
       "cityLabel": "Kaupunki",
       "confirmAdult": "Olen vähintään 18-vuotias.",
@@ -60,9 +53,10 @@
         "emailDescription": "Lähetämme vahvistuksen ja ilmoituksen tekstin tähän osoitteeseen.",
         "introExisting": "Organisaatiollanne ”{{name}}” on nyt verkossa vahvistettava ilmoitus. Se korvaa aiemmin allekirjoittamanne käyttösopimuksen. Lukekaa se ja hyväksykää se organisaationne puolesta.",
         "introNewVersion": "Ilmoitus on päivitetty (versio {{version}}). Lukekaa uusi versio ja hyväksykää se organisaationne ”{{name}}” puolesta.",
-        "introWithdrawn": "Organisaationne ”{{name}}” suostumus ilmoitukseen peruutettiin, joten se on jäädytetty. Lukekaa ilmoitus ja hyväksykää se organisaationne puolesta, jotta voitte käyttää ChatGameLabia jälleen.",
+        "introWithdrawn": "Organisaatiosi ”{{name}}” suostumus ilmoitukseen peruttiin, joten sen käyttö on keskeytetty. Lue ilmoitus ja hyväksy se laitoksesi puolesta, jotta voit käyttää palvelua {{siteName}} uudelleen.",
+        "later": "Myöhemmin",
         "logout": "Kirjaudu ulos",
-        "oneHeadIsEnough": "Riittää, että yksi organisaation johtohenkilö hyväksyy ilmoituksen. Siihen asti organisaationne on jäädytetty: sen jäsenet eivät voi käyttää ChatGameLabia.",
+        "oneHeadIsEnough": "Riittää, että yksi organisaation johtajista antaa suostumuksensa. Siihen asti organisaatiosi käyttö on keskeytetty: sen jäsenet eivät voi käyttää palvelua {{siteName}}.",
         "submit": "Hyväksy",
         "title": "Vahvista ilmoitus"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Enintään {{max}} merkkiä. Lyhennä tekstiä tai valitse ehdotus."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Poistu työpajasta",
-        "message": "Haluatko varmasti poistua tästä työpajasta? Tarvitset uuden kutsulinkin liittyäksesi uudelleen.",
-        "title": "Poistu työpajasta?"
-      },
-      "leaveWorkshop": "Poistu työpajasta",
-      "organization": "Organisaatio",
-      "role": "Työpajan osallistuja",
-      "workshop": "Työpaja"
-    },
     "profile": {
-      "ageGroup": "Ikäryhmä",
-      "ageGroupDescription": "Määrittää, mitä sisältöohjeita peleihisi sovelletaan. Voit vaihtaa tätä milloin tahansa.",
       "ageGroupSection": "Ikä- ja suojaryhmä",
-      "ageGroupU13": "13–17 vuotta",
-      "ageGroupU18": "18+",
       "gamesCreated": "Luodut pelit",
       "gamesPlayed": "Pelatut pelit",
       "guestCode": {
@@ -153,20 +132,13 @@
       "noOrganization": "Ei organisaatiota",
       "noRole": "Roolia ei ole asetettu",
       "organization": "Organisaatio",
-      "organizationSection": "Organisaatio p rooli",
-      "participantCode": {
-        "error": "Käyttökoodiasi ei voitu ladata.",
-        "hint": "Ota tästä koodista kuva tai kirjoita se muistiin ja pidä se omana tietonasi. Sen avulla pääset takaisin tilillesi milloin tahansa ja millä tahansa laitteella: syötä sanat etusivun kohtaan ”Syötä koodi” tai skannaa QR-koodi.",
-        "longTokenHint": "Ota QR-koodista kuva tai tallenna linkki ja pidä se omana tietonasi. Sen avulla pääset takaisin tilillesi milloin tahansa. Työpajan ohjaaja voi antaa sinulle lyhyen nelisanaisen koodin nollaamalla käyttöoikeutesi.",
-        "title": "Käyttökoodisi"
-      },
+      "organizationSection": "Organisaatio \u0026 rooli",
       "role": "Rooli",
       "roles": {
         "admin": "Ylläpitäjä",
         "guest": "Vieras",
         "head": "Organisaation johtaja",
         "individual": "Yksityinen",
-        "participant": "Osallistuja",
         "staff": "Työpajan vetäjä"
       },
       "statisticsSection": "Tilastot",
@@ -175,12 +147,6 @@
       "workshopSection": "Työpaja ja organisaatio"
     },
     "register": {
-      "ageGroupLabel": "Ikäryhmä",
-      "ageGroupRequired": "Valitse ikäryhmäsi",
-      "ageGroupU13": "13–17-vuotias",
-      "ageGroupU18": "18-vuotias tai vanhempi",
-      "ageGroupUnder13": "Alle 13",
-      "ageGroupUnder13Error": "ChatGameLabia käyttääksesi sinun on oltava vähintään 13-vuotias.",
       "cancelButton": "Peruuta",
       "emailDescription": "Valinnainen. Käytämme sitä tärkeisiin ilmoituksiin.",
       "emailLabel": "Sähköpostiosoite",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Onko sinulla jo tili?",
       "backButton": "Takaisin",
-      "chooseType": "Miten haluaisit käyttää ChatGameLabia?",
+      "chooseType": "Miten haluat käyttää palvelua {{siteName}}?",
       "continueButton": "Jatka rekisteröintiin",
       "description": "Käytämme Auth0:aa todennuksen tarjoajana käyttäjätilien hallintaan. Sinut ohjataan Auth0:aan luomaan tilisi, minkä jälkeen palaat tänne viimeistelemään profiilisi.",
-      "educatorDescription": "Käytä ChatGameLabia työpajoissa, luokkahuoneissa tai organisaatiossasi",
-      "educatorModal": {
-        "closeButton": "Sulje",
-        "copied": "Kopioitu!",
-        "copyEmail": "Kopioi sähköposti",
-        "eduInfo": "Lue lisää ChatGameLabin käyttämisestä opetustarkoituksiin:",
-        "intro": "Jos haluat käyttää ChatGameLabia organisaatiosi (koulu, yliopisto, laitos) kanssa, toimi näin:",
-        "registerButton": "Luo henkilökohtainen tili",
-        "step1": "1. Luo henkilökohtainen tili",
-        "step1Description": "Luo ensin henkilökohtainen tilisi. Tämä toimii kirjautumistunnuksenasi alustalle.",
-        "step2": "2. Lähetä meille sähköposti",
-        "step2Description": "Kirjoita sähköposti osoitteeseen",
-        "step2Item1": "Rekisteröity sähköpostiosoitteesi",
-        "step2Item2": "Organisaatiosi nimi (koulu, laitos jne.)",
-        "step2WithInfo": "ja liitä mukaan:",
-        "step3": "3. Me perustamme organisaatiosi",
-        "step3Description": "Luomme organisaatiosi ja asetamme sinut vastuuhenkilöksi. Voit sen jälkeen kutsua kollegoita ja luoda työpajoja.",
-        "title": "Opettaja- ja ammattilaiskäyttö"
-      },
-      "educatorTitle": "Opettaja / Ammattilainen",
+      "educatorDescription": "Käytä palvelua {{siteName}} työpajoissa, oppitunneilla tai organisaatiossasi",
       "individualDescription": "Luo ja pelaa tekoälyllä ohjattuja tekstiseikkailuja",
       "individualTitle": "Henkilökohtainen tili",
       "loginLink": "Kirjaudu sisään",
       "organizationExistingAccount": "Organisaatiot rekisteröityvät uudella kirjautumisella. Onko sinulla jo tili?",
-      "organizationIntro": "Nuorisokeskuksille, kouluille ja muille organisaatioille, jotka haluavat käyttää ChatGameLabia työpajoissa.",
+      "organizationIntro": "Nuorisokeskuksille, kouluille ja muille laitoksille, jotka haluavat käyttää palvelua {{siteName}} työpajoissa.",
       "organizationStep1": "Luot kirjautumisesi Auth0-palvelussa (sähköposti ja salasana).",
       "organizationStep2": "Anna tietosi ja laitoksesi tiedot, määritä nuorisosuojasääntö ja hyväksy ilmoitus.",
       "organizationStep3": "Kun lähetät lomakkeen, organisaatio aktivoidaan heti ja voit luoda työpajoja.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Tili",
-      "ageGroupDescription": "Määrittää, mitä sisältöohjeita peleihisi sovelletaan.",
-      "ageGroupLabel": "Ikäryhmä",
-      "ageGroupU13": "13–17 vuotta",
-      "ageGroupU18": "18-vuotias tai vanhempi",
-      "emailChangeNote": "Ota yhteyttä sivuston ylläpitäjään, jos haluat vaihtaa sähköpostiosoitteesi.",
       "emailDescription": "Valinnainen. Organisaatiot kutsuvat sinut sen avulla; mikään muu tili ei saa käyttää sitä.",
       "emailLabel": "Sähköposti",
       "emailPlaceholder": "sinä@esimerkki.fi",
@@ -288,9 +230,7 @@
           "title": "Poista kutsu"
         },
         "role": "Rooli",
-        "searchPlaceholder": "Hae sähköpostin, roolin, tilan tai organisaation perusteella...",
         "sort": {
-          "label": "Järjestä",
           "modifiedAt-asc": "Muokattu (vanhin)",
           "modifiedAt-desc": "Muokattu (uusin)",
           "organization-asc": "Organisaatio (A-Ö)",
@@ -347,7 +287,6 @@
         "postalCode": "Postinumero",
         "removeMember": "Poista jäsen",
         "removeMemberConfirm": "Haluatko varmasti poistaa käyttäjän {{name}} tästä organisaatiosta?",
-        "searchPlaceholder": "Hae organisaatioita...",
         "sendInvite": "Lähetä kutsu",
         "status": "Tila ja suostumus",
         "statusActive": "Aktiivinen",
@@ -364,16 +303,6 @@
         "title": "Hallinnoi organisaatioita"
       },
       "registrations": {
-        "bell": {
-          "empty": "Yksikään organisaatio ei ole rekisteröitynyt viimeisen kahden viikon aikana.",
-          "intro_one": "Tämä organisaatio rekisteröityi viimeisen kahden viikon aikana ja on jo aktivoitu.",
-          "intro_other": "Nämä {{count}} organisaatiota rekisteröityivät viimeisen kahden viikon aikana ja on jo aktivoitu.",
-          "label": "Uudet organisaatiot",
-          "later": "Myöhemmin",
-          "open": "Siirry yleiskatsaukseen",
-          "suspendHint": "Sähköpostiosoitteita ei tällä hetkellä vahvisteta. Tarkista uudet organisaatiot nopeasti ja jäädytä ne yleiskatsauksessa, jos jokin on vialla.",
-          "title": "Uudet organisaatiot"
-        },
         "date": "Rekisteröity",
         "description": "Organisaatiot, jotka ovat rekisteröityneet itse viimeisen kahden viikon aikana. Ne aktivoidaan heti ilman sähköpostiosoitteen vahvistamista; tarkista ne ja jäädytä organisaatio, jos jokin on vialla.",
         "empty": "Yksikään organisaatio ei ole rekisteröitynyt itse viimeisen kahden viikon aikana.",
@@ -396,8 +325,6 @@
           "all": "Kaikki käyttäjät",
           "noGuests": "Ilman vieraita"
         },
-        "hideGuests": "Piilota vieraat ({{count}})",
-        "hideGuestsShort": "Vieraat ({{count}})",
         "joined": "Liittynyt",
         "loadError": "Käyttäjien lataus epäonnistui",
         "makeAdmin": "Tee ylläpitäjä",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Poista ylläpitäjärooli",
         "removeAdminWarning": "Tämä käyttäjä menettää kaikki ylläpito-oikeudet.",
         "role": "Rooli",
-        "searchPlaceholder": "Hae nimen, sähköpostin, roolin tai organisaation perusteella...",
-        "showing": "Näytetään {{count}} / {{total}} käyttäjää",
         "signUpInProgress": "Rekisteröityminen käynnissä",
         "signingUp": "Rekisteröidytään",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "Sähköposti (Ö-A)",
           "joined-asc": "Liittynyt (vanhin)",
           "joined-desc": "Liittynyt (uusin)",
-          "label": "Järjestä",
           "name-asc": "Nimi (A-Ö)",
           "name-desc": "Nimi (Ö-A)",
           "organization-asc": "Organisaatio (A-Ö)",
@@ -458,7 +382,6 @@
       "high": "Korkea",
       "label": "AI-laatutaso",
       "low": "Säästeliäs",
-      "max": "Maksimi (Premium + ääni)",
       "medium": "Tasapainoinen",
       "newSessionsOnly": "Tämä taso koskee vain uusia istuntoja. Olemassa olevat istunnot säilyttävät aloitushetken tason.",
       "serverDefault": "Palvelimen oletus"
@@ -470,7 +393,6 @@
         "message": "Tämä luo kopion pelistä \"{{name}}\" omiin peleihisi.",
         "title": "Kopioi peli"
       },
-      "copyGame": "Kopioi peli",
       "empty": {
         "conditions": {
           "favorites": "suosikkeihisi kuuluva",
@@ -578,11 +500,9 @@
         "revokeGameShare": "Peruuta jakolinkki",
         "revokePrivateShare": "Peru jakolinkki",
         "sponsorships": "Pelisponsoroinnit",
-        "toggle": "Jaot p sponsoroinnit",
+        "toggle": "Jaot \u0026 sponsoroinnit",
         "unknownGame": "Tuntematon peli",
         "unknownOrg": "Tuntematon organisaatio",
-        "unknownUser": "Tuntematon käyttäjä",
-        "unknownWorkshop": "Tuntematon työpaja",
         "unlimited": "Rajattomasti käyttöjä"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "esim. omena saukko torni",
       "submit": "Jatka",
       "title": "Syötä koodi",
-      "unknown": "Tällä et päässyt sisään. Tarkista ensin kirjoitusasu sana sanalta. Tavuviivoilla tai välilyönneillä ei ole väliä. Jos koodi on oikein, se ei ehkä ole enää voimassa: koodeja voidaan vaihtaa, ja työpajan jälkeen pääsy päättyy. Pyydä sitten työpajan vetäjältä uusi koodi.",
+      "unknown": "Tällä et päässyt sisään. Tarkista ensin kirjoitusasu sana sanalta. Tavuviivoilla tai välilyönneillä ei ole väliä. Jos koodi on oikein, se ei ehkä ole enää voimassa: koodeja voidaan vaihtaa, tai työpajan vetäjä on voinut päättää työpajan (se voi tapahtua milloin tahansa työpajan jälkeen). Pyydä sitten työpajan vetäjältä uusi koodi.",
       "wrongLength": "Koodissa on kolme tai neljä sanaa."
     },
     "error": "Virhe",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institute for Educational Research and Innovation",
       "programmedBy": "Ohjelmoinut"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "Täällä voi taas pelata pian.",
-        "title": "Pelinäkymää rakennetaan uudelleen"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Poista",
-        "edit": "Muokkaa",
-        "export": "Vie",
-        "play": "Pelaa",
-        "view": "Näytä"
-      },
       "badges": {
         "myGame": "Oma peli",
         "public": "Julkinen",
@@ -686,7 +591,6 @@
         "namePlaceholder": "esim. Avaruusseikkailu",
         "publicDescription": "Julkiset pelit ovat näkyvissä ja pelattavissa kaikille tämän alustan käyttäjille.",
         "publicLabel": "Tee pelistä julkinen",
-        "publicOwnerOnly": "Vain pelin luoja voi tehdä pelistä julkisen.",
         "submit": "Luo peli",
         "title": "Luo uusi peli"
       },
@@ -716,6 +620,7 @@
         "statusFields": "Peliarvot",
         "statusFieldsHint": "Mitä asioita pelin pitäisi seurata? Esimerkiksi terveys, pisteet tai ammukset. Peli muistaa nämä arvot ja päivittää niitä pelin aikana.",
         "theme": "Teema",
+        "themeAuto": "Automaattinen (peliin sopiva)",
         "themeDefault": "Oletusulkoasu",
         "themeHint": "Ulkoasu, jossa peliä pelataan.",
         "voiceStyle": "Äänityyli",
@@ -764,7 +669,7 @@
           "keep": "Säilytä",
           "keepFile": "Säilytä tiedosto, niin voit tuoda pelin myöhemmin uudelleen tänne tai toiselle ChatGameLab-palvelimelle.",
           "label": "Poista peli",
-          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen kortti, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
+          "whatGoes": "\"{{name}}\" poistetaan pysyvästi: sen nimi, tarina, kuvat ja jakolinkit katoavat. Pelaajat eivät voi enää aloittaa sitä. Tätä ei voi kumota."
         },
         "done": "valmis",
         "doneButton": "Valmis",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Kopioi koodinpätkä",
           "incomplete": "Valitse, mikä maksaa, jotta saat upotuskoodin.",
+          "mode": "Miten peliä pelataan",
+          "modeChoose": "Pelaaja valitsee",
+          "modeHint": "Tätä peliä voi pelata reaaliaikaisesti tai vuorotellen. Valitse toinen etukäteen ohittaaksesi tämän kysymyksen; jos avain tukee vain toista vaihtoehtoa, sitä käytetään.",
           "noKeys": "Sinulla ei ole toimivaa tekoälyavainta maksamista varten. Lisää sellainen tai pyydä organisaatioltasi avainta.",
           "noOrganisation": "Upottaminen on tarkoitettu organisaation peleille: sen työpajoissa kirjoitetuille tai sen johdon ja henkilöstön tekemiin peleihin. Tämä peli ei kuulu millekään organisaatiolle.",
           "noPages": "Rekisteröi ensin organisaatiosi verkkosivusto: sivu, jolla pelisi toimivat. Ylläpitäjä hyväksyy sen, minkä jälkeen peli voi käynnistyä siellä.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "Palvelimesi lisää kävijän ja tämän sivun katselun tunnukset; sivusi callback saa molemmat.",
           "styleLink": "Muotoile omalla CSS:lläsi →",
           "toggle": "Upota verkkosivustolle",
-          "toggleHint": "Näyttää tämän pelin organisaatiosi vahvistetulla sivulla ilman ChatGameLabin muita elementtejä. Kävijät pelaavat vieraina; valitsemasi avain maksaa.",
+          "toggleHint": "Näyttää tämän pelin organisaatiosi vahvistetulla sivulla ilman palvelun {{siteName}} muita osia ympärillä. Vierailijat pelaavat vieraina, ja valitsemasi avain maksaa käytöstä.",
           "waitingForApproval": "Organisaation sivu odottaa ylläpitäjän hyväksyntää. Siihen asti peli ei käynnisty siellä."
         },
         "fillIn": "Täytä osiot, kunnes kaikki ovat vihreitä.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Mitä pelaajat näkevät galleriassa: nimi ja lyhyt kuvaus.",
-            "label": "Kortti"
+            "label": "Nimi ja kuvaus"
           },
           "look": {
             "intro": "Miltä pelin kuvat ja sivu näyttävät.",
@@ -834,6 +742,14 @@
             "label": "Ääni"
           },
           "story": {
+            "duo": {
+              "intro": "Keitä kaksi hahmoa ovat ja mistä heidän keskustelunsa alkaa.",
+              "label": "Hahmot"
+            },
+            "encounter": {
+              "intro": "Kuka hahmo on ja miten se tervehtii pelaajaa.",
+              "label": "Hahmo"
+            },
             "intro": "Mitä pelissä tapahtuu ja miten se alkaa.",
             "label": "Tarina"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Miltä tarina kuulostaa ääneen luettuna."
           },
           "builtInVoice": "Sisäänrakennettu ääni",
+          "choices": {
+            "any": "Mikä tahansa",
+            "custom": "Mukautettu",
+            "female": "Naisääni",
+            "male": "Miesääni"
+          },
+          "choicesHint": "Miesääni, naisääni tai mikä tahansa: tarinaan sopiva sisäänrakennettu ääni.",
+          "customHint": "Mukautettu: kuvauksen perusteella luotu oma ääni.",
           "duo": {
             "voiceStyle": "Hahmojen äänet",
             "voiceStyleHint": "Jokaiselle hahmolle valitaan oma ääni."
@@ -895,10 +819,16 @@
             "greeting": "Hei siellä! Tule sisään, istu alas ja kerro, mikä toi sinut tänne.",
             "narration": "Tarina alkaa hiljaisena aamuna, kun kapea polku johtaa tuntemattomaan."
           },
+          "slots": {
+            "a": "Ensimmäinen hahmo",
+            "b": "Toinen hahmo",
+            "character": "Hahmo",
+            "narrator": "Kertoja"
+          },
           "status": {
             "builtIn": "Kuvausta ei vielä ole: peli puhuu sisäänrakennetulla äänellä, kunnes kuvaat äänen.",
-            "ownVoice": "Tälle kuvaukselle on oma ääni, joka on luotu tekoälyavaimellasi.",
-            "steered": "Sisäänrakennettu ääni lukee tarinan kuvauksen mukaisesti."
+            "cast": "Pelin alkaessa se valitsee valitsemastasi tyypistä tarinaan parhaiten sopivan sisäänrakennetun äänen. Kuvaus ohjaa sitä, miten ääni puhuu.",
+            "ownVoice": "Tälle kuvaukselle on oma ääni, joka on luotu tekoälyavaimellasi."
           },
           "stop": "Pysäytä ääninäyte"
         },
@@ -939,10 +869,6 @@
         "titleView": "Peli",
         "untitled": "Nimetön peli"
       },
-      "empty": {
-        "description": "Luo ensimmäinen pelisi ja aloita interaktiiviset AI-seikkailut.",
-        "title": "Ei vielä pelejä"
-      },
       "errors": {
         "loadFailed": "Pelien lataus epäonnistui. Yritä uudelleen.",
         "nameRequired": "Pelin nimi on pakollinen",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Luotu",
         "creator": "Tekijä",
-        "me": "Minä",
         "modified": "Muokattu",
         "name": "Nimi",
         "playCount": "Pelikerrat",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Seikkailu",
-        "npc-duo": "Keskustelu",
-        "npc-live": "Hahmo"
+        "discussion": "Väittely",
+        "npc": "Hahmo"
       },
       "importExport": {
         "coverFailed": "Peli tuotiin, mutta sen kansikuvaa ei voitu tarkistaa. Voit piirrättää uuden editorissa.",
@@ -982,7 +907,6 @@
         "importButton": "Tuo peli"
       },
       "newGame": "Uusi peli",
-      "playNow": "Pelaa nyt",
       "privacyHint": "Pelin nimi ja kuvaus voivat tulla julkisesti näkyviin. Älä käytä oikeita nimiä.",
       "privacyHintShort": "Voi tulla julkisesti näkyviin – älä käytä oikeita nimiä.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Aktiivinen",
         "privateShareLink": "Yksityinen jakolinkki",
         "privateShareLinkDescription": "Yksityisiä jakolinkkejä voi jakaa muille. Kuka tahansa linkin saanut voi pelata peliä anonyymisti ilman tiliä. Kulujen kattamiseen on valittava API-avain.",
-        "publicGameWorkshopHint": "Tämä on julkinen peli eikä osa työpajaasi. Jakovaihtoehdot eivät ole käytettävissä työpajatilassa julkisille peleille.",
         "publicSponsoring": "Julkinen sponsorointi",
         "publicSponsoringDescription": "Kaikki alustan käyttäjät voivat pelata tätä peliä ilmaiseksi – sinulle osoitettu API-avain kattaa kulut.",
         "sectionTitle": "Jakovaihtoehdot",
-        "sectionTitleShareOnly": "Jakovaihtoehdot",
-        "workshopShareRequiresPublic": "Pelin on oltava julkinen, ennen kuin sen voi jakaa työpajassa."
+        "sectionTitleShareOnly": "Jakovaihtoehdot"
       },
       "sort": {
         "createdAt-asc": "Luotu (vanhin)",
@@ -1091,7 +1013,7 @@
         "basicInfo": "Yleiset tiedot pelistä. Vain sinulle, ei vaikuta peliin.",
         "importExport": "Tuo/Vie",
         "quickStart": "Pikakäynnistys",
-        "story": "Tarina p AI",
+        "story": "Tarina \u0026 AI",
         "storyInfo": "Kaikki täällä lähetetään AI:lle pelimaailman ja tarinan luomista varten.",
         "style": "Ulkoasu",
         "styleInfo": "Valinnaiset asetukset pelin ulkoasua varten pelatessa."
@@ -1145,7 +1067,6 @@
           "zombie": "Zombie"
         }
       },
-      "title": "Luomani pelit",
       "viewModal": {
         "readOnlyNotice": "Tämän pelin on luonut toinen käyttäjä. Voit tarkastella tietoja, mutta et muokata. Käytä \"Kopioi\" luodaksesi oman muokattavan version.",
         "title": "Pelin tiedot"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API-avaimet",
       "closeNavigation": "Sulje navigointivalikko",
       "contact": "Yhteystiedot",
+      "contactHint": "Ota yhteyttä palvelun {{siteName}} tiimiin",
       "goToDashboard": "Siirry kojelaudalle",
       "leaveWorkshopMode": "Poistu työpajatilasta",
       "leaveWorkshopModeTooltip": "Poistu työpajatilasta ja palaa normaaliin näkymään",
@@ -1172,25 +1094,6 @@
     "help": "Ohje",
     "home": {
       "codeCta": "Syötä koodi",
-      "features": {
-        "create": {
-          "description": "Suunnittele AI:n voimin toimivia interaktiivisia tekstiseikkailuja",
-          "title": "Luo seikkailuja"
-        },
-        "learn": {
-          "description": "Täydellinen koulutustyöpajoihin ja luokkahuoneeseen",
-          "title": "Opi p opeta"
-        },
-        "play": {
-          "description": "Liity ystäviin yhteisiin tarinankerrontaseikkailuihin",
-          "title": "Pelaa yhdessä"
-        },
-        "title": "Miksi valita ChatGameLab?",
-        "understand": {
-          "description": "Tutki, miten AI-mallit luovat tarinoita ja opi niiden toiminta",
-          "title": "Ymmärrä AI"
-        }
-      },
       "loginCta": "Kirjaudu ja tutki",
       "splashDescription": "Koulutusalusta AI-tekstiseikkailujen luomiseen ja pelaamiseen. Täydellinen opettajille, opiskelijoille ja luoville tarinankertojille."
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "Kirjaudutaan sisään..."
       },
-      "participant": {
-        "loggingIn": "Kirjataan sinut sisään..."
-      },
       "success": {
         "message": "Liityit työpajaan onnistuneesti. Uudelleenohjataan...",
         "title": "Tervetuloa!"
-      },
-      "switchWorkshop": {
-        "message": "Nykyisen työpajan pelisi ja edistymisesi säilyvät, mutta et pääse niihin käsiksi ennen kuin liityt takaisin.",
-        "stayButton": "Pysy nykyisessä työpajassa",
-        "switchButton": "Vaihda työpajaa",
-        "title": "Vaihda työpajaa?",
-        "warning": "Olet tällä hetkellä työpajassa \"{{currentWorkshop}}\". Työpajaan \"{{newWorkshop}}\" liittyminen poistaa sinut nykyisestä työpajasta."
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "Kirjaudu ulos",
     "me": "Minä",
     "myGames": {
-      "continue": "Pelaa",
       "copyConfirm": {
         "confirm": "Kopioi peli",
         "message": "Tämä luo kopion pelistä \"{{name}}\" omiin peleihisi.",
         "title": "Kopioi peli"
       },
-      "copyGame": "Kopioi peli",
       "empty": {
         "description": "Luo ensimmäinen pelisi ja aloita interaktiiviset AI-seikkailut.",
         "title": "Ei vielä pelejä"
       },
-      "favorite": "Lisää suosikkeihin",
       "filters": {
         "all": "Kaikki",
         "favorites": "Suosikit"
       },
-      "play": "Pelaa",
-      "restart": "Käynnistä uudelleen",
       "restartConfirm": {
         "confirm": "Käynnistä uudelleen",
         "message": "Haluatko varmasti käynnistää pelin \"{{game}}\" uudelleen? Nykyinen edistymisesi menetetään.",
         "title": "Käynnistä peli uudelleen"
       },
-      "title": "Omat pelini",
-      "unfavorite": "Poista suosikeista"
+      "title": "Omat pelini"
     },
     "myOrganization": {
       "actions": "Toiminnot",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "Kaikki alustat",
         "allowPublicSponsoring": "Salli julkinen sponsorointi",
         "allowPublicSponsoringDesc": "Tätä avainta voidaan käyttää pelien sponsorointiin kaikille käyttäjille.",
-        "filterByPlatform": "Suodata alustan mukaan",
         "freeUseKey": {
           "description": "Aseta maksuton avain, jotta kaikki organisaation jäsenet voivat pelata pelejä ilman omaa API-avainta.",
           "remove": "Poista",
@@ -1330,13 +1216,10 @@
         "platform": "Alusta",
         "publicSponsoring": "Julkinen sponsorointi",
         "removeShare": "Poista organisaatiosta",
-        "searchPlaceholder": "Hae nimen tai omistajan mukaan...",
         "selectKey": "Valitse API-avain",
         "selectKeyPlaceholder": "Valitse avain jaettavaksi...",
         "share": "Jaa",
-        "shareKey": "Jaa avain",
         "shareKeyTitle": "Lisää API-avain organisaatiolle",
-        "showDetails": "Näytä tiedot",
         "title": "Organisaation API-avaimet"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "Henkilökohtaiset avaimet"
       },
       "declaration": {
+        "agree": "Lue ja hyväksy",
         "consented": "Organisaationne hyväksyi version {{version}} {{date}}.",
+        "goAgree": "Siirry organisaatioon",
+        "newVersion": "Suostumusilmoituksesta on uusi versio {{version}}. Organisaationne pysyy aktiivisena; lukekaa se ja hyväksykää se sen puolesta.",
         "title": "Suostumusilmoitus",
         "withdraw": "Peruuta suostumus",
-        "withdrawConfirm": "Ilman suostumusta organisaationne jäädytetään: yksikään jäsen ei voi käyttää ChatGameLabia, ennen kuin johtohenkilö hyväksyy ilmoituksen uudelleen. Tiedot säilytetään.",
+        "withdrawConfirm": "Ilman suostumusta organisaatiosi käyttö on keskeytetty: kukaan sen jäsenistä ei voi käyttää palvelua {{siteName}}, ennen kuin johtaja antaa suostumuksensa uudelleen. Sen tiedot säilytetään.",
         "withdrawFailed": "Toiminto epäonnistui. Yritä uudelleen.",
         "withdrawTitle": "Peruutetaanko suostumus?"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "Kutsu opettaja",
       "inviteTeacherDescription": "Lähetä kutsu opettajalle liittyä organisaatioosi.",
       "inviteTeacherTitle": "Kutsu opettaja",
-      "inviteUser": "Kutsu käyttäjä",
-      "inviteUserDescription": "Lähetä käyttäjälle kutsu liittyä organisaatioosi ilman tiettyä roolia.",
-      "inviteUserTitle": "Kutsu käyttäjä",
       "lastHeadError": "Olet organisaation viimeinen johtaja. Ota yhteyttä sivuston ylläpitoon, jos haluat lähteä.",
       "leaveConfirm": "Haluatko varmasti lähteä organisaatiosta \"{{name}}\"?",
       "leaveError": "Organisaatiosta poistuminen epäonnistui. Yritä uudelleen.",
@@ -1433,7 +1316,6 @@
       "removeTitle": "Poista jäsen",
       "removeWarning": "Tämä käyttäjä menettää pääsyn organisaatioon.",
       "role": "Rooli",
-      "searchPlaceholder": "Hae jäseniä...",
       "showing": "{{count}} jäsentä",
       "sort": {
         "label": "Järjestä",
@@ -1449,15 +1331,16 @@
         "approved": "Hyväksytty",
         "callbackShown": "Callback: {{url}}",
         "callbackUrl": "Callback-osoite",
-        "callbackUrlHint": "Täällä ChatGameLab kysyy ennen jokaista aloitusta. Sen on vastattava muutamassa sekunnissa.",
+        "callbackUrlHint": "Täällä {{siteName}} kysyy ennen jokaista käynnistystä. Sen on vastattava muutaman sekunnin kuluessa.",
         "copied": "Kopioitu",
         "copy": "Kopioi sivun tunnus",
         "edit": "Muokkaa sivua",
         "editReapproval": "Tämä osoite on toisella sivustolla, joka odottaa jälleen ylläpitäjän hyväksyntää; siihen asti pelit eivät käynnisty siellä. Toinen portti tai polku samalla sivustolla pysyy hyväksyttynä.",
         "editTitle": "Muokkaa sivua",
         "empty": "Vahvistettuja sivuja ei vielä ole.",
-        "intro": "Vahvistettu sivu on organisaatiosi verkkosivuston sivu, jolla voidaan näyttää upotettuja pelejäsi. Ennen pelin aloitusta siellä ChatGameLab kysyy sivun callbackilta, saako peli alkaa. Kyselyssä käytetään alla olevaa sivun tunnusta sekä sivusi välittämiä kävijän ja pyynnön tunnuksia. Vain vastaus {\"ok\": true} aloittaa pelin.",
+        "intro": "Vahvistettu sivu on organisaatiosi verkkosivustolla oleva sivu, jolla voidaan näyttää upotettuja pelejäsi. Ennen kuin peli käynnistyy siellä, {{siteName}} kysyy sivun callback-osoitteesta, käynnistetäänkö peli. Kyselyssä lähetetään alla oleva sivun tunnus sekä kävijän ja pyynnön tunnukset, jotka sivusi välittää. Vain vastaus {\"ok\": true} käynnistää pelin.",
         "pageId": "Sivun tunnus",
+        "pageIdStays": "Sivun tunnus pysyy samana, kun muutat osoitteita, joten sivunne koodia ei tarvitse muuttaa.",
         "pageUrl": "Sivun osoite",
         "pageUrlHint": "Sivu, jolle pelisi on upotettu. Vain sen verkkosivusto saa näyttää ne.",
         "remove": "Poista sivu",
@@ -1471,24 +1354,12 @@
         "active": "Aktiivinen",
         "activeDescription": "Aktiiviset työpajat sallivat osallistujien liittyä ja luoda pelejä.",
         "activeLabel": "Aktiivinen",
-        "addIndividual": "Lisää organisaation jäsen",
         "addIndividualError": "Jäsenen lisääminen työpajaan epäonnistui.",
-        "addIndividualHint": "Käyttäjän lisääminen siirtää hänet automaattisesti työpajatilaan. Hän näkee työpajanäkymän normaalin kojelaudan sijaan. Käytä tätä vain tarkoituksella.",
-        "addIndividualStaffNote": "Vastuuhenkilöiden ja opettajien tulisi liittyä työpajoihin itse työpajalistan kautta – heitä ei luetella täällä.",
-        "addIndividualSuccess": "Jäsen lisätty",
-        "addIndividualSuccessMessage": "{{name}} on lisätty työpajaan.",
-        "addIndividualTitle": "Lisää henkilö työpajaan",
         "addToWorkshop": "Lisää työpajaan",
-        "aiQualityHigh": "High (Premium)",
-        "aiQualityLow": "Low (Economy)",
-        "aiQualityMedium": "Medium (Balanced)",
-        "aiQualityTier": "AI Quality Tier",
         "aiQualityTierHint": "AI:n vastausten laatutaso. Korkeampi taso maksaa enemmän, mutta voi tarjota paremman laadun. Tyhjä = palvelimen oletus.",
         "allowGameSharing": "Salli pelien jakaminen",
         "allowGameSharingHint": "Kun käytössä, osallistujat voivat luoda peleilleen jakolinkkejä työpajan API-avainta käyttäen",
-        "anonymousParticipant": "Anonyymi osallistuja",
         "create": "Luo työpaja",
-        "createFirst": "Luo ensimmäinen työpajasi",
         "createInviteLink": "Luo kutsulinkki",
         "createTitle": "Luo työpaja",
         "deactivate": "Poista käytöstä",
@@ -1511,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "Kutsu on luotu. Käyttäjä näkee sen odottavissa kutsuissaan.",
         "inviteByEmailTitle": "Kutsu käyttäjä työpajaan",
         "inviteCreatedAt": "Luotu",
-        "inviteDescription": "Luo kutsulinkki, jolla osallistujat voivat liittyä tähän työpajaan.",
         "inviteExpiresAt": "Vanhenee",
         "inviteLink": "Kutsulinkki",
-        "inviteLinkDescription": "Jaa tämä linkki, jotta osallistujat voivat liittyä työpajaan.",
         "inviteLinkTitle": "Osallistujien kutsulinkki – {{name}}",
         "inviteUsage": "Käytöt",
         "isPaused": "Keskeytä työpaja",
@@ -1530,14 +1399,11 @@
         "noDefaultModel": "Käytä alustan oletusta",
         "noGuestToken": "Tällä jäsenellä ei ole uudelleenkirjautumislinkkiä. Vain vierailla on sellainen.",
         "noIndividuals": "Organisaatiossa ei ole yksittäisiä käyttäjiä.",
-        "noParticipantToken": "Tällä osallistujalla ei ole kutsulinkkiä. Vain anonyymeillä (vieras) osallistujilla on uudelleenkäytettäviä kutsulinkkejä.",
         "noParticipants": "Ei osallistujia",
         "noResults": "Hakusi tai suodattimesi mukaisia työpajoja ei löytynyt.",
         "notAuthorized": "Sinulla ei ole oikeutta hallita työpajoja. Vain johtajat ja opettajat voivat käyttää tätä sivua.",
         "participantGames": "{{count}} peliä",
         "participantJoined": "Liittynyt {{date}}",
-        "participantLinkTitle": "Uudelleenkirjautumislinkki",
-        "participantLinkTitleNamed": "Käyttäjän {{name}} uudelleenkirjautumislinkki",
         "participantName": "Osallistujan nimi",
         "participants": "Osallistujat",
         "promptConstraintsFallbackOrg": "Oletuksena käytetään organisaation nuorisosuojasääntöä: {{constraint}}",
@@ -1559,10 +1425,8 @@
         "resetAccessWarning": "Aiempi linkki ja koodi lakkaavat toimimasta – myös laitteilla, joilla vieras on parhaillaan kirjautuneena.",
         "revokeInvite": "Peru kutsulinkki",
         "selectApiKey": "Valitse API-avain",
-        "serverDefault": "Server Default",
         "settings": "Asetukset",
         "shareGuestLink": "Näytä uudelleenkirjautumislinkki",
-        "shareParticipantLink": "Näytä uudelleenkirjautumislinkki",
         "showOtherParticipantsGames": "Näytä muiden osallistujien pelit",
         "showOtherParticipantsGamesHint": "Vastuuhenkilöt ja henkilökunta voivat aina nähdä kaikkien osallistujien pelit valvontaa varten",
         "showPublicGames": "Näytä julkiset pelit osallistujille",
@@ -1596,7 +1460,6 @@
       "decline": "Hylkää",
       "declineConfirm": "Haluatko varmasti hylätä tämän kutsun?",
       "declineTitle": "Hylkää kutsu",
-      "empty": "Ei uusia ilmoituksia.",
       "inviteDescription": "Sinut on kutsuttu liittymään roolissa {{role}}.",
       "inviteToJoin": "Organisaatiokutsu",
       "nothingNew": "Ei uutta",
@@ -1615,8 +1478,8 @@
       "workshopInviteDescription": "Sinut on kutsuttu liittymään tähän työpajaan."
     },
     "organisationSuspended": {
-      "byAdmin": "Ylläpitäjä on jäädyttänyt organisaationne käyttöoikeuden ChatGameLabiin. Tietonne säilytetään.",
-      "consentWanted": "Organisaationne käyttöoikeus ChatGameLabiin on jäädytetty, kunnes joku sen johtohenkilöistä hyväksyy ajantasaisen suostumusilmoituksen. Tietonne säilytetään.",
+      "byAdmin": "Palvelun ylläpitäjä on keskeyttänyt organisaatiosi pääsyn palveluun {{siteName}}. Tietosi säilytetään.",
+      "consentWanted": "Organisaatiosi pääsy palveluun {{siteName}} on keskeytetty, kunnes joku sen johtajista hyväksyy nykyisen suostumusilmoituksen. Tietosi säilytetään.",
       "contact": "Jos sinulla on kysyttävää, ota yhteyttä",
       "logout": "Kirjaudu ulos",
       "title": "Organisaatio jäädytetty"
@@ -1648,12 +1511,16 @@
         "backToGames": "Takaisin peleihin",
         "cannotOpen": "Tämä peli ei voi jatkua",
         "cannotStart": "Tätä peliä ei voi aloittaa",
+        "chooseMode": "Miten haluat pelata?",
+        "chooseModeHint": "Keskustele hahmon kanssa reaaliaikaisesti tai vuorotellen kirjoittamalla tai puhumalla.",
         "continue": "Jatka",
         "inProgress": "Sinulla on peli kesken",
         "inProgressHint": "Jatka siitä, mihin jäit, tai aloita alusta.",
+        "live": "Keskustele reaaliaikaisesti",
         "noPlaysLeft": "Tällä linkillä ei ole pelikertoja jäljellä, joten peliä ei voi aloittaa uudelleen.",
         "offline": "Pelipalvelimeen ei saada yhteyttä.",
         "opening": "Peliä avataan…",
+        "rounds": "Vuorotellen",
         "startAnew": "Aloita alusta",
         "startAnewUsesPlay": "Alusta aloittaminen käyttää yhden tämän linkin pelikerroista.",
         "starting": "Peliä käynnistetään…",
@@ -1688,16 +1555,16 @@
       "about": {
         "details": "Niiden tekijät kuvailevat maailman, hahmot ja säännöt omin sanoin. Pelatessasi tekoäly jatkaa tarinaa siitä eteenpäin reaaliajassa: se reagoi kaikkeen kirjoittamaasi ja keksii siihen sopivia kuvia — siksi kaksi pelikertaa ei koskaan etene samalla tavalla. Kun rakennat pelin itse, huomaat nopeasti, kuinka voimakkaasti omat ohjeesi muokkaavat lopputulosta ja missä tekoälyn rajat tulevat vastaan. Juuri siitä on kyse: ei siitä, että tekoälystä kerrotaan, vaan siitä, että kokeilet sitä itse.",
         "less": "Vähemmän",
-        "link": "Lisää ChatGameLabista",
+        "link": "Lisätietoja palvelusta {{siteName}}",
         "more": "Lue lisää",
-        "oneLiner": "Nämä tekstiseikkailut on tehty ChatGameLabilla: käsin rakennettuja, ilman ohjelmointia, ja tekoälyn reaaliajassa kertomia."
+        "oneLiner": "Nämä tekstiseikkailut on tehty palvelulla {{siteName}}: tekijöidensä tekemiä ilman ohjelmointia ja tekoälyn kertomina reaaliaikaisesti."
       },
       "copy": "Kopioi",
       "copyLogin": "Kirjaudu sisään kopioidaksesi",
       "cta": {
         "button": "Aloita ilmaiseksi",
         "text": "Oman tekstiseikkailun rakentaminen on ilmaista ja vie vain muutaman minuutin.",
-        "title": "Tee oma ChatGameLab-pelisi"
+        "title": "Tee oma pelisi palvelulla {{siteName}}"
       },
       "download": "Lataa",
       "gamesTitle": "Tämän työpajan pelit",
@@ -1724,18 +1591,54 @@
     "search": "Haku",
     "searchPlaceholder": "Hae jäseniä...",
     "serverSettings": {
+      "branding": {
+        "changed": "Muutettu",
+        "description": "Miten tämä sivusto esittelee itsensä: sen nimi selaimen välilehdellä ja teksteissä, kuka sitä ylläpitää ja mitä linkkejä se näyttää. Jätä linkki tyhjäksi piilottaaksesi sen.",
+        "errors": {
+          "nameRequired": "Sivustolla on oltava nimi.",
+          "notEmail": "Tämä ei ole sähköpostiosoite.",
+          "notUrl": "Tämä ei ole verkko-osoite. Sen alussa on https:// tai http://."
+        },
+        "fields": {
+          "aiInsightsUrl": "Tietoa tekoälyn oivalluksista",
+          "apiKeyFaqUrl": "Kysymyksiä tekoälyavaimista",
+          "contactUrl": "Yhteystiedot",
+          "creditName": "Ohjelmoinut",
+          "creditUrl": "Hänen verkkosivustonsa",
+          "educatorInfoUrl": "Tietoa kouluttajille",
+          "gameTipsUrl": "Vinkkejä pelien tekemiseen",
+          "helpUrl": "Ohje",
+          "operatorLegalName": "Ylläpitäjän oikeudellinen nimi (lakitekstejä varten)",
+          "operatorName": "Ylläpitäjä",
+          "operatorUrl": "Ylläpitäjän verkkosivusto",
+          "privacyUrl": "Tietosuojakäytäntö",
+          "reportGameUrl": "Ilmoita pelistä",
+          "siteName": "Sivuston nimi",
+          "supportEmail": "Tuen sähköposti",
+          "termsUrl": "Käyttöehdot",
+          "websiteUrl": "Verkkosivusto"
+        },
+        "groups": {
+          "credit": "Tekijätieto alatunnisteessa",
+          "identity": "Nimi ja ylläpitäjä",
+          "links": "Linkit"
+        },
+        "hidden": "Piilotettu",
+        "reset": "Palauta oletus",
+        "resetTo": "Palauta oletus: {{value}}",
+        "title": "Brändäys"
+      },
       "constraints": {
-        "description": "Määritä pelaajan ikäryhmään perustuvat pakolliset tekoälysäännöt. Nämä nuorisosuojasäännöt liitetään jokaiseen tekoälykutsuun. Ne koskevat kaikkia kirjautuneita käyttäjiä työpajatilassa toimimisen ulkopuolella.",
+        "changed": "Muutettu",
+        "description": "Pelaajan ikäryhmän mukaiset pakolliset tekoälysäännöt. Ne koskevat kaikkia kirjautuneiden käyttäjien tekoälykutsuja työpajatilan ulkopuolella. Jokainen sääntö alkaa sivuston oletusarvosta; voit muuttaa sitä ja palata oletusarvoon milloin tahansa.",
+        "reset": "Takaisin oletusarvoon",
         "title": "Ikäryhmäkohtaiset nuorisosuojasäännöt",
         "u13Hint": "Lisätään jokaiseen tekoälykehotteeseen kirjautuneille 13–17-vuotiaille käyttäjille, joilla ei ole huoltajan suostumusta.",
         "u13Label": "13–17-vuotiaiden käyttäjien nuorisosuojasääntö ilman vanhempien suostumusta (U13)",
-        "u13Placeholder": "esim. Pidä kaikki sisältö ehdottoman ikäryhmälle sopivana. Ei väkivaltaa, ei romanttista sisältöä, ei kauhuteemoja.",
         "u13pHint": "Lisätään jokaiseen tekoälykehotteeseen kirjautuneille 13–17-vuotiaille käyttäjille, joilla on huoltajan suostumus.",
         "u13pLabel": "13–17-vuotiaiden käyttäjien nuorisosuojasääntö vanhempien suostumuksella (U13p)",
-        "u13pPlaceholder": "esim. Ikäkauden mukainen sisältö nuorille, joiden vanhemmat ovat antaneet suostumuksensa. Joitakin aikuismaisia teemoja sallittu, ei eksplisiittistä sisältöä.",
         "u18Hint": "Lisätään jokaiseen tekoälykehotteeseen kirjautuneille 18 vuotta täyttäneille käyttäjille.",
-        "u18Label": "Vähintään 18-vuotiaiden käyttäjien nuorisosuojasääntö (U18)",
-        "u18Placeholder": "esim. Pidä sisältö sopivana. Vältä eksplisiittistä väkivaltaa tai seksuaalista sisältöä."
+        "u18Label": "Vähintään 18-vuotiaiden käyttäjien nuorisosuojasääntö (U18)"
       },
       "defaultTier": {
         "description": "Palvelimen laajuinen varatila, jota käytetään, kun työpajalle, organisaatiolle tai käyttäjälle ei ole määritetty tasoa. Korkeammat tasot maksavat enemmän, mutta voivat tarjota parempaa laatua.",
@@ -1757,7 +1660,151 @@
         "description": "Laatutaso, jota käytetään, kun vapaaseen käyttöön tarkoitettu API-avain on aktiivinen. Korkeammat tasot maksavat enemmän, mutta voivat tarjota parempaa laatua. Jätä tyhjäksi käyttääksesi oletustasoa.",
         "title": "Vapaaseen käyttöön tarkoitettu AI-laatutaso"
       },
+      "mail": {
+        "clearPassword": "Poista salasana",
+        "consentCopy": "Suostumusten kopiot osoitteeseen",
+        "consentCopyHint": "Saa kopion jokaisen organisaation suostumuksesta. Tyhjä: tukisähköposti.",
+        "description": "Palvelin, jonka kautta {{siteName}} lähettää sähköpostit, esimerkiksi vahvistuksen organisaation suostumuksesta. Ilman palvelinta sähköpostit vain kirjoitetaan lokiin.",
+        "from": "Lähettäjä",
+        "fromHint": "Tyhjä: käyttäjätunnus on lähettäjä.",
+        "fromPlaceholder": "Nimi \u003cnoreply@example.org\u003e",
+        "host": "Palvelin",
+        "hostHint": "Vain isäntänimi, ilman porttia. Tyhjä: sähköpostit vain kirjataan lokiin.",
+        "password": "Salasana",
+        "passwordNone": "Salasanaa ei ole asetettu.",
+        "passwordSet": "Salasana on asetettu. Jätä tyhjäksi, jos haluat säilyttää sen.",
+        "port": "Portti",
+        "portHint": "587 STARTTLS-salauksella, 465 TLS-salauksella.",
+        "save": "Tallenna",
+        "saveFailed": "Tallennus epäonnistui. Tarkista kentät.",
+        "title": "Sähköpostipalvelin",
+        "user": "Käyttäjätunnus"
+      },
+      "mode": {
+        "development": "Kehitys",
+        "label": "Tila",
+        "production": "Tuotanto"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Määritä toinen malli",
+          "model": "Malli",
+          "modelHint": "Vain mallit mallitaulukosta, jotka sopivat tähän tehtävään. Oletus: {{model}}",
+          "quality": "Kuvan laatu",
+          "qualityHint": "Tärkein kuvan kustannuksiin ja kestoon vaikuttava tekijä. Oletus: {{quality}}",
+          "reset": "Takaisin oletusarvoon",
+          "title": "Määritä malli",
+          "where": "{{task}} tasolla {{tier}}"
+        },
+        "assignments": {
+          "description": "Mitä mallia kukin laatutaso käyttää kussakin tehtävässä. Napsauta mallia määrittääksesi sen tilalle toisen mallin mallitaulukosta. Uudet istunnot käyttävät muutosta, käynnissä olevat istunnot säilyttävät mallinsa.",
+          "title": "{{platform}}: mallit tasoittain"
+        },
+        "entry": {
+          "codeRead": "Moottorin omat arvot: {{date}} alkaen, lähde: {{source}}",
+          "makes": "Tuottaa",
+          "model": "Mallin nimi",
+          "modelHint": "Täsmälleen siinä muodossa kuin palveluntarjoaja sen nimeää, esim. gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Äänisyöte miljoonaa tokenia kohti",
+            "audioOutputPerMTok": "Äänituloste miljoonaa tokenia kohti",
+            "audioPerMinute": "Ääni minuuttia kohti",
+            "cachedAudioInputPerMTok": "Välimuistissa oleva äänisyöte miljoonaa tokenia kohti",
+            "cachedInputPerMTok": "Välimuistissa oleva syöte miljoonaa tokenia kohti",
+            "inputPerMTok": "Syöte miljoonaa tokenia kohti",
+            "outputPerMTok": "Tuloste miljoonaa tokenia kohti",
+            "perImage": "Kuvaa kohti"
+          },
+          "prices": "Hinnat",
+          "pricesHint": "Dollareina, sellaisina kuin palveluntarjoajan hinnastosivulla ilmoitetaan. Jätä kenttä tyhjäksi, jos mallia ei laskuteta tällä tavalla.",
+          "pricesListed": "Haetaan kerran päivässä lähteestä {{source}}, viimeksi {{date}}. Tätä hintaa ei voi muuttaa täällä.",
+          "remove": "Poista malli",
+          "reset": "Takaisin moottorin omiin arvoihin",
+          "takes": "Ottaa vastaan",
+          "window": "Konteksti-ikkuna (tokenia)",
+          "windowHint": "Kuinka paljon yksi kutsu voi sisältää. Tarina- ja kerrontamallit tarvitsevat tämän, muuten pitkää tarinaa ei koskaan lyhennetä."
+        },
+        "fixed": "Moottori määrittää tämän alustan mallit, eikä niitä voi muuttaa täällä.",
+        "media": {
+          "audio": "ääni",
+          "image": "kuvat",
+          "text": "teksti"
+        },
+        "price": {
+          "audioInputPerMTok": "äänisyöte {{value}}/M",
+          "audioOutputPerMTok": "äänituloste {{value}}/M",
+          "audioPerMinute": "{{value}}/min",
+          "cachedAudioInputPerMTok": "välimuistissa oleva ääni {{value}}/M",
+          "cachedInputPerMTok": "välimuistissa {{value}}/M",
+          "inputPerMTok": "syöte {{value}}/M",
+          "none": "Ei hintaa",
+          "outputPerMTok": "tuloste {{value}}/M",
+          "perImage": "{{value}}/kuva"
+        },
+        "probe": {
+          "answers": "Vastaa (kustannus {{cost}})",
+          "answersUnpriced": "Vastaa (kustannus tuntematon)",
+          "button": "Testaa",
+          "failed": "Ei vastaa: {{message}}",
+          "none": "Tämän tehtävän malleja ei voi vielä testata."
+        },
+        "quality": {
+          "high": "korkea",
+          "low": "matala",
+          "medium": "keskitaso"
+        },
+        "refused": "Moottori hylkäsi tämän muutoksen",
+        "resetAll": {
+          "assignments": {
+            "message": "Jokainen taso käyttää taas moottorin omaa mallia kaikissa tehtävissä ja kuvat moottorin omaa laatua. Uudet istunnot käyttävät oletuksia; käynnissä olevat istunnot säilyttävät mallinsa.",
+            "title": "{{platform}}: palautetaanko oletusmallit?"
+          },
+          "button": "Palauta kaikki oletuksiin",
+          "confirm": "Palauta",
+          "entries": {
+            "message": "Jokainen moottorin malli saa jälleen moottorin omat arvot, ja lisäämäsi mallit, joita mikään taso ei käytä, poistetaan. Tasojen käyttämien lisättyjen mallien tiedot säilytetään.",
+            "title": "{{platform}}: palautetaanko moottorin mallitaulukko?"
+          }
+        },
+        "table": {
+          "add": "Lisää malli",
+          "added": "Lisätty",
+          "description": "Mitä kukin malli ottaa vastaan ja tuottaa, sen hinnat dollareina sekä sen konteksti-ikkuna. Kustannukset lasketaan näiden arvojen perusteella. Mallit, joita mikään taso ei käytä, näkyvät harmaina. Moottorin omiin malleihin tehdyt muutokset ovat voimassa seuraavaan sovellusversioon asti.",
+          "edit": "Muokkaa tietuetta",
+          "makes": "tuottaa",
+          "read": "Hinta {{date}} alkaen, lähde: {{source}}",
+          "stale": "Päivitys palautti oletusarvon",
+          "takes": "Ottaa vastaan",
+          "title": "{{platform}}: mallitaulukko",
+          "unused": "Ei käytössä",
+          "windowValue": "ikkuna {{tokens}} tokenia"
+        },
+        "task": "Tehtävä",
+        "types": {
+          "hearing": "Puheentunnistus",
+          "image": "Kuvat",
+          "live": "Live-puhe",
+          "speech": "Kerronta",
+          "story": "Tarina",
+          "tooling": "Työkalut"
+        },
+        "unpriced": "Tätä mallia ei ole mallitaulukossa: sen kustannuksia ei lasketa, eikä sillä tuotettua tarinaa koskaan lyhennetä."
+      },
       "notAuthorized": "Sinulla ei ole oikeutta käyttää palvelinasetuksia. Ylläpitäjätaso vaaditaan.",
+      "sessionRetention": {
+        "description": "Istunnot, joita ei ole pelattu näin pitkään, poistetaan. 0 säilyttää kaikki istunnot.",
+        "hint": "Tulee voimaan tunnin kuluessa.",
+        "label": "Tuntia",
+        "title": "Istuntojen säilytysaika"
+      },
+      "tabs": {
+        "ai": "Tekoäly ja avaimet",
+        "branding": "Brändäys",
+        "general": "Yleiset",
+        "mail": "Sähköposti",
+        "models": "Tekoälymallit",
+        "youthProtection": "Nuorten suojaus"
+      },
       "title": "Palvelinasetukset",
       "updates": {
         "checkNow": "Tarkista päivitykset",
@@ -1820,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Mediakasvatustyö ChatGameLabilla",
-          "title": "Tietoa ChatGameLabista"
-        },
-        "jff": {
-          "description": "Hankkeen koordinaattori ja päätaho.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Lue lisää tämän alustan taustalla olevasta koulutushankkeesta.",
-          "title": "ChatGameLab-projekti"
-        },
-        "title": "Tietoa ChatGameLabista"
-      },
-      "lastPlayed": {
-        "empty": "Pelihistoriaa ei ole vielä. Aloita pelaaminen!",
-        "title": "Viimeksi pelatut",
-        "viewAll": "Kaikki pelit"
-      },
-      "myGames": {
-        "empty": "Ei vielä pelejä. Luo ensimmäinen pelisi!",
-        "title": "Omat pelit",
-        "viewAll": "Kaikki luomukset"
-      },
-      "myWorkshops": {
-        "empty": "Ei aktiivisia työpajoja. Luo työpaja organisaatiossasi!",
-        "title": "Omat työpajani",
-        "viewAll": "Kaikki työpajat"
-      },
-      "newGames": {
-        "empty": "Ei vielä pelejä saatavilla.",
-        "title": "Uudet pelit",
-        "viewAll": "Kaikki pelit"
-      },
-      "popularGames": {
-        "empty": "Ei vielä pelejä saatavilla.",
-        "plays": "{{count}} pelikertaa",
-        "title": "Suosituimmat pelit",
-        "viewAll": "Kaikki pelit"
-      }
-    },
     "continue": {
       "go": "Jatka",
       "hint": "jatka siitä, mihin jäit",
       "messages_one": "{{count}} viesti",
       "messages_other": "{{count}} viestiä",
-      "title": "Jatka peliä"
+      "title": "Pelaa eteenpäin"
     },
     "fresh": {
-      "by": "tekijä {{name}}",
       "empty": "Ei vielä uusia pelejä.",
       "title": "Uudet pelit",
       "viewAll": "Katso galleria"
     },
     "hero": {
       "create": "Luo",
-      "greeting": "Hei {{name}}. Mitä \u0003cmark\u0003rakennetaan\u0003c/mark\u0003 tänään?",
-      "greetingNoName": "Hei. Mitä \u0003cmark\u0003rakennetaan\u0003c/mark\u0003 tänään?",
-      "journal": "Laboratoriopäiväkirja · {{date}}",
+      "greeting": "Hei {{name}}. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
+      "greetingNoName": "Hei. Mitä \u003cmark\u003erakennetaan\u003c/mark\u003e tänään?",
       "promptLabel": "Kuvaile peli-idea",
-      "promptPlaceholder": "Kuvaile peli-idea… tekoäly auttaa sinua kehittämään sitä"
+      "promptPlaceholder": "Kuvaile peli-ideasi…"
     },
     "lab": {
       "gamesCreated": "keksimääsi peliä",
@@ -1891,9 +1893,8 @@
       "title": "Laboratoriosi tähän mennessä"
     },
     "links": {
-      "about": "Tietoa ChatGameLabista",
-      "educators": "Kasvattajille",
-      "jff": "JFF – mediapedagogiikan instituutti"
+      "about": "Tietoa palvelusta {{siteName}}",
+      "educators": "Kasvattajille"
     },
     "ownGames": {
       "empty": "Ei vielä pelejä. Kuvaile yllä idea ja luo ensimmäinen pelisi!",
@@ -1906,21 +1907,11 @@
       "plays_other": "{{count}} pelikertaa",
       "title": "Suosituimmat"
     },
-    "quickActions": {
-      "createNewGame": "Luo uusi peli",
-      "createRoom": "Luo huone",
-      "createWorkshop": "Luo työpaja",
-      "importGame": "Tuo peli",
-      "inviteMembers": "Kutsu jäseniä",
-      "startNewGame": "Aloita uusi peli",
-      "title": "Pikatoiminnot"
-    },
-    "someone": "joku",
     "untitled": "Nimetön",
     "untitledGame": "Nimeämätön peli",
     "version": {
       "mismatch": {
-        "message": "Käyttöliittymän versio \u00003cfrontendVersion\u00003e{{frontendVersion}}\u00003c/frontendVersion\u0000f ei vastaa taustajärjestelmän versiota \u00003cbackendVersion\u00003e{{backendVersion}}\u00003c/backendVersion\u0000f. Tämä voi aiheuttaa odottamatonta toimintaa. Ota yhteyttä tukeen, jos ongelma jatkuu.",
+        "message": "Käyttöliittymän versio \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e ei vastaa taustajärjestelmän versiota \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e. Tämä voi aiheuttaa odottamatonta toimintaa. Ota yhteyttä tukeen, jos ongelma jatkuu.",
         "title": "Versioepäsuhta havaittu"
       }
     },
@@ -1933,6 +1924,8 @@
     "aiError": "AI-palvelussa tapahtui virhe. Yritä uudelleen.",
     "backendUserFetch": "Käyttäjätietojen nouto palvelimelta epäonnistui. Yritä uudelleen.",
     "billingNotActive": "OpenAI-tilisi ei ole aktiivinen. Tarkista laskutustietosi osoitteessa https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "Callbackin on oltava sivun sivustolla: sama skeema ja sama isäntä, esimerkiksi molemmissa https://example.org.",
+    "callbackUrlInvalid": "Anna koko callback-osoite, esimerkiksi https://example.org/chatgamelab-callback.",
     "checkRunning": "Uusien versioiden tarkistus on jo käynnissä.",
     "checkTooSoon": "Edellisestä tarkistuksesta on kulunut alle minuutti. Yritä hetken kuluttua uudelleen.",
     "conflict": "Tämä toiminto on ristiriidassa olemassa olevien tietojen kanssa. Yritä uudelleen.",
@@ -1954,6 +1947,7 @@
     "notFound": "Pyydettyä resurssia ei löytynyt.",
     "orgVerificationRequired": "OpenAI-organisaatiosi tarvitsee vahvistuksen käyttääksesi kuvanluontia. Vahvista osoitteessa https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Organisaatiosi on jäädytetty. Tietosi säilytetään.",
+    "pageUrlInvalid": "Anna sivun koko osoite, esimerkiksi https://example.org/play.",
     "previousResponseNotFound": "AI kadotti keskustelun aikaisemman vastauksen. Näin voi tapahtua, jos sessio on ollut pitkään toimettomana. Aloita uusi sessio jatkaaksesi.",
     "publicDescriptionTooLong": "Kuvauksessa saa olla enintään 2000 merkkiä.",
     "publicSlugInvalid": "Käytä merkkejä a–z, numeroita 0–9 ja yksittäisiä yhdysmerkkejä, 3–60 merkkiä.",
@@ -2000,11 +1994,11 @@
       "greeting": "Hei {{name}},",
       "operator": "Ylläpitäjä",
       "organisation": "Organisaatio",
-      "registered": "organisaatio ”{{organisation}}” on nyt aktiivinen ChatGameLabissa. Olet sen johtohenkilö ja voit nyt luoda työpajoja.",
-      "renewed": "kiitos! ChatGameLabissa organisaatiolla ”{{organisation}}” on nyt suostumus ajantasaiseen suostumusilmoitukseen.",
-      "signature": "ChatGameLab-tiimisi\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: organisaatio ”{{organisation}}” on aktiivinen – suostumusilmoitus",
-      "subjectRenewed": "ChatGameLab: organisaation ”{{organisation}}” suostumusilmoitus vahvistettu (versio {{version}})",
+      "registered": "organisaatio ”{{organisation}}” on nyt aktiivinen palvelussa {{siteName}}. Olet sen johtaja ja voit nyt luoda työpajoja.",
+      "renewed": "kiitos! Palvelulla {{siteName}} on nyt organisaation ”{{organisation}}” suostumus nykyiseen suostumusilmoitukseen.",
+      "signature": "Palvelun {{siteName}} tiimi\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: organisaatio ”{{organisation}}” on aktiivinen – suostumusilmoitus",
+      "subjectRenewed": "{{siteName}}: organisaation ”{{organisation}}” suostumusilmoitus vahvistettu (versio {{version}})",
       "version": "Versio",
       "versionValue": "{{version}} ({{date}})"
     }
@@ -2017,10 +2011,8 @@
     "filters": {
       "all": "Kaikki pelit",
       "mine": "Omat pelit",
-      "public": "Julkiset pelit",
-      "workshop": "Työpajan pelit"
+      "public": "Julkiset pelit"
     },
-    "gameType": "Peli",
     "infoModal": {
       "body": "Olet siirtynyt työpajatilaan. Tässä tilassa kaikki toimintasi liittyy tähän työpajaan – luomasi pelit, pelisessiot ja jakolinkit.\n\nVoit poistua milloin tahansa. Poistuminen ei päätä työpajaa eikä poista tekemiäsi asioita.",
       "dontShowAgain": "Älä näytä tätä uudelleen",
@@ -2045,8 +2037,7 @@
     },
     "showInviteLink": "Näytä kutsulinkki",
     "showPublicPageLink": "Näytä julkisen sivun linkki",
-    "title": "Oma työpaja",
-    "you": "Sinä"
+    "title": "Oma työpaja"
   },
   "navigation": {
     "adminPanel": "Ylläpitopaneeli",
@@ -2078,12 +2069,14 @@
       "adapted-style": "Tyyli",
       "cast": "Äänien roolitus",
       "cast-brief": "Hahmot",
+      "character": "Hahmo",
       "condense-scenario": "Lyhennä skenaariota",
       "condensed-scenario": "Skenaario",
       "director": "Ohjaaja",
       "expand": "Kerro",
       "gallery-image": "Gallerian kuva",
       "greeting": "Luo tekstiä",
+      "hearing": "Puheen ymmärtäminen",
       "image": "Piirrä kuva",
       "image-prompt": "Kuvaile kuvaa",
       "image-style": "Muokkaa tyyliä",
@@ -2093,8 +2086,6 @@
       "observer": "Ohjaaja",
       "opening-brief": "Miten peli alkaa",
       "outline": "Suunnittele kohtaus",
-      "portrait": "Piirrä muotokuva",
-      "portrait-prompt": "Kuvaile muotokuvaa",
       "props-store": "Pelitilanne",
       "rephrase": "Muotoile toiminta uudelleen",
       "rephrase-audio": "Ymmärrä puhe",
@@ -2196,29 +2187,69 @@
       "sourceUnknown": "Tuntematon"
     },
     "insights": {
+      "audioTokens": "{{n}} äänitokenia",
+      "blockFailed": "Kohdetta {{name}} ei voitu lukea: {{error}}",
+      "blockNoDetail": "Kohteesta {{name}} ei ole tietoja.",
+      "carries": "kuljettaa",
+      "classImage": "Kuva",
+      "classLive": "Live-keskustelu",
+      "classText": "Teksti",
+      "classTextAndAudio": "Teksti ja ääni",
+      "classUnknown": "Tuntematon",
       "close": "Sulje",
       "collapse": "Kutista",
+      "context": "konteksti",
+      "costNote": "Arvio {{date}} luettujen hintojen mukaan. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
+      "costNoteUndated": "Tämä on arvio. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
+      "costSoFar": "Kustannukset tähän mennessä",
       "empty": "Mitään ei ole vielä suoritettu.",
+      "endOfUtterance": "(puheenvuoro päättyi)",
       "expand": "Laajenna",
       "feed": "Historia",
+      "fill": "{{share}} % · {{tokens}} / {{window}} tokenia",
       "hide": "Piilota tiedot",
+      "images": "{{n}} kuvaa",
       "label": "Tiedot",
+      "lastCarried": "viimeksi kuljetettu",
+      "lastInputs": "viimeisimmät syötteet",
+      "lastOutputs": "viimeisimmät tulosteet",
+      "loading": "ladataan…",
+      "model": "malli",
+      "newLines": "Uutta",
+      "newestFirst": "{{title}} – uusin ensin",
       "noProblems": "Ongelmatilanteita ei ole toistaiseksi.",
+      "nothingSpent": "Mitään ei ole vielä käytetty.",
       "pickBlock": "Napsauta työnkulun lohkoa tai yhteyttä nähdäksesi, mitä se teki.",
+      "role": "rooli",
       "settingEmpty": "Peli jättää tämän tyhjäksi.",
       "show": "Näytä tiedot",
+      "spent": "käytetty",
+      "state": "tila",
       "tabGuardrail": "Suojaraja",
       "tabProblems": "Ongelmat",
       "tabSelected": "Valittu",
-      "tabUsage": "Käyttö"
+      "tabUsage": "Käyttö",
+      "tokens": "{{n}} tokenia",
+      "transcript": "keskustelu",
+      "type": "tyyppi",
+      "wireEmpty": "Tämän yhteyden kautta ei ole vielä kulkenut mitään.",
+      "wireFailed": "Yhteyttä ei voitu lukea: {{error}}",
+      "wireNoDetail": "Tästä yhteydestä ei ole tietoja."
     },
     "launch": {
+      "chooseMode": "Miten haluat pelata?",
+      "live": "Keskustele reaaliaikaisesti",
       "noGame": "Tämä sivu tarvitsee pelin: avaa se pelin sivulta.",
+      "rounds": "Vuorotellen, kirjoittaen tai puhuen",
       "starting": "Peliä käynnistetään…"
     },
     "over": {
       "contentPolicy": "Tekoälypalveluntarjoaja lopetti tämän pelin: keskustelu eteni suuntaan, jota sen turvallisuussäännöt eivät salli. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat.",
       "unknown": "Peli on päättynyt. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat."
+    },
+    "picture": {
+      "enlarge": "Suurenna kuva",
+      "scene": "Kohtauksen kuva"
     },
     "pipeline": {
       "compact": "Tiivistä ketju",
@@ -2240,6 +2271,7 @@
       "injectionSent": "Lähetetty keskusteluun"
     },
     "problems": {
+      "chooseMode": "Tätä peliä voi pelata reaaliaikaisesti tai vuorotellen: valitse toinen.",
       "denied": "Et voi pelata tätä peliä.",
       "failed": "Jokin meni pieleen, eikä peli voi jatkua.",
       "genre": "Käytettävissä oleva tekoälyavain ei voi suorittaa tämän tyyppistä peliä.",
@@ -2255,12 +2287,15 @@
       "unreachable": "Tekoälypalveluntarjoaja ei vastaa juuri nyt, joten peli ei voi jatkua. Yritä uudelleen muutaman minuutin kuluttua."
     },
     "promptNames": {
+      "character": "Hahmo (järjestelmäviesti)",
       "condense-scenario": "Tiivistä skenaario",
       "conversation-policy": "Miten hahmo puhuu",
       "director": "Ohjaaja",
       "expand": "Kerro vuoro",
       "game-master": "Pelinohjaaja (järjestelmäviesti)",
       "greeting": "Ensimmäiset sanat",
+      "hear-player": "Puheen ymmärtäminen",
+      "hold-the-line": "Pidä linja",
       "image-style": "Muokkaa tyyliä",
       "opening": "Avaus",
       "opening-expand": "Kerro avaus",
@@ -2306,56 +2341,66 @@
     "talk": {
       "hearing": "Kuunnellaan, mitä sanoit…",
       "hold": "Pidä painettuna puhuaksesi",
-      "recording": "Kuuntelen… vapauta lähettääksesi"
+      "holdOrTap": "Pidä painettuna puhuaksesi tai napauta aloittaaksesi ja lopettaaksesi",
+      "latched": "Kuuntelen… napauta lopettaaksesi",
+      "live": "Kuuntelee",
+      "pauseAction": "Keskeytä keskustelu",
+      "paused": "Tauolla",
+      "pausing": "Keskeytetään…",
+      "pausingAction": "Keskustelua keskeytetään",
+      "pushToTalk": "Paina puhuaksesi",
+      "pushToTalkOff": "Paina puhuaksesi on pois päältä: hahmo kuulee sinut koko ajan. Napsauta, niin se kuulee sinut vain, kun pidät painiketta painettuna.",
+      "pushToTalkOn": "Paina puhuaksesi on päällä: hahmo kuulee sinut vain, kun pidät painiketta painettuna. Napsauta poistaaksesi sen käytöstä.",
+      "recording": "Kuuntelen… vapauta lähettääksesi",
+      "resumeAction": "Jatka keskustelua",
+      "resuming": "Jatketaan…",
+      "resumingAction": "Keskustelua jatketaan"
     },
     "wires": {
-      "adapted-style\u001eimage-prompt": "tyyli",
-      "adapted-style\u001eimage-style": "pyyntö",
-      "adapted-style\u001estart-game": "valmis",
-      "cast\u0003eclive-a:voiceA": "ääni",
-      "cast\u0003eclive-b:voiceB": "ääni",
-      "cast\u0003ecstart-game": "valmis",
-      "cast-brief\u0003ccast": "hahmot",
-      "condense-scenario\u001econdensed-scenario": "vastaus",
-      "condensed-scenario\u001econdense-scenario": "pyyntö",
-      "condensed-scenario\u001eimage-prompt": "skenaario",
-      "condensed-scenario\u001estart-game": "valmis",
-      "director\u0003elive-a": "välihuomautus",
-      "director\u0003elive-b": "välihuomautus",
-      "gallery-image\u0003estart-game": "valmis",
-      "greeting\u0003elive-a": "ensimmäiset sanat",
-      "greeting\u0003elive-session": "ensimmäiset sanat",
-      "greeting\u0003estart-game": "valmis",
-      "image-prompt\u001eimage": "kehote",
-      "image-style\u001eadapted-style": "vastaus",
-      "live-a\u0003edirector": "litterointi",
-      "live-b\u0003edirector": "litterointi",
-      "live-session\u001eobserver": "litterointi",
-      "observer\u0003elive-session": "syöte",
-      "observer\u001elive-session": "vihje",
-      "opening-brief\u0003egreeting": "ohje",
-      "outline\u001eexpand": "suunnitelma",
-      "outline\u001eimage-prompt": "kohtaus",
-      "outline\u001eprops-store": "muutokset",
-      "player-input-audio\u0003elive-a": "puhe",
-      "player-input-audio\u0003elive-b": "puhe",
-      "player-input-audio\u001elive-session": "puhe",
-      "player-input-audio\u001erephrase-audio": "puhe",
-      "player-input-text\u001erephrase": "toiminta",
-      "portrait\u001estart-game": "valmis",
-      "portrait-prompt\u001eportrait": "kehote",
-      "props-store\u001eoutline": "tila",
-      "rephrase\u001eoutline": "toiminta",
-      "rephrase-audio\u001eoutline": "toiminta",
-      "start-game\u0003elive-a": "aloitussignaali",
-      "start-game\u0003elive-b": "aloitussignaali",
-      "start-game\u001elive-session": "alkusysäys",
-      "start-game\u001eoutline": "kehote",
-      "voice\u0003elive-session:secondary": "äänityyli",
-      "voice\u0003elive-session:voice": "ääni",
-      "voice\u0003estart-game": "valmis",
-      "voice-brief\u0003evoice:description": "kuvaus",
-      "voice-brief\u0003evoice:voice": "varapuheääni"
+      "adapted-style\u003eimage-prompt": "tyyli",
+      "adapted-style\u003eimage-style": "pyyntö",
+      "adapted-style\u003estart-game": "valmis",
+      "cast-brief\u003ecast": "hahmot",
+      "cast\u003elive-a:voiceA": "ääni",
+      "cast\u003elive-b:voiceB": "ääni",
+      "cast\u003estart-game": "valmis",
+      "condense-scenario\u003econdensed-scenario": "vastaus",
+      "condensed-scenario\u003econdense-scenario": "pyyntö",
+      "condensed-scenario\u003eimage-prompt": "tilanne",
+      "condensed-scenario\u003estart-game": "valmis",
+      "director\u003elive-a": "syöttö",
+      "director\u003elive-b": "syöttö",
+      "gallery-image\u003estart-game": "valmis",
+      "greeting\u003elive-a": "ensimmäiset sanat",
+      "greeting\u003elive-session": "ensimmäiset sanat",
+      "greeting\u003estart-game": "valmis",
+      "image-prompt\u003eimage": "kehote",
+      "image-style\u003eadapted-style": "vastaus",
+      "live-a\u003edirector": "litterointi",
+      "live-b\u003edirector": "litterointi",
+      "live-session\u003eobserver": "litterointi",
+      "observer\u003elive-session": "syöttö",
+      "opening-brief\u003egreeting": "ohje",
+      "outline\u003eexpand": "suunnitelma",
+      "outline\u003eimage-prompt": "kohtaus",
+      "outline\u003eprops-store": "muutokset",
+      "player-input-audio\u003elive-a": "puhe",
+      "player-input-audio\u003elive-b": "puhe",
+      "player-input-audio\u003elive-session": "puhe",
+      "player-input-audio\u003erephrase-audio": "puhe",
+      "player-input-text\u003erephrase": "toiminta",
+      "props-store\u003eoutline": "tila",
+      "rephrase-audio\u003eoutline": "toiminta",
+      "rephrase\u003eoutline": "toiminta",
+      "start-game\u003elive-a": "vihje",
+      "start-game\u003elive-b": "vihje",
+      "start-game\u003elive-session": "vihje",
+      "start-game\u003eoutline": "kehote",
+      "voice-brief\u003evoice:description": "kuvaus",
+      "voice-brief\u003evoice:voice": "varaääni",
+      "voice\u003elive-session:secondary": "äänen tyyli",
+      "voice\u003elive-session:voice": "ääni",
+      "voice\u003estart-game": "valmis"
     }
   }
 }

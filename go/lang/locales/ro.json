@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "511c1a97217e633a",
   "auth": {
     "ageGroup": {
       "description": "Aceasta ne ajută să aplicăm setările corecte de protecție și ghidurile de conținut pentru contul tău.",
       "label": "Grup de vârstă și protecție",
       "u13": "13–17 ani, fără consimțământul părinților",
-      "u13Description": "Poți folosi ChatGameLab. Pentru contul tău se vor aplica setări de protecție mai stricte.",
+      "u13Description": "Poți folosi {{siteName}}. Pentru contul tău se vor aplica setări de protecție mai stricte.",
       "u13p": "13–17 ani, cu consimțământul părinților",
-      "u13pDescription": "Poți folosi ChatGameLab dacă părinții tăi sunt de acord.",
+      "u13pDescription": "Poți folosi {{siteName}} dacă părinții tăi sunt de acord.",
       "u18": "18 ani sau mai mult",
-      "u18Description": "Poți folosi ChatGameLab.",
+      "u18Description": "Poți folosi {{siteName}}.",
       "under13": "Sub 13 ani",
-      "under13Blocker": "Încă nu îți poți crea propriul cont. Dacă ai sub 13 ani, poți folosi ChatGameLab doar printr-o organizație de tineret.",
-      "under13Description": "Încă nu îți poți crea propriul cont. Dacă ai sub 13 ani, poți folosi ChatGameLab doar printr-o organizație de tineret."
+      "under13Blocker": "Încă nu îți poți crea propriul cont. Dacă ai sub 13 ani, poți folosi {{siteName}} doar prin intermediul unei organizații pentru tineret.",
+      "under13Description": "Încă nu îți poți crea propriul cont. Dacă ai sub 13 ani, poți folosi {{siteName}} doar prin intermediul unei organizații pentru tineret."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Te rugăm să aștepți în timp ce te redirecționăm către pagina de autentificare.",
         "title": "Redirecționare către Auth0..."
       },
-      "role": {
-        "admin": "Autentifică-te ca Administrator",
-        "guest": "Autentifică-te ca Invitat",
-        "student": "Autentifică-te ca Elev",
-        "teacher": "Autentifică-te ca Profesor"
-      },
       "unavailable": {
         "message": "Această instanță nu oferă conectare. Invitații dintr-un atelier își pot introduce codul în schimb.",
         "title": "Autentificarea nu este disponibilă"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "Așa apari în ChatGameLab (maximum 24 de caractere).",
+      "accountNameDescription": "Așa vei apărea în {{siteName}} (cel mult 24 de caractere).",
       "accountNameLabel": "Nume afișat",
       "cityLabel": "Localitate",
       "confirmAdult": "Am cel puțin 18 ani.",
@@ -60,9 +53,10 @@
         "emailDescription": "Trimitem confirmarea, împreună cu textul declarației, la această adresă.",
         "introExisting": "Organizația ta „{{name}}” are acum o declarație confirmată online. Aceasta înlocuiește acordul de utilizare semnat anterior. Citește-o și aprob-o în numele instituției tale.",
         "introNewVersion": "Declarația a fost actualizată (versiunea {{version}}). Citește noua versiune și aprob-o în numele organizației tale „{{name}}”.",
-        "introWithdrawn": "Aprobarea de către organizația ta „{{name}}” a declarației a fost retrasă, astfel că aceasta este suspendată. Citește declarația și aprob-o în numele instituției tale pentru a utiliza din nou ChatGameLab.",
+        "introWithdrawn": "Consimțământul organizației tale „{{name}}” pentru declarație a fost retras, de aceea accesul este suspendat. Citește declarația și aprob-o în numele instituției tale pentru a folosi din nou {{siteName}}.",
+        "later": "Mai târziu",
         "logout": "Deconectare",
-        "oneHeadIsEnough": "Este suficient ca o singură persoană din conducerea organizației să aprobe. Până atunci, organizația ta este suspendată: membrii săi nu pot utiliza ChatGameLab.",
+        "oneHeadIsEnough": "Este suficient ca o singură persoană din conducerea organizației să fie de acord. Până atunci, organizația ta este suspendată: membrii săi nu pot folosi {{siteName}}.",
         "submit": "Aprob",
         "title": "Confirmă declarația"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Maximum {{max}} de caractere. Scurtează textul sau alege o sugestie."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Părăsește atelierul",
-        "message": "Sigur vrei să părăsești acest atelier? Vei avea nevoie de un nou link de invitație pentru a reveni.",
-        "title": "Părăsești atelierul?"
-      },
-      "leaveWorkshop": "Părăsește atelierul",
-      "organization": "Organizație",
-      "role": "Participant la atelier",
-      "workshop": "Atelier"
-    },
     "profile": {
-      "ageGroup": "Grupă de vârstă",
-      "ageGroupDescription": "Determină ce reguli de conținut se aplică jocurilor tale. Poți schimba asta oricând.",
       "ageGroupSection": "Grup de vârstă și protecție",
-      "ageGroupU13": "13-17 ani",
-      "ageGroupU18": "18+",
       "gamesCreated": "Jocuri create",
       "gamesPlayed": "Jocuri jucate",
       "guestCode": {
@@ -153,34 +132,21 @@
       "noOrganization": "Fără organizație",
       "noRole": "Niciun rol atribuit",
       "organization": "Organizație",
-      "organizationSection": "Organizație \u000e Rol",
-      "participantCode": {
-        "error": "Codul tău de acces nu a putut fi încărcat.",
-        "hint": "Fă o fotografie a acestui cod sau notează-l și păstrează-l doar pentru tine. Te ajută să revii în contul tău oricând, de pe orice dispozitiv: introdu cuvintele la „Introdu codul” pe pagina principală sau scanează codul QR.",
-        "longTokenHint": "Fă o fotografie a codului QR sau salvează linkul și păstrează-l doar pentru tine. Te ajută să revii în contul tău oricând. Coordonatorul atelierului îți poate oferi un cod scurt din patru cuvinte resetându-ți accesul.",
-        "title": "Codul tău de acces"
-      },
+      "organizationSection": "Organizație \u0026 Rol",
       "role": "Rol",
       "roles": {
         "admin": "Administrator",
         "guest": "Invitat",
         "head": "Conducător organizație",
         "individual": "Persoană fizică",
-        "participant": "Participant",
         "staff": "Coordonator atelier"
       },
       "statisticsSection": "Statistici",
       "title": "Profil",
       "totalPlaysOnGames": "Număr total de sesiuni în jocurile mele",
-      "workshopSection": "Atelier \u000026 Organizație"
+      "workshopSection": "Atelier \u0026 Organizație"
     },
     "register": {
-      "ageGroupLabel": "Grupă de vârstă",
-      "ageGroupRequired": "Te rugăm să îți selectezi grupa de vârstă",
-      "ageGroupU13": "13-17 ani",
-      "ageGroupU18": "18 sau mai mult",
-      "ageGroupUnder13": "Sub 13",
-      "ageGroupUnder13Error": "Trebuie să ai cel puțin 13 ani pentru a utiliza ChatGameLab.",
       "cancelButton": "Anulează",
       "emailDescription": "Opțional. Vom folosi această adresă pentru notificări importante.",
       "emailLabel": "Adresă de email",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Ai deja un cont?",
       "backButton": "Înapoi",
-      "chooseType": "Cum vrei să folosești ChatGameLab?",
+      "chooseType": "Cum ai dori să folosești {{siteName}}?",
       "continueButton": "Continuă la înregistrare",
       "description": "Folosim Auth0 ca furnizor de autentificare pentru a gestiona conturile utilizatorilor. Vei fi redirecționat către Auth0 pentru a-ți crea contul, apoi vei fi adus înapoi aici pentru a-ți completa profilul.",
-      "educatorDescription": "Folosește ChatGameLab în ateliere, săli de clasă sau organizația ta",
-      "educatorModal": {
-        "closeButton": "Închide",
-        "copied": "Copiat!",
-        "copyEmail": "Copiază e-mailul",
-        "eduInfo": "Află mai multe despre folosirea ChatGameLab în scopuri educaționale:",
-        "intro": "Pentru a folosi ChatGameLab împreună cu organizația ta (școală, universitate, instituție), te rugăm să urmezi acești pași:",
-        "registerButton": "Creează cont personal",
-        "step1": "Creează un cont personal",
-        "step1Description": "Creează mai întâi contul tău personal. Acesta va fi login-ul tău pentru platformă.",
-        "step2": "2. Trimite-ne un e-mail",
-        "step2Description": "Scrie un e-mail la",
-        "step2Item1": "Adresa ta de e-mail înregistrată",
-        "step2Item2": "Numele organizației tale (școală, instituție etc.)",
-        "step2WithInfo": "cu:",
-        "step3": "3. Îți vom configura organizația",
-        "step3Description": "Vom crea organizația și te vom desemna ca responsabil. Vei putea apoi invita colegi și configura ateliere.",
-        "title": "Acces pentru educatori \u0026 profesioniști"
-      },
-      "educatorTitle": "Educator / Profesionist",
+      "educatorDescription": "Folosește {{siteName}} în ateliere, la ore sau în organizația ta",
       "individualDescription": "Creează și joacă aventuri text bazate pe AI",
       "individualTitle": "Cont personal",
       "loginLink": "Autentifică-te",
       "organizationExistingAccount": "Organizațiile se înregistrează cu o autentificare nouă. Ai deja un cont?",
-      "organizationIntro": "Pentru centre de tineret, școli și alte instituții care doresc să utilizeze ChatGameLab în ateliere.",
+      "organizationIntro": "Pentru centre de tineret, școli și alte instituții care doresc să folosească {{siteName}} în ateliere.",
       "organizationStep1": "Îți creezi autentificarea prin Auth0 (e-mail și parolă).",
       "organizationStep2": "Introduceți datele despre dumneavoastră și instituția dumneavoastră, stabiliți regula de protecție a minorilor și acceptați declarația.",
       "organizationStep3": "După trimiterea formularului, organizația este activată imediat și poți crea ateliere.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Cont",
-      "ageGroupDescription": "Determină ce reguli de conținut se aplică jocurilor tale.",
-      "ageGroupLabel": "Grupă de vârstă",
-      "ageGroupU13": "13-17 ani",
-      "ageGroupU18": "18 sau mai mult",
-      "emailChangeNote": "Pentru a-ți schimba adresa de email, te rugăm să contactezi administratorul site-ului.",
       "emailDescription": "Opțional. Organizațiile vă invită prin intermediul acesteia; niciun alt cont nu o poate folosi.",
       "emailLabel": "E-mail",
       "emailPlaceholder": "tu@exemplu.ro",
@@ -288,9 +230,7 @@
           "title": "Șterge invitația"
         },
         "role": "Rol",
-        "searchPlaceholder": "Caută după email, rol, statut sau organizație...",
         "sort": {
-          "label": "Sortează după",
           "modifiedAt-asc": "Modificată (cele mai vechi)",
           "modifiedAt-desc": "Modificată (cele mai noi)",
           "organization-asc": "Organizație (A-Z)",
@@ -347,7 +287,6 @@
         "postalCode": "Cod poștal",
         "removeMember": "Elimină membru",
         "removeMemberConfirm": "Sigur vrei să-l elimini pe {{name}} din această organizație?",
-        "searchPlaceholder": "Caută organizații...",
         "sendInvite": "Trimite invitație",
         "status": "Stare și aprobare",
         "statusActive": "Activă",
@@ -364,16 +303,6 @@
         "title": "Gestionează organizațiile"
       },
       "registrations": {
-        "bell": {
-          "empty": "Nicio organizație nu s-a înregistrat în ultimele două săptămâni.",
-          "intro_one": "Această organizație s-a înregistrat în ultimele două săptămâni și este deja activată.",
-          "intro_other": "Aceste {{count}} organizații s-au înregistrat în ultimele două săptămâni și sunt deja activate.",
-          "label": "Organizații noi",
-          "later": "Mai târziu",
-          "open": "Mergi la prezentare generală",
-          "suspendHint": "Adresele de e-mail nu sunt confirmate în prezent. Verifică rapid organizațiile noi și suspendă-le din prezentarea generală dacă ceva nu este în regulă.",
-          "title": "Organizații noi"
-        },
         "date": "Înregistrată",
         "description": "Organizații care s-au înregistrat singure în ultimele două săptămâni. Sunt active imediat, fără confirmarea adresei de e-mail; verifică-le și suspendă-le dacă ceva nu este în regulă.",
         "empty": "Nicio organizație nu s-a înregistrat singură în ultimele două săptămâni.",
@@ -396,8 +325,6 @@
           "all": "Toți utilizatorii",
           "noGuests": "Fără invitați"
         },
-        "hideGuests": "Ascunde invitații ({{count}})",
-        "hideGuestsShort": "Invitați ({{count}})",
         "joined": "S-a alăturat",
         "loadError": "Încărcarea utilizatorilor a eșuat",
         "makeAdmin": "Fă administrator",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Elimină rolul de administrator",
         "removeAdminWarning": "Acest utilizator va pierde toate privilegiile administrative.",
         "role": "Rol",
-        "searchPlaceholder": "Caută după nume, email, rol sau organizație...",
-        "showing": "Se afișează {{count}} din {{total}} utilizatori",
         "signUpInProgress": "Înregistrare în curs",
         "signingUp": "Se înregistrează",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "Email (Z-A)",
           "joined-asc": "S-a alăturat (cei mai vechi)",
           "joined-desc": "S-a alăturat (cei mai noi)",
-          "label": "Sortează după",
           "name-asc": "Nume (A-Z)",
           "name-desc": "Nume (Z-A)",
           "organization-asc": "Organizație (A-Z)",
@@ -458,7 +382,6 @@
       "high": "Ridicată",
       "label": "Nivel calitate AI",
       "low": "Economică",
-      "max": "Maximă (Premium + Audio)",
       "medium": "Echilibrată",
       "newSessionsOnly": "Acest nivel se aplică doar sesiunilor noi. Sesiunile existente păstrează nivelul cu care au început.",
       "serverDefault": "Implicit server"
@@ -470,7 +393,6 @@
         "message": "Acest lucru va crea o copie a „{{name}}” în jocurile tale.",
         "title": "Copiază jocul"
       },
-      "copyGame": "Copiază jocul",
       "empty": {
         "conditions": {
           "favorites": "unul dintre favoritele tale",
@@ -578,11 +500,9 @@
         "revokeGameShare": "Revocă linkul de partajare",
         "revokePrivateShare": "Revocă linkul de partajare",
         "sponsorships": "Sponsorizări de joc",
-        "toggle": "Partajări \u0006 Sponsorizări",
+        "toggle": "Partajări \u0026 Sponsorizări",
         "unknownGame": "Joc necunoscut",
         "unknownOrg": "Organizație necunoscută",
-        "unknownUser": "Utilizator necunoscut",
-        "unknownWorkshop": "Atelier necunoscut",
         "unlimited": "Utilizări nelimitate"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "de ex. măr vidră turn",
       "submit": "Continuă",
       "title": "Introdu codul",
-      "unknown": "Codul nu ți-a permis accesul. Verifică mai întâi ortografia, cuvânt cu cuvânt. Nu contează dacă există cratime sau spații. Dacă acel cod este corect, este posibil să nu mai fie valabil: codurile pot fi înlocuite, iar accesul se încheie după atelier. Cere apoi coordonatorului atelierului un cod nou.",
+      "unknown": "Codul nu ți-a permis accesul. Verifică mai întâi ortografia, cuvânt cu cuvânt. Nu contează dacă există cratime sau spații. Dacă acel cod este corect, este posibil să nu mai fie valabil: codurile pot fi înlocuite, sau coordonatorul atelierului poate să fi încheiat atelierul (se poate întâmpla oricând după atelier). Cere apoi coordonatorului atelierului un cod nou.",
       "wrongLength": "Un cod are trei sau patru cuvinte."
     },
     "error": "Eroare",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institute for Educational Research and Innovation",
       "programmedBy": "Programat de"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "În curând vei putea juca din nou aici.",
-        "title": "Vizualizatorul jocului este reconstruit"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Șterge",
-        "edit": "Editează",
-        "export": "Exportă",
-        "play": "Joacă",
-        "view": "Vizualizează"
-      },
       "badges": {
         "myGame": "Jocul meu",
         "public": "Public",
@@ -686,7 +591,6 @@
         "namePlaceholder": "ex.: Aventură în spațiu",
         "publicDescription": "Jocurile publice sunt vizibile și jucabile de toți utilizatorii de pe această platformă.",
         "publicLabel": "Fă acest joc public",
-        "publicOwnerOnly": "Doar creatorul jocului poate face un joc public.",
         "submit": "Creează joc",
         "title": "Creează joc nou"
       },
@@ -716,6 +620,7 @@
         "statusFields": "Valorile jocului",
         "statusFieldsHint": "Ce ar trebui să urmărească jocul? De exemplu viață, puncte sau muniție. Jocul își amintește aceste valori și le actualizează în timpul jocului.",
         "theme": "Temă",
+        "themeAuto": "Automat (potrivit jocului)",
         "themeDefault": "Aspect implicit",
         "themeHint": "Aspectul în care se joacă jocul.",
         "voiceStyle": "Stilul vocii",
@@ -764,7 +669,7 @@
           "keep": "Păstrează-l",
           "keepFile": "Păstrează fișierul și vei putea importa din nou jocul mai târziu, aici sau pe un alt server ChatGameLab.",
           "label": "Șterge jocul",
-          "whatGoes": "\"{{name}}\" va dispărea definitiv: cardul, povestea, imaginile și linkurile de distribuire. Jucătorii nu îl vor mai putea începe. Acțiunea nu poate fi anulată."
+          "whatGoes": "\"{{name}}\" va dispărea definitiv: titlul, povestea, imaginile și linkurile de distribuire. Jucătorii nu îl vor mai putea începe. Acțiunea nu poate fi anulată."
         },
         "done": "gata",
         "doneButton": "Gata",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Copiază fragmentul",
           "incomplete": "Alege ce plătește pentru a primi fragmentul de cod.",
+          "mode": "Cum se joacă jocul",
+          "modeChoose": "Alege jucătorul",
+          "modeHint": "Acest joc poate fi jucat live sau pe rând. Selectează una dintre opțiuni în prealabil pentru a omite întrebarea; dacă cheia permite doar una dintre ele, aceea va fi folosită.",
           "noKeys": "Nu ai nicio cheie AI funcțională cu care să plătești. Adaugă una sau cere una organizației tale.",
           "noOrganisation": "Încorporarea este destinată jocurilor unei organizații: jocuri scrise în atelierele sale sau de conducerea și angajații săi. Acest joc nu aparține niciunei organizații.",
           "noPages": "Înregistrează mai întâi site-ul organizației tale: pagina pe care vor rula jocurile. Un administrator îl aprobă, apoi jocul poate porni acolo.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "Serverul tău completează ID-ul vizitatorului și al acestei vizualizări de pagină; callback-ul paginii tale le primește pe ambele.",
           "styleLink": "Personalizează-l cu propriul CSS →",
           "toggle": "Încorporează pe un site",
-          "toggleHint": "Afișează acest joc pe pagina verificată a organizației tale, fără nimic de la ChatGameLab în jurul lui. Vizitatorii joacă în calitate de invitați; cheia aleasă de tine plătește.",
+          "toggleHint": "Afișează acest joc pe pagina verificată a organizației tale, fără nimic din {{siteName}} în jurul său. Vizitatorii joacă în calitate de oaspeți; plătește cheia pe care o alegi.",
           "waitingForApproval": "Pagina organizației așteaptă aprobarea unui administrator. Până atunci, jocul nu pornește acolo."
         },
         "fillIn": "Completează secțiunile până când toate devin verzi.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Ce văd jucătorii în galerie: titlul și o descriere scurtă.",
-            "label": "Card"
+            "label": "Titlu și descriere"
           },
           "look": {
             "intro": "Cum arată imaginile jocului și pagina sa.",
@@ -834,6 +742,14 @@
             "label": "Sunet"
           },
           "story": {
+            "duo": {
+              "intro": "Cine sunt cele două personaje și unde începe discuția lor.",
+              "label": "Personaje"
+            },
+            "encounter": {
+              "intro": "Cine este personajul și cum îl întâmpină pe jucător.",
+              "label": "Personaj"
+            },
             "intro": "Ce se întâmplă în joc și cum începe.",
             "label": "Poveste"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Cum sună povestea când este citită cu voce tare."
           },
           "builtInVoice": "Voce încorporată",
+          "choices": {
+            "any": "Oricare",
+            "custom": "Personalizată",
+            "female": "Femeie",
+            "male": "Bărbat"
+          },
+          "choicesHint": "Bărbat, femeie sau oricare: o voce încorporată care se potrivește poveștii.",
+          "customHint": "Personalizată: o voce proprie, creată pe baza descrierii.",
           "duo": {
             "voiceStyle": "Vocile personajelor",
             "voiceStyleHint": "Fiecare personaj primește propria voce."
@@ -895,10 +819,16 @@
             "greeting": "Bună! Intră, ia loc și spune-mi ce te aduce aici.",
             "narration": "Povestea începe într-o dimineață liniștită, când o cărare îngustă duce spre necunoscut."
           },
+          "slots": {
+            "a": "Primul personaj",
+            "b": "Al doilea personaj",
+            "character": "Personaj",
+            "narrator": "Narator"
+          },
           "status": {
             "builtIn": "Încă nu există nicio descriere: jocul vorbește cu o voce încorporată până când descrii vocea.",
-            "ownVoice": "O voce proprie pentru această descriere, creată cu cheia ta AI.",
-            "steered": "O voce încorporată citește povestea conform descrierii."
+            "cast": "La începutul jocului, acesta alege vocea încorporată de tipul selectat care se potrivește cel mai bine poveștii. Descrierea determină modul în care vorbește.",
+            "ownVoice": "O voce proprie pentru această descriere, creată cu cheia ta AI."
           },
           "stop": "Oprește mostra"
         },
@@ -939,10 +869,6 @@
         "titleView": "Joc",
         "untitled": "Joc fără titlu"
       },
-      "empty": {
-        "description": "Creează-ți primul joc pentru a începe aventurile interactive alimentate de AI.",
-        "title": "Încă nu există jocuri"
-      },
       "errors": {
         "loadFailed": "Încărcarea jocurilor a eșuat. Încearcă din nou.",
         "nameRequired": "Numele jocului este obligatoriu",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Creat",
         "creator": "Creator",
-        "me": "Eu",
         "modified": "Modificat",
         "name": "Nume",
         "playCount": "Jucat de",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Aventură",
-        "npc-duo": "Discuție",
-        "npc-live": "Personaj"
+        "discussion": "Dezbatere",
+        "npc": "Personaj"
       },
       "importExport": {
         "coverFailed": "Jocul a fost importat, dar coperta nu a putut fi verificată. Poți desena una nouă în editor.",
@@ -982,7 +907,6 @@
         "importButton": "Importă joc"
       },
       "newGame": "Joc nou",
-      "playNow": "Joacă acum",
       "privacyHint": "Numele și descrierea unui joc pot deveni vizibile public. Te rugăm să nu folosești nume reale.",
       "privacyHintShort": "Poate deveni vizibil public – te rugăm să nu folosești nume reale.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Activă",
         "privateShareLink": "Link privat de partajare",
         "privateShareLinkDescription": "Linkurile private de partajare pot fi distribuite altora. Oricine are linkul poate juca jocul anonim, fără cont. Trebuie selectată o cheie API pentru a acoperi costurile.",
-        "publicGameWorkshopHint": "Acesta este un joc public și nu face parte din atelierul tău. Opțiunile de partajare nu sunt disponibile pentru jocurile publice în modul atelier.",
         "publicSponsoring": "Sponsorizare publică",
         "publicSponsoringDescription": "Toți utilizatorii de pe platformă pot juca acest joc gratuit - cheia API alocată de tine acoperă costul.",
         "sectionTitle": "Opțiuni de partajare",
-        "sectionTitleShareOnly": "Opțiuni de partajare",
-        "workshopShareRequiresPublic": "Acest joc trebuie să fie public înainte de a putea fi distribuit în cadrul atelierului."
+        "sectionTitleShareOnly": "Opțiuni de partajare"
       },
       "sort": {
         "createdAt-asc": "Create (cele mai vechi)",
@@ -1068,9 +990,6 @@
         "manageSponsor": "Gestionează sponsorul",
         "next": "Înainte",
         "noEligibleKeys": "Nu ai nicio cheie API disponibilă pentru sponsorizare. Adaugă mai întâi o cheie API în setări.",
-        "noEligiblename (truncated)``` This message was truncated due to a limitation in the chat model. The full translated JSON is not shown. To receive the complete translation, you can ask me to continue from where it was cut off. If there were token limits, consider requesting specific sections instead of the entire dataset at once. Use the ": {
-          "message": "Te rog să continui traducerea completă de la secțiunea unde s-a întrerupt."
-        },
         "privateWarning": "Dacă faci jocul privat, sponsorizarea publică va fi eliminată.",
         "removeSponsor": "Elimină sponsorizarea",
         "selectKey": "Selectează o cheie API",
@@ -1148,7 +1067,6 @@
           "zombie": "Zombie"
         }
       },
-      "title": "Jocurile create de mine",
       "viewModal": {
         "readOnlyNotice": "Acest joc a fost creat de un alt utilizator. Poți vedea detaliile, dar nu le poți edita. Folosește „Copiază” pentru a crea o versiune editabilă.",
         "title": "Detalii joc"
@@ -1162,6 +1080,7 @@
       "apiKeys": "Chei API",
       "closeNavigation": "Închide meniul de navigare",
       "contact": "Contact",
+      "contactHint": "Contactează echipa {{siteName}}",
       "goToDashboard": "Mergi la panou",
       "leaveWorkshopMode": "Ieși din modul atelier",
       "leaveWorkshopModeTooltip": "Părăsește modul atelier și revino la vizualizarea normală",
@@ -1175,25 +1094,6 @@
     "help": "Ajutor",
     "home": {
       "codeCta": "Introdu codul",
-      "features": {
-        "create": {
-          "description": "Proiectează aventuri text interactive alimentate de IA",
-          "title": "Creează aventuri"
-        },
-        "learn": {
-          "description": "Perfect pentru ateliere educaționale și activități la clasă",
-          "title": "Învață și predă"
-        },
-        "play": {
-          "description": "Alătură-te prietenilor în sesiuni colaborative de povestire",
-          "title": "Joacă împreună"
-        },
-        "title": "De ce să alegi ChatGameLab?",
-        "understand": {
-          "description": "Descoperă cum modelele IA creează povești și află cum funcționează",
-          "title": "Înțelege IA"
-        }
-      },
       "loginCta": "Autentifică-te și explorează",
       "splashDescription": "O platformă educațională pentru creare și joc de aventuri text alimentate de IA. Perfectă pentru profesori, elevi și povestitori creativi."
     },
@@ -1230,19 +1130,9 @@
       "guest": {
         "loggingIn": "Se realizează conectarea..."
       },
-      "participant": {
-        "loggingIn": "Te autentificăm..."
-      },
       "success": {
         "message": "Te-ai alăturat atelierului cu succes. Redirecționare...",
         "title": "Bun venit!"
-      },
-      "switchWorkshop": {
-        "message": "Jocurile și progresul din atelierul curent vor rămâne salvate, dar nu vei avea acces la ele până când nu revii.",
-        "stayButton": "Rămâi în atelierul curent",
-        "switchButton": "Schimbă atelierul",
-        "title": "Schimbi atelierul?",
-        "warning": "Ești în prezent în atelierul „{{currentWorkshop}}”. Alăturarea la „{{newWorkshop}}” te va scoate din atelierul actual."
       }
     },
     "labels": {
@@ -1277,31 +1167,25 @@
     "logout": "Deconectează-te",
     "me": "Eu",
     "myGames": {
-      "continue": "Joacă",
       "copyConfirm": {
         "confirm": "Copiază jocul",
         "message": "Aceasta va crea o copie a „{{name}}” în lista ta de jocuri.",
         "title": "Copiază jocul"
       },
-      "copyGame": "Copiază jocul",
       "empty": {
         "description": "Creează-ți primul joc pentru a începe aventurile interactive alimentate de IA.",
         "title": "Încă nu există jocuri"
       },
-      "favorite": "Adaugă la favorite",
       "filters": {
         "all": "Toate",
         "favorites": "Favorite"
       },
-      "play": "Joacă",
-      "restart": "Repornește",
       "restartConfirm": {
         "confirm": "Repornește",
         "message": "Sigur vrei să repornești jocul „{{game}}”? Progresul actual va fi pierdut.",
         "title": "Repornește jocul"
       },
-      "title": "Jocurile mele",
-      "unfavorite": "Elimină din favorite"
+      "title": "Jocurile mele"
     },
     "myOrganization": {
       "actions": "Acțiuni",
@@ -1313,7 +1197,6 @@
         "allPlatforms": "Toate platformele",
         "allowPublicSponsoring": "Permite sponsorizarea publică",
         "allowPublicSponsoringDesc": "Această cheie poate fi folosită pentru sponsorizarea jocurilor pentru toți utilizatorii.",
-        "filterByPlatform": "Filtrează după platformă",
         "freeUseKey": {
           "description": "Setează o cheie de utilizare gratuită pentru a permite tuturor membrilor organizației să joace jocuri fără a avea nevoie de propria lor cheie API.",
           "remove": "Elimină",
@@ -1333,13 +1216,10 @@
         "platform": "Platformă",
         "publicSponsoring": "Sponsorizare publică",
         "removeShare": "Elimină din organizație",
-        "searchPlaceholder": "Caută după nume sau proprietar...",
         "selectKey": "Selectează cheie API",
         "selectKeyPlaceholder": "Alege o cheie de partajat...",
         "share": "Partajează",
-        "shareKey": "Partajează cheia",
         "shareKeyTitle": "Adaugă o cheie API organizației",
-        "showDetails": "Arată detaliile",
         "title": "Cheile API ale organizației"
       },
       "autoShare": {
@@ -1349,10 +1229,13 @@
         "personalKeyGroup": "Chei personale"
       },
       "declaration": {
+        "agree": "Citește și aprobă",
         "consented": "Organizația ta a aprobat versiunea {{version}} la data de {{date}}.",
+        "goAgree": "Mergi la organizația ta",
+        "newVersion": "Există o versiune nouă {{version}} a declarației de consimțământ. Organizația ta rămâne activă; citește-o și aprobă-o în numele ei.",
         "title": "Declarație de consimțământ",
         "withdraw": "Retrage consimțământul",
-        "withdrawConfirm": "Fără consimțământ, organizația ta este suspendată: niciun membru nu poate utiliza ChatGameLab până când o persoană din conducere nu aprobă din nou. Datele sunt păstrate.",
+        "withdrawConfirm": "Fără consimțământ, organizația ta este suspendată: niciun membru nu poate folosi {{siteName}} până când o persoană din conducere nu își dă din nou acordul. Datele organizației sunt păstrate.",
         "withdrawFailed": "Acțiunea nu a reușit. Încearcă din nou.",
         "withdrawTitle": "Retragi consimțământul?"
       },
@@ -1367,9 +1250,6 @@
       "inviteTeacher": "Invită profesor",
       "inviteTeacherDescription": "Trimite o invitație unui profesor pentru a se alătura organizației.",
       "inviteTeacherTitle": "Invită profesor",
-      "inviteUser": "Invită utilizator",
-      "inviteUserDescription": "Trimite o invitație unui utilizator pentru a se alătura organizației fără un rol specific.",
-      "inviteUserTitle": "Invită utilizator",
       "lastHeadError": "Ești ultimul conducător al acestei organizații. Contactează administratorii site-ului dacă vrei să pleci.",
       "leaveConfirm": "Sigur vrei să părăsești „{{name}}”?",
       "leaveError": "Nu s-a putut părăsi organizația. Te rugăm să încerci din nou.",
@@ -1424,7 +1304,7 @@
         "open": "Deschide pagina",
         "shareDescription": "Trimite acest link sau afișează-l ca un cod QR.",
         "shareTitle": "Pagină publică",
-        "showLink": "Afișează linkul \u000026 codul QR",
+        "showLink": "Afișează linkul \u0026 codul QR",
         "slugInvalid": "Folosește a–z, 0–9 și cratime simple, între 3 și 60 de caractere.",
         "slugTaken": "Acest link este deja folosit.",
         "text": "Descriere",
@@ -1436,7 +1316,6 @@
       "removeTitle": "Elimină membrul",
       "removeWarning": "Acest utilizator va pierde accesul la organizație.",
       "role": "Rol",
-      "searchPlaceholder": "Caută membri...",
       "showing": "{{count}} membri",
       "sort": {
         "label": "Sortează după",
@@ -1452,15 +1331,16 @@
         "approved": "Aprobată",
         "callbackShown": "Callback: {{url}}",
         "callbackUrl": "Adresa callback-ului",
-        "callbackUrlHint": "Aici întreabă ChatGameLab înainte de fiecare pornire. Trebuie să răspundă în câteva secunde.",
+        "callbackUrlHint": "Aici întreabă {{siteName}} înainte de fiecare pornire. Pagina trebuie să răspundă în câteva secunde.",
         "copied": "Copiat",
         "copy": "Copiază ID-ul paginii",
         "edit": "Schimbă pagina",
         "editReapproval": "Această adresă se află pe un alt site, care așteaptă din nou aprobarea unui administrator; până atunci, jocurile nu pornesc acolo. Un alt port sau o altă cale pe același site rămâne aprobată.",
         "editTitle": "Schimbă pagina",
         "empty": "Nu există încă pagini verificate.",
-        "intro": "O pagină verificată este o pagină de pe site-ul organizației tale care poate afișa jocurile încorporate. Înainte ca un joc să înceapă acolo, ChatGameLab întreabă callback-ul paginii dacă poate porni, folosind ID-ul paginii de mai jos și ID-urile vizitatorului și cererii transmise de pagina ta. Doar răspunsul {\"ok\": true} pornește jocul.",
+        "intro": "O pagină verificată este o pagină de pe site-ul organizației tale care poate afișa jocurile încorporate. Înainte de a porni un joc acolo, {{siteName}} întreabă callback-ul paginii dacă jocul poate fi pornit, trimițând ID-ul paginii de mai jos și ID-urile vizitatorului și ale solicitării, pe care pagina ta le transmite mai departe. Doar răspunsul {\"ok\": true} pornește jocul.",
         "pageId": "ID-ul paginii",
+        "pageIdStays": "ID-ul paginii rămâne același când modifici adresele, așa că codul paginii voastre nu are nevoie de nicio modificare.",
         "pageUrl": "Adresa paginii",
         "pageUrlHint": "Pagina în care sunt încorporate jocurile tale. Doar site-ul acesteia le poate afișa.",
         "remove": "Elimină pagina",
@@ -1474,20 +1354,12 @@
         "active": "Activ",
         "activeDescription": "Atelierele active permit participanților să se alăture și să creeze jocuri.",
         "activeLabel": "Activ",
-        "addIndividual": "Adaugă membru al organizației",
         "addIndividualError": "Adăugarea membrului în atelier a eșuat.",
-        "addIndividualHint": "Adăugarea unui utilizator îl va trece automat în modul atelier. Va vedea vizualizarea de atelier în locul tabloului de bord obișnuit. Fă acest lucru doar dacă este intenționat.",
-        "addIndividualStaffNote": "Responsabilii și profesorii ar trebui să se alăture atelierelor prin lista de ateliere pe cont propriu - nu sunt listați aici.",
-        "addIndividualSuccess": "Membru adăugat",
-        "addIndividualSuccessMessage": "{{name}} a fost adăugat în atelier.",
-        "addIndividualTitle": "Adaugă persoană în atelier",
         "addToWorkshop": "Adaugă la atelier",
         "aiQualityTierHint": "Nivelul calității pentru răspunsurile IA. Nivelurile mai mari costă mai mult, dar pot avea calitate mai bună. Gol folosește implicitul serverului.",
         "allowGameSharing": "Permite partajarea jocurilor",
         "allowGameSharingHint": "Când este activată, participanții pot crea linkuri de partajare pentru jocurile lor folosind cheia API a atelierului",
-        "anonymousParticipant": "Participant anonim",
         "create": "Creează atelier",
-        "createFirst": "Creează primul atelier",
         "createInviteLink": "Creează link de invitație",
         "createTitle": "Creează atelier",
         "deactivate": "Dezactivează",
@@ -1510,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "A fost creată o invitație. Utilizatorul o va vedea în invitațiile în așteptare.",
         "inviteByEmailTitle": "Invită utilizator la atelier",
         "inviteCreatedAt": "Creat",
-        "inviteDescription": "Generează un link de invitație pe care participanții îl pot folosi pentru a se alătura acestui atelier.",
         "inviteExpiresAt": "Expiră",
         "inviteLink": "Link de invitație",
-        "inviteLinkDescription": "Distribuie acest link participanților pentru a-i lăsa să se alăture atelierului.",
         "inviteLinkTitle": "Link de invitație pentru participanți – {{name}}",
         "inviteUsage": "Utilizare",
         "isPaused": "Pauză atelier",
@@ -1529,14 +1399,11 @@
         "noDefaultModel": "Folosește implicitul platformei",
         "noGuestToken": "Acest membru nu are un link de reconectare. Doar invitații au unul.",
         "noIndividuals": "Nu există utilizatori individuali în această organizație.",
-        "noParticipantToken": "Acest participant nu are link de invitație. Doar participanții anonimi (vizitatori) au linkuri reutilizabile.",
         "noParticipants": "Încă nu există participanți",
         "noResults": "Niciun atelier nu corespunde căutării sau filtrului tău.",
         "notAuthorized": "Nu ai permisiunea de a gestiona atelierele. Doar conducătorii și profesorii pot accesa această pagină.",
         "participantGames": "{{count}} jocuri",
         "participantJoined": "S-a alăturat la {{date}}",
-        "participantLinkTitle": "Link de reconectare",
-        "participantLinkTitleNamed": "Link de reconectare pentru {{name}}",
         "participantName": "Numele participantului",
         "participants": "Participanți",
         "promptConstraintsFallbackOrg": "Se folosește ca implicită regula de protecție a minorilor a organizației: {{constraint}}",
@@ -1560,7 +1427,6 @@
         "selectApiKey": "Selectează o cheie API",
         "settings": "Setări",
         "shareGuestLink": "Afișează linkul de reconectare",
-        "shareParticipantLink": "Afișează linkul de reconectare",
         "showOtherParticipantsGames": "Arată jocurile celorlalți participanți",
         "showOtherParticipantsGamesHint": "Responsabilii și personalul pot vedea oricând toate jocurile participanților pentru moderare",
         "showPublicGames": "Arată jocurile publice participanților",
@@ -1594,7 +1460,6 @@
       "decline": "Respinge",
       "declineConfirm": "Sigur vrei să respingi această invitație?",
       "declineTitle": "Respinge invitația",
-      "empty": "Nicio notificare nouă.",
       "inviteDescription": "Ai fost invitat să te alături ca {{role}}.",
       "inviteToJoin": "Invitație de organizație",
       "nothingNew": "Nimic nou",
@@ -1613,8 +1478,8 @@
       "workshopInviteDescription": "Ai fost invitat să te alături acestui atelier."
     },
     "organisationSuspended": {
-      "byAdmin": "Operatorul a suspendat accesul organizației tale la ChatGameLab. Datele tale sunt păstrate.",
-      "consentWanted": "Accesul organizației tale la ChatGameLab este suspendat până când una dintre persoanele din conducere aprobă declarația de consimțământ actuală. Datele tale sunt păstrate.",
+      "byAdmin": "Operatorul a suspendat accesul organizației tale la {{siteName}}. Datele tale sunt păstrate.",
+      "consentWanted": "Accesul organizației tale la {{siteName}} este suspendat până când una dintre persoanele din conducere aprobă declarația actuală de consimțământ. Datele tale sunt păstrate.",
       "contact": "Dacă ai întrebări, contactează",
       "logout": "Deconectare",
       "title": "Organizație suspendată"
@@ -1646,12 +1511,16 @@
         "backToGames": "Înapoi la jocuri",
         "cannotOpen": "Acest joc nu poate continua",
         "cannotStart": "Acest joc nu poate începe",
+        "chooseMode": "Cum vrei să joci?",
+        "chooseModeHint": "Vorbește live cu personajul sau jucați pe rând, tastând sau vorbind.",
         "continue": "Continuă",
         "inProgress": "Ai un joc în desfășurare",
         "inProgressHint": "Continuă de unde ai rămas sau începe din nou de la început.",
+        "live": "Vorbește live",
         "noPlaysLeft": "Acest link nu mai are jocuri disponibile, așa că jocul nu poate începe din nou.",
         "offline": "Serverul jocului nu poate fi accesat.",
         "opening": "Se deschide jocul…",
+        "rounds": "Pe rând",
         "startAnew": "Începe din nou",
         "startAnewUsesPlay": "Începerea din nou consumă unul dintre jocurile disponibile prin acest link.",
         "starting": "Se începe jocul…",
@@ -1686,16 +1555,16 @@
       "about": {
         "details": "Creatorii descriu lumea, personajele și regulile în propriile cuvinte. În timp ce joci, o inteligență artificială continuă să spună povestea în timp real: reacționează la tot ce scrii și inventează imagini potrivite — astfel, nicio rundă nu se desfășoară la fel. Dacă îți construiești propriul joc, vei vedea rapid cât de mult influențează propriile instrucțiuni rezultatul și unde își atinge limitele inteligența artificială. Acesta este scopul: nu să ți se explice inteligența artificială, ci să o încerci.",
         "less": "Mai puțin",
-        "link": "Mai multe despre ChatGameLab",
+        "link": "Mai multe despre {{siteName}}",
         "more": "Află mai multe",
-        "oneLiner": "Aceste aventuri text au fost create cu ChatGameLab: construite manual, fără programare, povestite în timp real de o inteligență artificială."
+        "oneLiner": "Aceste aventuri text au fost create cu {{siteName}}: construite de creatorii lor, fără programare, povestite live de un AI."
       },
       "copy": "Copiază",
       "copyLogin": "Autentifică-te pentru a copia",
       "cta": {
         "button": "Începe gratuit",
         "text": "Să îți construiești propria aventură text este gratuit și durează doar câteva minute.",
-        "title": "Creează-ți propriul joc ChatGameLab"
+        "title": "Creează-ți propriul joc cu {{siteName}}"
       },
       "download": "Descarcă",
       "gamesTitle": "Jocurile acestui atelier",
@@ -1722,18 +1591,54 @@
     "search": "Caută",
     "searchPlaceholder": "Caută membri...",
     "serverSettings": {
+      "branding": {
+        "changed": "Modificat",
+        "description": "Cum se prezintă acest site: numele său în fila browserului și în texte, cine îl administrează și ce linkuri afișează. Lasă un link gol pentru a-l ascunde.",
+        "errors": {
+          "nameRequired": "Site-ul are nevoie de un nume.",
+          "notEmail": "Aceasta nu este o adresă de e-mail.",
+          "notUrl": "Aceasta nu este o adresă web. Începe cu https:// sau http://."
+        },
+        "fields": {
+          "aiInsightsUrl": "Despre informațiile oferite de AI",
+          "apiKeyFaqUrl": "Întrebări despre cheile AI",
+          "contactUrl": "Contact",
+          "creditName": "Programat de",
+          "creditUrl": "Site-ul lor",
+          "educatorInfoUrl": "Informații pentru educatori",
+          "gameTipsUrl": "Sfaturi pentru crearea jocurilor",
+          "helpUrl": "Ajutor",
+          "operatorLegalName": "Denumirea legală a operatorului (pentru texte legale)",
+          "operatorName": "Operator",
+          "operatorUrl": "Site-ul operatorului",
+          "privacyUrl": "Politica de confidențialitate",
+          "reportGameUrl": "Raportează un joc",
+          "siteName": "Numele site-ului",
+          "supportEmail": "E-mail pentru asistență",
+          "termsUrl": "Condiții de utilizare",
+          "websiteUrl": "Site web"
+        },
+        "groups": {
+          "credit": "Mențiune în subsol",
+          "identity": "Nume și operator",
+          "links": "Linkuri"
+        },
+        "hidden": "Ascuns",
+        "reset": "Revino la setarea implicită",
+        "resetTo": "Revino la setarea implicită: {{value}}",
+        "title": "Aspect"
+      },
       "constraints": {
-        "description": "Definește reguli AI obligatorii pe baza grupei de vârstă a jucătorului. Aceste reguli de protecție a minorilor sunt incluse în fiecare apel AI. Se aplică tuturor utilizatorilor autentificați din afara modului atelier.",
+        "changed": "Modificat",
+        "description": "Reguli IA obligatorii în funcție de grupa de vârstă a jucătorului. Acestea se aplică la fiecare apel IA al utilizatorilor autentificați din afara modului atelier. Fiecare începe cu valoarea implicită a site-ului; o poți modifica și poți reveni oricând la valoarea implicită.",
+        "reset": "Revenire la valoarea implicită",
         "title": "Reguli de protecție a minorilor în funcție de vârstă",
         "u13Hint": "Este injectată în fiecare prompt AI pentru utilizatorii autentificați cu vârsta între 13-17 ani fără consimțământ parental înregistrat.",
         "u13Label": "Regula de protecție a minorilor pentru utilizatorii cu vârsta între 13 și 17 ani, fără consimțământul părinților (U13)",
-        "u13Placeholder": "ex. Păstrează tot conținutul strict adecvat adolescenților. Fără violență, fără conținut romantic, fără teme de groază.",
         "u13pHint": "Este injectată în fiecare prompt AI pentru utilizatorii autentificați cu vârsta între 13-17 ani cu consimțământ parental înregistrat.",
         "u13pLabel": "Regula de protecție a minorilor pentru utilizatorii cu vârsta între 13 și 17 ani, cu consimțământul părinților (U13p)",
-        "u13pPlaceholder": "ex. Conținut adecvat vârstei pentru adolescenți ale căror părinți și-au dat acordul. Sunt permise unele teme mature, fără conținut explicit.",
         "u18Hint": "Injectat în fiecare prompt AI pentru utilizatorii autentificați cu vârsta de 18 ani și peste.",
-        "u18Label": "Regula de protecție a minorilor pentru utilizatorii cu vârsta de cel puțin 18 ani (U18)",
-        "u18Placeholder": "ex. Păstrează conținutul adecvat. Evită violența explicită sau conținutul sexual."
+        "u18Label": "Regula de protecție a minorilor pentru utilizatorii cu vârsta de cel puțin 18 ani (U18)"
       },
       "defaultTier": {
         "description": "Nivelul implicit la nivel de server folosit când nu este configurat un nivel specific la nivelul atelierului, instituției sau utilizatorului. Nivelurile mai mari costă mai mult, dar pot avea calitate mai bună.",
@@ -1755,7 +1660,151 @@
         "description": "Nivelul de calitate folosit când este activă cheia API de utilizare liberă. Nivelurile mai mari costă mai mult, dar pot oferi calitate mai bună. Lasă gol pentru a folosi nivelul implicit.",
         "title": "Nivel IA pentru utilizare liberă"
       },
+      "mail": {
+        "clearPassword": "Elimină parola",
+        "consentCopy": "Copii ale consimțămintelor către",
+        "consentCopyHint": "Primește o copie a consimțământului fiecărei organizații. Gol: e-mailul de asistență.",
+        "description": "Serverul prin care {{siteName}} trimite e-mailurile, de exemplu confirmarea consimțământului unei organizații. Fără server, e-mailurile sunt doar scrise în jurnal.",
+        "from": "Expeditor",
+        "fromHint": "Gol: expeditorul este utilizatorul.",
+        "fromPlaceholder": "Nume \u003cnoreply@example.org\u003e",
+        "host": "Server",
+        "hostHint": "Doar numele gazdei, fără port. Gol: e-mailurile sunt doar scrise în jurnal.",
+        "password": "Parolă",
+        "passwordNone": "Nicio parolă setată.",
+        "passwordSet": "Este setată o parolă. Lasă gol pentru a o păstra.",
+        "port": "Port",
+        "portHint": "587 cu STARTTLS, 465 cu TLS.",
+        "save": "Salvează",
+        "saveFailed": "Nu s-a putut salva. Verifică câmpurile.",
+        "title": "Server de e-mail",
+        "user": "Utilizator"
+      },
+      "mode": {
+        "development": "Dezvoltare",
+        "label": "Mod",
+        "production": "Producție"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Atribuie alt model",
+          "model": "Model",
+          "modelHint": "Doar modelele din tabelul de modele care se potrivesc acestei sarcini. Implicit: {{model}}",
+          "quality": "Calitatea imaginilor",
+          "qualityHint": "Principalul factor care influențează costul și durata unei imagini. Implicit: {{quality}}",
+          "reset": "Revenire la valoarea implicită",
+          "title": "Atribuie un model",
+          "where": "{{task}} la nivelul {{tier}}"
+        },
+        "assignments": {
+          "description": "Ce model folosește fiecare nivel de calitate pentru fiecare sarcină. Fă clic pe un model pentru a atribui altul din tabelul de modele. Sesiunile noi folosesc modificarea; sesiunile în desfășurare își păstrează modelele.",
+          "title": "{{platform}}: modele pentru fiecare nivel"
+        },
+        "entry": {
+          "codeRead": "Valorile motorului: din {{date}}, sursa: {{source}}",
+          "makes": "Produce",
+          "model": "Numele modelului",
+          "modelHint": "Exact așa cum îl numește furnizorul, de ex. gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Intrare audio per milion de tokeni",
+            "audioOutputPerMTok": "Ieșire audio per milion de tokeni",
+            "audioPerMinute": "Audio per minut",
+            "cachedAudioInputPerMTok": "Intrare audio stocată în cache per milion de tokeni",
+            "cachedInputPerMTok": "Intrare stocată în cache per milion de tokeni",
+            "inputPerMTok": "Intrare per milion de tokeni",
+            "outputPerMTok": "Ieșire per milion de tokeni",
+            "perImage": "Per imagine"
+          },
+          "prices": "Prețuri",
+          "pricesHint": "În dolari, așa cum sunt afișate pe pagina de prețuri a furnizorului. Lasă un câmp gol când modelul nu este tarifat în acel mod.",
+          "pricesListed": "Se preia o dată pe zi de la {{source}}, ultima dată la {{date}}. Acest preț nu poate fi modificat aici.",
+          "remove": "Elimină modelul",
+          "reset": "Revenire la valorile motorului",
+          "takes": "Primește",
+          "window": "Fereastră de context (tokeni)",
+          "windowHint": "Cât de mult poate cuprinde un apel. Modelele pentru povești și narațiuni au nevoie de aceasta; altfel, o poveste lungă nu va fi niciodată scurtată."
+        },
+        "fixed": "Modelele acestei platforme sunt stabilite de motor și nu pot fi modificate aici.",
+        "media": {
+          "audio": "audio",
+          "image": "imagini",
+          "text": "text"
+        },
+        "price": {
+          "audioInputPerMTok": "audio la intrare {{value}}/M",
+          "audioOutputPerMTok": "audio la ieșire {{value}}/M",
+          "audioPerMinute": "{{value}}/min",
+          "cachedAudioInputPerMTok": "audio stocat în cache {{value}}/M",
+          "cachedInputPerMTok": "intrare stocată în cache {{value}}/M",
+          "inputPerMTok": "intrare {{value}}/M",
+          "none": "Fără preț",
+          "outputPerMTok": "ieșire {{value}}/M",
+          "perImage": "{{value}}/imagine"
+        },
+        "probe": {
+          "answers": "Răspunde (cost {{cost}})",
+          "answersUnpriced": "Răspunde (cost necunoscut)",
+          "button": "Testează",
+          "failed": "Nu răspunde: {{message}}",
+          "none": "Modelele pentru această sarcină nu pot fi testate încă."
+        },
+        "quality": {
+          "high": "ridicată",
+          "low": "scăzută",
+          "medium": "medie"
+        },
+        "refused": "Motorul a refuzat această modificare",
+        "resetAll": {
+          "assignments": {
+            "message": "Fiecare nivel va folosi din nou modelul motorului pentru fiecare sarcină, iar imaginile vor folosi calitatea motorului. Sesiunile noi folosesc valorile implicite; sesiunile în desfășurare își păstrează modelele.",
+            "title": "{{platform}}: revii la modelele implicite?"
+          },
+          "button": "Resetează totul la valorile implicite",
+          "confirm": "Resetează",
+          "entries": {
+            "message": "Fiecare model al motorului va primi din nou valorile motorului, iar modelele adăugate pe care nu le folosește niciun nivel vor fi eliminate. Modelele adăugate folosite de un nivel își păstrează înregistrările.",
+            "title": "{{platform}}: revii la tabelul de modele al motorului?"
+          }
+        },
+        "table": {
+          "add": "Adaugă un model",
+          "added": "Adăugat",
+          "description": "Ce primește și ce produce fiecare model, prețurile sale în dolari și fereastra sa de context. Costurile sunt calculate pe baza acestor valori. Modelele pe care nu le folosește niciun nivel sunt afișate cu gri. Modificările modelelor proprii ale motorului se aplică până la următoarea versiune a aplicației.",
+          "edit": "Editează înregistrarea",
+          "makes": "produce",
+          "read": "Preț din {{date}}, sursa: {{source}}",
+          "stale": "Resetat prin actualizare",
+          "takes": "Primește",
+          "title": "{{platform}}: tabelul de modele",
+          "unused": "Neutilizat",
+          "windowValue": "fereastră de {{tokens}} tokeni"
+        },
+        "task": "Sarcină",
+        "types": {
+          "hearing": "Intrare vocală",
+          "image": "Imagini",
+          "live": "Voce live",
+          "speech": "Narațiune",
+          "story": "Poveste",
+          "tooling": "Instrumente"
+        },
+        "unpriced": "Acest model nu are o înregistrare în tabelul de modele: costurile sale nu sunt calculate, iar o poveste generată cu acesta nu va fi niciodată scurtată."
+      },
       "notAuthorized": "Nu ai permisiunea de a accesa setările serverului. Este necesar acces de administrator.",
+      "sessionRetention": {
+        "description": "Sesiunile care nu au fost jucate de atât timp sunt șterse. 0 păstrează toate sesiunile.",
+        "hint": "Modificarea se aplică în decurs de o oră.",
+        "label": "Ore",
+        "title": "Păstrarea sesiunilor"
+      },
+      "tabs": {
+        "ai": "AI și chei",
+        "branding": "Aspect",
+        "general": "General",
+        "mail": "E-mail",
+        "models": "Modele IA",
+        "youthProtection": "Protecția tinerilor"
+      },
       "title": "Setările serverului",
       "updates": {
         "checkNow": "Caută actualizări",
@@ -1818,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Lucru de pedagogie media cu ChatGameLab",
-          "title": "Despre ChatGameLab"
-        },
-        "jff": {
-          "description": "Coordonatorul proiectului și organizația principală.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Află mai multe despre proiectul educațional din spatele acestei platforme.",
-          "title": "Proiectul ChatGameLab"
-        },
-        "title": "Despre ChatGameLab"
-      },
-      "lastPlayed": {
-        "empty": "Nu există încă un istoric al jocurilor. Începe să joci!",
-        "title": "Jucat recent",
-        "viewAll": "Toate jocurile"
-      },
-      "myGames": {
-        "empty": "Încă nu există jocuri. Creează primul tău joc!",
-        "title": "Jocurile mele",
-        "viewAll": "Toate creațiile"
-      },
-      "myWorkshops": {
-        "empty": "Niciun atelier activ. Creează un atelier în organizația ta!",
-        "title": "Atelierele mele",
-        "viewAll": "Toate atelierele"
-      },
-      "newGames": {
-        "empty": "Încă nu există jocuri disponibile.",
-        "title": "Jocuri noi",
-        "viewAll": "Toate jocurile"
-      },
-      "popularGames": {
-        "empty": "Încă nu există jocuri disponibile.",
-        "plays": "{{count}} rulări",
-        "title": "Jocuri populare",
-        "viewAll": "Toate jocurile"
-      }
-    },
     "continue": {
       "go": "Continuă",
       "hint": "reia de unde ai rămas",
       "messages_one": "{{count}} mesaj",
       "messages_other": "{{count}} mesaje",
-      "title": "Continuă jocul"
+      "title": "Joacă mai departe"
     },
     "fresh": {
-      "by": "de {{name}}",
       "empty": "Nu există încă jocuri noi.",
       "title": "Jocuri noi",
       "viewAll": "Vezi galeria"
     },
     "hero": {
       "create": "Creează",
-      "greeting": "Salut, {{name}}. Ce vom \u0003cmark\u0003construi\u0003c/mark\u0003 astăzi?",
-      "greetingNoName": "Salut. Ce vom \u0003cmark\u0003construi\u0003c/mark\u0003 astăzi?",
-      "journal": "Jurnal de laborator · {{date}}",
+      "greeting": "Salut, {{name}}. Ce vom \u003cmark\u003econstrui\u003c/mark\u003e astăzi?",
+      "greetingNoName": "Salut. Ce vom \u003cmark\u003econstrui\u003c/mark\u003e astăzi?",
       "promptLabel": "Descrie o idee de joc",
-      "promptPlaceholder": "Descrie o idee de joc… AI-ul te va ajuta să o dezvolți"
+      "promptPlaceholder": "Descrie-ți ideea de joc…"
     },
     "lab": {
       "gamesCreated": "jocuri inventate de tine",
@@ -1889,9 +1893,8 @@
       "title": "Laboratorul tău până acum"
     },
     "links": {
-      "about": "Despre ChatGameLab",
-      "educators": "Pentru cadre didactice",
-      "jff": "JFF – Institutul pentru pedagogia media"
+      "about": "Despre {{siteName}}",
+      "educators": "Pentru cadre didactice"
     },
     "ownGames": {
       "empty": "Nu există încă jocuri. Descrie mai sus o idee și creează-l pe primul!",
@@ -1904,20 +1907,11 @@
       "plays_other": "{{count}} partide",
       "title": "Cele mai populare"
     },
-    "quickActions": {
-      "createNewGame": "Creează un joc nou",
-      "createWorkshop": "Creează atelier",
-      "importGame": "Importă joc",
-      "inviteMembers": "Invită membri",
-      "startNewGame": "Începe un joc nou",
-      "title": "Acțiuni rapide"
-    },
-    "someone": "cineva",
     "untitled": "Fără titlu",
     "untitledGame": "Joc fără titlu",
     "version": {
       "mismatch": {
-        "message": "Versiunea interfeței \u0003frontendVersion\u0003{{frontendVersion}}\u0003/frontendVersion\u0003 nu se potrivește cu versiunea backend \u0003backendVersion\u0003{{backendVersion}}\u0003/backendVersion\u0003. Acest lucru poate cauza comportamente neașteptate. Contactează suportul dacă problemele persistă.",
+        "message": "Versiunea interfeței \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e nu se potrivește cu versiunea backend \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e. Acest lucru poate cauza comportamente neașteptate. Contactează suportul dacă problemele persistă.",
         "title": "Detectată nepotrivire de versiuni"
       }
     },
@@ -1930,6 +1924,8 @@
     "aiError": "Serviciul IA a întâmpinat o eroare. Te rugăm să încerci din nou.",
     "backendUserFetch": "Datele utilizatorului nu au putut fi încărcate de pe server. Te rugăm să încerci din nou.",
     "billingNotActive": "Contul tău OpenAI nu este activ. Verifică detaliile de facturare la https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "Callback-ul trebuie să fie pe site-ul paginii: aceeași schemă și aceeași gazdă, de exemplu https://example.org pentru ambele.",
+    "callbackUrlInvalid": "Introdu adresa completă a callback-ului, de exemplu https://example.org/chatgamelab-callback.",
     "checkRunning": "O verificare pentru versiuni noi rulează deja.",
     "checkTooSoon": "Ultima verificare a avut loc acum mai puțin de un minut. Încearcă din nou în scurt timp.",
     "conflict": "Această acțiune intră în conflict cu date existente. Te rugăm să încerci din nou.",
@@ -1951,6 +1947,7 @@
     "notFound": "Resursa solicitată nu a fost găsită.",
     "orgVerificationRequired": "Organizația ta OpenAI trebuie verificată pentru a folosi funcția de generare a imaginilor. Verifică la https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Organizația ta este suspendată. Datele tale sunt păstrate.",
+    "pageUrlInvalid": "Introdu adresa completă a paginii, de exemplu https://example.org/play.",
     "previousResponseNotFound": "IA a pierdut firul conversației. Se poate întâmpla după o pauză lungă. Începe o sesiune nouă pentru a continua.",
     "publicDescriptionTooLong": "Descrierea poate avea cel mult 2000 de caractere.",
     "publicSlugInvalid": "Folosește a–z, 0–9 și cratime simple, între 3 și 60 de caractere.",
@@ -1997,11 +1994,11 @@
       "greeting": "Bună, {{name}},",
       "operator": "Administrator",
       "organisation": "Organizație",
-      "registered": "organizația „{{organisation}}” este acum activă în ChatGameLab. Ești persoana care o conduce și poți crea acum ateliere.",
-      "renewed": "mulțumim! ChatGameLab are acum consimțământul organizației „{{organisation}}” pentru declarația de consimțământ actuală.",
-      "signature": "Echipa ChatGameLab\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: organizația „{{organisation}}” este activă – declarație de consimțământ",
-      "subjectRenewed": "ChatGameLab: declarația de consimțământ pentru „{{organisation}}” a fost confirmată (versiunea {{version}})",
+      "registered": "organizația „{{organisation}}” este acum activă pe {{siteName}}. Ești una dintre persoanele din conducerea sa și poți crea ateliere acum.",
+      "renewed": "mulțumim! {{siteName}} are acum consimțământul organizației „{{organisation}}” pentru declarația actuală de consimțământ.",
+      "signature": "Echipa ta {{siteName}}\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: organizația „{{organisation}}” este activă – declarație de consimțământ",
+      "subjectRenewed": "{{siteName}}: declarația de consimțământ pentru „{{organisation}}” a fost confirmată (versiunea {{version}})",
       "version": "Versiune",
       "versionValue": "{{version}} (din {{date}})"
     }
@@ -2014,10 +2011,8 @@
     "filters": {
       "all": "Toate jocurile",
       "mine": "Jocurile mele",
-      "public": "Jocuri publice",
-      "workshop": "Jocurile atelierului"
+      "public": "Jocuri publice"
     },
-    "gameType": "Joc",
     "infoModal": {
       "body": "Ai intrat în modul atelier. Cât timp ești în acest mod, tot ceea ce faci este legat de acest atelier - jocurile pe care le creezi, sesiunile de joc și linkurile de partajare.\n\nPoți ieși oricând. Plecarea nu va încheia atelierul și nu va elimina nimic din ceea ce ai creat.",
       "dontShowAgain": "Nu mai arăta asta",
@@ -2042,8 +2037,7 @@
     },
     "showInviteLink": "Afișează linkul de invitație",
     "showPublicPageLink": "Afișează linkul paginii publice",
-    "title": "Atelierul meu",
-    "you": "Tu"
+    "title": "Atelierul meu"
   },
   "navigation": {
     "adminPanel": "Panou de administrare",
@@ -2075,12 +2069,14 @@
       "adapted-style": "Stil",
       "cast": "Distribuie vocile",
       "cast-brief": "Personaje",
+      "character": "Personaj",
       "condense-scenario": "Scurtează scenariul",
       "condensed-scenario": "Scenariu",
       "director": "Regie",
       "expand": "Povestește",
       "gallery-image": "Imagine din galerie",
       "greeting": "Generează text",
+      "hearing": "Înțelegerea vorbirii",
       "image": "Desenează imaginea",
       "image-prompt": "Descrie imaginea",
       "image-style": "Adaptează stilul",
@@ -2090,8 +2086,6 @@
       "observer": "Regizor",
       "opening-brief": "Cum începe",
       "outline": "Planifică scena",
-      "portrait": "Desenează portretul",
-      "portrait-prompt": "Descrie portretul",
       "props-store": "Starea jocului",
       "rephrase": "Reformulează acțiunea",
       "rephrase-audio": "Înțelege vorbirea",
@@ -2193,29 +2187,69 @@
       "sourceUnknown": "Necunoscut"
     },
     "insights": {
+      "audioTokens": "{{n}} tokeni audio",
+      "blockFailed": "{{name}} nu a putut fi citit: {{error}}",
+      "blockNoDetail": "Nu există detalii pentru {{name}}.",
+      "carries": "transportă",
+      "classImage": "Imagine",
+      "classLive": "Conversație live",
+      "classText": "Text",
+      "classTextAndAudio": "Text și audio",
+      "classUnknown": "Necunoscut",
       "close": "Închide",
       "collapse": "Restrânge",
+      "context": "context",
+      "costNote": "Estimare după prețurile din {{date}}. Factura reală a furnizorului AI poate fi diferită.",
+      "costNoteUndated": "Este o estimare. Factura reală a furnizorului AI poate fi diferită.",
+      "costSoFar": "Cost până acum",
       "empty": "Încă nu s-a executat nimic.",
+      "endOfUtterance": "(sfârșitul replicii)",
       "expand": "Extinde",
       "feed": "Istoric",
+      "fill": "{{share}}% · {{tokens}} din {{window}} tokeni",
       "hide": "Ascunde informațiile",
+      "images": "{{n}} imagini",
       "label": "Informații",
+      "lastCarried": "ultimul transportat",
+      "lastInputs": "ultimele intrări",
+      "lastOutputs": "ultimele ieșiri",
+      "loading": "se încarcă…",
+      "model": "model",
+      "newLines": "Nou",
+      "newestFirst": "{{title}} – cele mai noi primele",
       "noProblems": "Nicio problemă până acum.",
+      "nothingSpent": "Încă nu s-a consumat nimic.",
       "pickBlock": "Fă clic pe un bloc sau pe o conexiune din flux pentru a vedea ce a făcut.",
+      "role": "rol",
       "settingEmpty": "Jocul lasă acest câmp gol.",
       "show": "Afișează informațiile",
+      "spent": "consumat",
+      "state": "stare",
       "tabGuardrail": "Regulă de protecție",
       "tabProblems": "Probleme",
       "tabSelected": "Selectat",
-      "tabUsage": "Utilizare"
+      "tabUsage": "Utilizare",
+      "tokens": "{{n}} tokeni",
+      "transcript": "conversație",
+      "type": "tip",
+      "wireEmpty": "Încă nu a trecut nimic prin această conexiune.",
+      "wireFailed": "Conexiunea nu a putut fi citită: {{error}}",
+      "wireNoDetail": "Nu există detalii pentru această conexiune."
     },
     "launch": {
+      "chooseMode": "Cum vrei să joci?",
+      "live": "Vorbește live",
       "noGame": "Această pagină are nevoie de un joc: deschide-o din pagina unui joc.",
+      "rounds": "Pe rând, prin tastare sau vorbind",
       "starting": "Jocul pornește…"
     },
     "over": {
       "contentPolicy": "Acest joc a fost oprit de furnizorul AI: conversația a ajuns într-o direcție pe care regulile sale de siguranță nu o permit. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești.",
       "unknown": "Acest joc s-a încheiat. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești."
+    },
+    "picture": {
+      "enlarge": "Mărește imaginea",
+      "scene": "Imaginea scenei"
     },
     "pipeline": {
       "compact": "Compactează firul",
@@ -2237,6 +2271,7 @@
       "injectionSent": "Trimis în conversație"
     },
     "problems": {
+      "chooseMode": "Acest joc poate fi jucat live sau pe rând: alege una dintre opțiuni.",
       "denied": "Nu ai voie să joci acest joc.",
       "failed": "Ceva nu a mers bine, iar jocul nu poate continua.",
       "genre": "Cheia AI disponibilă nu poate rula acest tip de joc.",
@@ -2252,12 +2287,15 @@
       "unreachable": "Furnizorul AI nu răspunde momentan, așa că jocul nu poate continua. Încearcă din nou peste câteva minute."
     },
     "promptNames": {
+      "character": "Personajul (mesaj de sistem)",
       "condense-scenario": "Scurtează scenariul",
       "conversation-policy": "Cum vorbește personajul",
       "director": "Regie",
       "expand": "Povestește o rundă",
       "game-master": "Maestru de joc (mesaj de sistem)",
       "greeting": "Primele cuvinte",
+      "hear-player": "Înțelegerea vorbirii",
+      "hold-the-line": "Rămâi pe poziții",
       "image-style": "Adaptează stilul",
       "opening": "Deschidere",
       "opening-expand": "Povestește deschiderea",
@@ -2303,55 +2341,66 @@
     "talk": {
       "hearing": "Îți ascult cuvintele…",
       "hold": "Ține apăsat pentru a vorbi",
-      "recording": "Ascult… eliberează pentru a trimite"
+      "holdOrTap": "Ține apăsat pentru a vorbi sau atinge pentru a porni și a opri",
+      "latched": "Ascult… atinge pentru a opri",
+      "live": "Ascultă",
+      "pauseAction": "Întrerupe conversația",
+      "paused": "Pauză",
+      "pausing": "Se întrerupe…",
+      "pausingAction": "Conversația se întrerupe",
+      "pushToTalk": "Apasă ca să vorbești",
+      "pushToTalkOff": "Apasă ca să vorbești este dezactivat: personajul te aude tot timpul. Dă clic ca să te audă doar cât ții un buton apăsat.",
+      "pushToTalkOn": "Apasă ca să vorbești este activat: personajul te aude doar cât ții butonul apăsat. Dă clic pentru a-l dezactiva.",
+      "recording": "Ascult… eliberează pentru a trimite",
+      "resumeAction": "Reia conversația",
+      "resuming": "Se reia…",
+      "resumingAction": "Conversația se reia"
     },
     "wires": {
-      "adapted-style\u0003eimage-prompt": "stil",
-      "adapted-style\u0003eimage-style": "solicitare",
-      "adapted-style\u0003estart-game": "gata",
-      "cast\u0003clive-a:voiceA": "voce",
-      "cast\u0003clive-b:voiceB": "voce",
-      "cast\u0003cstart-game": "pregătit",
-      "cast-brief\u0003ccast": "personaje",
-      "condense-scenario\u0003econdensed-scenario": "răspuns",
-      "condensed-scenario\u0003econdense-scenario": "solicitare",
-      "condensed-scenario\u0003eimage-prompt": "scenariu",
-      "condensed-scenario\u0003estart-game": "gata",
-      "director\u0003clive-a": "intervenție",
-      "director\u0003clive-b": "intervenție",
-      "gallery-image\u0003estart-game": "gata",
-      "greeting\u0003clive-a": "primele cuvinte",
-      "greeting\u0003elive-session": "primele cuvinte",
-      "greeting\u0003estart-game": "gata",
-      "image-prompt\u0003eimage": "instrucțiune",
-      "image-style\u0003eadapted-style": "răspuns",
-      "live-a\u0003cdirector": "transcriere",
-      "live-b\u0003cdirector": "transcriere",
-      "live-session\u0003eobserver": "transcriere",
-      "observer\u0003elive-session": "inserare",
-      "opening-brief\u0003egreeting": "indicații",
-      "outline\u0003eexpand": "plan",
-      "outline\u0003eimage-prompt": "scenă",
-      "outline\u0003eprops-store": "modificări",
-      "player-input-audio\u0003clive-a": "vorbire",
-      "player-input-audio\u0003clive-b": "vorbire",
-      "player-input-audio\u0003elive-session": "vorbire",
-      "player-input-audio\u0003erephrase-audio": "vorbire",
-      "player-input-text\u0003erephrase": "acțiune",
-      "portrait\u0003estart-game": "gata",
-      "portrait-prompt\u0003eportrait": "instrucțiune",
-      "props-store\u0003eoutline": "stare",
-      "rephrase\u0003eoutline": "acțiune",
-      "rephrase-audio\u0003eoutline": "acțiune",
-      "start-game\u0003clive-a": "semnal de pornire",
-      "start-game\u0003clive-b": "semnal de pornire",
-      "start-game\u0003elive-session": "indicație",
-      "start-game\u0003eoutline": "instrucțiune",
-      "voice\u0003elive-session:secondary": "stilul vocii",
-      "voice\u0003elive-session:voice": "voce",
-      "voice\u0003estart-game": "gata",
-      "voice-brief\u0003evoice:description": "descriere",
-      "voice-brief\u0003evoice:voice": "voce de rezervă"
+      "adapted-style\u003eimage-prompt": "stil",
+      "adapted-style\u003eimage-style": "cerere",
+      "adapted-style\u003estart-game": "gata",
+      "cast-brief\u003ecast": "personaje",
+      "cast\u003elive-a:voiceA": "voce",
+      "cast\u003elive-b:voiceB": "voce",
+      "cast\u003estart-game": "gata",
+      "condense-scenario\u003econdensed-scenario": "răspuns",
+      "condensed-scenario\u003econdense-scenario": "cerere",
+      "condensed-scenario\u003eimage-prompt": "scenariu",
+      "condensed-scenario\u003estart-game": "gata",
+      "director\u003elive-a": "injecție",
+      "director\u003elive-b": "injecție",
+      "gallery-image\u003estart-game": "gata",
+      "greeting\u003elive-a": "primele cuvinte",
+      "greeting\u003elive-session": "primele cuvinte",
+      "greeting\u003estart-game": "gata",
+      "image-prompt\u003eimage": "prompt",
+      "image-style\u003eadapted-style": "răspuns",
+      "live-a\u003edirector": "transcriere",
+      "live-b\u003edirector": "transcriere",
+      "live-session\u003eobserver": "transcriere",
+      "observer\u003elive-session": "injecție",
+      "opening-brief\u003egreeting": "rezumat",
+      "outline\u003eexpand": "plan",
+      "outline\u003eimage-prompt": "scenă",
+      "outline\u003eprops-store": "modificări",
+      "player-input-audio\u003elive-a": "vorbire",
+      "player-input-audio\u003elive-b": "vorbire",
+      "player-input-audio\u003elive-session": "vorbire",
+      "player-input-audio\u003erephrase-audio": "vorbire",
+      "player-input-text\u003erephrase": "acțiune",
+      "props-store\u003eoutline": "stare",
+      "rephrase-audio\u003eoutline": "acțiune",
+      "rephrase\u003eoutline": "acțiune",
+      "start-game\u003elive-a": "semnal",
+      "start-game\u003elive-b": "semnal",
+      "start-game\u003elive-session": "semnal",
+      "start-game\u003eoutline": "prompt",
+      "voice-brief\u003evoice:description": "descriere",
+      "voice-brief\u003evoice:voice": "voce de rezervă",
+      "voice\u003elive-session:secondary": "stil vocal",
+      "voice\u003elive-session:voice": "voce",
+      "voice\u003estart-game": "gata"
     }
   }
 }

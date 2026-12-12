@@ -7,11 +7,11 @@
       "u13p": "13–17 Jahre, mit Zustimmung der Eltern",
       "u18": "18 Jahre oder älter",
       "under13": "Unter 13 Jahre",
-      "u13Description": "Du kannst ChatGameLab nutzen. Für dein Konto gelten stärkere Schutzeinstellungen.",
-      "u13pDescription": "Du kannst ChatGameLab nutzen, wenn deine Eltern einverstanden sind.",
-      "u18Description": "Du kannst ChatGameLab nutzen.",
-      "under13Description": "Du kannst noch kein eigenes Konto erstellen. Wenn du unter 13 bist, kannst du ChatGameLab nur zusammen mit einer Jugendeinrichtung nutzen.",
-      "under13Blocker": "Du kannst noch kein eigenes Konto erstellen. Wenn du unter 13 bist, kannst du ChatGameLab nur zusammen mit einer Jugendeinrichtung nutzen."
+      "u13Description": "Du kannst {{siteName}} nutzen. Für dein Konto gelten stärkere Schutzeinstellungen.",
+      "u13pDescription": "Du kannst {{siteName}} nutzen, wenn deine Eltern einverstanden sind.",
+      "u18Description": "Du kannst {{siteName}} nutzen.",
+      "under13Description": "Du kannst noch kein eigenes Konto erstellen. Wenn du unter 13 bist, kannst du {{siteName}} nur zusammen mit einer Jugendeinrichtung nutzen.",
+      "under13Blocker": "Du kannst noch kein eigenes Konto erstellen. Wenn du unter 13 bist, kannst du {{siteName}} nur zusammen mit einer Jugendeinrichtung nutzen."
     },
     "login": {
       "auth0Button": "Mit Auth0 anmelden",
@@ -99,10 +99,10 @@
       "agreeSuffix2": "zu",
       "alreadyHaveAccount": "Bereits ein Konto?",
       "backButton": "Zurück",
-      "chooseType": "Wie möchtest du ChatGameLab nutzen?",
+      "chooseType": "Wie möchtest du {{siteName}} nutzen?",
       "continueButton": "Weiter zur Registrierung",
       "description": "Wir nutzen Auth0 als Authentifizierungsanbieter zur Verwaltung der Benutzerkonten. Du wirst zu Auth0 weitergeleitet, um dein Konto zu erstellen, und dann hierher zurückgeführt, um dein Profil zu vervollständigen.",
-      "educatorDescription": "Nutze ChatGameLab in Workshops, im Unterricht oder in deiner Organisation",
+      "educatorDescription": "Nutze {{siteName}} in Workshops, im Unterricht oder in deiner Organisation",
       "individualDescription": "Erstelle und spiele KI-gestützte Textabenteuer",
       "individualTitle": "Persönliches Konto",
       "loginLink": "Anmelden",
@@ -110,7 +110,7 @@
       "termsOfService": "Nutzungsbedingungen",
       "title": "Konto erstellen",
       "organizationTitle": "Als Organisation registrieren",
-      "organizationIntro": "Für Jugendeinrichtungen, Schulen und andere Einrichtungen, die ChatGameLab in Workshops nutzen möchten.",
+      "organizationIntro": "Für Jugendeinrichtungen, Schulen und andere Einrichtungen, die {{siteName}} in Workshops nutzen möchten.",
       "organizationStep1": "Du legst über Auth0 deinen Zugang an (E-Mail und Passwort).",
       "organizationStep2": "Du gibst die Angaben zu dir und deiner Einrichtung ein, legst die Jugendschutz-Regel fest und stimmst der Einverständniserklärung zu.",
       "organizationStep3": "Nach dem Absenden ist die Organisation sofort freigeschaltet und du kannst Workshops anlegen.",
@@ -143,7 +143,7 @@
       "subtitle": "Nach dem Absenden ist eure Organisation sofort freigeschaltet und du bist Organisationsleitung.",
       "personSection": "Angaben zu deiner Person",
       "accountNameLabel": "Anzeigename",
-      "accountNameDescription": "So erscheinst du in ChatGameLab (höchstens 24 Zeichen).",
+      "accountNameDescription": "So erscheinst du in {{siteName}} (höchstens 24 Zeichen).",
       "personNameLabel": "Vor- und Nachname",
       "personFunctionLabel": "Funktion in der Einrichtung",
       "personFunctionPlaceholder": "z. B. Leitung, pädagogische Fachkraft",
@@ -204,11 +204,12 @@
         "title": "Einverständniserklärung bestätigen",
         "introExisting": "Für eure Organisation „{{name}}“ gibt es jetzt eine Einverständniserklärung, die online bestätigt wird. Sie ersetzt die bisher unterschriebene Nutzungsvereinbarung. Bitte lies sie und stimme im Namen eurer Einrichtung zu.",
         "introNewVersion": "Die Einverständniserklärung wurde aktualisiert (Version {{version}}). Bitte lies die neue Fassung und stimme im Namen eurer Organisation „{{name}}“ zu.",
-        "oneHeadIsEnough": "Es reicht, wenn eine Organisationsleitung zustimmt. Bis dahin ist eure Organisation ausgesetzt: Ihre Mitglieder können ChatGameLab nicht nutzen.",
+        "oneHeadIsEnough": "Es reicht, wenn eine Organisationsleitung zustimmt. Bis dahin ist eure Organisation ausgesetzt: Ihre Mitglieder können {{siteName}} nicht nutzen.",
         "emailDescription": "An diese Adresse schicken wir die Bestätigung mit dem Text der Erklärung.",
         "submit": "Zustimmen",
-        "introWithdrawn": "Die Zustimmung eurer Organisation „{{name}}“ zur Einverständniserklärung wurde widerrufen, deshalb ist sie ausgesetzt. Bitte lies die Erklärung und stimme im Namen eurer Einrichtung zu, um ChatGameLab wieder zu nutzen.",
-        "logout": "Abmelden"
+        "introWithdrawn": "Die Zustimmung eurer Organisation „{{name}}“ zur Einverständniserklärung wurde widerrufen, deshalb ist sie ausgesetzt. Bitte lies die Erklärung und stimme im Namen eurer Einrichtung zu, um {{siteName}} wieder zu nutzen.",
+        "logout": "Abmelden",
+        "later": "Später"
       }
     }
   },
@@ -553,13 +554,11 @@
       "placeholder": "z. B. apfel otter turm",
       "submit": "Weiter",
       "title": "Code eingeben",
-      "unknown": "So kommst du gerade nicht rein. Prüfe zuerst die Schreibweise – Wort für Wort. Bindestriche oder Leerzeichen sind egal. Wenn der Code stimmt, gilt er vielleicht nicht mehr: Codes können neu gesetzt werden, und nach dem Workshop wird der Zugang beendet. Frag dann deine Workshop-Leitung nach einem neuen Code.",
+      "unknown": "So kommst du gerade nicht rein. Prüfe zuerst die Schreibweise – Wort für Wort. Bindestriche oder Leerzeichen sind egal. Wenn der Code stimmt, gilt er vielleicht nicht mehr: Codes können neu gesetzt werden, oder die Workshop-Leitung hat den Workshop beendet (das kann jederzeit nach dem Workshop passieren). Frag dann deine Workshop-Leitung nach einem neuen Code.",
       "wrongLength": "Ein Code besteht aus drei oder vier Wörtern."
     },
     "error": "Fehler",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institut für Medienpädagogik",
       "programmedBy": "Programmiert von"
     },
     "games": {
@@ -605,6 +604,7 @@
         "theme": "Design",
         "themeHint": "Das Aussehen, in dem das Spiel gespielt wird.",
         "themeDefault": "Standard-Aussehen",
+        "themeAuto": "Automatisch (passend zum Spiel)",
         "voiceStyle": "Stimme",
         "voiceStyleHint": "Wie die Stimme klingt: die der Figur oder die der Erzählstimme, wenn die Geschichte vorgelesen wird.",
         "voiceStylePlaceholder": "z. B. tief, langsam und etwas heiser, ein alter Mann"
@@ -820,8 +820,8 @@
       },
       "genres": {
         "adventure": "Abenteuer",
-        "npc-live": "Charakter",
-        "npc-duo": "Diskussion"
+        "npc": "Charakter",
+        "discussion": "Debatte"
       },
       "features": {
         "images": "Bildern",
@@ -872,12 +872,20 @@
         },
         "pages": {
           "card": {
-            "label": "Karte",
+            "label": "Titel & Beschreibung",
             "intro": "Was Spielende in der Galerie sehen: den Titel und eine kurze Beschreibung."
           },
           "story": {
             "label": "Geschichte",
-            "intro": "Was im Spiel passiert und wie es beginnt."
+            "intro": "Was im Spiel passiert und wie es beginnt.",
+            "encounter": {
+              "label": "Figur",
+              "intro": "Wer die Figur ist und wie sie die Spielenden begrüßt."
+            },
+            "duo": {
+              "label": "Figuren",
+              "intro": "Wer die beiden Figuren sind und wo ihr Gespräch beginnt."
+            }
           },
           "look": {
             "label": "Aussehen",
@@ -963,7 +971,7 @@
           "status": {
             "builtIn": "Noch keine Beschreibung: Das Spiel spricht mit einer eingebauten Stimme, bis du die Stimme beschreibst.",
             "ownVoice": "Eine eigene Stimme für diese Beschreibung, gemacht mit deinem KI-Schlüssel.",
-            "steered": "Eine eingebaute Stimme liest die Geschichte vor, so wie die Beschreibung es sagt."
+            "cast": "Beim Start sucht das Spiel die eingebaute Stimme der gewählten Art aus, die am besten zur Geschichte passt. Die Beschreibung bestimmt, wie sie spricht."
           },
           "newVoice": "Neue Stimme machen",
           "newVoiceConfirm": "Die jetzige Stimme wird gelöscht, und aus derselben Beschreibung wird eine neue gemacht. Spiele mit genau dieser Beschreibung auf diesem KI-Schlüssel bekommen die neue Stimme auch.",
@@ -979,6 +987,20 @@
             "keyRejected": "Der KI-Anbieter hat den Schlüssel abgelehnt. Die Stimme konnte nicht abgespielt werden.",
             "failed": "Die Stimme konnte nicht abgespielt werden. Bitte versuche es noch einmal."
           },
+          "slots": {
+            "narrator": "Erzähler",
+            "character": "Figur",
+            "a": "Erste Figur",
+            "b": "Zweite Figur"
+          },
+          "choices": {
+            "male": "Männlich",
+            "female": "Weiblich",
+            "any": "Beliebig",
+            "custom": "Eigene"
+          },
+          "choicesHint": "Männlich, weiblich oder beliebig: eine eingebaute Stimme, die zur Geschichte passt.",
+          "customHint": "Eigene: eine eigene Stimme, aus der Beschreibung gemacht.",
           "duo": {
             "voiceStyle": "Die Stimmen der Figuren",
             "voiceStyleHint": "Jede Figur bekommt eine eigene Stimme."
@@ -992,7 +1014,7 @@
         "delete": {
           "label": "Spiel löschen",
           "intro": "Für immer entfernen, vorher herunterladen.",
-          "whatGoes": "„{{name}}“ ist dann für immer weg: seine Karte, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
+          "whatGoes": "„{{name}}“ ist dann für immer weg: Titel, Geschichte, Bilder und Teilen-Links. Niemand kann es mehr starten. Das lässt sich nicht rückgängig machen.",
           "keepFile": "Behalte die Datei, dann kannst du das Spiel später wieder importieren, hier oder auf einem anderen ChatGameLab-Server.",
           "confirm": "Für immer löschen",
           "keep": "Behalten"
@@ -1027,7 +1049,7 @@
         "embed": {
           "waitingForApproval": "Die Seite der Organisation wartet auf die Freigabe durch einen Admin. Bis dahin startet das Spiel dort nicht.",
           "toggle": "Auf einer Website einbetten",
-          "toggleHint": "Zeigt dieses Spiel auf der verifizierten Seite deiner Organisation, ohne etwas von ChatGameLab drumherum. Besucher spielen als Gäste; der gewählte Schlüssel bezahlt.",
+          "toggleHint": "Zeigt dieses Spiel auf der verifizierten Seite deiner Organisation, ohne etwas von {{siteName}} drumherum. Besucher spielen als Gäste; der gewählte Schlüssel bezahlt.",
           "page": "Verifizierte Seite",
           "noPages": "Registriere zuerst die Website deiner Organisation: die Seite, auf der eure Spiele laufen. Ein Admin gibt sie frei, dann kann das Spiel dort starten.",
           "registerPage": "Website registrieren unter Meine Organisation → Websites",
@@ -1043,6 +1065,9 @@
           "snippetCss": "dein CSS",
           "snippetPlayer": "DEINE-BESUCHER-ID",
           "snippetRequest": "DEINE-AUFRUF-ID",
+          "mode": "Wie das Spiel gespielt wird",
+          "modeChoose": "Spieler*in wählt",
+          "modeHint": "Dieses Spiel kann live oder abwechselnd gespielt werden. Wähle eins vor, um die Frage zu überspringen; kann der Schlüssel nur eins, wird das gespielt.",
           "copy": "Snippet kopieren",
           "offNote": "Ausgeschaltet zeigt das Snippet nichts. Wieder eingeschaltet funktioniert dasselbe Snippet.",
           "styleLink": "Mit eigenem CSS gestalten →",
@@ -1063,30 +1088,12 @@
       "openUserMenu": "Benutzermenü öffnen",
       "organization": "Organisation",
       "profile": "Profil",
-      "workshop": "Workshop"
+      "workshop": "Workshop",
+      "contactHint": "Schreib dem Team von {{siteName}}"
     },
     "help": "Hilfe",
     "home": {
       "codeCta": "Code eingeben",
-      "features": {
-        "create": {
-          "description": "Entwirf interaktive Text-Adventures mit KI",
-          "title": "Abenteuer erstellen"
-        },
-        "learn": {
-          "description": "Perfekt für Bildungsworkshops und Unterrichtsaktivitäten",
-          "title": "Lernen \u0026 Lehren"
-        },
-        "play": {
-          "description": "Schließ dich Freunden bei kollaborativen Geschichtensitzungen an",
-          "title": "Gemeinsam spielen"
-        },
-        "title": "Warum ChatGameLab?",
-        "understand": {
-          "description": "Erkunde, wie KI-Modelle Geschichten erstellen und lerne, wie sie funktionieren",
-          "title": "KI verstehen"
-        }
-      },
       "loginCta": "Anmelden und loslegen",
       "splashDescription": "Eine Lernplattform zum Erstellen und Spielen von KI-gestützten Text-Adventures. Perfekt für Lehrer, Schüler und kreative Geschichtenerzähler."
     },
@@ -1184,16 +1191,17 @@
       "verifiedPages": {
         "approved": "Freigegeben",
         "waiting": "Wartet auf die Freigabe durch einen Admin",
-        "intro": "Eine verifizierte Seite ist eine Seite auf der Website deiner Organisation, die eure eingebetteten Spiele zeigen darf. Bevor dort ein Spiel startet, fragt ChatGameLab den Callback der Seite, ob es starten soll, mit der Seiten-ID unten und den IDs von Besucher und Anfrage, die eure Seite mitgibt. Nur die Antwort {\"ok\": true} startet das Spiel.",
+        "intro": "Eine verifizierte Seite ist eine Seite auf der Website deiner Organisation, die eure eingebetteten Spiele zeigen darf. Bevor dort ein Spiel startet, fragt {{siteName}} den Callback der Seite, ob es starten soll, mit der Seiten-ID unten und den IDs von Besucher und Anfrage, die eure Seite mitgibt. Nur die Antwort {\"ok\": true} startet das Spiel.",
         "empty": "Noch keine verifizierten Seiten.",
         "addTitle": "Seite registrieren",
         "pageUrl": "Adresse der Seite",
         "pageUrlHint": "Die Seite, in die eure Spiele eingebettet sind. Nur ihre Website darf sie zeigen.",
         "callbackUrl": "Callback-Adresse",
-        "callbackUrlHint": "Hier fragt ChatGameLab vor jedem Start. Sie muss innerhalb weniger Sekunden antworten.",
+        "callbackUrlHint": "Hier fragt {{siteName}} vor jedem Start. Sie muss innerhalb weniger Sekunden antworten.",
         "add": "Seite registrieren",
         "editTitle": "Seite ändern",
         "editReapproval": "Diese Adresse liegt auf einer anderen Website und wartet erneut auf die Freigabe durch einen Admin; bis dahin starten dort keine Spiele. Ein anderer Port oder Pfad auf derselben Website bleibt freigegeben.",
+        "pageIdStays": "Die Seiten-ID bleibt, wenn du die Adressen änderst, der Code eurer Seite braucht also keine Änderung.",
         "edit": "Seite ändern",
         "save": "Seite speichern",
         "pageId": "Seiten-ID",
@@ -1433,8 +1441,11 @@
         "consented": "Eure Organisation hat am {{date}} der Version {{version}} zugestimmt.",
         "withdraw": "Zustimmung widerrufen",
         "withdrawTitle": "Zustimmung widerrufen?",
-        "withdrawConfirm": "Ohne Zustimmung ist eure Organisation ausgesetzt: Kein Mitglied kann ChatGameLab nutzen, bis eine Leitung wieder zustimmt. Ihre Daten bleiben erhalten.",
-        "withdrawFailed": "Das hat nicht geklappt. Bitte erneut versuchen."
+        "withdrawConfirm": "Ohne Zustimmung ist eure Organisation ausgesetzt: Kein Mitglied kann {{siteName}} nutzen, bis eine Leitung wieder zustimmt. Ihre Daten bleiben erhalten.",
+        "withdrawFailed": "Das hat nicht geklappt. Bitte erneut versuchen.",
+        "newVersion": "Es gibt eine neue Version {{version}} der Einverständniserklärung. Eure Organisation bleibt aktiv; bitte lies sie und stimme in ihrem Namen zu.",
+        "agree": "Lesen und zustimmen",
+        "goAgree": "Zur Organisation"
       }
     },
     "name": "Name",
@@ -1508,7 +1519,11 @@
         "startAnewUsesPlay": "Neu zu beginnen verbraucht eines der Spiele dieses Links.",
         "noPlaysLeft": "Dieser Link hat keine Spiele mehr übrig, darum kann das Spiel nicht neu beginnen.",
         "tryAgain": "Erneut versuchen",
-        "backToGames": "Zurück zu den Spielen"
+        "backToGames": "Zurück zu den Spielen",
+        "chooseMode": "Wie möchtest du spielen?",
+        "chooseModeHint": "Sprich live mit der Figur, oder abwechselnd, geschrieben oder gesprochen.",
+        "live": "Live sprechen",
+        "rounds": "Abwechselnd"
       },
       "unplayable": {
         "no_key": "Kein KI-Schlüssel verfügbar",
@@ -1539,17 +1554,16 @@
     "searchPlaceholder": "Mitglieder suchen...",
     "serverSettings": {
       "constraints": {
-        "description": "Definiere verbindliche KI-Regeln basierend auf der Altersgruppe der Spieler. Diese Jugendschutz-Regeln werden in jede KI-Antwort eingefügt. Sie gelten für alle angemeldeten Benutzer außerhalb des Workshop-Modus.",
+        "description": "Verbindliche KI-Regeln nach der Altersgruppe der Spieler. Sie gehen mit jedem KI-Aufruf angemeldeter Nutzer außerhalb des Workshop-Modus mit. Jede beginnt als Standard der Seite; du kannst sie ändern und jederzeit zum Standard zurückkehren.",
         "title": "Altersbasierte Jugendschutz-Regeln",
         "u13Hint": "Wird in jeden KI-Prompt für angemeldete Nutzer im Alter von 13-17 Jahren ohne elterliche Einwilligung eingefügt.",
         "u13Label": "Jugendschutz-Regel für Nutzer von 13-17 Jahren, ohne elterliche Einwilligung (U13)",
-        "u13Placeholder": "z.B. Halte alle Inhalte strikt altersgerecht für Jugendliche. Keine Gewalt, keine romantischen Inhalte, keine Horrorthemen.",
         "u13pHint": "Wird in jeden KI-Prompt für angemeldete Nutzer im Alter von 13-17 Jahren mit elterlicher Einwilligung eingefügt.",
         "u13pLabel": "Jugendschutz-Regel für Nutzer von 13-17 Jahren, mit elterlicher Einwilligung (U13p)",
-        "u13pPlaceholder": "z.B. Altersgerechte Inhalte für Jugendliche, deren Eltern zugestimmt haben. Einige reifere Themen erlaubt, keine expliziten Inhalte.",
         "u18Hint": "Wird in jeden KI-Prompt für angemeldete Nutzer ab 18 Jahren eingefügt.",
         "u18Label": "Jugendschutz-Regel für Nutzer ab 18 Jahren (U18)",
-        "u18Placeholder": "z.B. Halte die Inhalte angemessen. Vermeide explizite Gewalt oder sexuelle Inhalte."
+        "changed": "Geändert",
+        "reset": "Zurück zum Standard"
       },
       "defaultTier": {
         "description": "Die serverweite Standardstufe, die verwendet wird, wenn keine spezifische Stufe auf Workshop-, Institutions- oder Benutzerebene konfiguriert ist. Höhere Stufen kosten mehr, können aber eine höhere Qualität haben.",
@@ -1567,12 +1581,23 @@
         "untested": "Ungetestet",
         "working": "Funktioniert"
       },
+      "sessionRetention": {
+        "title": "Aufbewahrung von Sitzungen",
+        "description": "Sitzungen, die so lange nicht gespielt wurden, werden gelöscht. 0 behält alle Sitzungen.",
+        "label": "Stunden",
+        "hint": "Wirkt innerhalb einer Stunde."
+      },
       "freeUseTier": {
         "description": "Qualitätsstufe bei Verwendung des freien API-Schlüssels. Höhere Stufen kosten mehr, können aber eine höhere Qualität haben. Leer lassen für die Standardstufe.",
         "title": "Freie KI-Qualitätsstufe"
       },
       "notAuthorized": "Sie haben keine Berechtigung, auf die Servereinstellungen zuzugreifen. Administratorzugang erforderlich.",
       "title": "Servereinstellungen",
+      "mode": {
+        "label": "Betriebsart",
+        "production": "Produktion",
+        "development": "Entwicklung"
+      },
       "updates": {
         "title": "Updates",
         "running": "Laufende Version:",
@@ -1602,6 +1627,176 @@
         "nextCheckIn": "Die nächste Suche ist in {{seconds}} s möglich.",
         "checkRunningElsewhere": "Es läuft schon eine Suche; ihr Ergebnis erscheint hier.",
         "reloading": "{{version}} ist installiert. Die Seite lädt damit neu."
+      },
+      "branding": {
+        "title": "Erscheinungsbild",
+        "description": "Wie sich diese Seite zeigt: ihr Name im Browser-Tab und in Texten, wer sie betreibt und welche Links sie anzeigt. Lass einen Link leer, um ihn auszublenden.",
+        "hidden": "Ausgeblendet",
+        "reset": "Zurück zum Standard",
+        "groups": {
+          "identity": "Name und Betreiber",
+          "links": "Links",
+          "credit": "Hinweis in der Fußzeile"
+        },
+        "fields": {
+          "siteName": "Name der Seite",
+          "operatorName": "Betreiber",
+          "operatorUrl": "Website des Betreibers",
+          "supportEmail": "Support-E-Mail",
+          "websiteUrl": "Website",
+          "contactUrl": "Kontakt",
+          "privacyUrl": "Datenschutzerklärung",
+          "termsUrl": "Nutzungsbedingungen",
+          "educatorInfoUrl": "Infos für Fachkräfte",
+          "helpUrl": "Hilfe",
+          "gameTipsUrl": "Tipps zum Spielebauen",
+          "apiKeyFaqUrl": "Fragen zu KI-Schlüsseln",
+          "aiInsightsUrl": "Über die KI-Einblicke",
+          "reportGameUrl": "Spiel melden",
+          "creditName": "Programmiert von",
+          "creditUrl": "Deren Website",
+          "operatorLegalName": "Rechtlicher Name des Betreibers (für Rechtstexte)"
+        },
+        "changed": "Geändert",
+        "resetTo": "Zurück zum Standard: {{value}}",
+        "errors": {
+          "nameRequired": "Die Seite braucht einen Namen.",
+          "notEmail": "Das ist keine E-Mail-Adresse.",
+          "notUrl": "Das ist keine Web-Adresse. Sie beginnt mit https:// oder http://."
+        }
+      },
+      "tabs": {
+        "general": "Allgemein",
+        "branding": "Erscheinungsbild",
+        "ai": "KI und Schlüssel",
+        "youthProtection": "Jugendschutz",
+        "models": "KI-Modelle",
+        "mail": "E-Mail"
+      },
+      "models": {
+        "fixed": "Die Modelle dieser Plattform legt die Engine fest; sie lassen sich hier nicht ändern.",
+        "assignments": {
+          "title": "{{platform}}: Modelle je Stufe",
+          "description": "Welches Modell jede Qualitätsstufe für welche Aufgabe nutzt. Klicke ein Modell an, um ein anderes aus der Modelltabelle zuzuweisen. Neue Sitzungen nutzen die Änderung, laufende behalten ihre Modelle."
+        },
+        "table": {
+          "title": "{{platform}}: Modelltabelle",
+          "description": "Was jedes Modell aufnimmt und erzeugt, seine Preise in Dollar und sein Kontextfenster. Daraus werden die Kosten berechnet. Modelle, die keine Stufe nutzt, sind ausgegraut. Änderungen an den Modellen der Engine gelten bis zur nächsten App-Version.",
+          "add": "Modell hinzufügen",
+          "edit": "Eintrag bearbeiten",
+          "unused": "Nicht genutzt",
+          "added": "Hinzugefügt",
+          "stale": "Durch Update zurückgesetzt",
+          "windowValue": "Fenster {{tokens}} Tokens",
+          "read": "Preis vom {{date}}, Quelle: {{source}}",
+          "takes": "Nimmt",
+          "makes": "erzeugt"
+        },
+        "task": "Aufgabe",
+        "unpriced": "Dieses Modell hat keinen Eintrag in der Modelltabelle: Seine Kosten werden nicht berechnet, und eine Geschichte darauf wird nie gekürzt.",
+        "refused": "Die Engine hat diese Änderung abgelehnt",
+        "types": {
+          "tooling": "Werkzeug",
+          "story": "Geschichte",
+          "image": "Bilder",
+          "live": "Live-Stimme",
+          "speech": "Erzählstimme",
+          "hearing": "Spracheingabe"
+        },
+        "media": {
+          "text": "Text",
+          "image": "Bilder",
+          "audio": "Audio"
+        },
+        "price": {
+          "none": "Kein Preis",
+          "inputPerMTok": "Eingabe {{value}}/M",
+          "cachedInputPerMTok": "zwischengespeichert {{value}}/M",
+          "outputPerMTok": "Ausgabe {{value}}/M",
+          "audioInputPerMTok": "Audio ein {{value}}/M",
+          "cachedAudioInputPerMTok": "Audio zwischengespeichert {{value}}/M",
+          "audioOutputPerMTok": "Audio aus {{value}}/M",
+          "audioPerMinute": "{{value}}/Min.",
+          "perImage": "{{value}}/Bild"
+        },
+        "assign": {
+          "title": "Modell zuweisen",
+          "where": "{{task}} auf der Stufe {{tier}}",
+          "model": "Modell",
+          "modelHint": "Nur Modelle aus der Modelltabelle, die zu dieser Aufgabe passen. Standard: {{model}}",
+          "reset": "Zurück zum Standard",
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Anderes Modell zuweisen",
+          "quality": "Bildqualität",
+          "qualityHint": "Der wichtigste Hebel für Kosten und Dauer eines Bildes. Standard: {{quality}}"
+        },
+        "probe": {
+          "button": "Testen",
+          "none": "Modelle für diese Aufgabe lassen sich noch nicht testen.",
+          "answers": "Antwortet (Kosten {{cost}})",
+          "answersUnpriced": "Antwortet (Kosten unbekannt)",
+          "failed": "Antwortet nicht: {{message}}"
+        },
+        "entry": {
+          "model": "Modellname",
+          "modelHint": "Genau wie beim Anbieter, z. B. gpt-6.2-sol",
+          "takes": "Nimmt",
+          "makes": "Erzeugt",
+          "prices": "Preise",
+          "pricesHint": "In Dollar, wie auf der Preisseite des Anbieters. Lass ein Feld leer, wenn das Modell so nicht abgerechnet wird.",
+          "pricesListed": "Wird einmal täglich von {{source}} abgerufen, zuletzt am {{date}}. Dieser Preis lässt sich hier nicht ändern.",
+          "price": {
+            "inputPerMTok": "Eingabe je Million Tokens",
+            "cachedInputPerMTok": "Zwischengespeicherte Eingabe je Million Tokens",
+            "outputPerMTok": "Ausgabe je Million Tokens",
+            "audioInputPerMTok": "Audio-Eingabe je Million Tokens",
+            "cachedAudioInputPerMTok": "Zwischengespeicherte Audio-Eingabe je Million Tokens",
+            "audioOutputPerMTok": "Audio-Ausgabe je Million Tokens",
+            "audioPerMinute": "Audio je Minute",
+            "perImage": "Je Bild"
+          },
+          "window": "Kontextfenster (Tokens)",
+          "windowHint": "Wie viel ein Aufruf fassen darf. Geschichten- und Erzählmodelle brauchen es, sonst wird eine lange Geschichte nie gekürzt.",
+          "codeRead": "Werte der Engine: vom {{date}}, Quelle: {{source}}",
+          "reset": "Zurück zu den Werten der Engine",
+          "remove": "Modell entfernen"
+        },
+        "quality": {
+          "low": "niedrig",
+          "medium": "mittel",
+          "high": "hoch"
+        },
+        "resetAll": {
+          "button": "Alles auf Standard zurücksetzen",
+          "confirm": "Zurücksetzen",
+          "assignments": {
+            "title": "{{platform}}: zurück zu den Standardmodellen?",
+            "message": "Jede Stufe nutzt für jede Aufgabe wieder das Modell der Engine, Bilder in der Qualität der Engine. Neue Sitzungen nutzen die Standards, laufende behalten ihre Modelle."
+          },
+          "entries": {
+            "title": "{{platform}}: zurück zur Modelltabelle der Engine?",
+            "message": "Jedes Modell der Engine bekommt wieder die Werte der Engine, und hinzugefügte Modelle, die keine Stufe nutzt, werden entfernt. Hinzugefügte Modelle, die eine Stufe nutzt, behalten ihre Einträge."
+          }
+        }
+      },
+      "mail": {
+        "title": "Mailserver",
+        "description": "Der Server, über den {{siteName}} Mails verschickt, etwa die Bestätigung der Zustimmung einer Organisation. Ohne Server landen Mails nur im Log.",
+        "host": "Server",
+        "hostHint": "Nur der Hostname, ohne Port. Leer: Mails werden nur protokolliert.",
+        "port": "Port",
+        "portHint": "587 mit STARTTLS, 465 mit TLS.",
+        "user": "Benutzername",
+        "password": "Passwort",
+        "passwordSet": "Ein Passwort ist gesetzt. Leer lassen, um es zu behalten.",
+        "passwordNone": "Kein Passwort gesetzt.",
+        "from": "Absender",
+        "fromHint": "Leer: Der Benutzername ist der Absender.",
+        "fromPlaceholder": "Name \u003cnoreply@example.org\u003e",
+        "consentCopy": "Kopien der Zustimmungen an",
+        "consentCopyHint": "Erhält eine Kopie jeder Zustimmung einer Organisation. Leer: die Support-E-Mail.",
+        "save": "Speichern",
+        "clearPassword": "Passwort entfernen",
+        "saveFailed": "Speichern hat nicht geklappt. Bitte prüfe die Felder."
       }
     },
     "settings": "Einstellungen",
@@ -1634,11 +1829,11 @@
         "title": "Mehr zu diesem Workshop"
       },
       "about": {
-        "oneLiner": "Diese Textabenteuer sind mit dem ChatGameLab entstanden: selbst gebaut, ohne Programmieren, live erzählt von einer KI.",
+        "oneLiner": "Diese Textabenteuer sind mit {{siteName}} entstanden: selbst gebaut, ohne Programmieren, live erzählt von einer KI.",
         "details": "Die Macher*innen beschreiben Welt, Figuren und Regeln in eigenen Worten. Beim Spielen erzählt eine KI die Geschichte daraus live weiter: Sie reagiert auf jede Eingabe und erfindet dazu passende Bilder — zwei Runden laufen deshalb nie gleich ab. Wer selbst eines baut, merkt schnell, wie stark die eigenen Anweisungen das Ergebnis prägen und wo eine KI an ihre Grenzen stößt. Genau darum geht es: KI nicht erklärt bekommen, sondern ausprobieren.",
         "more": "Mehr erfahren",
         "less": "Weniger",
-        "link": "Mehr über das ChatGameLab"
+        "link": "Mehr über {{siteName}}"
       },
       "unavailable": {
         "title": "Diese Seite ist nicht verfügbar",
@@ -1655,7 +1850,7 @@
       "copyLogin": "Anmelden \u0026 kopieren",
       "playNoKey": "Für diesen Workshop ist kein API-Key hinterlegt, deshalb kann hier nicht gespielt werden.",
       "cta": {
-        "title": "Erstelle selbst ein ChatGameLab-Spiel",
+        "title": "Erstelle selbst ein Spiel mit {{siteName}}",
         "text": "Ein eigenes Textabenteuer zu bauen ist kostenlos und dauert nur wenige Minuten.",
         "button": "Kostenlos loslegen"
       }
@@ -1665,8 +1860,8 @@
     },
     "organisationSuspended": {
       "title": "Organisation ausgesetzt",
-      "byAdmin": "Der Betreiber hat den Zugang deiner Organisation zum ChatGameLab ausgesetzt. Deine Daten bleiben erhalten.",
-      "consentWanted": "Der Zugang deiner Organisation zum ChatGameLab ist ausgesetzt, bis eine ihrer Leitungen der aktuellen Einverständniserklärung zustimmt. Deine Daten bleiben erhalten.",
+      "byAdmin": "Der Betreiber hat den Zugang deiner Organisation zu {{siteName}} ausgesetzt. Deine Daten bleiben erhalten.",
+      "consentWanted": "Der Zugang deiner Organisation zu {{siteName}} ist ausgesetzt, bis eine ihrer Leitungen der aktuellen Einverständniserklärung zustimmt. Deine Daten bleiben erhalten.",
       "contact": "Bei Fragen wende dich an",
       "logout": "Abmelden"
     }
@@ -1675,17 +1870,16 @@
     "untitled": "Unbenannt",
     "version": {
       "mismatch": {
-        "message": "Frontend-Version {{frontendVersion}} stimmt nicht mit Backend-Version {{backendVersion}} überein. Dies kann zu unerwartetem Verhalten führen. Kontaktiere den Support, wenn Probleme weiterhin bestehen.",
+        "message": "Frontend-Version \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e stimmt nicht mit Backend-Version \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e überein. Dies kann zu unerwartetem Verhalten führen. Kontaktiere den Support, wenn Probleme weiterhin bestehen.",
         "title": "Versionenkonflikt erkannt"
       }
     },
     "untitledGame": "Unbenanntes Spiel",
     "hero": {
-      "journal": "Laborbuch · {{date}}",
       "greeting": "Hallo {{name}}. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "greetingNoName": "Hallo. Was \u003cmark\u003ebauen\u003c/mark\u003e wir heute?",
       "promptLabel": "Beschreibe eine Spielidee",
-      "promptPlaceholder": "Beschreibe eine Spielidee … die KI hilft dir, sie auszuarbeiten",
+      "promptPlaceholder": "Beschreibe deine Spielidee …",
       "create": "Erstellen"
     },
     "continue": {
@@ -1713,7 +1907,6 @@
     "fresh": {
       "title": "Neue Spiele",
       "viewAll": "Zur Galerie",
-      "by": "von {{name}}",
       "empty": "Noch keine neuen Spiele."
     },
     "popular": {
@@ -1724,10 +1917,8 @@
     },
     "links": {
       "educators": "Für Pädagog*innen",
-      "about": "Über ChatGameLab",
-      "jff": "JFF – Institut für Medienpädagogik"
-    },
-    "someone": "jemandem"
+      "about": "Über {{siteName}}"
+    }
   },
   "errors": {
     "aiError": "Der KI-Dienst hat einen Fehler festgestellt. Bitte versuche es erneut.",
@@ -1785,7 +1976,10 @@
     "versionNotAvailable": "Diese Version kann auf diesem Server nicht installiert werden.",
     "installRunning": "Es läuft bereits ein Upgrade.",
     "checkRunning": "Es läuft bereits eine Suche nach neuen Versionen.",
-    "checkTooSoon": "Die letzte Suche ist keine Minute her. Versuch es gleich noch einmal."
+    "checkTooSoon": "Die letzte Suche ist keine Minute her. Versuch es gleich noch einmal.",
+    "pageUrlInvalid": "Gib die vollständige Adresse der Seite ein, zum Beispiel https://example.org/play.",
+    "callbackUrlInvalid": "Gib die vollständige Callback-Adresse ein, zum Beispiel https://example.org/chatgamelab-callback.",
+    "callbackOffSite": "Der Callback muss auf der Website der Seite liegen: gleiches Schema und gleicher Host, zum Beispiel beide auf https://example.org."
   },
   "myWorkshop": {
     "empty": {
@@ -1866,7 +2060,8 @@
       "paused": "Der Workshop ist pausiert. Das Spiel geht weiter, sobald er fortgesetzt wird.",
       "failed": "Etwas ist schiefgelaufen, das Spiel kann nicht weitergehen.",
       "over": "Dieses Spiel ist zu Ende und kann nicht weitergehen.",
-      "hostRefused": "Die Website, in die dieses Spiel eingebettet ist, hat den Start nicht erlaubt."
+      "hostRefused": "Die Website, in die dieses Spiel eingebettet ist, hat den Start nicht erlaubt.",
+      "chooseMode": "Dieses Spiel kann live oder abwechselnd gespielt werden: Wähle eins."
     },
     "errors": {
       "serverUnreachable": "Der Spielserver ist nicht erreichbar.",
@@ -1883,7 +2078,10 @@
     },
     "launch": {
       "noGame": "Diese Seite braucht ein Spiel: Öffne sie über die Seite eines Spiels.",
-      "starting": "Das Spiel startet…"
+      "starting": "Das Spiel startet…",
+      "chooseMode": "Wie möchtest du spielen?",
+      "live": "Live sprechen",
+      "rounds": "Abwechselnd, geschrieben oder gesprochen"
     },
     "status": {
       "connecting": "Verbinden…",
@@ -1897,7 +2095,24 @@
     "talk": {
       "hold": "Zum Sprechen gedrückt halten",
       "recording": "Ich höre zu… zum Senden loslassen",
-      "hearing": "Deine Worte kommen an…"
+      "hearing": "Deine Worte kommen an…",
+      "pushToTalk": "Sprechtaste",
+      "pushToTalkOn": "Sprechtaste an: Die Figur hört dich nur, solange du den Knopf hältst. Klicke zum Ausschalten.",
+      "pushToTalkOff": "Sprechtaste aus: Die Figur hört dich die ganze Zeit. Klicke, damit sie dich nur hört, solange du einen Knopf hältst.",
+      "holdOrTap": "Zum Sprechen halten oder zum Starten und Beenden antippen",
+      "latched": "Ich höre zu… zum Beenden tippen",
+      "live": "Hört zu",
+      "pausing": "Pausiert …",
+      "paused": "Pause",
+      "resuming": "Geht weiter …",
+      "pauseAction": "Gespräch pausieren",
+      "pausingAction": "Gespräch wird pausiert",
+      "resumeAction": "Gespräch fortsetzen",
+      "resumingAction": "Gespräch wird fortgesetzt"
+    },
+    "picture": {
+      "enlarge": "Bild vergrößern",
+      "scene": "Szenenbild"
     },
     "pipeline": {
       "copyLayout": "Layout kopieren",
@@ -1933,7 +2148,40 @@
       "tabGuardrail": "Jugendschutz",
       "pickBlock": "Klick im Ablauf auf einen Baustein oder eine Verbindung, um zu sehen, was dort passiert ist.",
       "noProblems": "Bisher keine Probleme.",
-      "settingEmpty": "Das Spiel lässt das leer."
+      "settingEmpty": "Das Spiel lässt das leer.",
+      "newLines": "Neu",
+      "loading": "lädt …",
+      "wireNoDetail": "Zu dieser Verbindung gibt es keine Details.",
+      "wireEmpty": "Über diese Verbindung ist noch nichts gelaufen.",
+      "wireFailed": "Die Verbindung ließ sich nicht lesen: {{error}}",
+      "carries": "trägt",
+      "lastCarried": "zuletzt getragen",
+      "blockNoDetail": "Zu {{name}} gibt es keine Details.",
+      "blockFailed": "{{name}} ließ sich nicht lesen: {{error}}",
+      "type": "Typ",
+      "role": "Rolle",
+      "state": "Zustand",
+      "model": "Modell",
+      "context": "Kontext",
+      "spent": "verbraucht",
+      "lastOutputs": "letzte Ausgaben",
+      "lastInputs": "letzte Eingaben",
+      "newestFirst": "{{title}} – neueste zuerst",
+      "endOfUtterance": "(Ende der Äußerung)",
+      "transcript": "Gespräch",
+      "nothingSpent": "Noch nichts verbraucht.",
+      "costSoFar": "Kosten bisher",
+      "costNote": "Geschätzt nach Preisstand {{date}}. Die tatsächliche Rechnung des KI-Anbieters kann abweichen.",
+      "costNoteUndated": "Eine Schätzung. Die tatsächliche Rechnung des KI-Anbieters kann abweichen.",
+      "classText": "Text",
+      "classImage": "Bild",
+      "classTextAndAudio": "Text und Audio",
+      "classLive": "Live-Gespräch",
+      "classUnknown": "Unbekannt",
+      "fill": "{{share}} % · {{tokens}} von {{window}} Tokens",
+      "tokens": "{{n}} Tokens",
+      "audioTokens": "{{n}} Audio-Tokens",
+      "images": "{{n}} Bilder"
     },
     "director": {
       "now": "Regie jetzt",
@@ -2044,7 +2292,10 @@
       "conversation-policy": "Wie die Figur spricht",
       "director": "Regie",
       "greeting": "Erste Worte",
-      "voice-brief": "Stimme beschreiben"
+      "voice-brief": "Stimme beschreiben",
+      "character": "Die Figur (System Message)",
+      "hold-the-line": "Standhaft bleiben",
+      "hear-player": "Sprache verstehen"
     },
     "blocks": {
       "image-style": "Stil anpassen",
@@ -2070,7 +2321,9 @@
       "live-b": "Zweite Figur",
       "director": "Regie",
       "cast": "Stimmen besetzen",
-      "cast-brief": "Figuren"
+      "cast-brief": "Figuren",
+      "character": "Figur",
+      "hearing": "Sprache verstehen"
     },
     "settings": {
       "scenario": "Szenario",
@@ -2130,12 +2383,12 @@
   },
   "mail": {
     "consent": {
-      "subjectRegistered": "ChatGameLab: Organisation „{{organisation}}“ freigeschaltet – Einverständniserklärung",
-      "subjectRenewed": "ChatGameLab: Einverständniserklärung für „{{organisation}}“ bestätigt (Version {{version}})",
+      "subjectRegistered": "{{siteName}}: Organisation „{{organisation}}“ freigeschaltet – Einverständniserklärung",
+      "subjectRenewed": "{{siteName}}: Einverständniserklärung für „{{organisation}}“ bestätigt (Version {{version}})",
       "copySubject": "Kopie: {{subject}}",
       "greeting": "Hallo {{name}},",
-      "registered": "die Organisation „{{organisation}}“ ist im ChatGameLab freigeschaltet. Du bist Organisationsleitung und kannst jetzt Workshops anlegen.",
-      "renewed": "danke! Für die Organisation „{{organisation}}“ im ChatGameLab liegt jetzt die Zustimmung zur aktuellen Einverständniserklärung vor.",
+      "registered": "die Organisation „{{organisation}}“ ist bei {{siteName}} freigeschaltet. Du bist Organisationsleitung und kannst jetzt Workshops anlegen.",
+      "renewed": "danke! Für die Organisation „{{organisation}}“ bei {{siteName}} liegt jetzt die Zustimmung zur aktuellen Einverständniserklärung vor.",
       "agreed": "Du hast im Namen deiner Einrichtung der folgenden Einverständniserklärung zugestimmt.",
       "bindingInGerman": "Die Erklärung ist auf Deutsch verbindlich und folgt deshalb auf Deutsch.",
       "organisation": "Einrichtung",
@@ -2147,7 +2400,7 @@
       "version": "Version",
       "versionValue": "{{version}} (Stand {{date}})",
       "checksum": "Prüfsumme",
-      "signature": "Dein ChatGameLab-Team\nJFF – Jugend Film Fernsehen e.V."
+      "signature": "Dein Team von {{siteName}}\n{{operatorName}}"
     }
   }
 }

@@ -71,7 +71,6 @@ func preseed(ctx context.Context) {
 	preseedDevPlatformKeys(ctx, DevAdmin1UserID)
 	preseedDevGames(ctx)
 	preseedDevCovers(ctx)
-	preseedDevSiteRules(ctx)
 	log.Debug("database preseed completed")
 }
 
@@ -249,6 +248,7 @@ func preseedDevGame(ctx context.Context, owner uuid.UUID, path string, public bo
 		name: strings.TrimSpace(file.Name), description: file.Description, genre: file.Genre, theme: file.Theme, public: public,
 		scenario: file.SystemMessageScenario, gameStart: file.SystemMessageGameStart, imageStyle: file.ImageStyle,
 		voiceStyle:   file.VoiceStyle,
+		voices:       file.Voices,
 		css:          functional.NormalizeJson(file.CSS, &obj.CSS{}),
 		statusFields: functional.NormalizeJson(file.StatusFields, &[]obj.StatusField{}),
 	}
@@ -262,33 +262,12 @@ func preseedDevGame(ctx context.Context, owner uuid.UUID, path string, public bo
 	return store.InTx(ctx, func(q *db.Queries) error {
 		if err := q.V2CreateGame(ctx, db.V2CreateGameParams{
 			ID: id, CreatedBy: owner, Name: g.name, Description: g.description, Genre: g.genre, Theme: sqlString(g.theme),
-			Public: g.public, Scenario: g.scenario, GameStart: g.gameStart, ImageStyle: g.imageStyle, VoiceStyle: g.voiceStyle, Css: g.css, StatusFields: g.statusFields,
+			Public: g.public, Scenario: g.scenario, GameStart: g.gameStart, ImageStyle: g.imageStyle, VoiceStyle: g.voiceStyle, Voices: voicesJSON(g.voices), Css: g.css, StatusFields: g.statusFields,
 		}); err != nil {
 			return err
 		}
 		return q.V2SeedGameHistory(ctx, db.V2SeedGameHistoryParams{ID: id, CreatedAt: history.createdAt, ModifiedAt: history.modifiedAt, PlayCount: history.playCount})
 	})
-}
-
-// preseedDevSiteRules fills the site's rules still empty; set ones stay.
-func preseedDevSiteRules(ctx context.Context) {
-	q := store.Queries()
-	s, err := q.V2GetSystemSettings(ctx)
-	if err != nil {
-		log.Warn("failed to read the site's settings for the preseed", "error", err)
-		return
-	}
-	fill := func(level string, current sql.NullString, value string, update func(context.Context, sql.NullString) error) {
-		if current.Valid && current.String != "" {
-			return
-		}
-		if err := update(ctx, sql.NullString{String: value, Valid: true}); err != nil {
-			log.Warn("failed to preseed a site rule", "level", level, "error", err)
-		}
-	}
-	fill("u13", s.PromptConstraintU13, DevSiteConstraintU13, q.V2UpdatePromptConstraintU13)
-	fill("u13p", s.PromptConstraintU13p, devSiteConstraintAdult, q.V2UpdatePromptConstraintU13p)
-	fill("u18", s.PromptConstraintU18, devSiteConstraintAdult, q.V2UpdatePromptConstraintU18)
 }
 
 // devGamesDir holds the demo game files, relative to the checkout root.
@@ -372,14 +351,6 @@ func checkoutPath(rel string) (string, error) {
 		dir = parent
 	}
 }
-
-// The site restrictions development starts with, the examples of
-// JUGENDSCHUTZ.md; on a live server an admin sets them. The demo games'
-// covers are drawn under DevSiteConstraintU13 (cmd/seedcovers).
-const (
-	DevSiteConstraintU13   = "Erlaube spürbare Konflikte und stärkere Spannung; greife bei realistischer, detaillierter oder eskalierender Gewalt ein und verhindere Verherrlichung und Überforderung."
-	devSiteConstraintAdult = "Erlaube realistische, auch deutlich intensivere Inhalte; unterbinde exzessive oder verherrlichte Gewalt sowie extreme, entwürdigende oder diskriminierende Darstellungen konsequent."
-)
 
 // The platforms a developer may keep a key for, in the order they are
 // seeded: the first one seeded becomes the dev admin's default key.
@@ -477,12 +448,12 @@ func preseedDevPlatformKeys(ctx context.Context, user uuid.UUID) {
 		keys[platform], madeDefault = id, true
 	}
 	settings, err := q.V2GetSystemSettings(ctx)
-	if err != nil || settings.FreeUseApiKeyID.Valid {
+	if err != nil || settings.FreeUseApiKeyShareID.Valid {
 		return
 	}
 	for _, platform := range devKeyPlatforms {
 		if id, ok := keys[platform]; ok {
-			if err := q.V2UpdateSystemSettingsFreeUseApiKey(ctx, uuid.NullUUID{UUID: id, Valid: true}); err != nil {
+			if err := setSiteFreeUse(ctx, &id, user); err != nil {
 				log.Warn("failed to set the site's free-use key", "error", err)
 			}
 			return

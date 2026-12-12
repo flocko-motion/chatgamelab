@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "511c1a97217e633a",
   "auth": {
     "ageGroup": {
       "description": "这有助于我们为你的账户应用正确的保护和内容指南。",
       "label": "年龄与保护分组",
       "u13": "13–17 岁，未获得家长同意",
-      "u13Description": "你可以使用 ChatGameLab。你的账户将启用更严格的保护设置。",
+      "u13Description": "你可以使用 {{siteName}}。你的账户将适用更严格的保护设置。",
       "u13p": "13–17 岁，已获得家长同意",
-      "u13pDescription": "只要你的父母同意，你就可以使用 ChatGameLab。",
+      "u13pDescription": "如果你的父母同意，你就可以使用 {{siteName}}。",
       "u18": "18 岁及以上",
-      "u18Description": "你可以使用 ChatGameLab。",
+      "u18Description": "你可以使用 {{siteName}}。",
       "under13": "13 岁以下",
-      "under13Blocker": "你还不能创建自己的账户。如果你未满 13 岁，只能通过青少年组织使用 ChatGameLab。",
-      "under13Description": "你还不能创建自己的账户。如果你未满 13 岁，只能通过青少年组织使用 ChatGameLab。"
+      "under13Blocker": "你还不能创建自己的账户。如果你未满 13 岁，只能通过青少年机构使用 {{siteName}}。",
+      "under13Description": "你还不能创建自己的账户。如果你未满 13 岁，只能通过青少年机构使用 {{siteName}}。"
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "请稍候，我们正在将你重定向到登录页面。",
         "title": "正在重定向到 Auth0..."
       },
-      "role": {
-        "admin": "以管理员身份登录",
-        "guest": "以访客身份登录",
-        "student": "以学生身份登录",
-        "teacher": "以教师身份登录"
-      },
       "unavailable": {
         "message": "此实例未提供登录功能。工作坊中的访客可以改为输入自己的代码。",
         "title": "登录不可用"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "你在 ChatGameLab 中显示的名称（最多 24 个字符）。",
+      "accountNameDescription": "你在 {{siteName}} 中的显示方式（最多 24 个字符）。",
       "accountNameLabel": "显示名称",
       "cityLabel": "城市",
       "confirmAdult": "我已年满 18 岁。",
@@ -60,9 +53,10 @@
         "emailDescription": "我们会将包含声明文本的确认邮件发送到此地址。",
         "introExisting": "你的组织“{{name}}”现在有一份已在线确认的声明。它取代了你之前签署的用户协议。请阅读声明，并代表你的机构同意。",
         "introNewVersion": "声明已更新（版本 {{version}}）。请阅读新版本，并代表你的组织“{{name}}”同意。",
-        "introWithdrawn": "你的组织“{{name}}”对该声明的同意已被撤回，因此组织目前已暂停。请阅读声明，并代表你的机构同意，以便再次使用 ChatGameLab。",
+        "introWithdrawn": "你们的组织“{{name}}”对该同意声明的同意已被撤回，因此组织目前已被暂停。请阅读该声明，并代表你们的机构同意，以便再次使用 {{siteName}}。",
+        "later": "稍后",
         "logout": "退出登录",
-        "oneHeadIsEnough": "只需一名组织负责人同意即可。在此之前，你的组织将处于暂停状态：其成员无法使用 ChatGameLab。",
+        "oneHeadIsEnough": "只要一位组织负责人同意即可。在此之前，你们的组织将处于暂停状态：其成员无法使用 {{siteName}}。",
         "submit": "同意",
         "title": "确认声明"
       },
@@ -123,23 +117,8 @@
         "tooLong": "最多 {{max}} 个字符。请缩短内容或选择一条建议。"
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "退出工作坊",
-        "message": "确定要离开这个工作坊吗？你需要新的邀请链接才能重新加入。",
-        "title": "退出工作坊？"
-      },
-      "leaveWorkshop": "退出工作坊",
-      "organization": "组织",
-      "role": "工作坊参与者",
-      "workshop": "工作坊"
-    },
     "profile": {
-      "ageGroup": "年龄组",
-      "ageGroupDescription": "决定适用于你游戏的内容指南。你可随时更改。",
       "ageGroupSection": "年龄与保护分组",
-      "ageGroupU13": "13-17 岁",
-      "ageGroupU18": "18 岁及以上",
       "gamesCreated": "已创建的游戏",
       "gamesPlayed": "已游玩游戏",
       "guestCode": {
@@ -154,19 +133,12 @@
       "noRole": "未分配角色",
       "organization": "组织",
       "organizationSection": "组织与角色",
-      "participantCode": {
-        "error": "无法加载您的访问码。",
-        "hint": "请拍下此代码或记下来，并妥善保管。您可以随时在任何设备上使用它重新登录您的账户：在主页“输入代码”下方输入这些单词，或扫描二维码。",
-        "longTokenHint": "请拍下二维码或保存链接，并妥善保管。您可以随时使用它重新登录您的账户。您的工作坊负责人可以通过重置访问权限，为您提供一个由四个单词组成的短代码。",
-        "title": "您的访问码"
-      },
       "role": "角色",
       "roles": {
         "admin": "管理员",
         "guest": "访客",
         "head": "组织负责人",
         "individual": "个人用户",
-        "participant": "参与者",
         "staff": "工作坊负责人"
       },
       "statisticsSection": "统计",
@@ -175,12 +147,6 @@
       "workshopSection": "工作坊与组织"
     },
     "register": {
-      "ageGroupLabel": "年龄组",
-      "ageGroupRequired": "请选择你的年龄组",
-      "ageGroupU13": "13-17 岁",
-      "ageGroupU18": "18 岁或以上",
-      "ageGroupUnder13": "13 岁以下",
-      "ageGroupUnder13Error": "你必须年满 13 岁才能使用 ChatGameLab。",
       "cancelButton": "取消",
       "emailDescription": "可选。我们会使用此邮箱发送重要通知。",
       "emailLabel": "电子邮箱地址",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "已经有账号？",
       "backButton": "返回",
-      "chooseType": "你希望如何使用 ChatGameLab？",
+      "chooseType": "你想如何使用 {{siteName}}？",
       "continueButton": "继续注册",
       "description": "我们使用 Auth0 作为认证提供商来管理用户账号。你将被重定向至 Auth0 创建账号，然后返回此处完成个人资料。",
-      "educatorDescription": "在工作坊、课堂或你的机构中使用 ChatGameLab",
-      "educatorModal": {
-        "closeButton": "关闭",
-        "copied": "已复制！",
-        "copyEmail": "复制邮箱",
-        "eduInfo": "了解更多将 ChatGameLab 用于教育目的的信息：",
-        "intro": "若要在你的组织（学校、大学、机构）中使用 ChatGameLab，请按以下步骤操作：",
-        "registerButton": "创建个人账号",
-        "step1": "创建个人账号",
-        "step1Description": "先创建你的个人账号。这将是你登录平台所用的账号。",
-        "step2": "2. 给我们发送电子邮件",
-        "step2Description": "发送邮件至",
-        "step2Item1": "你注册的邮箱地址",
-        "step2Item2": "你的组织名称（学校、机构等）",
-        "step2WithInfo": "内容包括：",
-        "step3": "3. 我们将为你的组织完成设置",
-        "step3Description": "我们会创建你的组织并将你设为负责人。之后你即可邀请同事并设置工作坊。",
-        "title": "教育者与专业访问"
-      },
-      "educatorTitle": "教育者 / 专业人士",
+      "educatorDescription": "在工作坊、课堂或你的组织中使用 {{siteName}}",
       "individualDescription": "创建并游玩由 AI 驱动的文字冒险",
       "individualTitle": "个人账号",
       "loginLink": "登录",
       "organizationExistingAccount": "组织需要使用新的登录信息进行注册。已经有账户了吗？",
-      "organizationIntro": "适用于希望在工作坊中使用 ChatGameLab 的青少年中心、学校和其他机构。",
+      "organizationIntro": "面向希望在工作坊中使用 {{siteName}} 的青少年中心、学校和其他机构。",
       "organizationStep1": "通过 Auth0 创建登录信息（电子邮箱和密码）。",
       "organizationStep2": "填写您和贵机构的信息，制定青少年保护规则，并同意该声明。",
       "organizationStep3": "提交表单后，组织将立即激活，你可以创建工作坊。",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "账户",
-      "ageGroupDescription": "决定适用于你游戏的内容指南。",
-      "ageGroupLabel": "年龄组",
-      "ageGroupU13": "13-17 岁",
-      "ageGroupU18": "18 岁或以上",
-      "emailChangeNote": "如需修改邮箱地址，请联系站点管理员。",
       "emailDescription": "可选。组织可通过此邮箱邀请你；其他账户不得使用该邮箱。",
       "emailLabel": "邮箱",
       "emailPlaceholder": "you@example.org",
@@ -288,9 +230,7 @@
           "title": "删除邀请"
         },
         "role": "角色",
-        "searchPlaceholder": "按邮箱、角色、状态或组织搜索...",
         "sort": {
-          "label": "排序方式",
           "modifiedAt-asc": "修改时间（最早）",
           "modifiedAt-desc": "修改时间（最新）",
           "organization-asc": "组织（A-Z）",
@@ -347,7 +287,6 @@
         "postalCode": "邮政编码",
         "removeMember": "移除成员",
         "removeMemberConfirm": "确定要将 {{name}} 移出该组织吗？",
-        "searchPlaceholder": "搜索组织...",
         "sendInvite": "发送邀请",
         "status": "状态和同意情况",
         "statusActive": "活跃",
@@ -364,16 +303,6 @@
         "title": "管理组织"
       },
       "registrations": {
-        "bell": {
-          "empty": "过去两周没有组织注册。",
-          "intro_one": "该组织在过去两周内注册，且已经激活。",
-          "intro_other": "这 {{count}} 个组织在过去两周内注册，且已经激活。",
-          "label": "新组织",
-          "later": "稍后",
-          "open": "前往概览",
-          "suspendHint": "目前不会验证电子邮箱地址。请快速查看新组织，如果发现问题，可在概览中暂停它们。",
-          "title": "新组织"
-        },
         "date": "注册时间",
         "description": "过去两周内自行注册的组织。它们无需确认电子邮箱地址即可立即激活；请查看这些组织，如果发现问题，可暂停相应组织。",
         "empty": "过去两周没有组织自行注册。",
@@ -396,8 +325,6 @@
           "all": "所有用户",
           "noGuests": "不含访客"
         },
-        "hideGuests": "隐藏访客（{{count}}）",
-        "hideGuestsShort": "访客（{{count}}）",
         "joined": "加入时间",
         "loadError": "加载用户失败",
         "makeAdmin": "设为管理员",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "移除管理员角色",
         "removeAdminWarning": "该用户将失去所有管理权限。",
         "role": "角色",
-        "searchPlaceholder": "按姓名、邮箱、角色或组织搜索...",
-        "showing": "显示 {{count}} / {{total}} 位用户",
         "signUpInProgress": "注册进行中",
         "signingUp": "正在注册",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "邮箱（Z-A）",
           "joined-asc": "加入时间（最早）",
           "joined-desc": "加入时间（最新）",
-          "label": "排序方式",
           "name-asc": "姓名（A-Z）",
           "name-desc": "姓名（Z-A）",
           "organization-asc": "组织（A-Z）",
@@ -458,7 +382,6 @@
       "high": "高质量",
       "label": "AI 质量等级",
       "low": "经济",
-      "max": "最高（高级＋音频）",
       "medium": "均衡",
       "newSessionsOnly": "此等级仅适用于新会话，已有会话会保留其开始时的等级。",
       "serverDefault": "服务器默认"
@@ -470,7 +393,6 @@
         "message": "这会在你的游戏中创建“{{name}}”的副本。",
         "title": "复制游戏"
       },
-      "copyGame": "复制游戏",
       "empty": {
         "conditions": {
           "favorites": "你的收藏",
@@ -581,8 +503,6 @@
         "toggle": "共享与赞助",
         "unknownGame": "未知游戏",
         "unknownOrg": "未知组织",
-        "unknownUser": "未知用户",
-        "unknownWorkshop": "未知工作坊",
         "unlimited": "无限次使用"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "例如：apfel otter turm",
       "submit": "继续",
       "title": "输入代码",
-      "unknown": "暂时无法进入。请先逐字检查拼写。连字符或空格不会影响结果。如果代码无误，它可能已经失效：代码可以被替换，工作坊结束后访问权限也会终止。请向工作坊负责人索要新代码。",
+      "unknown": "暂时无法进入。请先逐字检查拼写。连字符或空格不会影响结果。如果代码无误，它可能已经失效：代码可以被替换，工作坊负责人也可能已经结束了工作坊（这在工作坊之后随时可能发生）。请向工作坊负责人索要新代码。",
       "wrongLength": "代码由三个或四个单词组成。"
     },
     "error": "错误",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - 教育研究与创新研究所",
       "programmedBy": "程序开发"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "很快就可以在这里重新游玩了。",
-        "title": "游戏播放器正在重建"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "删除",
-        "edit": "编辑",
-        "export": "导出",
-        "play": "游玩",
-        "view": "查看"
-      },
       "badges": {
         "myGame": "我的游戏",
         "public": "公开",
@@ -686,7 +591,6 @@
         "namePlaceholder": "例如：太空冒险",
         "publicDescription": "公开游戏在此平台上对所有用户可见且可游玩。",
         "publicLabel": "将此游戏设为公开",
-        "publicOwnerOnly": "只有游戏创建者可以将游戏设为公开。",
         "submit": "创建游戏",
         "title": "创建新游戏"
       },
@@ -716,6 +620,7 @@
         "statusFields": "游戏数值",
         "statusFieldsHint": "需要追踪哪些数值？例如生命值、积分或弹药。游戏会在游玩时记住并更新这些数值。",
         "theme": "主题",
+        "themeAuto": "自动（匹配游戏）",
         "themeDefault": "默认外观",
         "themeHint": "游戏进行时所采用的外观。",
         "voiceStyle": "声音风格",
@@ -764,7 +669,7 @@
           "keep": "保留",
           "keepFile": "保留文件，以后你可以在这里或其他 ChatGameLab 服务器上再次导入游戏。",
           "label": "删除游戏",
-          "whatGoes": "“{{name}}”将永久消失：包括它的卡片、故事、图片和分享链接。玩家将无法再启动它。此操作无法撤销。"
+          "whatGoes": "“{{name}}”将永久消失：包括它的标题、故事、图片和分享链接。玩家将无法再启动它。此操作无法撤销。"
         },
         "done": "完成",
         "doneButton": "完成",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "复制代码片段",
           "incomplete": "选择付费方式以获取代码片段。",
+          "mode": "游戏进行方式",
+          "modeChoose": "由玩家选择",
+          "modeHint": "这个游戏可以实时进行，也可以轮流进行。预先选择一种方式即可跳过提问；如果密钥只支持其中一种方式，就会使用该方式。",
           "noKeys": "你没有可用于付款的可用 AI 密钥。请添加一个，或向你的组织索取。",
           "noOrganisation": "组织的游戏才能嵌入：包括在其工作坊中创作的游戏，或由组织负责人和员工创作的游戏。此游戏不属于任何组织。",
           "noPages": "请先注册贵组织的网站：游戏将在该页面上运行。管理员批准后，游戏才能在那里启动。",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "你的服务器会填入访客 ID 和本次页面访问的 ID；你页面的回调会收到这两个 ID。",
           "styleLink": "使用你自己的 CSS 设置样式 →",
           "toggle": "嵌入网站",
-          "toggleHint": "在你组织的已验证页面上显示此游戏，周围不显示任何 ChatGameLab 内容。访客将以客人身份游玩；费用由你选择的密钥支付。",
+          "toggleHint": "在你们组织的已验证页面上显示此游戏，不显示 {{siteName}} 的其他内容。访客将以游客身份进行游戏；费用由你选择的密钥支付。",
           "waitingForApproval": "该组织的页面正在等待管理员批准。在此之前，游戏不会在那里启动。"
         },
         "fillIn": "填写各个部分，直到它们全部变为绿色。",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "玩家在图库中看到的内容：标题和简短描述。",
-            "label": "卡片"
+            "label": "标题和简介"
           },
           "look": {
             "intro": "游戏图片和页面的外观。",
@@ -834,6 +742,14 @@
             "label": "声音"
           },
           "story": {
+            "duo": {
+              "intro": "两个角色是谁，以及他们的对话从哪里开始。",
+              "label": "角色们"
+            },
+            "encounter": {
+              "intro": "角色是谁，以及如何迎接玩家。",
+              "label": "角色"
+            },
             "intro": "游戏中会发生什么，以及它如何开始。",
             "label": "故事"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "故事朗读出来时听起来如何。"
           },
           "builtInVoice": "内置声音",
+          "choices": {
+            "any": "任意",
+            "custom": "自定义",
+            "female": "女性",
+            "male": "男性"
+          },
+          "choicesHint": "男性、女性或任意：选择一个适合故事的内置声音。",
+          "customHint": "自定义：根据描述生成专属声音。",
           "duo": {
             "voiceStyle": "人物的声音",
             "voiceStyleHint": "每个人物都使用独特的声音。"
@@ -895,10 +819,16 @@
             "greeting": "你好！请进来，坐下，告诉我是什么风把你吹来的。",
             "narration": "故事开始于一个宁静的早晨，一条狭窄的小路通向未知之处。"
           },
+          "slots": {
+            "a": "第一个角色",
+            "b": "第二个角色",
+            "character": "角色",
+            "narrator": "旁白"
+          },
           "status": {
             "builtIn": "还没有描述：在你描述声音之前，游戏会使用内置声音。",
-            "ownVoice": "根据此描述、使用你的 AI 密钥创建的专属声音。",
-            "steered": "内置声音会按照描述朗读故事。"
+            "cast": "游戏开始时，会从你选择的类型中挑选最适合故事的内置声音。描述会决定它说话的方式。",
+            "ownVoice": "根据此描述、使用你的 AI 密钥创建的专属声音。"
           },
           "stop": "停止播放示例"
         },
@@ -939,10 +869,6 @@
         "titleView": "游戏",
         "untitled": "无标题游戏"
       },
-      "empty": {
-        "description": "创建你的第一个游戏，开启由 AI 驱动的互动冒险。",
-        "title": "尚无游戏"
-      },
       "errors": {
         "loadFailed": "加载游戏失败，请重试。",
         "nameRequired": "游戏名称是必填项",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "创建时间",
         "creator": "创建者",
-        "me": "我",
         "modified": "修改时间",
         "name": "名称",
         "playCount": "游玩次数",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "冒险",
-        "npc-duo": "讨论",
-        "npc-live": "人物"
+        "discussion": "辩论",
+        "npc": "角色"
       },
       "importExport": {
         "coverFailed": "游戏已导入，但无法检查其封面。你可以在编辑器中绘制一张新的封面。",
@@ -982,7 +907,6 @@
         "importButton": "导入游戏"
       },
       "newGame": "新游戏",
-      "playNow": "立即游玩",
       "privacyHint": "游戏名称和描述可能会公开显示。请不要使用真实姓名。",
       "privacyHintShort": "可能会公开显示——请勿使用真实姓名。",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "启用",
         "privateShareLink": "私人分享链接",
         "privateShareLinkDescription": "私人分享链接可以分享给他人。持有该链接的任何人都能在无账号的情况下匿名游玩。必须选择一个 API 密钥来承担费用。",
-        "publicGameWorkshopHint": "这是一个公共游戏，并不属于你的工作坊。在工作坊模式下，公共游戏不提供分享选项。",
         "publicSponsoring": "公共赞助",
         "publicSponsoringDescription": "平台上的所有用户都可以免费游玩此游戏——你指定的 API 密钥将承担费用。",
         "sectionTitle": "分享选项",
-        "sectionTitleShareOnly": "分享选项",
-        "workshopShareRequiresPublic": "此游戏必须先设为公开，才能在工作坊中分享。"
+        "sectionTitleShareOnly": "分享选项"
       },
       "sort": {
         "createdAt-asc": "创建时间（最早）",
@@ -1145,7 +1067,6 @@
           "zombie": "僵尸"
         }
       },
-      "title": "我创建的游戏",
       "viewModal": {
         "readOnlyNotice": "该游戏由其他用户创建，你只能查看详情。如需编辑，请使用“复制”创建一份可编辑版本。",
         "title": "游戏详情"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API 密钥",
       "closeNavigation": "关闭导航菜单",
       "contact": "联系",
+      "contactHint": "联系 {{siteName}} 团队",
       "goToDashboard": "前往仪表盘",
       "leaveWorkshopMode": "退出工作坊模式",
       "leaveWorkshopModeTooltip": "退出工作坊模式并返回普通视图",
@@ -1172,25 +1094,6 @@
     "help": "帮助",
     "home": {
       "codeCta": "输入代码",
-      "features": {
-        "create": {
-          "description": "设计由 AI 驱动的互动文本冒险",
-          "title": "创造冒险"
-        },
-        "learn": {
-          "description": "完美适用于教育工作坊与课堂活动",
-          "title": "学习与教学"
-        },
-        "play": {
-          "description": "与好友一起进行协作式故事创作",
-          "title": "一起玩"
-        },
-        "title": "为什么选择 ChatGameLab？",
-        "understand": {
-          "description": "探索 AI 如何创作故事并了解其工作原理",
-          "title": "理解 AI"
-        }
-      },
       "loginCta": "登录并探索",
       "splashDescription": "一个用于创建和游玩 AI 文本冒险的教育平台，适合教师、学生与创意故事作者。"
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "正在登录……"
       },
-      "participant": {
-        "loggingIn": "正在为你登录..."
-      },
       "success": {
         "message": "你已成功加入工作坊，正在跳转...",
         "title": "欢迎！"
-      },
-      "switchWorkshop": {
-        "message": "你在当前工作坊的游戏与进度会被保留，但在重新加入之前无法访问。",
-        "stayButton": "留在当前工作坊",
-        "switchButton": "切换工作坊",
-        "title": "切换工作坊？",
-        "warning": "你目前在工作坊“{{currentWorkshop}}”，加入“{{newWorkshop}}”将使你离开现有工作坊。"
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "登出",
     "me": "我",
     "myGames": {
-      "continue": "游玩",
       "copyConfirm": {
         "confirm": "复制游戏",
         "message": "这会在你的游戏中创建“{{name}}”的副本。",
         "title": "复制游戏"
       },
-      "copyGame": "复制游戏",
       "empty": {
         "description": "创建你的第一个游戏，开始由 AI 驱动的互动冒险。",
         "title": "尚无游戏"
       },
-      "favorite": "加入收藏",
       "filters": {
         "all": "全部",
         "favorites": "收藏"
       },
-      "play": "游玩",
-      "restart": "重新开始",
       "restartConfirm": {
         "confirm": "重新开始",
         "message": "确定要重新开始“{{game}}”吗？你当前的进度将会丢失。",
         "title": "重新开始游戏"
       },
-      "title": "我的游戏",
-      "unfavorite": "移出收藏"
+      "title": "我的游戏"
     },
     "myOrganization": {
       "actions": "操作",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "所有平台",
         "allowPublicSponsoring": "允许公开赞助",
         "allowPublicSponsoringDesc": "该密钥可用于为所有用户赞助游戏。",
-        "filterByPlatform": "按平台筛选",
         "freeUseKey": {
           "description": "设置一个免费使用密钥，让组织内所有成员无需自有 API 密钥即可游玩。",
           "remove": "移除",
@@ -1330,13 +1216,10 @@
         "platform": "平台",
         "publicSponsoring": "公开赞助",
         "removeShare": "从组织中移除",
-        "searchPlaceholder": "按名称或拥有者搜索...",
         "selectKey": "选择 API 密钥",
         "selectKeyPlaceholder": "选择要共享的密钥...",
         "share": "分享",
-        "shareKey": "分享密钥",
         "shareKeyTitle": "向组织添加 API 密钥",
-        "showDetails": "显示详情",
         "title": "组织 API 密钥"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "个人密钥"
       },
       "declaration": {
+        "agree": "阅读并同意",
         "consented": "你的组织于 {{date}} 同意了版本 {{version}}。",
+        "goAgree": "前往你们的组织",
+        "newVersion": "同意声明有了新版本 {{version}}。你们的组织保持有效；请阅读并代表组织同意。",
         "title": "同意声明",
         "withdraw": "撤回同意",
-        "withdrawConfirm": "撤回同意后，你的组织将处于暂停状态：在负责人再次同意之前，任何成员都无法使用 ChatGameLab。组织数据会保留。",
+        "withdrawConfirm": "没有同意，你们的组织将处于暂停状态：在一位负责人再次同意之前，任何成员都无法使用 {{siteName}}。组织数据会被保留。",
         "withdrawFailed": "操作未成功。请重试。",
         "withdrawTitle": "撤回同意？"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "邀请教师",
       "inviteTeacherDescription": "邀请教师加入你的组织。",
       "inviteTeacherTitle": "邀请教师",
-      "inviteUser": "邀请用户",
-      "inviteUserDescription": "邀请用户在无特定角色的情况下加入你的组织。",
-      "inviteUserTitle": "邀请用户",
       "lastHeadError": "你是该组织最后一位负责人。如需离开，请联系站点管理员。",
       "leaveConfirm": "确定要离开“{{name}}”吗？",
       "leaveError": "离开组织失败，请重试。",
@@ -1433,7 +1316,6 @@
       "removeTitle": "移除成员",
       "removeWarning": "该用户将失去对组织的访问权限。",
       "role": "角色",
-      "searchPlaceholder": "搜索成员...",
       "showing": "共 {{count}} 名成员",
       "sort": {
         "label": "排序方式",
@@ -1449,15 +1331,16 @@
         "approved": "已批准",
         "callbackShown": "回调：{{url}}",
         "callbackUrl": "回调地址",
-        "callbackUrlHint": "ChatGameLab 每次启动前会在这里发起询问。它必须在几秒内回复。",
+        "callbackUrlHint": "{{siteName}} 每次启动前会在此处发出请求。它必须在几秒内作出回应。",
         "copied": "已复制",
         "copy": "复制页面 ID",
         "edit": "更改页面",
         "editReapproval": "此地址位于另一个网站上，需要再次等待管理员批准；在此之前，游戏不会在那里启动。同一网站上的其他端口或路径仍会保持批准状态。",
         "editTitle": "更改页面",
         "empty": "还没有经过验证的页面。",
-        "intro": "已验证页面是你组织网站上的一个页面，它可以显示你嵌入的游戏。游戏准备在那里启动前，ChatGameLab 会向该页面的回调询问是否启动，并发送下面的页面 ID，以及由你的页面传递的访客 ID 和请求 ID。只有返回 {\"ok\": true} 才会启动游戏。",
+        "intro": "已验证页面是你们组织网站上的一个页面，该页面可以显示你们嵌入的游戏。在游戏从该页面启动前，{{siteName}} 会向该页面的回调地址询问是否启动，并附带下方的页面 ID，以及由你们页面传递的访客 ID 和请求 ID。只有返回 {\"ok\": true} 才会启动游戏。",
         "pageId": "页面 ID",
+        "pageIdStays": "更改地址后页面 ID 保持不变，因此你的页面代码无需修改。",
         "pageUrl": "页面地址",
         "pageUrlHint": "嵌入游戏的页面。只有该网站可以显示这些游戏。",
         "remove": "移除页面",
@@ -1471,20 +1354,12 @@
         "active": "启用",
         "activeDescription": "启用的工作坊允许参与者加入并创建游戏。",
         "activeLabel": "启用",
-        "addIndividual": "添加组织成员",
         "addIndividualError": "无法将成员添加到工作坊。",
-        "addIndividualHint": "添加用户后会自动将其置于工作坊模式。他们将看到工作坊视图，而不是常规仪表盘。仅在确有需要时执行此操作。",
-        "addIndividualStaffNote": "负责人和教师应自行通过工作坊列表加入，这里不会列出他们。",
-        "addIndividualSuccess": "已添加成员",
-        "addIndividualSuccessMessage": "{{name}} 已被添加到该工作坊。",
-        "addIndividualTitle": "将个人添加到工作坊",
         "addToWorkshop": "添加到工作坊",
         "aiQualityTierHint": "AI 响应的质量等级。等级越高成本越高，但质量可能更好。留空则使用服务器默认。",
         "allowGameSharing": "允许游戏分享",
         "allowGameSharingHint": "启用后，参与者可以使用工作坊的 API 密钥为他们的游戏创建分享链接",
-        "anonymousParticipant": "匿名参与者",
         "create": "创建工作坊",
-        "createFirst": "创建你的第一个工作坊",
         "createInviteLink": "生成邀请链接",
         "createTitle": "创建工作坊",
         "deactivate": "停用",
@@ -1507,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "邀请已创建。该用户会在待处理邀请中看到它。",
         "inviteByEmailTitle": "邀请用户加入工作坊",
         "inviteCreatedAt": "创建时间",
-        "inviteDescription": "生成邀请链接，供参与者加入该工作坊。",
         "inviteExpiresAt": "过期时间",
         "inviteLink": "邀请链接",
-        "inviteLinkDescription": "将此链接分享给参与者，让他们加入工作坊。",
         "inviteLinkTitle": "参与者邀请链接——{{name}}",
         "inviteUsage": "使用次数",
         "isPaused": "暂停工作坊",
@@ -1526,14 +1399,11 @@
         "noDefaultModel": "使用平台默认",
         "noGuestToken": "该成员没有重新登录链接。只有访客拥有此链接。",
         "noIndividuals": "此组织中没有个人用户。",
-        "noParticipantToken": "此参与者没有邀请链接。只有匿名参与者（访客）拥有可重复使用的邀请链接。",
         "noParticipants": "暂无参与者",
         "noResults": "没有符合搜索或筛选条件的工作坊。",
         "notAuthorized": "你无权管理工作坊，只有负责人和教师可以访问此页面。",
         "participantGames": "{{count}} 个游戏",
         "participantJoined": "加入于 {{date}}",
-        "participantLinkTitle": "重新登录链接",
-        "participantLinkTitleNamed": "{{name}} 的重新登录链接",
         "participantName": "参与者姓名",
         "participants": "参与者",
         "promptConstraintsFallbackOrg": "使用组织的青少年保护规则作为默认规则：{{constraint}}",
@@ -1557,7 +1427,6 @@
         "selectApiKey": "选择一把 API 密钥",
         "settings": "设置",
         "shareGuestLink": "显示重新登录链接",
-        "shareParticipantLink": "显示重新登录链接",
         "showOtherParticipantsGames": "向参与者展示他人的游戏",
         "showOtherParticipantsGamesHint": "负责人和职员始终可以查看所有参与者的游戏以便审核",
         "showPublicGames": "向参与者展示公开游戏",
@@ -1591,7 +1460,6 @@
       "decline": "拒绝",
       "declineConfirm": "确定要拒绝这条邀请吗？",
       "declineTitle": "拒绝邀请",
-      "empty": "暂无新通知。",
       "inviteDescription": "你被邀请以 {{role}} 身份加入。",
       "inviteToJoin": "组织邀请",
       "nothingNew": "没有新内容",
@@ -1610,8 +1478,8 @@
       "workshopInviteDescription": "你已被邀请加入此工作坊。"
     },
     "organisationSuspended": {
-      "byAdmin": "运营方已暂停你的组织访问 ChatGameLab 的权限。你的数据会保留。",
-      "consentWanted": "你的组织访问 ChatGameLab 的权限已暂停，直到其中一名负责人同意当前的同意声明。你的数据会保留。",
+      "byAdmin": "运营方已暂停你们组织访问 {{siteName}} 的权限。你的数据会被保留。",
+      "consentWanted": "你们组织访问 {{siteName}} 的权限已被暂停，直到组织的一位负责人同意当前的同意声明。你的数据会被保留。",
       "contact": "如有疑问，请联系",
       "logout": "退出登录",
       "title": "组织已暂停"
@@ -1643,12 +1511,16 @@
         "backToGames": "返回游戏列表",
         "cannotOpen": "此游戏无法继续",
         "cannotStart": "此游戏无法开始",
+        "chooseMode": "你想如何进行游戏？",
+        "chooseModeHint": "与角色实时交谈，或通过输入文字或说话轮流进行。",
         "continue": "继续游戏",
         "inProgress": "你有一个正在进行的游戏",
         "inProgressHint": "从你离开的地方继续，或从头开始。",
+        "live": "实时交谈",
         "noPlaysLeft": "此链接没有剩余次数，因此无法重新开始游戏。",
         "offline": "无法连接到游戏服务器。",
         "opening": "正在打开游戏…",
+        "rounds": "轮流进行",
         "startAnew": "重新开始",
         "startAnewUsesPlay": "重新开始会消耗此链接的一次游戏次数。",
         "starting": "正在开始游戏…",
@@ -1683,16 +1555,16 @@
       "about": {
         "details": "游戏创作者用自己的话描述世界、角色和规则。游玩时，AI 会根据这些内容继续实时讲述故事：它会回应你输入的任何内容，并创作相匹配的图片——因此没有两轮游戏会完全相同。亲自制作一个游戏，很快就能看出你自己的指令会多么强烈地影响结果，以及 AI 的能力边界在哪里。这正是重点：不是听别人解释 AI，而是亲自尝试。",
         "less": "收起",
-        "link": "进一步了解 ChatGameLab",
+        "link": "详细了解 {{siteName}}",
         "more": "了解更多",
-        "oneLiner": "这些文字冒险游戏由 ChatGameLab 制作：无需编程，亲手打造，由 AI 实时讲述。"
+        "oneLiner": "这些文字冒险游戏由 {{siteName}} 制作：由创作者亲手构建、无需编程，并由 AI 进行实时讲述。"
       },
       "copy": "复制",
       "copyLogin": "登录后复制",
       "cta": {
         "button": "免费开始",
         "text": "制作自己的文字冒险游戏完全免费，只需几分钟。",
-        "title": "制作你自己的 ChatGameLab 游戏"
+        "title": "使用 {{siteName}} 创建你自己的游戏"
       },
       "download": "下载",
       "gamesTitle": "此工作坊中的游戏",
@@ -1719,18 +1591,54 @@
     "search": "搜索",
     "searchPlaceholder": "搜索成员...",
     "serverSettings": {
+      "branding": {
+        "changed": "已更改",
+        "description": "此网站展示自己的方式：浏览器标签页和文本中的名称、运营方，以及显示的链接。将链接留空即可隐藏该链接。",
+        "errors": {
+          "nameRequired": "网站需要一个名称。",
+          "notEmail": "这不是电子邮件地址。",
+          "notUrl": "这不是网址。网址应以 https:// 或 http:// 开头。"
+        },
+        "fields": {
+          "aiInsightsUrl": "关于 AI 洞察",
+          "apiKeyFaqUrl": "关于 AI 密钥的问题",
+          "contactUrl": "联系方式",
+          "creditName": "编程者",
+          "creditUrl": "其网站",
+          "educatorInfoUrl": "教育工作者信息",
+          "gameTipsUrl": "游戏制作技巧",
+          "helpUrl": "帮助",
+          "operatorLegalName": "运营方的法定名称（用于法律文本）",
+          "operatorName": "运营方",
+          "operatorUrl": "运营方网站",
+          "privacyUrl": "隐私政策",
+          "reportGameUrl": "举报游戏",
+          "siteName": "网站名称",
+          "supportEmail": "支持邮箱",
+          "termsUrl": "使用条款",
+          "websiteUrl": "网站"
+        },
+        "groups": {
+          "credit": "页脚署名",
+          "identity": "名称和运营方",
+          "links": "链接"
+        },
+        "hidden": "已隐藏",
+        "reset": "恢复默认值",
+        "resetTo": "恢复默认值：{{value}}",
+        "title": "品牌设置"
+      },
       "constraints": {
-        "description": "根据玩家的年龄组定义强制性的 AI 规则。这些青少年保护规则会随每次 AI 调用一同发送。它们适用于工作坊模式之外的所有已登录用户。",
+        "changed": "已更改",
+        "description": "根据玩家年龄组设定的强制性 AI 规则。登录用户在创作工坊模式之外进行的每次 AI 调用都会应用这些规则。每项规则初始均为网站默认值；你可以更改它们，也可以随时恢复默认值。",
+        "reset": "恢复默认值",
         "title": "按年龄组设置的青少年保护规则",
         "u13Hint": "会注入到所有登录且未有家长同意记录的 13–17 岁用户的 AI 提示中。",
         "u13Label": "适用于 13–17 岁用户且无家长同意的青少年保护规则（U13）",
-        "u13Placeholder": "例如：确保所有内容严格适合青少年。不允许暴力、浪漫内容或恐怖主题。",
         "u13pHint": "会注入到所有登录且已有家长同意记录的 13–17 岁用户的 AI 提示中。",
         "u13pLabel": "适用于 13–17 岁用户且有家长同意的青少年保护规则（U13p）",
-        "u13pPlaceholder": "例如：适合父母已同意的青少年内容。允许部分成熟主题，但不含露骨内容。",
         "u18Hint": "注入到所有 18 岁及以上登录用户的每个 AI 提示中。",
-        "u18Label": "适用于 18 岁及以上用户的青少年保护规则（U18）",
-        "u18Placeholder": "例如：保持内容适当。避免明显的暴力或色情内容。"
+        "u18Label": "适用于 18 岁及以上用户的青少年保护规则（U18）"
       },
       "defaultTier": {
         "description": "当工作坊、机构或用户未设置 AI 质量等级时，服务器使用的全局默认等级。等级越高成本越高，但质量可能更好。",
@@ -1752,7 +1660,151 @@
         "description": "当使用免费 API 密钥时采用的质量等级。等级越高成本越高，但质量可能更好。留空则使用默认等级。",
         "title": "免费使用 AI 质量等级"
       },
+      "mail": {
+        "clearPassword": "移除密码",
+        "consentCopy": "同意副本发送至",
+        "consentCopyHint": "接收每个组织同意的副本。留空：使用支持邮箱。",
+        "description": "{{siteName}} 发送邮件所用的服务器，例如组织同意的确认邮件。没有服务器时，邮件只会写入日志。",
+        "from": "发件人",
+        "fromHint": "留空：以登录名作为发件人。",
+        "fromPlaceholder": "名称 \u003cnoreply@example.org\u003e",
+        "host": "服务器",
+        "hostHint": "仅填主机名，不含端口。留空：邮件只记录到日志。",
+        "password": "密码",
+        "passwordNone": "未设置密码。",
+        "passwordSet": "已设置密码。留空则保留。",
+        "port": "端口",
+        "portHint": "STARTTLS 用 587，TLS 用 465。",
+        "save": "保存",
+        "saveFailed": "保存失败。请检查各字段。",
+        "title": "邮件服务器",
+        "user": "登录名"
+      },
+      "mode": {
+        "development": "开发",
+        "label": "模式",
+        "production": "生产"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}，{{tier}}：{{model}}。分配其他模型",
+          "model": "模型",
+          "modelHint": "仅显示模型表中适合此任务的模型。默认值：{{model}}",
+          "quality": "图片质量",
+          "qualityHint": "影响图片成本和耗时的主要因素。默认值：{{quality}}",
+          "reset": "恢复默认值",
+          "title": "分配模型",
+          "where": "{{tier}}档位上的{{task}}"
+        },
+        "assignments": {
+          "description": "每个质量档位为每项任务使用的模型。点击模型可从模型表中分配其他模型。新会话会使用更改后的设置；正在运行的会话会继续使用原有模型。",
+          "title": "{{platform}}：各档位的模型"
+        },
+        "entry": {
+          "codeRead": "引擎自身的数据：来自{{date}}，来源：{{source}}",
+          "makes": "输出",
+          "model": "模型名称",
+          "modelHint": "严格按照提供商的命名填写，例如 gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "每百万 Token 的音频输入",
+            "audioOutputPerMTok": "每百万 Token 的音频输出",
+            "audioPerMinute": "每分钟音频",
+            "cachedAudioInputPerMTok": "每百万 Token 的缓存音频输入",
+            "cachedInputPerMTok": "每百万 Token 的缓存输入",
+            "inputPerMTok": "每百万 Token 的输入",
+            "outputPerMTok": "每百万 Token 的输出",
+            "perImage": "每张图片"
+          },
+          "prices": "价格",
+          "pricesHint": "以美元填写，按照提供商价格页面所列的价格。如果模型不以某种方式计费，请将相应字段留空。",
+          "pricesListed": "每天从 {{source}} 获取一次，上次获取于 {{date}}。此价格无法在此处设置。",
+          "remove": "移除模型",
+          "reset": "恢复引擎数据",
+          "takes": "输入",
+          "window": "上下文窗口（Token）",
+          "windowHint": "一次调用可以容纳的内容量。故事和叙事模型需要此设置，否则长篇故事永远不会被缩短。"
+        },
+        "fixed": "此平台的模型由引擎设定，无法在此更改。",
+        "media": {
+          "audio": "音频",
+          "image": "图片",
+          "text": "文本"
+        },
+        "price": {
+          "audioInputPerMTok": "音频输入 {{value}}/M",
+          "audioOutputPerMTok": "音频输出 {{value}}/M",
+          "audioPerMinute": "{{value}}/分钟",
+          "cachedAudioInputPerMTok": "缓存音频 {{value}}/M",
+          "cachedInputPerMTok": "缓存输入 {{value}}/M",
+          "inputPerMTok": "输入 {{value}}/M",
+          "none": "无价格",
+          "outputPerMTok": "输出 {{value}}/M",
+          "perImage": "{{value}}/张图片"
+        },
+        "probe": {
+          "answers": "可响应（费用 {{cost}}）",
+          "answersUnpriced": "可响应（费用未知）",
+          "button": "测试",
+          "failed": "无法响应：{{message}}",
+          "none": "暂时无法测试此任务的模型。"
+        },
+        "quality": {
+          "high": "高",
+          "low": "低",
+          "medium": "中"
+        },
+        "refused": "引擎拒绝了此次更改",
+        "resetAll": {
+          "assignments": {
+            "message": "每个档位的每项任务都会重新使用引擎自身的模型，图片也会恢复为引擎自身的质量。新会话会使用默认设置；正在运行的会话会继续使用原有模型。",
+            "title": "{{platform}}：恢复默认模型？"
+          },
+          "button": "全部恢复默认值",
+          "confirm": "重置",
+          "entries": {
+            "message": "引擎中的每个模型都会恢复为引擎自身的数据；你添加但没有任何档位使用的模型将被移除。被某个档位使用的已添加模型会保留其条目。",
+            "title": "{{platform}}：恢复引擎的模型表？"
+          }
+        },
+        "table": {
+          "add": "添加模型",
+          "added": "已添加",
+          "description": "每个模型的输入和输出、美元价格以及上下文窗口。费用根据这些数据计算。没有任何档位使用的模型会显示为灰色。对引擎自身模型的更改将持续到下一个应用版本。",
+          "edit": "编辑条目",
+          "makes": "输出",
+          "read": "{{date}}的价格，来源：{{source}}",
+          "stale": "已通过更新重置",
+          "takes": "输入",
+          "title": "{{platform}}：模型表",
+          "unused": "未使用",
+          "windowValue": "窗口 {{tokens}} Token"
+        },
+        "task": "任务",
+        "types": {
+          "hearing": "语音输入",
+          "image": "图片",
+          "live": "实时语音",
+          "speech": "旁白",
+          "story": "故事",
+          "tooling": "工具"
+        },
+        "unpriced": "此模型在模型表中没有条目：其费用不会被计算，使用它生成的故事也永远不会被缩短。"
+      },
       "notAuthorized": "你无权访问服务器设置，需要管理员权限。",
+      "sessionRetention": {
+        "description": "超过此时长未进行的会话将被删除。0 表示保留所有会话。",
+        "hint": "将在一小时内生效。",
+        "label": "小时",
+        "title": "会话保留期限"
+      },
+      "tabs": {
+        "ai": "AI 和密钥",
+        "branding": "品牌设置",
+        "general": "常规",
+        "mail": "邮件",
+        "models": "AI 模型",
+        "youthProtection": "青少年保护"
+      },
       "title": "服务器设置",
       "updates": {
         "checkNow": "检查更新",
@@ -1815,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "使用 ChatGameLab 进行媒介教育工作",
-          "title": "关于 ChatGameLab"
-        },
-        "jff": {
-          "description": "项目协调方与牵头组织。",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "了解这个平台背后的教育项目。",
-          "title": "ChatGameLab 项目"
-        },
-        "title": "关于 ChatGameLab"
-      },
-      "lastPlayed": {
-        "empty": "还没有游戏记录。开始游玩吧！",
-        "title": "最近游玩",
-        "viewAll": "所有游戏"
-      },
-      "myGames": {
-        "empty": "还没有游戏，创建你的第一个吧！",
-        "title": "我的游戏",
-        "viewAll": "查看全部创作"
-      },
-      "myWorkshops": {
-        "empty": "暂无启用的工作坊。请在组织中创建一个！",
-        "title": "我的工作坊",
-        "viewAll": "查看所有工作坊"
-      },
-      "newGames": {
-        "empty": "暂无可用游戏。",
-        "title": "新游戏",
-        "viewAll": "查看所有游戏"
-      },
-      "popularGames": {
-        "empty": "暂无可用游戏。",
-        "plays": "{{count}} 次游玩",
-        "title": "热门游戏",
-        "viewAll": "查看所有游戏"
-      }
-    },
     "continue": {
       "go": "继续",
       "hint": "从上次离开的地方继续",
       "messages_one": "{{count}} 条消息",
       "messages_other": "{{count}} 条消息",
-      "title": "继续游戏"
+      "title": "继续玩"
     },
     "fresh": {
-      "by": "作者：{{name}}",
       "empty": "还没有新游戏。",
       "title": "新游戏",
       "viewAll": "查看画廊"
     },
     "hero": {
       "create": "创建",
-      "greeting": "嗨，{{name}}。今天我们要\u0003cmark\u0003构建\u0003c/mark\u0003什么？",
-      "greetingNoName": "嗨。今天我们要\u0003cmark\u0003构建\u0003c/mark\u0003什么？",
-      "journal": "实验室日志 · {{date}}",
+      "greeting": "嗨，{{name}}。今天我们要\u003cmark\u003e构建\u003c/mark\u003e什么？",
+      "greetingNoName": "嗨。今天我们要\u003cmark\u003e构建\u003c/mark\u003e什么？",
       "promptLabel": "描述一个游戏创意",
-      "promptPlaceholder": "描述一个游戏创意……AI 会帮助你完善它"
+      "promptPlaceholder": "描述你的游戏创意…"
     },
     "lab": {
       "gamesCreated": "你创作的游戏",
@@ -1886,9 +1893,8 @@
       "title": "你的实验室历程"
     },
     "links": {
-      "about": "关于 ChatGameLab",
-      "educators": "面向教育工作者",
-      "jff": "JFF – 媒体教育研究所"
+      "about": "关于 {{siteName}}",
+      "educators": "面向教育工作者"
     },
     "ownGames": {
       "empty": "还没有游戏。在上方描述一个创意，创建你的第一个游戏吧！",
@@ -1901,15 +1907,6 @@
       "plays_other": "游玩 {{count}} 次",
       "title": "最受欢迎"
     },
-    "quickActions": {
-      "createNewGame": "创建新游戏",
-      "createWorkshop": "创建工作坊",
-      "importGame": "导入游戏",
-      "inviteMembers": "邀请成员",
-      "startNewGame": "开始新游戏",
-      "title": "快捷操作"
-    },
-    "someone": "某人",
     "untitled": "未命名",
     "untitledGame": "未命名游戏",
     "version": {
@@ -1927,6 +1924,8 @@
     "aiError": "AI 服务出现错误，请重试。",
     "backendUserFetch": "从服务器加载用户数据失败，请重试。",
     "billingNotActive": "你的 OpenAI 账户未激活。请在 https://platform.openai.com/settings/organization/billing 查看账单信息。",
+    "callbackOffSite": "回调必须位于页面所在的网站：相同的协议和主机，例如两者都是 https://example.org。",
+    "callbackUrlInvalid": "请输入完整的回调地址，例如 https://example.org/chatgamelab-callback。",
     "checkRunning": "检查新版本的操作已在进行中。",
     "checkTooSoon": "距离上次检查还不到一分钟，请稍后再试。",
     "conflict": "该操作与现有数据冲突，请重试。",
@@ -1948,6 +1947,7 @@
     "notFound": "未找到请求的资源。",
     "orgVerificationRequired": "你的 OpenAI 组织需要验证才能使用图像生成功能。请前往 https://platform.openai.com/settings/organization/general 验证。",
     "organisationSuspended": "你的组织已暂停。你的数据会保留。",
+    "pageUrlInvalid": "请输入页面的完整地址，例如 https://example.org/play。",
     "previousResponseNotFound": "AI 丢失了对话上下文。会话长时间未活动时可能发生此情况，请重新开始会话。",
     "publicDescriptionTooLong": "描述最多只能包含 2000 个字符。",
     "publicSlugInvalid": "请使用 a–z、0–9 和单个连字符，长度为 3 至 60 个字符。",
@@ -1994,11 +1994,11 @@
       "greeting": "你好，{{name}}：",
       "operator": "运营方",
       "organisation": "组织",
-      "registered": "组织“{{organisation}}”现已在 ChatGameLab 中激活。你是组织负责人，现在可以创建工作坊。",
-      "renewed": "谢谢！组织“{{organisation}}”现在已同意当前的同意声明。",
-      "signature": "你的 ChatGameLab 团队\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab：组织“{{organisation}}”已激活 – 同意声明",
-      "subjectRenewed": "ChatGameLab：已确认“{{organisation}}”的同意声明（版本 {{version}}）",
+      "registered": "组织“{{organisation}}”现已在 {{siteName}} 上启用。你是该组织的负责人，现在可以创建工作坊了。",
+      "renewed": "谢谢！{{siteName}} 现已获得组织“{{organisation}}”对当前同意声明的同意。",
+      "signature": "{{siteName}} 团队\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}：组织“{{organisation}}”已启用——同意声明",
+      "subjectRenewed": "{{siteName}}：已确认“{{organisation}}”的同意声明（版本 {{version}}）",
       "version": "版本",
       "versionValue": "{{version}}（截至 {{date}}）"
     }
@@ -2011,10 +2011,8 @@
     "filters": {
       "all": "全部游戏",
       "mine": "我的游戏",
-      "public": "公开游戏",
-      "workshop": "工作坊游戏"
+      "public": "公开游戏"
     },
-    "gameType": "游戏",
     "infoModal": {
       "body": "你已进入工作坊模式。在该模式下，你的所有操作——创建的游戏、游玩会话以及分享链接——都将关联到此工作坊。\n\n你可随时离开。离开不会结束工作坊，或删除你创建的任何内容。",
       "dontShowAgain": "不再显示",
@@ -2039,8 +2037,7 @@
     },
     "showInviteLink": "显示邀请链接",
     "showPublicPageLink": "显示公开页面链接",
-    "title": "我的工作坊",
-    "you": "你"
+    "title": "我的工作坊"
   },
   "navigation": {
     "adminPanel": "管理面板",
@@ -2072,12 +2069,14 @@
       "adapted-style": "风格",
       "cast": "分配声音",
       "cast-brief": "人物",
+      "character": "角色",
       "condense-scenario": "缩短场景",
       "condensed-scenario": "场景",
       "director": "导演",
       "expand": "叙述",
       "gallery-image": "图库图片",
       "greeting": "生成文本",
+      "hearing": "理解语音",
       "image": "绘制图片",
       "image-prompt": "描述图片",
       "image-style": "调整风格",
@@ -2087,8 +2086,6 @@
       "observer": "导演",
       "opening-brief": "开场方式",
       "outline": "规划场景",
-      "portrait": "绘制肖像",
-      "portrait-prompt": "描述肖像",
       "props-store": "游戏状态",
       "rephrase": "重述行动",
       "rephrase-audio": "理解语音",
@@ -2190,29 +2187,69 @@
       "sourceUnknown": "未知"
     },
     "insights": {
+      "audioTokens": "{{n}} 音频 Token",
+      "blockFailed": "无法读取 {{name}}：{{error}}",
+      "blockNoDetail": "{{name}} 没有详细信息。",
+      "carries": "传递内容",
+      "classImage": "图片",
+      "classLive": "实时对话",
+      "classText": "文本",
+      "classTextAndAudio": "文本和音频",
+      "classUnknown": "未知",
       "close": "关闭",
       "collapse": "收起",
+      "context": "上下文",
+      "costNote": "按 {{date}} 的价格估算。AI 服务提供商的实际账单可能有所不同。",
+      "costNoteUndated": "此为估算。AI 服务提供商的实际账单可能有所不同。",
+      "costSoFar": "目前费用",
       "empty": "尚未运行任何内容。",
+      "endOfUtterance": "（话语结束）",
       "expand": "展开",
       "feed": "历史记录",
+      "fill": "{{share}}% · {{tokens}} / {{window}} Token",
       "hide": "隐藏洞察",
+      "images": "{{n}} 张图片",
       "label": "洞察",
+      "lastCarried": "最近传递",
+      "lastInputs": "最近输入",
+      "lastOutputs": "最近输出",
+      "loading": "加载中…",
+      "model": "模型",
+      "newLines": "新消息",
+      "newestFirst": "{{title}} — 最新的在前",
       "noProblems": "目前没有问题。",
+      "nothingSpent": "尚未消耗任何内容。",
       "pickBlock": "点击流程中的模块或连线，查看它执行了什么操作。",
+      "role": "角色",
       "settingEmpty": "游戏未设置此项内容。",
       "show": "显示洞察",
+      "spent": "已消耗",
+      "state": "状态",
       "tabGuardrail": "安全规则",
       "tabProblems": "问题",
       "tabSelected": "已选中",
-      "tabUsage": "用量"
+      "tabUsage": "用量",
+      "tokens": "{{n}} Token",
+      "transcript": "对话",
+      "type": "类型",
+      "wireEmpty": "尚无内容经过此连线。",
+      "wireFailed": "无法读取此连线：{{error}}",
+      "wireNoDetail": "此连线没有详细信息。"
     },
     "launch": {
+      "chooseMode": "你想如何进行游戏？",
+      "live": "实时交谈",
       "noGame": "此页面需要一个游戏才能游玩：请从游戏页面打开它。",
+      "rounds": "轮流进行，可输入文字或说话",
       "starting": "正在开始游戏……"
     },
     "over": {
       "contentPolicy": "此游戏已被 AI 服务提供商停止：对话走向了其安全规则不允许的方向。你仍然可以阅读所有已说过的内容，并随时开始新游戏。",
       "unknown": "此游戏已结束。你仍然可以阅读所有已说过的内容，并随时开始新游戏。"
+    },
+    "picture": {
+      "enlarge": "放大图片",
+      "scene": "场景图片"
     },
     "pipeline": {
       "compact": "压缩主题串",
@@ -2234,6 +2271,7 @@
       "injectionSent": "已发送到对话中"
     },
     "problems": {
+      "chooseMode": "这个游戏可以实时进行，也可以轮流进行：请选择一种方式。",
       "denied": "你无权游玩此游戏。",
       "failed": "出了点问题，游戏无法继续。",
       "genre": "可用的 AI 密钥无法运行此类型的游戏。",
@@ -2249,12 +2287,15 @@
       "unreachable": "AI 服务商目前没有响应，因此游戏无法继续。请几分钟后再试。"
     },
     "promptNames": {
+      "character": "角色（系统消息）",
       "condense-scenario": "缩短场景",
       "conversation-policy": "人物说话方式",
       "director": "导演",
       "expand": "讲述一个回合",
       "game-master": "游戏主持人（系统消息）",
       "greeting": "第一句话",
+      "hear-player": "理解语音",
+      "hold-the-line": "坚持到底",
       "image-style": "调整风格",
       "opening": "开场",
       "opening-expand": "讲述开场",
@@ -2300,56 +2341,66 @@
     "talk": {
       "hearing": "正在听你说的话…",
       "hold": "按住说话",
-      "recording": "正在聆听…松开即可发送"
+      "holdOrTap": "按住说话，或轻点开始和停止",
+      "latched": "正在聆听…轻点即可停止",
+      "live": "正在聆听",
+      "pauseAction": "暂停对话",
+      "paused": "已暂停",
+      "pausing": "正在暂停…",
+      "pausingAction": "正在暂停对话",
+      "pushToTalk": "按键说话",
+      "pushToTalkOff": "按键说话已关闭：角色会一直听到你。点击后，只有按住按钮时角色才能听到你。",
+      "pushToTalkOn": "按键说话已开启：只有按住按钮时，角色才能听到你。点击即可关闭。",
+      "recording": "正在聆听…松开即可发送",
+      "resumeAction": "继续对话",
+      "resuming": "正在继续…",
+      "resumingAction": "正在继续对话"
     },
     "wires": {
-      "adapted-style\u001eimage-prompt": "风格",
-      "adapted-style\u001eimage-style": "请求",
-      "adapted-style\u001estart-game": "就绪",
-      "cast\u0003live-a:voiceA": "声音",
-      "cast\u0003live-b:voiceB": "声音",
-      "cast\u0003start-game": "准备就绪",
-      "cast-brief\u0003cast": "人物",
-      "condense-scenario\u001econdensed-scenario": "回答",
-      "condensed-scenario\u001econdense-scenario": "请求",
-      "condensed-scenario\u001eimage-prompt": "场景",
-      "condensed-scenario\u001estart-game": "就绪",
-      "director\u0003live-a": "插话",
-      "director\u0003live-b": "插话",
-      "gallery-image\u0003estart-game": "就绪",
-      "greeting\u0003elive-session": "开场白",
-      "greeting\u0003estart-game": "就绪",
-      "greeting\u0003live-a": "第一句话",
-      "image-prompt\u001eimage": "提示",
-      "image-style\u001eadapted-style": "回答",
-      "live-a\u0003director": "文字记录",
-      "live-b\u0003director": "文字记录",
-      "live-session\u001eobserver": "文字记录",
-      "observer\u0003elive-session": "注入",
-      "observer\u001elive-session": "提示",
-      "opening-brief\u0003egreeting": "提示",
-      "outline\u001eexpand": "计划",
-      "outline\u001eimage-prompt": "场景",
-      "outline\u001eprops-store": "变更",
-      "player-input-audio\u0003live-a": "语音",
-      "player-input-audio\u0003live-b": "语音",
-      "player-input-audio\u001elive-session": "语音",
-      "player-input-audio\u001erephrase-audio": "语音",
-      "player-input-text\u001erephrase": "行动",
-      "portrait\u001estart-game": "就绪",
-      "portrait-prompt\u001eportrait": "提示",
-      "props-store\u001eoutline": "状态",
-      "rephrase\u001eoutline": "行动",
-      "rephrase-audio\u001eoutline": "行动",
-      "start-game\u0003live-a": "提示信号",
-      "start-game\u0003live-b": "提示信号",
-      "start-game\u001elive-session": "引导",
-      "start-game\u001eoutline": "提示",
-      "voice\u0003elive-session:secondary": "声音风格",
-      "voice\u0003elive-session:voice": "声音",
-      "voice\u0003estart-game": "就绪",
-      "voice-brief\u0003evoice:description": "描述",
-      "voice-brief\u0003evoice:voice": "备用声音"
+      "adapted-style\u003eimage-prompt": "风格",
+      "adapted-style\u003eimage-style": "请求",
+      "adapted-style\u003estart-game": "就绪",
+      "cast-brief\u003ecast": "人物",
+      "cast\u003elive-a:voiceA": "声音",
+      "cast\u003elive-b:voiceB": "声音",
+      "cast\u003estart-game": "就绪",
+      "condense-scenario\u003econdensed-scenario": "回复",
+      "condensed-scenario\u003econdense-scenario": "请求",
+      "condensed-scenario\u003eimage-prompt": "场景",
+      "condensed-scenario\u003estart-game": "就绪",
+      "director\u003elive-a": "插入",
+      "director\u003elive-b": "插入",
+      "gallery-image\u003estart-game": "就绪",
+      "greeting\u003elive-a": "开场白",
+      "greeting\u003elive-session": "开场白",
+      "greeting\u003estart-game": "就绪",
+      "image-prompt\u003eimage": "提示词",
+      "image-style\u003eadapted-style": "回复",
+      "live-a\u003edirector": "文字记录",
+      "live-b\u003edirector": "文字记录",
+      "live-session\u003eobserver": "文字记录",
+      "observer\u003elive-session": "插入",
+      "opening-brief\u003egreeting": "说明",
+      "outline\u003eexpand": "计划",
+      "outline\u003eimage-prompt": "场景",
+      "outline\u003eprops-store": "变更",
+      "player-input-audio\u003elive-a": "语音",
+      "player-input-audio\u003elive-b": "语音",
+      "player-input-audio\u003elive-session": "语音",
+      "player-input-audio\u003erephrase-audio": "语音",
+      "player-input-text\u003erephrase": "行动",
+      "props-store\u003eoutline": "状态",
+      "rephrase-audio\u003eoutline": "行动",
+      "rephrase\u003eoutline": "行动",
+      "start-game\u003elive-a": "起始信号",
+      "start-game\u003elive-b": "起始信号",
+      "start-game\u003elive-session": "起始信号",
+      "start-game\u003eoutline": "提示词",
+      "voice-brief\u003evoice:description": "描述",
+      "voice-brief\u003evoice:voice": "备用声音",
+      "voice\u003elive-session:secondary": "声音风格",
+      "voice\u003elive-session:voice": "声音",
+      "voice\u003estart-game": "就绪"
     }
   }
 }

@@ -99,22 +99,15 @@ func changeRole(ctx context.Context, target *UserCard, ch RoleChange) error {
 			return conflict(obj.ErrCodeLastHead, "an organisation needs at least one head")
 		}
 	}
-	if target.row.role == string(obj.RoleAdmin) && ch.Role != string(obj.RoleAdmin) {
-		// v1's system settings; they move into the core when ported
-		if err := store.Queries().V2ClearFreeUseKeyOf(ctx, target.row.id); err != nil {
-			return err
-		}
-	}
 	err := store.InTx(ctx, func(q *db.Queries) error {
-		if leaves && target.row.role != string(obj.RoleGuest) {
-			if err := q.V2DeleteApiKeySharesByOwnerForInstitution(ctx, db.V2DeleteApiKeySharesByOwnerForInstitutionParams{
-				UserID: target.row.id, InstitutionID: nullUUID(oldOrg),
-			}); err != nil {
+		// only an admin's key pays for the site
+		if target.row.role == string(obj.RoleAdmin) && ch.Role != string(obj.RoleAdmin) {
+			if err := endSiteSharesOf(ctx, q, target.row.id); err != nil {
 				return err
 			}
-			if err := q.V2DeleteApiKeySharesByOwnerForInstitutionWorkshops(ctx, db.V2DeleteApiKeySharesByOwnerForInstitutionWorkshopsParams{
-				UserID: target.row.id, InstitutionID: *oldOrg,
-			}); err != nil {
+		}
+		if leaves && target.row.role != string(obj.RoleGuest) {
+			if err := endOwnerSharesInOrganisation(ctx, q, target.row.id, *oldOrg); err != nil {
 				return err
 			}
 		}

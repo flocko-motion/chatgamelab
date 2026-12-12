@@ -11,6 +11,27 @@
 - `docs/rules/`: rules beyond the spec. Each names the files it applies to
   (`applies_to`); before changing such a file, read the rules that match it.
 - `docs/workflows/`: recipes for reaching a goal.
+- `docs/development.md`: running the platform on your machine.
+
+## schemaf runs the checkout
+
+ChatGameLab is a [schemaf](https://github.com/flocko-motion/schemaf) app, and
+`./schemaf.sh` is the standard way to build, check, generate and run it.
+Before each command it brings the checkout up to date by itself: the
+frontend's packages, the playback-engine bundle that Go embeds, the freshness
+of the generated code. Routine work starts there; `./schemaf.sh --help`
+lists its commands.
+
+- **Checking a change:** `./schemaf.sh test`. Until schemaf#126 it covers
+  the Go tests in `go/` only; for the files you touched, also run
+  `go test ./...` in `go/engine/`, `scripts/test.sh` (the integration
+  suites), and `npx tsc -b`, `npm run engine:typecheck` and
+  `npm run engine:test` in `frontend/`. Texts: `make translate-check`.
+- **Generating code:** `./schemaf.sh codegen` (see Code generation).
+- **Running the platform:** `./schemaf.sh dev` (see One worktree per issue ›
+  Ports).
+- **A gap or bug in schemaf** becomes an issue on `flocko-motion/schemaf`;
+  the project keeps no workaround for it.
 
 ## The sealed core
 
@@ -38,8 +59,29 @@ what every user may see and do. `.github/CODEOWNERS` lists the sealed paths.
 - **Commit only what the owner has staged.** Staging is how a change is
   approved. Never stage your own edits, never commit them; leave them unstaged
   and report that they are ready for review.
+  (Exception: Uli's mode, below.)
 - Commit messages are conventional commits (`feat:`, `fix:`, `refactor:`, …,
   a scope is fine): semantic-release cuts the versions from them.
+
+## Uli's mode
+
+Uli (GitHub: `TausendMedien`) works in a single checkout, for documents and
+code alike (including vibe coding). Uli's mode applies to every session in
+which he works: the agent recognises it by the GitHub account the session
+uses (`gh api user` answers `TausendMedien`); Uli does not need to name it.
+It replaces "Commit only what the owner has staged" and "One worktree per
+issue":
+
+- **Stage, commit, open the pull request.** The agent stages and commits Uli's
+  changes itself and opens a pull request to `v2/development`. Flo reviews and
+  merges; the agent never merges and never pushes to `v2/development` itself.
+- **One checkout, a branch per change.** No worktrees. Each change gets its
+  own branch from the latest `origin/v2/development`, named as in the table
+  under "One worktree per issue" (e.g.
+  `docs/506-monatsbudget-je-api-schluessel-mit-benachrichtigungen-bei-50-75-90-und-100`). Before
+  switching to a new change, the agent commits the current one to its branch.
+- **Everything else holds:** conventional commits, the sealed core (no edits
+  under the sealed paths), milestones for new issues.
 
 ## New issues
 
@@ -58,25 +100,28 @@ belongs to the owner and the planner (reviews, commits). **Never implement an
 issue in the main checkout.** Each issue gets its own git worktree, so changes
 from different issues never mix in one working tree.
 
-**Before creating a worktree, propose exactly this name, branch and base and
-wait for confirmation**, e.g. "I'll create `.worktrees/349-web-app/` on branch
-`feat/349-web-app` from `origin/v2/development` — OK?".
+**Work on a GitHub issue always starts in its own worktree, created without
+asking**, before the first edit. Say the worktree path and branch once it
+exists. Work without an issue: propose name, branch and base and wait for
+confirmation.
 
-| What | Pattern | Example |
+| What | Pattern | Example (#349 "schemaf port 6e: web app") |
 |---|---|---|
-| Worktree directory | `.worktrees/<issue>-<slug>/` in the repo root | `.worktrees/349-web-app/` |
-| Branch | `<type>/<issue>-<slug>` | `feat/349-web-app` |
+| Worktree directory | `.worktrees/<issue>-<slug>/` in the repo root | `.worktrees/349-schemaf-port-6e-web-app/` |
+| Branch | `<type>/<issue>-<slug>` | `feat/349-schemaf-port-6e-web-app` |
 | Base and pull request target | `v2/development`, the default branch | |
 
-- `<issue>` is the GitHub issue number, `<slug>` 2–4 lowercase words from its
-  title, `<type>` the commit type the change will get (`feat`, `fix`, `docs`,
-  `chore`). Work without an issue uses a descriptive slug without a number.
-- After confirmation, from the repo root:
-  `git fetch origin && git worktree add -b feat/349-web-app .worktrees/349-web-app origin/v2/development`.
+- `<issue>` is the GitHub issue number, `<slug>` the issue's full title in
+  lowercase, words joined by `-`, punctuation dropped, umlauts and `ß`
+  spelled out (`ae`, `oe`, `ue`, `ss`); `<type>` the commit type
+  the change will get (`feat`, `fix`, `docs`, `chore`). Work without an issue
+  uses a descriptive slug without a number.
+- From the repo root:
+  `git fetch origin && git worktree add -b feat/349-schemaf-port-6e-web-app .worktrees/349-schemaf-port-6e-web-app origin/v2/development`.
 - The 1.X line (`development`, `main`) takes only fixes meant for it; such a
   branch starts from `origin/development` and names it as its base.
-- If the worktree or branch exists already, say so and propose continuing in
-  it.
+- If the worktree or branch for the issue exists already, continue in it and
+  say so.
 - All work for the issue happens inside its worktree. The git rules above hold
   there too; say the worktree path when the work is ready for review.
 - Ports: the dev stack uses fixed ports (`schemaf.toml`, 7100–7103), so only
@@ -84,6 +129,27 @@ wait for confirmation**, e.g. "I'll create `.worktrees/349-web-app/` on branch
   mock platform run in parallel.
 - Only the owner, or an agent the owner asks, removes a worktree after its
   branch is merged.
+
+## Translations
+
+A change to the UI texts ships translated, by the agent who makes it, so the
+pull request passes `make translate-check` without anyone running a
+translator:
+
+1. Write the new or changed fields in `frontend/src/i18n/locales/en.json` and
+   `de.json` by hand.
+2. Translate exactly those fields into every other locale file in that
+   directory yourself, in each language's existing terms and tone, keeping
+   every `{{placeholder}}`. Subagents can share out the languages.
+3. Run `make translate-accept`: it checks each pending field and records it as
+   translated. Fix what it names and run it again until it is green; it also
+   copies the locales to `go/lang/locales`.
+
+An existing translation you find wrong (meaning, term, grammar, wrong
+language, English left over, broken markup) gets fixed in the same change, by
+you: the owner does not judge the languages. List each fix in the pull
+request with the old text, the new one and why the new one is better.
+`translation/README.md` has the tool's other ways (OpenAI, Claude Code).
 
 ## Go version
 

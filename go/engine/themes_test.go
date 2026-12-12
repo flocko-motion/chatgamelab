@@ -12,8 +12,9 @@ import (
 func TestThemesAreThePlaybackEnginesPresets(t *testing.T) {
 	entry := regexp.MustCompile(`(?m)^  (\w+): \w+Preset,$`)
 	var presets []string
-	for _, file := range []string{"web/src/ui/theme/presets/simple.ts", "web/src/ui/theme/presets/animated.ts"} {
-		source, err := os.ReadFile(file)
+	const dir = "../../frontend/engine/src/ui/theme/presets/"
+	for _, file := range []string{"simple.ts", "animated.ts"} {
+		source, err := os.ReadFile(dir + file)
 		if err != nil {
 			t.Fatal(err)
 		}

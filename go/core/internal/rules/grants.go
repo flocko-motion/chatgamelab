@@ -97,6 +97,10 @@ const (
 	// share, not rules.
 	ApiKeyShare Entity = "api key share"
 
+	// Usage is what keys paid for AI models, and the sessions and turns
+	// played with it: sums, never a player's name or text.
+	Usage Entity = "usage"
+
 	// UserCard is who a user is: id and the name games show as creator.
 	UserCard Entity = "user card"
 	// UserAccount is how an account is set up: language, age group, tier,
@@ -138,10 +142,14 @@ const (
 	Membership Entity = "membership"
 	// Site is the running platform itself, such as restarting the server.
 	Site Entity = "site"
-	// SiteSettings are the site's settings: its rules, tiers and free-use key.
+	// SiteSettings are the site's settings: its rules, tiers, free-use key and
+	// session retention.
 	SiteSettings Entity = "site settings"
 	// SiteRules are the site's youth-protection rules per age group.
 	SiteRules Entity = "site rules"
+	// SiteBranding is how the site presents itself: its name, operator,
+	// support address and links. The admin edits it as a site setting.
+	SiteBranding Entity = "site branding"
 )
 
 // Relation says which entities a grant covers, seen from the caller; the

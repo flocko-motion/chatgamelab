@@ -134,14 +134,19 @@ The automatic checks make sure, that your change doesn't break anything.
 Those tests are of course not perfect, they only test what they were programmed to test, 
 that is running the typical use cases. 
 
-Opening the pull request starts them automatically. There are four:
+Opening the pull request starts them automatically:
 
 | Check | What it does |
 |---|---|
 | **Backend Tests** | the Go test suite, minus the tests that call an AI provider |
 | **Frontend Checks** | TypeScript type checking, then a production build |
-| **Translations** | fails if any UI text still needs translating |
-| **Run Tests** | passes only if all of the above did |
+| **Translations** | fails if any UI text still needs translating; runs the Go unit tests when Backend Tests is skipped |
+| **Generated Files** | fails if the generated files don't match their inputs (`./schemaf.sh codegen`) |
+| **Run Tests** | passes only if every check that ran did |
+
+A pull request runs only the checks its files need: a change to the language
+files alone runs Translations; a change to the frontend alone runs Frontend
+Checks and Translations; a change to documentation alone runs none.
 
 If you changed a UI text in `en.json` or `de.json`, run `make translate` before
 you push. It translates the change into every other language with OpenAI,

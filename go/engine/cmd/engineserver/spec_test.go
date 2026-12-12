@@ -24,8 +24,23 @@ func TestExampleSpecsLoad(t *testing.T) {
 				t.Fatal(err)
 			}
 			spec := g.Spec
-			if spec.Genre == "" {
+			if spec.Genre == "" && spec.Subgenre == "" {
 				t.Error("spec names no genre")
+			}
+			// A genre comes in halves, and its offers must settle which one
+			// plays, or the mode must; `make dev` starts an example as is,
+			// with a key for each offer, or the mock platform for none.
+			if spec.Subgenre == "" && spec.Genre != "" {
+				offers := g.Offers
+				if len(offers) == 0 {
+					offers = []engine.Offer{engine.MockOffer()}
+				}
+				for i := range offers {
+					offers[i].Keys = func(context.Context) (string, error) { return "sk-test", nil }
+				}
+				if _, err := engine.PickSubgenre(spec.Genre, spec.Mode, offers); err != nil {
+					t.Errorf("the game cannot start: %v", err)
+				}
 			}
 			if spec.Scenario == "" || spec.Guardrail == "" {
 				t.Error("a spec wants both a scenario and a guardrail")

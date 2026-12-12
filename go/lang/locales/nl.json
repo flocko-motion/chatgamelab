@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "511c1a97217e633a",
   "auth": {
     "ageGroup": {
       "description": "Dit helpt ons de juiste beschermings- en inhoudsrichtlijnen op je account toe te passen.",
       "label": "Leeftijds- en beschermingsgroep",
       "u13": "13–17 jaar, zonder ouderlijke toestemming",
-      "u13Description": "Je kunt ChatGameLab gebruiken. Op je account zijn strengere beschermingsinstellingen van toepassing.",
+      "u13Description": "Je kunt {{siteName}} gebruiken. Voor je account gelden strengere beschermingsinstellingen.",
       "u13p": "13–17 jaar, met ouderlijke toestemming",
-      "u13pDescription": "Je kunt ChatGameLab gebruiken als je ouders akkoord gaan.",
+      "u13pDescription": "Je kunt {{siteName}} gebruiken als je ouders daarmee instemmen.",
       "u18": "18 jaar of ouder",
-      "u18Description": "Je kunt ChatGameLab gebruiken.",
+      "u18Description": "Je kunt {{siteName}} gebruiken.",
       "under13": "Jonger dan 13 jaar",
-      "under13Blocker": "Je kunt nog geen eigen account maken. Als je jonger dan 13 bent, kun je ChatGameLab alleen gebruiken via een jeugdorganisatie.",
-      "under13Description": "Je kunt nog geen eigen account maken. Als je jonger dan 13 bent, kun je ChatGameLab alleen gebruiken via een jeugdorganisatie."
+      "under13Blocker": "Je kunt nog geen eigen account aanmaken. Als je jonger bent dan 13 jaar, kun je {{siteName}} alleen gebruiken via een jeugdorganisatie.",
+      "under13Description": "Je kunt nog geen eigen account aanmaken. Als je jonger bent dan 13 jaar, kun je {{siteName}} alleen gebruiken via een jeugdorganisatie."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Even geduld, we leiden je door naar de inlogpagina.",
         "title": "Doorsturen naar Auth0..."
       },
-      "role": {
-        "admin": "Inloggen als admin",
-        "guest": "Inloggen als gast",
-        "student": "Inloggen als leerling",
-        "teacher": "Inloggen als docent"
-      },
       "unavailable": {
         "message": "Op deze instantie kun je je niet aanmelden. Gasten in een workshop kunnen in plaats daarvan hun code invoeren.",
         "title": "Aanmelden niet beschikbaar"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "Zo verschijn je in ChatGameLab (maximaal 24 tekens).",
+      "accountNameDescription": "Zo verschijn je in {{siteName}} (maximaal 24 tekens).",
       "accountNameLabel": "Weergavenaam",
       "cityLabel": "Plaats",
       "confirmAdult": "Ik ben minstens 18 jaar oud.",
@@ -60,9 +53,10 @@
         "emailDescription": "We sturen de bevestiging met de tekst van de verklaring naar dit adres.",
         "introExisting": "Je organisatie ‘{{name}}’ heeft nu een verklaring die online wordt bevestigd. Deze vervangt de gebruikersovereenkomst die je eerder hebt ondertekend. Lees de verklaring en ga er namens je instelling mee akkoord.",
         "introNewVersion": "De verklaring is bijgewerkt (versie {{version}}). Lees de nieuwe versie en ga er namens je organisatie ‘{{name}}’ mee akkoord.",
-        "introWithdrawn": "De instemming van je organisatie ‘{{name}}’ met de verklaring is ingetrokken, waardoor de organisatie is opgeschort. Lees de verklaring en ga er namens je instelling mee akkoord om ChatGameLab weer te gebruiken.",
+        "introWithdrawn": "De toestemming van jullie organisatie “{{name}}” voor de verklaring is ingetrokken. Daarom is de organisatie opgeschort. Lees de verklaring en stem namens jullie instelling in om {{siteName}} weer te gebruiken.",
+        "later": "Later",
         "logout": "Uitloggen",
-        "oneHeadIsEnough": "Het is voldoende als één leidinggevende van de organisatie akkoord gaat. Tot die tijd is je organisatie opgeschort: de leden kunnen ChatGameLab niet gebruiken.",
+        "oneHeadIsEnough": "Het is voldoende als één leidinggevende van de organisatie instemt. Tot die tijd is jullie organisatie opgeschort: leden kunnen {{siteName}} niet gebruiken.",
         "submit": "Akkoord",
         "title": "De verklaring bevestigen"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Maximaal {{max}} tekens. Maak de tekst korter of kies een suggestie."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Workshop verlaten",
-        "message": "Weet je zeker dat je deze workshop wilt verlaten? Je hebt een nieuwe uitnodigingslink nodig om opnieuw deel te nemen.",
-        "title": "Workshop verlaten?"
-      },
-      "leaveWorkshop": "Workshop verlaten",
-      "organization": "Organisatie",
-      "role": "Workshopdeelnemer",
-      "workshop": "Workshop"
-    },
     "profile": {
-      "ageGroup": "Leeftijdsgroep",
-      "ageGroupDescription": "Bepaalt welke inhoudsrichtlijnen op je games van toepassing zijn. Je kunt dit op elk moment wijzigen.",
       "ageGroupSection": "Leeftijds- en beschermingsgroep",
-      "ageGroupU13": "13-17 jaar",
-      "ageGroupU18": "18+",
       "gamesCreated": "Gemaakte games",
       "gamesPlayed": "Gespeelde spellen",
       "guestCode": {
@@ -154,19 +133,12 @@
       "noRole": "Geen rol toegewezen",
       "organization": "Organisatie",
       "organizationSection": "Organisatie \u0026 rol",
-      "participantCode": {
-        "error": "Je toegangscode kon niet worden geladen.",
-        "hint": "Maak een foto van deze code of schrijf hem op en houd hem voor jezelf. Zo krijg je op elk moment en op elk apparaat weer toegang tot je account: voer de woorden onder ‘Code invoeren’ op de startpagina in of scan de QR-code.",
-        "longTokenHint": "Maak een foto van de QR-code of bewaar de link en houd hem voor jezelf. Zo krijg je op elk moment weer toegang tot je account. De workshopbegeleider kan je een korte code van vier woorden geven door je toegang opnieuw in te stellen.",
-        "title": "Je toegangscode"
-      },
       "role": "Rol",
       "roles": {
         "admin": "Beheerder",
         "guest": "Gast",
         "head": "Hoofd van de organisatie",
         "individual": "Individu",
-        "participant": "Deelnemer",
         "staff": "Workshopleider"
       },
       "statisticsSection": "Statistieken",
@@ -175,12 +147,6 @@
       "workshopSection": "Workshop \u0026 organisatie"
     },
     "register": {
-      "ageGroupLabel": "Leeftijdsgroep",
-      "ageGroupRequired": "Selecteer je leeftijdsgroep",
-      "ageGroupU13": "13-17 jaar oud",
-      "ageGroupU18": "18 jaar of ouder",
-      "ageGroupUnder13": "Jonger dan 13",
-      "ageGroupUnder13Error": "Je moet minstens 13 jaar oud zijn om ChatGameLab te gebruiken.",
       "cancelButton": "Annuleren",
       "emailDescription": "Optioneel. We gebruiken dit voor belangrijke meldingen.",
       "emailLabel": "E-mailadres",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Heb je al een account?",
       "backButton": "Terug",
-      "chooseType": "Hoe wil je ChatGameLab gebruiken?",
+      "chooseType": "Hoe wil je {{siteName}} gebruiken?",
       "continueButton": "Doorgaan naar registratie",
       "description": "We gebruiken Auth0 als onze authenticatieprovider om gebruikersaccounts te beheren. Je wordt doorgestuurd naar Auth0 om je account aan te maken en vervolgens hierheen teruggestuurd om je profiel te voltooien.",
-      "educatorDescription": "Gebruik ChatGameLab in workshops, klaslokalen of binnen je organisatie",
-      "educatorModal": {
-        "closeButton": "Sluiten",
-        "copied": "Gekopieerd!",
-        "copyEmail": "E-mail kopiëren",
-        "eduInfo": "Lees meer over het gebruik van ChatGameLab voor onderwijsdoeleinden:",
-        "intro": "Om ChatGameLab met je organisatie (school, universiteit, instelling) te gebruiken, volg je deze stappen:",
-        "registerButton": "Persoonlijk account aanmaken",
-        "step1": "1. Maak een persoonlijk account aan",
-        "step1Description": "Maak eerst je persoonlijke account aan. Dit wordt je login voor het platform.",
-        "step2": "2. Stuur ons een e-mail",
-        "step2Description": "Schrijf een e-mail naar",
-        "step2Item1": "Je geregistreerde e-mailadres",
-        "step2Item2": "De naam van je organisatie (school, instelling, enz.)",
-        "step2WithInfo": "met:",
-        "step3": "3. Wij richten je organisatie in",
-        "step3Description": "We maken je organisatie aan en wijzen jou aan als hoofd. Daarna kun je collega’s uitnodigen en workshops opzetten.",
-        "title": "Toegang voor docenten \u0026 professionals"
-      },
-      "educatorTitle": "Docent / Professional",
+      "educatorDescription": "Gebruik {{siteName}} in workshops, in de klas of binnen je organisatie",
       "individualDescription": "Creëer en speel door AI aangestuurde tekstavonturen",
       "individualTitle": "Persoonlijk account",
       "loginLink": "Inloggen",
       "organizationExistingAccount": "Organisaties registreren zich met een nieuwe aanmelding. Heb je al een account?",
-      "organizationIntro": "Voor jongerencentra, scholen en andere instellingen die ChatGameLab in workshops willen gebruiken.",
+      "organizationIntro": "Voor jeugdcentra, scholen en andere instellingen die {{siteName}} in workshops willen gebruiken.",
       "organizationStep1": "Je maakt je aanmelding aan via Auth0 (e-mail en wachtwoord).",
       "organizationStep2": "Je vult gegevens over jezelf en je instelling in, stelt de jeugd­beschermingsregel vast en gaat akkoord met de verklaring.",
       "organizationStep3": "Na het verzenden van het formulier wordt de organisatie direct geactiveerd en kun je workshops aanmaken.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Account",
-      "ageGroupDescription": "Bepaalt welke inhoudsrichtlijnen op je games van toepassing zijn.",
-      "ageGroupLabel": "Leeftijdsgroep",
-      "ageGroupU13": "13-17 jaar",
-      "ageGroupU18": "18 jaar of ouder",
-      "emailChangeNote": "Neem contact op met de sitebeheerder om je e-mailadres te wijzigen.",
       "emailDescription": "Optioneel. Organisaties nodigen je hiermee uit; geen ander account mag het gebruiken.",
       "emailLabel": "E-mail",
       "emailPlaceholder": "jij@voorbeeld.org",
@@ -288,9 +230,7 @@
           "title": "Uitnodiging verwijderen"
         },
         "role": "Rol",
-        "searchPlaceholder": "Zoek op e-mail, rol, status of organisatie...",
         "sort": {
-          "label": "Sorteren op",
           "modifiedAt-asc": "Gewijzigd (oudste eerst)",
           "modifiedAt-desc": "Gewijzigd (nieuwste eerst)",
           "organization-asc": "Organisatie (A-Z)",
@@ -347,7 +287,6 @@
         "postalCode": "Postcode",
         "removeMember": "Lid verwijderen",
         "removeMemberConfirm": "Weet je zeker dat je {{name}} uit deze organisatie wilt verwijderen?",
-        "searchPlaceholder": "Zoek organisaties...",
         "sendInvite": "Uitnodiging versturen",
         "status": "Status en instemming",
         "statusActive": "Actief",
@@ -364,16 +303,6 @@
         "title": "Organisaties beheren"
       },
       "registrations": {
-        "bell": {
-          "empty": "In de afgelopen twee weken heeft geen enkele organisatie zich geregistreerd.",
-          "intro_one": "Deze organisatie heeft zich in de afgelopen twee weken geregistreerd en is al geactiveerd.",
-          "intro_other": "Deze {{count}} organisaties hebben zich in de afgelopen twee weken geregistreerd en zijn al geactiveerd.",
-          "label": "Nieuwe organisaties",
-          "later": "Later",
-          "open": "Naar overzicht",
-          "suspendHint": "E-mailadressen zijn momenteel niet bevestigd. Bekijk nieuwe organisaties kort en schort ze in het overzicht op als er iets niet klopt.",
-          "title": "Nieuwe organisaties"
-        },
         "date": "Geregistreerd",
         "description": "Organisaties die zich in de afgelopen twee weken zelf hebben geregistreerd. Ze zijn direct actief, zonder bevestiging van het e-mailadres; bekijk ze en schort een organisatie op als er iets niet klopt.",
         "empty": "In de afgelopen twee weken heeft geen enkele organisatie zich zelf geregistreerd.",
@@ -396,8 +325,6 @@
           "all": "Alle gebruikers",
           "noGuests": "Zonder gasten"
         },
-        "hideGuests": "Gasten verbergen ({{count}})",
-        "hideGuestsShort": "Gasten ({{count}})",
         "joined": "Toegetreden",
         "loadError": "Gebruikers laden mislukt",
         "makeAdmin": "Admin maken",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Adminrol verwijderen",
         "removeAdminWarning": "Deze gebruiker verliest alle beheerdersrechten.",
         "role": "Rol",
-        "searchPlaceholder": "Zoek op naam, e-mail, rol of organisatie...",
-        "showing": "{{count}} van {{total}} gebruikers",
         "signUpInProgress": "Registratie wordt uitgevoerd",
         "signingUp": "Bezig met registreren",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "E-mail (Z-A)",
           "joined-asc": "Toegetreden (oudste eerst)",
           "joined-desc": "Toegetreden (nieuwste eerst)",
-          "label": "Sorteren op",
           "name-asc": "Naam (A-Z)",
           "name-desc": "Naam (Z-A)",
           "organization-asc": "Organisatie (A-Z)",
@@ -458,7 +382,6 @@
       "high": "Hoog",
       "label": "AI-kwaliteitsniveau",
       "low": "Zuinig",
-      "max": "Max (Premium + audio)",
       "medium": "Gebalanceerd",
       "newSessionsOnly": "Deze klasse is alleen van toepassing op nieuwe sessies. Bestaande sessies behouden de klasse waarmee ze zijn gestart.",
       "serverDefault": "Serverstandaard"
@@ -470,7 +393,6 @@
         "message": "Dit maakt een kopie van \"{{name}}\" in jouw games.",
         "title": "Game kopiëren"
       },
-      "copyGame": "Game kopiëren",
       "empty": {
         "conditions": {
           "favorites": "een van je favorieten",
@@ -581,8 +503,6 @@
         "toggle": "Shares \u0026 sponsoring",
         "unknownGame": "Onbekende game",
         "unknownOrg": "Onbekende organisatie",
-        "unknownUser": "Onbekende gebruiker",
-        "unknownWorkshop": "Onbekende workshop",
         "unlimited": "Onbeperkt aantal keer"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "bijv. apfel otter turm",
       "submit": "Doorgaan",
       "title": "Code invoeren",
-      "unknown": "Zo kom je er niet in. Controleer eerst de spelling – woord voor woord. Koppeltekens of spaties maken niet uit. Als de code klopt, is deze misschien niet meer geldig: codes kunnen worden vervangen en na de workshop vervalt de toegang. Vraag dan je workshopbegeleider om een nieuwe code.",
+      "unknown": "Zo kom je er niet in. Controleer eerst de spelling – woord voor woord. Koppeltekens of spaties maken niet uit. Als de code klopt, is deze misschien niet meer geldig: codes kunnen worden vervangen of je workshopbegeleider heeft de workshop beëindigd (dat kan op elk moment na de workshop gebeuren). Vraag dan je workshopbegeleider om een nieuwe code.",
       "wrongLength": "Een code bestaat uit drie of vier woorden."
     },
     "error": "Fout",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institut für Medienpädagogik",
       "programmedBy": "Geprogrammeerd door"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "Je kunt hier binnenkort weer spelen.",
-        "title": "De spelweergave wordt opnieuw gebouwd"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Verwijderen",
-        "edit": "Bewerken",
-        "export": "Exporteren",
-        "play": "Spelen",
-        "view": "Bekijken"
-      },
       "badges": {
         "myGame": "Mijn game",
         "public": "Openbaar",
@@ -686,7 +591,6 @@
         "namePlaceholder": "bijv. Ruimteavontuur",
         "publicDescription": "Openbare games zijn zichtbaar en speelbaar voor alle gebruikers op dit platform.",
         "publicLabel": "Maak deze game openbaar",
-        "publicOwnerOnly": "Alleen de maker van het spel kan een spel openbaar maken.",
         "submit": "Game aanmaken",
         "title": "Nieuwe game maken"
       },
@@ -716,6 +620,7 @@
         "statusFields": "Gamewaarden",
         "statusFieldsHint": "Wat moet de game bijhouden? Bijvoorbeeld gezondheid, punten of munitie. De game onthoudt deze waarden en werkt ze bij tijdens het spelen.",
         "theme": "Thema",
+        "themeAuto": "Automatisch (passend bij het spel)",
         "themeDefault": "Standaarduiterlijk",
         "themeHint": "Het uiterlijk waarin het spel wordt gespeeld.",
         "voiceStyle": "Stemstijl",
@@ -764,7 +669,7 @@
           "keep": "Behouden",
           "keepFile": "Bewaar het bestand, dan kun je het spel later opnieuw importeren, hier of op een andere ChatGameLab-server.",
           "label": "Spel verwijderen",
-          "whatGoes": "\"{{name}}\" is definitief weg: de kaart, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
+          "whatGoes": "\"{{name}}\" is definitief weg: de titel, het verhaal, de afbeeldingen en de deellinks. Spelers kunnen het niet meer starten. Dit kan niet ongedaan worden gemaakt."
         },
         "done": "klaar",
         "doneButton": "Klaar",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Snippet kopiëren",
           "incomplete": "Kies wat betaalt om de snippet te krijgen.",
+          "mode": "Hoe het spel wordt gespeeld",
+          "modeChoose": "Speler kiest",
+          "modeHint": "Dit spel kan live of om de beurt worden gespeeld. Kies vooraf een optie om de vraag over te slaan; als de sleutel maar één optie ondersteunt, wordt die gebruikt.",
           "noKeys": "Je hebt geen werkende AI-sleutel om mee te betalen. Voeg er een toe of vraag je organisatie erom.",
           "noOrganisation": "Insluiten is bedoeld voor spellen van een organisatie: spellen die in haar workshops zijn geschreven of door haar leiding en medewerkers zijn gemaakt. Dit spel hoort bij geen enkele organisatie.",
           "noPages": "Registreer eerst de website van je organisatie: de pagina waarop jullie spellen zullen draaien. Een beheerder keurt deze goed, daarna kan het spel daar starten.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "Je server vult de ID van de bezoeker en van deze paginaweergave in; de callback van je pagina ontvangt beide.",
           "styleLink": "Stijl het met je eigen CSS →",
           "toggle": "Inbedden op een website",
-          "toggleHint": "Toont dit spel op de geverifieerde pagina van je organisatie, zonder iets van ChatGameLab eromheen. Bezoekers spelen als gasten; de gekozen sleutel betaalt.",
+          "toggleHint": "Toont dit spel op de geverifieerde pagina van je organisatie, zonder iets van {{siteName}} eromheen. Bezoekers spelen als gasten; de gekozen sleutel betaalt.",
           "waitingForApproval": "De pagina van de organisatie wacht op goedkeuring door een beheerder. Tot die tijd start het spel daar niet."
         },
         "fillIn": "Vul de onderdelen in totdat ze allemaal groen zijn.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Wat spelers in de galerij zien: de titel en een korte beschrijving.",
-            "label": "Kaart"
+            "label": "Titel en beschrijving"
           },
           "look": {
             "intro": "Hoe de afbeeldingen en de pagina van het spel eruitzien.",
@@ -834,6 +742,14 @@
             "label": "Geluid"
           },
           "story": {
+            "duo": {
+              "intro": "Wie de twee personages zijn en waar hun gesprek begint.",
+              "label": "Personages"
+            },
+            "encounter": {
+              "intro": "Wie het personage is en hoe het de speler begroet.",
+              "label": "Personage"
+            },
             "intro": "Wat er in het spel gebeurt en hoe het begint.",
             "label": "Verhaal"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Hoe het verhaal klinkt wanneer het wordt voorgelezen."
           },
           "builtInVoice": "Ingebouwde stem",
+          "choices": {
+            "any": "Willekeurig",
+            "custom": "Aangepast",
+            "female": "Vrouwelijk",
+            "male": "Mannelijk"
+          },
+          "choicesHint": "Mannelijk, vrouwelijk of willekeurig: een ingebouwde stem die bij het verhaal past.",
+          "customHint": "Aangepast: een eigen stem, gemaakt op basis van de beschrijving.",
           "duo": {
             "voiceStyle": "De stemmen van de personages",
             "voiceStyleHint": "Elk personage krijgt een eigen stem."
@@ -895,10 +819,16 @@
             "greeting": "Hallo daar! Kom binnen, ga zitten en vertel me wat je hier brengt.",
             "narration": "Het verhaal begint op een stille ochtend, wanneer een smal pad naar het onbekende leidt."
           },
+          "slots": {
+            "a": "Eerste personage",
+            "b": "Tweede personage",
+            "character": "Personage",
+            "narrator": "Verteller"
+          },
           "status": {
             "builtIn": "Nog geen beschrijving: het spel spreekt met een ingebouwde stem totdat je de stem beschrijft.",
-            "ownVoice": "Een eigen stem voor deze beschrijving, gemaakt met jouw AI-sleutel.",
-            "steered": "Een ingebouwde stem leest het verhaal voor, zoals de beschrijving aangeeft."
+            "cast": "Bij de start kiest het spel de ingebouwde stem van het gekozen type die het beste bij het verhaal past. De beschrijving bepaalt hoe de stem spreekt.",
+            "ownVoice": "Een eigen stem voor deze beschrijving, gemaakt met jouw AI-sleutel."
           },
           "stop": "Voorbeeld stoppen"
         },
@@ -939,10 +869,6 @@
         "titleView": "Spel",
         "untitled": "Spel zonder titel"
       },
-      "empty": {
-        "description": "Maak je eerste game om te beginnen met interactieve AI-avonturen.",
-        "title": "Nog geen games"
-      },
       "errors": {
         "loadFailed": "Games laden mislukt. Probeer het opnieuw.",
         "nameRequired": "Gamenaam is verplicht",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Aangemaakt",
         "creator": "Maker",
-        "me": "Ik",
         "modified": "Gewijzigd",
         "name": "Naam",
         "playCount": "Speelbeurten",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Avontuur",
-        "npc-duo": "Discussie",
-        "npc-live": "Personage"
+        "discussion": "Debat",
+        "npc": "Personage"
       },
       "importExport": {
         "coverFailed": "Het spel is geïmporteerd, maar de omslag kon niet worden gecontroleerd. Je kunt in de editor een nieuwe laten tekenen.",
@@ -982,7 +907,6 @@
         "importButton": "Game importeren"
       },
       "newGame": "Nieuw spel",
-      "playNow": "Nu spelen",
       "privacyHint": "De naam en beschrijving van een spel kunnen openbaar zichtbaar worden. Gebruik daarom geen echte namen.",
       "privacyHintShort": "Kan openbaar zichtbaar worden – gebruik geen echte namen.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Actief",
         "privateShareLink": "Privé-deellink",
         "privateShareLinkDescription": "Privé-deellinks kunnen met anderen worden gedeeld. Iedereen met de link kan het spel anoniem spelen zonder account. Er moet een API-sleutel worden geselecteerd om de kosten te dekken.",
-        "publicGameWorkshopHint": "Dit is een openbaar spel en maakt geen deel uit van je workshop. Deelopties zijn niet beschikbaar voor openbare games in workshopmodus.",
         "publicSponsoring": "Openbare sponsoring",
         "publicSponsoringDescription": "Alle gebruikers op het platform kunnen dit spel gratis spelen - jouw toegewezen API-sleutel betaalt de kosten.",
         "sectionTitle": "Deelopties",
-        "sectionTitleShareOnly": "Deelopties",
-        "workshopShareRequiresPublic": "Dit spel moet openbaar zijn voordat het in de workshop kan worden gedeeld."
+        "sectionTitleShareOnly": "Deelopties"
       },
       "sort": {
         "createdAt-asc": "Aangemaakt (oudste eerst)",
@@ -1145,7 +1067,6 @@
           "zombie": "Zombie"
         }
       },
-      "title": "Mijn gemaakte games",
       "viewModal": {
         "readOnlyNotice": "Deze game is gemaakt door een andere gebruiker. Je kunt de details bekijken maar niet bewerken. Gebruik \"Kopiëren\" om je eigen bewerkbare versie te maken.",
         "title": "Gamedetails"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API-sleutels",
       "closeNavigation": "Navigatiemenu sluiten",
       "contact": "Contact",
+      "contactHint": "Neem contact op met het team van {{siteName}}",
       "goToDashboard": "Ga naar dashboard",
       "leaveWorkshopMode": "Workshopmodus verlaten",
       "leaveWorkshopModeTooltip": "Verlaat de workshopmodus en keer terug naar de normale weergave",
@@ -1172,25 +1094,6 @@
     "help": "Help",
     "home": {
       "codeCta": "Code invoeren",
-      "features": {
-        "create": {
-          "description": "Ontwerp interactieve tekstavonturen met AI",
-          "title": "Avonturen creëren"
-        },
-        "learn": {
-          "description": "Perfect voor onderwijsworkshops en klasactiviteiten",
-          "title": "Leren \u0026 lesgeven"
-        },
-        "play": {
-          "description": "Doe mee met vrienden in gezamenlijke verhalen",
-          "title": "Samen spelen"
-        },
-        "title": "Waarom ChatGameLab?",
-        "understand": {
-          "description": "Ontdek hoe AI-modellen verhalen maken en leer hoe ze werken",
-          "title": "Begrijp AI"
-        }
-      },
       "loginCta": "Inloggen en ontdekken",
       "splashDescription": "Een educatief platform voor het maken en spelen van AI-gestuurde tekstavonturen. Perfect voor docenten, leerlingen en creatieve vertellers."
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "Je wordt aangemeld..."
       },
-      "participant": {
-        "loggingIn": "Je wordt ingelogd..."
-      },
       "success": {
         "message": "Je bent succesvol lid geworden van de workshop. Bezig met doorsturen...",
         "title": "Welkom!"
-      },
-      "switchWorkshop": {
-        "message": "Je games en voortgang in de huidige workshop blijven behouden, maar je kunt ze niet openen tot je terugkeert.",
-        "stayButton": "Blijven in huidige workshop",
-        "switchButton": "Workshop wisselen",
-        "title": "Workshop wisselen?",
-        "warning": "Je zit momenteel in workshop \"{{currentWorkshop}}\". Als je \"{{newWorkshop}}\" joint, verlaat je je huidige workshop."
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "Uitloggen",
     "me": "Ik",
     "myGames": {
-      "continue": "Spelen",
       "copyConfirm": {
         "confirm": "Game kopiëren",
         "message": "Dit maakt een kopie van \"{{name}}\" in jouw games.",
         "title": "Game kopiëren"
       },
-      "copyGame": "Game kopiëren",
       "empty": {
         "description": "Maak je eerste game om te beginnen met interactieve AI-avonturen.",
         "title": "Nog geen games"
       },
-      "favorite": "Toevoegen aan favorieten",
       "filters": {
         "all": "Alle",
         "favorites": "Favorieten"
       },
-      "play": "Spelen",
-      "restart": "Opnieuw starten",
       "restartConfirm": {
         "confirm": "Opnieuw starten",
         "message": "Weet je zeker dat je \"{{game}}\" opnieuw wilt starten? Je huidige voortgang gaat verloren.",
         "title": "Spel opnieuw starten"
       },
-      "title": "Mijn games",
-      "unfavorite": "Verwijderen uit favorieten"
+      "title": "Mijn games"
     },
     "myOrganization": {
       "actions": "Acties",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "Alle platforms",
         "allowPublicSponsoring": "Publieke sponsoring toestaan",
         "allowPublicSponsoringDesc": "Deze sleutel kan worden gebruikt om games voor alle gebruikers te sponsoren.",
-        "filterByPlatform": "Filter op platform",
         "freeUseKey": {
           "description": "Stel een free-use sleutel in zodat alle organisatiemedewerkers games kunnen spelen zonder zelf een API-sleutel nodig te hebben.",
           "remove": "Verwijderen",
@@ -1330,13 +1216,10 @@
         "platform": "Platform",
         "publicSponsoring": "Publieke sponsoring",
         "removeShare": "Uit organisatie verwijderen",
-        "searchPlaceholder": "Zoek op naam of eigenaar...",
         "selectKey": "API-sleutel selecteren",
         "selectKeyPlaceholder": "Kies een sleutel om te delen...",
         "share": "Delen",
-        "shareKey": "Sleutel delen",
         "shareKeyTitle": "Een API-sleutel aan de organisatie toevoegen",
-        "showDetails": "Details weergeven",
         "title": "Organisatie-API-sleutels"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "Persoonlijke sleutels"
       },
       "declaration": {
+        "agree": "Lezen en instemmen",
         "consented": "Je organisatie heeft op {{date}} ingestemd met versie {{version}}.",
+        "goAgree": "Naar de organisatie",
+        "newVersion": "Er is een nieuwe versie {{version}} van de verklaring van instemming. Jullie organisatie blijft actief; lees de verklaring en stem namens de organisatie in.",
         "title": "Verklaring van instemming",
         "withdraw": "Instemming intrekken",
-        "withdrawConfirm": "Zonder instemming wordt je organisatie opgeschort: geen enkel lid kan ChatGameLab gebruiken totdat een leidinggevende opnieuw instemt. De gegevens blijven bewaard.",
+        "withdrawConfirm": "Zonder toestemming is jullie organisatie opgeschort: geen enkel lid kan {{siteName}} gebruiken totdat een leidinggevende opnieuw instemt. De gegevens blijven bewaard.",
         "withdrawFailed": "Dat is niet gelukt. Probeer het opnieuw.",
         "withdrawTitle": "Instemming intrekken?"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "Docent uitnodigen",
       "inviteTeacherDescription": "Stuur een uitnodiging naar een docent om je organisatie te joinen.",
       "inviteTeacherTitle": "Docent uitnodigen",
-      "inviteUser": "Gebruiker uitnodigen",
-      "inviteUserDescription": "Stuur een uitnodiging naar een gebruiker om je organisatie te joinen zonder specifieke rol.",
-      "inviteUserTitle": "Gebruiker uitnodigen",
       "lastHeadError": "Je bent het laatste hoofd van deze organisatie. Neem contact op met de sitebeheerders als je wilt vertrekken.",
       "leaveConfirm": "Weet je zeker dat je \"{{name}}\" wilt verlaten?",
       "leaveError": "Organisatie verlaten mislukt. Probeer het opnieuw.",
@@ -1433,7 +1316,6 @@
       "removeTitle": "Lid verwijderen",
       "removeWarning": "Deze gebruiker verliest toegang tot de organisatie.",
       "role": "Rol",
-      "searchPlaceholder": "Zoek leden...",
       "showing": "{{count}} leden",
       "sort": {
         "label": "Sorteren op",
@@ -1449,15 +1331,16 @@
         "approved": "Goedgekeurd",
         "callbackShown": "Callback: {{url}}",
         "callbackUrl": "Callbackadres",
-        "callbackUrlHint": "Hier vraagt ChatGameLab vóór elke start toestemming. De pagina moet binnen enkele seconden antwoorden.",
+        "callbackUrlHint": "Hier vraagt {{siteName}} vóór elke start toestemming. De pagina moet binnen enkele seconden antwoorden.",
         "copied": "Gekopieerd",
         "copy": "Pagina-ID kopiëren",
         "edit": "Pagina wijzigen",
         "editReapproval": "Dit adres bevindt zich op een andere website en wacht opnieuw op goedkeuring door een beheerder; tot die tijd starten er geen spellen. Een andere poort of een ander pad op dezelfde website blijft goedgekeurd.",
         "editTitle": "De pagina wijzigen",
         "empty": "Nog geen geverifieerde pagina's.",
-        "intro": "Een geverifieerde pagina is een pagina op de website van je organisatie waarop je ingebedde spellen mogen worden weergegeven. Voordat daar een spel start, vraagt ChatGameLab via de callback van de pagina of het mag starten, met de pagina-ID hieronder en de ID's van de bezoeker en de aanvraag die je pagina doorgeeft. Alleen een antwoord van {\"ok\": true} start het spel.",
+        "intro": "Een geverifieerde pagina is een pagina op de website van jullie organisatie waarop jullie ingesloten spellen mogen worden getoond. Voordat daar een spel start, vraagt {{siteName}} via de callback van de pagina of het mag starten, met de pagina-ID hieronder en de ID's van de bezoeker en het verzoek die jullie pagina doorgeeft. Alleen het antwoord {\"ok\": true} start het spel.",
         "pageId": "Pagina-ID",
+        "pageIdStays": "De pagina-ID blijft hetzelfde als je de adressen wijzigt, dus de code van jullie pagina hoeft niet te veranderen.",
         "pageUrl": "Pagina-adres",
         "pageUrlHint": "De pagina waarin je spellen worden ingebed. Alleen haar website mag ze tonen.",
         "remove": "Pagina verwijderen",
@@ -1471,20 +1354,12 @@
         "active": "Actief",
         "activeDescription": "Actieve workshops laten deelnemers meedoen en games maken.",
         "activeLabel": "Actief",
-        "addIndividual": "Organisatielid toevoegen",
         "addIndividualError": "Het toevoegen van het lid aan de workshop is mislukt.",
-        "addIndividualHint": "Een gebruiker toevoegen zet hen automatisch in workshopmodus. Ze zien dan de workshopweergave in plaats van hun normale dashboard. Doe dit alleen als dat de bedoeling is.",
-        "addIndividualStaffNote": "Hoofden en docenten moeten zelf via de workshoplijst workshops joinen - zij worden hier niet vermeld.",
-        "addIndividualSuccess": "Lid toegevoegd",
-        "addIndividualSuccessMessage": "{{name}} is aan de workshop toegevoegd.",
-        "addIndividualTitle": "Individu toevoegen aan workshop",
         "addToWorkshop": "Aan workshop toevoegen",
         "aiQualityTierHint": "Kwaliteitsniveau voor AI-antwoorden. Hogere niveaus kosten meer maar kunnen betere kwaliteit hebben. Leeg gebruikt serverstandaard.",
         "allowGameSharing": "Delen van games toestaan",
         "allowGameSharingHint": "Wanneer ingeschakeld, kunnen deelnemers deellinks voor hun games maken met gebruik van de API-sleutel van de workshop",
-        "anonymousParticipant": "Anonieme deelnemer",
         "create": "Workshop aanmaken",
-        "createFirst": "Maak je eerste workshop",
         "createInviteLink": "Uitnodigingslink maken",
         "createTitle": "Workshop aanmaken",
         "deactivate": "Deactiveren",
@@ -1507,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "Er is een uitnodiging aangemaakt. De gebruiker ziet deze bij zijn of haar openstaande uitnodigingen.",
         "inviteByEmailTitle": "Gebruiker uitnodigen voor workshop",
         "inviteCreatedAt": "Aangemaakt",
-        "inviteDescription": "Genereer een uitnodigingslink waarmee deelnemers deze workshop kunnen joinen.",
         "inviteExpiresAt": "Verloopt",
         "inviteLink": "Uitnodigingslink",
-        "inviteLinkDescription": "Deel deze link met deelnemers zodat ze de workshop kunnen joinen.",
         "inviteLinkTitle": "Uitnodigingslink voor deelnemers – {{name}}",
         "inviteUsage": "Gebruik",
         "isPaused": "Workshop pauzeren",
@@ -1526,14 +1399,11 @@
         "noDefaultModel": "Platformstandaard gebruiken",
         "noGuestToken": "Dit lid heeft geen link om opnieuw aan te melden. Alleen gasten hebben zo’n link.",
         "noIndividuals": "Geen individuele gebruikers in deze organisatie.",
-        "noParticipantToken": "Deze deelnemer heeft geen uitnodigingslink. Alleen anonieme deelnemers (gasten) hebben herbruikbare uitnodigingslinks.",
         "noParticipants": "Nog geen deelnemers",
         "noResults": "Geen workshops komen overeen met je zoekopdracht of filter.",
         "notAuthorized": "Je hebt geen toestemming om workshops te beheren. Alleen hoofden en docenten hebben toegang.",
         "participantGames": "{{count}} games",
         "participantJoined": "Toegetreden {{date}}",
-        "participantLinkTitle": "Link om opnieuw in te loggen",
-        "participantLinkTitleNamed": "Link om opnieuw in te loggen voor {{name}}",
         "participantName": "Deelnemersnaam",
         "participants": "Deelnemers",
         "promptConstraintsFallbackOrg": "De jeugd­beschermingsregel van de organisatie wordt als standaard gebruikt: {{constraint}}",
@@ -1557,7 +1427,6 @@
         "selectApiKey": "Selecteer een API-sleutel",
         "settings": "Instellingen",
         "shareGuestLink": "Link om opnieuw aan te melden weergeven",
-        "shareParticipantLink": "Link om opnieuw in te loggen tonen",
         "showOtherParticipantsGames": "Games van andere deelnemers tonen",
         "showOtherParticipantsGamesHint": "Hoofd en staf kunnen altijd alle games van deelnemers zien voor moderatie",
         "showPublicGames": "Openbare games tonen aan deelnemers",
@@ -1591,7 +1460,6 @@
       "decline": "Afwijzen",
       "declineConfirm": "Weet je zeker dat je deze uitnodiging wilt afwijzen?",
       "declineTitle": "Uitnodiging afwijzen",
-      "empty": "Geen nieuwe meldingen.",
       "inviteDescription": "Je bent uitgenodigd om mee te doen als {{role}}.",
       "inviteToJoin": "Organisatie-uitnodiging",
       "nothingNew": "Niets nieuws",
@@ -1610,8 +1478,8 @@
       "workshopInviteDescription": "Je bent uitgenodigd om deel te nemen aan deze workshop."
     },
     "organisationSuspended": {
-      "byAdmin": "De beheerder heeft de toegang van je organisatie tot ChatGameLab opgeschort. Je gegevens blijven bewaard.",
-      "consentWanted": "De toegang van je organisatie tot ChatGameLab is opgeschort totdat een van de leidinggevenden instemt met de actuele verklaring van instemming. Je gegevens blijven bewaard.",
+      "byAdmin": "De beheerder heeft de toegang van je organisatie tot {{siteName}} opgeschort. Je gegevens blijven bewaard.",
+      "consentWanted": "De toegang van je organisatie tot {{siteName}} is opgeschort totdat een van de leidinggevenden instemt met de huidige toestemmingsverklaring. Je gegevens blijven bewaard.",
       "contact": "Neem bij vragen contact op met",
       "logout": "Uitloggen",
       "title": "Organisatie opgeschort"
@@ -1643,12 +1511,16 @@
         "backToGames": "Terug naar de spellen",
         "cannotOpen": "Dit spel kan niet doorgaan",
         "cannotStart": "Dit spel kan niet starten",
+        "chooseMode": "Hoe wil je spelen?",
+        "chooseModeHint": "Praat live met het personage, of speel om de beurt door te typen of te spreken.",
         "continue": "Doorgaan",
         "inProgress": "Je hebt een spel dat nog bezig is",
         "inProgressHint": "Ga verder waar je was gebleven, of begin opnieuw vanaf het begin.",
+        "live": "Live praten",
         "noPlaysLeft": "Deze link heeft geen speelbeurten meer over, dus het spel kan niet opnieuw beginnen.",
         "offline": "Kan de spelserver niet bereiken.",
         "opening": "Het spel wordt geopend…",
+        "rounds": "Om de beurt",
         "startAnew": "Opnieuw beginnen",
         "startAnewUsesPlay": "Opnieuw beginnen gebruikt een van de speelbeurten van deze link.",
         "starting": "Het spel wordt gestart…",
@@ -1683,16 +1555,16 @@
       "about": {
         "details": "De makers beschrijven de wereld, de personages en de regels in hun eigen woorden. Terwijl je speelt, vertelt een AI het verhaal vanaf daar verder: de AI reageert op wat je typt en verzint passende afbeeldingen — daardoor verloopt geen enkele ronde hetzelfde. Als je zelf een spel bouwt, merk je al snel hoe sterk je eigen instructies het resultaat bepalen en waar een AI tegen haar grenzen aanloopt. Daar gaat het om: niet uitgelegd krijgen wat AI is, maar het zelf uitproberen.",
         "less": "Minder",
-        "link": "Meer over ChatGameLab",
+        "link": "Meer over {{siteName}}",
         "more": "Meer informatie",
-        "oneLiner": "Deze tekstavonturen zijn gemaakt met ChatGameLab: met de hand gebouwd, zonder programmeren, live verteld door een AI."
+        "oneLiner": "Deze tekstavonturen zijn gemaakt met {{siteName}}: door de makers zelf gebouwd, zonder programmeren, live verteld door een AI."
       },
       "copy": "Kopiëren",
       "copyLogin": "Log in om te kopiëren",
       "cta": {
         "button": "Gratis beginnen",
         "text": "Je eigen tekstavontuur bouwen is gratis en duurt maar een paar minuten.",
-        "title": "Maak je eigen ChatGameLab-spel"
+        "title": "Maak je eigen spel met {{siteName}}"
       },
       "download": "Downloaden",
       "gamesTitle": "Spellen van deze workshop",
@@ -1719,18 +1591,54 @@
     "search": "Zoeken",
     "searchPlaceholder": "Zoek leden...",
     "serverSettings": {
+      "branding": {
+        "changed": "Gewijzigd",
+        "description": "Hoe deze site zich presenteert: de naam in het browsertabblad en in teksten, wie de site beheert en welke links worden weergegeven. Laat een link leeg om deze te verbergen.",
+        "errors": {
+          "nameRequired": "De site heeft een naam nodig.",
+          "notEmail": "Dit is geen e-mailadres.",
+          "notUrl": "Dit is geen webadres. Het begint met https:// of http://."
+        },
+        "fields": {
+          "aiInsightsUrl": "Over AI-inzichten",
+          "apiKeyFaqUrl": "Vragen over AI-sleutels",
+          "contactUrl": "Contact",
+          "creditName": "Geprogrammeerd door",
+          "creditUrl": "Hun website",
+          "educatorInfoUrl": "Informatie voor docenten",
+          "gameTipsUrl": "Tips voor het maken van spellen",
+          "helpUrl": "Help",
+          "operatorLegalName": "Juridische naam van de exploitant (voor juridische teksten)",
+          "operatorName": "Beheerder",
+          "operatorUrl": "Website van de beheerder",
+          "privacyUrl": "Privacybeleid",
+          "reportGameUrl": "Een spel melden",
+          "siteName": "Sitenaam",
+          "supportEmail": "E-mailadres voor ondersteuning",
+          "termsUrl": "Gebruiksvoorwaarden",
+          "websiteUrl": "Website"
+        },
+        "groups": {
+          "credit": "Vermelding in de voettekst",
+          "identity": "Naam en beheerder",
+          "links": "Links"
+        },
+        "hidden": "Verborgen",
+        "reset": "Terug naar de standaard",
+        "resetTo": "Terug naar de standaard: {{value}}",
+        "title": "Vormgeving"
+      },
       "constraints": {
-        "description": "Definieer verplichte AI-regels op basis van de leeftijdsgroep van de speler. Deze jeugd­beschermingsregels worden bij elke AI-aanroep meegestuurd. Ze gelden voor alle ingelogde gebruikers buiten de workshopmodus.",
+        "changed": "Gewijzigd",
+        "description": "Verplichte AI-regels op basis van de leeftijdsgroep van de speler. Ze gelden bij elke AI-aanroep van ingelogde gebruikers buiten de workshopmodus. Elke regel begint als de standaard van de site; je kunt deze wijzigen en op elk moment terugkeren naar de standaard.",
+        "reset": "Terug naar de standaard",
         "title": "Jeugd­beschermingsregels per leeftijdsgroep",
         "u13Hint": "Toegevoegd aan elke AI-prompt voor aangemelde gebruikers van 13-17 jaar zonder geregistreerde ouderlijke toestemming.",
         "u13Label": "Jeugd­beschermingsregel voor gebruikers van 13–17 jaar, zonder ouderlijke toestemming (U13)",
-        "u13Placeholder": "bijv. Zorg dat alle inhoud strikt geschikt blijft voor tieners. Geen geweld, geen romantische inhoud, geen horrorthema’s.",
         "u13pHint": "Toegevoegd aan elke AI-prompt voor aangemelde gebruikers van 13-17 jaar met geregistreerde ouderlijke toestemming.",
         "u13pLabel": "Jeugd­beschermingsregel voor gebruikers van 13–17 jaar, met ouderlijke toestemming (U13p)",
-        "u13pPlaceholder": "bijv. Leeftijdsgeschikte inhoud voor tieners waarvan de ouders toestemming hebben gegeven. Sommige volwassen thema's toegestaan, geen expliciete inhoud.",
         "u18Hint": "Geïnjecteerd in elke AI-prompt voor ingelogde gebruikers van 18 jaar en ouder.",
-        "u18Label": "Jeugd­beschermingsregel voor gebruikers van 18 jaar en ouder (U18)",
-        "u18Placeholder": "bijv. Houd de inhoud gepast. Vermijd expliciet geweld of seksuele inhoud."
+        "u18Label": "Jeugd­beschermingsregel voor gebruikers van 18 jaar en ouder (U18)"
       },
       "defaultTier": {
         "description": "Serverbrede terugvaloptie wanneer geen specifiek niveau is ingesteld op workshop-, instituut- of gebruikersniveau. Hogere niveaus kosten meer maar kunnen betere kwaliteit hebben.",
@@ -1752,7 +1660,151 @@
         "description": "Kwaliteitsniveau wanneer de gratis API-sleutel actief is. Hogere niveaus kosten meer maar kunnen betere kwaliteit hebben. Laat leeg om het standaardniveau te gebruiken.",
         "title": "Gratis AI-kwaliteitsniveau"
       },
+      "mail": {
+        "clearPassword": "Wachtwoord verwijderen",
+        "consentCopy": "Kopieën van instemmingen naar",
+        "consentCopyHint": "Ontvangt een kopie van de instemming van elke organisatie. Leeg: het e-mailadres voor ondersteuning.",
+        "description": "De server waarlangs {{siteName}} e-mails verstuurt, zoals de bevestiging van de instemming van een organisatie. Zonder server worden e-mails alleen in het logboek geschreven.",
+        "from": "Afzender",
+        "fromHint": "Leeg: de gebruikersnaam is de afzender.",
+        "fromPlaceholder": "Naam \u003cnoreply@example.org\u003e",
+        "host": "Server",
+        "hostHint": "Alleen de hostnaam, zonder poort. Leeg: e-mails worden alleen gelogd.",
+        "password": "Wachtwoord",
+        "passwordNone": "Geen wachtwoord ingesteld.",
+        "passwordSet": "Er is een wachtwoord ingesteld. Laat leeg om het te behouden.",
+        "port": "Poort",
+        "portHint": "587 met STARTTLS, 465 met TLS.",
+        "save": "Opslaan",
+        "saveFailed": "Opslaan is niet gelukt. Controleer de velden.",
+        "title": "Mailserver",
+        "user": "Gebruikersnaam"
+      },
+      "mode": {
+        "development": "Ontwikkeling",
+        "label": "Modus",
+        "production": "Productie"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. Ander model toewijzen",
+          "model": "Model",
+          "modelHint": "Alleen modellen uit de modellijst die bij deze taak passen. Standaard: {{model}}",
+          "quality": "Beeldkwaliteit",
+          "qualityHint": "De belangrijkste factor voor de kosten en duur van een beeld. Standaard: {{quality}}",
+          "reset": "Terug naar de standaard",
+          "title": "Een model toewijzen",
+          "where": "{{task}} op niveau {{tier}}"
+        },
+        "assignments": {
+          "description": "Welk model elke kwaliteitslaag voor elke taak gebruikt. Klik op een model om een ander model uit de modellijst toe te wijzen. Nieuwe sessies gebruiken de wijziging; actieve sessies behouden hun modellen.",
+          "title": "{{platform}}: modellen per niveau"
+        },
+        "entry": {
+          "codeRead": "De eigen waarden van de engine: vanaf {{date}}, bron: {{source}}",
+          "makes": "Produceert",
+          "model": "Modelnaam",
+          "modelHint": "Precies zoals de aanbieder het model noemt, bijvoorbeeld gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Audio-invoer per miljoen tokens",
+            "audioOutputPerMTok": "Audio-uitvoer per miljoen tokens",
+            "audioPerMinute": "Audio per minuut",
+            "cachedAudioInputPerMTok": "Gecachete audio-invoer per miljoen tokens",
+            "cachedInputPerMTok": "Gecachete invoer per miljoen tokens",
+            "inputPerMTok": "Invoer per miljoen tokens",
+            "outputPerMTok": "Uitvoer per miljoen tokens",
+            "perImage": "Per beeld"
+          },
+          "prices": "Prijzen",
+          "pricesHint": "In dollars, zoals vermeld op de prijspagina van de aanbieder. Laat een veld leeg als het model niet op die manier wordt gefactureerd.",
+          "pricesListed": "Wordt één keer per dag opgehaald bij {{source}}, voor het laatst op {{date}}. Deze prijs kan hier niet worden gewijzigd.",
+          "remove": "Model verwijderen",
+          "reset": "Terug naar de waarden van de engine",
+          "takes": "Verwerkt",
+          "window": "Contextvenster (tokens)",
+          "windowHint": "Hoeveel een aanroep mag bevatten. Verhaal- en vertelmodellen hebben dit nodig, anders wordt een lang verhaal nooit ingekort."
+        },
+        "fixed": "De modellen van dit platform worden door de engine bepaald en kunnen hier niet worden gewijzigd.",
+        "media": {
+          "audio": "audio",
+          "image": "beelden",
+          "text": "tekst"
+        },
+        "price": {
+          "audioInputPerMTok": "audio in {{value}}/M",
+          "audioOutputPerMTok": "audio uit {{value}}/M",
+          "audioPerMinute": "{{value}}/min",
+          "cachedAudioInputPerMTok": "gecachete audio {{value}}/M",
+          "cachedInputPerMTok": "gecachet {{value}}/M",
+          "inputPerMTok": "invoer {{value}}/M",
+          "none": "Geen prijs",
+          "outputPerMTok": "uitvoer {{value}}/M",
+          "perImage": "{{value}}/beeld"
+        },
+        "probe": {
+          "answers": "Antwoordt (kosten {{cost}})",
+          "answersUnpriced": "Antwoordt (kosten onbekend)",
+          "button": "Testen",
+          "failed": "Antwoordt niet: {{message}}",
+          "none": "Modellen voor deze taak kunnen nog niet worden getest."
+        },
+        "quality": {
+          "high": "hoog",
+          "low": "laag",
+          "medium": "gemiddeld"
+        },
+        "refused": "De engine heeft deze wijziging geweigerd",
+        "resetAll": {
+          "assignments": {
+            "message": "Elk niveau gebruikt voor elke taak weer het eigen model van de engine, en beelden gebruiken weer de eigen kwaliteit van de engine. Nieuwe sessies gebruiken de standaarden; actieve sessies behouden hun modellen.",
+            "title": "{{platform}}: terug naar de standaardmodellen?"
+          },
+          "button": "Alles terugzetten naar de standaard",
+          "confirm": "Terugzetten",
+          "entries": {
+            "message": "Elk model van de engine krijgt de eigen waarden van de engine terug, en toegevoegde modellen die door geen enkel niveau worden gebruikt, worden verwijderd. Toegevoegde modellen die door een niveau worden gebruikt, behouden hun gegevens.",
+            "title": "{{platform}}: terug naar de modellijst van de engine?"
+          }
+        },
+        "table": {
+          "add": "Model toevoegen",
+          "added": "Toegevoegd",
+          "description": "Wat elk model verwerkt en produceert, de prijzen in dollars en het contextvenster. De kosten worden op basis van deze waarden berekend. Modellen die door geen enkel niveau worden gebruikt, worden grijs weergegeven. Wijzigingen aan de eigen modellen van de engine blijven gelden tot de volgende appversie.",
+          "edit": "Gegevens bewerken",
+          "makes": "produceert",
+          "read": "Prijs vanaf {{date}}, bron: {{source}}",
+          "stale": "Door update teruggezet",
+          "takes": "Verwerkt",
+          "title": "{{platform}}: modellijst",
+          "unused": "Niet in gebruik",
+          "windowValue": "venster {{tokens}} tokens"
+        },
+        "task": "Taak",
+        "types": {
+          "hearing": "Spraakinvoer",
+          "image": "Beelden",
+          "live": "Live stem",
+          "speech": "Vertelling",
+          "story": "Verhaal",
+          "tooling": "Hulpmiddelen"
+        },
+        "unpriced": "Dit model heeft geen vermelding in de modellijst: de kosten worden niet berekend en een verhaal dat dit model gebruikt, wordt nooit ingekort."
+      },
       "notAuthorized": "Je hebt geen toegang tot serverinstellingen. Admin-toegang vereist.",
+      "sessionRetention": {
+        "description": "Sessies die zo lang niet zijn gespeeld, worden verwijderd. 0 bewaart alle sessies.",
+        "hint": "Wordt binnen een uur van kracht.",
+        "label": "Uren",
+        "title": "Bewaartermijn van sessies"
+      },
+      "tabs": {
+        "ai": "AI en sleutels",
+        "branding": "Vormgeving",
+        "general": "Algemeen",
+        "mail": "E-mail",
+        "models": "AI-modellen",
+        "youthProtection": "Jeugdbescherming"
+      },
       "title": "Serverinstellingen",
       "updates": {
         "checkNow": "Op updates controleren",
@@ -1815,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Mediapedagogisch werk met ChatGameLab",
-          "title": "Over ChatGameLab"
-        },
-        "jff": {
-          "description": "Projectcoördinator en leidende organisatie.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Lees meer over het onderwijsproject achter dit platform.",
-          "title": "ChatGameLab-project"
-        },
-        "title": "Over ChatGameLab"
-      },
-      "lastPlayed": {
-        "empty": "Nog geen speelgeschiedenis. Begin met het spelen van een spel!",
-        "title": "Laatst gespeeld",
-        "viewAll": "Alle spellen"
-      },
-      "myGames": {
-        "empty": "Nog geen games. Maak je eerste game!",
-        "title": "Mijn games",
-        "viewAll": "Alle creaties"
-      },
-      "myWorkshops": {
-        "empty": "Geen actieve workshops. Maak een workshop in je organisatie!",
-        "title": "Mijn workshops",
-        "viewAll": "Alle workshops"
-      },
-      "newGames": {
-        "empty": "Nog geen games beschikbaar.",
-        "title": "Nieuwe games",
-        "viewAll": "Alle games"
-      },
-      "popularGames": {
-        "empty": "Nog geen games beschikbaar.",
-        "plays": "{{count}} keer gespeeld",
-        "title": "Populaire games",
-        "viewAll": "Alle games"
-      }
-    },
     "continue": {
       "go": "Doorgaan",
       "hint": "ga verder waar je gebleven was",
       "messages_one": "{{count}} bericht",
       "messages_other": "{{count}} berichten",
-      "title": "Spel hervatten"
+      "title": "Verder spelen"
     },
     "fresh": {
-      "by": "door {{name}}",
       "empty": "Nog geen nieuwe spellen.",
       "title": "Nieuwe spellen",
       "viewAll": "Galerij bekijken"
     },
     "hero": {
       "create": "Maken",
-      "greeting": "Hoi {{name}}. Wat zullen we vandaag \u0003cmark\u0003bouwen\u0003c/mark\u0003?",
-      "greetingNoName": "Hoi. Wat zullen we vandaag \u0003cmark\u0003bouwen\u0003c/mark\u0003?",
-      "journal": "Labjournaal · {{date}}",
+      "greeting": "Hoi {{name}}. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
+      "greetingNoName": "Hoi. Wat zullen we vandaag \u003cmark\u003ebouwen\u003c/mark\u003e?",
       "promptLabel": "Beschrijf een spelidee",
-      "promptPlaceholder": "Beschrijf een spelidee… de AI helpt je het uit te werken"
+      "promptPlaceholder": "Beschrijf je spelidee…"
     },
     "lab": {
       "gamesCreated": "spellen die je hebt bedacht",
@@ -1886,9 +1893,8 @@
       "title": "Jouw lab tot nu toe"
     },
     "links": {
-      "about": "Over ChatGameLab",
-      "educators": "Voor onderwijzers",
-      "jff": "JFF – Institut für Medienpädagogik"
+      "about": "Over {{siteName}}",
+      "educators": "Voor onderwijzers"
     },
     "ownGames": {
       "empty": "Nog geen spellen. Beschrijf hierboven een idee en maak je eerste spel!",
@@ -1901,15 +1907,6 @@
       "plays_other": "{{count}} keer gespeeld",
       "title": "Populairst"
     },
-    "quickActions": {
-      "createNewGame": "Nieuwe game maken",
-      "createWorkshop": "Workshop maken",
-      "importGame": "Game importeren",
-      "inviteMembers": "Leden uitnodigen",
-      "startNewGame": "Nieuwe game starten",
-      "title": "Snelle acties"
-    },
-    "someone": "iemand",
     "untitled": "Naamloos",
     "untitledGame": "Naamloos spel",
     "version": {
@@ -1927,6 +1924,8 @@
     "aiError": "De AI-service gaf een fout. Probeer het opnieuw.",
     "backendUserFetch": "Gebruikersgegevens laden vanaf de server is mislukt. Probeer het opnieuw.",
     "billingNotActive": "Je OpenAI-account is niet actief. Controleer je facturatiegegevens op https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "De callback moet op de website van de pagina staan: hetzelfde schema en dezelfde host, bijvoorbeeld voor beide https://example.org.",
+    "callbackUrlInvalid": "Vul het volledige callbackadres in, bijvoorbeeld https://example.org/chatgamelab-callback.",
     "checkRunning": "Er wordt al gecontroleerd op nieuwe versies.",
     "checkTooSoon": "De vorige controle vond minder dan een minuut geleden plaats. Probeer het zo opnieuw.",
     "conflict": "Deze actie botst met bestaande gegevens. Probeer het opnieuw.",
@@ -1948,6 +1947,7 @@
     "notFound": "De gevraagde resource is niet gevonden.",
     "orgVerificationRequired": "Je OpenAI-organisatie moet worden geverifieerd om de beeldgeneratiefunctie te gebruiken. Verifieer via https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Je organisatie is opgeschort. Je gegevens blijven bewaard.",
+    "pageUrlInvalid": "Vul het volledige adres van de pagina in, bijvoorbeeld https://example.org/play.",
     "previousResponseNotFound": "De AI is de draad van dit gesprek kwijt. Dit kan gebeuren na langere inactiviteit. Start een nieuwe sessie om verder te spelen.",
     "publicDescriptionTooLong": "De beschrijving mag maximaal 2000 tekens lang zijn.",
     "publicSlugInvalid": "Gebruik a–z, 0–9 en enkele streepjes, 3 tot 60 tekens.",
@@ -1994,11 +1994,11 @@
       "greeting": "Hallo {{name}},",
       "operator": "Beheerder",
       "organisation": "Organisatie",
-      "registered": "de organisatie ‘{{organisation}}’ is nu actief op ChatGameLab. Je bent de leidinggevende en kunt nu workshops aanmaken.",
-      "renewed": "bedankt! ChatGameLab heeft nu de instemming van organisatie ‘{{organisation}}’ met de actuele verklaring van instemming.",
-      "signature": "Je ChatGameLab-team\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: organisatie ‘{{organisation}}’ is actief – verklaring van instemming",
-      "subjectRenewed": "ChatGameLab: verklaring van instemming voor ‘{{organisation}}’ bevestigd (versie {{version}})",
+      "registered": "de organisatie “{{organisation}}” is nu actief op {{siteName}}. Je bent de leidinggevende en kunt nu workshops aanmaken.",
+      "renewed": "bedankt! {{siteName}} heeft nu de toestemming van de organisatie “{{organisation}}” voor de huidige toestemmingsverklaring.",
+      "signature": "Je team van {{siteName}}\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: organisatie “{{organisation}}” is actief – toestemmingsverklaring",
+      "subjectRenewed": "{{siteName}}: toestemmingsverklaring voor “{{organisation}}” bevestigd (versie {{version}})",
       "version": "Versie",
       "versionValue": "{{version}} (per {{date}})"
     }
@@ -2011,10 +2011,8 @@
     "filters": {
       "all": "Alle games",
       "mine": "Mijn games",
-      "public": "Openbare games",
-      "workshop": "Workshopgames"
+      "public": "Openbare games"
     },
-    "gameType": "Game",
     "infoModal": {
       "body": "Je bent de workshopmodus binnengegaan. In deze modus is alles wat je doet gekoppeld aan deze workshop - games die je maakt, speelsessies en deellinks.\n\nJe kunt op elk moment vertrekken. Weggaan beëindigt de workshop niet en verwijdert niets wat je hebt gemaakt.",
       "dontShowAgain": "Niet opnieuw tonen",
@@ -2039,8 +2037,7 @@
     },
     "showInviteLink": "Uitnodigingslink tonen",
     "showPublicPageLink": "Link naar openbare pagina tonen",
-    "title": "Mijn workshop",
-    "you": "Jij"
+    "title": "Mijn workshop"
   },
   "navigation": {
     "adminPanel": "Beheerpaneel",
@@ -2072,12 +2069,14 @@
       "adapted-style": "Stijl",
       "cast": "Stemmen casten",
       "cast-brief": "Personages",
+      "character": "Personage",
       "condense-scenario": "Scenario inkorten",
       "condensed-scenario": "Scenario",
       "director": "Regie",
       "expand": "Vertellen",
       "gallery-image": "Galerijafbeelding",
       "greeting": "Tekst genereren",
+      "hearing": "Spraak begrijpen",
       "image": "Afbeelding tekenen",
       "image-prompt": "Afbeelding beschrijven",
       "image-style": "Stijl aanpassen",
@@ -2087,8 +2086,6 @@
       "observer": "Regie",
       "opening-brief": "Hoe het begint",
       "outline": "Scène plannen",
-      "portrait": "Portret tekenen",
-      "portrait-prompt": "Portret beschrijven",
       "props-store": "Spelstatus",
       "rephrase": "Actie herformuleren",
       "rephrase-audio": "Spraak begrijpen",
@@ -2190,29 +2187,69 @@
       "sourceUnknown": "Onbekend"
     },
     "insights": {
+      "audioTokens": "{{n}} audiotokens",
+      "blockFailed": "{{name}} kon niet worden gelezen: {{error}}",
+      "blockNoDetail": "Geen details voor {{name}}.",
+      "carries": "draagt",
+      "classImage": "Afbeelding",
+      "classLive": "Livegesprek",
+      "classText": "Tekst",
+      "classTextAndAudio": "Tekst en audio",
+      "classUnknown": "Onbekend",
       "close": "Sluiten",
       "collapse": "Inklappen",
+      "context": "context",
+      "costNote": "Geschat op basis van de prijzen van {{date}}. De werkelijke rekening van de AI-aanbieder kan afwijken.",
+      "costNoteUndated": "Een schatting. De werkelijke rekening van de AI-aanbieder kan afwijken.",
+      "costSoFar": "Kosten tot nu toe",
       "empty": "Er is nog niets uitgevoerd.",
+      "endOfUtterance": "(einde van de uiting)",
       "expand": "Uitklappen",
       "feed": "Geschiedenis",
+      "fill": "{{share}}% · {{tokens}} van {{window}} tokens",
       "hide": "Inzichten verbergen",
+      "images": "{{n}} afbeeldingen",
       "label": "Inzichten",
+      "lastCarried": "laatst gedragen",
+      "lastInputs": "laatste invoer",
+      "lastOutputs": "laatste uitvoer",
+      "loading": "laden…",
+      "model": "model",
+      "newLines": "Nieuw",
+      "newestFirst": "{{title}} – nieuwste eerst",
       "noProblems": "Tot nu toe geen problemen.",
+      "nothingSpent": "Nog niets verbruikt.",
       "pickBlock": "Klik op een blok of verbinding in de pijplijn om te lezen wat het heeft gedaan.",
+      "role": "rol",
       "settingEmpty": "Het spel laat dit leeg.",
       "show": "Inzichten tonen",
+      "spent": "verbruikt",
+      "state": "toestand",
       "tabGuardrail": "Beschermingsregel",
       "tabProblems": "Problemen",
       "tabSelected": "Geselecteerd",
-      "tabUsage": "Gebruik"
+      "tabUsage": "Gebruik",
+      "tokens": "{{n}} tokens",
+      "transcript": "gesprek",
+      "type": "type",
+      "wireEmpty": "Er is nog niets over deze verbinding gegaan.",
+      "wireFailed": "Deze verbinding kon niet worden gelezen: {{error}}",
+      "wireNoDetail": "Geen details voor deze verbinding."
     },
     "launch": {
+      "chooseMode": "Hoe wil je spelen?",
+      "live": "Live praten",
       "noGame": "Deze pagina heeft een spel nodig om te kunnen spelen: open de pagina via de pagina van een spel.",
+      "rounds": "Om de beurt, getypt of gesproken",
       "starting": "Het spel wordt gestart…"
     },
     "over": {
       "contentPolicy": "Dit spel is gestopt door de AI-aanbieder: het gesprek ging een richting uit die volgens de veiligheidsregels niet is toegestaan. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten.",
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
+    },
+    "picture": {
+      "enlarge": "Afbeelding vergroten",
+      "scene": "Afbeelding van de scène"
     },
     "pipeline": {
       "compact": "Thread comprimeren",
@@ -2234,6 +2271,7 @@
       "injectionSent": "Naar het gesprek verzonden"
     },
     "problems": {
+      "chooseMode": "Dit spel kan live of om de beurt worden gespeeld: kies één optie.",
       "denied": "Je mag dit spel niet spelen.",
       "failed": "Er is iets misgegaan en het spel kan niet verdergaan.",
       "genre": "De beschikbare AI-sleutel kan dit soort spel niet uitvoeren.",
@@ -2249,12 +2287,15 @@
       "unreachable": "De AI-aanbieder antwoordt momenteel niet, dus het spel kan niet verdergaan. Probeer het over een paar minuten opnieuw."
     },
     "promptNames": {
+      "character": "Het personage (systeembericht)",
       "condense-scenario": "Scenario inkorten",
       "conversation-policy": "Hoe het personage praat",
       "director": "Regie",
       "expand": "Een beurt vertellen",
       "game-master": "Spelleider (systeembericht)",
       "greeting": "Eerste woorden",
+      "hear-player": "Spraak begrijpen",
+      "hold-the-line": "Volhouden",
       "image-style": "Stijl aanpassen",
       "opening": "Opening",
       "opening-expand": "De opening vertellen",
@@ -2300,56 +2341,66 @@
     "talk": {
       "hearing": "Ik hoor wat je zegt…",
       "hold": "Ingedrukt houden om te praten",
-      "recording": "Luisteren… loslaten om te verzenden"
+      "holdOrTap": "Ingedrukt houden om te praten, of tikken om te starten en te stoppen",
+      "latched": "Luisteren… tik om te stoppen",
+      "live": "Luistert",
+      "pauseAction": "Gesprek pauzeren",
+      "paused": "Gepauzeerd",
+      "pausing": "Pauzeren…",
+      "pausingAction": "Gesprek wordt gepauzeerd",
+      "pushToTalk": "Drukken om te praten",
+      "pushToTalkOff": "Drukken om te praten staat uit: het personage hoort je de hele tijd. Klik zodat het je alleen hoort terwijl je een knop ingedrukt houdt.",
+      "pushToTalkOn": "Drukken om te praten staat aan: het personage hoort je alleen terwijl je de knop ingedrukt houdt. Klik om het uit te zetten.",
+      "recording": "Luisteren… loslaten om te verzenden",
+      "resumeAction": "Gesprek hervatten",
+      "resuming": "Hervatten…",
+      "resumingAction": "Gesprek wordt hervat"
     },
     "wires": {
-      "adapted-style\u0003eimage-prompt": "stijl",
-      "adapted-style\u0003eimage-style": "verzoek",
-      "adapted-style\u0003estart-game": "klaar",
-      "cast\u0003live-a:voiceA": "stem",
-      "cast\u0003live-b:voiceB": "stem",
-      "cast\u0003start-game": "klaar",
-      "cast-brief\u0003cast": "personages",
-      "condense-scenario\u0003econdensed-scenario": "antwoord",
-      "condensed-scenario\u0003econdense-scenario": "verzoek",
-      "condensed-scenario\u0003eimage-prompt": "scenario",
-      "condensed-scenario\u0003estart-game": "klaar",
-      "director\u0003live-a": "inworp",
-      "director\u0003live-b": "inworp",
-      "gallery-image\u00003estart-game": "klaar",
-      "greeting\u00003elive-session": "eerste woorden",
-      "greeting\u00003estart-game": "klaar",
-      "greeting\u0003live-a": "eerste woorden",
-      "image-prompt\u0003eimage": "prompt",
-      "image-style\u0003eadapted-style": "antwoord",
-      "live-a\u0003director": "transcript",
-      "live-b\u0003director": "transcript",
-      "live-session\u0003eobserver": "transcript",
-      "observer\u00003elive-session": "invoeging",
-      "observer\u0003elive-session": "hint",
-      "opening-brief\u00003egreeting": "instructie",
-      "outline\u0003eexpand": "plan",
-      "outline\u0003eimage-prompt": "scène",
-      "outline\u0003eprops-store": "wijzigingen",
-      "player-input-audio\u0003elive-session": "spraak",
-      "player-input-audio\u0003erephrase-audio": "spraak",
-      "player-input-audio\u0003live-a": "spraak",
-      "player-input-audio\u0003live-b": "spraak",
-      "player-input-text\u0003erephrase": "actie",
-      "portrait\u0003estart-game": "klaar",
-      "portrait-prompt\u0003eportrait": "prompt",
-      "props-store\u0003eoutline": "status",
-      "rephrase\u0003eoutline": "actie",
-      "rephrase-audio\u0003eoutline": "actie",
-      "start-game\u0003elive-session": "aanwijzing",
-      "start-game\u0003eoutline": "prompt",
-      "start-game\u0003live-a": "startsein",
-      "start-game\u0003live-b": "startsein",
-      "voice\u00003elive-session:secondary": "stemstijl",
-      "voice\u00003elive-session:voice": "stem",
-      "voice\u00003estart-game": "klaar",
-      "voice-brief\u00003evoice:description": "beschrijving",
-      "voice-brief\u00003evoice:voice": "reserve-stem"
+      "adapted-style\u003eimage-prompt": "stijl",
+      "adapted-style\u003eimage-style": "verzoek",
+      "adapted-style\u003estart-game": "klaar",
+      "cast-brief\u003ecast": "personages",
+      "cast\u003elive-a:voiceA": "stem",
+      "cast\u003elive-b:voiceB": "stem",
+      "cast\u003estart-game": "klaar",
+      "condense-scenario\u003econdensed-scenario": "antwoord",
+      "condensed-scenario\u003econdense-scenario": "verzoek",
+      "condensed-scenario\u003eimage-prompt": "scenario",
+      "condensed-scenario\u003estart-game": "klaar",
+      "director\u003elive-a": "injectie",
+      "director\u003elive-b": "injectie",
+      "gallery-image\u003estart-game": "klaar",
+      "greeting\u003elive-a": "eerste woorden",
+      "greeting\u003elive-session": "eerste woorden",
+      "greeting\u003estart-game": "klaar",
+      "image-prompt\u003eimage": "prompt",
+      "image-style\u003eadapted-style": "antwoord",
+      "live-a\u003edirector": "transcript",
+      "live-b\u003edirector": "transcript",
+      "live-session\u003eobserver": "transcript",
+      "observer\u003elive-session": "injectie",
+      "opening-brief\u003egreeting": "opdracht",
+      "outline\u003eexpand": "plan",
+      "outline\u003eimage-prompt": "scène",
+      "outline\u003eprops-store": "wijzigingen",
+      "player-input-audio\u003elive-a": "spraak",
+      "player-input-audio\u003elive-b": "spraak",
+      "player-input-audio\u003elive-session": "spraak",
+      "player-input-audio\u003erephrase-audio": "spraak",
+      "player-input-text\u003erephrase": "actie",
+      "props-store\u003eoutline": "stand",
+      "rephrase-audio\u003eoutline": "actie",
+      "rephrase\u003eoutline": "actie",
+      "start-game\u003elive-a": "startsein",
+      "start-game\u003elive-b": "startsein",
+      "start-game\u003elive-session": "startsein",
+      "start-game\u003eoutline": "prompt",
+      "voice-brief\u003evoice:description": "beschrijving",
+      "voice-brief\u003evoice:voice": "reservestem",
+      "voice\u003elive-session:secondary": "stembeschrijving",
+      "voice\u003elive-session:voice": "stem",
+      "voice\u003estart-game": "klaar"
     }
   }
 }

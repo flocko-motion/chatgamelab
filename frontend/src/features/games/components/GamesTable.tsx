@@ -6,7 +6,7 @@ import { GAME_LIST_PRESETS } from "../lib/gameListPresets";
 import { emptyListDescription, getGameDateLabel } from "../lib";
 import { useGamesTable, type UseGamesTableOptions } from "../hooks/useGamesTable";
 import { useGameColumns } from "./useGameColumns";
-import { GameCard } from "./GameCard";
+import { GameCard } from "@components/GameCard";
 import { GameEditor } from "./editor/GameEditor";
 import { SponsorGameModal } from "./SponsorGameModal";
 import { WorkshopBadges } from "./WorkshopBadges";
@@ -47,7 +47,7 @@ export function GamesTable(props: GamesTableProps) {
       <GameCard
         game={game}
         onEdit={() => state.view(game)}
-        editLabel={p.canEdit ? t("editGame") : t("games.editor.open")}
+        editLabel={t("edit")}
         onOpen={(canStartNew) => state.openGame(game, session, canStartNew)}
         playLabel={t("allGames.play")}
         hasSession={hasSession}

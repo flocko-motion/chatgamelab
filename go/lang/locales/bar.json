@@ -1,18 +1,17 @@
 {
-  "_sourceHash": "98425c3aa434b7f9",
   "auth": {
     "ageGroup": {
       "description": "Des hilft uns, de richtigen Schutz- und Inhoitrichtlinien auf dei Konto o'zuwenden.",
       "label": "Oit- und Schutzgruppn",
       "u13": "13–17 Joahr, ohn Elternerlaubnis",
-      "u13Description": "Du derfst ChatGameLab nutzn. Bei dei Konto galten strengere Schutzeinstellungen.",
+      "u13Description": "Du kannst {{siteName}} hernehmen. Für dei Konto gelten strengere Schutzeinstellungen.",
       "u13p": "13–17 Joahr, mit Elternerlaubnis",
-      "u13pDescription": "Du derfst ChatGameLab nutzn, wenn dei Eltern z'stimm.",
+      "u13pDescription": "Du kannst {{siteName}} hernehmen, wenn dei Eltern einverstanden san.",
       "u18": "18 Joahr oder oider",
-      "u18Description": "Du derfst ChatGameLab nutzn.",
+      "u18Description": "Du kannst {{siteName}} hernehmen.",
       "under13": "Unter 13 Joahr",
-      "under13Blocker": "Du kannst no koa eigne Konto aufmacha. Wennst unter 13 bist, derfst ChatGameLab bloß über a Jugendorganisation nutzn.",
-      "under13Description": "Du kannst no koa eigne Konto aufmacha. Wennst unter 13 bist, derfst ChatGameLab bloß über a Jugendorganisation nutzn."
+      "under13Blocker": "Du kannst no koa eigenes Konto erstellen. Wennst unter 13 bist, kannst {{siteName}} nur über a Jugendeinrichtung hernehmen.",
+      "under13Description": "Du kannst no koa eigenes Konto erstellen. Wennst unter 13 bist, kannst {{siteName}} nur über a Jugendeinrichtung hernehmen."
     },
     "guest": {
       "leaveConfirm": {
@@ -39,19 +38,13 @@
         "message": "Bitte wart a kloans Augnblick, während ma di auf d'Login-Seitn umleiten.",
         "title": "Umleitung zu Auth0..."
       },
-      "role": {
-        "admin": "Als Admin einloggn",
-        "guest": "Als Gast einloggn",
-        "student": "Als Schülerin/Schüler einloggn",
-        "teacher": "Als Lehrer/in einloggn"
-      },
       "unavailable": {
         "message": "Auf dera Instanz gibt’s koa Anmeldung. Gäste in am Workshop kenna stattdessen ihrn Code eingeben.",
         "title": "Anmeldung ned verfügbar"
       }
     },
     "organizationRegistration": {
-      "accountNameDescription": "So erscheinst du in ChatGameLab (höchstens 24 Zeichen).",
+      "accountNameDescription": "So wirst in {{siteName}} angezeigt (höchstens 24 Zeichen).",
       "accountNameLabel": "Anzeigename",
       "cityLabel": "Ort",
       "confirmAdult": "I bin mindestens 18 Johr alt.",
@@ -60,9 +53,10 @@
         "emailDescription": "An de Adresse schicken ma de Bestätigung mit’m Text vo da Erklärung.",
         "introExisting": "Für eure Organisation „{{name}}“ gibt’s jetzt a Einverständniserklärung, de online bestätigt wird. Sie ersetzt de bisher unterschriebene Nutzungsvereinbarung. Bitte lies’s und stimm im Namen eurer Einrichtung zua.",
         "introNewVersion": "De Einverständniserklärung is aktualisiert worn (Version {{version}}). Bitte lies de neue Fassung und stimm im Namen eurer Organisation „{{name}}“ zua.",
-        "introWithdrawn": "De Zustimmung eurer Organisation „{{name}}“ zur Einverständniserklärung is widerrufen worn, drum is sie ausgsetzt. Bitte lies de Erklärung und stimm im Namen eurer Einrichtung zua, damit’s ChatGameLab wieder nutzen könnt’s.",
+        "introWithdrawn": "Die Zustimmung von eurer Organisation „{{name}}“ zur Einverständniserklärung is widerrufen worden, drum is sie ausgsetzt. Bitte lies die Erklärung und stimm im Namen eurer Einrichtung zua, damit ihr {{siteName}} wieder hernehmen könnt.",
+        "later": "Später",
         "logout": "Abmelden",
-        "oneHeadIsEnough": "Es reicht, wenn oane aus da Organisationsleitung zustimmt. Bis dahin is eure Organisation ausgsetzt: De Mitglieder kenna ChatGameLab ned nutzen.",
+        "oneHeadIsEnough": "Es reicht, wenn eine Leitung von der Organisation zustimmt. Bis dahin is eure Organisation ausgsetzt: Ihre Mitglieder können {{siteName}} ned hernehmen.",
         "submit": "Zustimmen",
         "title": "Einverständniserklärung bestätigen"
       },
@@ -123,23 +117,8 @@
         "tooLong": "Höchstens {{max}} Zeichen. Bitte kürzen oder an Vorschlag auswählen."
       }
     },
-    "participant": {
-      "leaveConfirm": {
-        "confirm": "Workshop verlaffa",
-        "message": "Bist da sicha, dassd diesen Workshop verlaffa mogst? Zum Wiedaeinsteign brauchst a neie Einladungslink.",
-        "title": "Workshop verlaffa?"
-      },
-      "leaveWorkshop": "Workshop verlaffa",
-      "organization": "Organisation",
-      "role": "Workshop-Teilnehmer/in",
-      "workshop": "Workshop"
-    },
     "profile": {
-      "ageGroup": "Altersgruppn",
-      "ageGroupDescription": "Bestimmt, welche Inhaltsregeln fia dei Spuin gengan. Des kannst jederzeit ändan.",
       "ageGroupSection": "Oit- und Schutzgruppn",
-      "ageGroupU13": "13-17 Joa",
-      "ageGroupU18": "18+ Joa",
       "gamesCreated": "Spui erstellt",
       "gamesPlayed": "Gspuite Spui",
       "guestCode": {
@@ -154,19 +133,12 @@
       "noRole": "Koane Roll zuaweist",
       "organization": "Organisation",
       "organizationSection": "Organisation \nmp; Roll",
-      "participantCode": {
-        "error": "Dei Zugangscode hod ned geladen werdn kenna.",
-        "hint": "Mach a Foto vo dem Code oder schreib eam auf und heb eam guad auf. Damit kummst jederzeit auf jedem Gerät wieda in dei Konto: Gib d'Wörter auf da Startseitn unter „Code eingeben“ ei oder scan den QR-Code.",
-        "longTokenHint": "Mach a Foto vom QR-Code oder speicher den Link und heb eam guad auf. Damit kummst jederzeit wieda in dei Konto. Dei Workshop-Leitung ko dir an kurzen Code aus vier Wörtern gebn, wenn sie dein Zugang zurücksetzt.",
-        "title": "Dei Zugangscode"
-      },
       "role": "Roll",
       "roles": {
         "admin": "Administrator/in",
         "guest": "Gast",
         "head": "Leitung vo da Organisation",
         "individual": "Privatperson",
-        "participant": "Teilnehmer/in",
         "staff": "Workshop-Leitung"
       },
       "statisticsSection": "Statistiken",
@@ -175,12 +147,6 @@
       "workshopSection": "Workshop \u0026 Organisation"
     },
     "register": {
-      "ageGroupLabel": "Altersgruppn",
-      "ageGroupRequired": "Bittschee wähl dei Altersgruppn aus.",
-      "ageGroupU13": "13-17 Joa oid",
-      "ageGroupU18": "18 oder oida",
-      "ageGroupUnder13": "Unter 13",
-      "ageGroupUnder13Error": "Du musst mindestns 13 Joa oid sei, damitst ChatGameLab nutzn derfst.",
       "cancelButton": "Abbrecha",
       "emailDescription": "Optional. Mir verwenden’s für wichtige Benachrichtigungen.",
       "emailLabel": "E-Mail-Adress",
@@ -207,34 +173,15 @@
       "agreeSuffix2": "",
       "alreadyHaveAccount": "Hast scho a Konto?",
       "backButton": "Zruck",
-      "chooseType": "Wia mogst ChatGameLab nutzn?",
+      "chooseType": "Wie möchtest {{siteName}} hernehmen?",
       "continueButton": "Weiter zur Anmeldung",
       "description": "Mir nutzn Auth0 ois Anmeldedienst, damits de Nutzerkontn verwaltn kenna. Du wirst zu Auth0 weitergleitet, damitst dei Konto o'zlegst, und kummst dann wieda her, zum dei Profil fertig macha.",
-      "educatorDescription": "Nutz ChatGameLab in Workshops, Klassenzimma oder in da Organisation.",
-      "educatorModal": {
-        "closeButton": "Zua macha",
-        "copied": "Kopiert!",
-        "copyEmail": "E-Mail kopiern",
-        "eduInfo": "Mehr erfahrn, wia ma ChatGameLab fia Bildungszwecke nutzt:",
-        "intro": "Wennst ChatGameLab mit da Organisation (Schui, Uni, Einrichtung) nutzn mogst, follgst bitte de Schritte:",
-        "registerButton": "Persönlichs Konto o'zlegn",
-        "step1": "1. Persönlichs Konto o'zlegn",
-        "step1Description": "Leg zerscht dei persönliches Konto o. Des is dann dei Login fia d'Plattform.",
-        "step2": "2. Schick uns a E-Mail",
-        "step2Description": "Schreib a Mail an",
-        "step2Item1": "Dei registrierte E-Mail-Adresse",
-        "step2Item2": "Da Nam vo da Organisation (Schui, Einrichtung, etc.)",
-        "step2WithInfo": "mit:",
-        "step3": "3. Mia setzn dei Organisation auf",
-        "step3Description": "Mia legn dei Organisation an und macha di zum Head. Dann kannst Kolleg*innen ei'lodn und Workshops aufsetzn.",
-        "title": "Zugriff fia Lehrkraft \u0026 Profis"
-      },
-      "educatorTitle": "Lehrkraft / Profi",
+      "educatorDescription": "Nimm {{siteName}} in Workshops, im Unterricht oder in deiner Organisation her",
       "individualDescription": "Erstell und spiel KI-gstützte Textabenteia",
       "individualTitle": "Privats Konto",
       "loginLink": "Einloggn",
       "organizationExistingAccount": "Organisationen registriern si mit am neuen Login. Hast scho a Konto?",
-      "organizationIntro": "Für Jugendeinrichtungen, Schulen und andere Einrichtungen, de ChatGameLab in Workshops nutzen woin.",
+      "organizationIntro": "Für Jugendeinrichtungen, Schulen und andere Einrichtungen, die {{siteName}} in Workshops hernehmen möchten.",
       "organizationStep1": "Du legst über Auth0 deinen Zugang o (E-Mail und Passwort).",
       "organizationStep2": "Du gibst de Angaben über di und dei Einrichtung ei, legst de Jugendschutz-Regel fest und stimmst da Einverständniserklärung zua.",
       "organizationStep3": "Nach’m Abschicken is de Organisation sofort freigschaltet und du kannst Workshops anlegen.",
@@ -245,11 +192,6 @@
     },
     "settings": {
       "accountSection": "Konto",
-      "ageGroupDescription": "Legt fest, welche Inhaltsregeln fia dei Spuin gengan.",
-      "ageGroupLabel": "Altersgruppn",
-      "ageGroupU13": "13-17 Joa",
-      "ageGroupU18": "18 oder oida",
-      "emailChangeNote": "Wennst dei E-Mail ändern wui, meld di bitte beim Seiten-Admin.",
       "emailDescription": "Optional. Organisationen laden di darüber ei; koa anderes Konto derf's verwenden.",
       "emailLabel": "E-Mail",
       "emailPlaceholder": "du@beispui.de",
@@ -288,9 +230,7 @@
           "title": "Einladung löschn"
         },
         "role": "Roll",
-        "searchPlaceholder": "Suach nach E-Mail, Roll, Status oder Organisation...",
         "sort": {
-          "label": "Sortiern noch",
           "modifiedAt-asc": "Bearbeitet (oideste)",
           "modifiedAt-desc": "Bearbeitet (neiste)",
           "organization-asc": "Organisation (A-Z)",
@@ -347,7 +287,6 @@
         "postalCode": "PLZ",
         "removeMember": "Mitglied entfern",
         "removeMemberConfirm": "Bist da sicha, dassd {{name}} aus dera Organisation entfernen mogst?",
-        "searchPlaceholder": "Organisationen durchsua...",
         "sendInvite": "Einladung schicka",
         "status": "Status und Zustimmung",
         "statusActive": "Aktiv",
@@ -364,16 +303,6 @@
         "title": "Organisationen verwalten"
       },
       "registrations": {
-        "bell": {
-          "empty": "In de letzten zwoa Wochen hod si koa Organisation registriert.",
-          "intro_one": "De Organisation hod si in de letzten zwoa Wochen registriert und is scho freigschaltet.",
-          "intro_other": "De {{count}} Organisationen ham si in de letzten zwoa Wochen registriert und san scho freigschaltet.",
-          "label": "Neue Organisationen",
-          "later": "Später",
-          "open": "Zur Übersicht",
-          "suspendHint": "E-Mail-Adressen wern grad ned bestätigt. Schau dir neue Organisationen kurz o und setz’s in da Übersicht aus, wenn wos ned stimmt.",
-          "title": "Neue Organisationen"
-        },
         "date": "Registriert",
         "description": "Organisationen, de si in de letzten zwoa Wochen selber registriert ham. Sie san sofort freigschaltet, ohne Bestätigung vo da E-Mail-Adresse; schau’s dir o und setz oane aus, wenn wos ned stimmt.",
         "empty": "In de letzten zwoa Wochen hod si koa Organisation selber registriert.",
@@ -396,8 +325,6 @@
           "all": "Alle Benutzer",
           "noGuests": "Ohne Gäste"
         },
-        "hideGuests": "Gäste ausblenden ({{count}})",
-        "hideGuestsShort": "Gäste ({{count}})",
         "joined": "Beitretn",
         "loadError": "Nutzer/innen ham si ned laden lassn",
         "makeAdmin": "Zu Admin machn",
@@ -415,8 +342,6 @@
         "removeAdminTitle": "Admin-Roll entferna",
         "removeAdminWarning": "Der/die Nutzer/in verliert damit alle Admin-Rechte.",
         "role": "Roll",
-        "searchPlaceholder": "Suach nach Nam, E-Mail, Roll oder Organisation...",
-        "showing": "{{count}} von {{total}} Nutzer/innen",
         "signUpInProgress": "Registrierung lafft",
         "signingUp": "Registriert si",
         "sort": {
@@ -424,7 +349,6 @@
           "email-desc": "E-Mail (Z-A)",
           "joined-asc": "Beitretn (oideste)",
           "joined-desc": "Beitretn (neiste)",
-          "label": "Sortiern noch",
           "name-asc": "Nam (A-Z)",
           "name-desc": "Nam (Z-A)",
           "organization-asc": "Organisation (A-Z)",
@@ -458,7 +382,6 @@
       "high": "Hoch",
       "label": "KI-Qualitätsstufn",
       "low": "Sparsam",
-      "max": "Max (Premium + Audio)",
       "medium": "Ausgwogn",
       "newSessionsOnly": "Daa Tarif gilt bloß fia neie Sitzunga. Laufa Sitzunga bleim beim alten Tarif.",
       "serverDefault": "Server-Standard"
@@ -470,7 +393,6 @@
         "message": "Dad erstellt a Kopie vo \"{{name}}\" in deine Spiele.",
         "title": "Spui kopiern"
       },
-      "copyGame": "Spui kopiern",
       "empty": {
         "conditions": {
           "favorites": "oane vo deine Favoriten",
@@ -578,11 +500,9 @@
         "revokeGameShare": "Share-Link zruckziang",
         "revokePrivateShare": "Teil-Link zurückzieh",
         "sponsorships": "Spui-Sponsoringe",
-        "toggle": "Teilungen \u00026 Sponsoring",
+        "toggle": "Teilungen \u0026 Sponsoring",
         "unknownGame": "Unbekannts Spui",
         "unknownOrg": "Unbekannte Organisation",
-        "unknownUser": "Unbekannte Person",
-        "unknownWorkshop": "Unbekannter Workshop",
         "unlimited": "Unbegrenzte Nutzungen"
       },
       "sort": {
@@ -634,29 +554,14 @@
       "placeholder": "z. B. apfel otter turm",
       "submit": "Weiter",
       "title": "Code eingeben",
-      "unknown": "Damit kummst grad ned nei. Schau zuerst d Schreibweis nach – Wort für Wort. Bindestriche oder Leerzeichen san wurscht. Wenn da Code stimmt, gilt er vielleicht nimmer: Codes können ersetzt werdn, und nachm Workshop endet da Zugang. Frag dann dei Workshop-Leitung nach am neuen Code.",
+      "unknown": "Damit kummst grad ned nei. Schau zuerst d Schreibweis nach – Wort für Wort. Bindestriche oder Leerzeichen san wurscht. Wenn da Code stimmt, gilt er vielleicht nimmer: Codes können ersetzt werdn, oder de Workshop-Leitung hod den Workshop beendet (des ko jederzeit nachm Workshop passiern). Frag dann dei Workshop-Leitung nach am neuen Code.",
       "wrongLength": "A Code hod drei oder vier Wörter."
     },
     "error": "Fehler",
     "footer": {
-      "copyright": "JFF - Institut für Medienpädagogik",
-      "jffTitle": "JFF - Institut fia Bildungsforschung und Innovation",
       "programmedBy": "Programmiert von"
     },
-    "gamePlayer": {
-      "rebuilding": {
-        "description": "Bald kannst do wieder spuin.",
-        "title": "D Spielansicht wird neu aufbaut"
-      }
-    },
     "games": {
-      "actions": {
-        "delete": "Löschn",
-        "edit": "Bearbeitn",
-        "export": "Exportiern",
-        "play": "Spuin",
-        "view": "Achaugn"
-      },
       "badges": {
         "myGame": "Mei Spui",
         "public": "Öffentlich",
@@ -686,7 +591,6 @@
         "namePlaceholder": "z. B. Weltraum-Abentea",
         "publicDescription": "Öffentliche Spuin san fia alle Nutzer auf dera Plattform sichtbar und spielbar.",
         "publicLabel": "Spui öffentlich macha",
-        "publicOwnerOnly": "Nur wer des Spiel erstellt hod, ko's öffentlich macha.",
         "submit": "Spui erstellen",
         "title": "Neies Spui erstellen"
       },
@@ -711,11 +615,12 @@
         "imageStyleHint": "Zum Beispui: Cartoon, realistisch, Pixel-Art, Aquarell...",
         "name": "Spuinam",
         "scenario": "Um was geht's im Spui?",
-        "scenarioHint": "Beschreib kurz: Wia funktioniert des Spiel? Wia schaut d Welt aus? Sprache \u00026 Tonfall (z. B. Spanisch für Sechstklässler)?\nWelche Roll hod de Spielfigur? Schreib \"De Spielfigur ...\".\nWenn d KI de Roll von am bestimmten Menschen übernehmen soi, schreib \"Du bist ...\".\nWos is des Ziel? Wia merkt de Spielfigur, dass sie gwonna hod?",
+        "scenarioHint": "Beschreib kurz: Wia funktioniert des Spiel? Wia schaut d Welt aus? Sprache \u0026 Tonfall (z. B. Spanisch für Sechstklässler)?\nWelche Roll hod de Spielfigur? Schreib \"De Spielfigur ...\".\nWenn d KI de Roll von am bestimmten Menschen übernehmen soi, schreib \"Du bist ...\".\nWos is des Ziel? Wia merkt de Spielfigur, dass sie gwonna hod?",
         "scenarioPlaceholder": "Du bist a Entdecker in am geheimnisvollen Woid. Dei Ziel is, den versteckten Schatz zu findn...",
         "statusFields": "Spui-Werte",
         "statusFieldsHint": "Was soi des Spui im Blick behaltn? Z. B. Gsundheit, Punkte oder Munition. Des Spui merkt si de Werte und aktualisiert's während dem Spuin.",
         "theme": "Aussegn",
+        "themeAuto": "Automatisch (passt zum Spui)",
         "themeDefault": "Standard-Aussegn",
         "themeHint": "Des Aussegn, in dem ma des Spui spuit.",
         "voiceStyle": "Stimm",
@@ -764,7 +669,7 @@
           "keep": "Behalten",
           "keepFile": "Heb d Datei auf, dann kannst as Spui später wieder importieren, do oder auf an andern ChatGameLab-Server.",
           "label": "Spui löschen",
-          "whatGoes": "„{{name}}“ is dann für immer weg: sei Kartn, Gschicht, Buidln und Teil-Links. Koana koanns mehr starten. Des kann ma ned rückgängig macha."
+          "whatGoes": "„{{name}}“ is dann für immer weg: Titl, Gschicht, Buidln und Teil-Links. Koana koanns mehr starten. Des kann ma ned rückgängig macha."
         },
         "done": "fertig",
         "doneButton": "Fertig",
@@ -776,6 +681,9 @@
         "embed": {
           "copy": "Snippet kopieren",
           "incomplete": "Wähl aus, wos zahlt, damitst des Snippet kriagst.",
+          "mode": "Wie des Spiel gspielt wird",
+          "modeChoose": "Spieler wählt",
+          "modeHint": "Des Spiel kann live oder abwechselnd gspielt werden. Wähl eins vorher aus, dann wird die Frage übersprungen; wenn der Schlüssel bloß eins kann, wird des gspielt.",
           "noKeys": "Du host koan funktionierenden KI-Schlüssel zum Zoin. Füg an hinzu oder frog dei Organisation.",
           "noOrganisation": "Einbetten gibt's für de Spiele von ana Organisation: de, de in ihre Workshops gschriebn worn san, oder von ihrer Leitung und ihre Mitarbeitenden. Des Spui ghört zu koana Organisation.",
           "noPages": "Registrier zuerst de Website von deiner Organisation: de Seitn, auf der eure Spiele laufen. A Admin gibt sie frei, dann kann des Spui dort starten.",
@@ -794,7 +702,7 @@
           "snippetVerifiedHint": "Dei Server setzt sei ID vom Besucher und von dem Seitenaufruf ei; da Callback von deiner Seitn kriagt beid.",
           "styleLink": "Mit eigenem CSS gestalten →",
           "toggle": "Auf ana Website einbetten",
-          "toggleHint": "Zoagt des Spui auf da verifizierten Seitn deiner Organisation, ohne irgendwos von ChatGameLab rundherum. Besucher spuin als Gäst; da ausgewählte Schlüssel zoit.",
+          "toggleHint": "Zeigt des Spiel auf der verifizierten Seite von deiner Organisation, ohne irgendwas von {{siteName}} außenrum. Besucher spielen als Gäste; der ausgewählte Schlüssel zahlt.",
           "waitingForApproval": "De Seitn von da Organisation wartet auf de Freigabe durch an Admin. Bis dahin startet des Spui dort ned."
         },
         "fillIn": "Füll d Abschnitte aus, bis olle grün san.",
@@ -819,7 +727,7 @@
         "pages": {
           "card": {
             "intro": "Wos d Spielenden in da Galerie seng: da Titel und a kurze Beschreibung.",
-            "label": "Kartn"
+            "label": "Titl \u0026 Beschreibung"
           },
           "look": {
             "intro": "Wie d Buidl vom Spui und sei Seitn ausschaun.",
@@ -834,6 +742,14 @@
             "label": "Klang"
           },
           "story": {
+            "duo": {
+              "intro": "Wer de zwoa Figurn san und wo eana Gspräch ofangt.",
+              "label": "Figurn"
+            },
+            "encounter": {
+              "intro": "Wer de Figur is und wia s' de Spuiadn griaßt.",
+              "label": "Figur"
+            },
             "intro": "Wos im Spui passiert und wie s anfangt.",
             "label": "Gschicht"
           }
@@ -871,6 +787,14 @@
             "voiceStyleHint": "Wia d Gschicht klingt, wenn sie vorglesn wird."
           },
           "builtInVoice": "Eingebaute Stimm",
+          "choices": {
+            "any": "Wurscht",
+            "custom": "Eigene",
+            "female": "Weiblich",
+            "male": "Männlich"
+          },
+          "choicesHint": "Männlich, weiblich oder wurscht: a eingebaute Stimme, die zur Gschicht passt.",
+          "customHint": "Eigene: a eigene Stimme, aus der Beschreibung erstellt.",
           "duo": {
             "voiceStyle": "De Stimmen von de Figuren",
             "voiceStyleHint": "Jede Figur kriagt a eigene Stimme."
@@ -895,10 +819,16 @@
             "greeting": "Griaß di! Kimm eina, hock di her und erzähl ma, wos di herführt.",
             "narration": "D Gschicht fangt an an an stillen Morgn, wia a schmaler Weg ins Unbekannte führt."
           },
+          "slots": {
+            "a": "Erste Figur",
+            "b": "Zweite Figur",
+            "character": "Figur",
+            "narrator": "Erzähler"
+          },
           "status": {
             "builtIn": "No koa Beschreibung: Des Spui redt mit ana eingebauten Stimm, bisd d Stimm beschreibst.",
-            "ownVoice": "A eigene Stimm für die Beschreibung, gmacht mit deim KI-Schlüssel.",
-            "steered": "A eingebaute Stimm liest d Gschicht vor, so wia s in da Beschreibung steht."
+            "cast": "Beim Start sucht sich des Spiel die eingebaute Stimme von der ausgewählten Art aus, die am besten zur Gschicht passt. Die Beschreibung gibt vor, wie sie redt.",
+            "ownVoice": "A eigene Stimm für die Beschreibung, gmacht mit deim KI-Schlüssel."
           },
           "stop": "Hörprob anhalten"
         },
@@ -939,10 +869,6 @@
         "titleView": "Spui",
         "untitled": "Spui ohne Titel"
       },
-      "empty": {
-        "description": "Erstell dei erstes Spui und leg mit interaktiven KI-Abenteuern los.",
-        "title": "Noch koane Spiele"
-      },
       "errors": {
         "loadFailed": "Spiele ham si ned laden lassn. Probier's no amoi.",
         "nameRequired": "Spuinam is Pflicht",
@@ -957,7 +883,6 @@
       "fields": {
         "created": "Erstellt",
         "creator": "Ersteller/in",
-        "me": "I",
         "modified": "Bearbeitet",
         "name": "Nam",
         "playCount": "Spuidurchgänge",
@@ -965,8 +890,8 @@
       },
       "genres": {
         "adventure": "Abenteuer",
-        "npc-duo": "Diskussion",
-        "npc-live": "Charakter"
+        "discussion": "Debattn",
+        "npc": "Figur"
       },
       "importExport": {
         "coverFailed": "Des Spui is importiert worn, oba s'Titelbild konnt ned geprüft wern. Im Editor konnst a neues zeichnen lassen.",
@@ -982,7 +907,6 @@
         "importButton": "Spui importiern"
       },
       "newGame": "Neis Spui",
-      "playNow": "Glei spuin",
       "privacyHint": "Der Name und de Beschreibung von am Spiel kenna öffentlich sichtbar werdn. Bitte nimm koa echte Namen.",
       "privacyHintShort": "Ko öffentlich sichtbar werdn – bitte koa echte Namen.",
       "privateShare": {
@@ -1030,12 +954,10 @@
         "active": "Aktiv",
         "privateShareLink": "Privater Share-Link",
         "privateShareLinkDescription": "Private Share-Links kenna weidaggebn wern. Jeda mit dem Link ko des Spui anonym ohne Konto spuin. A API-Schlissl muaß ausgewählt sei, der d'Kosten übernimmt.",
-        "publicGameWorkshopHint": "Des is a öffentliches Spui und ned Teil vo deinem Workshop. Im Workshop-Modus gibt's koane Sharing-Optionen fia öffentliche Spuin.",
         "publicSponsoring": "Öffentliches Sponsoring",
         "publicSponsoringDescription": "Alle Nutzer auf da Plattform kenna des Spui gratis spuin – dei zuagwiesener API-Schlissl übernimmt d'Kosten.",
         "sectionTitle": "Sharing-Optionen",
-        "sectionTitleShareOnly": "Sharing-Optionen",
-        "workshopShareRequiresPublic": "Des Spiel muaß öffentlich sei, bevor ma's im Workshop teilen ko."
+        "sectionTitleShareOnly": "Sharing-Optionen"
       },
       "sort": {
         "createdAt-asc": "Erstellt (oideste)",
@@ -1091,7 +1013,7 @@
         "basicInfo": "Allgemeine Infos zum Spui. Nua fia di, beeinflusst ned's Gameplay.",
         "importExport": "Import/Export",
         "quickStart": "Schnellstart",
-        "story": "Gschicht \u00026 KI",
+        "story": "Gschicht \u0026 KI",
         "storyInfo": "Ois da drin geht an d'KI und formt dei Spuiwelt.",
         "style": "Design",
         "styleInfo": "Optionale Einstellungen fia's Aussehn währendm Spuin."
@@ -1145,7 +1067,6 @@
           "zombie": "Zombie"
         }
       },
-      "title": "Mei erstellte Spiele",
       "viewModal": {
         "readOnlyNotice": "Des Spui stammt von wem andern. Du kannst's anschaun, aber ned bearbeitn. Nutz „Kopiern“, wennst a eigene Version brauchst.",
         "title": "Spui-Details"
@@ -1159,6 +1080,7 @@
       "apiKeys": "API-Schlüssel",
       "closeNavigation": "Navigationsmenü zuamacha",
       "contact": "Kontakt",
+      "contactHint": "Schreib dem Team von {{siteName}}",
       "goToDashboard": "Zum Dashboard",
       "leaveWorkshopMode": "Workshop-Modus verlaffa",
       "leaveWorkshopModeTooltip": "Workshop-Modus verlaffa und zur Normalansicht zruck",
@@ -1172,25 +1094,6 @@
     "help": "Hilf",
     "home": {
       "codeCta": "Code eingeben",
-      "features": {
-        "create": {
-          "description": "Gestalt interaktive Textabenteuer mit KI-Unterstützung",
-          "title": "Abenteuer erstellen"
-        },
-        "learn": {
-          "description": "Perfekt fia Workshops und Unterricht",
-          "title": "Lerna \u00026 Lehrn"
-        },
-        "play": {
-          "description": "Erlebs gemeinsame Gschichtn mit Freind",
-          "title": "Zamm spuin"
-        },
-        "title": "Warum ChatGameLab?",
-        "understand": {
-          "description": "Schau da o, wia KI Gschichtn baut, und lern, wia's funktioniert",
-          "title": "KI versteh"
-        }
-      },
       "loginCta": "Einloggn und entdecken",
       "splashDescription": "A Bildungsplattform zum Erstellen und Spuin vo KI-basiernden Textabenteuern. Perfekt fia Lehrer/innen, Schüler/innen und kreative Gschichtenschreiber/innen."
     },
@@ -1227,19 +1130,9 @@
       "guest": {
         "loggingIn": "Du wirst angemeldet..."
       },
-      "participant": {
-        "loggingIn": "Du wirst eingloggt..."
-      },
       "success": {
         "message": "Du bist jetz Teil vom Workshop. Es geht glei weiter...",
         "title": "Servus und herzlich willkommen!"
-      },
-      "switchWorkshop": {
-        "message": "Deine Spiele und Fortschritte im aktuellen Workshop bleibn erhalten, aba du kannst ned drauf zugreifen, bevorst wieda beitrittst.",
-        "stayButton": "Im aktuellen Workshop bleibn",
-        "switchButton": "Workshop wechseln",
-        "title": "Workshop wechseln?",
-        "warning": "Du bist grad im Workshop \"{{currentWorkshop}}\". Wennst \"{{newWorkshop}}\" beitrittst, verlässt da den aktuellen Workshop."
       }
     },
     "labels": {
@@ -1274,31 +1167,25 @@
     "logout": "Ausloggn",
     "me": "I",
     "myGames": {
-      "continue": "Spuin",
       "copyConfirm": {
         "confirm": "Spui kopiern",
         "message": "Dad erstellt a Kopie vo \"{{name}}\" in deine Spiele.",
         "title": "Spui kopiern"
       },
-      "copyGame": "Spui kopiern",
       "empty": {
         "description": "Erstell dei erstes Spui und leg mit interaktiven KI-Abenteuern los.",
         "title": "Noch koane Spiele"
       },
-      "favorite": "Zu Favoriten dazuah",
       "filters": {
         "all": "Alle",
         "favorites": "Favoriten"
       },
-      "play": "Spuin",
-      "restart": "Neu startn",
       "restartConfirm": {
         "confirm": "Neu startn",
         "message": "Wüst du \"{{game}}\" wirklich neu startn? Dein aktueller Fortschritt is weg.",
         "title": "Spui neu startn"
       },
-      "title": "Meine Spiele",
-      "unfavorite": "Aus Favoriten entferna"
+      "title": "Meine Spiele"
     },
     "myOrganization": {
       "actions": "Aktionen",
@@ -1310,7 +1197,6 @@
         "allPlatforms": "Alle Plattformen",
         "allowPublicSponsoring": "Öffentliches Sponsoring erlauben",
         "allowPublicSponsoringDesc": "Dieser Schlüssl derf Spiele fia alle Nutzer/innen sponsor'n.",
-        "filterByPlatform": "Nach Plattform filter",
         "freeUseKey": {
           "description": "Leg an Gratis-Schlissl fest, damit olle Organisationsmitglieda spuin kenna, ohne an eigana API-Schlissl z'braucha.",
           "remove": "Entferna",
@@ -1330,13 +1216,10 @@
         "platform": "Plattform",
         "publicSponsoring": "Öffentliches Sponsoring",
         "removeShare": "Aus da Organisation entfernen",
-        "searchPlaceholder": "Nach Nam oder Besitzer/in suacha...",
         "selectKey": "API-Schlüssl auswähln",
         "selectKeyPlaceholder": "Schlüssl zum Teilen auswähln...",
         "share": "Teilen",
-        "shareKey": "Schlüssl teilen",
         "shareKeyTitle": "API-Schlüssel zur Organisation hinzua",
-        "showDetails": "Details zeigen",
         "title": "Organisations-API-Schlüssel"
       },
       "autoShare": {
@@ -1346,10 +1229,13 @@
         "personalKeyGroup": "Persönliche Schlissl"
       },
       "declaration": {
+        "agree": "Lesen und zuastimma",
         "consented": "Eure Organisation hod am {{date}} da Version {{version}} zugestimmt.",
+        "goAgree": "Zur Organisation",
+        "newVersion": "Es gibt a neue Version {{version}} vo da Einverständniserklärung. Eure Organisation bleibt aktiv; bitte lies’s und stimm in ihrem Namen zua.",
         "title": "Einverständniserklärung",
         "withdraw": "Zustimmung widerrufen",
-        "withdrawConfirm": "Ohne Zustimmung is eure Organisation ausgsetzt: Koa Mitglied kann ChatGameLab nutzen, bis oane aus da Leitung wieder zustimmt. De Daten bleiben erhalten.",
+        "withdrawConfirm": "Ohne Zustimmung is eure Organisation ausgsetzt: Kein Mitglied kann {{siteName}} hernehmen, bis eine Leitung wieder zustimmt. Die Daten bleiben erhalten.",
         "withdrawFailed": "Des hod ned klappt. Bitte probier’s no amoi.",
         "withdrawTitle": "Zustimmung widerrufen?"
       },
@@ -1364,9 +1250,6 @@
       "inviteTeacher": "Lehrer/in einladen",
       "inviteTeacherDescription": "Schick a Einladung an a Lehrkraft, damit's deiner Organisation beitritt.",
       "inviteTeacherTitle": "Lehrer/in einladen",
-      "inviteUser": "Nutzer/in einladen",
-      "inviteUserDescription": "Schick a Einladung oane spezielle Roll, damit jemand deiner Organisation beitritt.",
-      "inviteUserTitle": "Nutzer/in einladen",
       "lastHeadError": "Du bist da/die letzte Leitn von dera Organisation. Wende di bitte an d'Admins, wennst trotzdem geh woißt.",
       "leaveConfirm": "Bist da sicha, dassd \"{{name}}\" verlaffa mogst?",
       "leaveError": "Organisation konnt ned verlaffa werdn. Probier's no amoi.",
@@ -1433,7 +1316,6 @@
       "removeTitle": "Mitglied entfern",
       "removeWarning": "Der/die Nutzer/in verliert den Zugriff auf d'Organisation.",
       "role": "Roll",
-      "searchPlaceholder": "Mitglida durchsua...",
       "showing": "{{count}} Mitglida",
       "sort": {
         "label": "Sortiern noch",
@@ -1449,15 +1331,16 @@
         "approved": "Freigegebn",
         "callbackShown": "Callback: {{url}}",
         "callbackUrl": "Callback-Adresse",
-        "callbackUrlHint": "Do frog ChatGameLab vor jedem Start. Sie muaß innerhalb von a paar Sekunden antworten.",
+        "callbackUrlHint": "Da fragt {{siteName}} vor jedem Start nach. Die Seite muss innerhalb von ein paar Sekunden antworten.",
         "copied": "Kopiert",
         "copy": "Seiten-ID kopieren",
         "edit": "Seitn ändern",
         "editReapproval": "De Adresse liegt auf ana andern Website und wartet wieder auf de Freigabe von an Admin; bis dahin starten dort koa Spiele. A anderer Port oder Pfad auf derselben Website bleibt freigegebn.",
         "editTitle": "De Seitn ändern",
         "empty": "No koa verifizierte Seitn.",
-        "intro": "A verifizierte Seitn is a Seitn auf da Website deiner Organisation, de eure eingebetteten Spui zoagn derf. Bevor dort a Spui startet, frog ChatGameLab den Callback von da Seitn, ob s starten soi, mit da Seiten-ID unten und de IDs vom Besucher und vom Aufruf, de dei Seitn mitgibt. Nur d Antwort {\"ok\": true} startet s Spui.",
+        "intro": "Eine verifizierte Seite is a Seite auf der Website von deiner Organisation, die eure eingebetteten Spiele zeigen derf. Bevor dort a Spiel startet, fragt {{siteName}} beim Callback von der Seite nach, ob es starten soll – mit der Seiten-ID unten und den IDs vom Besucher und von der Anfrage, die eure Seite weitergibt. Bloß die Antwort {\"ok\": true} startet des Spiel.",
         "pageId": "Seiten-ID",
+        "pageIdStays": "De Seiten-ID bleibt, wennst de Adressen änderst, da Code von eurer Seitn braucht oiso koa Änderung.",
         "pageUrl": "Adresse von da Seitn",
         "pageUrlHint": "D Seitn, in de eure Spui eingebettet san. Nur ihre Website derf sie zoagn.",
         "remove": "Seitn entfernen",
@@ -1471,24 +1354,12 @@
         "active": "Aktiv",
         "activeDescription": "Aktive Workshops lassn Teilnehmer/innen beitretn und Spiele erstellen.",
         "activeLabel": "Aktiv",
-        "addIndividual": "Organisationsmitglied dazua doa",
         "addIndividualError": "Mitglied konnt ned zum Workshop dazuaweadn.",
-        "addIndividualHint": "Wennst a Nutzer*in hinzufügst, kimmt a automatisch in den Workshop-Modus. Sia seng dann de Workshop-Ansicht statt ihrem normalen Dashboard. Nur mochn, wenn's so ghört.",
-        "addIndividualStaffNote": "Heads und Lehrkraftn solln Workshops selber über de Workshop-Listn beitretn – de werdn do ned aufg'list.",
-        "addIndividualSuccess": "Mitglied hinzugefügt",
-        "addIndividualSuccessMessage": "{{name}} is zum Workshop dazukemma.",
-        "addIndividualTitle": "Person zum Workshop dazua doa",
         "addToWorkshop": "Zum Workshop dazua doa",
-        "aiQualityHigh": "High (Premium)",
-        "aiQualityLow": "Low (Economy)",
-        "aiQualityMedium": "Medium (Balanced)",
-        "aiQualityTier": "AI Quality Tier",
         "aiQualityTierHint": "Qualitätsstufn fia KI-Antwortn. Höhere Stufn kostn mehr, san aber evtl. besser. Leer = Server-Standard.",
         "allowGameSharing": "Spuisharing erlauba",
         "allowGameSharingHint": "Wenn aktiviert, kenna Teilnehmende Share-Links fia ihre Spuin mit dem Workshop-API-Schlissl basteln.",
-        "anonymousParticipant": "Anonyma Teilnehmer/in",
         "create": "Workshop erstellen",
-        "createFirst": "Erstell deinen erschten Workshop",
         "createInviteLink": "Einladungslink erstellen",
         "createTitle": "Workshop erstellen",
         "deactivate": "Deaktiviern",
@@ -1511,10 +1382,8 @@
         "inviteByEmailSuccessMessage": "A Eilodung is erstellt. Da Nutzer siacht's unter de offanen Eilodungen.",
         "inviteByEmailTitle": "Nutzer zum Workshop ei'lodn",
         "inviteCreatedAt": "Erstellt",
-        "inviteDescription": "Generier an Einladungslink, damit Teilnehmer/innen da Workshop beitretn kennan.",
         "inviteExpiresAt": "Lauft ab",
         "inviteLink": "Einladungslink",
-        "inviteLinkDescription": "Teil den Link, damit Teilnehmer/innen beitretn kennan.",
         "inviteLinkTitle": "Einladungslink für Teilnehmer – {{name}}",
         "inviteUsage": "Nutzung",
         "isPaused": "Workshop pausiern",
@@ -1530,14 +1399,11 @@
         "noDefaultModel": "Plattform-Standard nutzn",
         "noGuestToken": "Des Mitglied hod koan Link zum erneuten Anmelden. Nur Gäste ham an.",
         "noIndividuals": "Koane einzelnen Nutzer in der Organisation.",
-        "noParticipantToken": "Diese Teilnehmer/in hod koan Einladungslink. Nua anonyme Teilnehmer/innen (Gäste) ham wiederverwendbare Links.",
         "noParticipants": "Noch koane Teilnehmer/innen",
         "noResults": "Koa Workshop passt zu deiner Suche oder deinem Filter.",
         "notAuthorized": "Du derfst Workshops ned verwalten. Nua Leitungen und Lehrer/innen habn Zugriff.",
         "participantGames": "{{count}} Spui",
         "participantJoined": "Dabei seit {{date}}",
-        "participantLinkTitle": "Link zum erneuten Anmelden",
-        "participantLinkTitleNamed": "Link zum erneuten Anmelden für {{name}}",
         "participantName": "Teilnehmer-Nam",
         "participants": "Teilnehmer/innen",
         "promptConstraintsFallbackOrg": "De Jugendschutz-Regel von da Organisation wird als Standard verwendet: {{constraint}}",
@@ -1559,10 +1425,8 @@
         "resetAccessWarning": "Da bisherige Link und Code funktionieren danach nimmer – a ned auf Geräten, auf denen da Gast grad angemeldet is.",
         "revokeInvite": "Einladungslink sperrn",
         "selectApiKey": "API-Schlüssl auswähln",
-        "serverDefault": "Server Default",
         "settings": "Einstellungen",
         "shareGuestLink": "Link zum erneuten Anmelden anzeigen",
-        "shareParticipantLink": "Link zum erneuten Anmelden anzeigen",
         "showOtherParticipantsGames": "Spui vo andern Teilnehmer/innen anzeigen",
         "showOtherParticipantsGamesHint": "Leitung und Staff seng sowieso olle Spuin vo de Teilnehmenden zur Moderation",
         "showPublicGames": "Öffentliche Spiele anzeigen",
@@ -1596,7 +1460,6 @@
       "decline": "Ablehnen",
       "declineConfirm": "Bist da sicha, dassd diese Einladung ablehnst?",
       "declineTitle": "Einladung ablehnen",
-      "empty": "Koane neuen Benachrichtigungen.",
       "inviteDescription": "Du bist eigladen, als {{role}} mitzumacha.",
       "inviteToJoin": "Organisations-Einladung",
       "nothingNew": "Nix Neis",
@@ -1615,8 +1478,8 @@
       "workshopInviteDescription": "Du bist eigloadn worn, bei dem Workshop mitzumacha."
     },
     "organisationSuspended": {
-      "byAdmin": "Da Betreiber hod den Zugang eurer Organisation zu ChatGameLab ausgsetzt. Dei Daten bleiben erhalten.",
-      "consentWanted": "Da Zugang eurer Organisation zu ChatGameLab is ausgsetzt, bis oane aus da Leitung da aktuellen Einverständniserklärung zustimmt. Dei Daten bleiben erhalten.",
+      "byAdmin": "Der Betreiber hat den Zugang von deiner Organisation zu {{siteName}} ausgsetzt. Dei Daten bleiben erhalten.",
+      "consentWanted": "Der Zugang von deiner Organisation zu {{siteName}} is ausgsetzt, bis eine von ihren Leitungen der aktuellen Einverständniserklärung zustimmt. Dei Daten bleiben erhalten.",
       "contact": "Bei Fragen wend di an",
       "logout": "Abmelden",
       "title": "Organisation ausgesetzt"
@@ -1648,12 +1511,16 @@
         "backToGames": "Zruck zu de Spui",
         "cannotOpen": "Des Spui ko ned weitergeh",
         "cannotStart": "Des Spui ko ned o'fangen",
+        "chooseMode": "Wie möchtest spielen?",
+        "chooseModeHint": "Red live mit der Figur, oder abwechselnd, zum Tippen oder zum Reden.",
         "continue": "Weiterspui",
         "inProgress": "Du host a angefangenes Spui",
         "inProgressHint": "Spui dort weiter, wo'd aufghört host, oder fang von vorn o.",
+        "live": "Live reden",
         "noPlaysLeft": "Bei dem Link san koa Spui mehr übrig, drum ko des Spui ned neu o'fangen.",
         "offline": "Der Spuiserver is ned erreichbar.",
         "opening": "Des Spui wird aufgmacht…",
+        "rounds": "Abwechselnd",
         "startAnew": "Neu o'fangen",
         "startAnewUsesPlay": "Neu o'z'fangen braucht oans vo de Spui bei dem Link.",
         "starting": "Des Spui fangt o…",
@@ -1688,16 +1555,16 @@
       "about": {
         "details": "De Macher beschreiben d Welt, de Figuren und d Regeln mit ihre eigenen Worten. Beim Spuin erzählt a KI d Gschicht von do aus live weiter: Sie reagiert auf alles, wos du eintippst, und erfindt passende Bilder dazu — drum lafn zwoa Runden nia genau gleich ab. Wennst selber oans baust, merkst schnell, wia stark deine eigenen Anweisungen des Ergebnis prägen und wo a KI an ihre Grenzen stoßt. Genau darum gehts: Sich KI ned erklären lassen, sondern sie ausprobieren.",
         "less": "Weniger",
-        "link": "Mehr übers ChatGameLab",
+        "link": "Mehr über {{siteName}}",
         "more": "Mehr erfahren",
-        "oneLiner": "De Textabenteuer san mitm ChatGameLab entstanden: selber baut, ohne Programmieren, live erzählt von ana KI."
+        "oneLiner": "Diese Textabenteuer san mit {{siteName}} entstanden: von de Ersteller selber baut, ohne Programmieren, live von einer KI erzählt."
       },
       "copy": "Kopieren",
       "copyLogin": "Zum Kopieren anmelden",
       "cta": {
         "button": "Kostenlos loslegen",
         "text": "A eigenes Textabenteuer zu bauen is kostenlos und dauert bloß a paar Minuten.",
-        "title": "Bau dei eigenes ChatGameLab-Spiel"
+        "title": "Bau selber a Spiel mit {{siteName}}"
       },
       "download": "Herunterladen",
       "gamesTitle": "Spiele aus dem Workshop",
@@ -1724,18 +1591,54 @@
     "search": "Suacha",
     "searchPlaceholder": "Mitglida durchsua...",
     "serverSettings": {
+      "branding": {
+        "changed": "Geändert",
+        "description": "Wie sich diese Seite herzeigt: ihr Name im Browser-Tab und in Texten, wer sie betreibt und welche Links sie anzeigt. Lass an Link leer, damit er ausgeblendet wird.",
+        "errors": {
+          "nameRequired": "Die Seite braucht an Namen.",
+          "notEmail": "Des is koa E-Mail-Adresse.",
+          "notUrl": "Des is koa Web-Adresse. Sie fangt mit https:// oder http:// an."
+        },
+        "fields": {
+          "aiInsightsUrl": "Über die KI-Einblicke",
+          "apiKeyFaqUrl": "Fragen zu KI-Schlüsseln",
+          "contactUrl": "Kontakt",
+          "creditName": "Programmiert von",
+          "creditUrl": "Deren Website",
+          "educatorInfoUrl": "Infos für Fachkräfte",
+          "gameTipsUrl": "Tipps zum Spielebauen",
+          "helpUrl": "Hilfe",
+          "operatorLegalName": "Rechtlicher Name vom Betreiber (für Rechtstexte)",
+          "operatorName": "Betreiber",
+          "operatorUrl": "Website vom Betreiber",
+          "privacyUrl": "Datenschutzerklärung",
+          "reportGameUrl": "A Spiel melden",
+          "siteName": "Name von der Seite",
+          "supportEmail": "Support-E-Mail",
+          "termsUrl": "Nutzungsbedingungen",
+          "websiteUrl": "Website"
+        },
+        "groups": {
+          "credit": "Hinweis in der Fußzeile",
+          "identity": "Name und Betreiber",
+          "links": "Links"
+        },
+        "hidden": "Ausblendet",
+        "reset": "Zruck zum Standard",
+        "resetTo": "Zruck zum Standard: {{value}}",
+        "title": "Erscheinungsbild"
+      },
       "constraints": {
-        "description": "Leg verbindliche KI-Regeln anhand von da Altersgruppe vom Spieler fest. De Jugendschutz-Regeln gehn mit jedem KI-Aufruf mit. Sie gelten für alle angemeldeten Benutzer außerhalb vom Workshop-Modus.",
+        "changed": "G'ändert",
+        "description": "Verbindliche KI-Regeln nach dera Altersgruppe vom Spieler. De gelten bei jedem KI-Aufruf vo angemeldeten Nutzern außerhalb vom Workshop-Modus. Jede fangt mit'm Standard von da Seitn o; du kannst s ändern und jederzeit wieder auf'n Standard zruckgeh.",
+        "reset": "Zruck zum Standard",
         "title": "Jugendschutz-Regeln nach Altersgruppe",
         "u13Hint": "Wird in jeda KI-Aufforderung eig'schobn fia eigloggte Nutzr mit 13–17 Joahr, wo koane Elternerlaubnis hintlegt is.",
         "u13Label": "Jugendschutz-Regel für Nutzer von 13–17 Jahren, ohne elterliche Einwilligung (U13)",
-        "u13Placeholder": "z.B. Inhalte strikt jugendgerecht hoitn. Koane G'wald, koa romantischer Inhalt, koa Horrorthema.",
         "u13pHint": "Wird in jeda KI-Aufforderung eig'schobn fia eigloggte Nutzr mit 13–17 Joahr, wo a Elternerlaubnis hintlegt is.",
         "u13pLabel": "Jugendschutz-Regel für Nutzer von 13–17 Jahren, mit elterlicher Einwilligung (U13p)",
-        "u13pPlaceholder": "z.B. oitaspassende Inhoit fia Teenies, deren Eltern z'stimmt ham. A paar reifere Themen san erlaubt, aba koana explizite Inhoit.",
         "u18Hint": "Wird in jede KI-Aufforderung fia Nutzer ab 18 eigsetzt.",
-        "u18Label": "Jugendschutz-Regel für Nutzer ab 18 Jahren (U18)",
-        "u18Placeholder": "z.B. Inhalt angemessen hoitn. Koa explizite G'wald oder sexuelle Inhalte."
+        "u18Label": "Jugendschutz-Regel für Nutzer ab 18 Jahren (U18)"
       },
       "defaultTier": {
         "description": "Serverweite Ersatzstufn, wenn weder Workshop, Organisation noch Nutzer/in a eigene Stufn ham. Höhere Stufn kostn mehr, san aber evtl. besser.",
@@ -1757,7 +1660,151 @@
         "description": "Qualitätsstufn, wenn da Gratis-API-Schlüssl aktiv is. Höhere Stufn kostn mehr. Leer = Standardstufn.",
         "title": "Gratis-KI-Qualitätsstufn"
       },
+      "mail": {
+        "clearPassword": "Passwort entfernen",
+        "consentCopy": "Kopien vo de Zustimmungen an",
+        "consentCopyHint": "Kriagt a Kopie vo jeder Zustimmung einer Organisation. Leer: de Support-E-Mail.",
+        "description": "Da Server, über den {{siteName}} Mails verschickt, zum Beispiel de Bestätigung vo da Zustimmung vo einer Organisation. Ohne Server landen Mails nur im Log.",
+        "from": "Absender",
+        "fromHint": "Leer: Da Benutzername is da Absender.",
+        "fromPlaceholder": "Name \u003cnoreply@example.org\u003e",
+        "host": "Server",
+        "hostHint": "Nur da Hostname, ohne Port. Leer: Mails wern nur protokolliert.",
+        "password": "Passwort",
+        "passwordNone": "Koa Passwort gsetzt.",
+        "passwordSet": "A Passwort is gsetzt. Leer lassen, damit’s bleibt.",
+        "port": "Port",
+        "portHint": "587 mit STARTTLS, 465 mit TLS.",
+        "save": "Speichern",
+        "saveFailed": "Speichern hod ned klappt. Bitte schau d’Felder durch.",
+        "title": "Mailserver",
+        "user": "Benutzername"
+      },
+      "mode": {
+        "development": "Entwicklung",
+        "label": "Betriebsart",
+        "production": "Produktion"
+      },
+      "models": {
+        "assign": {
+          "cellLabel": "{{task}}, {{tier}}: {{model}}. A anders Modell z'weisen",
+          "model": "Modell",
+          "modelHint": "Bloß Modelle aus da Modelltabelle, de zu dera Aufgabe passn. Standard: {{model}}",
+          "quality": "Bildqualität",
+          "qualityHint": "Der wichtigste Hebel für d'Kosten und d'Dauer von am Bild. Standard: {{quality}}",
+          "reset": "Zruck zum Standard",
+          "title": "A Modell z'weisen",
+          "where": "{{task}} auf da Stufe {{tier}}"
+        },
+        "assignments": {
+          "description": "Welches Modell auf jeder Qualitätsstufe welche Aufgabe macht. Klick auf a Modell, um a anders aus da Modelltabelle z'weisen. Neue Sitzungen nehma d'Änderung her, laufende behalten ihre Modelle.",
+          "title": "{{platform}}: Modelle pro Stufe"
+        },
+        "entry": {
+          "codeRead": "Eigene Werte von da Engine: vom {{date}}, Quelle: {{source}}",
+          "makes": "Erzeugt",
+          "model": "Modellname",
+          "modelHint": "Genau so, wia da Anbieter s nennt, z. B. gpt-6.2-sol",
+          "price": {
+            "audioInputPerMTok": "Audio-Eingabe pro Million Tokens",
+            "audioOutputPerMTok": "Audio-Ausgabe pro Million Tokens",
+            "audioPerMinute": "Audio pro Minutn",
+            "cachedAudioInputPerMTok": "Zwischengespeicherte Audio-Eingabe pro Million Tokens",
+            "cachedInputPerMTok": "Zwischengespeicherte Eingabe pro Million Tokens",
+            "inputPerMTok": "Eingabe pro Million Tokens",
+            "outputPerMTok": "Ausgabe pro Million Tokens",
+            "perImage": "Pro Bild"
+          },
+          "prices": "Preise",
+          "pricesHint": "In Dollar, so wia s auf da Preisseitn vom Anbieter steht. Lass a Feld leer, wenn des Modell so ned abgerechnet wird.",
+          "pricesListed": "Werd oamoi am Dog vo {{source}} ghoit, zletzt am {{date}}. Den Preis konnst do ned ändern.",
+          "remove": "Modell entfernen",
+          "reset": "Zruck zu de Werten von da Engine",
+          "takes": "Nimmt",
+          "window": "Kontextfenster (Tokens)",
+          "windowHint": "Wia vui a Aufruf fassen derf. Geschichten- und Erzählmodelle brauchen des, sonst wird a lange Gschicht nia kürzer."
+        },
+        "fixed": "De Modelle von dera Plattform legt d'Engine fest; do kannst s ned ändern.",
+        "media": {
+          "audio": "Audio",
+          "image": "Bilder",
+          "text": "Text"
+        },
+        "price": {
+          "audioInputPerMTok": "Audio nei {{value}}/M",
+          "audioOutputPerMTok": "Audio aussi {{value}}/M",
+          "audioPerMinute": "{{value}}/Min.",
+          "cachedAudioInputPerMTok": "Audio zwischengespeichert {{value}}/M",
+          "cachedInputPerMTok": "zwischengespeichert {{value}}/M",
+          "inputPerMTok": "Eingabe {{value}}/M",
+          "none": "Koan Preis",
+          "outputPerMTok": "Ausgabe {{value}}/M",
+          "perImage": "{{value}}/Bild"
+        },
+        "probe": {
+          "answers": "Antwortet (Kosten {{cost}})",
+          "answersUnpriced": "Antwortet (Kosten unbekannt)",
+          "button": "Testen",
+          "failed": "Antwortet ned: {{message}}",
+          "none": "Modelle für de Aufgabe lassen si no ned testen."
+        },
+        "quality": {
+          "high": "hoch",
+          "low": "niedrig",
+          "medium": "mittel"
+        },
+        "refused": "D'Engine hat de Änderung abglehnt",
+        "resetAll": {
+          "assignments": {
+            "message": "Jede Stufe nimmt für jede Aufgabe wieder des eigene Modell von da Engine, Bilder in da Qualität von da Engine. Neue Sitzungen nehma de Standards her, laufende behalten ihre Modelle.",
+            "title": "{{platform}}: Zruck zu de Standardmodellen?"
+          },
+          "button": "Ois auf Standard zrucksetzen",
+          "confirm": "Zrucksetzen",
+          "entries": {
+            "message": "Jedes Modell von da Engine kriagt wieder de eigenen Werte von da Engine, und hinzugefügte Modelle, de koa Stufe nutzt, werdn entfernt. Hinzugefügte Modelle, de von ana Stufe genutzt werdn, behalten ihre Einträge.",
+            "title": "{{platform}}: Zruck zur Modelltabelle von da Engine?"
+          }
+        },
+        "table": {
+          "add": "Modell hinzufügen",
+          "added": "Hinzugefügt",
+          "description": "Wos jedes Modell aufnimmt und erzeugt, seine Preise in Dollar und sei Kontextfenster. Daraus werdn de Kosten berechnet. Modelle, de koa Stufe nutzt, san ausgegraut. Änderungen an de eigenen Modelle von da Engine gelten bis zur nächsten App-Version.",
+          "edit": "Eintrag bearbeiten",
+          "makes": "erzeugt",
+          "read": "Preis vom {{date}}, Quelle: {{source}}",
+          "stale": "Durchs Update zruckgesetzt",
+          "takes": "Nimmt",
+          "title": "{{platform}}: Modelltabelle",
+          "unused": "Ned genutzt",
+          "windowValue": "Fenster {{tokens}} Tokens"
+        },
+        "task": "Aufgabe",
+        "types": {
+          "hearing": "Spracheingabe",
+          "image": "Bilder",
+          "live": "Live-Stimm",
+          "speech": "Erzählstimm",
+          "story": "Gschicht",
+          "tooling": "Werkzeig"
+        },
+        "unpriced": "Des Modell hat koan Eintrag in da Modelltabelle: Seine Kosten werdn ned berechnet, und a Gschicht damit wird nia gekürzt."
+      },
       "notAuthorized": "Du host koa Berechtigung fia Server-Einstellungen. Admin-Zugriff nötig.",
+      "sessionRetention": {
+        "description": "Sessions, de so lang nimma gspuit worn san, wern glöscht. Bei 0 bleibn olle Sessions.",
+        "hint": "Greift innerhalb vo ana Stund.",
+        "label": "Stundn",
+        "title": "Sessions aufbewahrn"
+      },
+      "tabs": {
+        "ai": "KI und Schlüssel",
+        "branding": "Erscheinungsbild",
+        "general": "Allgemein",
+        "mail": "E-Mail",
+        "models": "KI-Modelle",
+        "youthProtection": "Jugendschutz"
+      },
       "title": "Server-Einstellungen",
       "updates": {
         "checkNow": "Nach Updates suacha",
@@ -1820,69 +1867,24 @@
     }
   },
   "dashboard": {
-    "cards": {
-      "externalLinks": {
-        "edu": {
-          "description": "Medienpädagogische Arbeit mit ChatGameLab",
-          "title": "Über ChatGameLab"
-        },
-        "jff": {
-          "description": "Projektkoordination und leitende Organisation.",
-          "title": "JFF – Institut für Medienpädagogik"
-        },
-        "mainSite": {
-          "description": "Erfah mehr über des Bildungsprojekt hinter der Plattform.",
-          "title": "ChatGameLab-Projekt"
-        },
-        "title": "Über ChatGameLab"
-      },
-      "lastPlayed": {
-        "empty": "Noch koa Spui gspuit. Fang o, a Spui z'spuin!",
-        "title": "Zuletzt gspuit",
-        "viewAll": "Alle Spui"
-      },
-      "myGames": {
-        "empty": "No koane Spiele. Erstell dei erstes!",
-        "title": "Meine Spiele",
-        "viewAll": "Alle Werke"
-      },
-      "myWorkshops": {
-        "empty": "Koane aktiven Workshops. Erstell oan in deiner Organisation!",
-        "title": "Meine Workshops",
-        "viewAll": "Alle Workshops"
-      },
-      "newGames": {
-        "empty": "No koane Spiele verfiegbar.",
-        "title": "Neie Spiele",
-        "viewAll": "Alle Spiele"
-      },
-      "popularGames": {
-        "empty": "No koane Spiele verfiegbar.",
-        "plays": "{{count}} Durchgänge",
-        "title": "Beliebte Spiele",
-        "viewAll": "Alle Spiele"
-      }
-    },
     "continue": {
       "go": "Weiter",
       "hint": "mach dort weiter, wo du aufgehört hast",
       "messages_one": "{{count}} Nachricht",
       "messages_other": "{{count}} Nachrichten",
-      "title": "Spui weiterspuin"
+      "title": "Weiterspuin"
     },
     "fresh": {
-      "by": "von {{name}}",
       "empty": "No koa neie Spiele.",
       "title": "Neie Spiele",
       "viewAll": "Zur Galerie"
     },
     "hero": {
       "create": "Erstellen",
-      "greeting": "Servus {{name}}. Wos \u0003cmark\u0003bauen\u0003c/mark\u0003 ma heit?",
-      "greetingNoName": "Servus. Wos \u0003cmark\u0003bauen\u0003c/mark\u0003 ma heit?",
-      "journal": "Laborbuch · {{date}}",
+      "greeting": "Servus {{name}}. Wos \u003cmark\u003ebauen\u003c/mark\u003e ma heit?",
+      "greetingNoName": "Servus. Wos \u003cmark\u003ebauen\u003c/mark\u003e ma heit?",
       "promptLabel": "Beschreib a Spuiidee",
-      "promptPlaceholder": "Beschreib a Spuiidee … de KI hilft dir, sie auszuarbeiten"
+      "promptPlaceholder": "Beschreib dei Spuiidee …"
     },
     "lab": {
       "gamesCreated": "Spiele, de du erfunden hast",
@@ -1891,9 +1893,8 @@
       "title": "Dei Labor bisher"
     },
     "links": {
-      "about": "Über ChatGameLab",
-      "educators": "Für Pädagoginnen und Pädagogen",
-      "jff": "JFF – Institut für Medienpädagogik"
+      "about": "Über {{siteName}}",
+      "educators": "Für Pädagoginnen und Pädagogen"
     },
     "ownGames": {
       "empty": "No koa Spiele. Beschreib oben a Idee und erstell dei erstes!",
@@ -1906,21 +1907,11 @@
       "plays_other": "{{count}}-mal gspuit",
       "title": "Am beliebtesten"
     },
-    "quickActions": {
-      "createNewGame": "Neies Spui erstellen",
-      "createRoom": "A Raum erstellen",
-      "createWorkshop": "Workshop erstellen",
-      "importGame": "Spui importiern",
-      "inviteMembers": "Mitglida einladen",
-      "startNewGame": "Neies Spui startn",
-      "title": "Schnellaktionen"
-    },
-    "someone": "jemandem",
     "untitled": "Ohne Titel",
     "untitledGame": "Unbenannts Spui",
     "version": {
       "mismatch": {
-        "message": "Frontend-Version \u0003cfrontendVersion\u0003e{{frontendVersion}}\u0003c/frontendVersion\u0003e passt ned zur Backend-Version \u0003cbackendVersion\u0003e{{backendVersion}}\u0003c/backendVersion\u0003e. Des kann z'komischen Effekten führn. Meld di beim Support, wenn's ned weggeht.",
+        "message": "Frontend-Version \u003cfrontendVersion\u003e{{frontendVersion}}\u003c/frontendVersion\u003e passt ned zur Backend-Version \u003cbackendVersion\u003e{{backendVersion}}\u003c/backendVersion\u003e. Des kann z'komischen Effekten führn. Meld di beim Support, wenn's ned weggeht.",
         "title": "Versionskonflikt entdeckt"
       }
     },
@@ -1933,6 +1924,8 @@
     "aiError": "Da KI-Dienst hod a Fehler ghabt. Probier's no amoi.",
     "backendUserFetch": "Nutzerdaten ham si ned vom Server laden lassn. Probier's no amoi.",
     "billingNotActive": "Dei OpenAI-Konto is ned aktiv. Schau dei Rechnungsinfos auf https://platform.openai.com/settings/organization/billing.",
+    "callbackOffSite": "Da Callback muass auf da Website von da Seitn liegn: gleichs Schema und gleicher Host, zum Beispiel beide auf https://example.org.",
+    "callbackUrlInvalid": "Gib de vollständige Callback-Adresse ei, zum Beispiel https://example.org/chatgamelab-callback.",
     "checkRunning": "Es lafft scho a Suach nach neia Versionen.",
     "checkTooSoon": "De letzte Suach is no koa Minut her. Probier's glei no amoi.",
     "conflict": "Die Aktion beißt si mit bestehende Daten. Probier's no amoi.",
@@ -1954,6 +1947,7 @@
     "notFound": "Des gwünschte Objekt hod si ned findn lassn.",
     "orgVerificationRequired": "Dei OpenAI-Organisation braucht a Verifizierung fia d'Bildfunktion. Mach des auf https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Deine Organisation is ausgsetzt. Dei Daten bleiben erhalten.",
+    "pageUrlInvalid": "Gib de vollständige Adresse von da Seitn ei, zum Beispiel https://example.org/play.",
     "previousResponseNotFound": "D'KI hod den Gesprächsverlauf valorn. Passiert bei längerer Pause. Fang a neie Session o.",
     "publicDescriptionTooLong": "De Beschreibung derf höchstens 2000 Zeichen lang sei.",
     "publicSlugInvalid": "Nimm a–z, 0–9 und einzelne Bindestriche, 3 bis 60 Zeichen.",
@@ -2000,11 +1994,11 @@
       "greeting": "Hallo {{name}},",
       "operator": "Träger",
       "organisation": "Einrichtung",
-      "registered": "De Organisation „{{organisation}}“ is bei ChatGameLab freigschaltet. Du bist Organisationsleitung und kannst jetzt Workshops anlegen.",
-      "renewed": "Danke! Für de Organisation „{{organisation}}“ liegt bei ChatGameLab jetzt de Zustimmung zur aktuellen Einverständniserklärung vor.",
-      "signature": "Dein ChatGameLab-Team\nJFF – Jugend Film Fernsehen e.V.",
-      "subjectRegistered": "ChatGameLab: Organisation „{{organisation}}“ freigschaltet – Einverständniserklärung",
-      "subjectRenewed": "ChatGameLab: Einverständniserklärung für „{{organisation}}“ bestätigt (Version {{version}})",
+      "registered": "Die Organisation „{{organisation}}“ is bei {{siteName}} freigschaltet. Du bist die Organisationsleitung und kannst jetzt Workshops anlegen.",
+      "renewed": "Danke! Für die Organisation „{{organisation}}“ bei {{siteName}} liegt jetzt die Zustimmung zur aktuellen Einverständniserklärung vor.",
+      "signature": "Dei Team von {{siteName}}\n{{operatorName}}",
+      "subjectRegistered": "{{siteName}}: Organisation „{{organisation}}“ freigschaltet – Einverständniserklärung",
+      "subjectRenewed": "{{siteName}}: Einverständniserklärung für „{{organisation}}“ bestätigt (Version {{version}})",
       "version": "Version",
       "versionValue": "{{version}} (Stand {{date}})"
     }
@@ -2017,10 +2011,8 @@
     "filters": {
       "all": "Alle Spiele",
       "mine": "Meine Spiele",
-      "public": "Öffentliche Spiele",
-      "workshop": "Workshop-Spiele"
+      "public": "Öffentliche Spiele"
     },
-    "gameType": "Spui",
     "infoModal": {
       "body": "Bist etz im Workshop-Modus. Solangst do drin bist, is ois, wosd machst, an den Workshop gebundn – Spuin, Sitzunga und Share-Links.\n\nDu kannst jederzeit wieda aussteign. Des Beendn zerstört weder den Workshop no irgendwos, wosd erstellt host.",
       "dontShowAgain": "Nimma anzeigen",
@@ -2045,8 +2037,7 @@
     },
     "showInviteLink": "Einladungslink anzeigen",
     "showPublicPageLink": "Link zur öffentlichen Seitn anzeigen",
-    "title": "Mein Workshop",
-    "you": "Du"
+    "title": "Mein Workshop"
   },
   "navigation": {
     "adminPanel": "Admin-Bereich",
@@ -2078,12 +2069,14 @@
       "adapted-style": "Stil",
       "cast": "Stimmen besetzen",
       "cast-brief": "Figuren",
+      "character": "Figur",
       "condense-scenario": "Szenario kürzen",
       "condensed-scenario": "Szenario",
       "director": "Regie",
       "expand": "Erzählen",
       "gallery-image": "Galeriebild",
       "greeting": "Text erzeugen",
+      "hearing": "Sprache verstehn",
       "image": "Bild malen",
       "image-prompt": "Bild beschreiben",
       "image-style": "Stil anpassen",
@@ -2093,8 +2086,6 @@
       "observer": "Regie",
       "opening-brief": "Spui-Beginn",
       "outline": "Szene planen",
-      "portrait": "Porträt malen",
-      "portrait-prompt": "Porträt beschreiben",
       "props-store": "Spielstand",
       "rephrase": "Aktion umformulieren",
       "rephrase-audio": "Sprache verstehen",
@@ -2196,29 +2187,69 @@
       "sourceUnknown": "Unbekannt"
     },
     "insights": {
+      "audioTokens": "{{n}} Audio-Tokens",
+      "blockFailed": "{{name}} hod si ned lesn lassn: {{error}}",
+      "blockNoDetail": "Zu {{name}} gibt's koane Details.",
+      "carries": "trogt",
+      "classImage": "Buidl",
+      "classLive": "Live-Gspräch",
+      "classText": "Text",
+      "classTextAndAudio": "Text und Audio",
+      "classUnknown": "Unbekannt",
       "close": "Zua",
       "collapse": "Einklappen",
+      "context": "Kontext",
+      "costNote": "Gschätzt nach Preisstand {{date}}. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
+      "costNoteUndated": "A Schätzung. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
+      "costSoFar": "Kosten bis jetz",
       "empty": "Bis jetzt is no nix glaufen.",
+      "endOfUtterance": "(Ende vom Gsagtn)",
       "expand": "Aufklappen",
       "feed": "Verlauf",
+      "fill": "{{share}} % · {{tokens}} vo {{window}} Tokens",
       "hide": "Einblicke ausblenden",
+      "images": "{{n}} Buidl",
       "label": "Einblicke",
+      "lastCarried": "zletzt trogn",
+      "lastInputs": "letzte Eingabn",
+      "lastOutputs": "letzte Ausgabn",
+      "loading": "lådt …",
+      "model": "Modell",
+      "newLines": "Nei",
+      "newestFirst": "{{title}} – de neiestn zerst",
       "noProblems": "Bis jetzt koa Probleme.",
+      "nothingSpent": "No nix vabraucht.",
       "pickBlock": "Klick im Ablauf auf an Baustein oder a Verbindung, damitst siehst, wos dort passiert is.",
+      "role": "Roin",
       "settingEmpty": "Des Spui lasst des leer.",
       "show": "Einblicke o'zeigen",
+      "spent": "vabraucht",
+      "state": "Zuastand",
       "tabGuardrail": "Jugendschutz",
       "tabProblems": "Probleme",
       "tabSelected": "Ausgwählt",
-      "tabUsage": "Verbrauch"
+      "tabUsage": "Verbrauch",
+      "tokens": "{{n}} Tokens",
+      "transcript": "Gspräch",
+      "type": "Typ",
+      "wireEmpty": "Über de Verbindung is no nix glaffa.",
+      "wireFailed": "De Verbindung hod si ned lesn lassn: {{error}}",
+      "wireNoDetail": "Zu dera Verbindung gibt's koane Details."
     },
     "launch": {
+      "chooseMode": "Wie möchtest spielen?",
+      "live": "Live reden",
       "noGame": "De Seitn braucht a Spui: Mach's über de Seitn von am Spui auf.",
+      "rounds": "Abwechselnd, zum Tippen oder zum Reden",
       "starting": "Des Spui startet …"
     },
     "over": {
       "contentPolicy": "Des Spui is vom KI-Anbieter beendet worn: Des Gespräch is in a Richtung ganga, de seine Sicherheitsregeln ned erlauben. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen.",
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
+    },
+    "picture": {
+      "enlarge": "Buidl vagrößern",
+      "scene": "Szenenbuidl"
     },
     "pipeline": {
       "compact": "Thread komprimieren",
@@ -2240,6 +2271,7 @@
       "injectionSent": "Ans Gspräch gschickt"
     },
     "problems": {
+      "chooseMode": "Des Spiel kann live oder abwechselnd gspielt werden: Wähl eins aus.",
       "denied": "Du derfst des Spui ned spuiln.",
       "failed": "Da is wos schiefganga, des Spui kann ned weitagehn.",
       "genre": "Da verfügbare KI-Schlüssel kann so a Art Spui ned ausfüahn.",
@@ -2255,12 +2287,15 @@
       "unreachable": "Da KI-Anbieter antwortet grad ned, drum geht's ned weida. Probier's in a paar Minuten no amoi."
     },
     "promptNames": {
+      "character": "Die Figur (System Message)",
       "condense-scenario": "Szenario kürzen",
       "conversation-policy": "Wia de Figur redt",
       "director": "Regie",
       "expand": "A Runde erzählen",
       "game-master": "Spielleitung (System Message)",
       "greeting": "Erste Wort",
+      "hear-player": "Sprache verstehn",
+      "hold-the-line": "Standhaft bleiben",
       "image-style": "Stil anpassen",
       "opening": "Eröffnung",
       "opening-expand": "Eröffnung erzählen",
@@ -2306,55 +2341,66 @@
     "talk": {
       "hearing": "I hör, wos'd sogst…",
       "hold": "Zum Redn gedrückt hoitn",
-      "recording": "I los zua… zum Schicka loslossn"
+      "holdOrTap": "Zum Redn hoitn oder zum Ofanga und Aufhern antippn",
+      "latched": "I los zua… zum Aufhern antippn",
+      "live": "Lost zua",
+      "pauseAction": "Gspräch pausiern",
+      "paused": "Pausn",
+      "pausing": "Pausiert …",
+      "pausingAction": "Gspräch werd pausiert",
+      "pushToTalk": "Sprechtastn",
+      "pushToTalkOff": "Sprechtastn is aus: De Figur hert di de ganze Zeit. Klick, damit s' di grod hert, solang du an Knopf hoitst.",
+      "pushToTalkOn": "Sprechtastn is o: De Figur hert di grod, solang du an Knopf hoitst. Klick zum Ausschoitn.",
+      "recording": "I los zua… zum Schicka loslossn",
+      "resumeAction": "Gspräch weidamacha",
+      "resuming": "Geht weida …",
+      "resumingAction": "Gspräch geht weida"
     },
     "wires": {
-      "adapted-style\u0003eimage-prompt": "Stil",
-      "adapted-style\u0003eimage-style": "Anfrage",
-      "adapted-style\u0003estart-game": "fertig",
-      "cast\u0003clive-a:voiceA": "Stimme",
-      "cast\u0003clive-b:voiceB": "Stimme",
-      "cast\u0003cstart-game": "bereit",
-      "cast-brief\u0003ccast": "Figuren",
-      "condense-scenario\u0003econdensed-scenario": "Antwort",
-      "condensed-scenario\u0003econdense-scenario": "Anfrage",
-      "condensed-scenario\u0003eimage-prompt": "Szenario",
-      "condensed-scenario\u0003estart-game": "fertig",
-      "director\u0003clive-a": "Einwurf",
-      "director\u0003clive-b": "Einwurf",
-      "gallery-image\u0003estart-game": "fertig",
-      "greeting\u0003clive-a": "erste Wort",
-      "greeting\u0003elive-session": "erste Worte",
-      "greeting\u0003estart-game": "fertig",
-      "image-prompt\u0003eimage": "Prompt",
-      "image-style\u0003eadapted-style": "Antwort",
-      "live-a\u0003cdirector": "Transkript",
-      "live-b\u0003cdirector": "Transkript",
-      "live-session\u0003eobserver": "Mitschrift",
-      "observer\u0003elive-session": "Einspeisung",
-      "opening-brief\u0003egreeting": "Vorgabe",
-      "outline\u0003eexpand": "Plan",
-      "outline\u0003eimage-prompt": "Szene",
-      "outline\u0003eprops-store": "Änderungen",
-      "player-input-audio\u0003clive-a": "Sprache",
-      "player-input-audio\u0003clive-b": "Sprache",
-      "player-input-audio\u0003elive-session": "Sprache",
-      "player-input-audio\u0003erephrase-audio": "Sprache",
-      "player-input-text\u0003erephrase": "Aktion",
-      "portrait\u0003estart-game": "fertig",
-      "portrait-prompt\u0003eportrait": "Prompt",
-      "props-store\u0003eoutline": "Stand",
-      "rephrase\u0003eoutline": "Aktion",
-      "rephrase-audio\u0003eoutline": "Aktion",
-      "start-game\u0003clive-a": "Startsignal",
-      "start-game\u0003clive-b": "Startsignal",
-      "start-game\u0003elive-session": "Einstieg",
-      "start-game\u0003eoutline": "Prompt",
-      "voice\u0003elive-session:secondary": "Stimmbeschreibung",
-      "voice\u0003elive-session:voice": "Stimm",
-      "voice\u0003estart-game": "fertig",
-      "voice-brief\u0003evoice:description": "Beschreibung",
-      "voice-brief\u0003evoice:voice": "Ersatzstimm"
+      "adapted-style\u003eimage-prompt": "Stil",
+      "adapted-style\u003eimage-style": "Anfrage",
+      "adapted-style\u003estart-game": "fertig",
+      "cast-brief\u003ecast": "Figuren",
+      "cast\u003elive-a:voiceA": "Stimm",
+      "cast\u003elive-b:voiceB": "Stimm",
+      "cast\u003estart-game": "fertig",
+      "condense-scenario\u003econdensed-scenario": "Antwort",
+      "condensed-scenario\u003econdense-scenario": "Anfrage",
+      "condensed-scenario\u003eimage-prompt": "Szenario",
+      "condensed-scenario\u003estart-game": "fertig",
+      "director\u003elive-a": "Einwurf",
+      "director\u003elive-b": "Einwurf",
+      "gallery-image\u003estart-game": "fertig",
+      "greeting\u003elive-a": "erste Worte",
+      "greeting\u003elive-session": "erste Worte",
+      "greeting\u003estart-game": "fertig",
+      "image-prompt\u003eimage": "Prompt",
+      "image-style\u003eadapted-style": "Antwort",
+      "live-a\u003edirector": "Transkript",
+      "live-b\u003edirector": "Transkript",
+      "live-session\u003eobserver": "Transkript",
+      "observer\u003elive-session": "Einwurf",
+      "opening-brief\u003egreeting": "Vorgabe",
+      "outline\u003eexpand": "Plan",
+      "outline\u003eimage-prompt": "Szene",
+      "outline\u003eprops-store": "Änderungen",
+      "player-input-audio\u003elive-a": "Sprache",
+      "player-input-audio\u003elive-b": "Sprache",
+      "player-input-audio\u003elive-session": "Sprache",
+      "player-input-audio\u003erephrase-audio": "Sprache",
+      "player-input-text\u003erephrase": "Aktion",
+      "props-store\u003eoutline": "Stand",
+      "rephrase-audio\u003eoutline": "Aktion",
+      "rephrase\u003eoutline": "Aktion",
+      "start-game\u003elive-a": "Startsignal",
+      "start-game\u003elive-b": "Startsignal",
+      "start-game\u003elive-session": "Startsignal",
+      "start-game\u003eoutline": "Prompt",
+      "voice-brief\u003evoice:description": "Beschreibung",
+      "voice-brief\u003evoice:voice": "Ersatzstimm",
+      "voice\u003elive-session:secondary": "Stimmbeschreibung",
+      "voice\u003elive-session:voice": "Stimm",
+      "voice\u003estart-game": "fertig"
     }
   }
 }

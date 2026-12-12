@@ -18,6 +18,8 @@ export type WorkshopSort =
 
 export type WorkshopFilter = "active";
 
+export type VoiceChoice = "male" | "female" | "any" | "custom";
+
 export type VerifiedPageSort = "status" | "organisation" | "createdAt";
 
 export type VerifiedPageFilter = "waiting" | "approved";
@@ -26,9 +28,30 @@ export type UserSort = "name" | "email" | "role" | "organisation" | "createdAt";
 
 export type UserFilter = "noGuests";
 
+export type UsagePurpose = "play" | "edit";
+
+export type UsageGroup =
+  | "month"
+  | "day"
+  | "model"
+  | "modelClass"
+  | "institution"
+  | "payingInstitution"
+  | "workshop"
+  | "game"
+  | "gameShare"
+  | "apiKey"
+  | "apiKeyShare";
+
 export type Toggle = "images" | "audio-out" | "audio-in" | "audio-live";
 
 export type Tier = "low" | "medium" | "high";
+
+export type Subgenre =
+  | "adventure-rounds"
+  | "npc-live"
+  | "npc-rounds"
+  | "discussion-live";
 
 export type SortDir = "asc" | "desc";
 
@@ -54,6 +77,23 @@ export type NotificationType =
   | "pageApproved"
   | "pageTurnedDown";
 
+export type ModelType =
+  | "tooling"
+  | "story"
+  | "image"
+  | "live"
+  | "speech"
+  | "hearing";
+
+export type ModelClass =
+  | "text"
+  | "image"
+  | "text-and-audio"
+  | "live"
+  | "unknown";
+
+export type Mode = "live" | "rounds";
+
 export type MemberSort = "name" | "email" | "role";
 
 export type Medium = "text" | "audio" | "image";
@@ -69,7 +109,7 @@ export type InviteStatus =
 
 export type InviteSort = "role" | "organisation" | "status" | "modifiedAt";
 
-export type Genre = "adventure" | "npc-live" | "npc-duo";
+export type Genre = "adventure" | "npc" | "discussion";
 
 export type GameSort =
   | "createdAt"
@@ -101,6 +141,8 @@ export type EventType =
   | "game_deleted"
   | "members_updated"
   | "connected";
+
+export type EngineModelsReset = "assignments" | "entries";
 
 export interface AcceptInviteResp {
   authToken?: string;
@@ -173,6 +215,14 @@ export interface ApproveVerifiedPageReq {
   approved: boolean;
 }
 
+export interface AssignEngineModelReq {
+  model: string;
+  platform: Platform;
+  quality?: string;
+  tier: Tier;
+  type: ModelType;
+}
+
 export interface AvailableKey {
   isDefault: boolean;
   name: string;
@@ -198,6 +248,26 @@ export interface BlockPrompt {
   text: string;
 }
 
+export interface Branding {
+  aiInsightsUrl: string;
+  apiKeyFaqUrl: string;
+  contactUrl: string;
+  creditName: string;
+  creditUrl: string;
+  educatorInfoUrl: string;
+  gameTipsUrl: string;
+  helpUrl: string;
+  operatorLegalName: string;
+  operatorName: string;
+  operatorUrl: string;
+  privacyUrl: string;
+  reportGameUrl: string;
+  siteName: string;
+  supportEmail: string;
+  termsUrl: string;
+  websiteUrl: string;
+}
+
 export interface CheckNameResp {
   available: boolean;
   profane?: boolean;
@@ -211,6 +281,12 @@ export interface Choice {
 export interface ChooseRequest {
   choice?: Choice;
   offer: string;
+}
+
+export interface ClassCost {
+  class: ModelClass;
+  costEur: number;
+  priced: boolean;
 }
 
 export interface CompleteRegistrationReq {
@@ -283,6 +359,7 @@ export interface CreateGameReq {
   systemMessageScenario?: string;
   theme?: string;
   voiceStyle?: string;
+  voices?: Record<string, string>;
 }
 
 export interface CreateGameShareReq {
@@ -312,6 +389,7 @@ export interface CreateInstitutionReq {
 export interface CreateRequest {
   game?: string;
   language?: string;
+  mode?: Mode;
   once: string;
   player?: string;
   promptOverride?: Record<string, string>;
@@ -384,6 +462,18 @@ export interface EdgeDetail {
   to: string;
 }
 
+export interface EngineModelsPlatform {
+  assignments: ModelSlotView[];
+  configurable: boolean;
+  id: Platform;
+  models: ModelTableRowView[];
+  name: string;
+}
+
+export interface EngineModelsResp {
+  platforms: EngineModelsPlatform[];
+}
+
 export interface Error {
   /** Machine-readable code: an app code, or the default code of the status (bad_request, unauthorized, forbidden, not_found, conflict, gone, precondition_failed, too_large, unprocessable, too_many_requests, not_implemented, bad_gateway, unavailable, gateway_timeout, internal, method_not_allowed, not_acceptable, unsupported_media_type). */
   code: string;
@@ -435,6 +525,7 @@ export interface Game {
   tags: GameTag[];
   theme?: string;
   voiceStyle: string;
+  voices?: Record<string, string>;
   /** @format uuid */
   workshopId?: string;
 }
@@ -476,6 +567,7 @@ export interface GameFile {
   system_message_scenario: string;
   theme?: string;
   voice_style?: string;
+  voices?: Record<string, string>;
 }
 
 export interface GameMeta {
@@ -523,6 +615,7 @@ export interface GameTemplate {
   systemMessageScenario?: string;
   theme?: string;
   voiceStyle?: string;
+  voices?: Record<string, string>;
 }
 
 export interface GameView {
@@ -571,6 +664,7 @@ export interface GameView {
   systemMessageScenario?: string;
   theme?: string;
   voiceStyle?: string;
+  voices?: Record<string, string>;
   /** @format uuid */
   workshopId?: string;
 }
@@ -583,9 +677,9 @@ export interface GameViewPage {
 export interface GenreInfo {
   fields: GameField[];
   id: Genre;
-  makesVoices: boolean;
   needs: Toggle[];
-  prompts: GenrePrompt[];
+  subgenres: SubgenreInfo[];
+  voiceSlots: VoiceSlot[];
 }
 
 export interface GenrePrompt {
@@ -776,6 +870,7 @@ export interface KeyShareView {
   meta: KeyShareMeta;
   remaining?: number;
   self: boolean;
+  site: boolean;
   /** @format uuid */
   sourceShareId?: string;
 }
@@ -788,6 +883,24 @@ export interface KeyShareViewPage {
 export interface Language {
   iso: string;
   label: string;
+}
+
+export interface MailSettings {
+  consentCopyEmail: string;
+  from: string;
+  host: string;
+  passwordSet: boolean;
+  port: number;
+  user: string;
+}
+
+export interface MailSettingsReq {
+  consentCopyEmail: string;
+  from: string;
+  host: string;
+  password?: string;
+  port: number;
+  user: string;
 }
 
 export interface MakeGameCoverReq {
@@ -823,14 +936,48 @@ export interface Model {
 }
 
 export interface ModelFacts {
+  class: ModelClass;
   in: Medium[];
   out: Medium[];
   price: Price;
+  priceListId?: string;
   read: string;
   source: string;
   window?: number;
   windowRead?: string;
   windowSource?: string;
+}
+
+export interface ModelFactsOverride {
+  class?: ModelClass;
+  in?: Medium[];
+  out?: Medium[];
+  price: Price;
+  since: string;
+  window?: number;
+}
+
+export interface ModelSlotView {
+  assigned: boolean;
+  default: string;
+  defaultQuality?: string;
+  model: string;
+  /** @format date-time */
+  modifiedAt?: string;
+  quality?: string;
+  tier: Tier;
+  type: ModelType;
+}
+
+export interface ModelTableRowView {
+  default?: ModelFacts;
+  facts: ModelFacts;
+  inUse: boolean;
+  model: string;
+  /** @format date-time */
+  modifiedAt?: string;
+  overridden: boolean;
+  stale: boolean;
 }
 
 export interface NamedRef {
@@ -1049,12 +1196,25 @@ export interface ParticipantMeta {
   createdAt: string;
 }
 
+export interface PickThemeReq {
+  description: string;
+  genre: string;
+  imageStyle: string;
+  name: string;
+  systemMessageScenario: string;
+}
+
+export interface PickThemeResp {
+  theme: string;
+}
+
 export interface Place {
   x: number;
   y: number;
 }
 
 export interface PlatformInfo {
+  configurable: boolean;
   genres: Genre[];
   id: Platform;
   models: Record<string, ModelFacts>;
@@ -1084,6 +1244,20 @@ export interface Price {
 
 export interface PrivateShareStatusResp {
   shares: ShareLinkView[];
+}
+
+export interface ProbeEngineModelReq {
+  model: string;
+  platform: Platform;
+  type: ModelType;
+}
+
+export interface ProbeEngineModelResp {
+  answers: boolean;
+  costEur: number;
+  message?: string;
+  priced: boolean;
+  problem?: string;
 }
 
 export interface PromptEditRequest {
@@ -1116,6 +1290,11 @@ export interface PublicWorkshopPlay {
   limit: number;
   remaining: number;
   token: string;
+}
+
+export interface ResetEngineModelsReq {
+  platform: Platform;
+  what: EngineModelsReset;
 }
 
 export interface ReviewGameReq {
@@ -1258,6 +1437,12 @@ export interface SetActiveWorkshopReq {
   workshopId?: string;
 }
 
+export interface SetEngineModelEntryReq {
+  facts?: ModelFactsOverride;
+  model: string;
+  platform: Platform;
+}
+
 export interface SetGameEmbedReq {
   enabled: boolean;
   mode: string;
@@ -1334,6 +1519,17 @@ export interface ShareLinkView {
   workshopName?: string;
 }
 
+export interface SiteResp {
+  branding: Branding;
+  defaults: Branding;
+}
+
+export interface SiteRuleTexts {
+  u13: string;
+  u13p: string;
+  u18: string;
+}
+
 export interface Snapshot {
   choosing: boolean;
   conversation?: string;
@@ -1343,6 +1539,14 @@ export interface Snapshot {
   settled?: Settled;
   started: boolean;
   usage: UsageReport;
+}
+
+export interface SubgenreInfo {
+  id: Subgenre;
+  mode: Mode;
+  needs: Toggle[];
+  prompts: GenrePrompt[];
+  voiceSlots: VoiceSlot[];
 }
 
 export interface SuspendOrganisationReq {
@@ -1367,11 +1571,14 @@ export interface SystemSettings {
   freeUseApiKeyWorking?: boolean;
   /** @format uuid */
   id: string;
+  mail: MailSettings;
   /** @format date-time */
   modifiedAt?: string;
+  promptConstraintDefaults: SiteRuleTexts;
   promptConstraintU13?: string;
   promptConstraintU13p?: string;
   promptConstraintU18?: string;
+  sessionRetentionHours: number;
 }
 
 export interface ThemeInfo {
@@ -1463,6 +1670,7 @@ export interface UpdateGameReq {
   systemMessageScenario?: string;
   theme?: string;
   voiceStyle?: string;
+  voices?: Record<string, string>;
 }
 
 export interface UpdateGameShareReq {
@@ -1483,6 +1691,7 @@ export interface UpdateGameYAMLReq {
   system_message_scenario: string;
   theme?: string;
   voice_style?: string;
+  voices?: Record<string, string>;
 }
 
 export interface UpdateInstitutionReq {
@@ -1494,12 +1703,18 @@ export interface UpdateMyLanguageReq {
   language: string;
 }
 
+export interface UpdateSiteBrandingReq {
+  branding: Record<string, string>;
+}
+
 export interface UpdateSystemSettingsReq {
   defaultAiQualityTier?: string;
   freeUseAiQualityTier?: string;
+  mail?: MailSettingsReq;
   promptConstraintU13?: string;
   promptConstraintU13p?: string;
   promptConstraintU18?: string;
+  sessionRetentionHours?: number;
 }
 
 export interface UpdateUserReq {
@@ -1538,20 +1753,67 @@ export interface UsageRecord {
   audioSeconds?: number;
   cachedAudioInputTokens?: number;
   cachedInputTokens?: number;
+  class?: ModelClass;
   cost: number;
+  costEur: number;
   images?: number;
   inputTokens?: number;
   model: string;
   node?: string;
   outputTokens?: number;
+  priceRead?: string;
   priced: boolean;
 }
 
 export interface UsageReport {
+  byClass: ClassCost[];
   byModel: UsageRecord[];
   byNode: UsageRecord[];
   complete: boolean;
+  priceRead?: string;
   totalCost: number;
+  totalCostEur: number;
+}
+
+export interface UsageResp {
+  rows: UsageSum[];
+}
+
+export interface UsageSum {
+  /** @format uuid */
+  apiKeyId?: string;
+  /** @format uuid */
+  apiKeyShareId?: string;
+  audioInputTokens: number;
+  audioOutputTokens: number;
+  audioSeconds: number;
+  cachedAudioInputTokens: number;
+  cachedInputTokens: number;
+  costEur?: number;
+  costUsd: number;
+  day?: string;
+  /** @format uuid */
+  gameId?: string;
+  /** @format uuid */
+  gameShareId?: string;
+  images: number;
+  inputTokens: number;
+  /** @format uuid */
+  institutionId?: string;
+  model?: string;
+  modelClass?: ModelClass;
+  month?: string;
+  outputTokens: number;
+  /** @format uuid */
+  payingInstitutionId?: string;
+  platform?: string;
+  priceRead?: string;
+  priced: boolean;
+  rateRead?: string;
+  sessions: number;
+  turns: number;
+  /** @format uuid */
+  workshopId?: string;
 }
 
 export interface User {
@@ -1692,6 +1954,7 @@ export interface VerifiedPagesResp {
 export interface VoiceSampleReq {
   genre: string;
   scenario: string;
+  voice: string;
   voiceStyle: string;
 }
 
@@ -1701,6 +1964,11 @@ export interface VoiceSampleResp {
   contentType: string;
   ownVoice: boolean;
   stored: boolean;
+}
+
+export interface VoiceSlot {
+  choices: VoiceChoice[];
+  name: string;
 }
 
 export interface Workshop {
@@ -3112,6 +3380,25 @@ export class Api<
       }),
 
     /**
+     * @description The game as the editor holds it, saved or not; the theme is one of those GET /api/themes lists. The editor asks for it when an author saves a game whose theme is left on automatic, and saves the game with the theme picked. Nothing is stored here. The caller pays with their own keys, as for a review: workshop, organisation, own, site; never a game's sponsor. None: 400 no_api_key; a key its provider rejects: 400 invalid_api_key; a provider that fails or takes too long: 503 ai_error.
+     *
+     * @name PostApiGamesTheme
+     * @summary Picks the theme that fits a game.
+     * @request POST:/api/games/theme
+     * @secure
+     */
+    postApiGamesTheme: (data: PickThemeReq, params: RequestParams = {}) =>
+      this.request<PickThemeResp, Error>({
+        path: `/api/games/theme`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
      * @description takes mayDelete (403 otherwise).
      *
      * @name DeleteApiGamesId
@@ -4408,6 +4695,21 @@ export class Api<
       }),
 
     /**
+     * @description Public: the login page shows it before anyone signs in. The branding as it applies, and the defaults a field the admin never set shows.
+     *
+     * @name GetApiSite
+     * @summary Returns how the site presents itself.
+     * @request GET:/api/site
+     */
+    getApiSite: (params: RequestParams = {}) =>
+      this.request<SiteResp, Error>({
+        path: `/api/site`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
      * @description Mode (development or production), uptime, last backup, active identity providers, and every registered status provider.
      *
      * @name GetApiStatus
@@ -4440,6 +4742,111 @@ export class Api<
       }),
 
     /**
+     * @description the model each tier runs each task on, and the model table, each as it runs and as the code sets it, with the admin's changes marked.
+     *
+     * @name GetApiSystemEngineModels
+     * @summary Shows the admin the engine's models: per platform
+     * @request GET:/api/system/engine-models
+     * @secure
+     */
+    getApiSystemEngineModels: (params: RequestParams = {}) =>
+      this.request<EngineModelsResp, Error>({
+        path: `/api/system/engine-models`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description The model must be in the platform's model table and fit the task: a hearing model takes audio, an image model makes pictures, a story or speech model has a context window (400 otherwise). A picture takes a quality (low, medium, high; empty keeps the tier's). An empty model gives the task back its default. Answers the engine's models as they now are.
+     *
+     * @name PutApiSystemEngineModelsAssignment
+     * @summary Assigns a model to a tier's task; admins only.
+     * @request PUT:/api/system/engine-models/assignment
+     * @secure
+     */
+    putApiSystemEngineModelsAssignment: (
+      data: AssignEngineModelReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<EngineModelsResp, Error>({
+        path: `/api/system/engine-models/assignment`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description the model if the table lacks it; admins only. Null facts give a code model back the code's figures and remove a model the admin added. A model a tier runs a task on cannot leave the table or lose what the task needs (400). A change to a code model applies until the next app version. Answers the engine's models as they now are. A model whose facts name a priceListId has its price read from a published price list, once a day: its entry names that price or none, and any other price is refused (400). Its window and media are set as any model's.
+     *
+     * @name PutApiSystemEngineModelsEntry
+     * @summary Sets a model's entry in the model table, adding
+     * @request PUT:/api/system/engine-models/entry
+     * @secure
+     */
+    putApiSystemEngineModelsEntry: (
+      data: SetEngineModelEntryReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<EngineModelsResp, Error>({
+        path: `/api/system/engine-models/entry`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description request its type takes; admins only. Paid by the admin's own payers on the platform (400 no_api_key without one). Text and image models only for now; any other type answers problem "no_probe". A model that does not answer is a result, with the provider's message.
+     *
+     * @name PostApiSystemEngineModelsProbe
+     * @summary Asks whether a model answers, with the smallest
+     * @request POST:/api/system/engine-models/probe
+     * @secure
+     */
+    postApiSystemEngineModelsProbe: (
+      data: ProbeEngineModelReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<ProbeEngineModelResp, Error>({
+        path: `/api/system/engine-models/probe`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description models ("assignments"), or its model table back the code's figures ("entries", keeping the entries of added models a tier runs); admins only. Answers the engine's models as they now are.
+     *
+     * @name PostApiSystemEngineModelsReset
+     * @summary Gives a platform's tasks back their default
+     * @request POST:/api/system/engine-models/reset
+     * @secure
+     */
+    postApiSystemEngineModelsReset: (
+      data: ResetEngineModelsReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<EngineModelsResp, Error>({
+        path: `/api/system/engine-models/reset`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
      * No description
      *
      * @name GetApiSystemSettings
@@ -4457,7 +4864,7 @@ export class Api<
       }),
 
     /**
-     * @description Only the fields sent change. The default AI quality tier cannot be empty; an empty free-use tier or constraint clears it. Answers with the settings as stored.
+     * @description Only the fields sent change. The default AI quality tier cannot be empty; an empty free-use tier clears it; a constraint emptied, or set to its default, is the default again. The session retention is whole hours, 0 or more. The mail server changes as a whole, but for its password: absent, it stays; empty, it is cleared. Answers with the settings as they apply; the password never.
      *
      * @name PatchApiSystemSettings
      * @summary Updates the site-wide settings; admins only.
@@ -4470,6 +4877,28 @@ export class Api<
     ) =>
       this.request<SystemSettings, Error>({
         path: `/api/system/settings`,
+        method: "PATCH",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description Fields by name: a value sets the field (an empty one hides a link or address; the site name cannot be empty), null gives it back its default. Fields not sent stay. Answers how the site now presents itself.
+     *
+     * @name PatchApiSystemSettingsBranding
+     * @summary Changes the site's branding; admins only.
+     * @request PATCH:/api/system/settings/branding
+     * @secure
+     */
+    patchApiSystemSettingsBranding: (
+      data: UpdateSiteBrandingReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<SiteResp, Error>({
+        path: `/api/system/settings/branding`,
         method: "PATCH",
         body: data,
         secure: true,
@@ -4568,6 +4997,39 @@ export class Api<
         body: data,
         secure: true,
         type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description dollars, the amounts used, and the sessions and turns played. One query serves every view of usage: the filters narrow what is summed, groupBy splits the sum into rows. Usage has a purpose: play is the playing of a session, edit everything else a key pays for (a cover, a voice sample, a review of the form, the choice of a theme, the admin's model test). A session's usage counts on the day the session started, also when it is played over several days; edit usage counts on the day it was used. Usage of edit belongs to no session, game, workshop, share link or place of play. Every filter is optional, and they combine: from and to bound the days (YYYY-MM-DD, both included), the ids name one key, share, organisation, workshop, game or share link each, purpose one purpose. Usage has two organisations: institutionId is where the session was played (the workshop's organisation, else the player's own), payingInstitutionId the one the paying share of the key belongs to (for a sponsorship or a share link, the share it draws from). gameShareId is the share or embed link the session was played through. In place of an id, none asks for the usage that has no such value: institutionId=none is what was played outside every organisation, payingInstitutionId=none what a key paid that is shared with none, workshopId=none what was played outside workshops, gameShareId=none what was played without a link, gameId=none the usage of no game. Edit usage has none of these but the paying organisation, so with none it is summed too unless purpose=play leaves it out. A key and a share are on all usage and take an id only. groupBy names the groupings, repeated to combine them; the rows come ordered by their values, in the order the groupings are named. Without groupBy the answer is one row, the sum of everything. Where there is neither usage nor a session, there is no row. A filter or grouping the query does not know, a day that is none, a to before its from, and an id that is none are refused with 400. A key's owner gets the usage of their own keys, an admin all usage. Usage the caller may not see is left out of the sums; a caller who may see none gets no rows.
+     *
+     * @name GetApiUsage
+     * @summary Sums the usage of AI models: the estimated cost in US
+     * @request GET:/api/usage
+     * @secure
+     */
+    getApiUsage: (
+      query?: {
+        from?: string;
+        to?: string;
+        apiKeyId?: string;
+        apiKeyShareId?: string;
+        institutionId?: string;
+        payingInstitutionId?: string;
+        workshopId?: string;
+        gameId?: string;
+        gameShareId?: string;
+        purpose?: UsagePurpose;
+        groupBy?: UsageGroup[];
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<UsageResp, Error>({
+        path: `/api/usage`,
+        method: "GET",
+        query: query,
+        secure: true,
         format: "json",
         ...params,
       }),
@@ -4966,7 +5428,7 @@ export class Api<
       }),
 
     /**
-     * @description answers its sample, as VoiceSampleEndpoint does. The voice made before for that key and style, and its sample, are deleted: every game with exactly this voice style on this key speaks in the new voice from now on. A genre that makes no voices of its own, or an empty voice style, makes none and only plays the built-in voice.
+     * @description answers its sample, as VoiceSampleEndpoint does. The voice made before for that key and style, and its sample, are deleted: every game with exactly this voice style on this key speaks in the new voice from now on. Only for a voice set to custom, as VoiceSampleEndpoint; an empty voice style makes none and only plays the built-in voice.
      *
      * @name PostApiVoicesNew
      * @summary Makes a new voice for a voice style on the paying key and
@@ -4985,10 +5447,10 @@ export class Api<
       }),
 
     /**
-     * @description neutral sample line, the same for every game, in the caller's language, and answers it as audio. It reads the form as it is, so a game not yet saved is heard too. A genre that makes voices of its own (makesVoices in /api/genres) speaks in the voice made for the voice style on the paying key: the first sample makes the voice when there is none and keeps the sample, and later ones play it without asking the provider (stored: true). Otherwise, and with an empty voice style, a built-in voice speaks, as the style steers it. The caller pays with their own keys, as in the editor: workshop, organisation, own, site; never a game's sponsor. None that speaks live: 400 no_api_key; a key its provider rejects: 400 invalid_api_key; a provider that fails: 503 ai_error.
+     * @description neutral sample line, the same for every game, in the caller's language, and answers it as audio. It reads the form as it is, so a game not yet saved is heard too. Only a voice set to custom, in a genre that offers it, is heard (a choice in voiceSlots of /api/genres): with a built-in choice the session casts its own voice, so a sample would mislead, and anything else is refused with 400 voice_not_custom. The voice made for the voice style on the paying key speaks: the first sample makes the voice when there is none and keeps the sample, and later ones play it without asking the provider (stored: true). With an empty voice style a built-in voice speaks. The caller pays with their own keys, as in the editor: workshop, organisation, own, site; never a game's sponsor. None that speaks live: 400 no_api_key; a key its provider rejects: 400 invalid_api_key; a provider that fails: 503 ai_error.
      *
      * @name PostApiVoicesSample
-     * @summary Has the voice a game of the genre speaks in say a
+     * @summary Has the voice made for a game's voice style say a
      * @request POST:/api/voices/sample
      * @secure
      */

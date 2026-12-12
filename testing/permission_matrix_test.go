@@ -328,6 +328,7 @@ func (s *PermissionMatrixTestSuite) TestShareLinksAndKeys() {
 	newKey := func() string {
 		return Must(w.by["indiv"].AddApiKey("mock-"+testutil.Unique("k"), testutil.Unique("Key"), "mock")).Id.String()
 	}
+	Must(w.by["indiv"].ReviewGame(reviewForm())) // the individual's key pays for something
 	s.check([]cell{
 		// a share link is its maker's, its game's owner's and its key's owner's
 		{"stop the individual's share link", []string{"indiv"},
@@ -343,6 +344,10 @@ func (s *PermissionMatrixTestSuite) TestShareLinksAndKeys() {
 			}},
 		{"delete a key of the individual", []string{"indiv"},
 			fresh(newKey, func(c *testutil.UserClient, id string) error { return c.DeleteApiKey(id, true) })},
+
+		// what a key paid is its owner's to see, and the admin's
+		{"see what the individual's key paid", []string{"indiv", "admin"},
+			func(c *testutil.UserClient) error { _, err := c.UsageOfShare(w.indivKey); return err }},
 	})
 }
 
@@ -368,9 +373,32 @@ func (s *PermissionMatrixTestSuite) TestInvitesAndSite() {
 		// the site's settings are the admin's
 		{"read the site's settings", []string{"admin"},
 			func(c *testutil.UserClient) error { _, err := c.GetSystemSettings(); return err }},
+		{"change how long the site keeps sessions", []string{"admin"},
+			func(c *testutil.UserClient) error {
+				hours := 48
+				_, err := c.UpdateSystemSettings(testutil.SettingsUpdate{SessionRetentionHours: &hours})
+				return err
+			}},
 		// so are its updates: the versions it may upgrade to, and the upgrade
 		{"see the site's updates", []string{"admin"},
 			func(c *testutil.UserClient) error { _, err := c.GetUpdates(); return err }},
+		// how the site presents itself is everyone's to see, before signing
+		// in too; the admin sets it
+		{"read the site's branding", roles,
+			func(c *testutil.UserClient) error { _, err := c.GetSite(); return err }},
+		{"change the site's branding", []string{"admin"},
+			func(c *testutil.UserClient) error {
+				_, err := c.SetSiteBranding(map[string]string{"siteName": "ChatGameLab"})
+				return err
+			}},
+		// so are the engine's models and model table
+		{"see the engine's models", []string{"admin"},
+			func(c *testutil.UserClient) error { _, err := c.EngineModels(); return err }},
+		{"assign an engine model", []string{"admin"},
+			func(c *testutil.UserClient) error {
+				_, err := c.AssignEngineModel("openai", "low", "tooling", "")
+				return err
+			}},
 	})
 }
 

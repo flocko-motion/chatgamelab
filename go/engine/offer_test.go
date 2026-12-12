@@ -38,7 +38,7 @@ func (g game) opening() (settlement, []string, bool) { return g.spec.opening(g.o
 func check(g game) []Issue { return Validate(g.spec, g.offers) }
 
 func adventure(offers ...Offer) game {
-	return game{spec: SessionSpec{Genre: GenreAdventure}, offers: offers}
+	return game{spec: SessionSpec{Subgenre: SubgenreAdventureRounds}, offers: offers}
 }
 
 func launchOrFail(t *testing.T, spec game) *Session {
@@ -118,7 +118,7 @@ func TestOptionsLeaveOutOffersThatCannotRunTheGenre(t *testing.T) {
 		Allow:   map[Tier]Toggles{TierLow: {}},
 		Default: Choice{Tier: TierLow},
 	}
-	spec := game{spec: SessionSpec{Genre: GenreNPCLive}, offers: []Offer{text, MockOffer()}}
+	spec := game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{text, MockOffer()}}
 	s := launchOrFail(t, spec)
 	options := s.Options()
 	if len(options.Offers) != 1 || options.Offers[0].Offer != "mock" {
@@ -192,7 +192,7 @@ func TestChoiceOnAFixedOfferTakesTheDefault(t *testing.T) {
 func TestChoiceMustMeetTheGenresNeeds(t *testing.T) {
 	custom := MockOffer()
 	custom.Caveats.Customizable = true
-	s := launchOrFail(t, game{spec: SessionSpec{Genre: GenreNPCLive}, offers: []Offer{custom}})
+	s := launchOrFail(t, game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{custom}})
 	err := s.Choose("mock", &Choice{Tier: TierLow, Toggles: Toggles{Images: true}})
 	if err == nil || !strings.Contains(err.Error(), "audio-live") {
 		t.Errorf("err = %v, want the missing audio-live refused", err)
@@ -201,7 +201,7 @@ func TestChoiceMustMeetTheGenresNeeds(t *testing.T) {
 
 // Nothing runs before the choice, so nothing is billed.
 func TestNothingIsBilledBeforeTheChoice(t *testing.T) {
-	s := launchOrFail(t, game{spec: SessionSpec{Genre: GenreNPCLive, Scenario: "a keeper"}, offers: []Offer{
+	s := launchOrFail(t, game{spec: SessionSpec{Subgenre: SubgenreNPCLive, Scenario: "a keeper"}, offers: []Offer{
 		MockOffer(), secondMock(),
 	}})
 	time.Sleep(150 * time.Millisecond)
@@ -434,14 +434,11 @@ func TestValidateErrors(t *testing.T) {
 		spec  game
 		field string
 	}{
-		"no offer":       {adventure(), "offers"},
-		"unknown genre":  {game{spec: SessionSpec{Genre: "quiz"}, offers: []Offer{MockOffer()}}, "genre"},
-		"unknown prompt": {game{spec: SessionSpec{Genre: GenreNPCLive, PromptOverride: map[string]string{"portrait-x": ""}}, offers: []Offer{MockOffer()}}, "promptOverride.portrait-x"},
-		"invalid voice":  {game{spec: SessionSpec{Genre: GenreNPCLive, Voice: "nobody"}, offers: []Offer{oneOffer(PlatformOpenAI, TierLow, live)}}, "voice"},
-		// beacon is a GPT-Live voice, which gpt-realtime does not speak in.
-		"live voice narrating": {game{spec: SessionSpec{Genre: GenreAdventure, Voice: "beacon"}, offers: []Offer{oneOffer(PlatformOpenAI, TierLow, Toggles{AudioOut: true})}}, "voice"},
-		"adventure override":   {game{spec: SessionSpec{Genre: GenreAdventure, PromptOverride: map[string]string{"observer": ""}}, offers: []Offer{MockOffer()}}, "promptOverride.observer"},
-		"no offer runs it":     {game{spec: SessionSpec{Genre: GenreNPCLive}, offers: []Offer{oneOffer(PlatformMistral, TierLow, Toggles{})}}, "offers"},
+		"no offer":           {adventure(), "offers"},
+		"unknown genre":      {game{spec: SessionSpec{Genre: "quiz"}, offers: []Offer{MockOffer()}}, "genre"},
+		"unknown prompt":     {game{spec: SessionSpec{Subgenre: SubgenreNPCLive, PromptOverride: map[string]string{"portrait-x": ""}}, offers: []Offer{MockOffer()}}, "promptOverride.portrait-x"},
+		"adventure override": {game{spec: SessionSpec{Genre: GenreAdventure, PromptOverride: map[string]string{"observer": ""}}, offers: []Offer{MockOffer()}}, "promptOverride.observer"},
+		"no offer runs it":   {game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{oneOffer(PlatformMistral, TierLow, Toggles{})}}, "offers"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			if issues := check(tc.spec); !hasErrorAt(issues, tc.field) {
@@ -451,18 +448,28 @@ func TestValidateErrors(t *testing.T) {
 	}
 }
 
-// A voice is checked against the genre's speaking model: gpt-realtime's for
-// Adventure's narration, GPT-Live's for NPC-Live.
-func TestVoiceFitsTheGenresSpeakingModel(t *testing.T) {
-	for name, spec := range map[string]game{
-		"realtime voice narrating": {spec: SessionSpec{Genre: GenreAdventure, Voice: "cedar"}, offers: []Offer{oneOffer(PlatformOpenAI, TierLow, Toggles{AudioOut: true})}},
-		"live voice in npc-live":   {spec: SessionSpec{Genre: GenreNPCLive, Voice: "beacon"}, offers: []Offer{oneOffer(PlatformOpenAI, TierLow, live)}},
+// A game's voice choices never refuse a launch: a voice the genre does not
+// speak in, as after the game changed its genre, or a choice the voice does
+// not offer, warns, and the voice speaks in any.
+func TestVoiceChoicesOnlyWarn(t *testing.T) {
+	for name, tc := range map[string]struct {
+		spec  SessionSpec
+		field string
+	}{
+		"voice of another genre": {SessionSpec{Genre: GenreAdventure, Voices: map[string]VoiceChoice{"character": VoiceCustom}}, "voices.character"},
+		"choice the voice lacks": {SessionSpec{Genre: GenreAdventure, Voices: map[string]VoiceChoice{"narrator": VoiceCustom}}, "voices.narrator"},
+		"no such choice":         {SessionSpec{Subgenre: SubgenreNPCLive, Voices: map[string]VoiceChoice{"character": "robot"}}, "voices.character"},
 	} {
 		t.Run(name, func(t *testing.T) {
-			if issues := check(spec); hasErrorAt(issues, "voice") {
-				t.Errorf("issues = %v, want the voice accepted", issues)
+			issues := check(game{spec: tc.spec, offers: []Offer{MockOffer()}})
+			if hasErrorAt(issues, tc.field) || !slices.ContainsFunc(issues, func(i Issue) bool { return i.Field == tc.field }) {
+				t.Errorf("issues = %v, want a warning at %s and no error", issues, tc.field)
 			}
 		})
+	}
+	ok := check(game{spec: SessionSpec{Subgenre: SubgenreNPCLive, Voices: map[string]VoiceChoice{"character": VoiceCustom}}, offers: []Offer{MockOffer()}})
+	if slices.ContainsFunc(ok, func(i Issue) bool { return strings.HasPrefix(i.Field, "voices") }) {
+		t.Errorf("issues = %v, want a custom character accepted", ok)
 	}
 }
 
