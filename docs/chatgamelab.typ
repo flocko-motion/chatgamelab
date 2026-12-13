@@ -490,8 +490,9 @@ was played in it, whichever key paid, and what its keys paid elsewhere; the
 admin sees all usage. A key someone may not know counts in their sums
 unnamed.
 
-The costs page shows this usage in euros, as an estimate, for a key, an
-organisation, a workshop or the whole site.
+The usage page shows this usage in euros, as an estimate, for a key, an
+organisation, a workshop or the whole site, with details on its people,
+workshops and games.
 
 == Notifications
 

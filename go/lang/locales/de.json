@@ -1905,8 +1905,6 @@
       "logout": "Abmelden"
     },
     "costs": {
-      "title": "Kosten",
-      "open": "Kosten anzeigen",
       "period": "Monat",
       "empty": "In diesem Monat wurde hier nichts verbraucht.",
       "sessions": "Sitzungen: {{count}}",
@@ -1977,6 +1975,58 @@
           "site": "Server-Schlüssel",
           "siteNamed": "Server-Schlüssel: {{name}}"
         }
+      }
+    },
+    "usage": {
+      "title": "Nutzung",
+      "open": "Nutzung anzeigen",
+      "activitySince": "Aktivität wird seit dem {{date}} gezählt.",
+      "activityNotYet": "Aktivität wird noch nicht gezählt.",
+      "errors": {
+        "loadFailed": "Die Zahlen konnten nicht geladen werden."
+      },
+      "roles": {
+        "registering": "In der Registrierung"
+      },
+      "counts": {
+        "title": "In diesem Bereich",
+        "total": "{{count}} insgesamt",
+        "persons": {
+          "title": "Personen",
+          "role": "{{role}}: {{count}}",
+          "active": "Aktiv im Monat: {{count}}",
+          "activeDays": "Aktive Tage: {{bands}}",
+          "new": "Neu im Monat: {{count}}",
+          "ownKey": "Mit eigenem API-Schlüssel: {{count}}"
+        },
+        "bands": {
+          "single": "{{days}} Tag: {{count}}",
+          "range": "{{least}}–{{most}} Tage: {{count}}",
+          "open": "mehr als {{more}}: {{count}}"
+        },
+        "workshops": {
+          "title": "Workshops",
+          "active": "Im Monat bespielt: {{count}}"
+        },
+        "games": {
+          "title": "Spiele",
+          "new": "Neu im Monat: {{count}}"
+        },
+        "organisations": {
+          "title": "Organisationen",
+          "suspended": "Gesperrt: {{count}}",
+          "withoutConsent": "Ohne Zustimmung zur aktuellen Erklärung: {{count}}"
+        }
+      },
+      "people": {
+        "title": "Personen mit Namen",
+        "empty": "Hier ist niemand.",
+        "activeDays": "Aktive Tage: {{count}}",
+        "lastActive": "Zuletzt aktiv: {{date}}",
+        "neverActive": "Noch nicht aktiv",
+        "ownKey": "Eigener API-Schlüssel",
+        "shown": "{{shown}} von {{total}}",
+        "more": "Mehr anzeigen"
       }
     }
   },
@@ -2155,7 +2205,7 @@
     "workshopSettings": "Workshop-Einstellungen",
     "me": "Ich",
     "mainMenu": "Hauptmenü",
-    "costs": "Kosten"
+    "usage": "Nutzung"
   },
   "playbackEngine": {
     "over": {

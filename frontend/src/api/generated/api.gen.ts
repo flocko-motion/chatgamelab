@@ -28,6 +28,8 @@ export type UserSort = "name" | "email" | "role" | "organisation" | "createdAt";
 
 export type UserFilter = "noGuests";
 
+export type UsageRole = "admin" | "head" | "staff" | "individual" | "guest";
+
 export type UsagePurpose = "play" | "edit";
 
 export type UsageGroup =
@@ -1781,6 +1783,29 @@ export interface UpdateWorkshopReq {
   showPublicGames?: boolean;
 }
 
+export interface UsageActiveDaysCount {
+  count: number;
+  least: number;
+  most?: number;
+}
+
+export interface UsageCounts {
+  activitySince?: string;
+  games: UsageGameCount;
+  organisations?: UsageOrganisationCount;
+  persons: UsagePersonCounts;
+  workshops?: UsageWorkshopCount;
+}
+
+export interface UsageCountsResp {
+  counts?: UsageCounts;
+}
+
+export interface UsageGameCount {
+  new: number;
+  total: number;
+}
+
 export interface UsageKeyLabel {
   deleted: boolean;
   name?: string;
@@ -1790,6 +1815,36 @@ export interface UsageKeyLabel {
 export interface UsageLabel {
   deleted: boolean;
   name?: string;
+}
+
+export interface UsageOrganisationCount {
+  suspended: number;
+  total: number;
+  withoutConsent: number;
+}
+
+export interface UsagePeopleResp {
+  people: UsagePerson[];
+  total: number;
+}
+
+export interface UsagePerson {
+  activeDays: number;
+  /** @format uuid */
+  id: string;
+  lastActive?: string;
+  name: string;
+  ownKey: boolean;
+  role?: UsageRole;
+}
+
+export interface UsagePersonCounts {
+  active: number;
+  byActiveDays: UsageActiveDaysCount[];
+  byRole: UsageRoleCount[];
+  new: number;
+  ownKey: number;
+  total: number;
 }
 
 export interface UsageRecord {
@@ -1822,6 +1877,11 @@ export interface UsageReport {
 
 export interface UsageResp {
   rows: UsageSum[];
+}
+
+export interface UsageRoleCount {
+  count: number;
+  role?: UsageRole;
 }
 
 export interface UsageSum {
@@ -1864,6 +1924,11 @@ export interface UsageSum {
   workshop?: UsageLabel;
   /** @format uuid */
   workshopId?: string;
+}
+
+export interface UsageWorkshopCount {
+  active: number;
+  total: number;
 }
 
 export interface User {
@@ -5105,6 +5170,60 @@ export class Api<
     ) =>
       this.request<UsageResp, Error>({
         path: `/api/usage`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description whole site (no id), an organisation (institutionId) or a workshop (workshopId). from and to bound the period (YYYY-MM-DD, both included) in which persons are active or new, workshops active and games new. The persons of the whole site are every account, of an organisation its head and staff, of a workshop its guests. A person is active on a day on which their account made at least one signed-in request; guests are never marked active. Activity counts from activitySince on. A person has a key of their own when a key they own worked at least once, whenever. Workshops are counted for the whole site and an organisation: all, and those in which a session was started in the period. The whole site also counts its organisations: all, suspended, and without a consent to the current declaration. The admin reads every area; head and staff read their organisation and its workshops. Anyone else gets no counts. A missing or wrong day, a to before its from, both ids at once, and an id that is none are refused with 400.
+     *
+     * @name GetApiUsageCounts
+     * @summary Counts what lies in an area of the usage page: the
+     * @request GET:/api/usage/counts
+     * @secure
+     */
+    getApiUsageCounts: (
+      query?: {
+        from?: string;
+        to?: string;
+        institutionId?: string;
+        workshopId?: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<UsageCountsResp, Error>({
+        path: `/api/usage/counts`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description GetUsageCountsEndpoint counts them: each with name, role, the days active in the period, the last day active, and whether they have a key of their own that worked. The most active in the period come first, then by last active day and name; limit and offset page them (limit 0 or none: all), total is how many there are. Sessions and costs are never by person: playing stays anonymous. The admin reads every account; head and staff the members of their organisation and the guests of its workshops. Anyone else gets none.
+     *
+     * @name GetApiUsagePeople
+     * @summary Lists the persons of an area of the usage page, as
+     * @request GET:/api/usage/people
+     * @secure
+     */
+    getApiUsagePeople: (
+      query?: {
+        from?: string;
+        to?: string;
+        institutionId?: string;
+        workshopId?: string;
+        limit?: number;
+        offset?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<UsagePeopleResp, Error>({
+        path: `/api/usage/people`,
         method: "GET",
         query: query,
         secure: true,

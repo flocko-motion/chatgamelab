@@ -589,7 +589,6 @@
       },
       "note": "Vlerësuar sipas çmimeve të datës {{date}}. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
       "noteUndated": "Një vlerësim. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
-      "open": "Shfaq kostot",
       "period": "Muaji",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesione: {{count}}",
-      "title": "Kostot",
       "turns": "Raunde: {{count}}"
     },
     "create": "Krijo",
@@ -1969,6 +1967,58 @@
       "role-desc": "Roli (Z-A)"
     },
     "unnamed": "Pa emër",
+    "usage": {
+      "activityNotYet": "Aktiviteti nuk numërohet ende.",
+      "activitySince": "Aktiviteti numërohet që nga {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "më shumë se {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} ditë: {{count}}",
+          "single": "{{days}} ditë: {{count}}"
+        },
+        "games": {
+          "new": "Të reja gjatë muajit: {{count}}",
+          "title": "Lojërat"
+        },
+        "organisations": {
+          "suspended": "Të pezulluara: {{count}}",
+          "title": "Organizatat",
+          "withoutConsent": "Pa pëlqim për deklaratën aktuale: {{count}}"
+        },
+        "persons": {
+          "active": "Aktivë gjatë muajit: {{count}}",
+          "activeDays": "Ditë aktive: {{bands}}",
+          "new": "Të rinj gjatë muajit: {{count}}",
+          "ownKey": "Me çelësin e vet API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personat"
+        },
+        "title": "Në këtë fushë",
+        "total": "Gjithsej {{count}}",
+        "workshops": {
+          "active": "Të luajtura gjatë muajit: {{count}}",
+          "title": "Punëtoritë"
+        }
+      },
+      "errors": {
+        "loadFailed": "Shifrat nuk mund të ngarkoheshin."
+      },
+      "open": "Shfaq përdorimin",
+      "people": {
+        "activeDays": "Ditë aktive: {{count}}",
+        "empty": "Këtu nuk ka askënd.",
+        "lastActive": "Aktiv për herë të fundit: {{date}}",
+        "more": "Shfaq më shumë",
+        "neverActive": "Ende jo aktiv",
+        "ownKey": "Çelës API i vetin",
+        "shown": "{{shown}} nga {{total}}",
+        "title": "Personat me emër"
+      },
+      "roles": {
+        "registering": "Në regjistrim"
+      },
+      "title": "Përdorimi"
+    },
     "viewGame": "Shiko lojën",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Paneli i administratorit",
     "allGames": "Lojërat",
-    "costs": "Kostot",
     "create": "Krijo lojën tënde",
     "createGame": "Krijo lojë",
     "dashboard": "Paneli",
@@ -2193,6 +2242,7 @@
     "play": "Luaj një lojë",
     "rooms": "Dhoma",
     "serverSettings": "Cilësimet e serverit",
+    "usage": "Përdorimi",
     "workshopSettings": "Cilësimet e punëtorisë"
   },
   "playbackEngine": {

@@ -589,7 +589,6 @@
       },
       "note": "Gschätzt nachm Preisstand vom {{date}}. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
       "noteUndated": "A Schätzung. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
-      "open": "Kosten ozoang",
       "period": "Monat",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sitzungen: {{count}}",
-      "title": "Kosten",
       "turns": "Spuizüg: {{count}}"
     },
     "create": "Erstelln",
@@ -1969,6 +1967,58 @@
       "role-desc": "Roll (Z-A)"
     },
     "unnamed": "Unbenannt",
+    "usage": {
+      "activityNotYet": "Aktivität werd no ned zählt.",
+      "activitySince": "Aktivität werd seit am {{date}} zählt.",
+      "counts": {
+        "bands": {
+          "open": "mehra ois {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} Tag: {{count}}",
+          "single": "{{days}} Tag: {{count}}"
+        },
+        "games": {
+          "new": "Nei im Monat: {{count}}",
+          "title": "Spiele"
+        },
+        "organisations": {
+          "suspended": "Ausgsetzt: {{count}}",
+          "title": "Organisationen",
+          "withoutConsent": "Ohne Zustimmung zur aktuelln Erklärung: {{count}}"
+        },
+        "persons": {
+          "active": "Aktiv im Monat: {{count}}",
+          "activeDays": "Aktive Tag: {{bands}}",
+          "new": "Nei im Monat: {{count}}",
+          "ownKey": "Mit eigenem API-Schlüssl: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Leit"
+        },
+        "title": "In dem Bereich",
+        "total": "{{count}} insgsamt",
+        "workshops": {
+          "active": "Im Monat bespuit: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "De Zahln ham ned gladen werden kenna."
+      },
+      "open": "Nutzung ozoang",
+      "people": {
+        "activeDays": "Aktive Tag: {{count}}",
+        "empty": "Do is neamd.",
+        "lastActive": "Zletzt aktiv: {{date}}",
+        "more": "Mehra ozoang",
+        "neverActive": "No ned aktiv",
+        "ownKey": "Eigener API-Schlüssl",
+        "shown": "{{shown}} vo {{total}}",
+        "title": "Leit mit Nama"
+      },
+      "roles": {
+        "registering": "In da Registrierung"
+      },
+      "title": "Nutzung"
+    },
     "viewGame": "Spui anschaugn",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Admin-Bereich",
     "allGames": "Spiele",
-    "costs": "Kosten",
     "create": "Dei eigenes Spui erstellen",
     "createGame": "Spui erstellen",
     "dashboard": "Dashboard",
@@ -2193,6 +2242,7 @@
     "play": "A Spui spuin",
     "rooms": "Räume",
     "serverSettings": "Server-Einstellungen",
+    "usage": "Nutzung",
     "workshopSettings": "Workshop-Einstellungen"
   },
   "playbackEngine": {

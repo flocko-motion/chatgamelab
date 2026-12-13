@@ -589,7 +589,6 @@
       },
       "note": "Geschat op basis van de prijzen van {{date}}. De werkelijke factuur van de AI-aanbieder kan afwijken.",
       "noteUndated": "Een schatting. De werkelijke factuur van de AI-aanbieder kan afwijken.",
-      "open": "Kosten tonen",
       "period": "Maand",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessies: {{count}}",
-      "title": "Kosten",
       "turns": "Beurten: {{count}}"
     },
     "create": "Aanmaken",
@@ -1969,6 +1967,58 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Naamloos",
+    "usage": {
+      "activityNotYet": "Activiteit wordt nog niet geteld.",
+      "activitySince": "Activiteit wordt geteld sinds {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "meer dan {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dagen: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nieuw in de maand: {{count}}",
+          "title": "Spellen"
+        },
+        "organisations": {
+          "suspended": "Opgeschort: {{count}}",
+          "title": "Organisaties",
+          "withoutConsent": "Zonder toestemming voor de huidige verklaring: {{count}}"
+        },
+        "persons": {
+          "active": "Actief in de maand: {{count}}",
+          "activeDays": "Actieve dagen: {{bands}}",
+          "new": "Nieuw in de maand: {{count}}",
+          "ownKey": "Met een eigen API-sleutel: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personen"
+        },
+        "title": "In dit gebied",
+        "total": "{{count}} in totaal",
+        "workshops": {
+          "active": "In de maand bespeeld: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "De cijfers konden niet worden geladen."
+      },
+      "open": "Gebruik tonen",
+      "people": {
+        "activeDays": "Actieve dagen: {{count}}",
+        "empty": "Er is hier niemand.",
+        "lastActive": "Laatst actief: {{date}}",
+        "more": "Meer tonen",
+        "neverActive": "Nog niet actief",
+        "ownKey": "Eigen API-sleutel",
+        "shown": "{{shown}} van {{total}}",
+        "title": "Personen op naam"
+      },
+      "roles": {
+        "registering": "In registratie"
+      },
+      "title": "Gebruik"
+    },
     "viewGame": "Game bekijken",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Beheerpaneel",
     "allGames": "Spellen",
-    "costs": "Kosten",
     "create": "Maak je eigen game",
     "createGame": "Game aanmaken",
     "dashboard": "Dashboard",
@@ -2193,6 +2242,7 @@
     "play": "Een game spelen",
     "rooms": "Ruimtes",
     "serverSettings": "Serverinstellingen",
+    "usage": "Gebruik",
     "workshopSettings": "Workshopinstellingen"
   },
   "playbackEngine": {

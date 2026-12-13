@@ -132,11 +132,11 @@ export function ApiKeyManagement() {
           />
         </Tooltip>
       )}
-      <Tooltip label={t("costs.open")} withArrow>
+      <Tooltip label={t("usage.open")} withArrow>
         <GenericIconButton
           icon={<IconCoinEuro size={18} />}
-          onClick={() => state.openCosts(item)}
-          aria-label={t("costs.open")}
+          onClick={() => state.openUsage(item)}
+          aria-label={t("usage.open")}
         />
       </Tooltip>
       <DeleteIconButton onClick={() => state.deleteModal.open(item)} aria-label={t("delete")} />

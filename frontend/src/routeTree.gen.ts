@@ -15,6 +15,7 @@ import { Route as LandingRouteImport } from './routes/landing'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ApiKeysRouteImport } from './routes/api-keys'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as UsageIndexRouteImport } from './routes/usage/index'
 import { Route as SessionsIndexRouteImport } from './routes/sessions/index'
 import { Route as PlayIndexRouteImport } from './routes/play/index'
 import { Route as MyWorkshopIndexRouteImport } from './routes/my-workshop/index'
@@ -22,7 +23,6 @@ import { Route as MyOrganizationIndexRouteImport } from './routes/my-organizatio
 import { Route as MyGamesIndexRouteImport } from './routes/my-games/index'
 import { Route as GamesIndexRouteImport } from './routes/games/index'
 import { Route as CreationsIndexRouteImport } from './routes/creations/index'
-import { Route as CostsIndexRouteImport } from './routes/costs/index'
 import { Route as CodeIndexRouteImport } from './routes/code/index'
 import { Route as WSlugRouteImport } from './routes/w/$slug'
 import { Route as SessionsSessionIdRouteImport } from './routes/sessions/$sessionId'
@@ -78,6 +78,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsageIndexRoute = UsageIndexRouteImport.update({
+  id: '/usage/',
+  path: '/usage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SessionsIndexRoute = SessionsIndexRouteImport.update({
   id: '/sessions/',
   path: '/sessions/',
@@ -111,11 +116,6 @@ const GamesIndexRoute = GamesIndexRouteImport.update({
 const CreationsIndexRoute = CreationsIndexRouteImport.update({
   id: '/creations/',
   path: '/creations/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CostsIndexRoute = CostsIndexRouteImport.update({
-  id: '/costs/',
-  path: '/costs/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CodeIndexRoute = CodeIndexRouteImport.update({
@@ -258,7 +258,6 @@ export interface FileRoutesByFullPath {
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
   '/code': typeof CodeIndexRoute
-  '/costs': typeof CostsIndexRoute
   '/creations': typeof CreationsIndexRoute
   '/games': typeof GamesIndexRoute
   '/my-games': typeof MyGamesIndexRoute
@@ -266,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/my-workshop': typeof MyWorkshopIndexRoute
   '/play': typeof PlayIndexRoute
   '/sessions': typeof SessionsIndexRoute
+  '/usage': typeof UsageIndexRoute
   '/games/$gameId/play': typeof GamesGameIdPlayRouteWithChildren
   '/invites/$token/accept': typeof InvitesTokenAcceptRoute
   '/invites/guest/$token': typeof InvitesGuestTokenRoute
@@ -298,7 +298,6 @@ export interface FileRoutesByTo {
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
   '/code': typeof CodeIndexRoute
-  '/costs': typeof CostsIndexRoute
   '/creations': typeof CreationsIndexRoute
   '/games': typeof GamesIndexRoute
   '/my-games': typeof MyGamesIndexRoute
@@ -306,6 +305,7 @@ export interface FileRoutesByTo {
   '/my-workshop': typeof MyWorkshopIndexRoute
   '/play': typeof PlayIndexRoute
   '/sessions': typeof SessionsIndexRoute
+  '/usage': typeof UsageIndexRoute
   '/games/$gameId/play': typeof GamesGameIdPlayRouteWithChildren
   '/invites/$token/accept': typeof InvitesTokenAcceptRoute
   '/invites/guest/$token': typeof InvitesGuestTokenRoute
@@ -339,7 +339,6 @@ export interface FileRoutesById {
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
   '/code/': typeof CodeIndexRoute
-  '/costs/': typeof CostsIndexRoute
   '/creations/': typeof CreationsIndexRoute
   '/games/': typeof GamesIndexRoute
   '/my-games/': typeof MyGamesIndexRoute
@@ -347,6 +346,7 @@ export interface FileRoutesById {
   '/my-workshop/': typeof MyWorkshopIndexRoute
   '/play/': typeof PlayIndexRoute
   '/sessions/': typeof SessionsIndexRoute
+  '/usage/': typeof UsageIndexRoute
   '/games/$gameId/play': typeof GamesGameIdPlayRouteWithChildren
   '/invites/$token/accept': typeof InvitesTokenAcceptRoute
   '/invites/guest/$token': typeof InvitesGuestTokenRoute
@@ -381,7 +381,6 @@ export interface FileRouteTypes {
     | '/sessions/$sessionId'
     | '/w/$slug'
     | '/code'
-    | '/costs'
     | '/creations'
     | '/games'
     | '/my-games'
@@ -389,6 +388,7 @@ export interface FileRouteTypes {
     | '/my-workshop'
     | '/play'
     | '/sessions'
+    | '/usage'
     | '/games/$gameId/play'
     | '/invites/$token/accept'
     | '/invites/guest/$token'
@@ -421,7 +421,6 @@ export interface FileRouteTypes {
     | '/sessions/$sessionId'
     | '/w/$slug'
     | '/code'
-    | '/costs'
     | '/creations'
     | '/games'
     | '/my-games'
@@ -429,6 +428,7 @@ export interface FileRouteTypes {
     | '/my-workshop'
     | '/play'
     | '/sessions'
+    | '/usage'
     | '/games/$gameId/play'
     | '/invites/$token/accept'
     | '/invites/guest/$token'
@@ -461,7 +461,6 @@ export interface FileRouteTypes {
     | '/sessions/$sessionId'
     | '/w/$slug'
     | '/code/'
-    | '/costs/'
     | '/creations/'
     | '/games/'
     | '/my-games/'
@@ -469,6 +468,7 @@ export interface FileRouteTypes {
     | '/my-workshop/'
     | '/play/'
     | '/sessions/'
+    | '/usage/'
     | '/games/$gameId/play'
     | '/invites/$token/accept'
     | '/invites/guest/$token'
@@ -502,7 +502,6 @@ export interface RootRouteChildren {
   SessionsSessionIdRoute: typeof SessionsSessionIdRoute
   WSlugRoute: typeof WSlugRoute
   CodeIndexRoute: typeof CodeIndexRoute
-  CostsIndexRoute: typeof CostsIndexRoute
   CreationsIndexRoute: typeof CreationsIndexRoute
   GamesIndexRoute: typeof GamesIndexRoute
   MyGamesIndexRoute: typeof MyGamesIndexRoute
@@ -510,6 +509,7 @@ export interface RootRouteChildren {
   MyWorkshopIndexRoute: typeof MyWorkshopIndexRoute
   PlayIndexRoute: typeof PlayIndexRoute
   SessionsIndexRoute: typeof SessionsIndexRoute
+  UsageIndexRoute: typeof UsageIndexRoute
   GamesGameIdPlayRoute: typeof GamesGameIdPlayRouteWithChildren
   InvitesTokenAcceptRoute: typeof InvitesTokenAcceptRoute
   InvitesGuestTokenRoute: typeof InvitesGuestTokenRoute
@@ -568,6 +568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/usage/': {
+      id: '/usage/'
+      path: '/usage'
+      fullPath: '/usage'
+      preLoaderRoute: typeof UsageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sessions/': {
       id: '/sessions/'
       path: '/sessions'
@@ -615,13 +622,6 @@ declare module '@tanstack/react-router' {
       path: '/creations'
       fullPath: '/creations'
       preLoaderRoute: typeof CreationsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/costs/': {
-      id: '/costs/'
-      path: '/costs'
-      fullPath: '/costs'
-      preLoaderRoute: typeof CostsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/code/': {
@@ -825,7 +825,6 @@ const rootRouteChildren: RootRouteChildren = {
   SessionsSessionIdRoute: SessionsSessionIdRoute,
   WSlugRoute: WSlugRoute,
   CodeIndexRoute: CodeIndexRoute,
-  CostsIndexRoute: CostsIndexRoute,
   CreationsIndexRoute: CreationsIndexRoute,
   GamesIndexRoute: GamesIndexRoute,
   MyGamesIndexRoute: MyGamesIndexRoute,
@@ -833,6 +832,7 @@ const rootRouteChildren: RootRouteChildren = {
   MyWorkshopIndexRoute: MyWorkshopIndexRoute,
   PlayIndexRoute: PlayIndexRoute,
   SessionsIndexRoute: SessionsIndexRoute,
+  UsageIndexRoute: UsageIndexRoute,
   GamesGameIdPlayRoute: GamesGameIdPlayRouteWithChildren,
   InvitesTokenAcceptRoute: InvitesTokenAcceptRoute,
   InvitesGuestTokenRoute: InvitesGuestTokenRoute,

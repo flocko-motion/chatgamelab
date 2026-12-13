@@ -1,7 +1,7 @@
 import { Box, Card, Group, Loader, Progress, Stack, UnstyledButton } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { BodyText, ErrorText, SectionTitle } from "@components/typography";
-import type { CostMonth } from "../hooks/useCostsPage";
+import type { CostMonth } from "../hooks/useUsagePage";
 import { CostAmount } from "./CostAmount";
 import classes from "./Costs.module.css";
 

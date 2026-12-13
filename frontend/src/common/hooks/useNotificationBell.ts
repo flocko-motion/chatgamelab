@@ -41,7 +41,7 @@ function navigateToTarget(navigate: ReturnType<typeof useNavigate>, n: Notificat
   const ownVerifiedPage = () => navigate({ to: ROUTES.MY_ORGANIZATION, search: { tab: "pages" } });
   // a key's budget: what the key costs
   const keyCosts = () =>
-    navigate({ to: ROUTES.COSTS as "/", search: { apiKeyId: n.budget?.apiKeyId ?? n.subject } as never });
+    navigate({ to: ROUTES.USAGE as "/", search: { apiKeyId: n.budget?.apiKeyId ?? n.subject } as never });
   const targets: Record<NotificationType, () => unknown> = {
     newOrganisations: () => navigate({ to: ROUTES.ADMIN_ORGANIZATIONS }),
     pagesWaiting: () => navigate({ to: ROUTES.ADMIN_ORGANIZATIONS, hash: ADMIN_VERIFIED_PAGES_ANCHOR }),

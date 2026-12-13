@@ -589,7 +589,6 @@
       },
       "note": "ብመሰረት ዋጋታት ናይ {{date}} ዝተገመተ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
       "noteUndated": "ግምት እዩ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
-      "open": "ወጻኢታት ኣርኢ",
       "period": "ወርሒ",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "ክፍለ-ግዜታት፦ {{count}}",
-      "title": "ወጻኢታት",
       "turns": "ተራታት፦ {{count}}"
     },
     "create": "ፍጠር",
@@ -1969,6 +1967,58 @@
       "role-desc": "ሚና (Z-A)"
     },
     "unnamed": "ዘይተሰማምዐ",
+    "usage": {
+      "activityNotYet": "ንጥፈት ገና ኣይቑጸርን።",
+      "activitySince": "ንጥፈት ካብ {{date}} ጀሚሩ ይቑጸር።",
+      "counts": {
+        "bands": {
+          "open": "ካብ {{more}} ንላዕሊ፦ {{count}}",
+          "range": "{{least}}–{{most}} መዓልታት፦ {{count}}",
+          "single": "{{days}} መዓልቲ፦ {{count}}"
+        },
+        "games": {
+          "new": "ኣብ ወርሒ ሓደስቲ፦ {{count}}",
+          "title": "ጨዋታታት"
+        },
+        "organisations": {
+          "suspended": "ዝተኣገዱ፦ {{count}}",
+          "title": "ትካላት",
+          "withoutConsent": "ነቲ ሕጂ ዘሎ መግለጺ ስምምዕ ዘይተቐበሉ፦ {{count}}"
+        },
+        "persons": {
+          "active": "ኣብ ወርሒ ንጡፋት፦ {{count}}",
+          "activeDays": "ንጡፍ መዓልታት፦ {{bands}}",
+          "new": "ኣብ ወርሒ ሓደስቲ፦ {{count}}",
+          "ownKey": "ናይ ገዛእ ርእሶም API ቁልፊ ዘለዎም፦ {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "ሰባት"
+        },
+        "title": "ኣብዚ ክፍሊ",
+        "total": "ብድምር {{count}}",
+        "workshops": {
+          "active": "ኣብ ወርሒ ዝተጻወቱሎም፦ {{count}}",
+          "title": "ወርክሾፕታት"
+        }
+      },
+      "errors": {
+        "loadFailed": "እቲ ቁጽርታት ክጽዓን ኣይከኣለን።"
+      },
+      "open": "ኣጠቓቕማ ኣርኢ",
+      "people": {
+        "activeDays": "ንጡፍ መዓልታት፦ {{count}}",
+        "empty": "ኣብዚ ዋላ ሓደ የለን።",
+        "lastActive": "ናይ መወዳእታ ንጥፈት፦ {{date}}",
+        "more": "ተወሳኺ ኣርኢ",
+        "neverActive": "ገና ኣይነጠፈን",
+        "ownKey": "ናይ ገዛእ ርእሱ API ቁልፊ",
+        "shown": "{{shown}} ካብ {{total}}",
+        "title": "ሰባት ብስም"
+      },
+      "roles": {
+        "registering": "ኣብ ምዝገባ"
+      },
+      "title": "ኣጠቓቕማ"
+    },
     "viewGame": "ጨዋታ ተመልከት",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "ፓነል ኣስመራን",
     "allGames": "ጸወታታት",
-    "costs": "ወጻኢታት",
     "create": "ብራኽትካ ጨዋታ ፍጠር",
     "createGame": "ጨዋታ ፍጠር",
     "dashboard": "ዳሽቦርድ",
@@ -2193,6 +2242,7 @@
     "play": "ጨዋታ ጫውታ",
     "rooms": "ክፍሊታት",
     "serverSettings": "ቅንብሮም ሰርቨር",
+    "usage": "ኣጠቓቕማ",
     "workshopSettings": "ቅንብሮም ወርክሾፕ"
   },
   "playbackEngine": {

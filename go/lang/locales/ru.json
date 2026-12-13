@@ -589,7 +589,6 @@
       },
       "note": "Оценка по ценам на {{date}}. Фактический счёт поставщика ИИ может отличаться.",
       "noteUndated": "Это оценка. Фактический счёт поставщика ИИ может отличаться.",
-      "open": "Показать расходы",
       "period": "Месяц",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Сессии: {{count}}",
-      "title": "Расходы",
       "turns": "Ходы: {{count}}"
     },
     "create": "Создать",
@@ -1969,6 +1967,58 @@
       "role-desc": "Роль (Я-А)"
     },
     "unnamed": "Без названия",
+    "usage": {
+      "activityNotYet": "Активность пока не учитывается.",
+      "activitySince": "Активность учитывается с {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "более {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} дн.: {{count}}",
+          "single": "{{days}} день: {{count}}"
+        },
+        "games": {
+          "new": "Новые в месяце: {{count}}",
+          "title": "Игры"
+        },
+        "organisations": {
+          "suspended": "Заблокированы: {{count}}",
+          "title": "Организации",
+          "withoutConsent": "Без согласия с текущей декларацией: {{count}}"
+        },
+        "persons": {
+          "active": "Активны в месяце: {{count}}",
+          "activeDays": "Дни активности: {{bands}}",
+          "new": "Новые в месяце: {{count}}",
+          "ownKey": "Со своим API-ключом: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Люди"
+        },
+        "title": "В этой области",
+        "total": "Всего: {{count}}",
+        "workshops": {
+          "active": "Играли в месяце: {{count}}",
+          "title": "Мастерские"
+        }
+      },
+      "errors": {
+        "loadFailed": "Не удалось загрузить данные."
+      },
+      "open": "Показать использование",
+      "people": {
+        "activeDays": "Дни активности: {{count}}",
+        "empty": "Здесь никого нет.",
+        "lastActive": "Последняя активность: {{date}}",
+        "more": "Показать ещё",
+        "neverActive": "Ещё не активен",
+        "ownKey": "Свой API-ключ",
+        "shown": "{{shown}} из {{total}}",
+        "title": "Люди по именам"
+      },
+      "roles": {
+        "registering": "Проходят регистрацию"
+      },
+      "title": "Использование"
+    },
     "viewGame": "Просмотреть игру",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Панель администратора",
     "allGames": "Игры",
-    "costs": "Расходы",
     "create": "Создать свою игру",
     "createGame": "Создать игру",
     "dashboard": "Панель",
@@ -2193,6 +2242,7 @@
     "play": "Сыграть в игру",
     "rooms": "Комнаты",
     "serverSettings": "Настройки сервера",
+    "usage": "Использование",
     "workshopSettings": "Настройки мастерской"
   },
   "playbackEngine": {

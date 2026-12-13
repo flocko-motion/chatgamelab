@@ -589,7 +589,6 @@
       },
       "note": "Uppskattat efter priserna per {{date}}. AI-leverantörens faktiska faktura kan avvika.",
       "noteUndated": "En uppskattning. AI-leverantörens faktiska faktura kan avvika.",
-      "open": "Visa kostnader",
       "period": "Månad",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessioner: {{count}}",
-      "title": "Kostnader",
       "turns": "Spelomgångar: {{count}}"
     },
     "create": "Skapa",
@@ -1969,6 +1967,58 @@
       "role-desc": "Roll (Ö-A)"
     },
     "unnamed": "Namnlös",
+    "usage": {
+      "activityNotYet": "Aktivitet räknas inte än.",
+      "activitySince": "Aktivitet räknas sedan {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "fler än {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dagar: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nya under månaden: {{count}}",
+          "title": "Spel"
+        },
+        "organisations": {
+          "suspended": "Avstängda: {{count}}",
+          "title": "Organisationer",
+          "withoutConsent": "Utan samtycke till den aktuella förklaringen: {{count}}"
+        },
+        "persons": {
+          "active": "Aktiva under månaden: {{count}}",
+          "activeDays": "Aktiva dagar: {{bands}}",
+          "new": "Nya under månaden: {{count}}",
+          "ownKey": "Med egen API-nyckel: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personer"
+        },
+        "title": "I det här området",
+        "total": "{{count}} totalt",
+        "workshops": {
+          "active": "Spelade i under månaden: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "Siffrorna kunde inte läsas in."
+      },
+      "open": "Visa användning",
+      "people": {
+        "activeDays": "Aktiva dagar: {{count}}",
+        "empty": "Här finns ingen.",
+        "lastActive": "Senast aktiv: {{date}}",
+        "more": "Visa fler",
+        "neverActive": "Inte aktiv än",
+        "ownKey": "Egen API-nyckel",
+        "shown": "{{shown}} av {{total}}",
+        "title": "Personer med namn"
+      },
+      "roles": {
+        "registering": "Registrerar sig"
+      },
+      "title": "Användning"
+    },
     "viewGame": "Visa spel",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spel",
-    "costs": "Kostnader",
     "create": "Skapa ditt eget spel",
     "createGame": "Skapa spel",
     "dashboard": "Instrumentpanel",
@@ -2193,6 +2242,7 @@
     "play": "Spela ett spel",
     "rooms": "Rum",
     "serverSettings": "Serverinställningar",
+    "usage": "Användning",
     "workshopSettings": "Workshopinställningar"
   },
   "playbackEngine": {

@@ -589,7 +589,6 @@
       },
       "note": "Becslés a(z) {{date}} napján érvényes árak alapján. Az MI-szolgáltató tényleges számlája eltérhet.",
       "noteUndated": "Becslés. Az MI-szolgáltató tényleges számlája eltérhet.",
-      "open": "Költségek megjelenítése",
       "period": "Hónap",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Munkamenetek: {{count}}",
-      "title": "Költségek",
       "turns": "Lépések: {{count}}"
     },
     "create": "Létrehozás",
@@ -1969,6 +1967,58 @@
       "role-desc": "Szerepkör (Z–A)"
     },
     "unnamed": "Névtelen",
+    "usage": {
+      "activityNotYet": "Az aktivitást még nem számoljuk.",
+      "activitySince": "Az aktivitást {{date}} óta számoljuk.",
+      "counts": {
+        "bands": {
+          "open": "több mint {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} nap: {{count}}",
+          "single": "{{days}} nap: {{count}}"
+        },
+        "games": {
+          "new": "Új a hónapban: {{count}}",
+          "title": "Játékok"
+        },
+        "organisations": {
+          "suspended": "Felfüggesztve: {{count}}",
+          "title": "Szervezetek",
+          "withoutConsent": "Az aktuális nyilatkozathoz való hozzájárulás nélkül: {{count}}"
+        },
+        "persons": {
+          "active": "Aktív a hónapban: {{count}}",
+          "activeDays": "Aktív napok: {{bands}}",
+          "new": "Új a hónapban: {{count}}",
+          "ownKey": "Saját API-kulccsal: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Személyek"
+        },
+        "title": "Ezen a területen",
+        "total": "Összesen {{count}}",
+        "workshops": {
+          "active": "Játszottak benne a hónapban: {{count}}",
+          "title": "Műhelyek"
+        }
+      },
+      "errors": {
+        "loadFailed": "A számokat nem sikerült betölteni."
+      },
+      "open": "Használat megjelenítése",
+      "people": {
+        "activeDays": "Aktív napok: {{count}}",
+        "empty": "Itt nincs senki.",
+        "lastActive": "Utoljára aktív: {{date}}",
+        "more": "Több megjelenítése",
+        "neverActive": "Még nem volt aktív",
+        "ownKey": "Saját API-kulcs",
+        "shown": "{{shown}} / {{total}}",
+        "title": "Személyek név szerint"
+      },
+      "roles": {
+        "registering": "Regisztráció alatt"
+      },
+      "title": "Használat"
+    },
     "viewGame": "Játék megtekintése",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Admin felület",
     "allGames": "Játékok",
-    "costs": "Költségek",
     "create": "Készíts saját játékot",
     "createGame": "Játék létrehozása",
     "dashboard": "Irányítópult",
@@ -2193,6 +2242,7 @@
     "play": "Játssz egy játékot",
     "rooms": "Szobák",
     "serverSettings": "Szerver beállítások",
+    "usage": "Használat",
     "workshopSettings": "Műhely beállítások"
   },
   "playbackEngine": {

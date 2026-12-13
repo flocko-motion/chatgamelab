@@ -589,7 +589,6 @@
       },
       "note": "Anslået ud fra priserne pr. {{date}}. AI-udbyderens faktiske regning kan afvige.",
       "noteUndated": "Et skøn. AI-udbyderens faktiske regning kan afvige.",
-      "open": "Vis omkostninger",
       "period": "Måned",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessioner: {{count}}",
-      "title": "Omkostninger",
       "turns": "Træk: {{count}}"
     },
     "create": "Opret",
@@ -1969,6 +1967,58 @@
       "role-desc": "Rolle (Å-A)"
     },
     "unnamed": "Uden navn",
+    "usage": {
+      "activityNotYet": "Aktivitet tælles endnu ikke.",
+      "activitySince": "Aktivitet tælles fra {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "mere end {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dage: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nye i måneden: {{count}}",
+          "title": "Spil"
+        },
+        "organisations": {
+          "suspended": "Suspenderet: {{count}}",
+          "title": "Organisationer",
+          "withoutConsent": "Uden samtykke til den gældende erklæring: {{count}}"
+        },
+        "persons": {
+          "active": "Aktive i måneden: {{count}}",
+          "activeDays": "Aktive dage: {{bands}}",
+          "new": "Nye i måneden: {{count}}",
+          "ownKey": "Med egen API-nøgle: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personer"
+        },
+        "title": "I dette område",
+        "total": "{{count}} i alt",
+        "workshops": {
+          "active": "Spillet i måneden: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "Tallene kunne ikke indlæses."
+      },
+      "open": "Vis brug",
+      "people": {
+        "activeDays": "Aktive dage: {{count}}",
+        "empty": "Her er ingen.",
+        "lastActive": "Sidst aktiv: {{date}}",
+        "more": "Vis flere",
+        "neverActive": "Endnu ikke aktiv",
+        "ownKey": "Egen API-nøgle",
+        "shown": "{{shown}} af {{total}}",
+        "title": "Personer ved navn"
+      },
+      "roles": {
+        "registering": "Under registrering"
+      },
+      "title": "Brug"
+    },
     "viewGame": "Vis spil",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spil",
-    "costs": "Omkostninger",
     "create": "Skab dit eget spil",
     "createGame": "Opret spil",
     "dashboard": "Dashboard",
@@ -2193,6 +2242,7 @@
     "play": "Spil et spil",
     "rooms": "Rum",
     "serverSettings": "Serverindstillinger",
+    "usage": "Brug",
     "workshopSettings": "Workshopindstillinger"
   },
   "playbackEngine": {

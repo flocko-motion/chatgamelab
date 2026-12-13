@@ -589,7 +589,6 @@
       },
       "note": "{{date}} की कीमतों के आधार पर अनुमान। AI प्रदाता का वास्तविक बिल इससे अलग हो सकता है।",
       "noteUndated": "यह एक अनुमान है। AI प्रदाता का वास्तविक बिल इससे अलग हो सकता है।",
-      "open": "लागत दिखाएं",
       "period": "महीना",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "सत्र: {{count}}",
-      "title": "लागत",
       "turns": "चालें: {{count}}"
     },
     "create": "बनाएँ",
@@ -1969,6 +1967,58 @@
       "role-desc": "भूमिका (Z-A)"
     },
     "unnamed": "बिना नाम का",
+    "usage": {
+      "activityNotYet": "गतिविधि अभी नहीं गिनी जा रही है।",
+      "activitySince": "गतिविधि {{date}} से गिनी जा रही है।",
+      "counts": {
+        "bands": {
+          "open": "{{more}} से अधिक: {{count}}",
+          "range": "{{least}}–{{most}} दिन: {{count}}",
+          "single": "{{days}} दिन: {{count}}"
+        },
+        "games": {
+          "new": "महीने में नए: {{count}}",
+          "title": "गेम"
+        },
+        "organisations": {
+          "suspended": "निलंबित: {{count}}",
+          "title": "संगठन",
+          "withoutConsent": "वर्तमान घोषणा पर सहमति के बिना: {{count}}"
+        },
+        "persons": {
+          "active": "महीने में सक्रिय: {{count}}",
+          "activeDays": "सक्रिय दिन: {{bands}}",
+          "new": "महीने में नए: {{count}}",
+          "ownKey": "अपनी API कुंजी के साथ: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "लोग"
+        },
+        "title": "इस क्षेत्र में",
+        "total": "कुल {{count}}",
+        "workshops": {
+          "active": "महीने में खेली गईं: {{count}}",
+          "title": "कार्यशालाएँ"
+        }
+      },
+      "errors": {
+        "loadFailed": "आंकड़े लोड नहीं किए जा सके।"
+      },
+      "open": "उपयोग दिखाएं",
+      "people": {
+        "activeDays": "सक्रिय दिन: {{count}}",
+        "empty": "यहाँ कोई नहीं है।",
+        "lastActive": "अंतिम बार सक्रिय: {{date}}",
+        "more": "और दिखाएं",
+        "neverActive": "अभी तक सक्रिय नहीं",
+        "ownKey": "अपनी API कुंजी",
+        "shown": "{{total}} में से {{shown}}",
+        "title": "नाम से लोग"
+      },
+      "roles": {
+        "registering": "पंजीकरण में"
+      },
+      "title": "उपयोग"
+    },
     "viewGame": "गेम देखें",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "एडमिन पैनल",
     "allGames": "गेम",
-    "costs": "लागत",
     "create": "अपना गेम बनाएँ",
     "createGame": "गेम बनाएँ",
     "dashboard": "डैशबोर्ड",
@@ -2193,6 +2242,7 @@
     "play": "कोई गेम खेलें",
     "rooms": "कक्ष",
     "serverSettings": "सर्वर सेटिंग्स",
+    "usage": "उपयोग",
     "workshopSettings": "वर्कशॉप सेटिंग्स"
   },
   "playbackEngine": {

@@ -589,7 +589,6 @@
       },
       "note": "Оцінка за цінами станом на {{date}}. Фактичний рахунок постачальника ШІ може відрізнятися.",
       "noteUndated": "Це оцінка. Фактичний рахунок постачальника ШІ може відрізнятися.",
-      "open": "Показати витрати",
       "period": "Місяць",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Сеанси: {{count}}",
-      "title": "Витрати",
       "turns": "Ходи: {{count}}"
     },
     "create": "Створити",
@@ -1969,6 +1967,58 @@
       "role-desc": "Роль (Я-А)"
     },
     "unnamed": "Без назви",
+    "usage": {
+      "activityNotYet": "Активність поки не враховується.",
+      "activitySince": "Активність враховується з {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "понад {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} дн.: {{count}}",
+          "single": "{{days}} день: {{count}}"
+        },
+        "games": {
+          "new": "Нові в місяці: {{count}}",
+          "title": "Ігри"
+        },
+        "organisations": {
+          "suspended": "Заблоковані: {{count}}",
+          "title": "Організації",
+          "withoutConsent": "Без згоди з чинною декларацією: {{count}}"
+        },
+        "persons": {
+          "active": "Активні в місяці: {{count}}",
+          "activeDays": "Дні активності: {{bands}}",
+          "new": "Нові в місяці: {{count}}",
+          "ownKey": "Із власним API-ключем: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Люди"
+        },
+        "title": "У цій області",
+        "total": "Усього: {{count}}",
+        "workshops": {
+          "active": "Грали в місяці: {{count}}",
+          "title": "Воркшопи"
+        }
+      },
+      "errors": {
+        "loadFailed": "Не вдалося завантажити дані."
+      },
+      "open": "Показати використання",
+      "people": {
+        "activeDays": "Дні активності: {{count}}",
+        "empty": "Тут нікого немає.",
+        "lastActive": "Остання активність: {{date}}",
+        "more": "Показати більше",
+        "neverActive": "Ще не активні",
+        "ownKey": "Власний API-ключ",
+        "shown": "{{shown}} з {{total}}",
+        "title": "Люди за іменами"
+      },
+      "roles": {
+        "registering": "Проходять реєстрацію"
+      },
+      "title": "Використання"
+    },
     "viewGame": "Переглянути гру",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Адмін-панель",
     "allGames": "Ігри",
-    "costs": "Витрати",
     "create": "Створіть власну гру",
     "createGame": "Створити гру",
     "dashboard": "Панель",
@@ -2193,6 +2242,7 @@
     "play": "Зіграти в гру",
     "rooms": "Кімнати",
     "serverSettings": "Налаштування сервера",
+    "usage": "Використання",
     "workshopSettings": "Налаштування воркшопу"
   },
   "playbackEngine": {

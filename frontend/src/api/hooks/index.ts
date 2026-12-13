@@ -32,6 +32,7 @@ export {
 
 // Usage
 export { useUsage, type UsageQuery } from "./useUsage";
+export { useUsageCounts, useUsagePeople, type UsageAreaQuery } from "./useUsageArea";
 
 // Games
 export {

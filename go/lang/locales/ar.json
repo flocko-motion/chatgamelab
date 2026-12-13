@@ -589,7 +589,6 @@
       },
       "note": "تقدير بحسب الأسعار في {{date}}. قد تختلف الفاتورة الفعلية لمزود الذكاء الاصطناعي.",
       "noteUndated": "هذا تقدير. قد تختلف الفاتورة الفعلية لمزود الذكاء الاصطناعي.",
-      "open": "عرض التكاليف",
       "period": "الشهر",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "الجلسات: {{count}}",
-      "title": "التكاليف",
       "turns": "الأدوار: {{count}}"
     },
     "create": "إنشاء",
@@ -1969,6 +1967,58 @@
       "role-desc": "الدور (ي-أ)"
     },
     "unnamed": "بدون اسم",
+    "usage": {
+      "activityNotYet": "لا يُحتسب النشاط بعد.",
+      "activitySince": "يُحتسب النشاط منذ {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "أكثر من {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} أيام: {{count}}",
+          "single": "{{days}} يوم: {{count}}"
+        },
+        "games": {
+          "new": "جديدة في الشهر: {{count}}",
+          "title": "الألعاب"
+        },
+        "organisations": {
+          "suspended": "معلّقة: {{count}}",
+          "title": "الجهات",
+          "withoutConsent": "دون موافقة على الإقرار الحالي: {{count}}"
+        },
+        "persons": {
+          "active": "نشطون في الشهر: {{count}}",
+          "activeDays": "أيام النشاط: {{bands}}",
+          "new": "جدد في الشهر: {{count}}",
+          "ownKey": "بمفتاح API خاص بهم: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "الأشخاص"
+        },
+        "title": "في هذا النطاق",
+        "total": "{{count}} إجمالًا",
+        "workshops": {
+          "active": "لُعب فيها خلال الشهر: {{count}}",
+          "title": "الورشات"
+        }
+      },
+      "errors": {
+        "loadFailed": "تعذر تحميل الأرقام."
+      },
+      "open": "عرض الاستخدام",
+      "people": {
+        "activeDays": "أيام النشاط: {{count}}",
+        "empty": "لا أحد هنا.",
+        "lastActive": "آخر نشاط: {{date}}",
+        "more": "عرض المزيد",
+        "neverActive": "لم ينشط بعد",
+        "ownKey": "مفتاح API خاص",
+        "shown": "{{shown}} من {{total}}",
+        "title": "الأشخاص بأسمائهم"
+      },
+      "roles": {
+        "registering": "قيد التسجيل"
+      },
+      "title": "الاستخدام"
+    },
     "viewGame": "عرض اللعبة",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "لوحة الإدارة",
     "allGames": "الألعاب",
-    "costs": "التكاليف",
     "create": "أنشئ لعبتك الخاصة",
     "createGame": "إنشاء لعبة",
     "dashboard": "لوحة التحكم",
@@ -2193,6 +2242,7 @@
     "play": "العب لعبة",
     "rooms": "الغرف",
     "serverSettings": "إعدادات الخادم",
+    "usage": "الاستخدام",
     "workshopSettings": "إعدادات الورشة"
   },
   "playbackEngine": {

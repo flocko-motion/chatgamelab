@@ -589,7 +589,6 @@
       },
       "note": "Odhad podľa cien k {{date}}. Skutočná faktúra poskytovateľa AI sa môže líšiť.",
       "noteUndated": "Odhad. Skutočná faktúra poskytovateľa AI sa môže líšiť.",
-      "open": "Zobraziť náklady",
       "period": "Mesiac",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Relácie: {{count}}",
-      "title": "Náklady",
       "turns": "Ťahy: {{count}}"
     },
     "create": "Vytvoriť",
@@ -1969,6 +1967,58 @@
       "role-desc": "Rola (Z-A)"
     },
     "unnamed": "Nepomenované",
+    "usage": {
+      "activityNotYet": "Aktivita sa zatiaľ nepočíta.",
+      "activitySince": "Aktivita sa počíta od {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "viac ako {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dní: {{count}}",
+          "single": "{{days}} deň: {{count}}"
+        },
+        "games": {
+          "new": "Nové v mesiaci: {{count}}",
+          "title": "Hry"
+        },
+        "organisations": {
+          "suspended": "Pozastavené: {{count}}",
+          "title": "Organizácie",
+          "withoutConsent": "Bez súhlasu s aktuálnym vyhlásením: {{count}}"
+        },
+        "persons": {
+          "active": "Aktívni v mesiaci: {{count}}",
+          "activeDays": "Aktívne dni: {{bands}}",
+          "new": "Noví v mesiaci: {{count}}",
+          "ownKey": "S vlastným API kľúčom: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Osoby"
+        },
+        "title": "V tejto oblasti",
+        "total": "Spolu: {{count}}",
+        "workshops": {
+          "active": "Hrané v mesiaci: {{count}}",
+          "title": "Workshopy"
+        }
+      },
+      "errors": {
+        "loadFailed": "Údaje sa nepodarilo načítať."
+      },
+      "open": "Zobraziť využitie",
+      "people": {
+        "activeDays": "Aktívne dni: {{count}}",
+        "empty": "Nikto tu nie je.",
+        "lastActive": "Naposledy aktívny: {{date}}",
+        "more": "Zobraziť viac",
+        "neverActive": "Zatiaľ neaktívny",
+        "ownKey": "Vlastný API kľúč",
+        "shown": "{{shown}} z {{total}}",
+        "title": "Osoby podľa mena"
+      },
+      "roles": {
+        "registering": "V registrácii"
+      },
+      "title": "Využitie"
+    },
     "viewGame": "Zobraziť hru",
     "workshop": {
       "inactive": {
@@ -2172,7 +2222,6 @@
   "navigation": {
     "adminPanel": "Admin panel",
     "allGames": "Hry",
-    "costs": "Náklady",
     "create": "Vytvorte si vlastnú hru",
     "createGame": "Vytvoriť hru",
     "dashboard": "Dashboard",
@@ -2193,6 +2242,7 @@
     "play": "Zahrajte si hru",
     "rooms": "Miestnosti",
     "serverSettings": "Nastavenia servera",
+    "usage": "Využitie",
     "workshopSettings": "Nastavenia workshopu"
   },
   "playbackEngine": {
