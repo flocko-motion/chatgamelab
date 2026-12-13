@@ -10,10 +10,8 @@ import { filled, text, type TextKey } from "../texts.js";
 type Place = "text" | "aria" | "ariaAndTitle" | "placeholder";
 
 const LABELS: readonly (readonly [selector: string, place: Place, key: TextKey])[] = [
-  ["#pictures .tool-label", "text", "toggles.images"],
+  ["#pictures .tool-label", "text", "screen.pictures"],
   ["#theme", "ariaAndTitle", "screen.theme"],
-  [".options-title", "text", "launch.chooseMode"],
-  ["#options-start", "text", "screen.start"],
   ["#notice-text", "text", "status.connecting"],
   ["#talk", "ariaAndTitle", "talk.pauseAction"],
   ["#typed", "placeholder", "screen.input"],

@@ -359,9 +359,8 @@ func PlayableGenres(toggles Toggles) []Genre {
 // PickSubgenre is the half of a genre a session plays on the offers: the one
 // that fits, where only one does; the mode asked for, where both do. A mode
 // is a wish, never a lock, so a mode that does not fit gives way to the half
-// that does. Both fitting and no mode asked is refused with
-// ProblemChooseMode, for the player to choose; none fitting with
-// ProblemGenre.
+// that does. Both fitting and no mode asked plays the genre's first half,
+// live; none fitting is refused with ProblemGenre.
 func PickSubgenre(g Genre, mode Mode, offers []Offer) (Subgenre, error) {
 	halves := g.Subgenres()
 	if len(halves) == 0 {
@@ -383,7 +382,7 @@ func PickSubgenre(g Genre, mode Mode, offers []Offer) (Subgenre, error) {
 	if s, ok := g.Subgenre(mode); ok && slices.Contains(fitting, s) {
 		return s, nil
 	}
-	return "", Refuse(ProblemChooseMode, fmt.Sprintf("%s plays live or in rounds: choose one", g))
+	return fitting[0], nil
 }
 
 func missing(s Subgenre, toggles Toggles) []Toggle {

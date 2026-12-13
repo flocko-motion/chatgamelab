@@ -205,7 +205,7 @@ test("a line the session did not take is said, and given back to send again", ()
   transport.receive(event("error", JSON.stringify({
     code: "input_refused",
     text: "I open the door",
-    params: { reason: "the session is waiting for the player's choice" },
+    params: { reason: "the game is over: content_policy" },
   })));
 
   assert.equal(playback.state.fault && said(playback.state.fault), "Your line did not reach the game. Send it again in a moment.");

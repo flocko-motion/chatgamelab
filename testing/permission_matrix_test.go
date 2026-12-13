@@ -353,6 +353,26 @@ func (s *PermissionMatrixTestSuite) TestShareLinksAndKeys() {
 		// the admin's: the guest's session in workshop A was played in A
 		{"see what was played in organisation A", []string{"headA", "staffA", "admin"},
 			func(c *testutil.UserClient) error { _, err := c.UsageOfOrganisation(w.orgA); return err }},
+
+		// who is active is the admin's to see for everyone, and head's and
+		// staff's for their members and the guests of their workshops
+		{"count what lies in organisation A", []string{"headA", "staffA", "admin"},
+			func(c *testutil.UserClient) error {
+				_, err := c.CountsOf(testutil.UsageArea{InstitutionID: w.orgA})
+				return err
+			}},
+		{"list organisation A's members", []string{"headA", "staffA", "admin"},
+			func(c *testutil.UserClient) error {
+				_, err := c.PeopleOf(testutil.UsageArea{InstitutionID: w.orgA})
+				return err
+			}},
+		{"list workshop A's guests", []string{"headA", "staffA", "admin"},
+			func(c *testutil.UserClient) error {
+				_, err := c.PeopleOf(testutil.UsageArea{WorkshopID: w.wsA})
+				return err
+			}},
+		{"list every account", []string{"admin"},
+			func(c *testutil.UserClient) error { _, err := c.PeopleOf(testutil.UsageArea{}); return err }},
 	})
 }
 

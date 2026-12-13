@@ -41,10 +41,6 @@ const (
 	// ProblemHostRefused: the website the game is embedded in did not let
 	// it start: it said no, or did not answer.
 	ProblemHostRefused Problem = "host_refused"
-	// ProblemChooseMode: the game's genre plays live or in rounds on the
-	// offers at hand, and the player is to choose; asked again with a mode,
-	// it starts.
-	ProblemChooseMode Problem = "choose_mode"
 )
 
 // Problems is every problem, the source of the generated TypeScript union.
@@ -52,7 +48,7 @@ func Problems() []Problem {
 	return []Problem{
 		ProblemNoKey, ProblemGenre, ProblemNoPlays, ProblemKeyRejected, ProblemUnreachable,
 		ProblemNoCredit, ProblemStale, ProblemUnknown, ProblemDenied, ProblemPaused, ProblemFailed,
-		ProblemOver, ProblemHostRefused, ProblemChooseMode,
+		ProblemOver, ProblemHostRefused,
 	}
 }
 
@@ -81,8 +77,8 @@ const (
 	// it ran at, so it goes on at a lower one; its params name both, as
 	// "from" and "to".
 	ErrorTierLowered ErrorCode = "tier_lowered"
-	// ErrorInputRefused: the session did not take a typed line, as while
-	// the player has yet to choose or once the game is over. Its text is the
+	// ErrorInputRefused: the session did not take a typed line, as once the
+	// game is over or in a genre nobody types in. Its text is the
 	// line, for the player to send again; its "reason" param is why, for
 	// whoever debugs.
 	ErrorInputRefused ErrorCode = "input_refused"

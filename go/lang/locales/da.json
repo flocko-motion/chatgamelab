@@ -589,7 +589,6 @@
       },
       "note": "Anslået ud fra priserne pr. {{date}}. AI-udbyderens faktiske regning kan afvige.",
       "noteUndated": "Et skøn. AI-udbyderens faktiske regning kan afvige.",
-      "open": "Vis omkostninger",
       "period": "Måned",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessioner: {{count}}",
-      "title": "Omkostninger",
       "turns": "Træk: {{count}}"
     },
     "create": "Opret",
@@ -783,8 +781,8 @@
           "copy": "Kopiér kodestykke",
           "incomplete": "Vælg, hvad der skal betale for at få kodestykket.",
           "mode": "Sådan spilles spillet",
-          "modeChoose": "Spilleren vælger",
-          "modeHint": "Dette spil kan spilles live eller på skift. Vælg én på forhånd for at springe spørgsmålet over; hvis nøglen kun understøtter én, spilles den.",
+          "modeDefault": "Standard",
+          "modeHint": "Dette spil kan spilles live eller på skift. Uden forvalg spilles det live; hvis nøglen kun understøtter den ene måde, spilles den.",
           "noKeys": "Du har ingen fungerende AI-nøgle at betale med. Tilføj en, eller spørg din organisation om en.",
           "noOrganisation": "Integrering er til en organisations spil: spil, der er skrevet i dens workshops eller af dens ledelse og medarbejdere. Dette spil tilhører ingen organisation.",
           "noPages": "Registrer først din organisations websted: siden, hvor jeres spil skal køre. En administrator godkender det, og derefter kan spillet starte der.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Organisationens side afventer en administrators godkendelse. Indtil da starter spillet ikke der."
         },
         "fillIn": "Udfyld sektionerne, indtil alle er grønne.",
+        "fromSession": "Ændringer gælder kun for nye sessioner; dette spil fortsætter uændret.",
         "genre": {
           "pitch": {
             "adventure": "Spilleren udforsker en verden. Spillet fortæller, hvad der sker, maler billeder og holder regnskab.",
@@ -1644,6 +1643,26 @@
       "playGame": "Spil dette spil",
       "playNow": "Spil nu",
       "selectGameTitle": "Vælg et spil",
+      "start": {
+        "details": "Tilpas indstillinger",
+        "hideDetails": "Skjul indstillinger",
+        "images": "Billeder",
+        "key": "Betales af",
+        "liveKeepsSound": "Når du taler live, er lyden altid slået til.",
+        "play": "Spil",
+        "sound": "Lyd",
+        "source": {
+          "institution_free_use": "Fri brug fra din organisation",
+          "personal": "Din egen nøgle",
+          "private_share": "Delt med dig",
+          "sponsor": "Sponsor",
+          "system_free_use": "Fri brug",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Disse indstillinger gælder kun for dette spil; det næste starter igen med standardindstillingerne.",
+        "tier": "Kvalitet",
+        "title": "Klar til at spille?"
+      },
       "title": "Vælg et spil",
       "unfavorite": "Fjern fra favoritter",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Rolle (Å-A)"
     },
     "unnamed": "Uden navn",
+    "usage": {
+      "activityNotYet": "Aktivitet tælles endnu ikke.",
+      "activitySince": "Aktivitet tælles fra {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "mere end {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dage: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nye i måneden: {{count}}",
+          "title": "Spil"
+        },
+        "organisations": {
+          "suspended": "Suspenderet: {{count}}",
+          "title": "Organisationer",
+          "withoutConsent": "Uden samtykke til den gældende erklæring: {{count}}"
+        },
+        "persons": {
+          "active": "Aktive i måneden: {{count}}",
+          "activeDays": "Aktive dage: {{bands}}",
+          "new": "Nye i måneden: {{count}}",
+          "ownKey": "Med egen API-nøgle: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personer"
+        },
+        "title": "I dette område",
+        "total": "{{count}} i alt",
+        "workshops": {
+          "active": "Spillet i måneden: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "Tallene kunne ikke indlæses."
+      },
+      "open": "Vis brug",
+      "people": {
+        "activeDays": "Aktive dage: {{count}}",
+        "empty": "Her er ingen.",
+        "lastActive": "Sidst aktiv: {{date}}",
+        "more": "Vis flere",
+        "neverActive": "Endnu ikke aktiv",
+        "ownKey": "Egen API-nøgle",
+        "shown": "{{shown}} af {{total}}",
+        "title": "Personer ved navn"
+      },
+      "roles": {
+        "registering": "Under registrering"
+      },
+      "title": "Brug"
+    },
     "viewGame": "Vis spil",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spil",
-    "costs": "Omkostninger",
     "create": "Skab dit eget spil",
     "createGame": "Opret spil",
     "dashboard": "Dashboard",
@@ -2193,6 +2263,7 @@
     "play": "Spil et spil",
     "rooms": "Rum",
     "serverSettings": "Serverindstillinger",
+    "usage": "Brug",
     "workshopSettings": "Workshopindstillinger"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Ingen detaljer for denne forbindelse."
     },
     "launch": {
-      "chooseMode": "Hvordan vil du spille?",
-      "live": "Tal live",
       "noGame": "Denne side skal bruge et spil for at kunne spilles: Åbn den fra et spils side.",
-      "rounds": "Skift mellem hinanden, på skrift eller med tale",
       "starting": "Starter spillet…"
     },
     "over": {
@@ -2390,7 +2458,7 @@
       "enlarge": "Forstør billedet",
       "scene": "Scenebillede",
       "stop": "Stop med at lave nye billeder",
-      "unavailable": "Med denne nøgle er der ingen billeder"
+      "unavailable": "Billeder er ikke tilgængelige med denne nøgle"
     },
     "pipeline": {
       "compact": "Komprimér tråd",
@@ -2412,7 +2480,6 @@
       "injectionSent": "Sendt til samtalen"
     },
     "problems": {
-      "chooseMode": "Dette spil kan spilles live eller på skift: vælg én.",
       "denied": "Du må ikke spille dette spil.",
       "failed": "Noget gik galt, og spillet kan ikke fortsætte.",
       "genre": "Den tilgængelige AI-nøgle kan ikke køre denne type spil.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Hvad gør du?",
+      "pictures": "Billeder",
       "pipeline": "forløb",
       "resizeInsights": "Ændr størrelsen på forløbet og detaljerne",
       "resizePanels": "Ændr størrelsen på panelerne",
       "send": "Send",
-      "start": "Start spillet",
       "theme": "Design",
       "title": "Spil · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Stemmens stil"
     },
     "status": {
-      "choose": "Vælg, hvordan du vil spille, for at begynde.",
       "connecting": "Opretter forbindelse…",
       "ended": "Spillet er slut.",
       "over": "Spillet er slut.",
@@ -2558,12 +2624,6 @@
       "high": "Høj",
       "low": "Sparsom",
       "medium": "Afbalanceret"
-    },
-    "toggles": {
-      "audioIn": "Taleinput",
-      "audioLive": "Livestemme",
-      "audioOut": "Fortællerstemme",
-      "images": "Billeder"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

@@ -589,7 +589,6 @@
       },
       "note": "{{date}} tarihli fiyatlara göre tahmin edilmiştir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
       "noteUndated": "Bir tahmindir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
-      "open": "Maliyetleri göster",
       "period": "Ay",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Oturumlar: {{count}}",
-      "title": "Maliyetler",
       "turns": "Turlar: {{count}}"
     },
     "create": "Oluştur",
@@ -783,8 +781,8 @@
           "copy": "Kodu kopyala",
           "incomplete": "Kod parçacığını almak için neyin ödeme yaptığını seçin.",
           "mode": "Oyunun oynanma şekli",
-          "modeChoose": "Oyuncu seçer",
-          "modeHint": "Bu oyun canlı veya sırayla oynanabilir. Soruyu atlamak için birini önceden seç; anahtar yalnızca birini destekliyorsa o seçenek oynanır.",
+          "modeDefault": "Varsayılan",
+          "modeHint": "Bu oyun canlı veya sırayla oynanabilir. Ön seçim yoksa canlı oynanır; anahtar yalnızca birini destekliyorsa o oynanır.",
           "noKeys": "Ödeme yapmak için kullanabileceğin çalışan bir yapay zekâ anahtarın yok. Bir tane ekle veya kuruluşundan iste.",
           "noOrganisation": "Gömme özelliği bir kuruluşun oyunları içindir: atölyelerinde veya yöneticileri ve çalışanları tarafından yazılan oyunlar. Bu oyun herhangi bir kuruluşa ait değil.",
           "noPages": "Önce kuruluşunuzun web sitesini kaydedin: oyunlarınızın çalışacağı sayfayı. Bir yönetici bunu onayladıktan sonra oyun orada başlayabilir.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Kuruluşun sayfası bir yöneticinin onayını bekliyor. O zamana kadar oyun orada başlamaz."
         },
         "fillIn": "Tüm bölümler yeşil olana kadar doldur.",
+        "fromSession": "Değişiklikler yalnızca yeni oturumlar için geçerlidir; bu oyun değişmeden devam eder.",
         "genre": {
           "pitch": {
             "adventure": "Oyuncu bir dünyayı keşfeder. Oyun neler olduğunu anlatır, görseller oluşturur ve puan tutar.",
@@ -1644,6 +1643,26 @@
       "playGame": "Bu oyunu oyna",
       "playNow": "Hemen oyna",
       "selectGameTitle": "Bir Oyun Seç",
+      "start": {
+        "details": "Ayarları düzenle",
+        "hideDetails": "Ayarları gizle",
+        "images": "Görseller",
+        "key": "Ödeyen",
+        "liveKeepsSound": "Canlı konuşmada ses her zaman açık kalır.",
+        "play": "Oyna",
+        "sound": "Ses",
+        "source": {
+          "institution_free_use": "Kuruluşunun ücretsiz kullanımı",
+          "personal": "Kendi anahtarın",
+          "private_share": "Seninle paylaşıldı",
+          "sponsor": "Sponsor",
+          "system_free_use": "Ücretsiz kullanım",
+          "workshop": "Atölye"
+        },
+        "thisGameOnly": "Bu ayarlar yalnızca bu oyun için geçerlidir; sonraki oyun yine varsayılan ayarlarla başlar.",
+        "tier": "Kalite",
+        "title": "Oynamaya hazır mısın?"
+      },
       "title": "Oyun Seç",
       "unfavorite": "Favorilerden çıkar",
       "unplayable": {
@@ -1969,7 +1988,59 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Adsız",
-    "viewGame": "Oyunu Görüntüle",
+    "usage": {
+      "activityNotYet": "Etkinlik henüz sayılmıyor.",
+      "activitySince": "Etkinlik {{date}} tarihinden beri sayılıyor.",
+      "counts": {
+        "bands": {
+          "open": "{{more}} günden fazla: {{count}}",
+          "range": "{{least}}–{{most}} gün: {{count}}",
+          "single": "{{days}} gün: {{count}}"
+        },
+        "games": {
+          "new": "Ay içinde yeni: {{count}}",
+          "title": "Oyunlar"
+        },
+        "organisations": {
+          "suspended": "Askıya alınmış: {{count}}",
+          "title": "Kuruluşlar",
+          "withoutConsent": "Güncel beyana onay vermemiş: {{count}}"
+        },
+        "persons": {
+          "active": "Ay içinde etkin: {{count}}",
+          "activeDays": "Etkin günler: {{bands}}",
+          "new": "Ay içinde yeni: {{count}}",
+          "ownKey": "Kendi API anahtarıyla: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Kişiler"
+        },
+        "title": "Bu alanda",
+        "total": "Toplam {{count}}",
+        "workshops": {
+          "active": "Ay içinde oynanan: {{count}}",
+          "title": "Atölyeler"
+        }
+      },
+      "errors": {
+        "loadFailed": "Rakamlar yüklenemedi."
+      },
+      "open": "Kullanımı göster",
+      "people": {
+        "activeDays": "Etkin günler: {{count}}",
+        "empty": "Burada kimse yok.",
+        "lastActive": "Son etkinlik: {{date}}",
+        "more": "Daha fazla göster",
+        "neverActive": "Henüz etkin değil",
+        "ownKey": "Kendi API anahtarı",
+        "shown": "{{shown}} / {{total}}",
+        "title": "Ada göre kişiler"
+      },
+      "roles": {
+        "registering": "Kayıt aşamasında"
+      },
+      "title": "Kullanım"
+    },
+    "viewGame": "Oyunu görüntüle",
     "workshop": {
       "inactive": {
         "description": "Bu atölye şu anda etkin değil. Atölye yürütücünüz tekrar etkinleştirene kadar bekleyin.",
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Yönetici Paneli",
     "allGames": "Oyunlar",
-    "costs": "Maliyetler",
     "create": "Kendi Oyununuzu Oluşturun",
     "createGame": "Oyun Oluştur",
     "dashboard": "Pano",
@@ -2193,6 +2263,7 @@
     "play": "Oyun Oyna",
     "rooms": "Odalar",
     "serverSettings": "Sunucu Ayarları",
+    "usage": "Kullanım",
     "workshopSettings": "Atölye Ayarları"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Bu bağlantı için ayrıntı yok."
     },
     "launch": {
-      "chooseMode": "Nasıl oynamak istiyorsun?",
-      "live": "Canlı konuş",
       "noGame": "Bu sayfada oynanacak bir oyun gerekiyor: Bir oyunun sayfasından aç.",
-      "rounds": "Sırayla, yazarak veya konuşarak",
       "starting": "Oyun başlatılıyor…"
     },
     "over": {
@@ -2386,10 +2454,10 @@
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
     },
     "picture": {
-      "again": "Yeniden resim üret",
+      "again": "Yeniden resim oluştur",
       "enlarge": "Resmi büyüt",
       "scene": "Sahne resmi",
-      "stop": "Yeni resim üretmeyi durdur",
+      "stop": "Yeni resim oluşturmayı durdur",
       "unavailable": "Bu anahtarla resim yok"
     },
     "pipeline": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Konuşmaya gönderildi"
     },
     "problems": {
-      "chooseMode": "Bu oyun canlı veya sırayla oynanabilir: birini seç.",
       "denied": "Bu oyunu oynamana izin verilmiyor.",
       "failed": "Bir şeyler ters gitti ve oyun devam edemiyor.",
       "genre": "Kullanılabilir yapay zekâ anahtarı bu tür bir oyunu çalıştıramıyor.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Ne yapıyorsun?",
+      "pictures": "Resimler",
       "pipeline": "akış",
       "resizeInsights": "Akışın ve ayrıntıların boyutunu değiştir",
       "resizePanels": "Panellerin boyutunu değiştir",
       "send": "Gönder",
-      "start": "Oyunu başlat",
       "theme": "Tema",
       "title": "Oyun · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Ses tarzı"
     },
     "status": {
-      "choose": "Başlamak için nasıl oynamak istediğini seç.",
       "connecting": "Bağlanıyor…",
       "ended": "Oyun sona erdi.",
       "over": "Oyun sona erdi.",
@@ -2558,12 +2624,6 @@
       "high": "Yüksek",
       "low": "Ekonomik",
       "medium": "Dengeli"
-    },
-    "toggles": {
-      "audioIn": "Sesli giriş",
-      "audioLive": "Canlı ses",
-      "audioOut": "Anlatıcı sesi",
-      "images": "Resimler"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

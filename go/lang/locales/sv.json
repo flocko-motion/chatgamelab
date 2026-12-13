@@ -589,7 +589,6 @@
       },
       "note": "Uppskattat efter priserna per {{date}}. AI-leverantörens faktiska faktura kan avvika.",
       "noteUndated": "En uppskattning. AI-leverantörens faktiska faktura kan avvika.",
-      "open": "Visa kostnader",
       "period": "Månad",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessioner: {{count}}",
-      "title": "Kostnader",
       "turns": "Spelomgångar: {{count}}"
     },
     "create": "Skapa",
@@ -783,8 +781,8 @@
           "copy": "Kopiera kodsnutt",
           "incomplete": "Välj vad som ska betala för att få kodsnutten.",
           "mode": "Hur spelet spelas",
-          "modeChoose": "Spelaren väljer",
-          "modeHint": "Det här spelet kan spelas live eller turvis. Välj ett alternativ i förväg för att hoppa över frågan; om nyckeln bara klarar ett alternativ spelas det alternativet.",
+          "modeDefault": "Standard",
+          "modeHint": "Det här spelet kan spelas live eller turvis. Utan förval spelas det live; om nyckeln bara klarar ett av sätten spelas det sättet.",
           "noKeys": "Du har ingen fungerande AI-nyckel att betala med. Lägg till en eller be din organisation om en.",
           "noOrganisation": "Det går att bädda in organisationers spel: spel som skrivits i deras workshops eller av deras ledning och personal. Det här spelet tillhör ingen organisation.",
           "noPages": "Registrera först organisationens webbplats: sidan där era spel ska köras. En administratör godkänner den, sedan kan spelet starta där.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Organisationens sida väntar på en administratörs godkännande. Fram till dess startar spelet inte där."
         },
         "fillIn": "Fyll i avsnitten tills alla är gröna.",
+        "fromSession": "Ändringar gäller bara nya sessioner; det här spelet fortsätter oförändrat.",
         "genre": {
           "pitch": {
             "adventure": "Spelaren utforskar en värld. Spelet berättar vad som händer, målar upp bilder och håller räkningen.",
@@ -1644,6 +1643,26 @@
       "playGame": "Spela detta spel",
       "playNow": "Spela nu",
       "selectGameTitle": "Välj ett spel",
+      "start": {
+        "details": "Justera inställningar",
+        "hideDetails": "Dölj inställningar",
+        "images": "Bilder",
+        "key": "Betalas av",
+        "liveKeepsSound": "När du pratar live är ljudet alltid på.",
+        "play": "Spela",
+        "sound": "Ljud",
+        "source": {
+          "institution_free_use": "Fri användning via din organisation",
+          "personal": "Din egen nyckel",
+          "private_share": "Delad med dig",
+          "sponsor": "Sponsor",
+          "system_free_use": "Fri användning",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Inställningarna gäller bara för det här spelet; nästa spel börjar med standardinställningarna igen.",
+        "tier": "Kvalitet",
+        "title": "Redo att spela?"
+      },
       "title": "Välj ett spel",
       "unfavorite": "Ta bort från favoriter",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Roll (Ö-A)"
     },
     "unnamed": "Namnlös",
+    "usage": {
+      "activityNotYet": "Aktivitet räknas inte än.",
+      "activitySince": "Aktivitet räknas sedan {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "fler än {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dagar: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nya under månaden: {{count}}",
+          "title": "Spel"
+        },
+        "organisations": {
+          "suspended": "Avstängda: {{count}}",
+          "title": "Organisationer",
+          "withoutConsent": "Utan samtycke till den aktuella förklaringen: {{count}}"
+        },
+        "persons": {
+          "active": "Aktiva under månaden: {{count}}",
+          "activeDays": "Aktiva dagar: {{bands}}",
+          "new": "Nya under månaden: {{count}}",
+          "ownKey": "Med egen API-nyckel: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personer"
+        },
+        "title": "I det här området",
+        "total": "{{count}} totalt",
+        "workshops": {
+          "active": "Spelade i under månaden: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "Siffrorna kunde inte läsas in."
+      },
+      "open": "Visa användning",
+      "people": {
+        "activeDays": "Aktiva dagar: {{count}}",
+        "empty": "Här finns ingen.",
+        "lastActive": "Senast aktiv: {{date}}",
+        "more": "Visa fler",
+        "neverActive": "Inte aktiv än",
+        "ownKey": "Egen API-nyckel",
+        "shown": "{{shown}} av {{total}}",
+        "title": "Personer med namn"
+      },
+      "roles": {
+        "registering": "Registrerar sig"
+      },
+      "title": "Användning"
+    },
     "viewGame": "Visa spel",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spel",
-    "costs": "Kostnader",
     "create": "Skapa ditt eget spel",
     "createGame": "Skapa spel",
     "dashboard": "Instrumentpanel",
@@ -2193,6 +2263,7 @@
     "play": "Spela ett spel",
     "rooms": "Rum",
     "serverSettings": "Serverinställningar",
+    "usage": "Användning",
     "workshopSettings": "Workshopinställningar"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Inga detaljer för den här ledningen."
     },
     "launch": {
-      "chooseMode": "Hur vill du spela?",
-      "live": "Prata live",
       "noGame": "Den här sidan behöver ett spel för att kunna spelas: öppna den från ett spels sida.",
-      "rounds": "Turas om, genom att skriva eller prata",
       "starting": "Startar spelet…"
     },
     "over": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Skickat till samtalet"
     },
     "problems": {
-      "chooseMode": "Det här spelet kan spelas live eller turvis: välj ett alternativ.",
       "denied": "Du får inte spela det här spelet.",
       "failed": "Något gick fel och spelet kan inte fortsätta.",
       "genre": "Den tillgängliga AI-nyckeln kan inte köra den här typen av spel.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Vad gör du?",
+      "pictures": "Bilder",
       "pipeline": "flöde",
       "resizeInsights": "Ändra storlek på flödet och detaljerna",
       "resizePanels": "Ändra storlek på panelerna",
       "send": "Skicka",
-      "start": "Starta spelet",
       "theme": "Tema",
       "title": "Spel · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Röststil"
     },
     "status": {
-      "choose": "Välj hur du vill spela för att börja.",
       "connecting": "Ansluter…",
       "ended": "Spelet är slut.",
       "over": "Spelet är slut.",
@@ -2558,12 +2624,6 @@
       "high": "Hög",
       "low": "Sparsam",
       "medium": "Balanserad"
-    },
-    "toggles": {
-      "audioIn": "Röstinmatning",
-      "audioLive": "Liveröst",
-      "audioOut": "Berättarröst",
-      "images": "Bilder"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

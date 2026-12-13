@@ -178,8 +178,7 @@ with its own needs and its own prompts. A genre may have a single half.
   needs an offer meets: the one that fits, where one does; the player's mode,
   `live` or `rounds`, where both do. A mode is a wish, never a lock, so a mode
   that does not fit gives way to the half that does. Both fitting and no mode
-  is refused with `choose_mode`, for the player to choose; none fitting with
-  `genre`.
+  plays the genre's first half, live; none fitting is refused with `genre`.
 - **The half is fixed for the session**: the spec stores it, and a resumed
   session plays it again. A spec whose genre is a half's name plays that half
   (`npc-live`); a former genre's name stands for its genre (`npc-duo` for
@@ -469,19 +468,22 @@ runs it on the code's tables.
   Everything names an offer by its ID, never by position. Caveats select what
   is allowed and never change a model or a parameter.
 - **Caveats** are an allowance, the toggles allowed at each tier the offer may
-  be used at; a default tier and toggles inside it; and whether the player may
-  customize.
+  be used at, and a default tier and toggles inside it. The allowance alone
+  says what a player may wish for.
+- **A wish** (`Wish`) is what the player asks for before the game starts, from
+  the platform's start panel or an embed's address: a tier, images on or off,
+  sound on or off, each optional. On an offer it becomes a preference: the
+  offer's default with what the wish names changed.
 - **Settling** picks the session's offer, tier and toggles from the offers and
-  the player's preference. With customization off the default applies; with it
-  on the player chooses within the allowance, less than the default included.
-  Whatever is settled must meet the genre's needs; a session never changes
-  platform.
+  the preference, or, without one, the default of the first offer that can run
+  the genre, at launch. What is settled always meets the genre's needs; a
+  session keeps its platform.
 - **The preference is the player's wish**: a platform, an offer's ID, a tier
   and toggles. It is persisted with the spec and fitted to the current
   offers on every settle, since a share can change during a game: the same
-  offer or another on the same platform, the nearest allowed tier, toggles no
-  longer allowed switched off. A choice sent from the options dialog that lies
-  outside the caveats is refused instead.
+  offer or another on the same platform, the nearest allowed tier that runs
+  the genre, toggles not allowed switched off and those the genre needs
+  switched on. A wish outside the caveats is fitted the same way.
 - **Adapting** is how the platform changes the offers of a running session,
   before each turn. The same offer and choice change nothing; another one
   settles anew. Toggles the session had that the new settlement leaves out
@@ -783,14 +785,13 @@ key stays on the server.
 - **A live conversation is not re-attached** after a restart: it comes back
   paused, and the player resumes it with one press from the kept transcript,
   as after idling.
-- **A refusal names its problem** — no key, a genre the key cannot run, a
-  genre whose halves both fit with no mode chosen, no plays left, a rejected
+- **A refusal names its problem** — no key, a genre the key cannot run, no
+  plays left, a rejected
   key, an unreachable provider, a stale or unknown session — so the playback-engine can say why. A key rejected during play is
   reported on the `problem` stream, distinct from a lost connection.
-- **A session may begin by choosing.** With more than one offer, or one the
-  player may customize, the graph is built and waits: the player's options
-  dialog reads the offers, sends a choice, and the game starts. Nothing runs
-  or bills before. A stored preference skips the dialog.
+- **A session starts at once.** It settles at launch on its preference or the
+  first runnable offer's default; the platform asks the player before it
+  creates the session.
 - **Every settlement is announced** on the `settled` stream with the
   preference, so the platform stores it with the spec; an in-game toggle
   change is announced the same way.
@@ -939,8 +940,8 @@ at 24 kHz mono while the button is held and sends it on release as one binary
 frame on the session's WebSocket, which the engine takes as one utterance. A
 recording stops and sends at 30 seconds; a press under 0.3 seconds sends
 nothing. A clip refused, as while voice input is off, comes back as the
-`voice_failed` error; a typed line refused, as while the player has yet to
-choose, as `input_refused` with the line, which the playback-engine gives
+`voice_failed` error; a typed line refused, as once the game is over, as
+`input_refused` with the line, which the playback-engine gives
 back to send again. An adapter wraps the clip as WAV where its provider
 wants a file.
 
@@ -1017,11 +1018,11 @@ wants to own when things render.
   it creates one, passing on a host page's `player` and `request` IDs with a
   share token. It then replaces its own URL with the session's, keeping its
   format, stylesheet and language, without a reload, and tells a same-origin
-  parent page by `postMessage({ type: "session", id })`. A game whose genre
-  plays live and in rounds on the offers is answered `choose_mode`; the
-  launch panel asks which and creates again with the same one-time key. A
-  page opened with `mode=live` or `mode=rounds`, as an embed's `data-mode`
-  sets it, never asks. It remembers the session in its own
+  parent page by `postMessage({ type: "session", id })`. A page opened with
+  wishes passes them on: `mode` (`live` or `rounds`), `tier`, `images` and
+  `sound` (`on` or `off`), as an embed's `data-mode`, `data-tier`,
+  `data-images` and `data-sound` set them; a missing one means the default.
+  It remembers the session in its own
   browser storage per game or share, so a host page reloaded with `new` offers
   to continue or start anew. Every launch error is shown on its launch panel,
   with a way to try again or start anew. The headless playback-engine follows the same

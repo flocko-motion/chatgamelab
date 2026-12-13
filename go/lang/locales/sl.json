@@ -589,7 +589,6 @@
       },
       "note": "Ocenjeno po cenah na dan {{date}}. Dejanski račun ponudnika UI se lahko razlikuje.",
       "noteUndated": "Ocena. Dejanski račun ponudnika UI se lahko razlikuje.",
-      "open": "Prikaži stroške",
       "period": "Mesec",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Seje: {{count}}",
-      "title": "Stroški",
       "turns": "Poteze: {{count}}"
     },
     "create": "Ustvari",
@@ -783,8 +781,8 @@
           "copy": "Kopiraj izsek",
           "incomplete": "Izberite, kaj naj plača, da dobite izsek kode.",
           "mode": "Kako se igra igra",
-          "modeChoose": "Izbere igralec_ka",
-          "modeHint": "To igro je mogoče igrati v živo ali izmenično. Vnaprej izberite eno možnost, da preskočite vprašanje; če ključ podpira samo eno možnost, se uporabi ta.",
+          "modeDefault": "Privzeto",
+          "modeHint": "To igro je mogoče igrati v živo ali izmenično. Brez predizbire se igra v živo; če ključ podpira le en način, se igra ta.",
           "noKeys": "Nimate delujočega ključa umetne inteligence za plačilo. Dodajte ga ali zanj prosite svojo organizacijo.",
           "noOrganisation": "Vdelava je namenjena igram organizacije: igram, napisanih na njenih delavnicah ali s strani njenega vodstva in zaposlenih. Ta igra ni povezana z nobeno organizacijo.",
           "noPages": "Najprej registrirajte spletno mesto svoje organizacije: stran, na kateri se bodo izvajale vaše igre. Skrbnik ga odobri, nato se lahko igra tam začne.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Stran organizacije čaka na odobritev skrbnika. Do takrat se igra tam ne more začeti."
         },
         "fillIn": "Izpolnite razdelke, dokler niso vsi zeleni.",
+        "fromSession": "Spremembe veljajo samo za nove seje; ta igra se nadaljuje nespremenjena.",
         "genre": {
           "pitch": {
             "adventure": "Igralec raziskuje svet. Igra pripoveduje, kaj se zgodi, ustvarja slike in beleži rezultat.",
@@ -1644,6 +1643,26 @@
       "playGame": "Igraj to igro",
       "playNow": "Igraj zdaj",
       "selectGameTitle": "Izberite igro",
+      "start": {
+        "details": "Prilagodi nastavitve",
+        "hideDetails": "Skrij nastavitve",
+        "images": "Slike",
+        "key": "Plača",
+        "liveKeepsSound": "Pri pogovoru v živo zvok vedno ostane vklopljen.",
+        "play": "Igraj",
+        "sound": "Zvok",
+        "source": {
+          "institution_free_use": "Prosta uporaba vaše organizacije",
+          "personal": "Vaš lastni ključ",
+          "private_share": "Deljeno z vami",
+          "sponsor": "Sponzor",
+          "system_free_use": "Prosta uporaba",
+          "workshop": "Delavnica"
+        },
+        "thisGameOnly": "Te nastavitve veljajo samo za to igro; naslednja se spet začne s privzetimi nastavitvami.",
+        "tier": "Kakovost",
+        "title": "Pripravljeni na igro?"
+      },
       "title": "Izberite igro",
       "unfavorite": "Odstrani iz priljubljenih",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Vloga (Ž-A)"
     },
     "unnamed": "Neimenovano",
+    "usage": {
+      "activityNotYet": "Dejavnost se še ne šteje.",
+      "activitySince": "Dejavnost se šteje od {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "več kot {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dni: {{count}}",
+          "single": "{{days}} dan: {{count}}"
+        },
+        "games": {
+          "new": "Nove v mesecu: {{count}}",
+          "title": "Igre"
+        },
+        "organisations": {
+          "suspended": "Začasno onemogočene: {{count}}",
+          "title": "Organizacije",
+          "withoutConsent": "Brez soglasja s trenutno izjavo: {{count}}"
+        },
+        "persons": {
+          "active": "Dejavni v mesecu: {{count}}",
+          "activeDays": "Dejavni dnevi: {{bands}}",
+          "new": "Novi v mesecu: {{count}}",
+          "ownKey": "Z lastnim ključem API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Osebe"
+        },
+        "title": "Na tem področju",
+        "total": "Skupaj: {{count}}",
+        "workshops": {
+          "active": "Igrane v mesecu: {{count}}",
+          "title": "Delavnice"
+        }
+      },
+      "errors": {
+        "loadFailed": "Podatkov ni bilo mogoče naložiti."
+      },
+      "open": "Prikaži uporabo",
+      "people": {
+        "activeDays": "Dejavni dnevi: {{count}}",
+        "empty": "Tukaj ni nikogar.",
+        "lastActive": "Nazadnje dejaven: {{date}}",
+        "more": "Prikaži več",
+        "neverActive": "Še ni bil dejaven",
+        "ownKey": "Lastni ključ API",
+        "shown": "{{shown}} od {{total}}",
+        "title": "Osebe po imenih"
+      },
+      "roles": {
+        "registering": "V registraciji"
+      },
+      "title": "Uporaba"
+    },
     "viewGame": "Ogled igre",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Administratorska plošča",
     "allGames": "Igre",
-    "costs": "Stroški",
     "create": "Ustvari svojo igro",
     "createGame": "Ustvari igro",
     "dashboard": "Nadzorna plošča",
@@ -2193,6 +2263,7 @@
     "play": "Igraj igro",
     "rooms": "Sobe",
     "serverSettings": "Nastavitve strežnika",
+    "usage": "Uporaba",
     "workshopSettings": "Nastavitve delavnice"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Za to povezavo ni podrobnosti."
     },
     "launch": {
-      "chooseMode": "Kako želite igrati?",
-      "live": "Pogovor v živo",
       "noGame": "Ta stran za igranje potrebuje igro: odpri jo s strani igre.",
-      "rounds": "Izmenično, s tipkanjem ali govorom",
       "starting": "Igra se začenja…"
     },
     "over": {
@@ -2390,7 +2458,7 @@
       "enlarge": "Povečaj sliko",
       "scene": "Slika prizora",
       "stop": "Ne ustvarjaj več novih slik",
-      "unavailable": "S tem ključem slike niso na voljo"
+      "unavailable": "S tem ključem slik ni"
     },
     "pipeline": {
       "compact": "Strni nit",
@@ -2412,7 +2480,6 @@
       "injectionSent": "Poslano v pogovor"
     },
     "problems": {
-      "chooseMode": "To igro je mogoče igrati v živo ali izmenično: izberi eno možnost.",
       "denied": "Te igre ne smete igrati.",
       "failed": "Nekaj je šlo narobe in igra se ne more nadaljevati.",
       "genre": "Razpoložljivi ključ AI ne more izvajati te vrste igre.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Kaj narediš?",
+      "pictures": "Slike",
       "pipeline": "potek",
       "resizeInsights": "Spremeni velikost poteka in podrobnosti",
       "resizePanels": "Spremeni velikost podoken",
       "send": "Pošlji",
-      "start": "Začni igro",
       "theme": "Videz",
       "title": "Igra · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Opis glasu"
     },
     "status": {
-      "choose": "Izberite način igranja za začetek.",
       "connecting": "Povezovanje…",
       "ended": "Igra se je končala.",
       "over": "Igre je konec.",
@@ -2558,12 +2624,6 @@
       "high": "Visoka",
       "low": "Varčna",
       "medium": "Uravnotežena"
-    },
-    "toggles": {
-      "audioIn": "Glasovni vnos",
-      "audioLive": "Glas v živo",
-      "audioOut": "Glas pripovedovalca",
-      "images": "Slike"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "slog",

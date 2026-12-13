@@ -589,7 +589,6 @@
       },
       "note": "Stima in base ai prezzi al {{date}}. La fattura effettiva del fornitore IA può essere diversa.",
       "noteUndated": "Una stima. La fattura effettiva del fornitore IA può essere diversa.",
-      "open": "Mostra i costi",
       "period": "Mese",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessioni: {{count}}",
-      "title": "Costi",
       "turns": "Mosse: {{count}}"
     },
     "create": "Crea",
@@ -783,8 +781,8 @@
           "copy": "Copia snippet",
           "incomplete": "Scegli cosa paga per ottenere lo snippet.",
           "mode": "Come si gioca",
-          "modeChoose": "Sceglie il giocatore",
-          "modeHint": "Questo gioco può essere giocato dal vivo o a turni. Preselezionane uno per saltare la domanda; se la chiave ne supporta solo uno, verrà usato quello.",
+          "modeDefault": "Predefinito",
+          "modeHint": "Questo gioco può essere giocato dal vivo o a turni. Senza una preselezione si gioca dal vivo; se la chiave supporta una sola modalità, si gioca in quella.",
           "noKeys": "Non hai una chiave IA funzionante con cui pagare. Aggiungine una o chiedila alla tua organizzazione.",
           "noOrganisation": "L'incorporamento è disponibile per i giochi di un'organizzazione: quelli creati nei suoi workshop o dalla sua direzione e dal suo staff. Questo gioco non appartiene a nessuna organizzazione.",
           "noPages": "Registra prima il sito web della tua organizzazione: la pagina in cui verranno eseguiti i vostri giochi. Un amministratore dovrà approvarla, dopodiché il gioco potrà iniziare lì.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "La pagina dell'organizzazione è in attesa dell'approvazione di un amministratore. Fino ad allora, il gioco non può iniziare lì."
         },
         "fillIn": "Compila le sezioni finché non sono tutte verdi.",
+        "fromSession": "Le modifiche valgono solo per le nuove sessioni; questa partita continua invariata.",
         "genre": {
           "pitch": {
             "adventure": "Chi gioca esplora un mondo. Il gioco racconta ciò che accade, crea immagini e tiene il punteggio.",
@@ -1644,6 +1643,26 @@
       "playGame": "Gioca a questo gioco",
       "playNow": "Gioca ora",
       "selectGameTitle": "Seleziona un gioco",
+      "start": {
+        "details": "Modifica impostazioni",
+        "hideDetails": "Nascondi impostazioni",
+        "images": "Immagini",
+        "key": "Pagato da",
+        "liveKeepsSound": "Quando parli dal vivo, l'audio resta sempre attivo.",
+        "play": "Gioca",
+        "sound": "Audio",
+        "source": {
+          "institution_free_use": "Uso libero della tua organizzazione",
+          "personal": "La tua chiave",
+          "private_share": "Condiviso con te",
+          "sponsor": "Sponsor",
+          "system_free_use": "Uso libero",
+          "workshop": "Laboratorio"
+        },
+        "thisGameOnly": "Queste impostazioni valgono solo per questo gioco; il prossimo ricomincia con le impostazioni predefinite.",
+        "tier": "Qualità",
+        "title": "Pronto a giocare?"
+      },
       "title": "Seleziona un gioco",
       "unfavorite": "Rimuovi dai preferiti",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Ruolo (Z-A)"
     },
     "unnamed": "Senza nome",
+    "usage": {
+      "activityNotYet": "L'attività non viene ancora contata.",
+      "activitySince": "L'attività viene contata dal {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "più di {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} giorni: {{count}}",
+          "single": "{{days}} giorno: {{count}}"
+        },
+        "games": {
+          "new": "Nuovi nel mese: {{count}}",
+          "title": "Giochi"
+        },
+        "organisations": {
+          "suspended": "Sospese: {{count}}",
+          "title": "Organizzazioni",
+          "withoutConsent": "Senza consenso alla dichiarazione attuale: {{count}}"
+        },
+        "persons": {
+          "active": "Attive nel mese: {{count}}",
+          "activeDays": "Giorni di attività: {{bands}}",
+          "new": "Nuove nel mese: {{count}}",
+          "ownKey": "Con una propria chiave API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Persone"
+        },
+        "title": "In quest'area",
+        "total": "{{count}} in tutto",
+        "workshops": {
+          "active": "Con partite nel mese: {{count}}",
+          "title": "Laboratori"
+        }
+      },
+      "errors": {
+        "loadFailed": "Non è stato possibile caricare i dati."
+      },
+      "open": "Mostra l'utilizzo",
+      "people": {
+        "activeDays": "Giorni di attività: {{count}}",
+        "empty": "Qui non c'è nessuno.",
+        "lastActive": "Ultima attività: {{date}}",
+        "more": "Mostra altro",
+        "neverActive": "Non ancora attiva",
+        "ownKey": "Chiave API propria",
+        "shown": "{{shown}} di {{total}}",
+        "title": "Persone per nome"
+      },
+      "roles": {
+        "registering": "In registrazione"
+      },
+      "title": "Utilizzo"
+    },
     "viewGame": "Visualizza gioco",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Pannello amministratore",
     "allGames": "Giochi",
-    "costs": "Costi",
     "create": "Crea il tuo gioco",
     "createGame": "Crea gioco",
     "dashboard": "Dashboard",
@@ -2193,6 +2263,7 @@
     "play": "Gioca a un gioco",
     "rooms": "Stanze",
     "serverSettings": "Impostazioni server",
+    "usage": "Utilizzo",
     "workshopSettings": "Impostazioni workshop"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Nessun dettaglio per questo collegamento."
     },
     "launch": {
-      "chooseMode": "Come vuoi giocare?",
-      "live": "Parla dal vivo",
       "noGame": "Questa pagina richiede un gioco: aprila dalla pagina di un gioco.",
-      "rounds": "A turni, scrivendo o parlando",
       "starting": "Avvio del gioco…"
     },
     "over": {
@@ -2389,8 +2457,8 @@
       "again": "Crea di nuovo immagini",
       "enlarge": "Ingrandisci l'immagine",
       "scene": "Immagine della scena",
-      "stop": "Smetti di creare nuove immagini",
-      "unavailable": "Con questa chiave le immagini non sono disponibili"
+      "stop": "Non creare più nuove immagini",
+      "unavailable": "Con questa chiave non ci sono immagini"
     },
     "pipeline": {
       "compact": "Compatta thread",
@@ -2412,7 +2480,6 @@
       "injectionSent": "Inviato alla conversazione"
     },
     "problems": {
-      "chooseMode": "Questo gioco può essere giocato dal vivo o a turni: scegline uno.",
       "denied": "Non puoi giocare a questo gioco.",
       "failed": "Qualcosa è andato storto e il gioco non può continuare.",
       "genre": "La chiave API dell'IA disponibile non può eseguire questo tipo di gioco.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Cosa fai?",
+      "pictures": "Immagini",
       "pipeline": "flusso",
       "resizeInsights": "Ridimensiona il flusso e i dettagli",
       "resizePanels": "Ridimensiona i pannelli",
       "send": "Invia",
-      "start": "Inizia il gioco",
       "theme": "Tema",
       "title": "Gioco · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Stile della voce"
     },
     "status": {
-      "choose": "Scegli come giocare per iniziare.",
       "connecting": "Connessione…",
       "ended": "Il gioco è terminato.",
       "over": "Il gioco è terminato.",
@@ -2558,12 +2624,6 @@
       "high": "Alta",
       "low": "Economica",
       "medium": "Bilanciata"
-    },
-    "toggles": {
-      "audioIn": "Input vocale",
-      "audioLive": "Voce dal vivo",
-      "audioOut": "Voce narrante",
-      "images": "Immagini"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stile",

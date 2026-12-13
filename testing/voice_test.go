@@ -149,17 +149,16 @@ func (s *VoiceTestSuite) TestOnlyACustomVoiceIsHeard() {
 	s.False(builtin.Stored, "a built-in voice's sample is not kept")
 }
 
-// An NPC game plays live or in rounds on a key that runs both: starting it
-// asks which, and the player's choice starts it.
-func (s *VoiceTestSuite) TestAnNPCGameAsksLiveOrRounds() {
+// An NPC game plays live or in rounds on a key that runs both: it starts in
+// the half wished for, and live without a wish; it never waits for a choice.
+func (s *VoiceTestSuite) TestAnNPCGamePlaysTheHalfWishedFor() {
 	fay := s.CreateUser("voice-fay")
 	Must(fay.AddApiKey("mock-voice-fay", "Fay's key", "mock"))
 	game := Must(fay.UploadGame("bridge-troll"))
 
-	_, err := fay.CreateSession(testutil.ForGame(game.Id.String()))
-	s.Refused(err, testutil.CodeChooseMode)
+	live := Must(fay.CreateSession(testutil.ForGame(game.Id.String())))
+	s.Equal("npc-live", Must(fay.SessionTopology(live)).Name, "no wish plays live")
 
-	id := Must(fay.CreateSession(testutil.ForGame(game.Id.String()).InMode("rounds")))
-	topology := Must(fay.SessionTopology(id))
-	s.NotEmpty(topology.Nodes, "the session plays in rounds")
+	rounds := Must(fay.CreateSession(testutil.ForGame(game.Id.String()).InMode("rounds")))
+	s.Equal("npc-rounds", Must(fay.SessionTopology(rounds)).Name, "rounds wished plays in rounds")
 }

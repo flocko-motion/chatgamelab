@@ -589,7 +589,6 @@
       },
       "note": "按 {{date}} 的价格估算。AI 服务提供商的实际账单可能有所不同。",
       "noteUndated": "此为估算。AI 服务提供商的实际账单可能有所不同。",
-      "open": "查看费用",
       "period": "月份",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "会话：{{count}}",
-      "title": "费用",
       "turns": "回合：{{count}}"
     },
     "create": "创建",
@@ -783,8 +781,8 @@
           "copy": "复制代码片段",
           "incomplete": "选择付费方式以获取代码片段。",
           "mode": "游戏进行方式",
-          "modeChoose": "由玩家选择",
-          "modeHint": "这个游戏可以实时进行，也可以轮流进行。预先选择一种方式即可跳过提问；如果密钥只支持其中一种方式，就会使用该方式。",
+          "modeDefault": "默认",
+          "modeHint": "此游戏可以实时交谈或轮流进行。未预先选择时将实时进行；如果密钥只支持其中一种方式，则使用该方式。",
           "noKeys": "你没有可用于付款的可用 AI 密钥。请添加一个，或向你的组织索取。",
           "noOrganisation": "组织的游戏才能嵌入：包括在其工作坊中创作的游戏，或由组织负责人和员工创作的游戏。此游戏不属于任何组织。",
           "noPages": "请先注册贵组织的网站：游戏将在该页面上运行。管理员批准后，游戏才能在那里启动。",
@@ -807,6 +805,7 @@
           "waitingForApproval": "该组织的页面正在等待管理员批准。在此之前，游戏不会在那里启动。"
         },
         "fillIn": "填写各个部分，直到它们全部变为绿色。",
+        "fromSession": "更改只对新的会话生效；这局游戏会照常继续。",
         "genre": {
           "pitch": {
             "adventure": "玩家探索一个世界。游戏讲述发生的事情、描绘画面并记录得分。",
@@ -1644,6 +1643,26 @@
       "playGame": "试玩本游戏",
       "playNow": "立即游玩",
       "selectGameTitle": "选择一个游戏",
+      "start": {
+        "details": "调整设置",
+        "hideDetails": "隐藏设置",
+        "images": "图片",
+        "key": "付费方",
+        "liveKeepsSound": "实时交谈时声音始终保持开启。",
+        "play": "开始游戏",
+        "sound": "声音",
+        "source": {
+          "institution_free_use": "你所在组织的免费使用",
+          "personal": "你自己的密钥",
+          "private_share": "与你共享",
+          "sponsor": "赞助者",
+          "system_free_use": "免费使用",
+          "workshop": "工作坊"
+        },
+        "thisGameOnly": "这些设置仅适用于本次游戏；下一局游戏将重新使用默认设置。",
+        "tier": "质量",
+        "title": "准备好开始游戏了吗？"
+      },
       "title": "选择游戏",
       "unfavorite": "移出收藏",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "角色（Z-A）"
     },
     "unnamed": "未命名",
+    "usage": {
+      "activityNotYet": "尚未统计活跃度。",
+      "activitySince": "活跃度自 {{date}} 起统计。",
+      "counts": {
+        "bands": {
+          "open": "超过 {{more}}：{{count}}",
+          "range": "{{least}}–{{most}} 天：{{count}}",
+          "single": "{{days}} 天：{{count}}"
+        },
+        "games": {
+          "new": "本月新增：{{count}}",
+          "title": "游戏"
+        },
+        "organisations": {
+          "suspended": "已停用：{{count}}",
+          "title": "组织",
+          "withoutConsent": "未同意当前声明：{{count}}"
+        },
+        "persons": {
+          "active": "本月活跃：{{count}}",
+          "activeDays": "活跃天数：{{bands}}",
+          "new": "本月新增：{{count}}",
+          "ownKey": "使用自己的 API 密钥：{{count}}",
+          "role": "{{role}}：{{count}}",
+          "title": "人员"
+        },
+        "title": "本范围内",
+        "total": "共 {{count}}",
+        "workshops": {
+          "active": "本月有人游玩：{{count}}",
+          "title": "工作坊"
+        }
+      },
+      "errors": {
+        "loadFailed": "无法加载数据。"
+      },
+      "open": "查看使用情况",
+      "people": {
+        "activeDays": "活跃天数：{{count}}",
+        "empty": "这里没有人。",
+        "lastActive": "最近活跃：{{date}}",
+        "more": "显示更多",
+        "neverActive": "尚未活跃",
+        "ownKey": "自己的 API 密钥",
+        "shown": "{{shown}} / {{total}}",
+        "title": "按姓名列出的人员"
+      },
+      "roles": {
+        "registering": "注册中"
+      },
+      "title": "使用情况"
+    },
     "viewGame": "查看游戏",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "管理面板",
     "allGames": "游戏",
-    "costs": "费用",
     "create": "创建你的游戏",
     "createGame": "创建游戏",
     "dashboard": "仪表盘",
@@ -2193,6 +2263,7 @@
     "play": "游玩游戏",
     "rooms": "房间",
     "serverSettings": "服务器设置",
+    "usage": "使用情况",
     "workshopSettings": "工作坊设置"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "此连线没有详细信息。"
     },
     "launch": {
-      "chooseMode": "你想如何进行游戏？",
-      "live": "实时交谈",
       "noGame": "此页面需要一个游戏才能游玩：请从游戏页面打开它。",
-      "rounds": "轮流进行，可输入文字或说话",
       "starting": "正在开始游戏……"
     },
     "over": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "已发送到对话中"
     },
     "problems": {
-      "chooseMode": "这个游戏可以实时进行，也可以轮流进行：请选择一种方式。",
       "denied": "你无权游玩此游戏。",
       "failed": "出了点问题，游戏无法继续。",
       "genre": "可用的 AI 密钥无法运行此类型的游戏。",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "你要做什么？",
+      "pictures": "图片",
       "pipeline": "流程",
       "resizeInsights": "调整流程和详情的大小",
       "resizePanels": "调整面板大小",
       "send": "发送",
-      "start": "开始游戏",
       "theme": "主题",
       "title": "游戏 · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "声音风格"
     },
     "status": {
-      "choose": "选择游玩方式以开始游戏。",
       "connecting": "正在连接……",
       "ended": "游戏已结束。",
       "over": "游戏已结束。",
@@ -2558,12 +2624,6 @@
       "high": "高质量",
       "low": "经济",
       "medium": "均衡"
-    },
-    "toggles": {
-      "audioIn": "语音输入",
-      "audioLive": "实时语音",
-      "audioOut": "旁白语音",
-      "images": "图片"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "风格",

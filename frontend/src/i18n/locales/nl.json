@@ -383,7 +383,7 @@
       "label": "AI-kwaliteitsniveau",
       "low": "Zuinig",
       "medium": "Gebalanceerd",
-      "newSessionsOnly": "Deze klasse is alleen van toepassing op nieuwe sessies. Bestaande sessies behouden de klasse waarmee ze zijn gestart.",
+      "newSessionsOnly": "Dit niveau geldt alleen voor nieuwe sessies. Bestaande sessies behouden het niveau waarmee ze zijn gestart.",
       "serverDefault": "Serverstandaard"
     },
     "allGames": {
@@ -589,7 +589,6 @@
       },
       "note": "Geschat op basis van de prijzen van {{date}}. De werkelijke factuur van de AI-aanbieder kan afwijken.",
       "noteUndated": "Een schatting. De werkelijke factuur van de AI-aanbieder kan afwijken.",
-      "open": "Kosten tonen",
       "period": "Maand",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessies: {{count}}",
-      "title": "Kosten",
       "turns": "Beurten: {{count}}"
     },
     "create": "Aanmaken",
@@ -783,8 +781,8 @@
           "copy": "Snippet kopiëren",
           "incomplete": "Kies wat betaalt om de snippet te krijgen.",
           "mode": "Hoe het spel wordt gespeeld",
-          "modeChoose": "Speler kiest",
-          "modeHint": "Dit spel kan live of om de beurt worden gespeeld. Kies vooraf een optie om de vraag over te slaan; als de sleutel maar één optie ondersteunt, wordt die gebruikt.",
+          "modeDefault": "Standaard",
+          "modeHint": "Dit spel kan live of om de beurt worden gespeeld. Zonder voorkeuze wordt het live gespeeld; als de sleutel maar één van de twee ondersteunt, wordt die gespeeld.",
           "noKeys": "Je hebt geen werkende AI-sleutel om mee te betalen. Voeg er een toe of vraag je organisatie erom.",
           "noOrganisation": "Insluiten is bedoeld voor spellen van een organisatie: spellen die in haar workshops zijn geschreven of door haar leiding en medewerkers zijn gemaakt. Dit spel hoort bij geen enkele organisatie.",
           "noPages": "Registreer eerst de website van je organisatie: de pagina waarop jullie spellen zullen draaien. Een beheerder keurt deze goed, daarna kan het spel daar starten.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "De pagina van de organisatie wacht op goedkeuring door een beheerder. Tot die tijd start het spel daar niet."
         },
         "fillIn": "Vul de onderdelen in totdat ze allemaal groen zijn.",
+        "fromSession": "Wijzigingen gelden alleen voor nieuwe sessies; dit spel gaat ongewijzigd verder.",
         "genre": {
           "pitch": {
             "adventure": "De speler verkent een wereld. Het spel vertelt wat er gebeurt, maakt afbeeldingen en houdt de score bij.",
@@ -1644,6 +1643,26 @@
       "playGame": "Deze game spelen",
       "playNow": "Nu spelen",
       "selectGameTitle": "Kies een game",
+      "start": {
+        "details": "Instellingen aanpassen",
+        "hideDetails": "Instellingen verbergen",
+        "images": "Afbeeldingen",
+        "key": "Betaald door",
+        "liveKeepsSound": "Bij live praten blijft het geluid altijd aan.",
+        "play": "Spelen",
+        "sound": "Geluid",
+        "source": {
+          "institution_free_use": "Vrij gebruik van je organisatie",
+          "personal": "Je eigen sleutel",
+          "private_share": "Met je gedeeld",
+          "sponsor": "Sponsor",
+          "system_free_use": "Vrij gebruik",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Deze instellingen gelden alleen voor dit spel; het volgende begint weer met de standaardinstellingen.",
+        "tier": "Kwaliteit",
+        "title": "Klaar om te spelen?"
+      },
       "title": "Kies een game",
       "unfavorite": "Verwijderen uit favorieten",
       "unplayable": {
@@ -1969,7 +1988,59 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Naamloos",
-    "viewGame": "Game bekijken",
+    "usage": {
+      "activityNotYet": "Activiteit wordt nog niet geteld.",
+      "activitySince": "Activiteit wordt geteld sinds {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "meer dan {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dagen: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nieuw in de maand: {{count}}",
+          "title": "Spellen"
+        },
+        "organisations": {
+          "suspended": "Opgeschort: {{count}}",
+          "title": "Organisaties",
+          "withoutConsent": "Zonder toestemming voor de huidige verklaring: {{count}}"
+        },
+        "persons": {
+          "active": "Actief in de maand: {{count}}",
+          "activeDays": "Actieve dagen: {{bands}}",
+          "new": "Nieuw in de maand: {{count}}",
+          "ownKey": "Met een eigen API-sleutel: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personen"
+        },
+        "title": "In dit gebied",
+        "total": "{{count}} in totaal",
+        "workshops": {
+          "active": "In de maand bespeeld: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "De cijfers konden niet worden geladen."
+      },
+      "open": "Gebruik tonen",
+      "people": {
+        "activeDays": "Actieve dagen: {{count}}",
+        "empty": "Er is hier niemand.",
+        "lastActive": "Laatst actief: {{date}}",
+        "more": "Meer tonen",
+        "neverActive": "Nog niet actief",
+        "ownKey": "Eigen API-sleutel",
+        "shown": "{{shown}} van {{total}}",
+        "title": "Personen op naam"
+      },
+      "roles": {
+        "registering": "In registratie"
+      },
+      "title": "Gebruik"
+    },
+    "viewGame": "Spel bekijken",
     "workshop": {
       "inactive": {
         "description": "Deze workshop is momenteel niet actief. Wacht tot je workshopbegeleider hem weer inschakelt.",
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Beheerpaneel",
     "allGames": "Spellen",
-    "costs": "Kosten",
     "create": "Maak je eigen game",
     "createGame": "Game aanmaken",
     "dashboard": "Dashboard",
@@ -2193,6 +2263,7 @@
     "play": "Een game spelen",
     "rooms": "Ruimtes",
     "serverSettings": "Serverinstellingen",
+    "usage": "Gebruik",
     "workshopSettings": "Workshopinstellingen"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Geen details voor deze verbinding."
     },
     "launch": {
-      "chooseMode": "Hoe wil je spelen?",
-      "live": "Live praten",
       "noGame": "Deze pagina heeft een spel nodig om te kunnen spelen: open de pagina via de pagina van een spel.",
-      "rounds": "Om de beurt, getypt of gesproken",
       "starting": "Het spel wordt gestart…"
     },
     "over": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Naar het gesprek verzonden"
     },
     "problems": {
-      "chooseMode": "Dit spel kan live of om de beurt worden gespeeld: kies één optie.",
       "denied": "Je mag dit spel niet spelen.",
       "failed": "Er is iets misgegaan en het spel kan niet verdergaan.",
       "genre": "De beschikbare AI-sleutel kan dit soort spel niet uitvoeren.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Wat doe je?",
+      "pictures": "Afbeeldingen",
       "pipeline": "verloop",
       "resizeInsights": "Formaat van verloop en details wijzigen",
       "resizePanels": "Formaat van de panelen wijzigen",
       "send": "Versturen",
-      "start": "Spel starten",
       "theme": "Thema",
       "title": "Spel · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Stemstijl"
     },
     "status": {
-      "choose": "Kies hoe je wilt spelen om te beginnen.",
       "connecting": "Verbinden…",
       "ended": "Het spel is afgelopen.",
       "over": "Het spel is afgelopen.",
@@ -2558,12 +2624,6 @@
       "high": "Hoog",
       "low": "Zuinig",
       "medium": "Gebalanceerd"
-    },
-    "toggles": {
-      "audioIn": "Spraakinvoer",
-      "audioLive": "Live-stem",
-      "audioOut": "Vertelstem",
-      "images": "Afbeeldingen"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stijl",

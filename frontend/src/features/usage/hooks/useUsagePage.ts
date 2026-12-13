@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import type { CostsTarget } from "@/common/hooks/useOpenCosts";
+import type { UsageTarget } from "@/common/hooks/useOpenUsage";
 import { useTranslation } from "react-i18next";
 import { useUsage } from "@/api/hooks";
 import type { UsageSum } from "@/api/types";
@@ -9,8 +9,8 @@ import { currentMonth, lastMonths, monthSpan } from "../lib/months";
 import { rowName } from "../lib/rows";
 import { scopeGroup, scopeOf, sectionsOf, type CostScope } from "../lib/scope";
 
-/** What the costs page's address holds: the scope, and the month shown. */
-export interface CostsSearch extends CostsTarget {
+/** What the usage page's address holds: the scope, and the month shown. */
+export interface UsageSearch extends UsageTarget {
   month?: string;
 }
 
@@ -25,11 +25,11 @@ export interface CostMonth {
 }
 
 /**
- * The costs page: its scope from the address, the month it shows (the
+ * The usage page: its scope from the address, the month it shows (the
  * current one unless the address names another), the scope's name, and the
  * last months of the main part with their sums.
  */
-export function useCostsPage(search: CostsSearch) {
+export function useUsagePage(search: UsageSearch) {
   const { t, i18n } = useTranslation("common");
   const navigate = useNavigate();
   const { apiKeyId, institutionId, workshopId } = search;
@@ -46,7 +46,7 @@ export function useCostsPage(search: CostsSearch) {
       if (!next) return;
       navigate({
         to: ".",
-        search: ((prev: CostsSearch) => ({
+        search: ((prev: UsageSearch) => ({
           ...prev,
           month: next === currentMonth() ? undefined : next,
         })) as never,

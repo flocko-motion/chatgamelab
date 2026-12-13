@@ -589,7 +589,6 @@
       },
       "note": "Perkiraan berdasarkan harga per {{date}}. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
       "noteUndated": "Sebuah perkiraan. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
-      "open": "Tampilkan biaya",
       "period": "Bulan",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesi: {{count}}",
-      "title": "Biaya",
       "turns": "Giliran: {{count}}"
     },
     "create": "Buat",
@@ -783,8 +781,8 @@
           "copy": "Salin snippet",
           "incomplete": "Pilih apa yang akan membayar untuk mendapatkan cuplikannya.",
           "mode": "Cara memainkan gim",
-          "modeChoose": "Pemain memilih",
-          "modeHint": "Gim ini dapat dimainkan secara langsung atau bergiliran. Pilih salah satu terlebih dahulu untuk melewati pertanyaan; jika kunci hanya mendukung satu mode, mode itulah yang digunakan.",
+          "modeDefault": "Default",
+          "modeHint": "Gim ini dapat dimainkan secara langsung atau bergiliran. Tanpa pilihan awal, gim dimainkan secara langsung; jika kunci hanya mendukung satu cara, cara itulah yang dimainkan.",
           "noKeys": "Kamu tidak memiliki kunci AI yang berfungsi untuk membayar. Tambahkan satu, atau minta organisasi kamu menyediakannya.",
           "noOrganisation": "Penyematan ditujukan untuk game milik organisasi: game yang ditulis dalam lokakarya organisasi tersebut, atau oleh pimpinan dan stafnya. Game ini bukan milik organisasi mana pun.",
           "noPages": "Daftarkan situs web organisasi Anda terlebih dahulu: halaman tempat game Anda akan berjalan. Admin akan menyetujuinya, lalu game dapat dimulai di sana.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Halaman organisasi sedang menunggu persetujuan admin. Sampai disetujui, game tidak dapat dimulai di sana."
         },
         "fillIn": "Isi semua bagian sampai semuanya berwarna hijau.",
+        "fromSession": "Perubahan hanya berlaku untuk sesi baru; gim ini berlanjut tanpa perubahan.",
         "genre": {
           "pitch": {
             "adventure": "Pemain menjelajahi sebuah dunia. Game menceritakan apa yang terjadi, membuat gambar, dan menjaga skor.",
@@ -1644,6 +1643,26 @@
       "playGame": "Mainkan gim ini",
       "playNow": "Mainkan sekarang",
       "selectGameTitle": "Pilih Gim",
+      "start": {
+        "details": "Sesuaikan pengaturan",
+        "hideDetails": "Sembunyikan pengaturan",
+        "images": "Gambar",
+        "key": "Dibayar oleh",
+        "liveKeepsSound": "Saat berbicara langsung, suara selalu tetap menyala.",
+        "play": "Main",
+        "sound": "Suara",
+        "source": {
+          "institution_free_use": "Penggunaan bebas dari organisasi Anda",
+          "personal": "Kunci Anda sendiri",
+          "private_share": "Dibagikan dengan Anda",
+          "sponsor": "Sponsor",
+          "system_free_use": "Penggunaan bebas",
+          "workshop": "Lokakarya"
+        },
+        "thisGameOnly": "Pengaturan ini hanya berlaku untuk permainan ini; permainan berikutnya kembali dimulai dengan pengaturan default.",
+        "tier": "Kualitas",
+        "title": "Siap bermain?"
+      },
       "title": "Pilih Gim",
       "unfavorite": "Hapus dari favorit",
       "unplayable": {
@@ -1969,7 +1988,59 @@
       "role-desc": "Peran (Z-A)"
     },
     "unnamed": "Tanpa Nama",
-    "viewGame": "Lihat Gim",
+    "usage": {
+      "activityNotYet": "Aktivitas belum dihitung.",
+      "activitySince": "Aktivitas dihitung sejak {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "lebih dari {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} hari: {{count}}",
+          "single": "{{days}} hari: {{count}}"
+        },
+        "games": {
+          "new": "Baru pada bulan ini: {{count}}",
+          "title": "Gim"
+        },
+        "organisations": {
+          "suspended": "Ditangguhkan: {{count}}",
+          "title": "Organisasi",
+          "withoutConsent": "Tanpa persetujuan atas deklarasi terbaru: {{count}}"
+        },
+        "persons": {
+          "active": "Aktif pada bulan ini: {{count}}",
+          "activeDays": "Hari aktif: {{bands}}",
+          "new": "Baru pada bulan ini: {{count}}",
+          "ownKey": "Dengan kunci API sendiri: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Orang"
+        },
+        "title": "Di area ini",
+        "total": "Total {{count}}",
+        "workshops": {
+          "active": "Dimainkan pada bulan ini: {{count}}",
+          "title": "Lokakarya"
+        }
+      },
+      "errors": {
+        "loadFailed": "Angka tidak dapat dimuat."
+      },
+      "open": "Tampilkan penggunaan",
+      "people": {
+        "activeDays": "Hari aktif: {{count}}",
+        "empty": "Tidak ada siapa pun di sini.",
+        "lastActive": "Terakhir aktif: {{date}}",
+        "more": "Tampilkan lebih banyak",
+        "neverActive": "Belum aktif",
+        "ownKey": "Kunci API sendiri",
+        "shown": "{{shown}} dari {{total}}",
+        "title": "Orang menurut nama"
+      },
+      "roles": {
+        "registering": "Sedang mendaftar"
+      },
+      "title": "Penggunaan"
+    },
+    "viewGame": "Lihat gim",
     "workshop": {
       "inactive": {
         "description": "Workshop ini sedang tidak aktif. Tunggu sampai pemimpin workshop Anda mengaktifkannya kembali.",
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Panel Admin",
     "allGames": "Permainan",
-    "costs": "Biaya",
     "create": "Buat Gim Anda Sendiri",
     "createGame": "Buat Gim",
     "dashboard": "Dasbor",
@@ -2193,6 +2263,7 @@
     "play": "Mainkan Gim",
     "rooms": "Ruang",
     "serverSettings": "Pengaturan Server",
+    "usage": "Penggunaan",
     "workshopSettings": "Pengaturan Lokakarya"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Tidak ada detail untuk kabel ini."
     },
     "launch": {
-      "chooseMode": "Bagaimana kamu ingin bermain?",
-      "live": "Berbicara langsung",
       "noGame": "Halaman ini memerlukan permainan untuk dimainkan: buka halaman ini dari halaman sebuah permainan.",
-      "rounds": "Bergiliran, dengan mengetik atau berbicara",
       "starting": "Memulai permainan…"
     },
     "over": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Dikirim ke percakapan"
     },
     "problems": {
-      "chooseMode": "Gim ini dapat dimainkan secara langsung atau bergiliran: pilih salah satunya.",
       "denied": "Kamu tidak dapat memainkan permainan ini.",
       "failed": "Terjadi kesalahan, dan permainan tidak dapat dilanjutkan.",
       "genre": "Kunci AI yang tersedia tidak dapat menjalankan jenis permainan ini.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Apa yang kamu lakukan?",
+      "pictures": "Gambar",
       "pipeline": "alur",
       "resizeInsights": "Ubah ukuran alur dan detail",
       "resizePanels": "Ubah ukuran panel",
       "send": "Kirim",
-      "start": "Mulai permainan",
       "theme": "Tema",
       "title": "Permainan · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Gaya suara"
     },
     "status": {
-      "choose": "Pilih cara bermain untuk memulai.",
       "connecting": "Menghubungkan…",
       "ended": "Permainan telah berakhir.",
       "over": "Game telah berakhir.",
@@ -2558,12 +2624,6 @@
       "high": "Tinggi",
       "low": "Hemat",
       "medium": "Seimbang"
-    },
-    "toggles": {
-      "audioIn": "Input suara",
-      "audioLive": "Suara langsung",
-      "audioOut": "Suara narator",
-      "images": "Gambar"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "gaya",

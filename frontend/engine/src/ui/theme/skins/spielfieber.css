@@ -29,8 +29,7 @@ main[data-preset="spielfieber"] {
 /* The theme's colours where the page reads them from the preset, so what is
    drawn from these (the send button, the focus ring, the scrollbar) is wine. */
 main[data-preset="spielfieber"] .scene-area,
-main[data-preset="spielfieber"] .launch-panel,
-main[data-preset="spielfieber"] .options-dialog {
+main[data-preset="spielfieber"] .launch-panel {
   --game-player-color: var(--skin-wine);
   --game-player-border-color: var(--skin-wine);
   --game-corner-color: var(--skin-wine);
@@ -97,8 +96,7 @@ main[data-preset="spielfieber"] .field-value {
 }
 
 /* The welcome dialog: a light panel in a thick wine frame. */
-main[data-preset="spielfieber"] .launch-panel,
-main[data-preset="spielfieber"] .options-dialog {
+main[data-preset="spielfieber"] .launch-panel {
   max-width: 30rem;
   margin: auto;
   padding: 1rem;
@@ -109,30 +107,16 @@ main[data-preset="spielfieber"] .options-dialog {
   flex: 0 1 auto;
 }
 
-main[data-preset="spielfieber"] .options-title {
-  font: 700 1rem var(--skin-display);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--skin-wine);
-}
-
-main[data-preset="spielfieber"] .launch-action,
-main[data-preset="spielfieber"] .options-start {
+main[data-preset="spielfieber"] .launch-action {
   font: 600 0.9rem var(--skin-text);
   border: 2px solid var(--skin-wine);
   border-radius: 10px;
   padding: 0.4rem 1.1rem;
 }
 
-main[data-preset="spielfieber"] .launch-action.primary,
-main[data-preset="spielfieber"] .options-start {
+main[data-preset="spielfieber"] .launch-action.primary {
   background: var(--skin-wine);
   color: #ffffff;
-}
-
-main[data-preset="spielfieber"] .offer-card {
-  background: var(--skin-paper);
-  border-radius: 10px;
 }
 
 /* ── The scene ──────────────────────────────────────────────────────── */

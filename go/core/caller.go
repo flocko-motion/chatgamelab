@@ -23,6 +23,8 @@ import (
 // Resolve is the OnRequest hook: it resolves the request's caller once and
 // puts it into the context every handler gets. It refuses what is refused on
 // every route (see identity.New); everything else the core decides later.
+// It marks the day of the caller's account as active (activity.go): the one
+// entry of every route.
 //
 //	app.OnRequest(core.Resolve)
 func Resolve(ctx context.Context, adm *schemafapi.Admission) (context.Context, error) {
@@ -30,7 +32,9 @@ func Resolve(ctx context.Context, adm *schemafapi.Admission) (context.Context, e
 	if err != nil {
 		return nil, err
 	}
-	return withCaller(ctx, c), nil
+	ctx = withCaller(ctx, c)
+	markActive(ctx)
+	return ctx, nil
 }
 
 // ctxKeyCaller is the context key for the caller; unexported, so only the core

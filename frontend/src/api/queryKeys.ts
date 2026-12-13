@@ -23,6 +23,8 @@ export const queryKeys = {
 
   // Usage: what play and editing cost
   usage: (query: Record<string, unknown>) => ["usage", query] as const,
+  usageCounts: (query: Record<string, unknown>) => ["usage", "counts", query] as const,
+  usagePeople: (query: Record<string, unknown>) => ["usage", "people", query] as const,
 
   // Platforms
   platforms: ["platforms"] as const,
@@ -53,6 +55,8 @@ export const queryKeys = {
     ["userSessions", params] as const,
   /** What a share link offers now: its game and plays left. */
   shareInfo: (token: string) => ["shareInfo", token] as const,
+  playOffers: (target: { readonly game: string } | { readonly share: string }) =>
+    ["playOffers", "game" in target ? { game: target.game } : { share: target.share }] as const,
 
   // Users
   users: ["users"] as const,

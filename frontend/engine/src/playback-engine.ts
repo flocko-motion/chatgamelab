@@ -5,7 +5,6 @@
 import {
   detailOf,
   refusalOf,
-  type Choice,
   type JournalEntry,
   type SessionRef,
   type Settled,
@@ -142,19 +141,6 @@ export class PlaybackEngine {
     void this.#openVoice();
   }
 
-  /**
-   * Sends the player's choice: an offer by its ID, and a tier and toggles if it is
-   * customizable. A refused choice leaves the dialog up and says why.
-   */
-  async choose(session: SessionRef, offer: string, choice?: Choice): Promise<boolean> {
-    const accepted = await this.#post(
-      () => session.client.postApiEngineSessionsIdChoose(session.id, choice ? { offer, choice } : { offer }),
-      "errors.startFailed",
-    );
-    if (accepted) await this.loadOptions(session);
-    return accepted;
-  }
-
   /** Switches a feature during play; off is always allowed, on within the offer. */
   async setToggle(session: SessionRef, toggle: ToggleName, on: boolean): Promise<boolean> {
     return this.#post(() => session.client.postApiEngineSessionsIdToggles(session.id, { toggle, on }), "errors.switchFailed");
@@ -173,7 +159,7 @@ export class PlaybackEngine {
     }
   }
 
-  /** Fetches what the player may choose from, and what the session settled on. */
+  /** Fetches what the session may run on, and what it settled on. */
   async loadOptions(session: SessionRef): Promise<void> {
     let options;
     try {
@@ -182,7 +168,6 @@ export class PlaybackEngine {
       return;
     }
     this.state.options = options;
-    this.state.choosing = options.choosing;
     this.state.settled = options.settled ?? null;
     this.#notify();
   }
@@ -449,7 +434,6 @@ export class PlaybackEngine {
     this.state.props = snapshot.props;
     this.state.usage = snapshot.usage;
     this.state.started = snapshot.started;
-    this.state.choosing = snapshot.choosing;
     this.state.settled = snapshot.settled ?? null;
     if (snapshot.over) this.state.over = overReason(snapshot.over.reason);
     // The invitation predates a reloaded page, so it asks where the conversation stands.
@@ -676,7 +660,6 @@ export class PlaybackEngine {
   #applySettled(value: string): void {
     try {
       this.state.settled = JSON.parse(value) as Settled;
-      this.state.choosing = false;
     } catch {
       // A malformed report costs a display update, not the game.
     }

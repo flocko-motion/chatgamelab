@@ -589,7 +589,6 @@
       },
       "note": "Arvio {{date}} voimassa olleiden hintojen mukaan. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
       "noteUndated": "Arvio. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
-      "open": "Näytä kustannukset",
       "period": "Kuukausi",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Istuntoja: {{count}}",
-      "title": "Kustannukset",
       "turns": "Siirtoja: {{count}}"
     },
     "create": "Luo",
@@ -783,8 +781,8 @@
           "copy": "Kopioi koodinpätkä",
           "incomplete": "Valitse, mikä maksaa, jotta saat upotuskoodin.",
           "mode": "Miten peliä pelataan",
-          "modeChoose": "Pelaaja valitsee",
-          "modeHint": "Tätä peliä voi pelata reaaliaikaisesti tai vuorotellen. Valitse toinen etukäteen ohittaaksesi tämän kysymyksen; jos avain tukee vain toista vaihtoehtoa, sitä käytetään.",
+          "modeDefault": "Oletus",
+          "modeHint": "Tätä peliä voi pelata reaaliaikaisesti tai vuorotellen. Ilman esivalintaa peliä pelataan reaaliaikaisesti; jos avain tukee vain toista tapaa, pelataan sillä.",
           "noKeys": "Sinulla ei ole toimivaa tekoälyavainta maksamista varten. Lisää sellainen tai pyydä organisaatioltasi avainta.",
           "noOrganisation": "Upottaminen on tarkoitettu organisaation peleille: sen työpajoissa kirjoitetuille tai sen johdon ja henkilöstön tekemiin peleihin. Tämä peli ei kuulu millekään organisaatiolle.",
           "noPages": "Rekisteröi ensin organisaatiosi verkkosivusto: sivu, jolla pelisi toimivat. Ylläpitäjä hyväksyy sen, minkä jälkeen peli voi käynnistyä siellä.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Organisaation sivu odottaa ylläpitäjän hyväksyntää. Siihen asti peli ei käynnisty siellä."
         },
         "fillIn": "Täytä osiot, kunnes kaikki ovat vihreitä.",
+        "fromSession": "Muutokset koskevat vain uusia istuntoja; tämä peli jatkuu muuttumattomana.",
         "genre": {
           "pitch": {
             "adventure": "Pelaaja tutkii maailmaa. Peli kertoo, mitä tapahtuu, luo kuvia ja pitää pisteitä.",
@@ -1644,6 +1643,26 @@
       "playGame": "Pelaa tätä peliä",
       "playNow": "Pelaa nyt",
       "selectGameTitle": "Valitse peli",
+      "start": {
+        "details": "Muokkaa asetuksia",
+        "hideDetails": "Piilota asetukset",
+        "images": "Kuvat",
+        "key": "Maksaja",
+        "liveKeepsSound": "Reaaliaikaisessa keskustelussa ääni on aina päällä.",
+        "play": "Pelaa",
+        "sound": "Ääni",
+        "source": {
+          "institution_free_use": "Organisaatiosi vapaa käyttö",
+          "personal": "Oma avaimesi",
+          "private_share": "Jaettu kanssasi",
+          "sponsor": "Sponsori",
+          "system_free_use": "Vapaa käyttö",
+          "workshop": "Työpaja"
+        },
+        "thisGameOnly": "Nämä asetukset koskevat vain tätä peliä; seuraava alkaa taas oletusasetuksilla.",
+        "tier": "Laatu",
+        "title": "Valmiina pelaamaan?"
+      },
       "title": "Valitse peli",
       "unfavorite": "Poista suosikeista",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Rooli (Ö-A)"
     },
     "unnamed": "Nimetön",
+    "usage": {
+      "activityNotYet": "Aktiivisuutta ei vielä lasketa.",
+      "activitySince": "Aktiivisuutta lasketaan {{date}} alkaen.",
+      "counts": {
+        "bands": {
+          "open": "yli {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} päivää: {{count}}",
+          "single": "{{days}} päivä: {{count}}"
+        },
+        "games": {
+          "new": "Uusia kuukauden aikana: {{count}}",
+          "title": "Pelit"
+        },
+        "organisations": {
+          "suspended": "Jäädytetty: {{count}}",
+          "title": "Organisaatiot",
+          "withoutConsent": "Ilman suostumusta nykyiseen ilmoitukseen: {{count}}"
+        },
+        "persons": {
+          "active": "Aktiivisia kuukauden aikana: {{count}}",
+          "activeDays": "Aktiiviset päivät: {{bands}}",
+          "new": "Uusia kuukauden aikana: {{count}}",
+          "ownKey": "Oma API-avain: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Henkilöt"
+        },
+        "title": "Tällä alueella",
+        "total": "Yhteensä {{count}}",
+        "workshops": {
+          "active": "Pelattu kuukauden aikana: {{count}}",
+          "title": "Työpajat"
+        }
+      },
+      "errors": {
+        "loadFailed": "Lukuja ei voitu ladata."
+      },
+      "open": "Näytä käyttö",
+      "people": {
+        "activeDays": "Aktiiviset päivät: {{count}}",
+        "empty": "Täällä ei ole ketään.",
+        "lastActive": "Viimeksi aktiivinen: {{date}}",
+        "more": "Näytä lisää",
+        "neverActive": "Ei vielä aktiivinen",
+        "ownKey": "Oma API-avain",
+        "shown": "{{shown}} / {{total}}",
+        "title": "Henkilöt nimeltä"
+      },
+      "roles": {
+        "registering": "Rekisteröitymässä"
+      },
+      "title": "Käyttö"
+    },
     "viewGame": "Näytä peli",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Ylläpitopaneeli",
     "allGames": "Pelit",
-    "costs": "Kustannukset",
     "create": "Luo oma peli",
     "createGame": "Luo peli",
     "dashboard": "Kojelauta",
@@ -2193,6 +2263,7 @@
     "play": "Pelaa peli",
     "rooms": "Huoneet",
     "serverSettings": "Palvelinasetukset",
+    "usage": "Käyttö",
     "workshopSettings": "Työpaja-asetukset"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Tästä yhteydestä ei ole tietoja."
     },
     "launch": {
-      "chooseMode": "Miten haluat pelata?",
-      "live": "Keskustele reaaliaikaisesti",
       "noGame": "Tämä sivu tarvitsee pelin: avaa se pelin sivulta.",
-      "rounds": "Vuorotellen, kirjoittaen tai puhuen",
       "starting": "Peliä käynnistetään…"
     },
     "over": {
@@ -2386,10 +2454,10 @@
       "unknown": "Peli on päättynyt. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat."
     },
     "picture": {
-      "again": "Luo taas kuvia",
+      "again": "Tee kuvia taas",
       "enlarge": "Suurenna kuva",
       "scene": "Kohtauksen kuva",
-      "stop": "Älä luo enää uusia kuvia",
+      "stop": "Lopeta uusien kuvien tekeminen",
       "unavailable": "Tällä avaimella ei ole kuvia"
     },
     "pipeline": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Lähetetty keskusteluun"
     },
     "problems": {
-      "chooseMode": "Tätä peliä voi pelata reaaliaikaisesti tai vuorotellen: valitse toinen.",
       "denied": "Et voi pelata tätä peliä.",
       "failed": "Jokin meni pieleen, eikä peli voi jatkua.",
       "genre": "Käytettävissä oleva tekoälyavain ei voi suorittaa tämän tyyppistä peliä.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Mitä teet?",
+      "pictures": "Kuvat",
       "pipeline": "kulku",
       "resizeInsights": "Muuta kulun ja tietojen kokoa",
       "resizePanels": "Muuta paneelien kokoa",
       "send": "Lähetä",
-      "start": "Aloita peli",
       "theme": "Teema",
       "title": "Peli · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Äänityyli"
     },
     "status": {
-      "choose": "Valitse pelitapa aloittaaksesi.",
       "connecting": "Yhdistetään…",
       "ended": "Peli on päättynyt.",
       "over": "Peli on päättynyt.",
@@ -2558,12 +2624,6 @@
       "high": "Korkea",
       "low": "Säästeliäs",
       "medium": "Tasapainoinen"
-    },
-    "toggles": {
-      "audioIn": "Puheentunnistus",
-      "audioLive": "Live-ääni",
-      "audioOut": "Kertojan ääni",
-      "images": "Kuvat"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "tyyli",

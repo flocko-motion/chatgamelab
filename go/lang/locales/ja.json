@@ -589,7 +589,6 @@
       },
       "note": "{{date}}時点の価格にもとづく推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
       "noteUndated": "推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
-      "open": "コストを表示",
       "period": "月",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "セッション：{{count}}",
-      "title": "コスト",
       "turns": "ターン：{{count}}"
     },
     "create": "作成",
@@ -783,8 +781,8 @@
           "copy": "スニペットをコピー",
           "incomplete": "スニペットを取得するには、支払い方法を選択してください。",
           "mode": "ゲームの進め方",
-          "modeChoose": "プレイヤーが選択",
-          "modeHint": "このゲームはライブ形式または交代形式でプレイできます。質問を省略するには、どちらかをあらかじめ選択してください。キーが対応している形式が1つだけの場合は、その形式でプレイされます。",
+          "modeDefault": "デフォルト",
+          "modeHint": "このゲームはライブ形式または交代形式でプレイできます。事前に選択しない場合はライブでプレイされます。キーが一方の形式にしか対応していない場合は、その形式でプレイされます。",
           "noKeys": "支払いに使用できる有効なAIキーがありません。キーを追加するか、組織に問い合わせてください。",
           "noOrganisation": "埋め込みの対象は組織のゲームです。組織のワークショップで作られたゲームや、組織の責任者・スタッフが作ったゲームが対象です。このゲームはどの組織にも属していません。",
           "noPages": "まず組織のウェブサイト、つまりゲームを実行するページを登録してください。管理者が承認すると、そこでゲームを開始できるようになります。",
@@ -807,6 +805,7 @@
           "waitingForApproval": "組織のページは管理者の承認待ちです。承認されるまで、そこでゲームを開始することはできません。"
         },
         "fillIn": "すべてが緑色になるまで各セクションを入力してください。",
+        "fromSession": "変更は新しいセッションにのみ反映されます。このゲームはそのまま続きます。",
         "genre": {
           "pitch": {
             "adventure": "プレイヤーは世界を探索します。ゲームが起きることを語り、画像を描き、進行を記録します。",
@@ -1644,6 +1643,26 @@
       "playGame": "このゲームをプレイ",
       "playNow": "今すぐプレイ",
       "selectGameTitle": "ゲームを選択",
+      "start": {
+        "details": "設定を調整",
+        "hideDetails": "設定を隠す",
+        "images": "画像",
+        "key": "支払い元",
+        "liveKeepsSound": "ライブで話すときは、サウンドは常にオンのままです。",
+        "play": "プレイ",
+        "sound": "サウンド",
+        "source": {
+          "institution_free_use": "所属組織の無料利用",
+          "personal": "自分のキー",
+          "private_share": "あなたと共有",
+          "sponsor": "スポンサー",
+          "system_free_use": "無料利用",
+          "workshop": "ワークショップ"
+        },
+        "thisGameOnly": "これらの設定はこのゲームにのみ適用されます。次のゲームはデフォルト設定で始まります。",
+        "tier": "品質",
+        "title": "プレイの準備はできましたか？"
+      },
       "title": "ゲームを選択",
       "unfavorite": "お気に入りから削除",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "役割（Z-A）"
     },
     "unnamed": "名前なし",
+    "usage": {
+      "activityNotYet": "アクティビティはまだ集計されていません。",
+      "activitySince": "アクティビティは{{date}}から集計しています。",
+      "counts": {
+        "bands": {
+          "open": "{{more}}日超：{{count}}",
+          "range": "{{least}}–{{most}}日：{{count}}",
+          "single": "{{days}}日：{{count}}"
+        },
+        "games": {
+          "new": "今月の新規：{{count}}",
+          "title": "ゲーム"
+        },
+        "organisations": {
+          "suspended": "停止中：{{count}}",
+          "title": "組織",
+          "withoutConsent": "現行の宣言に未同意：{{count}}"
+        },
+        "persons": {
+          "active": "今月アクティブ：{{count}}",
+          "activeDays": "アクティブ日数：{{bands}}",
+          "new": "今月の新規：{{count}}",
+          "ownKey": "自分のAPIキーあり：{{count}}",
+          "role": "{{role}}：{{count}}",
+          "title": "人数"
+        },
+        "title": "この範囲",
+        "total": "合計{{count}}",
+        "workshops": {
+          "active": "今月プレイあり：{{count}}",
+          "title": "ワークショップ"
+        }
+      },
+      "errors": {
+        "loadFailed": "数値を読み込めませんでした。"
+      },
+      "open": "利用状況を表示",
+      "people": {
+        "activeDays": "アクティブ日数：{{count}}",
+        "empty": "ここには誰もいません。",
+        "lastActive": "最終アクティブ：{{date}}",
+        "more": "さらに表示",
+        "neverActive": "まだアクティブではありません",
+        "ownKey": "自分のAPIキー",
+        "shown": "{{shown}} / {{total}}",
+        "title": "個人別一覧"
+      },
+      "roles": {
+        "registering": "登録中"
+      },
+      "title": "利用状況"
+    },
     "viewGame": "ゲームを表示",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "管理パネル",
     "allGames": "ゲーム",
-    "costs": "コスト",
     "create": "自分のゲームを作る",
     "createGame": "ゲームを作成",
     "dashboard": "ダッシュボード",
@@ -2193,6 +2263,7 @@
     "play": "ゲームをプレイ",
     "rooms": "ルーム",
     "serverSettings": "サーバー設定",
+    "usage": "利用状況",
     "workshopSettings": "ワークショップ設定"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "この接続線の詳細はありません。"
     },
     "launch": {
-      "chooseMode": "どのようにプレイしますか？",
-      "live": "ライブで話す",
       "noGame": "このページで遊ぶにはゲームが必要です。ゲームのページから開いてください。",
-      "rounds": "交代する（文字または音声）",
       "starting": "ゲームを開始しています…"
     },
     "over": {
@@ -2386,10 +2454,10 @@
       "unknown": "このゲームは終了しました。発言内容はすべて引き続き読むことができ、いつでも新しいゲームを開始できます。"
     },
     "picture": {
-      "again": "画像の生成を再開",
+      "again": "画像の作成を再開する",
       "enlarge": "画像を拡大",
       "scene": "シーンの画像",
-      "stop": "新しい画像の生成をやめる",
+      "stop": "新しい画像の作成をやめる",
       "unavailable": "このキーでは画像を使えません"
     },
     "pipeline": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "会話に送信しました"
     },
     "problems": {
-      "chooseMode": "このゲームはライブ形式または交代形式でプレイできます。どちらかを選択してください。",
       "denied": "このゲームをプレイすることはできません。",
       "failed": "問題が発生したため、ゲームを続けられません。",
       "genre": "利用可能なAIキーでは、この種類のゲームを実行できません。",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "どうする？",
+      "pictures": "画像",
       "pipeline": "処理の流れ",
       "resizeInsights": "処理の流れと詳細のサイズを変更",
       "resizePanels": "パネルのサイズを変更",
       "send": "送信",
-      "start": "ゲームを始める",
       "theme": "テーマ",
       "title": "ゲーム · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "声のスタイル"
     },
     "status": {
-      "choose": "遊び方を選ぶと開始できます。",
       "connecting": "接続中…",
       "ended": "ゲームが終了しました。",
       "over": "ゲームは終了しました。",
@@ -2558,12 +2624,6 @@
       "high": "高品質",
       "low": "節約",
       "medium": "バランス"
-    },
-    "toggles": {
-      "audioIn": "音声入力",
-      "audioLive": "ライブ音声",
-      "audioOut": "ナレーション",
-      "images": "画像"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "スタイル",

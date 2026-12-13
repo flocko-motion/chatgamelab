@@ -589,7 +589,6 @@
       },
       "note": "Odhad podľa cien k {{date}}. Skutočná faktúra poskytovateľa AI sa môže líšiť.",
       "noteUndated": "Odhad. Skutočná faktúra poskytovateľa AI sa môže líšiť.",
-      "open": "Zobraziť náklady",
       "period": "Mesiac",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Relácie: {{count}}",
-      "title": "Náklady",
       "turns": "Ťahy: {{count}}"
     },
     "create": "Vytvoriť",
@@ -783,8 +781,8 @@
           "copy": "Kopírovať úryvok",
           "incomplete": "Vyberte, čo sa má zaplatiť, aby ste získali úryvok kódu.",
           "mode": "Ako sa hrá hra",
-          "modeChoose": "Hráč si vyberie",
-          "modeHint": "Túto hru možno hrať naživo alebo na striedačku. Vyber jednu možnosť vopred a otázka sa preskočí; ak kľúč podporuje iba jednu možnosť, použije sa tá.",
+          "modeDefault": "Predvolené",
+          "modeHint": "Túto hru možno hrať naživo alebo na striedačku. Bez predvoľby sa hrá naživo; ak kľúč podporuje iba jednu možnosť, hrá sa tá.",
           "noKeys": "Nemáte funkčný kľúč AI, ktorým by ste mohli platiť. Pridajte ho alebo oň požiadajte svoju organizáciu.",
           "noOrganisation": "Vkladanie je určené pre hry organizácie: hry vytvorené na jej workshopoch alebo jej vedením a zamestnancami. Táto hra nepatrí žiadnej organizácii.",
           "noPages": "Najprv zaregistrujte web svojej organizácie: stránku, na ktorej budú bežať vaše hry. Administrátor ju schváli a potom sa tam hra môže spustiť.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Stránka organizácie čaká na schválenie administrátorom. Dovtedy sa tam hra nespustí."
         },
         "fillIn": "Vyplňte časti, kým nebudú všetky zelené.",
+        "fromSession": "Zmeny platia len pre nové relácie; táto hra pokračuje bez zmeny.",
         "genre": {
           "pitch": {
             "adventure": "Hráč objavuje svet. Hra rozpráva, čo sa deje, vytvára obrázky a vedie skóre.",
@@ -1644,6 +1643,26 @@
       "playGame": "Hrať túto hru",
       "playNow": "Hrať teraz",
       "selectGameTitle": "Vyberte hru",
+      "start": {
+        "details": "Upraviť nastavenia",
+        "hideDetails": "Skryť nastavenia",
+        "images": "Obrázky",
+        "key": "Platí",
+        "liveKeepsSound": "Pri rozhovore naživo zostáva zvuk vždy zapnutý.",
+        "play": "Hrať",
+        "sound": "Zvuk",
+        "source": {
+          "institution_free_use": "Voľné používanie od tvojej organizácie",
+          "personal": "Tvoj vlastný kľúč",
+          "private_share": "Zdieľané s tebou",
+          "sponsor": "Sponzor",
+          "system_free_use": "Voľné používanie",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Tieto nastavenia platia len pre túto hru; ďalšia sa začne opäť s predvolenými nastaveniami.",
+        "tier": "Kvalita",
+        "title": "Pripravený hrať?"
+      },
       "title": "Vyberte hru",
       "unfavorite": "Odstrániť z obľúbených",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Rola (Z-A)"
     },
     "unnamed": "Nepomenované",
+    "usage": {
+      "activityNotYet": "Aktivita sa zatiaľ nepočíta.",
+      "activitySince": "Aktivita sa počíta od {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "viac ako {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dní: {{count}}",
+          "single": "{{days}} deň: {{count}}"
+        },
+        "games": {
+          "new": "Nové v mesiaci: {{count}}",
+          "title": "Hry"
+        },
+        "organisations": {
+          "suspended": "Pozastavené: {{count}}",
+          "title": "Organizácie",
+          "withoutConsent": "Bez súhlasu s aktuálnym vyhlásením: {{count}}"
+        },
+        "persons": {
+          "active": "Aktívni v mesiaci: {{count}}",
+          "activeDays": "Aktívne dni: {{bands}}",
+          "new": "Noví v mesiaci: {{count}}",
+          "ownKey": "S vlastným API kľúčom: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Osoby"
+        },
+        "title": "V tejto oblasti",
+        "total": "Spolu: {{count}}",
+        "workshops": {
+          "active": "Hrané v mesiaci: {{count}}",
+          "title": "Workshopy"
+        }
+      },
+      "errors": {
+        "loadFailed": "Údaje sa nepodarilo načítať."
+      },
+      "open": "Zobraziť využitie",
+      "people": {
+        "activeDays": "Aktívne dni: {{count}}",
+        "empty": "Nikto tu nie je.",
+        "lastActive": "Naposledy aktívny: {{date}}",
+        "more": "Zobraziť viac",
+        "neverActive": "Zatiaľ neaktívny",
+        "ownKey": "Vlastný API kľúč",
+        "shown": "{{shown}} z {{total}}",
+        "title": "Osoby podľa mena"
+      },
+      "roles": {
+        "registering": "V registrácii"
+      },
+      "title": "Využitie"
+    },
     "viewGame": "Zobraziť hru",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Admin panel",
     "allGames": "Hry",
-    "costs": "Náklady",
     "create": "Vytvorte si vlastnú hru",
     "createGame": "Vytvoriť hru",
     "dashboard": "Dashboard",
@@ -2193,6 +2263,7 @@
     "play": "Zahrajte si hru",
     "rooms": "Miestnosti",
     "serverSettings": "Nastavenia servera",
+    "usage": "Využitie",
     "workshopSettings": "Nastavenia workshopu"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "K tomuto spojeniu nie sú žiadne podrobnosti."
     },
     "launch": {
-      "chooseMode": "Ako chceš hrať?",
-      "live": "Rozprávať sa naživo",
       "noGame": "Táto stránka potrebuje hru: otvor ju zo stránky hry.",
-      "rounds": "Striedať sa, písaním alebo rozprávaním",
       "starting": "Hra sa spúšťa…"
     },
     "over": {
@@ -2389,7 +2457,7 @@
       "again": "Znova vytvárať obrázky",
       "enlarge": "Zväčšiť obrázok",
       "scene": "Obrázok scény",
-      "stop": "Už nevytvárať nové obrázky",
+      "stop": "Prestať vytvárať nové obrázky",
       "unavailable": "S týmto kľúčom nie sú obrázky k dispozícii"
     },
     "pipeline": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Odoslané do rozhovoru"
     },
     "problems": {
-      "chooseMode": "Túto hru možno hrať naživo alebo na striedačku: vyber jednu možnosť.",
       "denied": "Túto hru nesmieš hrať.",
       "failed": "Niečo sa pokazilo a hra nemôže pokračovať.",
       "genre": "Dostupný kľúč AI nedokáže spustiť tento typ hry.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Čo urobíš?",
+      "pictures": "Obrázky",
       "pipeline": "priebeh",
       "resizeInsights": "Zmeniť veľkosť priebehu a podrobností",
       "resizePanels": "Zmeniť veľkosť panelov",
       "send": "Odoslať",
-      "start": "Spustiť hru",
       "theme": "Vzhľad",
       "title": "Hra · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Popis hlasu"
     },
     "status": {
-      "choose": "Na začiatok si vyber spôsob hrania.",
       "connecting": "Pripája sa…",
       "ended": "Hra sa skončila.",
       "over": "Hra sa skončila.",
@@ -2558,12 +2624,6 @@
       "high": "Vysoká",
       "low": "Úsporná",
       "medium": "Vyvážená"
-    },
-    "toggles": {
-      "audioIn": "Hlasový vstup",
-      "audioLive": "Živý hlas",
-      "audioOut": "Hlas rozprávača",
-      "images": "Obrázky"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "štýl",

@@ -4,6 +4,7 @@ import { TextButton, DeleteIconButton } from "@components/buttons";
 import { HelperText } from "@components/typography";
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
+import { lockedUnless } from "../lib/locked";
 
 interface StatusField {
   name: string;
@@ -110,7 +111,7 @@ export function StatusFieldsEditor({
                   value={field.name}
                   onChange={(e) => handleFieldNameChange(index, e.target.value)}
                   style={{ flex: 1 }}
-                  readOnly={readOnly}
+                  {...lockedUnless(!readOnly)}
                 />
                 <TextInput
                   placeholder={t("games.statusFieldsEditor.valuePlaceholder")}
@@ -119,7 +120,7 @@ export function StatusFieldsEditor({
                     handleFieldValueChange(index, e.target.value)
                   }
                   style={{ flex: 1 }}
-                  readOnly={readOnly}
+                  {...lockedUnless(!readOnly)}
                 />
                 {!readOnly && (
                   <DeleteIconButton

@@ -1,7 +1,15 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useBranding } from "@/providers/branding";
 import { ActionIcon, Alert, Badge, Group, Modal, Skeleton, Stack, Text, ThemeIcon } from "@mantine/core";
-import { IconAlertCircle, IconAlertTriangle, IconArrowLeft, IconCopy, IconHeartFilled, IconSparkles } from "@tabler/icons-react";
+import {
+  IconAlertCircle,
+  IconAlertTriangle,
+  IconArrowLeft,
+  IconCopy,
+  IconHeartFilled,
+  IconInfoCircle,
+  IconSparkles,
+} from "@tabler/icons-react";
 import { useModals } from "@mantine/modals";
 import { useTranslation } from "react-i18next";
 import type { CreateGameReq, GameView } from "@/api/types";
@@ -51,6 +59,11 @@ export interface GameEditorProps {
   isOwner?: boolean;
   /** Someone else's game of the caller's workshop (a fact, for the delete page). */
   isOthersWorkshopGame?: boolean;
+  /**
+   * Opened over a running session of the game: where the editor can save,
+   * it says that changes only reach new sessions.
+   */
+  fromSession?: boolean;
 }
 
 /**
@@ -280,6 +293,11 @@ function Body({ editor, nav, preview, adminAction, ...props }: BodyProps & { pho
 
   return (
     <Stack gap="md">
+      {props.fromSession && !editor.readOnly && (
+        <Alert color="blue" icon={<IconInfoCircle size={16} />}>
+          {t("games.editor.fromSession")}
+        </Alert>
+      )}
       {adminAction && (
         <Alert color="red" icon={<IconAlertTriangle size={16} />} title={t("games.editModal.adminActionTitle")}>
           {t("games.editModal.adminActionWarning")}

@@ -380,7 +380,7 @@
     },
     "aiQualityTier": {
       "high": "ልዑል",
-      "label": "AI ደረጃ ጥራይ",
+      "label": "ደረጃ ጽሬት AI",
       "low": "ቁጠባዊ",
       "medium": "ሚዛናዊ",
       "newSessionsOnly": "እዚ ደረጃ ናይ ሓድሽ ክፍለ-ግብር ብቻ ይፍፀም። ዝተጀመሩ ክፍለ-ግብርታት ከምቲ ጀማሪ ደረጃ ይቀጽሉ።",
@@ -589,7 +589,6 @@
       },
       "note": "ብመሰረት ዋጋታት ናይ {{date}} ዝተገመተ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
       "noteUndated": "ግምት እዩ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
-      "open": "ወጻኢታት ኣርኢ",
       "period": "ወርሒ",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "ክፍለ-ግዜታት፦ {{count}}",
-      "title": "ወጻኢታት",
       "turns": "ተራታት፦ {{count}}"
     },
     "create": "ፍጠር",
@@ -783,8 +781,8 @@
           "copy": "እቲ snippet ቅዳሕ",
           "incomplete": "ነቲ snippet ንምርካብ እንታይ ክኸፍል ከም ዘለዎ ምረጽ።",
           "mode": "እቲ ጸወታ ከመይ ከም ዝጻወት",
-          "modeChoose": "ተጻዋታይ ይመርጽ",
-          "modeHint": "እዚ ጸወታ ብቐጥታ ወይ ብተራ ክጻወት ይኽእል። ነቲ ሕቶ ንምስጋር ሓደ ኣማራጺ ኣቐዲምካ ምረጽ፤ እቲ መፍትሕ ሓደ ጥራይ ክገብር እንተኽኢሉ፣ እቲ ሓደ እዩ ዝጻወት።",
+          "modeDefault": "ነባሪ",
+          "modeHint": "እዚ ጸወታ ብቐጥታ ወይ ብተራ ክጽወት ይኽእል። ኣቐዲምካ እንተዘይመሪጽካ ብቐጥታ ይጽወት፤ እቲ ቁልፊ ሓደ ኣገባብ ጥራይ እንተደጊፉ፡ እቲ ይጽወት።",
           "noKeys": "ንምኽፋል ዝሰርሕ ናይ AI መፍትሕ የብልካን። ሓደ ወስኽ፣ ወይ ንውድብካ ሕተት።",
           "noOrganisation": "ምእታው ንጸወታታት ማሕበር እዩ፤ እዚኣቶም ኣብ ወርክሾፓታቱ ዝተጻሕፉ ወይ ብመሪሕነታን ሰራሕተኛታታን ዝተጻሕፉ እዮም። እዚ ጸወታ ናይ ዝኾነ ማሕበር ኣይኮነን።",
           "noPages": "መጀመርታ ዌብሳይት ማሕበርኩም መዝግቡ፤ ጸወታታትኩም ዝሰርሑላ ገጽ እያ። ኣድሚን ምስ ኣጽደቓ፣ እቲ ጸወታ ኣብኣ ክጅምር ይኽእል።",
@@ -807,6 +805,7 @@
           "waitingForApproval": "ገጽ ማሕበር ንምጽዳቕ ኣድሚን ትጽበ ኣላ። ክሳብ ሽዑ እቲ ጸወታ ኣብኣ ኣይጅምርን።"
         },
         "fillIn": "ኩሎም ክፍልታት ክሳብ ኩሎም ቀጠልያ ዝኾኑ ምልኣዮም።",
+        "fromSession": "ለውጥታት ንሓደሽቲ ክፍለ-ግዜታት ጥራይ እዮም ዝምልከቱ፤ እዚ ጸወታ ከይተቐየረ ይቕጽል።",
         "genre": {
           "pitch": {
             "adventure": "ተጻዋታይ ንዓለም ይድህስስ። እቲ ጸወታ እንታይ ከም ዝፍጠር ይነግር፣ ስእልታት ይስእል፣ ነጥቢ ድማ ይቖጽር።",
@@ -1098,7 +1097,7 @@
         "sourceOrg": "ተቋም",
         "sourcePersonal": "ውልቃዊ",
         "sponsorGame": "ጨዋታ ሰናይ",
-        "sponsored": "ዝተሰናየ",
+        "sponsored": "ብስፖንሰር ዝተደገፈ",
         "sponsoredTooltip": "እዚ ጨዋታ ዝተሰናየ እዩ - ብናጻ ትጫወት! ፈጣሪ ጨዋታ ወይ ደጋፊ ወጪ AI ይከፍል።",
         "title": "ጨዋታ ሰናይ"
       },
@@ -1644,6 +1643,26 @@
       "playGame": "ዚ ጨዋታ ጫውታ",
       "playNow": "ሕጂ ጫውታ",
       "selectGameTitle": "ጨዋታ ምረፅ",
+      "start": {
+        "details": "ቅጥዕታት ኣመዓራሪ",
+        "hideDetails": "ቅጥዕታት ሕባእ",
+        "images": "ስእልታት",
+        "key": "ዝኸፍል",
+        "liveKeepsSound": "ብቐጥታ ክትዛረብ ከለኻ ድምጺ ኩሉ ግዜ ተኸፊቱ ይጸንሕ።",
+        "play": "ተጻወት",
+        "sound": "ድምጺ",
+        "source": {
+          "institution_free_use": "ናጻ ኣጠቃቕማ ካብ ትካልካ",
+          "personal": "ናይ ገዛእ ርእስኻ ቁልፊ",
+          "private_share": "ምሳኻ ዝተኻፈለ",
+          "sponsor": "ስፖንሰር",
+          "system_free_use": "ናጻ ኣጠቃቕማ",
+          "workshop": "ወርክሾፕ"
+        },
+        "thisGameOnly": "እዚ ቅጥዕታት ንዚ ጸወታ ጥራይ እዩ ዝሰርሕ፤ እቲ ዝቕጽል ጸወታ ብነባሪ ቅጥዕታት እንደገና ይጅምር።",
+        "tier": "ጽሬት",
+        "title": "ንጸወታ ድሉው ዲኻ?"
+      },
       "title": "ጨዋታ ምረፅ",
       "unfavorite": "ካብ ወደፍቲ ኣውጽእ",
       "unplayable": {
@@ -1969,7 +1988,59 @@
       "role-desc": "ሚና (Z-A)"
     },
     "unnamed": "ዘይተሰማምዐ",
-    "viewGame": "ጨዋታ ተመልከት",
+    "usage": {
+      "activityNotYet": "ንጥፈት ገና ኣይቑጸርን።",
+      "activitySince": "ንጥፈት ካብ {{date}} ጀሚሩ ይቑጸር።",
+      "counts": {
+        "bands": {
+          "open": "ካብ {{more}} ንላዕሊ፦ {{count}}",
+          "range": "{{least}}–{{most}} መዓልታት፦ {{count}}",
+          "single": "{{days}} መዓልቲ፦ {{count}}"
+        },
+        "games": {
+          "new": "ኣብ ወርሒ ሓደስቲ፦ {{count}}",
+          "title": "ጨዋታታት"
+        },
+        "organisations": {
+          "suspended": "ዝተኣገዱ፦ {{count}}",
+          "title": "ትካላት",
+          "withoutConsent": "ነቲ ሕጂ ዘሎ መግለጺ ስምምዕ ዘይተቐበሉ፦ {{count}}"
+        },
+        "persons": {
+          "active": "ኣብ ወርሒ ንጡፋት፦ {{count}}",
+          "activeDays": "ንጡፍ መዓልታት፦ {{bands}}",
+          "new": "ኣብ ወርሒ ሓደስቲ፦ {{count}}",
+          "ownKey": "ናይ ገዛእ ርእሶም API ቁልፊ ዘለዎም፦ {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "ሰባት"
+        },
+        "title": "ኣብዚ ክፍሊ",
+        "total": "ብድምር {{count}}",
+        "workshops": {
+          "active": "ኣብ ወርሒ ዝተጻወቱሎም፦ {{count}}",
+          "title": "ወርክሾፕታት"
+        }
+      },
+      "errors": {
+        "loadFailed": "እቲ ቁጽርታት ክጽዓን ኣይከኣለን።"
+      },
+      "open": "ኣጠቓቕማ ኣርኢ",
+      "people": {
+        "activeDays": "ንጡፍ መዓልታት፦ {{count}}",
+        "empty": "ኣብዚ ዋላ ሓደ የለን።",
+        "lastActive": "ናይ መወዳእታ ንጥፈት፦ {{date}}",
+        "more": "ተወሳኺ ኣርኢ",
+        "neverActive": "ገና ኣይነጠፈን",
+        "ownKey": "ናይ ገዛእ ርእሱ API ቁልፊ",
+        "shown": "{{shown}} ካብ {{total}}",
+        "title": "ሰባት ብስም"
+      },
+      "roles": {
+        "registering": "ኣብ ምዝገባ"
+      },
+      "title": "ኣጠቓቕማ"
+    },
+    "viewGame": "ጸወታ ርአ",
     "workshop": {
       "inactive": {
         "description": "እዚ ዎርክሾፕ ሕጂ ኣይንቀሳቐስን ኣሎ። መራሒ ዎርክሾፕካ እንደገና ክሳብ ዘብርሆ ተጸበ።",
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "ፓነል ኣስመራን",
     "allGames": "ጸወታታት",
-    "costs": "ወጻኢታት",
     "create": "ብራኽትካ ጨዋታ ፍጠር",
     "createGame": "ጨዋታ ፍጠር",
     "dashboard": "ዳሽቦርድ",
@@ -2193,6 +2263,7 @@
     "play": "ጨዋታ ጫውታ",
     "rooms": "ክፍሊታት",
     "serverSettings": "ቅንብሮም ሰርቨር",
+    "usage": "ኣጠቓቕማ",
     "workshopSettings": "ቅንብሮም ወርክሾፕ"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "ነዚ ሽቦ ዝኸውን ዝርዝር የለን።"
     },
     "launch": {
-      "chooseMode": "ከመይ ኢልካ ክትጻወት ትደሊ?",
-      "live": "ብቐጥታ ተዛረብ",
       "noGame": "እዛ ገጽ ንምጽዋት ጸወታ ትደሊ፦ ካብ ገጽ ሓደ ጸወታ ክፈታ።",
-      "rounds": "ብተራ፣ ብጽሑፍ ወይ ብድምጺ",
       "starting": "ጸወታ ይጅምር ኣሎ…"
     },
     "over": {
@@ -2386,11 +2454,11 @@
       "unknown": "እዚ ጸወታ ተወዲኡ። ኩሉ ዝተባህለ ክትንብብን መዓስ እውን ሓድሽ ጸወታ ክትጅምርን ትኽእል።"
     },
     "picture": {
-      "again": "ከም ብሓድሽ ስእልታት ፍጠር",
+      "again": "ደጊምካ ስእልታት ስራሕ",
       "enlarge": "ስእሊ ኣግፍሕ",
       "scene": "ስእሊ ትርኢት",
-      "stop": "ሓደስቲ ስእልታት ምፍጣር ኣቋርጽ",
-      "unavailable": "ብዚ መፍትሕ ስእልታት የለን"
+      "stop": "ሓደሽቲ ስእልታት ምስራሕ ደው ኣብል",
+      "unavailable": "በዚ መፍትሕ ስእልታት የለዉን"
     },
     "pipeline": {
       "compact": "ክር ኣጽብብ",
@@ -2412,7 +2480,6 @@
       "injectionSent": "ናብ ዝርርብ ተላኢኹ"
     },
     "problems": {
-      "chooseMode": "እዚ ጸወታ ብቐጥታ ወይ ብተራ ክጻወት ይኽእል፦ ሓደ ምረጽ።",
       "denied": "ነዚ ጸወታ ክትጻወቶ ኣይተፈቕደልካን።",
       "failed": "ገለ ጌጋ ተፈጢሩ፣ ጸወታ ክቕጽል ኣይከኣለን።",
       "genre": "እቲ ዝርከብ ቁልፊ AI ነዚ ዓይነት ጸወታ ከካይዶ ኣይክእልን።",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "እንታይ ትገብር?",
+      "pictures": "ስእልታት",
       "pipeline": "መስርሕ",
       "resizeInsights": "ዓቐን መስርሕን ዝርዝራትን ቀይር",
       "resizePanels": "ዓቐን ክፍልታት ቀይር",
       "send": "ልኣኽ",
-      "start": "ጸወታ ጀምር",
       "theme": "ቅዲ",
       "title": "ጸወታ · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "መግለጺ ድምጺ"
     },
     "status": {
-      "choose": "ንምጅማር ከመይ ክትጻወት ከም እትደሊ ምረጽ።",
       "connecting": "ይራኸብ ኣሎ…",
       "ended": "ጸወታ ተወዲኡ።",
       "over": "እቲ ጸወታ ተወዲኡ።",
@@ -2558,12 +2624,6 @@
       "high": "ልዑል",
       "low": "ቁጠባዊ",
       "medium": "ሚዛናዊ"
-    },
-    "toggles": {
-      "audioIn": "ብድምጺ ምእታው",
-      "audioLive": "ቀጥታ ድምጺ",
-      "audioOut": "ድምጺ ተራኺ",
-      "images": "ስእልታት"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "ቅዲ",

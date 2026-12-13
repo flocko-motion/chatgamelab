@@ -12,9 +12,6 @@ import (
 	"engine/internal/adapters"
 )
 
-// ErrChoosing is what playing a session answers before the player has chosen.
-var ErrChoosing = errors.New("the session is waiting for the player's choice")
-
 // Settled is what a session runs on, sent on the `settled` stream whenever it
 // is decided or changes. Preference is the player's wish, for the platform to
 // store with the spec; Choice is what runs, which differs from the wish when the
@@ -26,84 +23,82 @@ type Settled struct {
 	Preference Preference `json:"preference"`
 }
 
-// Options is what the player may choose: the offers that can run the game,
-// what each allows, and what the session settled on once it has.
+// Options is what the session may run on: the offers that can run the game,
+// what each allows, and what the session settled on.
 type Options struct {
-	Choosing bool          `json:"choosing"`
-	Offers   []OfferOption `json:"offers"`
-	Settled  *Settled      `json:"settled,omitempty"`
+	Offers  []OfferOption `json:"offers"`
+	Settled *Settled      `json:"settled,omitempty"`
 }
 
 // OfferOption is one offer as a player sees it.
 type OfferOption struct {
-	// Offer is the offer's ID, which a choice names.
-	Offer        string       `json:"offer"`
-	Platform     Platform     `json:"platform"`
-	Name         string       `json:"name"`
-	Customizable bool         `json:"customizable"`
-	Default      Choice       `json:"default"`
-	Tiers        []TierOption `json:"tiers"`
+	// Offer is the offer's ID, which a preference names.
+	Offer    string       `json:"offer"`
+	Platform Platform     `json:"platform"`
+	Name     string       `json:"name"`
+	Default  Choice       `json:"default"`
+	Tiers    []TierOption `json:"tiers"`
+	// Halves is the halves of the game's genre the offer runs, live first.
+	Halves []HalfOption `json:"halves"`
+}
+
+// HalfOption is one half of a genre an offer runs, with the toggles it needs.
+type HalfOption struct {
+	Mode  Mode     `json:"mode"`
+	Needs []Toggle `json:"needs"`
 }
 
 // TierOption is one tier an offer allows, with the toggles allowed at it and,
-// as a detail, the models it runs on. The playback-engine names the tier in
-// the player's language.
+// as a detail, the models it runs on.
 type TierOption struct {
 	Tier    Tier                 `json:"tier"`
 	Toggles Toggles              `json:"toggles"`
 	Models  map[ModelType]string `json:"models"`
 }
 
-// Options lists what the player may choose from.
+// Options lists what the session may run on.
 func (s *Session) Options() Options {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	out := Options{Choosing: s.settled == nil, Offers: []OfferOption{}, Settled: s.settledView()}
+	out := Options{Offers: []OfferOption{}, Settled: s.settledView()}
 	offers := s.offers
 	for _, i := range runnableOffers(s.spec.Subgenre, offers, soundOffers(offers)) {
-		offer := offers[i]
-		entry, _ := catalogueEntry(offer.Platform)
-		option := OfferOption{
-			Offer:        offer.ID,
-			Platform:     offer.Platform,
-			Name:         entry.Name,
-			Customizable: offer.Caveats.Customizable,
-			Default:      normal(offer.Caveats.Default),
-		}
-		for _, tier := range offer.Caveats.tiers() {
-			allowed, _ := offer.Caveats.allowed(tier)
-			models := map[ModelType]string{}
-			if set, err := entry.Models(tier); err == nil {
-				for _, kind := range slices.Concat([]ModelType{ModelTooling, ModelStory}, modelTypes(allowed)) {
-					if model, ok := set[kind]; ok {
-						models[kind] = model.Name
-					}
-				}
-			}
-			option.Tiers = append(option.Tiers, TierOption{Tier: tier, Toggles: allowed, Models: models})
-		}
-		out.Offers = append(out.Offers, option)
+		out.Offers = append(out.Offers, DescribeOffer(s.spec.Genre, offers[i]))
 	}
 	return out
 }
 
-// Choose settles a session waiting for the player: an offer by its ID and, if
-// the offer is customizable, a choice within its caveats. A choice outside them
-// is refused. The game starts once the choice is accepted.
-func (s *Session) Choose(offer string, choice *Choice) error {
-	defer s.flush()
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.settled != nil {
-		return errors.New("the session has already settled")
+// DescribeOffer is an offer as a player sees it, for a game of the genre:
+// the halves it runs, its tiers with the toggles allowed at each and, as a
+// detail, the models behind them, and its default.
+func DescribeOffer(g Genre, offer Offer) OfferOption {
+	entry, _ := catalogueEntry(offer.Platform)
+	option := OfferOption{
+		Offer:    offer.ID,
+		Platform: offer.Platform,
+		Name:     entry.Name,
+		Default:  normal(offer.Caveats.Default),
+		Halves:   []HalfOption{},
 	}
-	settled, err := chosen(s.spec.Subgenre, s.offers, offer, choice)
-	if err != nil {
-		return err
+	for _, half := range g.Subgenres() {
+		if runnable(half, offer) {
+			option.Halves = append(option.Halves, HalfOption{Mode: half.Mode(), Needs: orNone(half.Needs())})
+		}
 	}
-	s.start(settled)
-	return nil
+	for _, tier := range offer.Caveats.tiers() {
+		allowed, _ := offer.Caveats.allowed(tier)
+		models := map[ModelType]string{}
+		if set, err := entry.Models(tier); err == nil {
+			for _, kind := range slices.Concat([]ModelType{ModelTooling, ModelStory}, modelTypes(allowed)) {
+				if model, ok := set[kind]; ok {
+					models[kind] = model.Name
+				}
+			}
+		}
+		option.Tiers = append(option.Tiers, TierOption{Tier: tier, Toggles: allowed, Models: models})
+	}
+	return option
 }
 
 // SetToggle switches a feature on or off during play. Off is always allowed,
@@ -113,9 +108,6 @@ func (s *Session) SetToggle(toggle Toggle, on bool) error {
 	defer s.flush()
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.settled == nil {
-		return ErrChoosing
-	}
 	if !slices.Contains(adapters.AllToggles(), toggle) {
 		return fmt.Errorf("unknown toggle %q", toggle)
 	}
@@ -212,9 +204,6 @@ func (s *Session) adapt(offers []Offer) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.offers = offers
-	if s.settled == nil {
-		return nil
-	}
 
 	settled, fail := fit(*s.spec.Preference, offers, soundOffers(offers), s.spec.Subgenre)
 	if fail != "" {
@@ -275,9 +264,9 @@ func errorEvent(report ErrorReport) SessionEvent {
 	return SessionEvent{Stream: "error", Value: string(blob)}
 }
 
-// start settles the session and runs the game. The preference is the player's
-// choice unless the spec already carried one, which stays the wish. Called with
-// mu held, once.
+// start settles the session and runs the game. The preference is what it
+// settled on unless the spec already carried one, which stays the wish.
+// Called with mu held, once.
 func (s *Session) start(settled settlement) {
 	s.settled = &settled
 	if s.spec.Preference == nil {
@@ -337,7 +326,7 @@ func (s *Session) announce() {
 	s.checkpoint()
 }
 
-// settledView is the settlement on the wire, or nil while choosing. Called with mu held.
+// settledView is the settlement on the wire, nil before the session settles. Called with mu held.
 func (s *Session) settledView() *Settled {
 	if s.settled == nil {
 		return nil
@@ -428,21 +417,17 @@ func (s *Session) emit(ev SessionEvent) {
 	s.hub.publish(ev)
 }
 
-// playing refuses play before the player has chosen, and once the game is over.
+// playing refuses play once the game is over.
 func (s *Session) playing() error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.over != nil {
 		return &Refusal{Problem: ProblemOver, Message: "the game is over: " + string(s.over.Reason)}
 	}
-	if s.settled == nil {
-		return ErrChoosing
-	}
 	return nil
 }
 
-// Preference is the player's current wish, for whoever stores the session;
-// nil while choosing.
+// Preference is the player's current wish, for whoever stores the session.
 func (s *Session) Preference() *Preference {
 	s.mu.Lock()
 	defer s.mu.Unlock()

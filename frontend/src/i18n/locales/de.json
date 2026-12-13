@@ -877,6 +877,7 @@
         "titleNew": "Neues Spiel",
         "titleEdit": "Spiel bearbeiten",
         "titleView": "Spiel",
+        "fromSession": "Änderungen gelten nur für neue Sitzungen; dieses Spiel läuft unverändert weiter.",
         "open": "Öffnen",
         "untitled": "Spiel ohne Titel",
         "othersGame": "Dieses Spiel gehört jemand anderem. Du kannst dir alles ansehen und eine eigene Kopie machen, um es zu ändern.",
@@ -1092,8 +1093,8 @@
           "snippetPlayer": "DEINE-BESUCHER-ID",
           "snippetRequest": "DEINE-AUFRUF-ID",
           "mode": "Wie das Spiel gespielt wird",
-          "modeChoose": "Spieler*in wählt",
-          "modeHint": "Dieses Spiel kann live oder abwechselnd gespielt werden. Wähle eins vor, um die Frage zu überspringen; kann der Schlüssel nur eins, wird das gespielt.",
+          "modeDefault": "Standard",
+          "modeHint": "Dieses Spiel kann live oder abwechselnd gespielt werden. Ohne Vorauswahl wird live gespielt; kann der Schlüssel nur eins, wird das gespielt.",
           "copy": "Snippet kopieren",
           "offNote": "Ausgeschaltet zeigt das Snippet nichts. Wieder eingeschaltet funktioniert dasselbe Snippet.",
           "styleLink": "Mit eigenem CSS gestalten →",
@@ -1576,6 +1577,26 @@
         "denied": "Du darfst dieses Spiel nicht spielen",
         "paused": "Der Workshop ist pausiert",
         "failed": "Kann gerade nicht gespielt werden"
+      },
+      "start": {
+        "title": "Bereit zum Spielen?",
+        "play": "Spielen",
+        "details": "Einstellungen anpassen",
+        "hideDetails": "Einstellungen ausblenden",
+        "key": "Bezahlt von",
+        "tier": "Qualität",
+        "images": "Bilder",
+        "sound": "Ton",
+        "liveKeepsSound": "Beim Live-Gespräch bleibt der Ton immer an.",
+        "thisGameOnly": "Diese Einstellungen gelten nur für dieses Spiel; das nächste beginnt wieder mit den Voreinstellungen.",
+        "source": {
+          "workshop": "Workshop",
+          "sponsor": "Sponsor",
+          "institution_free_use": "Freie Nutzung deiner Organisation",
+          "personal": "Dein eigener Schlüssel",
+          "system_free_use": "Freie Nutzung",
+          "private_share": "Mit dir geteilt"
+        }
       }
     },
     "profile": "Profil",
@@ -1905,8 +1926,6 @@
       "logout": "Abmelden"
     },
     "costs": {
-      "title": "Kosten",
-      "open": "Kosten anzeigen",
       "period": "Monat",
       "empty": "In diesem Monat wurde hier nichts verbraucht.",
       "sessions": "Sitzungen: {{count}}",
@@ -1977,6 +1996,58 @@
           "site": "Server-Schlüssel",
           "siteNamed": "Server-Schlüssel: {{name}}"
         }
+      }
+    },
+    "usage": {
+      "title": "Nutzung",
+      "open": "Nutzung anzeigen",
+      "activitySince": "Aktivität wird seit dem {{date}} gezählt.",
+      "activityNotYet": "Aktivität wird noch nicht gezählt.",
+      "errors": {
+        "loadFailed": "Die Zahlen konnten nicht geladen werden."
+      },
+      "roles": {
+        "registering": "In der Registrierung"
+      },
+      "counts": {
+        "title": "In diesem Bereich",
+        "total": "{{count}} insgesamt",
+        "persons": {
+          "title": "Personen",
+          "role": "{{role}}: {{count}}",
+          "active": "Aktiv im Monat: {{count}}",
+          "activeDays": "Aktive Tage: {{bands}}",
+          "new": "Neu im Monat: {{count}}",
+          "ownKey": "Mit eigenem API-Schlüssel: {{count}}"
+        },
+        "bands": {
+          "single": "{{days}} Tag: {{count}}",
+          "range": "{{least}}–{{most}} Tage: {{count}}",
+          "open": "mehr als {{more}}: {{count}}"
+        },
+        "workshops": {
+          "title": "Workshops",
+          "active": "Im Monat bespielt: {{count}}"
+        },
+        "games": {
+          "title": "Spiele",
+          "new": "Neu im Monat: {{count}}"
+        },
+        "organisations": {
+          "title": "Organisationen",
+          "suspended": "Gesperrt: {{count}}",
+          "withoutConsent": "Ohne Zustimmung zur aktuellen Erklärung: {{count}}"
+        }
+      },
+      "people": {
+        "title": "Personen mit Namen",
+        "empty": "Hier ist niemand.",
+        "activeDays": "Aktive Tage: {{count}}",
+        "lastActive": "Zuletzt aktiv: {{date}}",
+        "neverActive": "Noch nicht aktiv",
+        "ownKey": "Eigener API-Schlüssel",
+        "shown": "{{shown}} von {{total}}",
+        "more": "Mehr anzeigen"
       }
     }
   },
@@ -2155,7 +2226,7 @@
     "workshopSettings": "Workshop-Einstellungen",
     "me": "Ich",
     "mainMenu": "Hauptmenü",
-    "costs": "Kosten"
+    "usage": "Nutzung"
   },
   "playbackEngine": {
     "over": {
@@ -2175,8 +2246,7 @@
       "paused": "Der Workshop ist pausiert. Das Spiel geht weiter, sobald er fortgesetzt wird.",
       "failed": "Etwas ist schiefgelaufen, das Spiel kann nicht weitergehen.",
       "over": "Dieses Spiel ist zu Ende und kann nicht weitergehen.",
-      "hostRefused": "Die Website, in die dieses Spiel eingebettet ist, hat den Start nicht erlaubt.",
-      "chooseMode": "Dieses Spiel kann live oder abwechselnd gespielt werden: Wähle eins."
+      "hostRefused": "Die Website, in die dieses Spiel eingebettet ist, hat den Start nicht erlaubt."
     },
     "errors": {
       "serverUnreachable": "Der Spielserver ist nicht erreichbar.",
@@ -2200,17 +2270,13 @@
     },
     "launch": {
       "noGame": "Diese Seite braucht ein Spiel: Öffne sie über die Seite eines Spiels.",
-      "starting": "Das Spiel startet…",
-      "chooseMode": "Wie möchtest du spielen?",
-      "live": "Live sprechen",
-      "rounds": "Abwechselnd, geschrieben oder gesprochen"
+      "starting": "Das Spiel startet…"
     },
     "status": {
       "connecting": "Verbinden…",
       "reconnecting": "Erneut verbinden…",
       "ended": "Das Spiel ist zu Ende.",
       "over": "Das Spiel ist zu Ende.",
-      "choose": "Wähle, wie du spielen möchtest, um zu beginnen.",
       "settingScene": "Die Szene entsteht…",
       "wakingCharacter": "Die Figur erwacht…"
     },
@@ -2236,24 +2302,18 @@
       "enlarge": "Bild vergrößern",
       "scene": "Szenenbild",
       "unavailable": "Mit diesem Schlüssel gibt es keine Bilder",
-      "stop": "Keine neuen Bilder mehr erzeugen",
-      "again": "Wieder Bilder erzeugen"
+      "stop": "Keine neuen Bilder mehr erstellen",
+      "again": "Wieder Bilder erstellen"
     },
     "screen": {
+      "pictures": "Bilder",
       "title": "Spiel · {{siteName}}",
       "theme": "Design",
-      "start": "Spiel starten",
       "pipeline": "Ablauf",
       "input": "Was tust du?",
       "send": "Senden",
       "resizePanels": "Größe der Bereiche ändern",
       "resizeInsights": "Größe von Ablauf und Details ändern"
-    },
-    "toggles": {
-      "images": "Bilder",
-      "audioOut": "Erzählstimme",
-      "audioIn": "Spracheingabe",
-      "audioLive": "Live-Stimme"
     },
     "tiers": {
       "low": "Sparsam",

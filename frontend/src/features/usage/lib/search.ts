@@ -1,10 +1,10 @@
-import type { CostsSearch } from "../hooks/useCostsPage";
+import type { UsageSearch } from "../hooks/useUsagePage";
 import { isMonth } from "./months";
 
 const text = (value: unknown) => (typeof value === "string" && value ? value : undefined);
 
-/** The costs page's address as the page reads it: the scope and the month. */
-export function validateCostsSearch(search: Record<string, unknown>): CostsSearch {
+/** The usage page's address as the page reads it: the scope and the month. */
+export function validateUsageSearch(search: Record<string, unknown>): UsageSearch {
   return {
     apiKeyId: text(search.apiKeyId),
     institutionId: text(search.institutionId),

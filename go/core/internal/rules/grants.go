@@ -100,6 +100,10 @@ const (
 	// Usage is what keys paid for AI models, and the sessions and turns
 	// played with it: sums, never a player's name or text.
 	Usage Entity = "usage"
+	// Activity is how much an account uses the site: its name and role, the
+	// days it was active, whether it has a key of its own that worked; never
+	// what it did or played.
+	Activity Entity = "activity"
 
 	// UserCard is who a user is: id and the name games show as creator.
 	UserCard Entity = "user card"

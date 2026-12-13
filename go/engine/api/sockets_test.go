@@ -195,17 +195,14 @@ func TestTheBeatIsSetOnDevServersOnly(t *testing.T) {
 	}
 }
 
-// A typed line the session does not take, as while the player has yet to
-// choose, comes back by code with the line, so the page says it in the
-// player's language and gives the line back; why goes along for whoever
-// debugs.
+// A typed line the session does not take, as in a genre nobody types in,
+// comes back by code with the line, so the page says it in the player's
+// language and gives the line back; why goes along for whoever debugs.
 func TestARefusedLineComesBackByCode(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	offer := engine.MockOffer()
-	offer.Caveats.Customizable = true
-	session, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "early"}, []engine.Offer{offer})
+	session, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: engine.SubgenreDiscussionLive, ID: "early", Scenario: "A bridge."}, mockOffers())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -589,7 +589,6 @@
       },
       "note": "Waxaa lagu qiyaasay qiimayaasha {{date}}. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
       "noteUndated": "Waa qiyaas. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
-      "open": "Muuji kharashyada",
       "period": "Bil",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Fadhiyo: {{count}}",
-      "title": "Kharashyada",
       "turns": "Wareegyo: {{count}}"
     },
     "create": "Abuur",
@@ -783,8 +781,8 @@
           "copy": "Nuqul ka samee qaybta koodka",
           "incomplete": "Dooro waxa lacag bixinaya si aad u hesho snippet-ka.",
           "mode": "Sida ciyaarta loo ciyaarayo",
-          "modeChoose": "Ciyaaryahanku ha doorto",
-          "modeHint": "Ciyaartan waxaa loo ciyaari karaa si toos ah ama wareegyo. Mid hore u dooro si aad su'aasha uga gudubto; haddii furuhu awood u leeyahay hal hab oo keliya, kaas ayaa la ciyaarayaa.",
+          "modeDefault": "Caadi",
+          "modeHint": "Ciyaartan waxaa loo ciyaari karaa si toos ah ama wareegyo. Haddii aan wax hore loo dooran, si toos ah ayaa loo ciyaaraa; haddii furuhu mid keliya taageerayo, kaas ayaa la ciyaaraa.",
           "noKeys": "Ma lihid fure AI oo shaqaynaya oo lagu bixiyo lacagta. Mid ku dar ama ururkaaga waydii.",
           "noOrganisation": "Ciyaaraha urur ayaa lagu dhex dari karaa: ciyaaraha lagu qoray aqoon-is-weydaarsiyadiisa ama ay qoreen madaxdiisa iyo shaqaalihiisu. Ciyaartan urur kuma xirna.",
           "noPages": "Marka hore diiwaangeli degelka ururkaaga: bogga ay ciyaaruhu ka shaqayn doonaan. Maamule ayaa ansixinaya, dabadeed ciyaartu halkaas ayay ka bilaaban kartaa.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Bogga ururku wuxuu sugayaa ansixinta maamule. Ilaa markaas ciyaartu halkaas kama bilaabanayso."
         },
         "fillIn": "Buuxi qaybaha ilaa dhammaantood cagaar noqdaan.",
+        "fromSession": "Isbeddelladu waxay khuseeyaan oo keliya fadhiyada cusub; ciyaartan way sii socotaa iyadoo aan isbeddelin.",
         "genre": {
           "pitch": {
             "adventure": "Ciyaartoygu wuxuu sahamiyaa adduun. Ciyaartu waxay sheegtaa waxa dhacaya, sawirro ayay samaysaa, dhibcahana way tirisaa.",
@@ -1190,7 +1189,7 @@
       "openUserMenu": "Fur menu-ga isticmaale",
       "organization": "Urur",
       "profile": "Xogta",
-      "workshop": "Workshop"
+      "workshop": "Aqoon-is-weydaarsi"
     },
     "help": "Caawimaad",
     "home": {
@@ -1644,6 +1643,26 @@
       "playGame": "Ciyaar ciyaartan",
       "playNow": "Hadda Ciyaar",
       "selectGameTitle": "Dooro Ciyaar",
+      "start": {
+        "details": "Hagaaji dejimaha",
+        "hideDetails": "Qari dejimaha",
+        "images": "Sawirro",
+        "key": "Waxaa bixiya",
+        "liveKeepsSound": "Marka si toos ah loo hadlayo, codku had iyo jeer wuu shidan yahay.",
+        "play": "Ciyaar",
+        "sound": "Codka",
+        "source": {
+          "institution_free_use": "Isticmaal bilaash ah oo ururkaagu bixiyo",
+          "personal": "Furahaaga gaarka ah",
+          "private_share": "Lala wadaagay adiga",
+          "sponsor": "Kafaala-qaade",
+          "system_free_use": "Isticmaal bilaash ah",
+          "workshop": "Aqoon-is-weydaarsi"
+        },
+        "thisGameOnly": "Dejimahan waxay khuseeyaan ciyaartan oo keliya; ciyaarta xigta waxay mar kale ku bilaabanaysaa dejimaha caadiga ah.",
+        "tier": "Tayada",
+        "title": "Diyaar ma u tahay inaad ciyaarto?"
+      },
       "title": "Dooro Ciyaar",
       "unfavorite": "Ka saar kuwa la jecel yahay",
       "unplayable": {
@@ -1969,7 +1988,59 @@
       "role-desc": "Door (Z-A)"
     },
     "unnamed": "Aan magac lahayn",
-    "viewGame": "Daawo Ciyaarta",
+    "usage": {
+      "activityNotYet": "Firfircoonida weli lama tiriyo.",
+      "activitySince": "Firfircoonida waxaa la tirinayaa laga bilaabo {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "in ka badan {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} maalmood: {{count}}",
+          "single": "{{days}} maalin: {{count}}"
+        },
+        "games": {
+          "new": "Cusub bishan: {{count}}",
+          "title": "Ciyaaraha"
+        },
+        "organisations": {
+          "suspended": "La hakiyay: {{count}}",
+          "title": "Ururada",
+          "withoutConsent": "Aan oggolaan bayaanka hadda jira: {{count}}"
+        },
+        "persons": {
+          "active": "Firfircoon bishan: {{count}}",
+          "activeDays": "Maalmaha firfircoonida: {{bands}}",
+          "new": "Cusub bishan: {{count}}",
+          "ownKey": "Leh fure API u gaar ah: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Dadka"
+        },
+        "title": "Qaybtan",
+        "total": "Wadar ahaan {{count}}",
+        "workshops": {
+          "active": "Lagu ciyaaray bishan: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "Tirooyinka lama soo rari karin."
+      },
+      "open": "Muuji isticmaalka",
+      "people": {
+        "activeDays": "Maalmaha firfircoonida: {{count}}",
+        "empty": "Halkan qofna ma joogo.",
+        "lastActive": "Markii ugu dambeysay firfircoon: {{date}}",
+        "more": "Muuji wax badan",
+        "neverActive": "Weli ma firfircoonin",
+        "ownKey": "Fure API u gaar ah",
+        "shown": "{{shown}} ka mid ah {{total}}",
+        "title": "Dadka magacooda"
+      },
+      "roles": {
+        "registering": "Diiwaangelin ku jira"
+      },
+      "title": "Isticmaalka"
+    },
+    "viewGame": "Daawo ciyaarta",
     "workshop": {
       "inactive": {
         "description": "Aqoon-is-weydaarsigani hadda ma shaqaynayo. Sug ilaa hoggaamiyaha aqoon-is-weydaarsigu mar kale shido.",
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Gudiga Maamulka",
     "allGames": "Ciyaaraha",
-    "costs": "Kharashyada",
     "create": "Abuur Ciyaartaada",
     "createGame": "Abuur Ciyaar",
     "dashboard": "Dashboard",
@@ -2193,6 +2263,7 @@
     "play": "Ciyaar Ciyaar",
     "rooms": "Qolalka",
     "serverSettings": "Dejimaha Server-ka",
+    "usage": "Isticmaalka",
     "workshopSettings": "Dejinta Workshop"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Xadhiggan faahfaahin looma hayo."
     },
     "launch": {
-      "chooseMode": "Sidee ayaad doonaysaa inaad u ciyaarto?",
-      "live": "Si toos ah u hadal",
       "noGame": "Boggan wuxuu u baahan yahay ciyaar lagu ciyaaro: ka fur bogga ciyaar.",
-      "rounds": "Wareegyo u ciyaar, adigoo qoraya ama hadlaya",
       "starting": "Ciyaarta ayaa bilaabanaysa…"
     },
     "over": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Waxaa loo diray wada sheekaysiga"
     },
     "problems": {
-      "chooseMode": "Ciyaartan waxaa loo ciyaari karaa si toos ah ama wareegyo: mid dooro.",
       "denied": "Laguuma oggola inaad ciyaartan ciyaarto.",
       "failed": "Waxbaa khaldamay, ciyaartu ma sii socon karto.",
       "genre": "Furaha AI ee la heli karo ma wadi karo ciyaar noocan ah.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Maxaad samaynaysaa?",
+      "pictures": "Sawirro",
       "pipeline": "hab-socod",
       "resizeInsights": "Beddel cabbirka hab-socodka iyo faahfaahinta",
       "resizePanels": "Beddel cabbirka qaybaha",
       "send": "Dir",
-      "start": "Bilow ciyaarta",
       "theme": "Naqshad",
       "title": "Ciyaar · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Qaabka codka"
     },
     "status": {
-      "choose": "Dooro sida loo ciyaarayo si aad u bilowdo.",
       "connecting": "Xidhiidh ayaa la samaynayaa…",
       "ended": "Ciyaartu way dhammaatay.",
       "over": "Ciyaartu way dhammaatay.",
@@ -2558,12 +2624,6 @@
       "high": "Sare",
       "low": "Dhaqaale",
       "medium": "Isku dheelli tiran"
-    },
-    "toggles": {
-      "audioIn": "Gelinta codka",
-      "audioLive": "Cod toos ah",
-      "audioOut": "Codka sheekeeyaha",
-      "images": "Sawirro"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "qaab",

@@ -71,3 +71,21 @@ func (s *BaseSuite) SignUpStartedHoursAgo(userID string, hours int) {
 	s.T().Helper()
 	s.DatabaseAccepts(fmt.Sprintf("UPDATE app_user SET created_at = now() - interval '%d hours' WHERE id = '%s'", hours, userID))
 }
+
+// ActiveOn marks the account active on the day that many days ago, past the
+// core, as if it had used the site then.
+func (s *BaseSuite) ActiveOn(userID string, daysAgo int) {
+	s.T().Helper()
+	if _, err := s.inst.DB().Exec(`INSERT INTO account_activity (user_id, day)
+		VALUES ($1, (now() AT TIME ZONE 'UTC')::date - $2::int) ON CONFLICT DO NOTHING`, userID, daysAgo); err != nil {
+		s.T().Fatalf("marking %s active %d days ago: %v", userID, daysAgo, err)
+	}
+}
+
+// ForgetActivity removes the account's active days, past the core.
+func (s *BaseSuite) ForgetActivity(userID string) {
+	s.T().Helper()
+	if _, err := s.inst.DB().Exec(`DELETE FROM account_activity WHERE user_id = $1`, userID); err != nil {
+		s.T().Fatalf("forgetting the activity of %s: %v", userID, err)
+	}
+}

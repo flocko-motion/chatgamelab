@@ -589,7 +589,6 @@
       },
       "note": "Becslés a(z) {{date}} napján érvényes árak alapján. Az MI-szolgáltató tényleges számlája eltérhet.",
       "noteUndated": "Becslés. Az MI-szolgáltató tényleges számlája eltérhet.",
-      "open": "Költségek megjelenítése",
       "period": "Hónap",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Munkamenetek: {{count}}",
-      "title": "Költségek",
       "turns": "Lépések: {{count}}"
     },
     "create": "Létrehozás",
@@ -783,8 +781,8 @@
           "copy": "Kódrészlet másolása",
           "incomplete": "Válaszd ki, mi fizet a kódrészletért.",
           "mode": "Hogyan zajlik a játék",
-          "modeChoose": "A játékos választ",
-          "modeHint": "Ez a játék élőben vagy felváltva játszható. Válassz ki előre egy lehetőséget a kérdés kihagyásához; ha a kulcs csak az egyik módot támogatja, az lesz használva.",
+          "modeDefault": "Alapértelmezett",
+          "modeHint": "Ez a játék élőben vagy felváltva játszható. Előzetes választás nélkül élőben zajlik; ha a kulcs csak az egyiket támogatja, akkor azzal.",
           "noKeys": "Nincs használható MI-kulcsod a fizetéshez. Adj hozzá egyet, vagy kérj egyet a szervezetedtől.",
           "noOrganisation": "A beágyazás szervezetek játékaihoz használható: a műhelyeikben vagy a vezetőik és munkatársaik által írt játékokhoz. Ez a játék nem tartozik szervezethez.",
           "noPages": "Először regisztráld a szervezeted webhelyét: azt az oldalt, ahol a játékaitok futni fognak. Egy adminisztrátor jóváhagyja, ezután a játék ott is elindulhat.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "A szervezet oldala egy adminisztrátor jóváhagyására vár. Addig a játék nem indul el ott."
         },
         "fillIn": "Töltsd ki a szakaszokat, amíg mind zöld nem lesz.",
+        "fromSession": "A módosítások csak az új munkamenetekre vonatkoznak; ez a játék változatlanul folytatódik.",
         "genre": {
           "pitch": {
             "adventure": "A játékos felfedez egy világot. A játék elmeséli, mi történik, képeket fest és nyilvántartja az eredményt.",
@@ -1644,6 +1643,26 @@
       "playGame": "Játék indítása",
       "playNow": "Játssz most",
       "selectGameTitle": "Válassz játékot",
+      "start": {
+        "details": "Beállítások módosítása",
+        "hideDetails": "Beállítások elrejtése",
+        "images": "Képek",
+        "key": "Fizeti",
+        "liveKeepsSound": "Élő beszélgetés közben a hang mindig bekapcsolva marad.",
+        "play": "Játék",
+        "sound": "Hang",
+        "source": {
+          "institution_free_use": "A szervezeted szabad használata",
+          "personal": "Saját kulcsod",
+          "private_share": "Megosztva veled",
+          "sponsor": "Szponzor",
+          "system_free_use": "Szabad használat",
+          "workshop": "Műhely"
+        },
+        "thisGameOnly": "Ezek a beállítások csak erre a játékra érvényesek; a következő ismét az alapértelmezett beállításokkal indul.",
+        "tier": "Minőség",
+        "title": "Készen állsz a játékra?"
+      },
       "title": "Válassz játékot",
       "unfavorite": "Eltávolítás a kedvencekből",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Szerepkör (Z–A)"
     },
     "unnamed": "Névtelen",
+    "usage": {
+      "activityNotYet": "Az aktivitást még nem számoljuk.",
+      "activitySince": "Az aktivitást {{date}} óta számoljuk.",
+      "counts": {
+        "bands": {
+          "open": "több mint {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} nap: {{count}}",
+          "single": "{{days}} nap: {{count}}"
+        },
+        "games": {
+          "new": "Új a hónapban: {{count}}",
+          "title": "Játékok"
+        },
+        "organisations": {
+          "suspended": "Felfüggesztve: {{count}}",
+          "title": "Szervezetek",
+          "withoutConsent": "Az aktuális nyilatkozathoz való hozzájárulás nélkül: {{count}}"
+        },
+        "persons": {
+          "active": "Aktív a hónapban: {{count}}",
+          "activeDays": "Aktív napok: {{bands}}",
+          "new": "Új a hónapban: {{count}}",
+          "ownKey": "Saját API-kulccsal: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Személyek"
+        },
+        "title": "Ezen a területen",
+        "total": "Összesen {{count}}",
+        "workshops": {
+          "active": "Játszottak benne a hónapban: {{count}}",
+          "title": "Műhelyek"
+        }
+      },
+      "errors": {
+        "loadFailed": "A számokat nem sikerült betölteni."
+      },
+      "open": "Használat megjelenítése",
+      "people": {
+        "activeDays": "Aktív napok: {{count}}",
+        "empty": "Itt nincs senki.",
+        "lastActive": "Utoljára aktív: {{date}}",
+        "more": "Több megjelenítése",
+        "neverActive": "Még nem volt aktív",
+        "ownKey": "Saját API-kulcs",
+        "shown": "{{shown}} / {{total}}",
+        "title": "Személyek név szerint"
+      },
+      "roles": {
+        "registering": "Regisztráció alatt"
+      },
+      "title": "Használat"
+    },
     "viewGame": "Játék megtekintése",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Admin felület",
     "allGames": "Játékok",
-    "costs": "Költségek",
     "create": "Készíts saját játékot",
     "createGame": "Játék létrehozása",
     "dashboard": "Irányítópult",
@@ -2193,6 +2263,7 @@
     "play": "Játssz egy játékot",
     "rooms": "Szobák",
     "serverSettings": "Szerver beállítások",
+    "usage": "Használat",
     "workshopSettings": "Műhely beállítások"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Ehhez a kapcsolathoz nincs részlet."
     },
     "launch": {
-      "chooseMode": "Hogyan szeretnél játszani?",
-      "live": "Élő beszélgetés",
       "noGame": "Ennek az oldalnak szüksége van egy játékra: nyisd meg egy játék oldaláról.",
-      "rounds": "Felváltva, gépelve vagy beszélve",
       "starting": "A játék indítása…"
     },
     "over": {
@@ -2386,10 +2454,10 @@
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
     },
     "picture": {
-      "again": "Újra készüljenek képek",
+      "again": "Képek készítése újra",
       "enlarge": "Kép nagyítása",
       "scene": "A jelenet képe",
-      "stop": "Ne készüljenek új képek",
+      "stop": "Új képek készítésének leállítása",
       "unavailable": "Ezzel a kulccsal nincsenek képek"
     },
     "pipeline": {
@@ -2412,7 +2480,6 @@
       "injectionSent": "Elküldve a beszélgetésbe"
     },
     "problems": {
-      "chooseMode": "Ez a játék élőben vagy felváltva játszható: válassz egy módot.",
       "denied": "Nem játszhatsz ezzel a játékkal.",
       "failed": "Valami hiba történt, a játék nem folytatódhat.",
       "genre": "A rendelkezésre álló API-kulcs nem tudja futtatni ezt a játéktípust.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Mit teszel?",
+      "pictures": "Képek",
       "pipeline": "folyamat",
       "resizeInsights": "A folyamat és a részletek átméretezése",
       "resizePanels": "Panelek átméretezése",
       "send": "Küldés",
-      "start": "Játék indítása",
       "theme": "Téma",
       "title": "Játék · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Hangstílus"
     },
     "status": {
-      "choose": "A kezdéshez válaszd ki, hogyan szeretnél játszani.",
       "connecting": "Kapcsolódás…",
       "ended": "A játék véget ért.",
       "over": "A játék véget ért.",
@@ -2558,12 +2624,6 @@
       "high": "Magas",
       "low": "Takarékos",
       "medium": "Kiegyensúlyozott"
-    },
-    "toggles": {
-      "audioIn": "Hangbevitel",
-      "audioLive": "Élő hang",
-      "audioOut": "Narrátorhang",
-      "images": "Képek"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stílus",

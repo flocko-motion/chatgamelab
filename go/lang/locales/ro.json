@@ -589,7 +589,6 @@
       },
       "note": "Estimat după prețurile din {{date}}. Factura reală a furnizorului AI poate fi diferită.",
       "noteUndated": "O estimare. Factura reală a furnizorului AI poate fi diferită.",
-      "open": "Arată costurile",
       "period": "Lună",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesiuni: {{count}}",
-      "title": "Costuri",
       "turns": "Runde: {{count}}"
     },
     "create": "Creează",
@@ -783,8 +781,8 @@
           "copy": "Copiază fragmentul",
           "incomplete": "Alege ce plătește pentru a primi fragmentul de cod.",
           "mode": "Cum se joacă jocul",
-          "modeChoose": "Alege jucătorul",
-          "modeHint": "Acest joc poate fi jucat live sau pe rând. Selectează una dintre opțiuni în prealabil pentru a omite întrebarea; dacă cheia permite doar una dintre ele, aceea va fi folosită.",
+          "modeDefault": "Implicit",
+          "modeHint": "Acest joc poate fi jucat live sau pe rând. Fără o preselecție se joacă live; dacă cheia permite doar unul dintre moduri, se joacă acela.",
           "noKeys": "Nu ai nicio cheie AI funcțională cu care să plătești. Adaugă una sau cere una organizației tale.",
           "noOrganisation": "Încorporarea este destinată jocurilor unei organizații: jocuri scrise în atelierele sale sau de conducerea și angajații săi. Acest joc nu aparține niciunei organizații.",
           "noPages": "Înregistrează mai întâi site-ul organizației tale: pagina pe care vor rula jocurile. Un administrator îl aprobă, apoi jocul poate porni acolo.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Pagina organizației așteaptă aprobarea unui administrator. Până atunci, jocul nu pornește acolo."
         },
         "fillIn": "Completează secțiunile până când toate devin verzi.",
+        "fromSession": "Modificările se aplică doar sesiunilor noi; acest joc continuă neschimbat.",
         "genre": {
           "pitch": {
             "adventure": "Jucătorul explorează o lume. Jocul povestește ce se întâmplă, creează imagini și ține scorul.",
@@ -1644,6 +1643,26 @@
       "playGame": "Joacă acest joc",
       "playNow": "Joacă acum",
       "selectGameTitle": "Selectează un joc",
+      "start": {
+        "details": "Ajustează setările",
+        "hideDetails": "Ascunde setările",
+        "images": "Imagini",
+        "key": "Plătit de",
+        "liveKeepsSound": "Când vorbești live, sunetul rămâne mereu pornit.",
+        "play": "Joacă",
+        "sound": "Sunet",
+        "source": {
+          "institution_free_use": "Utilizare gratuită oferită de organizația ta",
+          "personal": "Cheia ta proprie",
+          "private_share": "Partajat cu tine",
+          "sponsor": "Sponsor",
+          "system_free_use": "Utilizare gratuită",
+          "workshop": "Atelier"
+        },
+        "thisGameOnly": "Aceste setări sunt valabile doar pentru acest joc; următorul începe din nou cu setările implicite.",
+        "tier": "Calitate",
+        "title": "Gata de joc?"
+      },
       "title": "Selectează un joc",
       "unfavorite": "Elimină din favorite",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Fără nume",
+    "usage": {
+      "activityNotYet": "Activitatea nu se numără încă.",
+      "activitySince": "Activitatea se numără din {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "peste {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} zile: {{count}}",
+          "single": "{{days}} zi: {{count}}"
+        },
+        "games": {
+          "new": "Noi în lună: {{count}}",
+          "title": "Jocuri"
+        },
+        "organisations": {
+          "suspended": "Suspendate: {{count}}",
+          "title": "Organizații",
+          "withoutConsent": "Fără consimțământ la declarația actuală: {{count}}"
+        },
+        "persons": {
+          "active": "Active în lună: {{count}}",
+          "activeDays": "Zile active: {{bands}}",
+          "new": "Noi în lună: {{count}}",
+          "ownKey": "Cu propria cheie API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Persoane"
+        },
+        "title": "În această zonă",
+        "total": "{{count}} în total",
+        "workshops": {
+          "active": "Cu jocuri în lună: {{count}}",
+          "title": "Ateliere"
+        }
+      },
+      "errors": {
+        "loadFailed": "Cifrele nu au putut fi încărcate."
+      },
+      "open": "Arată utilizarea",
+      "people": {
+        "activeDays": "Zile active: {{count}}",
+        "empty": "Nu este nimeni aici.",
+        "lastActive": "Ultima activitate: {{date}}",
+        "more": "Arată mai multe",
+        "neverActive": "Încă inactivă",
+        "ownKey": "Cheie API proprie",
+        "shown": "{{shown}} din {{total}}",
+        "title": "Persoane după nume"
+      },
+      "roles": {
+        "registering": "În curs de înregistrare"
+      },
+      "title": "Utilizare"
+    },
     "viewGame": "Vezi jocul",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Panou de administrare",
     "allGames": "Jocuri",
-    "costs": "Costuri",
     "create": "Creează-ți propriul joc",
     "createGame": "Creează joc",
     "dashboard": "Panou",
@@ -2193,6 +2263,7 @@
     "play": "Joacă un joc",
     "rooms": "Săli",
     "serverSettings": "Setările serverului",
+    "usage": "Utilizare",
     "workshopSettings": "Setări atelier"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Nu există detalii pentru această conexiune."
     },
     "launch": {
-      "chooseMode": "Cum vrei să joci?",
-      "live": "Vorbește live",
       "noGame": "Această pagină are nevoie de un joc: deschide-o din pagina unui joc.",
-      "rounds": "Pe rând, prin tastare sau vorbind",
       "starting": "Jocul pornește…"
     },
     "over": {
@@ -2390,7 +2458,7 @@
       "enlarge": "Mărește imaginea",
       "scene": "Imaginea scenei",
       "stop": "Nu mai crea imagini noi",
-      "unavailable": "Imaginile nu sunt disponibile cu această cheie"
+      "unavailable": "Cu această cheie nu există imagini"
     },
     "pipeline": {
       "compact": "Compactează firul",
@@ -2412,7 +2480,6 @@
       "injectionSent": "Trimis în conversație"
     },
     "problems": {
-      "chooseMode": "Acest joc poate fi jucat live sau pe rând: alege una dintre opțiuni.",
       "denied": "Nu ai voie să joci acest joc.",
       "failed": "Ceva nu a mers bine, iar jocul nu poate continua.",
       "genre": "Cheia AI disponibilă nu poate rula acest tip de joc.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Ce faci?",
+      "pictures": "Imagini",
       "pipeline": "flux",
       "resizeInsights": "Redimensionează fluxul și detaliile",
       "resizePanels": "Redimensionează panourile",
       "send": "Trimite",
-      "start": "Pornește jocul",
       "theme": "Temă",
       "title": "Joc · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Stilul vocii"
     },
     "status": {
-      "choose": "Alege cum vrei să joci pentru a începe.",
       "connecting": "Se conectează…",
       "ended": "Jocul s-a încheiat.",
       "over": "Jocul s-a încheiat.",
@@ -2558,12 +2624,6 @@
       "high": "Ridicată",
       "low": "Economică",
       "medium": "Echilibrată"
-    },
-    "toggles": {
-      "audioIn": "Intrare vocală",
-      "audioLive": "Voce live",
-      "audioOut": "Narațiune",
-      "images": "Imagini"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

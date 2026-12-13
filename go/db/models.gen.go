@@ -13,6 +13,11 @@ import (
 	"github.com/sqlc-dev/pqtype"
 )
 
+type AccountActivity struct {
+	UserID uuid.UUID `json:"user_id"`
+	Day    time.Time `json:"day"`
+}
+
 type ApiKey struct {
 	ID                uuid.UUID      `json:"id"`
 	CreatedBy         uuid.NullUUID  `json:"created_by"`
@@ -262,6 +267,7 @@ type SystemSetting struct {
 	SmtpFrom              string          `json:"smtp_from"`
 	ConsentCopyEmail      string          `json:"consent_copy_email"`
 	FreeUseApiKeyShareID  uuid.NullUUID   `json:"free_use_api_key_share_id"`
+	ActivitySince         time.Time       `json:"activity_since"`
 }
 
 type Usage struct {

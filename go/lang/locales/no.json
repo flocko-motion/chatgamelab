@@ -589,7 +589,6 @@
       },
       "note": "Anslått ut fra prisene per {{date}}. Den faktiske regningen fra KI-leverandøren kan avvike.",
       "noteUndated": "Et anslag. Den faktiske regningen fra KI-leverandøren kan avvike.",
-      "open": "Vis kostnader",
       "period": "Måned",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Økter: {{count}}",
-      "title": "Kostnader",
       "turns": "Omganger: {{count}}"
     },
     "create": "Opprett",
@@ -783,8 +781,8 @@
           "copy": "Kopier kodebit",
           "incomplete": "Velg hva som skal betale for å få kodebiten.",
           "mode": "Slik spilles spillet",
-          "modeChoose": "Spilleren velger",
-          "modeHint": "Dette spillet kan spilles live eller etter tur. Velg én på forhånd for å hoppe over spørsmålet. Hvis nøkkelen bare støtter én, spilles den modusen.",
+          "modeDefault": "Standard",
+          "modeHint": "Dette spillet kan spilles live eller etter tur. Uten forhåndsvalg spilles det live; hvis nøkkelen bare støtter én av dem, spilles den.",
           "noKeys": "Du har ingen fungerende KI-nøkkel å betale med. Legg til en, eller spør organisasjonen din om en.",
           "noOrganisation": "Innebygging er for en organisasjons spill: spillene som er skrevet i workshopene deres, eller av ledelsen og de ansatte. Dette spillet tilhører ingen organisasjon.",
           "noPages": "Registrer organisasjonens nettsted først: siden spillene deres skal kjøre på. En administrator godkjenner den, og deretter kan spillet starte der.",
@@ -807,6 +805,7 @@
           "waitingForApproval": "Organisasjonens side venter på godkjenning fra en administrator. Inntil da starter ikke spillet der."
         },
         "fillIn": "Fyll ut delene til alle er grønne.",
+        "fromSession": "Endringer gjelder bare for nye økter; dette spillet fortsetter uendret.",
         "genre": {
           "pitch": {
             "adventure": "Spilleren utforsker en verden. Spillet forteller hva som skjer, lager bilder og holder oversikt over poeng.",
@@ -1012,8 +1011,8 @@
       "privacyHintShort": "Kan bli offentlig synlig – ikke bruk ekte navn.",
       "privateShare": {
         "active": "Privat deling er aktiv. Alle med lenken under kan spille dette spillet anonymt.",
-        "aiQualityTier": "KI-kvalitet",
-        "aiQualityTierDescription": "Velg KI-modellkvaliteten for gjester som bruker denne delingslenken.",
+        "aiQualityTier": "AI-kvalitet",
+        "aiQualityTierDescription": "Velg AI-modellkvaliteten for gjester som bruker denne delingslenken.",
         "copyLink": "Kopier lenke",
         "createModalTitle": "Opprett privat delingslenke",
         "description": "Opprett en privat delelenke slik at alle med den kan spille dette spillet anonymt. Du velger hvilken API-nøkkel som betaler for sesjonene.",
@@ -1644,6 +1643,26 @@
       "playGame": "Spill dette spillet",
       "playNow": "Spill nå",
       "selectGameTitle": "Velg et spill",
+      "start": {
+        "details": "Juster innstillinger",
+        "hideDetails": "Skjul innstillinger",
+        "images": "Bilder",
+        "key": "Betales av",
+        "liveKeepsSound": "Når du snakker live, er lyden alltid på.",
+        "play": "Spill",
+        "sound": "Lyd",
+        "source": {
+          "institution_free_use": "Fri bruk fra organisasjonen din",
+          "personal": "Din egen nøkkel",
+          "private_share": "Delt med deg",
+          "sponsor": "Sponsor",
+          "system_free_use": "Fri bruk",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Disse innstillingene gjelder bare for dette spillet; det neste starter igjen med standardinnstillingene.",
+        "tier": "Kvalitet",
+        "title": "Klar til å spille?"
+      },
       "title": "Velg et spill",
       "unfavorite": "Fjern fra favoritter",
       "unplayable": {
@@ -1969,6 +1988,58 @@
       "role-desc": "Rolle (Å-A)"
     },
     "unnamed": "Uten navn",
+    "usage": {
+      "activityNotYet": "Aktivitet telles ikke ennå.",
+      "activitySince": "Aktivitet telles fra {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "mer enn {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dager: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nye i måneden: {{count}}",
+          "title": "Spill"
+        },
+        "organisations": {
+          "suspended": "Suspendert: {{count}}",
+          "title": "Organisasjoner",
+          "withoutConsent": "Uten samtykke til gjeldende erklæring: {{count}}"
+        },
+        "persons": {
+          "active": "Aktive i måneden: {{count}}",
+          "activeDays": "Aktive dager: {{bands}}",
+          "new": "Nye i måneden: {{count}}",
+          "ownKey": "Med egen API-nøkkel: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personer"
+        },
+        "title": "I dette området",
+        "total": "{{count}} totalt",
+        "workshops": {
+          "active": "Spilt i i måneden: {{count}}",
+          "title": "Workshoper"
+        }
+      },
+      "errors": {
+        "loadFailed": "Tallene kunne ikke lastes inn."
+      },
+      "open": "Vis bruk",
+      "people": {
+        "activeDays": "Aktive dager: {{count}}",
+        "empty": "Det er ingen her.",
+        "lastActive": "Sist aktiv: {{date}}",
+        "more": "Vis flere",
+        "neverActive": "Ikke aktiv ennå",
+        "ownKey": "Egen API-nøkkel",
+        "shown": "{{shown}} av {{total}}",
+        "title": "Personer etter navn"
+      },
+      "roles": {
+        "registering": "Under registrering"
+      },
+      "title": "Bruk"
+    },
     "viewGame": "Vis spill",
     "workshop": {
       "inactive": {
@@ -2172,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spill",
-    "costs": "Kostnader",
     "create": "Lag ditt eget spill",
     "createGame": "Opprett spill",
     "dashboard": "Dashbord",
@@ -2193,6 +2263,7 @@
     "play": "Spill et spill",
     "rooms": "Rom",
     "serverSettings": "Serverinnstillinger",
+    "usage": "Bruk",
     "workshopSettings": "Workshop-innstillinger"
   },
   "playbackEngine": {
@@ -2375,10 +2446,7 @@
       "wireNoDetail": "Ingen detaljer for denne forbindelsen."
     },
     "launch": {
-      "chooseMode": "Hvordan vil du spille?",
-      "live": "Snakk live",
       "noGame": "Denne siden trenger et spill for å kunne spilles: Åpne den fra siden til et spill.",
-      "rounds": "Ta turer, skriftlig eller muntlig",
       "starting": "Starter spillet…"
     },
     "over": {
@@ -2390,7 +2458,7 @@
       "enlarge": "Forstørr bildet",
       "scene": "Scenebilde",
       "stop": "Slutt å lage nye bilder",
-      "unavailable": "Bilder er ikke tilgjengelige med denne nøkkelen"
+      "unavailable": "Med denne nøkkelen finnes det ingen bilder"
     },
     "pipeline": {
       "compact": "Komprimer tråd",
@@ -2412,7 +2480,6 @@
       "injectionSent": "Sendt til samtalen"
     },
     "problems": {
-      "chooseMode": "Dette spillet kan spilles live eller etter tur: velg én.",
       "denied": "Du har ikke lov til å spille dette spillet.",
       "failed": "Noe gikk galt, og spillet kan ikke fortsette.",
       "genre": "Den tilgjengelige AI-nøkkelen kan ikke kjøre denne typen spill.",
@@ -2463,11 +2530,11 @@
     },
     "screen": {
       "input": "Hva gjør du?",
+      "pictures": "Bilder",
       "pipeline": "forløp",
       "resizeInsights": "Endre størrelse på forløp og detaljer",
       "resizePanels": "Endre størrelse på panelene",
       "send": "Send",
-      "start": "Start spillet",
       "theme": "Tema",
       "title": "Spill · {{siteName}}"
     },
@@ -2481,7 +2548,6 @@
       "voiceStyle": "Stemmekarakter"
     },
     "status": {
-      "choose": "Velg hvordan du vil spille for å begynne.",
       "connecting": "Kobler til…",
       "ended": "Spillet er over.",
       "over": "Spillet er over.",
@@ -2558,12 +2624,6 @@
       "high": "Høy",
       "low": "Sparsom",
       "medium": "Balansert"
-    },
-    "toggles": {
-      "audioIn": "Taleinndata",
-      "audioLive": "Direkte stemme",
-      "audioOut": "Fortellerstemme",
-      "images": "Bilder"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

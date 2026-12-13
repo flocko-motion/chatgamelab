@@ -37,7 +37,6 @@ type (
 	EngineCreateResp    = engineapi.CreateResponse
 	EngineInputReq      = engineapi.InputRequest
 	EngineAccepted      = engineapi.Accepted
-	EngineChooseReq     = engineapi.ChooseRequest
 	EngineToggleReq     = engineapi.ToggleRequest
 	EngineFrequencyReq  = engineapi.ConstraintFrequencyRequest
 	EngineConnectReq    = engineapi.ConnectRequest
@@ -128,22 +127,6 @@ func (EngineInputEndpoint) Handle(ctx context.Context, req EngineInputReq) (Engi
 	}
 	core.CountMessage(ctx, sessionID)
 	return accepted, nil
-}
-
-// EngineChooseEndpoint takes the player's choice among a session's offers.
-//
-// A choice outside the offer's caveats is refused.
-type EngineChooseEndpoint struct{}
-
-func (EngineChooseEndpoint) Method() string             { return "POST" }
-func (EngineChooseEndpoint) Path() string               { return "/api/engine/sessions/{id}/choose" }
-func (EngineChooseEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
-func (EngineChooseEndpoint) Handle(ctx context.Context, req EngineChooseReq) (EngineAccepted, error) {
-	ctx, _, err := engineSession(ctx, req.ID, core.PlaySession)
-	if err != nil {
-		return EngineAccepted{}, err
-	}
-	return engineapi.ChooseEndpoint{API: Engine}.Handle(ctx, req)
 }
 
 // EngineTogglesEndpoint switches a feature of a session during play.
@@ -706,16 +689,17 @@ func (ListThemesEndpoint) Handle(ctx context.Context, _ EngineListReq) (ThemesRe
 func createSession(ctx context.Context, req EngineCreateReq) (*engine.Session, error) {
 	lifetime := context.WithoutCancel(ctx)
 
+	start := session.Start{Language: req.Language, Mode: req.Mode, Offer: req.Offer, Wish: req.Wish, Prompts: req.PromptOverride}
 	var created *session.Created
 	var err error
 	if req.Share != "" {
-		created, err = session.CreateShareSession(lifetime, req.Share, core.HostIDs{Player: req.Player, Request: req.Request}, req.Language, req.Mode, req.PromptOverride)
+		created, err = session.CreateShareSession(lifetime, req.Share, core.HostIDs{Player: req.Player, Request: req.Request}, start)
 	} else {
 		gameID, parseErr := uuid.Parse(req.Game)
 		if parseErr != nil {
 			return nil, engine.Refuse(engine.ProblemDenied, "no such game")
 		}
-		created, err = session.CreateGameSession(lifetime, gameID, req.Language, req.Mode, req.PromptOverride)
+		created, err = session.CreateGameSession(lifetime, gameID, start)
 	}
 	if err != nil {
 		return nil, err
