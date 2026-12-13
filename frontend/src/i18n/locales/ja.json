@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "独自のAPIキーを使う際に、ゲーム用のAI品質レベルを選択します。ティアが高いほどコストがかかりますが品質が向上する場合があります。空欄の場合はサーバーデフォルトを使用します。"
       },
+      "budget": {
+        "amounts": "節約開始額 {{economy}}、停止額 {{stop}}",
+        "column": "予算",
+        "edit": "月間予算",
+        "estimated": "推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
+        "modal": {
+          "description": "暦月ごとに2つの金額を設定できます。どちらも任意です。このキーが支払う分は、どこで共有されていてもすべて計上されます。",
+          "economy": "節約開始額",
+          "economyHint": "この金額からは、このキーは節約ティアのテキストのみを支払います。",
+          "invalid": "0より大きい整数のユーロ金額（例: 20）",
+          "stop": "停止額",
+          "stopBelowEconomy": "節約開始額より大きくしてください",
+          "stopHint": "この金額からは、このキーは今月これ以上支払いません。ほかの支払い元がある場合は、そちらが引き継ぎます。",
+          "title": "{{name}}の月間予算"
+        },
+        "noTurns": "過去30日間、このキーで支払われたターンはありません。",
+        "none": "予算なし",
+        "renews": "{{date}}に新しい月が始まります。",
+        "spentThisMonth": "今月：{{spent}}",
+        "state": {
+          "economical": "節約中",
+          "open": "予算内",
+          "spent": "使い切り"
+        },
+        "turnCost": "1ターンあたり平均約{{cost}}かかります（過去30日間）。"
+      },
       "check": "キーを確認",
       "createModal": {
         "keyDescription": "キーは暗号化され、安全に保管されます。",
@@ -1464,6 +1490,12 @@
         "isPaused": "ワークショップを一時停止",
         "isPausedHint": "一時停止中、参加者にはロックされたオーバーレイが表示され、ゲームを操作できません",
         "joined": "参加日",
+        "limits": {
+          "audio": "音声",
+          "hint": "どのキーが支払う場合でも、このワークショップのゲームはこれらのティアと機能だけを使います。",
+          "images": "画像",
+          "title": "制限"
+        },
         "linkCopied": "リンクをコピーしました",
         "linkCopiedMessage": "招待リンクをクリップボードにコピーしました。",
         "loadError": "ワークショップを読み込めませんでした。",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "承諾",
       "acknowledgeAll": "すべて既読にする",
+      "budget": {
+        "estimated": "推定です。",
+        "keyEconomical": "今月{{economy}}に達しました（これまでに{{spent}}）。{{renews}}までは節約ティアのテキストのみを支払います。",
+        "keySpent": "今月{{stop}}に達しました（これまでに{{spent}}）。{{renews}}まではこれ以上支払いません。"
+      },
       "decline": "辞退",
       "declineConfirm": "この招待を辞退してもよろしいですか？",
       "declineTitle": "招待を辞退",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "通知：新着{{count}}件",
       "titleWithCount_other": "通知：新着{{count}}件",
       "types": {
+        "keyEconomical": "キー「{{key}}」が節約モードになりました",
+        "keySpent": "キー「{{key}}」が予算を使い切りました",
         "newOrganisations_one": "新しい組織が登録されました",
         "newOrganisations_other": "{{count}}件の新しい組織が登録されました",
         "pageApproved": "組織の認証済みページが承認されました",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "このワークショップは無効化されています。教師または主催者に連絡してください。"
   },
   "mail": {
+    "budget": {
+      "economical": "APIキー「{{key}}」が今月、最初の金額である{{economy}}に達しました。新しい月が始まるまで、このキーは節約ティアのテキストのみを支払い、画像や音声は使われません。",
+      "economicalSubject": "{{siteName}}：キー「{{key}}」が節約モードになりました（予算）",
+      "estimated": "AIプロバイダーの価格にもとづく推定です。実際の請求額とは異なる場合があります。",
+      "greeting": "{{name}}さん、こんにちは。",
+      "renews": "{{renews}}に新しい月が始まります。",
+      "signature": "{{siteName}}のチームより\n{{operatorName}}",
+      "spent": "APIキー「{{key}}」が今月、停止額である{{stop}}に達しました。新しい月が始まるまで、このキーはこれ以上支払いません。ほかの支払い元が設定されている場合は、そちらが引き継ぎます。",
+      "spentSoFar": "今月の利用額：{{spent}}",
+      "spentSubject": "{{siteName}}：キー「{{key}}」が予算を使い切りました",
+      "where": "キーのコストの確認と予算の変更は、{{siteName}}の「APIキー」から行えます。"
+    },
     "consent": {
       "address": "住所",
       "agreed": "所属機関を代表して、以下の同意宣言に同意しました。",
@@ -2071,11 +2122,15 @@
       "organisation": "組織",
       "registered": "組織「{{organisation}}」が{{siteName}}で有効になりました。あなたはその責任者なので、これでワークショップを作成できます。",
       "renewed": "ありがとうございます！組織「{{organisation}}」が現在の同意宣言に同意したことが{{siteName}}に登録されました。",
-      "signature": "{{siteName}}チームより\n{{operatorName}}",
+      "signature": "{{siteName}}のチームより\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}：組織「{{organisation}}」が有効になりました ― 同意宣言",
       "subjectRenewed": "{{siteName}}：「{{organisation}}」の同意宣言を確認しました（バージョン{{version}}）",
       "version": "バージョン",
       "versionValue": "{{version}}（{{date}}現在）"
+    },
+    "format": {
+      "date": "{{year}}年{{month}}月{{day}}日",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "ゲームとの接続が失われました。再試行するには再読み込みしてください。",
+      "featuresReduced": "ここからは画像と音声を利用できません。物語はテキストで続きます。",
+      "featuresReducedImages": "ここからは画像を利用できません。物語は続きます。",
+      "featuresReducedSound": "ここからは音声を利用できません。物語はテキストで続きます。",
       "imageFailed": "このシーンの画像を生成できませんでした。物語は続きます。",
       "noMicrophone": "マイクがありません。このページに対するブラウザの権限を確認してください。",
       "notHeard": "音声を認識できませんでした。もう一度話すか、入力してください。",

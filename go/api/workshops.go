@@ -147,7 +147,8 @@ func (GetWorkshopEndpoint) Handle(ctx context.Context, req WorkshopIDReq) (Works
 // UpdateWorkshopEndpoint changes a workshop and answers with it as stored.
 //
 // Only what is given changes. An empty aiQualityTier, promptConstraints or
-// publicDescription removes it; an empty publicLinks list clears the links.
+// publicDescription removes it; an empty publicLinks list clears the links;
+// an empty allowedTiers list allows every tier.
 // Switching public off ends the public page's share links.
 type UpdateWorkshopEndpoint struct{}
 
@@ -169,6 +170,9 @@ func (UpdateWorkshopEndpoint) Handle(ctx context.Context, req UpdateWorkshopReq)
 		ShowsPublicGames:  req.ShowPublicGames,
 		ShowsOthersGames:  req.ShowOtherParticipantsGames,
 		AllowsGameSharing: req.AllowGameSharing,
+		AllowedTiers:      req.AllowedTiers,
+		AllowsImages:      req.AllowsImages,
+		AllowsAudio:       req.AllowsAudio,
 		PromptConstraint:  req.PromptConstraints,
 		PublicDescription: req.PublicDescription,
 		PublicLinks:       req.PublicLinks,
@@ -177,19 +181,24 @@ func (UpdateWorkshopEndpoint) Handle(ctx context.Context, req UpdateWorkshopReq)
 
 // UpdateWorkshopReq is the workshop from the path and what changes.
 type UpdateWorkshopReq struct {
-	ID                         string                    `path:"id"`
-	Name                       *string                   `json:"name,omitempty"`
-	Active                     *bool                     `json:"active,omitempty"`
-	IsPaused                   *bool                     `json:"isPaused,omitempty"`
-	Public                     *bool                     `json:"public,omitempty"`
-	PublicSlug                 *string                   `json:"publicSlug,omitempty"`
-	AiQualityTier              *string                   `json:"aiQualityTier,omitempty"`
-	ShowPublicGames            *bool                     `json:"showPublicGames,omitempty"`
-	ShowOtherParticipantsGames *bool                     `json:"showOtherParticipantsGames,omitempty"`
-	AllowGameSharing           *bool                     `json:"allowGameSharing,omitempty"`
-	PromptConstraints          *string                   `json:"promptConstraints,omitempty"`
-	PublicDescription          *string                   `json:"publicDescription,omitempty"`
-	PublicLinks                *[]obj.PublicWorkshopLink `json:"publicLinks,omitempty"`
+	ID                         string  `path:"id"`
+	Name                       *string `json:"name,omitempty"`
+	Active                     *bool   `json:"active,omitempty"`
+	IsPaused                   *bool   `json:"isPaused,omitempty"`
+	Public                     *bool   `json:"public,omitempty"`
+	PublicSlug                 *string `json:"publicSlug,omitempty"`
+	AiQualityTier              *string `json:"aiQualityTier,omitempty"`
+	ShowPublicGames            *bool   `json:"showPublicGames,omitempty"`
+	ShowOtherParticipantsGames *bool   `json:"showOtherParticipantsGames,omitempty"`
+	AllowGameSharing           *bool   `json:"allowGameSharing,omitempty"`
+	// AllowedTiers are the tiers the workshop allows, on whichever key pays
+	// (high, medium, low); empty or all three: every tier.
+	AllowedTiers      *[]string                 `json:"allowedTiers,omitempty"`
+	AllowsImages      *bool                     `json:"allowsImages,omitempty"`
+	AllowsAudio       *bool                     `json:"allowsAudio,omitempty"`
+	PromptConstraints *string                   `json:"promptConstraints,omitempty"`
+	PublicDescription *string                   `json:"publicDescription,omitempty"`
+	PublicLinks       *[]obj.PublicWorkshopLink `json:"publicLinks,omitempty"`
 }
 
 // DeleteWorkshopEndpoint deletes a workshop with its guests; its other games

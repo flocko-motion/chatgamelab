@@ -39,6 +39,7 @@ export type {
   InviteView,
   KeyShareView,
   NotificationType,
+  BudgetState,
   NotificationView,
   OrganisationSignUpReq,
   OrganisationView,

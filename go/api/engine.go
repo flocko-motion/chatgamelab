@@ -119,6 +119,9 @@ func (EngineInputEndpoint) Handle(ctx context.Context, req EngineInputReq) (Engi
 	if err != nil {
 		return EngineAccepted{}, err
 	}
+	if err := beforeTurn(ctx, sessionID); err != nil {
+		return EngineAccepted{}, engineapi.Refusal(err)
+	}
 	accepted, err := engineapi.InputEndpoint{API: Engine}.Handle(ctx, req)
 	if err != nil {
 		return accepted, err
@@ -193,11 +196,25 @@ func (EngineConnectEndpoint) Method() string             { return "POST" }
 func (EngineConnectEndpoint) Path() string               { return "/api/engine/sessions/{id}/connect" }
 func (EngineConnectEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
 func (EngineConnectEndpoint) Handle(ctx context.Context, req EngineConnectReq) (EngineConnectResp, error) {
-	ctx, _, err := engineSession(ctx, req.ID, core.PlaySession)
+	ctx, sessionID, err := engineSession(ctx, req.ID, core.PlaySession)
 	if err != nil {
 		return EngineConnectResp{}, err
 	}
+	if err := beforeTurn(ctx, sessionID); err != nil {
+		return EngineConnectResp{}, engineapi.Refusal(err)
+	}
 	return engineapi.ConnectEndpoint{API: Engine}.Handle(ctx, req)
+}
+
+// beforeTurn settles who pays for the session's next turn, typed, spoken or
+// a live conversation opened (session.BeforeTurn). Without a payer it is a
+// refusal saying what a start would answer, and the session stays.
+func beforeTurn(ctx context.Context, sessionID uuid.UUID) error {
+	live, err := Engine.Session(ctx, sessionID.String())
+	if err != nil {
+		return err
+	}
+	return session.BeforeTurn(ctx, sessionID, live)
 }
 
 // EnginePauseEndpoint lets a session's live conversation go at the player's request.
@@ -525,8 +542,13 @@ func (EngineLiveEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) erro
 	return engineapi.LiveEndpoint{API: Engine, Guard: func(ctx context.Context, turn bool) error {
 		// the same check as every other turn, and a turn counts as one: a
 		// typed line, or a push-to-talk clip; a live voice's flow is checked
-		// and not counted
+		// and not counted. A refusal ends the socket, and the session stays.
 		if err := core.OpenSession(ctx, sessionID, core.PlaySession); err != nil {
+			return err
+		}
+		// who pays for it may have changed: a share revoked, a budget
+		// reached, a workshop's limits
+		if err := beforeTurn(ctx, sessionID); err != nil {
 			return err
 		}
 		if turn {

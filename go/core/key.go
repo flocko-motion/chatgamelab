@@ -78,6 +78,8 @@ type KeySummary struct {
 	OwnerName        string
 	CreatedAt        time.Time
 	ModifiedAt       time.Time
+
+	budget Budget // its owner's business: only their own keys show it (OwnKey)
 }
 
 // Shortened is the key as it is shown: its last four characters.
@@ -138,6 +140,7 @@ func loadKeyShares(ctx context.Context, p db.V2KeySharesParams) ([]*KeyShareCard
 				LastUsageSuccess: nullBool(r.LastUsageSuccess), LastErrorCode: nullString(r.LastErrorCode),
 				OwnerID: r.OwnerID, OwnerName: r.OwnerName,
 				CreatedAt: r.KeyCreatedAt, ModifiedAt: r.KeyModifiedAt,
+				budget: budgetOf(r.BudgetEconomyEur, r.BudgetStopEur),
 			},
 			Self:             r.IsSelf,
 			Site:             r.Site,
@@ -246,7 +249,7 @@ func CheckKey(ctx context.Context, id uuid.UUID) (*KeyShareCard, error) {
 	if err != nil {
 		return nil, err
 	}
-	offer, ok := OfferFor(Payer{
+	offer, err := OfferFor(Payer{
 		ShareID:  share.ID,
 		KeyID:    share.Key.ID,
 		KeyName:  share.Key.Name,
@@ -255,7 +258,7 @@ func CheckKey(ctx context.Context, id uuid.UUID) (*KeyShareCard, error) {
 		Source:   obj.ApiKeyTypePersonal,
 		chosen:   true,
 	})
-	if !ok {
+	if err != nil {
 		return nil, badRequest(obj.ErrCodeInvalidPlatform, "the engine does not run platform %s", share.Key.Platform)
 	}
 	if err := CheckLive(ctx, offer); errors.Is(err, engine.ErrUnreachable) {

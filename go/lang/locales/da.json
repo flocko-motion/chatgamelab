@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Vælg AI-kvalitetsniveauet for dine spil, når du bruger din egen API-nøgle. Højere niveauer koster mere, men kan have højere kvalitet. Lad feltet være tomt for at bruge serverstandarden."
       },
+      "budget": {
+        "amounts": "Sparsom fra {{economy}}, stop ved {{stop}}",
+        "column": "Budget",
+        "edit": "Månedligt budget",
+        "estimated": "Et skøn. AI-udbyderens faktiske regning kan afvige.",
+        "modal": {
+          "description": "To beløb pr. kalendermåned, begge valgfrie. Alt, hvad denne nøgle betaler, tæller med, uanset hvor den er delt.",
+          "economy": "Sparsom fra",
+          "economyHint": "Fra dette beløb betaler nøglen kun for det sparsomme niveau, kun tekst.",
+          "invalid": "Et beløb i hele euro over nul, fx 20",
+          "stop": "Stop ved",
+          "stopBelowEconomy": "Skal være højere end beløbet for sparsom",
+          "stopHint": "Fra dette beløb betaler nøglen ikke mere i denne måned. Hvor der er en anden betaler, overtager den.",
+          "title": "Månedligt budget for {{name}}"
+        },
+        "noTurns": "Ingen træk betalt med denne nøgle de seneste 30 dage.",
+        "none": "Intet budget",
+        "renews": "Måneden starter forfra den {{date}}.",
+        "spentThisMonth": "Denne måned: {{spent}}",
+        "state": {
+          "economical": "Sparsom",
+          "open": "Inden for budget",
+          "spent": "Brugt op"
+        },
+        "turnCost": "Et træk koster i gennemsnit omkring {{cost}} (de seneste 30 dage)."
+      },
       "check": "Tjek nøgle",
       "createModal": {
         "keyDescription": "Din nøgle bliver krypteret og opbevaret sikkert.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Sæt workshop på pause",
         "isPausedHint": "Når den er på pause, ser deltagerne en låst overlay og kan ikke interagere med spil",
         "joined": "Deltog",
+        "limits": {
+          "audio": "Lyd",
+          "hint": "Uanset hvilken nøgle der betaler, bruger spil i denne workshop kun disse niveauer og funktioner.",
+          "images": "Billeder",
+          "title": "Grænser"
+        },
         "linkCopied": "Link kopieret",
         "linkCopiedMessage": "Invitationslinket er kopieret til din udklipsholder.",
         "loadError": "Kunne ikke indlæse workshops.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Accepter",
       "acknowledgeAll": "Markér alle som læst",
+      "budget": {
+        "estimated": "Et skøn.",
+        "keyEconomical": "Den har nået {{economy}} denne måned ({{spent}} indtil nu) og betaler kun for det sparsomme niveau, kun tekst, indtil {{renews}}.",
+        "keySpent": "Den har nået {{stop}} denne måned ({{spent}} indtil nu) og betaler ikke mere indtil {{renews}}."
+      },
       "decline": "Afvis",
       "declineConfirm": "Er du sikker på, at du vil afvise denne invitation?",
       "declineTitle": "Afvis invitation",
@@ -1542,12 +1579,14 @@
       "titleWithCount_one": "Notifikationer: {{count}} ny",
       "titleWithCount_other": "Notifikationer: {{count}} nye",
       "types": {
+        "keyEconomical": "Din nøgle “{{key}}” spiller nu sparsomt",
+        "keySpent": "Din nøgle “{{key}}” har brugt sit budget op",
         "newOrganisations_one": "En ny organisation har registreret sig",
         "newOrganisations_other": "{{count}} nye organisationer har registreret sig",
         "pageApproved": "Din organisations verificerede side er blevet godkendt",
         "pageTurnedDown": "Din organisations verificerede side blev ikke godkendt, eller godkendelsen blev trukket tilbage",
-        "pagesWaiting_one": "En godkendt side afventer godkendelse",
-        "pagesWaiting_other": "{{count}} godkendte sider afventer godkendelse"
+        "pagesWaiting_one": "En verificeret side afventer godkendelse",
+        "pagesWaiting_other": "{{count}} verificerede sider afventer godkendelse"
       },
       "workshopInvite": "Workshopinvitation",
       "workshopInviteDescription": "Du er blevet inviteret til at deltage i denne workshop."
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Denne workshop er deaktiveret. Kontakt din lærer eller workshoparrangør."
   },
   "mail": {
+    "budget": {
+      "economical": "Din API-nøgle “{{key}}” har i denne måned nået sit første beløb på {{economy}}. Indtil måneden starter forfra, betaler den kun for det sparsomme niveau, kun tekst, uden billeder og lyd.",
+      "economicalSubject": "{{siteName}}: Din nøgle “{{key}}” spiller nu sparsomt (budget)",
+      "estimated": "Et skøn ud fra AI-udbydernes priser; deres faktiske regning kan afvige.",
+      "greeting": "Hej {{name}},",
+      "renews": "Måneden starter forfra den {{renews}}.",
+      "signature": "Dit team hos {{siteName}}\n{{operatorName}}",
+      "spent": "Din API-nøgle “{{key}}” har i denne måned nået sit stopbeløb på {{stop}}. Indtil måneden starter forfra, betaler den ikke mere; hvor der er angivet en anden betaler, overtager den.",
+      "spentSoFar": "Brugt denne måned: {{spent}}",
+      "spentSubject": "{{siteName}}: Din nøgle “{{key}}” har brugt sit budget op",
+      "where": "Du kan se, hvad nøglen har kostet, og ændre dens budget under API-nøgler på {{siteName}}."
+    },
     "consent": {
       "address": "Adresse",
       "agreed": "På vegne af din organisation har du godkendt følgende samtykkeerklæring.",
@@ -2069,13 +2120,17 @@
       "greeting": "Hej {{name}},",
       "operator": "Operatør",
       "organisation": "Organisation",
-      "registered": "organisationen “{{organisation}}” er nu aktiv på {{siteName}}. Du er dens leder og kan nu oprette workshops.",
-      "renewed": "tak! {{siteName}} har nu organisationen “{{organisation}}”'s samtykke til den aktuelle samtykkeerklæring.",
+      "registered": "Organisationen “{{organisation}}” er nu aktiv på {{siteName}}. Du er dens leder og kan nu oprette workshops.",
+      "renewed": "Tak! {{siteName}} har nu organisationen “{{organisation}}”'s samtykke til den aktuelle samtykkeerklæring.",
       "signature": "Dit team hos {{siteName}}\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: organisationen “{{organisation}}” er aktiv – samtykkeerklæring",
       "subjectRenewed": "{{siteName}}: samtykkeerklæring for “{{organisation}}” bekræftet (version {{version}})",
       "version": "Version",
       "versionValue": "{{version}} (pr. {{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Forbindelsen til spillet blev afbrudt. Genindlæs for at prøve igen.",
+      "featuresReduced": "Fra nu af er billeder og lyd ikke tilgængelige; historien fortsætter som tekst.",
+      "featuresReducedImages": "Fra nu af er billeder ikke tilgængelige; historien fortsætter.",
+      "featuresReducedSound": "Fra nu af er lyd ikke tilgængelig; historien fortsætter som tekst.",
       "imageFailed": "Billedet til denne scene kunne ikke oprettes. Historien fortsætter.",
       "noMicrophone": "Ingen mikrofon. Tjek browserens tilladelse til denne side.",
       "notHeard": "Dine ord blev ikke registreret. Tal igen, eller skriv.",

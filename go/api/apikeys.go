@@ -1,6 +1,6 @@
 // package: api / schemaf endpoints
 // type:    logic
-// job:     lists, creates, renames, shares and deletes API keys, takes shares back, and sets an organisation's free-use key and a workshop's key
+// job:     lists, creates, renames, budgets, shares and deletes API keys, takes shares back, and sets an organisation's free-use key and a workshop's key
 // limits:  decides nothing: the core does (core/key.go, core/share_link.go)
 package api
 
@@ -375,4 +375,37 @@ func (SetWorkshopApiKeyEndpoint) Handle(ctx context.Context, req SetWorkshopApiK
 type SetWorkshopApiKeyReq struct {
 	ID            string  `path:"id"`
 	ApiKeyShareID *string `json:"apiKeyShareId"`
+}
+
+// ApiKeyBudgetResp is a key's monthly budget as its owner sees it.
+type ApiKeyBudgetResp = wire.KeyBudgetView
+
+// SetApiKeyBudgetReq is a key's monthly budget: two amounts in whole euros,
+// each optional; absent is not set.
+type SetApiKeyBudgetReq struct {
+	ID         string `path:"id"`
+	EconomyEUR *int32 `json:"economyEur,omitempty"`
+	StopEUR    *int32 `json:"stopEur,omitempty"`
+}
+
+// SetApiKeyBudgetEndpoint gives a key its monthly budget, for its owner.
+//
+// The key is named by one of its shares. From the first amount the key
+// pays only for the economy tier, text only; from the second it pays
+// nothing more that month. Answers the budget as it now stands.
+type SetApiKeyBudgetEndpoint struct{}
+
+func (SetApiKeyBudgetEndpoint) Method() string             { return "PUT" }
+func (SetApiKeyBudgetEndpoint) Path() string               { return "/api/apikeys/{id}/budget" }
+func (SetApiKeyBudgetEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (SetApiKeyBudgetEndpoint) Handle(ctx context.Context, req SetApiKeyBudgetReq) (ApiKeyBudgetResp, error) {
+	id, err := parseID(req.ID, "Invalid share ID")
+	if err != nil {
+		return ApiKeyBudgetResp{}, err
+	}
+	b, err := core.SetKeyBudget(ctx, id, core.Budget{EconomyEUR: req.EconomyEUR, StopEUR: req.StopEUR})
+	if err != nil {
+		return ApiKeyBudgetResp{}, err
+	}
+	return wire.KeyBudgetViewOf(*b), nil
 }

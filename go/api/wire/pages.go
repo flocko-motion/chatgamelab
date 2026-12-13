@@ -53,11 +53,13 @@ type OwnApiKeyView struct {
 	Key       ApiKeyView     `json:"key"`
 	SelfShare KeyShareView   `json:"selfShare"`
 	Shares    []KeyShareView `json:"shares"`
+	Budget    KeyBudgetView  `json:"budget"`
 }
 
 func OwnApiKeyViewPageOf(p core.Page[core.OwnKey], err error) (Page[OwnApiKeyView], error) {
 	return pageOf(p, err, func(k core.OwnKey) OwnApiKeyView {
-		v := OwnApiKeyView{Key: ApiKeyViewOf(k.Self), SelfShare: keyShareView(k.Self), Shares: make([]KeyShareView, len(k.Shares))}
+		v := OwnApiKeyView{Key: ApiKeyViewOf(k.Self), SelfShare: keyShareView(k.Self), Shares: make([]KeyShareView, len(k.Shares)),
+			Budget: KeyBudgetViewOf(k.Budget)}
 		for i, s := range k.Shares {
 			v.Shares[i] = keyShareView(s)
 		}

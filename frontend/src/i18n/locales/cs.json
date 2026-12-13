@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Zvolte úroveň kvality AI pro své hry při použití vlastního API klíče. Vyšší úrovně jsou dražší, ale mohou mít vyšší kvalitu. Nechte prázdné pro použití výchozí hodnoty serveru."
       },
+      "budget": {
+        "amounts": "Úsporně od {{economy}}, zastavit při {{stop}}",
+        "column": "Rozpočet",
+        "edit": "Měsíční rozpočet",
+        "estimated": "Jde o odhad. Skutečné vyúčtování od poskytovatele AI se může lišit.",
+        "modal": {
+          "description": "Dvě částky na kalendářní měsíc, obě nepovinné. Počítá se vše, co tento klíč platí, ať je sdílen kdekoli.",
+          "economy": "Úsporně od",
+          "economyHint": "Od této částky klíč platí už jen úspornou úroveň, pouze text.",
+          "invalid": "Částka v celých eurech nad nulou, např. 20",
+          "stop": "Zastavit při",
+          "stopBelowEconomy": "Musí být vyšší než částka pro úsporný režim",
+          "stopHint": "Od této částky klíč v tomto měsíci už nic neplatí. Kde je další plátce, převezme platbu on.",
+          "title": "Měsíční rozpočet pro {{name}}"
+        },
+        "noTurns": "Za posledních 30 dní nebyl tímto klíčem zaplacen žádný tah.",
+        "none": "Bez rozpočtu",
+        "renews": "Měsíc začíná znovu {{date}}.",
+        "spentThisMonth": "Tento měsíc: {{spent}}",
+        "state": {
+          "economical": "Úsporný režim",
+          "open": "V rámci rozpočtu",
+          "spent": "Vyčerpáno"
+        },
+        "turnCost": "Jeden tah stojí v průměru asi {{cost}} (posledních 30 dní)."
+      },
       "check": "Ověřit klíč",
       "createModal": {
         "keyDescription": "Váš klíč bude zašifrován a bezpečně uložen.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Pozastavit workshop",
         "isPausedHint": "Při pozastavení účastníci vidí uzamčenou vrstvu a nemohou s hrami pracovat",
         "joined": "Připojeni",
+        "limits": {
+          "audio": "Zvuk",
+          "hint": "Ať platí kterýkoli klíč, hry v tomto workshopu používají jen tyto úrovně a funkce.",
+          "images": "Obrázky",
+          "title": "Omezení"
+        },
         "linkCopied": "Odkaz zkopírován",
         "linkCopiedMessage": "Odkaz s pozvánkou byl zkopírován do schránky.",
         "loadError": "Nepodařilo se načíst workshopy.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Přijmout",
       "acknowledgeAll": "Označit vše jako přečtené",
+      "budget": {
+        "estimated": "Jde o odhad.",
+        "keyEconomical": "Tento měsíc dosáhl {{economy}} (zatím {{spent}}) a do {{renews}} platí už jen úspornou úroveň, pouze text.",
+        "keySpent": "Tento měsíc dosáhl {{stop}} (zatím {{spent}}) a do {{renews}} už nic neplatí."
+      },
       "decline": "Odmítnout",
       "declineConfirm": "Opravdu chcete odmítnout tuto pozvánku?",
       "declineTitle": "Odmítnout pozvánku",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Oznámení: {{count}} nové",
       "titleWithCount_other": "Oznámení: {{count}} nových",
       "types": {
+        "keyEconomical": "Váš klíč „{{key}}“ nyní hraje úsporně",
+        "keySpent": "Váš klíč „{{key}}“ vyčerpal svůj rozpočet",
         "newOrganisations_one": "Zaregistrovala se nová organizace",
         "newOrganisations_other": "Zaregistrovalo se {{count}} nových organizací",
         "pageApproved": "Ověřená stránka vaší organizace byla schválena",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Tento workshop byl deaktivován. Kontaktujte svého učitele nebo organizátora workshopu."
   },
   "mail": {
+    "budget": {
+      "economical": "váš API klíč „{{key}}“ tento měsíc dosáhl své první částky {{economy}}. Dokud měsíc nezačne znovu, platí už jen úspornou úroveň, pouze text, bez obrázků a zvuku.",
+      "economicalSubject": "{{siteName}}: váš klíč „{{key}}“ nyní hraje úsporně (rozpočet)",
+      "estimated": "Odhad podle cen poskytovatelů AI; jejich skutečné vyúčtování se může lišit.",
+      "greeting": "Dobrý den, {{name}},",
+      "renews": "Měsíc začíná znovu {{renews}}.",
+      "signature": "Váš tým {{siteName}}\n{{operatorName}}",
+      "spent": "váš API klíč „{{key}}“ tento měsíc dosáhl své částky pro zastavení {{stop}}. Dokud měsíc nezačne znovu, už nic neplatí; kde je nastaven další plátce, převezme platbu on.",
+      "spentSoFar": "Tento měsíc utraceno: {{spent}}",
+      "spentSubject": "{{siteName}}: váš klíč „{{key}}“ vyčerpal svůj rozpočet",
+      "where": "Kolik klíč stál, uvidíte v části API klíče na {{siteName}}; tam můžete změnit i jeho rozpočet."
+    },
     "consent": {
       "address": "Adresa",
       "agreed": "Jménem své organizace jste souhlasili s následujícím prohlášením o souhlasu.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: prohlášení o souhlasu pro „{{organisation}}“ potvrzeno (verze {{version}})",
       "version": "Verze",
       "versionValue": "{{version}} (stav k {{date}})"
+    },
+    "format": {
+      "date": "{{day}}. {{month}}. {{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Spojení se hrou bylo přerušeno. Načti stránku znovu a zkus to znovu.",
+      "featuresReduced": "Od této chvíle nejsou obrázky ani zvuk k dispozici; příběh pokračuje jako text.",
+      "featuresReducedImages": "Od této chvíle nejsou obrázky k dispozici; příběh pokračuje.",
+      "featuresReducedSound": "Od této chvíle není zvuk k dispozici; příběh pokračuje jako text.",
       "imageFailed": "Obrázek této scény se nepodařilo vytvořit. Příběh pokračuje.",
       "noMicrophone": "Žádný mikrofon. Zkontroluj oprávnění prohlížeče pro tuto stránku.",
       "notHeard": "Vaše slova nebyla zaznamenána. Řekněte to znovu nebo napište.",

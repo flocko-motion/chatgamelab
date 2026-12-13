@@ -75,7 +75,9 @@ export type NotificationType =
   | "newOrganisations"
   | "pagesWaiting"
   | "pageApproved"
-  | "pageTurnedDown";
+  | "pageTurnedDown"
+  | "keyEconomical"
+  | "keySpent";
 
 export type ModelType =
   | "tooling"
@@ -143,6 +145,8 @@ export type EventType =
   | "connected";
 
 export type EngineModelsReset = "assignments" | "entries";
+
+export type BudgetState = "open" | "economical" | "spent";
 
 export interface AcceptInviteResp {
   authToken?: string;
@@ -266,6 +270,16 @@ export interface Branding {
   supportEmail: string;
   termsUrl: string;
   websiteUrl: string;
+}
+
+export interface BudgetNoticeView {
+  /** @format uuid */
+  apiKeyId: string;
+  apiKeyName: string;
+  economyEur?: number;
+  renews: string;
+  spentEur: number;
+  stopEur?: number;
 }
 
 export interface CheckNameResp {
@@ -840,6 +854,15 @@ export interface JournalEntry {
   time: string;
 }
 
+export interface KeyBudgetView {
+  economyEur?: number;
+  renews: string;
+  spentEur: number;
+  state: BudgetState;
+  stopEur?: number;
+  turnCostEur?: number;
+}
+
 export interface KeyMeta {
   /** @format date-time */
   createdAt: string;
@@ -1012,6 +1035,7 @@ export interface NodeDetail {
 export interface NotificationView {
   /** @format date-time */
   at: string;
+  budget?: BudgetNoticeView;
   count: number;
   /** @format uuid */
   organisationId?: string;
@@ -1182,6 +1206,7 @@ export interface Over {
 }
 
 export interface OwnApiKeyView {
+  budget: KeyBudgetView;
   key: ApiKeyView;
   selfShare: KeyShareView;
   shares: KeyShareView[];
@@ -1436,6 +1461,11 @@ export interface SessionView {
 export interface SetActiveWorkshopReq {
   /** @format uuid */
   workshopId?: string;
+}
+
+export interface SetApiKeyBudgetReq {
+  economyEur?: number;
+  stopEur?: number;
 }
 
 export interface SetEngineModelEntryReq {
@@ -1737,6 +1767,9 @@ export interface UpdateWorkshopReq {
   active?: boolean;
   aiQualityTier?: string;
   allowGameSharing?: boolean;
+  allowedTiers?: string[];
+  allowsAudio?: boolean;
+  allowsImages?: boolean;
   isPaused?: boolean;
   name?: string;
   promptConstraints?: string;
@@ -2063,6 +2096,9 @@ export interface WorkshopView {
   active: boolean;
   aiQualityTier?: string;
   allowGameSharing: boolean;
+  allowedTiers?: string[];
+  allowsAudio: boolean;
+  allowsImages: boolean;
   /** @format uuid */
   defaultApiKeyShareId?: string;
   hasParticipants: boolean;
@@ -2489,6 +2525,29 @@ export class Api<
       this.request<KeyShareView, Error>({
         path: `/api/apikeys/${id}`,
         method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description The key is named by one of its shares. From the first amount the key pays only for the economy tier, text only; from the second it pays nothing more that month. Answers the budget as it now stands.
+     *
+     * @name PutApiApikeysIdBudget
+     * @summary Gives a key its monthly budget, for its owner.
+     * @request PUT:/api/apikeys/{id}/budget
+     * @secure
+     */
+    putApiApikeysIdBudget: (
+      id: string,
+      data: SetApiKeyBudgetReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<KeyBudgetView, Error>({
+        path: `/api/apikeys/${id}/budget`,
+        method: "PUT",
         body: data,
         secure: true,
         type: "application/json",
@@ -5607,7 +5666,7 @@ export class Api<
       }),
 
     /**
-     * @description Only what is given changes. An empty aiQualityTier, promptConstraints or publicDescription removes it; an empty publicLinks list clears the links. Switching public off ends the public page's share links.
+     * @description Only what is given changes. An empty aiQualityTier, promptConstraints or publicDescription removes it; an empty publicLinks list clears the links; an empty allowedTiers list allows every tier. Switching public off ends the public page's share links.
      *
      * @name PatchApiWorkshopsId
      * @summary Changes a workshop and answers with it as stored.

@@ -41,6 +41,13 @@ const (
 	// verified page down or withdrew its approval since, for whoever lists
 	// it. A change of its site by the organisation is no turning down.
 	NotificationPageTurnedDown NotificationType = "pageTurnedDown"
+	// NotificationKeyEconomical: one of the caller's keys reached the first
+	// amount of its budget this month, and pays only for economy, text only
+	// (budget_notice.go). About the key.
+	NotificationKeyEconomical NotificationType = "keyEconomical"
+	// NotificationKeySpent: one of the caller's keys reached the second
+	// amount of its budget, and pays nothing more this month. About the key.
+	NotificationKeySpent NotificationType = "keySpent"
 )
 
 // Notification is one entry of the caller's bell.
@@ -52,6 +59,9 @@ type Notification struct {
 	// OrganisationID is the organisation it is about, for a type about the
 	// caller's own: where it leads.
 	OrganisationID *uuid.UUID
+	// Budget is what a key's budget entry says, for a type about a key's
+	// budget: where it leads is the key's costs.
+	Budget *BudgetNotice
 }
 
 // notificationRule is one type: whether the caller holds it, and what is
@@ -60,15 +70,19 @@ type notificationRule struct {
 	typ   NotificationType
 	holds func(ctx context.Context) bool
 	news  func(ctx context.Context, user uuid.UUID) ([]Notification, error)
+	// aboutOne: each entry is about one thing, acknowledged by its subject
+	aboutOne bool
 }
 
 // notificationRules are the types, each held through the grant that opens
 // what it tells about.
 var notificationRules = []notificationRule{
-	{NotificationNewOrganisations, mayHearOfNewOrganisations, newOrganisationsNews},
-	{NotificationPagesWaiting, mayApproveVerifiedPages, pagesWaitingNews},
-	{NotificationPageApproved, mayHearOfOwnVerifiedPage, pageApprovedNews},
-	{NotificationPageTurnedDown, mayHearOfOwnVerifiedPage, pageTurnedDownNews},
+	{NotificationNewOrganisations, mayHearOfNewOrganisations, newOrganisationsNews, false},
+	{NotificationPagesWaiting, mayApproveVerifiedPages, pagesWaitingNews, false},
+	{NotificationPageApproved, mayHearOfOwnVerifiedPage, pageApprovedNews, false},
+	{NotificationPageTurnedDown, mayHearOfOwnVerifiedPage, pageTurnedDownNews, false},
+	{NotificationKeyEconomical, mayHearOfOwnKeys, budgetNews(NotificationKeyEconomical, BudgetEconomical), true},
+	{NotificationKeySpent, mayHearOfOwnKeys, budgetNews(NotificationKeySpent, BudgetSpent), true},
 }
 
 // mayHearOfNewOrganisations: whoever lists every organisation is told of
@@ -108,7 +122,9 @@ func Notifications(ctx context.Context) ([]Notification, error) {
 
 // AcknowledgeNotification acknowledges the caller's notifications of type
 // t (about subject, for a type about one thing) up to upTo, at most now;
-// nil is now. A type the caller does not hold is not found.
+// nil is now. A type the caller does not hold is not found. A subject is
+// any id: acknowledging something that is not the caller's tells them
+// nothing and changes nothing they see of others.
 func AcknowledgeNotification(ctx context.Context, t NotificationType, subject *uuid.UUID, upTo *time.Time) error {
 	i := slices.IndexFunc(notificationRules, func(r notificationRule) bool { return r.typ == t })
 	if i < 0 {
@@ -118,7 +134,10 @@ func AcknowledgeNotification(ctx context.Context, t NotificationType, subject *u
 	if user == nil || !notificationRules[i].holds(ctx) {
 		return ErrNotFound
 	}
-	if subject != nil {
+	switch rule := notificationRules[i]; {
+	case rule.aboutOne && subject == nil:
+		return refuse("notifications of type %q are about one thing: name it as the subject", t)
+	case !rule.aboutOne && subject != nil:
 		return refuse("notifications of type %q are about no one thing: leave out the subject", t)
 	}
 	return store.Queries().V2AcknowledgeNotification(ctx, db.V2AcknowledgeNotificationParams{

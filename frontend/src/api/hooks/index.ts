@@ -15,6 +15,7 @@ export {
   useCheckApiKey,
   useDeleteApiKey,
   useSetDefaultApiKey,
+  useSetApiKeyBudget,
   useInstitutionApiKeys,
   useApiKeyGameShares,
   useShareApiKeyWithInstitution,

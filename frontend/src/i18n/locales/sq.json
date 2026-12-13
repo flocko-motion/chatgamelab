@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Zgjidhni nivelin e cilësisë së AI për lojërat tuaja kur përdorni çelësin tuaj API. Nivelet më të larta kushtojnë më shumë por mund të kenë cilësi më të mirë. Lëreni bosh për të përdorur parazgjedhjen e serverit."
       },
+      "budget": {
+        "amounts": "Ekonomik nga {{economy}}, ndalim te {{stop}}",
+        "column": "Buxheti",
+        "edit": "Buxheti mujor",
+        "estimated": "Një vlerësim. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
+        "modal": {
+          "description": "Dy shuma për muaj kalendarik, të dyja fakultative. Llogaritet gjithçka që paguan ky çelës, kudo që është ndarë.",
+          "economy": "Ekonomik nga",
+          "economyHint": "Nga kjo shumë çelësi paguan vetëm nivelin ekonomik, vetëm tekst.",
+          "invalid": "Një shumë në euro të plota mbi zero, p.sh. 20",
+          "stop": "Ndalim te",
+          "stopBelowEconomy": "Duhet të jetë më e lartë se shuma për mënyrën ekonomike",
+          "stopHint": "Nga kjo shumë çelësi nuk paguan më asgjë këtë muaj. Aty ku ka një pagues tjetër, e merr përsipër ai.",
+          "title": "Buxheti mujor për {{name}}"
+        },
+        "noTurns": "Në 30 ditët e fundit nuk u pagua asnjë raund me këtë çelës.",
+        "none": "Pa buxhet",
+        "renews": "Muaji fillon nga e para më {{date}}.",
+        "spentThisMonth": "Këtë muaj: {{spent}}",
+        "state": {
+          "economical": "Ekonomik",
+          "open": "Brenda buxhetit",
+          "spent": "I shpenzuar"
+        },
+        "turnCost": "Një raund kushton mesatarisht rreth {{cost}} (30 ditët e fundit)."
+      },
       "check": "Kontrollo çelësin",
       "createModal": {
         "keyDescription": "Çelësi juaj do të enkriptohet dhe do të ruhet në mënyrë të sigurt.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Pusho punëtorinë",
         "isPausedHint": "Kur është në pauzë, pjesëmarrësit shohin një mbulim të bllokuar dhe nuk mund të ndërveprojnë me lojërat",
         "joined": "U bashkua",
+        "limits": {
+          "audio": "Audio",
+          "hint": "Cilido çelës që paguan, lojërat në këtë punëtori përdorin vetëm këto nivele dhe funksione.",
+          "images": "Imazhe",
+          "title": "Kufijtë"
+        },
         "linkCopied": "Lidhja u kopjua",
         "linkCopiedMessage": "Lidhja e ftesës u kopjua në kujtesën tuaj.",
         "loadError": "Dështoi ngarkimi i punëtorive.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Prano",
       "acknowledgeAll": "Shënoji të gjitha si të lexuara",
+      "budget": {
+        "estimated": "Një vlerësim.",
+        "keyEconomical": "Çelësi ka arritur {{economy}} këtë muaj ({{spent}} deri tani) dhe deri më {{renews}} paguan vetëm nivelin ekonomik, vetëm tekst.",
+        "keySpent": "Çelësi ka arritur {{stop}} këtë muaj ({{spent}} deri tani) dhe deri më {{renews}} nuk paguan më asgjë."
+      },
       "decline": "Refuzo",
       "declineConfirm": "Jeni i sigurt që doni ta refuzoni këtë ftesë?",
       "declineTitle": "Refuzo ftesën",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Njoftime: {{count}} i ri",
       "titleWithCount_other": "Njoftime: {{count}} të reja",
       "types": {
+        "keyEconomical": "Çelësi juaj “{{key}}” tani luan në mënyrë ekonomike",
+        "keySpent": "Çelësi juaj “{{key}}” e ka shpenzuar buxhetin",
         "newOrganisations_one": "Është regjistruar një organizatë e re",
         "newOrganisations_other": "Janë regjistruar {{count}} organizata të reja",
         "pageApproved": "Faqja e verifikuar e organizatës suaj është miratuar",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Kjo punëtori është çaktivizuar. Ju lutemi kontaktoni mësuesin ose organizatorin e punëtorisë."
   },
   "mail": {
+    "budget": {
+      "economical": "Çelësi juaj API “{{key}}” ka arritur këtë muaj shumën e parë prej {{economy}}. Derisa muaji të fillojë nga e para, ai paguan vetëm nivelin ekonomik, vetëm tekst, pa imazhe dhe zë.",
+      "economicalSubject": "{{siteName}}: çelësi juaj “{{key}}” tani luan në mënyrë ekonomike (buxheti)",
+      "estimated": "Një vlerësim sipas çmimeve të ofruesve të IA-së; fatura e tyre reale mund të ndryshojë.",
+      "greeting": "Përshëndetje {{name}},",
+      "renews": "Muaji fillon nga e para më {{renews}}.",
+      "signature": "Ekipi juaj i {{siteName}}\n{{operatorName}}",
+      "spent": "Çelësi juaj API “{{key}}” ka arritur këtë muaj shumën e ndalimit prej {{stop}}. Derisa muaji të fillojë nga e para, ai nuk paguan më asgjë; aty ku është caktuar një pagues tjetër, e merr përsipër ai.",
+      "spentSoFar": "Shpenzuar këtë muaj: {{spent}}",
+      "spentSubject": "{{siteName}}: çelësi juaj “{{key}}” e ka shpenzuar buxhetin",
+      "where": "Sa ka kushtuar çelësi, mund ta shihni te Çelësat API në {{siteName}}; aty mund të ndryshoni edhe buxhetin e tij."
+    },
     "consent": {
       "address": "Adresa",
       "agreed": "Në emër të organizatës suaj, ju pranuat deklaratën e mëposhtme të pëlqimit.",
@@ -2069,13 +2120,17 @@
       "greeting": "Përshëndetje {{name}},",
       "operator": "Drejtuesi",
       "organisation": "Organizata",
-      "registered": "organizata “{{organisation}}” tani është aktive në {{siteName}}. Ju jeni drejtuesi i saj dhe tani mund të krijoni punëtori.",
-      "renewed": "faleminderit! {{siteName}} tani ka pëlqimin e organizatës “{{organisation}}” për deklaratën aktuale të pëlqimit.",
+      "registered": "Organizata “{{organisation}}” tani është aktive në {{siteName}}. Ju jeni drejtuesi i saj dhe tani mund të krijoni punëtori.",
+      "renewed": "Faleminderit! {{siteName}} tani ka pëlqimin e organizatës “{{organisation}}” për deklaratën aktuale të pëlqimit.",
       "signature": "Ekipi juaj i {{siteName}}\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: organizata “{{organisation}}” është aktive – deklarata e pëlqimit",
       "subjectRenewed": "{{siteName}}: deklarata e pëlqimit për “{{organisation}}” u konfirmua (versioni {{version}})",
       "version": "Versioni",
       "versionValue": "{{version}} (më {{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Lidhja me lojën u ndërpre. Ringarko faqen për të provuar sërish.",
+      "featuresReduced": "Që tani e tutje imazhet dhe zëri nuk janë të disponueshme; historia vazhdon si tekst.",
+      "featuresReducedImages": "Që tani e tutje imazhet nuk janë të disponueshme; historia vazhdon.",
+      "featuresReducedSound": "Që tani e tutje zëri nuk është i disponueshëm; historia vazhdon si tekst.",
       "imageFailed": "Imazhi për këtë skenë nuk mund të krijohej. Historia vazhdon.",
       "noMicrophone": "Nuk ka mikrofon. Kontrollo lejen e shfletuesit për këtë faqe.",
       "notHeard": "Fjalët e tua nuk u dëgjuan. Fol përsëri ose shkruaj.",

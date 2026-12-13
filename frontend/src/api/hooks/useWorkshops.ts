@@ -86,6 +86,9 @@ export function useUpdateWorkshop() {
       isPaused?: boolean;
       allowGameSharing?: boolean;
       // Omitted keeps the current value on the server.
+      allowedTiers?: string[];
+      allowsImages?: boolean;
+      allowsAudio?: boolean;
       publicSlug?: string;
       publicDescription?: string;
       publicLinks?: PublicWorkshopLink[];
@@ -103,6 +106,9 @@ export function useUpdateWorkshop() {
         promptConstraints: data.promptConstraints,
         isPaused: data.isPaused ?? false,
         allowGameSharing: data.allowGameSharing ?? false,
+        allowedTiers: data.allowedTiers,
+        allowsImages: data.allowsImages,
+        allowsAudio: data.allowsAudio,
       });
       return response.data;
     },

@@ -2,6 +2,7 @@ package core
 
 import (
 	"database/sql"
+	"maps"
 	"testing"
 
 	"engine"
@@ -26,20 +27,31 @@ func problemOf(t *testing.T, err error) engine.Problem {
 	return engine.RefusalOf(err).Problem
 }
 
-// An offer allows the resolved tier alone, with every toggle its platform
-// has, on by default, and leaves the player nothing to choose.
-func TestOfferForAllowsTheResolvedTierOnly(t *testing.T) {
-	share := uuid.New()
-	o, ok := OfferFor(candidate("openai", "high", share))
-	if !ok {
-		t.Fatal("openai is no platform of the engine's")
+func everyTier(t engine.Toggles) map[engine.Tier]engine.Toggles {
+	return map[engine.Tier]engine.Toggles{engine.TierLow: t, engine.TierMedium: t, engine.TierHigh: t}
+}
+
+func offerOf(t *testing.T, p Payer) PayerOffer {
+	t.Helper()
+	o, err := OfferFor(p)
+	if err != nil {
+		t.Fatalf("no offer: %v", err)
 	}
+	return o
+}
+
+// Without limits an offer allows every tier with every toggle its platform
+// has; the preferred tier is the default, with everything on, and the
+// player has nothing to choose.
+func TestOfferWithoutLimitsAllowsEveryTier(t *testing.T) {
+	share := uuid.New()
+	o := offerOf(t, candidate("openai", "high", share))
 	offer, toggles := o.Offer, o.Toggles
 	if offer.ID != share.String() {
 		t.Errorf("offer ID %q, want the key share's %q", offer.ID, share)
 	}
-	if len(offer.Caveats.Allow) != 1 || offer.Caveats.Allow[engine.TierHigh] != toggles {
-		t.Errorf("allowance %v, want only high with %v", offer.Caveats.Allow, toggles)
+	if !maps.Equal(offer.Caveats.Allow, everyTier(toggles)) {
+		t.Errorf("allowance %v, want every tier with %v", offer.Caveats.Allow, toggles)
 	}
 	if offer.Caveats.Default != (engine.Choice{Tier: engine.TierHigh, Toggles: toggles}) {
 		t.Errorf("default %v", offer.Caveats.Default)
@@ -52,20 +64,130 @@ func TestOfferForAllowsTheResolvedTierOnly(t *testing.T) {
 	}
 }
 
+// The caveats are what every limit allows: a share up to balanced and a
+// workshop without images leave economy and balanced, without images; the
+// preference high gives way to the nearest tier below.
+func TestCaveatsAreTheCommonMinimumOfTheLimits(t *testing.T) {
+	p := candidate("openai", "high", uuid.New())
+	p.limits = []limit{
+		{source: "share", tiers: tiersUpTo(engine.TierMedium)},
+		{source: "workshop", noImages: true},
+	}
+	o := offerOf(t, p)
+	platform := platformToggles(t, "openai")
+	want := platform.With(engine.ToggleImages, false)
+	if !maps.Equal(o.Offer.Caveats.Allow, map[engine.Tier]engine.Toggles{engine.TierLow: want, engine.TierMedium: want}) {
+		t.Errorf("allowance %v", o.Offer.Caveats.Allow)
+	}
+	if o.Offer.Caveats.Default != (engine.Choice{Tier: engine.TierMedium, Toggles: want}) {
+		t.Errorf("default %v, want balanced without images", o.Offer.Caveats.Default)
+	}
+	if o.Toggles != want {
+		t.Errorf("toggles %v, want %v", o.Toggles, want)
+	}
+}
+
+// A preference below what the limits allow takes the lowest allowed tier.
+func TestAPreferenceBelowTheLimitsTakesTheLowestAllowed(t *testing.T) {
+	p := candidate("openai", "low", uuid.New())
+	p.limits = []limit{{source: "workshop", tiers: []engine.Tier{engine.TierHigh}}}
+	if got := offerOf(t, p).Offer.Caveats.Default.Tier; got != engine.TierHigh {
+		t.Errorf("default tier %s, want high", got)
+	}
+}
+
+// Limits that leave no tier make no offer: the next payer is tried.
+func TestLimitsWithoutACommonTierMakeNoOffer(t *testing.T) {
+	p := candidate("openai", "medium", uuid.New())
+	p.limits = []limit{
+		{source: "share", tiers: tiersUpTo(engine.TierMedium)},
+		{source: "workshop", tiers: []engine.Tier{engine.TierHigh}},
+	}
+	if _, err := OfferFor(p); problemOf(t, err) != engine.ProblemNoKey {
+		t.Errorf("%v, want a no_key refusal", err)
+	}
+}
+
+// An economical key pays only for the economy tier, text only, whatever is
+// preferred.
+func TestAnEconomicalKeyPaysForEconomyTextOnly(t *testing.T) {
+	p := candidate("openai", "high", uuid.New())
+	p.Budget = BudgetEconomical
+	o := offerOf(t, p)
+	if !maps.Equal(o.Offer.Caveats.Allow, map[engine.Tier]engine.Toggles{engine.TierLow: {}}) {
+		t.Errorf("allowance %v, want economy with no toggle", o.Offer.Caveats.Allow)
+	}
+	if o.Offer.Caveats.Default != (engine.Choice{Tier: engine.TierLow}) {
+		t.Errorf("default %v", o.Offer.Caveats.Default)
+	}
+}
+
+// A spent key pays nothing: the next payer takes over, and without one the
+// refusal is no key, saying nothing of budgets.
+func TestASpentKeyPaysNothing(t *testing.T) {
+	spent := candidate("mock", "medium", uuid.New())
+	spent.Budget = BudgetSpent
+	next := candidate("mock", "medium", uuid.New())
+
+	offers, refused := Offers([]Payer{spent, next}, nil)
+	if len(offers) != 1 || offers[0].Payer.KeyID != next.KeyID {
+		t.Errorf("offers %v, want the next payer's alone", offers)
+	}
+	if problemOf(t, refused) != engine.ProblemNoKey {
+		t.Errorf("refusal %v, want no_key", refused)
+	}
+
+	start := &GameStart{}
+	start.Offers, start.Refused = Offers([]Payer{spent}, nil)
+	if got := problemOf(t, start.Playable()); got != engine.ProblemNoKey {
+		t.Errorf("problem %q, want no_key", got)
+	}
+}
+
+// A workshop without audio plays on any key without it; a genre that needs
+// live audio goes to the next payer.
+func TestAGenreTheLimitsLeaveOutGoesToTheNextPayer(t *testing.T) {
+	quiet := candidate("openai", "medium", uuid.New())
+	quiet.limits = []limit{{source: "workshop", noImages: true, noAudio: true}}
+	if got := offerOf(t, quiet).Toggles; got != (engine.Toggles{}) {
+		t.Errorf("toggles %v, want none", got)
+	}
+	free := candidate("openai", "medium", uuid.New())
+
+	offers, refused := Offers([]Payer{quiet, free}, RunsGenre(engine.GenreDiscussion))
+	if len(offers) != 1 || offers[0].Payer.KeyID != free.KeyID {
+		t.Errorf("offers %v, want only the key without the workshop's limit", offers)
+	}
+	if problemOf(t, refused) != engine.ProblemGenre {
+		t.Errorf("refusal %v, want genre", refused)
+	}
+}
+
+func platformToggles(t *testing.T, platform string) engine.Toggles {
+	t.Helper()
+	for _, info := range engine.Platforms() {
+		if info.ID == engine.Platform(platform) {
+			return info.Toggles
+		}
+	}
+	t.Fatalf("no platform %s", platform)
+	return engine.Toggles{}
+}
+
 // An offer is named by the share that pays, and reads the tier max as high.
 func TestOfferIsNamedByItsShare(t *testing.T) {
 	c := candidate("openai", "max", uuid.New())
-	o, _ := OfferFor(c)
+	o := offerOf(t, c)
 	if o.Offer.ID != c.ShareID.String() {
 		t.Errorf("offer ID %q, want the share's %q", o.Offer.ID, c.ShareID)
 	}
-	if _, ok := o.Offer.Caveats.Allow[engine.TierHigh]; !ok {
-		t.Errorf("max is not read as high: %v", o.Offer.Caveats.Allow)
+	if o.Offer.Caveats.Default.Tier != engine.TierHigh {
+		t.Errorf("max is not read as high: %v", o.Offer.Caveats.Default)
 	}
 }
 
 func TestOfferForAnUnknownPlatform(t *testing.T) {
-	if _, ok := OfferFor(candidate("nonesuch", "low", uuid.New())); ok {
+	if _, err := OfferFor(candidate("nonesuch", "low", uuid.New())); err == nil {
 		t.Error("an unknown platform made an offer")
 	}
 }
@@ -129,5 +251,27 @@ func TestNoPayerIsNoKey(t *testing.T) {
 	start := &GameStart{}
 	if got := problemOf(t, start.Playable()); got != engine.ProblemNoKey {
 		t.Errorf("problem %q, want no_key", got)
+	}
+}
+
+// The tier preferred is the most specific one set: the person's own over the
+// workshop's over the site's default, medium where none is set.
+func TestThePreferredTierIsTheMostSpecificSet(t *testing.T) {
+	set := func(tier string) sql.NullString { return sql.NullString{String: tier, Valid: true} }
+	for _, c := range []struct {
+		name          string
+		site          string
+		workshop, own sql.NullString
+		want          string
+	}{
+		{"nothing set", "", sql.NullString{}, sql.NullString{}, "medium"},
+		{"the site's", "low", sql.NullString{}, sql.NullString{}, "low"},
+		{"the workshop's over the site's", "low", set("high"), sql.NullString{}, "high"},
+		{"the own over the workshop's", "low", set("high"), set("medium"), "medium"},
+		{"an empty one is not set", "low", set(""), set(""), "low"},
+	} {
+		if got := preferredTier(c.site, c.workshop, c.own); got != c.want {
+			t.Errorf("%s: %q, want %q", c.name, got, c.want)
+		}
 	}
 }

@@ -20,6 +20,27 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for BudgetState.
+const (
+	BudgetStateEconomical BudgetState = "economical"
+	BudgetStateOpen       BudgetState = "open"
+	BudgetStateSpent      BudgetState = "spent"
+)
+
+// Valid indicates whether the value is a known member of the BudgetState enum.
+func (e BudgetState) Valid() bool {
+	switch e {
+	case BudgetStateEconomical:
+		return true
+	case BudgetStateOpen:
+		return true
+	case BudgetStateSpent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EngineModelsReset.
 const (
 	EngineModelsResetAssignments EngineModelsReset = "assignments"
@@ -367,6 +388,8 @@ func (e ModelType) Valid() bool {
 
 // Defines values for NotificationType.
 const (
+	NotificationTypeKeyEconomical    NotificationType = "keyEconomical"
+	NotificationTypeKeySpent         NotificationType = "keySpent"
 	NotificationTypeNewOrganisations NotificationType = "newOrganisations"
 	NotificationTypePageApproved     NotificationType = "pageApproved"
 	NotificationTypePageTurnedDown   NotificationType = "pageTurnedDown"
@@ -376,6 +399,10 @@ const (
 // Valid indicates whether the value is a known member of the NotificationType enum.
 func (e NotificationType) Valid() bool {
 	switch e {
+	case NotificationTypeKeyEconomical:
+		return true
+	case NotificationTypeKeySpent:
+		return true
 	case NotificationTypeNewOrganisations:
 		return true
 	case NotificationTypePageApproved:
@@ -1092,6 +1119,19 @@ type Branding struct {
 	WebsiteUrl        string `json:"websiteUrl"`
 }
 
+// BudgetNoticeView defines model for BudgetNoticeView.
+type BudgetNoticeView struct {
+	ApiKeyId   openapi_types.UUID `json:"apiKeyId"`
+	ApiKeyName string             `json:"apiKeyName"`
+	EconomyEur *int               `json:"economyEur,omitempty"`
+	Renews     string             `json:"renews"`
+	SpentEur   float32            `json:"spentEur"`
+	StopEur    *int               `json:"stopEur,omitempty"`
+}
+
+// BudgetState defines model for BudgetState.
+type BudgetState string
+
 // CheckNameResp defines model for CheckNameResp.
 type CheckNameResp struct {
 	Available bool  `json:"available"`
@@ -1695,6 +1735,16 @@ type JournalEntry struct {
 	Time   time.Time `json:"time"`
 }
 
+// KeyBudgetView defines model for KeyBudgetView.
+type KeyBudgetView struct {
+	EconomyEur  *int        `json:"economyEur,omitempty"`
+	Renews      string      `json:"renews"`
+	SpentEur    float32     `json:"spentEur"`
+	State       BudgetState `json:"state"`
+	StopEur     *int        `json:"stopEur,omitempty"`
+	TurnCostEur *float32    `json:"turnCostEur,omitempty"`
+}
+
 // KeyMeta defines model for KeyMeta.
 type KeyMeta struct {
 	CreatedAt  time.Time `json:"createdAt"`
@@ -1890,6 +1940,7 @@ type NotificationType string
 // NotificationView defines model for NotificationView.
 type NotificationView struct {
 	At             time.Time           `json:"at"`
+	Budget         *BudgetNoticeView   `json:"budget,omitempty"`
 	Count          int                 `json:"count"`
 	OrganisationId *openapi_types.UUID `json:"organisationId,omitempty"`
 	Subject        *openapi_types.UUID `json:"subject,omitempty"`
@@ -2077,6 +2128,7 @@ type OwnApiKeySort string
 
 // OwnApiKeyView defines model for OwnApiKeyView.
 type OwnApiKeyView struct {
+	Budget    KeyBudgetView  `json:"budget"`
 	Key       ApiKeyView     `json:"key"`
 	SelfShare KeyShareView   `json:"selfShare"`
 	Shares    []KeyShareView `json:"shares"`
@@ -2373,6 +2425,12 @@ type SessionView struct {
 // SetActiveWorkshopReq defines model for SetActiveWorkshopReq.
 type SetActiveWorkshopReq struct {
 	WorkshopId *openapi_types.UUID `json:"workshopId,omitempty"`
+}
+
+// SetApiKeyBudgetReq defines model for SetApiKeyBudgetReq.
+type SetApiKeyBudgetReq struct {
+	EconomyEur *int `json:"economyEur,omitempty"`
+	StopEur    *int `json:"stopEur,omitempty"`
 }
 
 // SetEngineModelEntryReq defines model for SetEngineModelEntryReq.
@@ -2699,6 +2757,9 @@ type UpdateWorkshopReq struct {
 	Active                     *bool                 `json:"active,omitempty"`
 	AiQualityTier              *string               `json:"aiQualityTier,omitempty"`
 	AllowGameSharing           *bool                 `json:"allowGameSharing,omitempty"`
+	AllowedTiers               *[]string             `json:"allowedTiers,omitempty"`
+	AllowsAudio                *bool                 `json:"allowsAudio,omitempty"`
+	AllowsImages               *bool                 `json:"allowsImages,omitempty"`
 	IsPaused                   *bool                 `json:"isPaused,omitempty"`
 	Name                       *string               `json:"name,omitempty"`
 	PromptConstraints          *string               `json:"promptConstraints,omitempty"`
@@ -3041,6 +3102,9 @@ type WorkshopView struct {
 	Active                     bool                      `json:"active"`
 	AiQualityTier              *string                   `json:"aiQualityTier,omitempty"`
 	AllowGameSharing           bool                      `json:"allowGameSharing"`
+	AllowedTiers               *[]string                 `json:"allowedTiers,omitempty"`
+	AllowsAudio                bool                      `json:"allowsAudio"`
+	AllowsImages               bool                      `json:"allowsImages"`
 	DefaultApiKeyShareId       *openapi_types.UUID       `json:"defaultApiKeyShareId,omitempty"`
 	HasParticipants            bool                      `json:"hasParticipants"`
 	HasSettings                bool                      `json:"hasSettings"`
@@ -3236,6 +3300,9 @@ type PatchApiApikeysIdJSONRequestBody = UpdateApiKeyReq
 
 // PostApiApikeysIdJSONRequestBody defines body for PostApiApikeysId for application/json ContentType.
 type PostApiApikeysIdJSONRequestBody = ShareApiKeyReq
+
+// PutApiApikeysIdBudgetJSONRequestBody defines body for PutApiApikeysIdBudget for application/json ContentType.
+type PutApiApikeysIdBudgetJSONRequestBody = SetApiKeyBudgetReq
 
 // PostApiApikeysIdSharesJSONRequestBody defines body for PostApiApikeysIdShares for application/json ContentType.
 type PostApiApikeysIdSharesJSONRequestBody = ShareApiKeyReq
@@ -3555,6 +3622,28 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/apikeys/{id} (the `PostApiApikeysId` operationId).
 	PostApiApikeysId(ctx context.Context, id string, body PostApiApikeysIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiApikeysIdBudgetWithBody Gives a key its monthly budget, for its owner.
+	//
+	// The key is named by one of its shares. From the first amount the key
+	// pays only for the economy tier, text only; from the second it pays
+	// nothing more that month. Answers the budget as it now stands.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+	PutApiApikeysIdBudgetWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiApikeysIdBudget Gives a key its monthly budget, for its owner.
+	//
+	// The key is named by one of its shares. From the first amount the key
+	// pays only for the economy tier, text only; from the second it pays
+	// nothing more that month. Answers the budget as it now stands.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+	PutApiApikeysIdBudget(ctx context.Context, id string, body PutApiApikeysIdBudgetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiApikeysIdCheck Checks a key with its provider, for its owner, and
 	//
@@ -5727,7 +5816,8 @@ type ClientInterface interface {
 	// PatchApiWorkshopsIdWithBody Changes a workshop and answers with it as stored.
 	//
 	// Only what is given changes. An empty aiQualityTier, promptConstraints or
-	// publicDescription removes it; an empty publicLinks list clears the links.
+	// publicDescription removes it; an empty publicLinks list clears the links;
+	// an empty allowedTiers list allows every tier.
 	// Switching public off ends the public page's share links.
 	//
 	// Takes any type of body and a specified content type.
@@ -5738,7 +5828,8 @@ type ClientInterface interface {
 	// PatchApiWorkshopsId Changes a workshop and answers with it as stored.
 	//
 	// Only what is given changes. An empty aiQualityTier, promptConstraints or
-	// publicDescription removes it; an empty publicLinks list clears the links.
+	// publicDescription removes it; an empty publicLinks list clears the links;
+	// an empty allowedTiers list allows every tier.
 	// Switching public off ends the public page's share links.
 	//
 	// Takes a body of the `application/json` content type.
@@ -5947,6 +6038,48 @@ func (c *Client) PostApiApikeysIdWithBody(ctx context.Context, id string, conten
 // Corresponds with POST /api/apikeys/{id} (the `PostApiApikeysId` operationId).
 func (c *Client) PostApiApikeysId(ctx context.Context, id string, body PostApiApikeysIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostApiApikeysIdRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiApikeysIdBudgetWithBody Gives a key its monthly budget, for its owner.
+//
+// The key is named by one of its shares. From the first amount the key
+// pays only for the economy tier, text only; from the second it pays
+// nothing more that month. Answers the budget as it now stands.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+func (c *Client) PutApiApikeysIdBudgetWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiApikeysIdBudgetRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiApikeysIdBudget Gives a key its monthly budget, for its owner.
+//
+// The key is named by one of its shares. From the first amount the key
+// pays only for the economy tier, text only; from the second it pays
+// nothing more that month. Answers the budget as it now stands.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+func (c *Client) PutApiApikeysIdBudget(ctx context.Context, id string, body PutApiApikeysIdBudgetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiApikeysIdBudgetRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10258,7 +10391,8 @@ func (c *Client) GetApiWorkshopsId(ctx context.Context, id string, reqEditors ..
 // PatchApiWorkshopsIdWithBody Changes a workshop and answers with it as stored.
 //
 // Only what is given changes. An empty aiQualityTier, promptConstraints or
-// publicDescription removes it; an empty publicLinks list clears the links.
+// publicDescription removes it; an empty publicLinks list clears the links;
+// an empty allowedTiers list allows every tier.
 // Switching public off ends the public page's share links.
 //
 // Takes any type of body and a specified content type.
@@ -10279,7 +10413,8 @@ func (c *Client) PatchApiWorkshopsIdWithBody(ctx context.Context, id string, con
 // PatchApiWorkshopsId Changes a workshop and answers with it as stored.
 //
 // Only what is given changes. An empty aiQualityTier, promptConstraints or
-// publicDescription removes it; an empty publicLinks list clears the links.
+// publicDescription removes it; an empty publicLinks list clears the links;
+// an empty allowedTiers list allows every tier.
 // Switching public off ends the public page's share links.
 //
 // Takes a body of the `application/json` content type.
@@ -10724,6 +10859,53 @@ func NewPostApiApikeysIdRequestWithBody(server string, id string, contentType st
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPutApiApikeysIdBudgetRequest calls the generic PutApiApikeysIdBudget builder with application/json body
+func NewPutApiApikeysIdBudgetRequest(server string, id string, body PutApiApikeysIdBudgetJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiApikeysIdBudgetRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPutApiApikeysIdBudgetRequestWithBody constructs an http.Request for the PutApiApikeysIdBudget method, with any body, and a specified content type
+func NewPutApiApikeysIdBudgetRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/apikeys/%s/budget", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -17944,6 +18126,28 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/apikeys/{id} (the `PostApiApikeysId` operationId).
 	PostApiApikeysIdWithResponse(ctx context.Context, id string, body PostApiApikeysIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiApikeysIdResponse, error)
 
+	// PutApiApikeysIdBudgetWithBodyWithResponse Gives a key its monthly budget, for its owner.
+	//
+	// The key is named by one of its shares. From the first amount the key
+	// pays only for the economy tier, text only; from the second it pays
+	// nothing more that month. Answers the budget as it now stands.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+	PutApiApikeysIdBudgetWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiApikeysIdBudgetResponse, error)
+
+	// PutApiApikeysIdBudgetWithResponse Gives a key its monthly budget, for its owner.
+	//
+	// The key is named by one of its shares. From the first amount the key
+	// pays only for the economy tier, text only; from the second it pays
+	// nothing more that month. Answers the budget as it now stands.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+	PutApiApikeysIdBudgetWithResponse(ctx context.Context, id string, body PutApiApikeysIdBudgetJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiApikeysIdBudgetResponse, error)
+
 	// PostApiApikeysIdCheckWithResponse Checks a key with its provider, for its owner, and
 	//
 	// answers the share as the check left it.
@@ -20325,7 +20529,8 @@ type ClientWithResponsesInterface interface {
 	// PatchApiWorkshopsIdWithBodyWithResponse Changes a workshop and answers with it as stored.
 	//
 	// Only what is given changes. An empty aiQualityTier, promptConstraints or
-	// publicDescription removes it; an empty publicLinks list clears the links.
+	// publicDescription removes it; an empty publicLinks list clears the links;
+	// an empty allowedTiers list allows every tier.
 	// Switching public off ends the public page's share links.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -20336,7 +20541,8 @@ type ClientWithResponsesInterface interface {
 	// PatchApiWorkshopsIdWithResponse Changes a workshop and answers with it as stored.
 	//
 	// Only what is given changes. An empty aiQualityTier, promptConstraints or
-	// publicDescription removes it; an empty publicLinks list clears the links.
+	// publicDescription removes it; an empty publicLinks list clears the links;
+	// an empty allowedTiers list allows every tier.
 	// Switching public off ends the public page's share links.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -20676,6 +20882,54 @@ func (r PostApiApikeysIdResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiApikeysIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiApikeysIdBudgetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *KeyBudgetView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiApikeysIdBudgetResponse) GetJSON200() *KeyBudgetView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiApikeysIdBudgetResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiApikeysIdBudgetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiApikeysIdBudgetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiApikeysIdBudgetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiApikeysIdBudgetResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -28551,6 +28805,40 @@ func (c *ClientWithResponses) PostApiApikeysIdWithResponse(ctx context.Context, 
 	return ParsePostApiApikeysIdResponse(rsp)
 }
 
+// PutApiApikeysIdBudgetWithBodyWithResponse Gives a key its monthly budget, for its owner.
+//
+// The key is named by one of its shares. From the first amount the key
+// pays only for the economy tier, text only; from the second it pays
+// nothing more that month. Answers the budget as it now stands.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+func (c *ClientWithResponses) PutApiApikeysIdBudgetWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiApikeysIdBudgetResponse, error) {
+	rsp, err := c.PutApiApikeysIdBudgetWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiApikeysIdBudgetResponse(rsp)
+}
+
+// PutApiApikeysIdBudgetWithResponse Gives a key its monthly budget, for its owner.
+//
+// The key is named by one of its shares. From the first amount the key
+// pays only for the economy tier, text only; from the second it pays
+// nothing more that month. Answers the budget as it now stands.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/apikeys/{id}/budget (the `PutApiApikeysIdBudget` operationId).
+func (c *ClientWithResponses) PutApiApikeysIdBudgetWithResponse(ctx context.Context, id string, body PutApiApikeysIdBudgetJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiApikeysIdBudgetResponse, error) {
+	rsp, err := c.PutApiApikeysIdBudget(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiApikeysIdBudgetResponse(rsp)
+}
+
 // PostApiApikeysIdCheckWithResponse Checks a key with its provider, for its owner, and
 //
 // answers the share as the check left it.
@@ -32210,7 +32498,8 @@ func (c *ClientWithResponses) GetApiWorkshopsIdWithResponse(ctx context.Context,
 // PatchApiWorkshopsIdWithBodyWithResponse Changes a workshop and answers with it as stored.
 //
 // Only what is given changes. An empty aiQualityTier, promptConstraints or
-// publicDescription removes it; an empty publicLinks list clears the links.
+// publicDescription removes it; an empty publicLinks list clears the links;
+// an empty allowedTiers list allows every tier.
 // Switching public off ends the public page's share links.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -32227,7 +32516,8 @@ func (c *ClientWithResponses) PatchApiWorkshopsIdWithBodyWithResponse(ctx contex
 // PatchApiWorkshopsIdWithResponse Changes a workshop and answers with it as stored.
 //
 // Only what is given changes. An empty aiQualityTier, promptConstraints or
-// publicDescription removes it; an empty publicLinks list clears the links.
+// publicDescription removes it; an empty publicLinks list clears the links;
+// an empty allowedTiers list allows every tier.
 // Switching public off ends the public page's share links.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -32501,6 +32791,39 @@ func ParsePostApiApikeysIdResponse(rsp *http.Response) (*PostApiApikeysIdRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest KeyShareView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiApikeysIdBudgetResponse parses an HTTP response from a PutApiApikeysIdBudgetWithResponse call
+func ParsePutApiApikeysIdBudgetResponse(rsp *http.Response) (*PutApiApikeysIdBudgetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiApikeysIdBudgetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest KeyBudgetView
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -82,6 +82,9 @@ func workshopCardOf(ctx context.Context, r db.V2WorkshopsRow) (*WorkshopCard, er
 			showsPublicGames:  r.ShowPublicGames,
 			showsOthersGames:  r.ShowOtherParticipantsGames,
 			allowsGameSharing: r.AllowGameSharing,
+			allowedTiers:      r.AllowedTiers,
+			allowsImages:      r.AllowsImages,
+			allowsAudio:       r.AllowsAudio,
 
 			promptConstraint:  nullString(r.PromptConstraints),
 			keyShare:          ptrUUID(r.DefaultApiKeyShareID),
@@ -136,6 +139,9 @@ type workshopRow struct {
 	showsPublicGames  bool
 	showsOthersGames  bool
 	allowsGameSharing bool
+	allowedTiers      []string // nil: every tier
+	allowsImages      bool
+	allowsAudio       bool
 
 	// settings
 	promptConstraint  *string
@@ -178,6 +184,15 @@ func (w *WorkshopCard) AllowsGameSharing() bool   { return w.row.allowsGameShari
 // AiQualityTier is the AI quality tier it plays at (high, medium, low); nil:
 // the server's default.
 func (w *WorkshopCard) AiQualityTier() *string { return w.row.aiQualityTier }
+
+// AllowedTiers are the tiers its sessions may play at, on whichever key
+// pays; nil: every tier. A limit, where AiQualityTier is a preference.
+func (w *WorkshopCard) AllowedTiers() []string { return w.row.allowedTiers }
+
+// AllowsImages and AllowsAudio say whether its sessions may have images and
+// audio, on whichever key pays.
+func (w *WorkshopCard) AllowsImages() bool { return w.row.allowsImages }
+func (w *WorkshopCard) AllowsAudio() bool  { return w.row.allowsAudio }
 
 // MayEditCard says whether the caller may change what the workshop is:
 // {Edit, WorkshopCard}.

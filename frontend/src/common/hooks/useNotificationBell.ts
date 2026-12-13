@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDisclosure } from "@mantine/hooks";
 import { useNavigate } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import {
   useAcceptInvite,
   useAcknowledgeAllNotifications,
@@ -11,6 +12,7 @@ import {
 } from "@/api/hooks";
 import type { InviteCardView, NotificationType, NotificationView } from "@/api/types";
 import { ADMIN_VERIFIED_PAGES_ANCHOR, ROUTES } from "@/common/routes/routes";
+import { budgetNoticeVars } from "@/common/lib/budgetNotice";
 import { useAuth } from "@/providers/AuthProvider";
 
 const SEEN_INVITES_KEY = "cgl_seen_invites";
@@ -37,11 +39,16 @@ function markInvitesSeen(ids: string[]): void {
 /** Leads to where the caller acts on an entry of its type. */
 function navigateToTarget(navigate: ReturnType<typeof useNavigate>, n: NotificationView) {
   const ownVerifiedPage = () => navigate({ to: ROUTES.MY_ORGANIZATION, search: { tab: "pages" } });
+  // a key's budget: what the key costs
+  const keyCosts = () =>
+    navigate({ to: ROUTES.COSTS as "/", search: { apiKeyId: n.budget?.apiKeyId ?? n.subject } as never });
   const targets: Record<NotificationType, () => unknown> = {
     newOrganisations: () => navigate({ to: ROUTES.ADMIN_ORGANIZATIONS }),
     pagesWaiting: () => navigate({ to: ROUTES.ADMIN_ORGANIZATIONS, hash: ADMIN_VERIFIED_PAGES_ANCHOR }),
     pageApproved: ownVerifiedPage,
     pageTurnedDown: ownVerifiedPage,
+    keyEconomical: keyCosts,
+    keySpent: keyCosts,
   };
   targets[n.type]();
 }
@@ -51,6 +58,13 @@ function inviteTarget(invite: InviteCardView): string {
   if (!invite.workshopId) return invite.institutionName || invite.institutionId || "-";
   const workshop = invite.workshopName || invite.workshopId;
   return invite.institutionName ? `${workshop} (${invite.institutionName})` : workshop;
+}
+
+/** A notification as the bell shows it, with a key budget's values in words. */
+export interface BellNotification {
+  notification: NotificationView;
+  /** The values a key budget's entry names; null for other types. */
+  budget: Record<string, string> | null;
 }
 
 /** A pending invite as the bell shows it. */
@@ -82,6 +96,7 @@ function useRises(count: number, ready: boolean): number {
  */
 export function useNotificationBell() {
   const navigate = useNavigate();
+  const { i18n } = useTranslation();
   const { retryBackendFetch } = useAuth();
   const [opened, { open, close, toggle }] = useDisclosure(false);
 
@@ -152,7 +167,9 @@ export function useNotificationBell() {
     count,
     /** Bumped each time the count goes up: the bell wiggles once per bump. */
     wiggles,
-    notifications,
+    notifications: notifications.map(
+      (notification): BellNotification => ({ notification, budget: budgetNoticeVars(notification, i18n.language) }),
+    ),
     openNotification,
     acknowledgeAll,
     acknowledgingAll: acknowledgeAllMutation.isPending,

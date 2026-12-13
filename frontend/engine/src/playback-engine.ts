@@ -97,6 +97,7 @@ export class PlaybackEngine {
   async rebuild(session: SessionRef): Promise<void> {
     this.state.utterances = [];
     this.state.notes = [];
+    this.state.notices = [];
     this.#open = null;
     this.#openPartner = null;
     this.#nextUtterance = 1;
@@ -542,7 +543,8 @@ export class PlaybackEngine {
    * is the opening's, said so the player knows to begin; the next text clears
    * it. A picture that failed is said, and the turn stands. A clip of which
    * nothing came through ends its wait, and the player is told to speak again
-   * or type. Anything else is kept as a note.
+   * or type. Features taken away, as by a budget or a workshop's limits, are
+   * told in the story and stay there. Anything else is kept as a note.
    */
   #applyError(value: string): void {
     const report = parseErrorReport(value);
@@ -564,6 +566,9 @@ export class PlaybackEngine {
         break;
       case "image_failed":
         this.state.fault = notice("errors.imageFailed");
+        break;
+      case "features_reduced":
+        this.state.notices.push(notice(lostFeatures(report.text)));
         break;
       case "voice_failed":
         // Only a clip this page sent: one replayed from history is long past.
@@ -757,4 +762,17 @@ function parseCast(value: string): { a: string; b: string } | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * What the player is told of features taken away, from the toggles the
+ * engine names: pictures, sound (any of its toggles), or both.
+ */
+function lostFeatures(toggles: string): TextKey {
+  const lost = toggles.split(",");
+  const images = lost.includes("images");
+  const sound = lost.some((toggle) => toggle.startsWith("audio"));
+  if (images && !sound) return "errors.featuresReducedImages";
+  if (sound && !images) return "errors.featuresReducedSound";
+  return "errors.featuresReduced";
 }

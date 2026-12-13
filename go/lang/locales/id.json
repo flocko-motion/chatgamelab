@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Pilih tingkat kualitas AI untuk gim Anda saat menggunakan kunci API sendiri. Tingkat yang lebih tinggi biayanya lebih mahal tetapi mungkin memiliki kualitas lebih baik. Biarkan kosong untuk menggunakan bawaan server."
       },
+      "budget": {
+        "amounts": "Hemat mulai {{economy}}, berhenti pada {{stop}}",
+        "column": "Anggaran",
+        "edit": "Anggaran bulanan",
+        "estimated": "Ini perkiraan. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
+        "modal": {
+          "description": "Dua jumlah per bulan kalender, keduanya opsional. Semua yang dibayar kunci ini dihitung, di mana pun kunci ini dibagikan.",
+          "economy": "Hemat mulai",
+          "economyHint": "Mulai jumlah ini, kunci hanya membayar tingkat hemat, khusus teks.",
+          "invalid": "Jumlah dalam euro bulat di atas nol, misalnya 20",
+          "stop": "Berhenti pada",
+          "stopBelowEconomy": "Harus lebih tinggi dari jumlah mode hemat",
+          "stopHint": "Mulai jumlah ini, kunci tidak membayar apa pun lagi bulan ini. Jika ada pembayar lain, pembayar itu yang mengambil alih.",
+          "title": "Anggaran bulanan untuk {{name}}"
+        },
+        "noTurns": "Tidak ada giliran yang dibayar dengan kunci ini dalam 30 hari terakhir.",
+        "none": "Tanpa anggaran",
+        "renews": "Bulan dimulai lagi pada {{date}}.",
+        "spentThisMonth": "Bulan ini: {{spent}}",
+        "state": {
+          "economical": "Hemat",
+          "open": "Dalam anggaran",
+          "spent": "Habis"
+        },
+        "turnCost": "Satu giliran rata-rata berbiaya sekitar {{cost}} (30 hari terakhir)."
+      },
       "check": "Periksa kunci",
       "createModal": {
         "keyDescription": "Kunci Anda akan dienkripsi dan disimpan secara aman.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Jeda lokakarya",
         "isPausedHint": "Saat dijeda, peserta akan melihat lapisan terkunci dan tidak dapat berinteraksi dengan gim",
         "joined": "Bergabung",
+        "limits": {
+          "audio": "Audio",
+          "hint": "Kunci mana pun yang membayar, gim dalam lokakarya ini hanya memakai tingkat dan fitur ini.",
+          "images": "Gambar",
+          "title": "Batasan"
+        },
         "linkCopied": "Tautan Disalin",
         "linkCopiedMessage": "Tautan undangan telah disalin ke papan klip Anda.",
         "loadError": "Gagal memuat lokakarya.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Terima",
       "acknowledgeAll": "Tandai semua sebagai telah dibaca",
+      "budget": {
+        "estimated": "Ini perkiraan.",
+        "keyEconomical": "Kunci ini telah mencapai {{economy}} bulan ini ({{spent}} sejauh ini) dan hingga {{renews}} hanya membayar tingkat hemat, khusus teks.",
+        "keySpent": "Kunci ini telah mencapai {{stop}} bulan ini ({{spent}} sejauh ini) dan hingga {{renews}} tidak membayar apa pun lagi."
+      },
       "decline": "Tolak",
       "declineConfirm": "Apakah Anda yakin ingin menolak undangan ini?",
       "declineTitle": "Tolak Undangan",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Notifikasi: {{count}} baru",
       "titleWithCount_other": "Notifikasi: {{count}} baru",
       "types": {
+        "keyEconomical": "Kunci Anda “{{key}}” kini bermain hemat",
+        "keySpent": "Kunci Anda “{{key}}” telah menghabiskan anggarannya",
         "newOrganisations_one": "Satu organisasi baru telah mendaftar",
         "newOrganisations_other": "{{count}} organisasi baru telah mendaftar",
         "pageApproved": "Halaman terverifikasi organisasi Anda telah disetujui",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Lokakarya ini telah dinonaktifkan. Silakan hubungi guru atau penyelenggara lokakarya Anda."
   },
   "mail": {
+    "budget": {
+      "economical": "kunci API Anda “{{key}}” telah mencapai jumlah pertamanya sebesar {{economy}} bulan ini. Sampai bulan dimulai lagi, kunci ini hanya membayar tingkat hemat, khusus teks, tanpa gambar dan suara.",
+      "economicalSubject": "{{siteName}}: kunci Anda “{{key}}” kini bermain hemat (anggaran)",
+      "estimated": "Perkiraan berdasarkan harga penyedia AI; tagihan sebenarnya dari mereka bisa berbeda.",
+      "greeting": "Halo {{name}},",
+      "renews": "Bulan dimulai lagi pada {{renews}}.",
+      "signature": "Tim {{siteName}}\n{{operatorName}}",
+      "spent": "kunci API Anda “{{key}}” telah mencapai jumlah berhentinya sebesar {{stop}} bulan ini. Sampai bulan dimulai lagi, kunci ini tidak membayar apa pun lagi; jika ada pembayar lain yang ditetapkan, pembayar itu yang mengambil alih.",
+      "spentSoFar": "Terpakai bulan ini: {{spent}}",
+      "spentSubject": "{{siteName}}: kunci Anda “{{key}}” telah menghabiskan anggarannya",
+      "where": "Anda dapat melihat biaya kunci ini, dan mengubah anggarannya, di bagian Kunci API di {{siteName}}."
+    },
     "consent": {
       "address": "Alamat",
       "agreed": "Atas nama organisasi Anda, Anda menyetujui deklarasi persetujuan berikut.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: pernyataan persetujuan untuk “{{organisation}}” dikonfirmasi (versi {{version}})",
       "version": "Versi",
       "versionValue": "{{version}} (per {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Koneksi ke permainan terputus. Muat ulang untuk mencoba lagi.",
+      "featuresReduced": "Mulai sekarang, gambar dan suara tidak tersedia; cerita berlanjut sebagai teks.",
+      "featuresReducedImages": "Mulai sekarang, gambar tidak tersedia; cerita berlanjut.",
+      "featuresReducedSound": "Mulai sekarang, suara tidak tersedia; cerita berlanjut sebagai teks.",
       "imageFailed": "Gambar untuk adegan ini tidak dapat dibuat. Cerita terus berlanjut.",
       "noMicrophone": "Tidak ada mikrofon. Periksa izin browser untuk halaman ini.",
       "notHeard": "Kata-katamu tidak terdengar. Ucapkan lagi, atau ketik.",

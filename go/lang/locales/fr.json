@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Choisissez le niveau de qualité IA pour vos jeux lorsque vous utilisez votre propre clé API. Les niveaux supérieurs coûtent plus cher mais peuvent offrir une meilleure qualité. Laissez vide pour utiliser la valeur par défaut du serveur."
       },
+      "budget": {
+        "amounts": "Économique à partir de {{economy}}, arrêt à {{stop}}",
+        "column": "Budget",
+        "edit": "Budget mensuel",
+        "estimated": "Une estimation. La facture réelle du fournisseur d’IA peut être différente.",
+        "modal": {
+          "description": "Deux montants par mois civil, tous deux facultatifs. Tout ce que cette clé paie est compté, où qu’elle soit partagée.",
+          "economy": "Économique à partir de",
+          "economyHint": "À partir de ce montant, la clé ne paie plus que le niveau économique, texte uniquement.",
+          "invalid": "Un montant en euros entiers supérieur à zéro, par exemple 20",
+          "stop": "Arrêt à",
+          "stopBelowEconomy": "Doit être supérieur au montant du niveau économique",
+          "stopHint": "À partir de ce montant, la clé ne paie plus rien ce mois-ci. S’il existe un autre payeur, il prend le relais.",
+          "title": "Budget mensuel pour {{name}}"
+        },
+        "noTurns": "Aucun tour n’a été payé avec cette clé au cours des 30 derniers jours.",
+        "none": "Aucun budget",
+        "renews": "Le mois recommence le {{date}}.",
+        "spentThisMonth": "Ce mois-ci : {{spent}}",
+        "state": {
+          "economical": "Économique",
+          "open": "Dans le budget",
+          "spent": "Épuisé"
+        },
+        "turnCost": "Un tour coûte en moyenne environ {{cost}} (30 derniers jours)."
+      },
       "check": "Vérifier la clé",
       "createModal": {
         "keyDescription": "Votre clé sera chiffrée et stockée en toute sécurité.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Mettre l’atelier en pause",
         "isPausedHint": "Lorsqu’il est en pause, les participants voient un écran verrouillé et ne peuvent pas interagir avec les jeux",
         "joined": "Rejoint",
+        "limits": {
+          "audio": "Son",
+          "hint": "Quelle que soit la clé qui paie, les jeux de cet atelier n’utilisent que ces niveaux et ces fonctionnalités.",
+          "images": "Images",
+          "title": "Limites"
+        },
         "linkCopied": "Lien copié",
         "linkCopiedMessage": "Le lien d’invitation a été copié dans votre presse-papiers.",
         "loadError": "Échec du chargement des ateliers.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Accepter",
       "acknowledgeAll": "Marquer tout comme lu",
+      "budget": {
+        "estimated": "Une estimation.",
+        "keyEconomical": "Elle a atteint {{economy}} ce mois-ci ({{spent}} jusqu’à présent) et ne paie plus que le niveau économique, texte uniquement, jusqu’au {{renews}}.",
+        "keySpent": "Elle a atteint {{stop}} ce mois-ci ({{spent}} jusqu’à présent) et ne paie plus rien jusqu’au {{renews}}."
+      },
       "decline": "Refuser",
       "declineConfirm": "Voulez-vous vraiment refuser cette invitation ?",
       "declineTitle": "Refuser l’invitation",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Notifications : {{count}} nouvelle",
       "titleWithCount_other": "Notifications : {{count}} nouvelles",
       "types": {
+        "keyEconomical": "Votre clé « {{key}} » joue désormais en mode économique",
+        "keySpent": "Votre clé « {{key}} » a épuisé son budget",
         "newOrganisations_one": "Une nouvelle organisation s’est inscrite",
         "newOrganisations_other": "{{count}} nouvelles organisations se sont inscrites",
         "pageApproved": "La page vérifiée de votre organisation a été approuvée",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Cet atelier a été désactivé. Veuillez contacter votre enseignant ou organisateur."
   },
   "mail": {
+    "budget": {
+      "economical": "votre clé API « {{key}} » a atteint ce mois-ci son premier montant de {{economy}}. Jusqu’au début du mois suivant, elle ne paie plus que le niveau économique, texte uniquement, sans images ni son.",
+      "economicalSubject": "{{siteName}} : votre clé « {{key}} » joue désormais en mode économique (budget)",
+      "estimated": "Une estimation d’après les prix des fournisseurs d’IA ; leur facture réelle peut être différente.",
+      "greeting": "Bonjour {{name}},",
+      "renews": "Le mois recommence le {{renews}}.",
+      "signature": "Votre équipe {{siteName}}\n{{operatorName}}",
+      "spent": "votre clé API « {{key}} » a atteint ce mois-ci son montant d’arrêt de {{stop}}. Jusqu’au début du mois suivant, elle ne paie plus rien ; si un autre payeur est défini, il prend le relais.",
+      "spentSoFar": "Consommé ce mois-ci : {{spent}}",
+      "spentSubject": "{{siteName}} : votre clé « {{key}} » a épuisé son budget",
+      "where": "Vous pouvez voir ce que la clé a coûté, et modifier son budget, sous Clés API sur {{siteName}}."
+    },
     "consent": {
       "address": "Adresse",
       "agreed": "Vous avez accepté la déclaration de consentement suivante au nom de votre organisation.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}} : déclaration de consentement pour « {{organisation}} » confirmée (version {{version}})",
       "version": "Version",
       "versionValue": "{{version}} (en date du {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "La connexion au jeu a été perdue. Recharge la page pour réessayer.",
+      "featuresReduced": "À partir de maintenant, les images et le son ne sont plus disponibles ; l’histoire continue sous forme de texte.",
+      "featuresReducedImages": "À partir de maintenant, les images ne sont plus disponibles ; l’histoire continue.",
+      "featuresReducedSound": "À partir de maintenant, le son n’est plus disponible ; l’histoire continue sous forme de texte.",
       "imageFailed": "L'image de cette scène n'a pas pu être créée. L'histoire continue.",
       "noMicrophone": "Aucun microphone. Vérifiez les autorisations du navigateur pour cette page.",
       "notHeard": "Vos paroles ne sont pas parvenues. Parlez à nouveau ou écrivez.",

@@ -47,3 +47,9 @@ VALUES (@user_id::uuid, @type::text, sqlc.narg(subject)::uuid,
         LEAST(COALESCE(sqlc.narg(up_to)::timestamptz, now()), now()))
 ON CONFLICT ON CONSTRAINT notification_ack_uniq
 DO UPDATE SET acked_at = GREATEST(notification_ack.acked_at, EXCLUDED.acked_at);
+
+-- name: V2NotificationStart :one
+-- Where the user's notifications of a type (and subject) start, for a type
+-- whose facts the core reads itself; NULL: no fact is news to them.
+SELECT (n.start IS NOT NULL)::bool AS known, COALESCE(n.start, now())::timestamptz AS start
+FROM (SELECT notification_start(@user_id::uuid, @type::text, sqlc.narg(subject)::uuid) AS start) n;

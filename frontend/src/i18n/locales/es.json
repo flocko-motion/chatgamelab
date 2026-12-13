@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Elige el nivel de calidad de IA para tus juegos al usar tu propia clave API. Los niveles más altos cuestan más, pero pueden ofrecer mayor calidad. Déjalo vacío para usar el predeterminado del servidor."
       },
+      "budget": {
+        "amounts": "Modo económico desde {{economy}}, parar en {{stop}}",
+        "column": "Presupuesto",
+        "edit": "Presupuesto mensual",
+        "estimated": "Es una estimación. La factura real del proveedor de IA puede ser distinta.",
+        "modal": {
+          "description": "Dos importes por mes natural, ambos opcionales. Cuenta todo lo que paga esta clave, dondequiera que esté compartida.",
+          "economy": "Modo económico desde",
+          "economyHint": "A partir de este importe, la clave solo paga el nivel económico, solo texto.",
+          "invalid": "Un importe en euros enteros mayor que cero, por ejemplo 20",
+          "stop": "Parar en",
+          "stopBelowEconomy": "Debe ser mayor que el importe para el modo económico",
+          "stopHint": "A partir de este importe, la clave no paga nada más este mes. Donde haya otro pagador, este se hace cargo.",
+          "title": "Presupuesto mensual de {{name}}"
+        },
+        "noTurns": "En los últimos 30 días no se ha pagado ningún turno con esta clave.",
+        "none": "Sin presupuesto",
+        "renews": "El mes vuelve a empezar el {{date}}.",
+        "spentThisMonth": "Este mes: {{spent}}",
+        "state": {
+          "economical": "Modo económico",
+          "open": "Dentro del presupuesto",
+          "spent": "Agotado"
+        },
+        "turnCost": "Un turno cuesta de media unos {{cost}} (últimos 30 días)."
+      },
       "check": "Comprobar clave",
       "createModal": {
         "keyDescription": "Tu clave se cifrará y almacenará de forma segura.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Pausar taller",
         "isPausedHint": "Cuando está pausado, los participantes ven una capa bloqueada y no pueden interactuar con los juegos",
         "joined": "Se unió",
+        "limits": {
+          "audio": "Sonido",
+          "hint": "Pague la clave que pague, los juegos de este taller solo usan estos niveles y funciones.",
+          "images": "Imágenes",
+          "title": "Límites"
+        },
         "linkCopied": "Enlace copiado",
         "linkCopiedMessage": "El enlace de invitación se copió en tu portapapeles.",
         "loadError": "No se pudieron cargar los talleres.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Aceptar",
       "acknowledgeAll": "Marcar todo como leído",
+      "budget": {
+        "estimated": "Es una estimación.",
+        "keyEconomical": "Ha alcanzado {{economy}} este mes ({{spent}} hasta ahora) y hasta el {{renews}} solo paga el nivel económico, solo texto.",
+        "keySpent": "Ha alcanzado {{stop}} este mes ({{spent}} hasta ahora) y no paga nada más hasta el {{renews}}."
+      },
       "decline": "Rechazar",
       "declineConfirm": "¿Seguro que quieres rechazar esta invitación?",
       "declineTitle": "Rechazar invitación",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Notificaciones: {{count}} nueva",
       "titleWithCount_other": "Notificaciones: {{count}} nuevas",
       "types": {
+        "keyEconomical": "Tu clave «{{key}}» ahora juega en modo económico",
+        "keySpent": "Tu clave «{{key}}» ha agotado su presupuesto",
         "newOrganisations_one": "Se ha registrado una nueva organización",
         "newOrganisations_other": "Se han registrado {{count}} organizaciones nuevas",
         "pageApproved": "La página verificada de tu organización ha sido aprobada",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Este taller ha sido desactivado. Contacta a tu docente o al organizador del taller."
   },
   "mail": {
+    "budget": {
+      "economical": "Tu clave API «{{key}}» ha alcanzado este mes su primer importe de {{economy}}. Hasta que el mes vuelva a empezar, solo paga el nivel económico, solo texto, sin imágenes ni sonido.",
+      "economicalSubject": "{{siteName}}: tu clave «{{key}}» ahora juega en modo económico (presupuesto)",
+      "estimated": "Es una estimación según los precios de los proveedores de IA; su factura real puede ser distinta.",
+      "greeting": "Hola, {{name}}:",
+      "renews": "El mes vuelve a empezar el {{renews}}.",
+      "signature": "Tu equipo de {{siteName}}\n{{operatorName}}",
+      "spent": "Tu clave API «{{key}}» ha alcanzado este mes su importe de parada de {{stop}}. Hasta que el mes vuelva a empezar, no paga nada más; donde haya otro pagador configurado, este se hace cargo.",
+      "spentSoFar": "Gastado este mes: {{spent}}",
+      "spentSubject": "{{siteName}}: tu clave «{{key}}» ha agotado su presupuesto",
+      "where": "En Claves API de {{siteName}} puedes ver lo que ha costado la clave y cambiar su presupuesto."
+    },
     "consent": {
       "address": "Dirección",
       "agreed": "Has aceptado, en nombre de tu organización, la siguiente declaración de consentimiento.",
@@ -2069,13 +2120,17 @@
       "greeting": "Hola, {{name}}:",
       "operator": "Entidad responsable",
       "organisation": "Organización",
-      "registered": "la organización «{{organisation}}» ya está activa en {{siteName}}. Eres una de sus personas responsables y ya puedes crear talleres.",
-      "renewed": "¡gracias! {{siteName}} ya cuenta con el consentimiento de la organización «{{organisation}}» para la declaración de consentimiento vigente.",
+      "registered": "La organización «{{organisation}}» ya está activa en {{siteName}}. Eres una de sus personas responsables y ya puedes crear talleres.",
+      "renewed": "¡Gracias! {{siteName}} ya cuenta con el consentimiento de la organización «{{organisation}}» para la declaración de consentimiento vigente.",
       "signature": "Tu equipo de {{siteName}}\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: la organización «{{organisation}}» está activa – declaración de consentimiento",
       "subjectRenewed": "{{siteName}}: declaración de consentimiento de «{{organisation}}» confirmada (versión {{version}})",
       "version": "Versión",
       "versionValue": "{{version}} (a fecha de {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Se perdió la conexión con el juego. Recarga la página para intentarlo de nuevo.",
+      "featuresReduced": "A partir de ahora no hay imágenes ni sonido; la historia continúa como texto.",
+      "featuresReducedImages": "A partir de ahora no hay imágenes; la historia continúa.",
+      "featuresReducedSound": "A partir de ahora no hay sonido; la historia continúa como texto.",
       "imageFailed": "No se pudo generar la imagen de esta escena. La historia continúa.",
       "noMicrophone": "No hay micrófono. Comprueba los permisos del navegador para esta página.",
       "notHeard": "No se ha recibido lo que dijiste. Habla de nuevo o escribe.",

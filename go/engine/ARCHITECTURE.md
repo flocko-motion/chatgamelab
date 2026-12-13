@@ -482,6 +482,13 @@ runs it on the code's tables.
   offer or another on the same platform, the nearest allowed tier, toggles no
   longer allowed switched off. A choice sent from the options dialog that lies
   outside the caveats is refused instead.
+- **Adapting** is how the platform changes the offers of a running session,
+  before each turn. The same offer and choice change nothing; another one
+  settles anew. Toggles the session had that the new settlement leaves out
+  are switched off and named in a `features_reduced` error event; a resumed
+  session reports them against its stored preference the same way. The
+  playback-engine tells the player once, in the story, what went: pictures,
+  sound or both.
 - **Toggles are switches in a fixed graph.** The settled toggles are their
   starting positions; during play a toggle may go off at any time and on when
   the offer allows it at the session's tier. A block whose toggle is off does

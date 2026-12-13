@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Dooro heerka tayada AI ee ciyaarahaaga marka aad adeegsaneysid furaha API-gaaga. Heerarka sare waxay ku kacaan badan yihiin laakiin waxaa laga yaabaa inay tayadoodu fiicnaato. Ka tag madhan si aad u isticmaasho dejinta server-ka."
       },
+      "budget": {
+        "amounts": "Dhaqaale laga bilaabo {{economy}}, jooji marka {{stop}}",
+        "column": "Miisaaniyad",
+        "edit": "Miisaaniyadda bishii",
+        "estimated": "Waa qiyaas. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
+        "modal": {
+          "description": "Laba qadar bil kasta oo kalandar ah, labaduba waa ikhtiyaari. Wax kasta oo furahani bixiyo ayaa la xisaabiyaa, meel kasta oo lala wadaago.",
+          "economy": "Dhaqaale laga bilaabo",
+          "economyHint": "Laga bilaabo qadarkan, furuhu wuxuu bixiyaa heerka dhaqaalaha oo keliya, qoraal oo keliya.",
+          "invalid": "Lacag euro dhan oo ka badan eber, tusaale 20",
+          "stop": "Jooji marka",
+          "stopBelowEconomy": "Waa inay ka sarreysaa lacagta habka dhaqaalaha",
+          "stopHint": "Laga bilaabo qadarkan, furuhu bishan waxba dambe ma bixiyo. Meesha uu bixiye kale jiro, isagaa la wareegaya.",
+          "title": "Miisaaniyadda bishii: {{name}}"
+        },
+        "noTurns": "30-kii maalmood ee u dambeeyay furahan laguma bixin wax wareeg ah.",
+        "none": "Miisaaniyad ma leh",
+        "renews": "Bishu waxay dib u bilaabmaysaa {{date}}.",
+        "spentThisMonth": "Bishan: {{spent}}",
+        "state": {
+          "economical": "Dhaqaale",
+          "open": "Miisaaniyadda gudaheeda",
+          "spent": "Dhammaaday"
+        },
+        "turnCost": "Hal wareeg wuxuu celcelis ahaan ku kacaa qiyaastii {{cost}} (30-kii maalmood ee u dambeeyay)."
+      },
       "check": "Hubi furaha",
       "createModal": {
         "keyDescription": "Furahaaga waa la sirayn doonaa si ammaan ahna waa lagu kaydin doonaa.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Hakad geli aqoon-is-weydaarsiga",
         "isPausedHint": "Marka la hakiyo, ka qaybgalayaashu waxay arkaan shaashad xiran mana la falgeli karaan ciyaaraha",
         "joined": "Ku biiray",
+        "limits": {
+          "audio": "Cod",
+          "hint": "Furaha bixiya kasta ha ahaadee, ciyaaraha aqoon-is-weydaarsigan waxay isticmaalaan heerarkan iyo astaamahan oo keliya.",
+          "images": "Sawirro",
+          "title": "Xadka"
+        },
         "linkCopied": "Link la koobiyeeyey",
         "linkCopiedMessage": "Link-ga casuumaad ayaa lagu koobiyeeyey clipboard-kaaga.",
         "loadError": "Workshop-yada lama soo dejin karo.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Aqbal",
       "acknowledgeAll": "Dhammaan u calaamadee in la akhriyey",
+      "budget": {
+        "estimated": "Waa qiyaas.",
+        "keyEconomical": "Furuhu bishan wuxuu gaadhay {{economy}} (ilaa hadda {{spent}}); ilaa {{renews}} wuxuu bixiyaa heerka dhaqaalaha oo keliya, qoraal oo keliya.",
+        "keySpent": "Furuhu bishan wuxuu gaadhay {{stop}} (ilaa hadda {{spent}}); ilaa {{renews}} waxba dambe ma bixiyo."
+      },
       "decline": "Diid",
       "declineConfirm": "Ma hubtaa inaad diidi rabto casuumaddan?",
       "declineTitle": "Diid Casuumaad",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Ogeysiisyo: {{count}} cusub",
       "titleWithCount_other": "Ogeysiisyo: {{count}} cusub",
       "types": {
+        "keyEconomical": "Furahaaga “{{key}}” hadda si dhaqaale ah ayuu u ciyaarayaa",
+        "keySpent": "Furahaaga “{{key}}” miisaaniyaddiisii wuu dhammeeyay",
         "newOrganisations_one": "Urur cusub ayaa isdiiwaangeliyey",
         "newOrganisations_other": "{{count}} urur oo cusub ayaa isdiiwaangeliyey",
         "pageApproved": "Bogga la xaqiijiyey ee ururkaaga waa la ansixiyey",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Workshop-kan waa la naafoobay. Fadlan la xiriir macallinka ama qabanqaabiyaha workshop-ka."
   },
   "mail": {
+    "budget": {
+      "economical": "Furahaaga API “{{key}}” bishan wuxuu gaadhay qadarkiisii koowaad ee {{economy}}. Ilaa ay bishu dib u bilaabanto, wuxuu bixiyaa heerka dhaqaalaha oo keliya, qoraal oo keliya, sawirro iyo cod la'aan.",
+      "economicalSubject": "{{siteName}}: furahaaga “{{key}}” hadda si dhaqaale ah ayuu u ciyaarayaa (miisaaniyad)",
+      "estimated": "Waa qiyaas ku salaysan qiimayaasha bixiyeyaasha AI; biilkooda dhabta ah wuu ka duwanaan karaa.",
+      "greeting": "Salaan {{name}},",
+      "renews": "Bishu waxay dib u bilaabmaysaa {{renews}}.",
+      "signature": "Kooxdaada {{siteName}}\n{{operatorName}}",
+      "spent": "Furahaaga API “{{key}}” bishan wuxuu gaadhay qadarkiisii joojinta ee {{stop}}. Ilaa ay bishu dib u bilaabanto, waxba dambe ma bixiyo; meesha bixiye kale lagu dejiyay, isagaa la wareegaya.",
+      "spentSoFar": "Bishan la isticmaalay: {{spent}}",
+      "spentSubject": "{{siteName}}: furahaaga “{{key}}” miisaaniyaddiisii wuu dhammeeyay",
+      "where": "Waxa uu furuhu ku kacay waxaad ka arki kartaa Furayaasha API ee {{siteName}}; halkaas ayaad sidoo kale ka beddeli kartaa miisaaniyaddiisa."
+    },
     "consent": {
       "address": "Cinwaan",
       "agreed": "Magaca hay'addaada ayaad ku oggolaatay bayaanka oggolaanshaha ee soo socda.",
@@ -2069,13 +2120,17 @@
       "greeting": "Salaan {{name}},",
       "operator": "Maamulaha",
       "organisation": "Urur",
-      "registered": "ururka “{{organisation}}” hadda wuxuu ka hawlgalaa {{siteName}}. Adigu waxaad tahay masuulkiisa, waxaana hadda samayn kartaa aqoon-is-weydaarsiyo.",
-      "renewed": "mahadsanid! {{siteName}} hadda waxay haysataa oggolaanshaha ururka “{{organisation}}” ee bayaanka oggolaanshaha ee hadda jira.",
+      "registered": "Ururka “{{organisation}}” hadda wuxuu ka hawlgalaa {{siteName}}. Adigu waxaad tahay masuulkiisa, waxaana hadda samayn kartaa aqoon-is-weydaarsiyo.",
+      "renewed": "Mahadsanid! {{siteName}} hadda waxay haysataa oggolaanshaha ururka “{{organisation}}” ee bayaanka oggolaanshaha ee hadda jira.",
       "signature": "Kooxdaada {{siteName}}\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: ururka “{{organisation}}” waa la hawlgeliyey – bayaanka oggolaanshaha",
       "subjectRenewed": "{{siteName}}: bayaanka oggolaanshaha ee “{{organisation}}” waa la xaqiijiyey (nooca {{version}})",
       "version": "Nooca",
       "versionValue": "{{version}} (taariikhda {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Xidhiidhkii ciyaarta wuu lumay. Dib u cusboonaysii bogga si aad mar kale isugu daydo.",
+      "featuresReduced": "Hadda wixii ka dambeeya sawirro iyo cod lama heli karo; sheekadu waxay ku sii socotaa qoraal.",
+      "featuresReducedImages": "Hadda wixii ka dambeeya sawirro lama heli karo; sheekadu way sii socotaa.",
+      "featuresReducedSound": "Hadda wixii ka dambeeya cod lama heli karo; sheekadu waxay ku sii socotaa qoraal.",
       "imageFailed": "Sawirka muuqaalkan lama samayn karin. Sheekadu way sii soconaysaa.",
       "noMicrophone": "Makarafoon ma jiro. Hubi oggolaanshaha browser-ka ee boggan.",
       "notHeard": "Hadalkaaga ma soo gaadhin. Mar kale hadal, ama qor.",

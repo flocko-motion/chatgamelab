@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Velg AI-kvalitetsnivå for spillene dine når du bruker din egen API-nøkkel. Høyere nivåer koster mer, men kan ha høyere kvalitet. La stå tomt for å bruke serverstandarden."
       },
+      "budget": {
+        "amounts": "Sparsom fra {{economy}}, stopp ved {{stop}}",
+        "column": "Budsjett",
+        "edit": "Månedsbudsjett",
+        "estimated": "Et anslag. Den faktiske regningen fra KI-leverandøren kan avvike.",
+        "modal": {
+          "description": "To beløp per kalendermåned, begge valgfrie. Alt denne nøkkelen betaler, teller med, uansett hvor den er delt.",
+          "economy": "Sparsom fra",
+          "economyHint": "Fra dette beløpet betaler nøkkelen bare for det sparsomme nivået, kun tekst.",
+          "invalid": "Et beløp i hele euro over null, f.eks. 20",
+          "stop": "Stopp ved",
+          "stopBelowEconomy": "Må være høyere enn beløpet for sparsom",
+          "stopHint": "Fra dette beløpet betaler nøkkelen ikke mer denne måneden. Der det finnes en annen betaler, tar den over.",
+          "title": "Månedsbudsjett for {{name}}"
+        },
+        "noTurns": "Ingen omganger er betalt med denne nøkkelen de siste 30 dagene.",
+        "none": "Ingen budsjett",
+        "renews": "Måneden starter på nytt {{date}}.",
+        "spentThisMonth": "Denne måneden: {{spent}}",
+        "state": {
+          "economical": "Sparsom",
+          "open": "Innenfor budsjett",
+          "spent": "Brukt opp"
+        },
+        "turnCost": "En omgang koster i snitt omtrent {{cost}} (siste 30 dager)."
+      },
       "check": "Sjekk nøkkel",
       "createModal": {
         "keyDescription": "Nøkkelen din blir kryptert og lagret sikkert.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Sett workshop på pause",
         "isPausedHint": "Når den er pauset, ser deltakerne et låst overlegg og kan ikke interagere med spill",
         "joined": "Ble med",
+        "limits": {
+          "audio": "Lyd",
+          "hint": "Uansett hvilken nøkkel som betaler, bruker spill i denne workshopen bare disse nivåene og funksjonene.",
+          "images": "Bilder",
+          "title": "Grenser"
+        },
         "linkCopied": "Lenke kopiert",
         "linkCopiedMessage": "Invitasjonslenken er kopiert til utklippstavlen din.",
         "loadError": "Kunne ikke laste workshops.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Godta",
       "acknowledgeAll": "Marker alle som lest",
+      "budget": {
+        "estimated": "Et anslag.",
+        "keyEconomical": "Den har nådd {{economy}} denne måneden ({{spent}} så langt) og betaler bare for det sparsomme nivået, kun tekst, fram til {{renews}}.",
+        "keySpent": "Den har nådd {{stop}} denne måneden ({{spent}} så langt) og betaler ikke mer før {{renews}}."
+      },
       "decline": "Avslå",
       "declineConfirm": "Er du sikker på at du vil avslå denne invitasjonen?",
       "declineTitle": "Avslå invitasjon",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Varsler: {{count}} nytt",
       "titleWithCount_other": "Varsler: {{count}} nye",
       "types": {
+        "keyEconomical": "Nøkkelen din «{{key}}» spiller nå sparsomt",
+        "keySpent": "Nøkkelen din «{{key}}» har brukt opp budsjettet sitt",
         "newOrganisations_one": "En ny organisasjon har registrert seg",
         "newOrganisations_other": "{{count}} nye organisasjoner har registrert seg",
         "pageApproved": "Organisasjonens verifiserte side er godkjent",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Denne workshopen er deaktivert. Kontakt læreren eller workshop-arrangøren."
   },
   "mail": {
+    "budget": {
+      "economical": "API-nøkkelen din «{{key}}» har nådd sitt første beløp på {{economy}} denne måneden. Til måneden starter på nytt, betaler den bare for det sparsomme nivået, kun tekst, uten bilder eller lyd.",
+      "economicalSubject": "{{siteName}}: nøkkelen din «{{key}}» spiller nå sparsomt (budsjett)",
+      "estimated": "Et anslag ut fra prisene til KI-leverandørene; den faktiske regningen deres kan avvike.",
+      "greeting": "Hei {{name}},",
+      "renews": "Måneden starter på nytt {{renews}}.",
+      "signature": "Teamet ditt hos {{siteName}}\n{{operatorName}}",
+      "spent": "API-nøkkelen din «{{key}}» har nådd stoppbeløpet sitt på {{stop}} denne måneden. Til måneden starter på nytt, betaler den ikke mer; der en annen betaler er satt opp, tar den over.",
+      "spentSoFar": "Brukt denne måneden: {{spent}}",
+      "spentSubject": "{{siteName}}: nøkkelen din «{{key}}» har brukt opp budsjettet sitt",
+      "where": "Under API-nøkler på {{siteName}} ser du hva nøkkelen har kostet, og der endrer du også budsjettet."
+    },
     "consent": {
       "address": "Adresse",
       "agreed": "På vegne av organisasjonen din godtok du følgende samtykkeerklæring.",
@@ -2071,11 +2122,15 @@
       "organisation": "Organisasjon",
       "registered": "organisasjonen «{{organisation}}» er nå aktiv på {{siteName}}. Du er leder for organisasjonen og kan opprette verksteder nå.",
       "renewed": "takk! {{siteName}} har nå organisasjonen «{{organisation}}» sitt samtykke til den gjeldende samtykkeerklæringen.",
-      "signature": "Ditt {{siteName}}-team\n{{operatorName}}",
+      "signature": "Teamet ditt hos {{siteName}}\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: organisasjonen «{{organisation}}» er aktiv – samtykkeerklæring",
       "subjectRenewed": "{{siteName}}: samtykkeerklæring for «{{organisation}}» bekreftet (versjon {{version}})",
       "version": "Versjon",
       "versionValue": "{{version}} (per {{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Forbindelsen til spillet gikk tapt. Last inn siden på nytt for å prøve igjen.",
+      "featuresReduced": "Fra nå av er bilder og lyd ikke tilgjengelige; historien fortsetter som tekst.",
+      "featuresReducedImages": "Fra nå av er bilder ikke tilgjengelige; historien fortsetter.",
+      "featuresReducedSound": "Fra nå av er lyd ikke tilgjengelig; historien fortsetter som tekst.",
       "imageFailed": "Bildet til denne scenen kunne ikke opprettes. Historien fortsetter.",
       "noMicrophone": "Ingen mikrofon. Sjekk nettleserens tillatelse for denne siden.",
       "notHeard": "Jeg hørte ikke ordene dine. Snakk igjen, eller skriv.",

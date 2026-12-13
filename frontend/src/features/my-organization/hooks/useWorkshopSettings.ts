@@ -5,7 +5,7 @@ import {
   useUpdateWorkshop,
   useWorkshop,
 } from "@/api/hooks";
-import { getAiQualityTierOptions } from "@/common/lib/aiQualityTier";
+import { AI_QUALITY_TIERS, getAiQualityTierLabel, getAiQualityTierOptions } from "@/common/lib/aiQualityTier";
 import { useAuth } from "@/providers/AuthProvider";
 import { useOrgKeyChoice } from "./useOrgKeyChoice";
 import { useWorkshopInvites } from "./useWorkshopInvites";
@@ -17,6 +17,10 @@ export interface WorkshopSettingsChange {
   promptConstraints?: string;
   isPaused?: boolean;
   allowGameSharing?: boolean;
+  /** The tiers the workshop allows, on whichever key pays; empty: every tier. */
+  allowedTiers?: string[];
+  allowsImages?: boolean;
+  allowsAudio?: boolean;
 }
 
 /**
@@ -54,6 +58,9 @@ export function useWorkshopSettings(workshopId: string, institutionId: string) {
       promptConstraints: change.promptConstraints ?? workshop.promptConstraints ?? undefined,
       isPaused: change.isPaused ?? workshop.isPaused ?? false,
       allowGameSharing: change.allowGameSharing ?? workshop.allowGameSharing ?? false,
+      allowedTiers: change.allowedTiers,
+      allowsImages: change.allowsImages,
+      allowsAudio: change.allowsAudio,
     });
     // The workshop's settings also sit in the caller's role (role.workshop).
     retryBackendFetch();
@@ -79,6 +86,22 @@ export function useWorkshopSettings(workshopId: string, institutionId: string) {
         })
       : t("myOrganization.workshops.promptConstraintsFallbackSite"),
     aiQualityTierOptions: getAiQualityTierOptions(t, { includeEmpty: true }),
+    /**
+     * The workshop's limits on whichever key pays: the tiers it allows (none
+     * stored is every tier), and whether it allows images and audio.
+     */
+    limits: {
+      tierOptions: AI_QUALITY_TIERS.map((tier) => ({ value: tier, label: getAiQualityTierLabel(t, tier) })),
+      tiers: workshop?.allowedTiers?.length ? workshop.allowedTiers : [...AI_QUALITY_TIERS],
+      // At least one tier stays allowed.
+      setTiers: (tiers: string[]) => {
+        if (tiers.length > 0) void update({ allowedTiers: tiers });
+      },
+      images: workshop?.allowsImages ?? true,
+      setImages: (on: boolean) => void update({ allowsImages: on }),
+      audio: workshop?.allowsAudio ?? true,
+      setAudio: (on: boolean) => void update({ allowsAudio: on }),
+    },
     keyChoice,
     settingKey: setWorkshopApiKey.isPending,
     invites,

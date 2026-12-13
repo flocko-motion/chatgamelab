@@ -118,6 +118,7 @@ interface Painted {
 export class View {
   #renderedUtterances = 0;
   #renderedNotes = 0;
+  #renderedNotices = 0;
   #shownImage: string | null = null;
   #shownProps: Record<string, string> | null = null;
   #cards = new Map<number, HTMLElement>();
@@ -290,6 +291,7 @@ export class View {
     this.#narratives.clear();
     this.#renderedUtterances = 0;
     this.#renderedNotes = 0;
+    this.#renderedNotices = 0;
     this.#shownImage = null;
     this.#pendingImage = null;
     this.#pendingLine = null;
@@ -503,6 +505,11 @@ export class View {
       this.#append(part(element("div", "system-message", String(state.notes[i])), "system-message"));
     }
     this.#renderedNotes = state.notes.length;
+
+    for (const said of state.notices.slice(this.#renderedNotices)) {
+      this.#append(part(element("div", "system-message", text(said.key)), "system-message"));
+    }
+    this.#renderedNotices = state.notices.length;
 
     // Why the game is over, always the last line, after anything still arriving.
     if (state.over) {

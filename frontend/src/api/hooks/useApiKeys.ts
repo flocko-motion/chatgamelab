@@ -13,6 +13,8 @@ import type {
   OwnApiKeySort,
   OrganisationKeySort,
   ShareLinkView,
+  KeyBudgetView,
+  SetApiKeyBudgetReq,
 } from "../generated/api.gen";
 import { useEntityList, type List, type ListPreset } from "../lists";
 
@@ -102,6 +104,24 @@ export function useSetDefaultApiKey() {
       api.putApiApikeysIdDefault(id).then((response) => response.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.apiKeys });
+    },
+    onError: handleApiError,
+  });
+}
+
+/**
+ * Gives a key its monthly budget, for its owner: two amounts in euro cents,
+ * each optional. The key is named by one of its shares.
+ */
+export function useSetApiKeyBudget() {
+  const queryClient = useQueryClient();
+
+  return useMutation<KeyBudgetView, ApiError, { id: string; request: SetApiKeyBudgetReq }>({
+    mutationFn: ({ id, request }) =>
+      api.putApiApikeysIdBudget(id, request).then((response) => response.data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.apiKeys });
+      queryClient.invalidateQueries({ queryKey: queryKeys.notifications });
     },
     onError: handleApiError,
   });

@@ -69,11 +69,15 @@ const (
 	// ErrorVoiceFailed: nothing came through of what the player said; they
 	// speak again or type.
 	ErrorVoiceFailed ErrorCode = genre.CodeVoiceFailed
+	// ErrorFeaturesReduced: what pays for the session no longer allows a
+	// feature the player had, such as images or audio; the game goes on
+	// without it. It says nothing of why.
+	ErrorFeaturesReduced ErrorCode = "features_reduced"
 )
 
 // ErrorCodes is every error code, the source of the generated TypeScript union.
 func ErrorCodes() []ErrorCode {
-	return []ErrorCode{ErrorTurnFailed, ErrorImageFailed, ErrorVoiceFailed}
+	return []ErrorCode{ErrorTurnFailed, ErrorImageFailed, ErrorVoiceFailed, ErrorFeaturesReduced}
 }
 
 // ErrorReport is an error the game goes on after, as JSON in an `error`

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
@@ -390,6 +391,123 @@ func TestAdaptGivesWayToANarrowerShare(t *testing.T) {
 	}
 	if got := s.Snapshot().Settled.Choice; got != (Choice{Tier: TierMedium, Toggles: Toggles{Images: true}}) {
 		t.Errorf("settled %+v, want the preference back", got)
+	}
+}
+
+// errorCodes are the codes of the error events in the session's history.
+func errorCodes(s *Session) []ErrorCode {
+	var codes []ErrorCode
+	for _, report := range errorReports(s) {
+		codes = append(codes, report.Code)
+	}
+	return codes
+}
+
+// errorReports is every error report the session posted, oldest first.
+func errorReports(s *Session) []ErrorReport {
+	var reports []ErrorReport
+	for _, ev := range s.History() {
+		if ev.Stream != "error" {
+			continue
+		}
+		var report ErrorReport
+		if json.Unmarshal([]byte(ev.Value), &report) == nil {
+			reports = append(reports, report)
+		}
+	}
+	return reports
+}
+
+// reduced is the text of the session's features_reduced reports.
+func reduced(s *Session) []string {
+	var texts []string
+	for _, report := range errorReports(s) {
+		if report.Code == ErrorFeaturesReduced {
+			texts = append(texts, report.Text)
+		}
+	}
+	return texts
+}
+
+// The report names the toggles lost, so the player is told only what went:
+// pictures taken away with the sound kept says pictures.
+func TestAFeatureTakenAwayIsNamed(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	soundOnly := mockAdventureOffer(false)
+	soundOnly.Caveats.Allow = map[Tier]Toggles{TierMedium: {AudioOut: true}}
+	soundOnly.Caveats.Default = Choice{Tier: TierMedium, Toggles: Toggles{AudioOut: true}}
+	if err := s.Adapt([]Offer{soundOnly}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, "features_reduced", func() bool { return slices.Equal(reduced(s), []string{"images"}) })
+}
+
+// A session resumed on narrower offers than it last ran on says what it lost,
+// as a turn on them would.
+func TestResumeOnNarrowerOffersSaysWhatWasLost(t *testing.T) {
+	store := &MemoryPersist{}
+	spec := adventure(mockAdventureOffer(false)).spec
+	spec.ID = "narrowed"
+	spec.Persist = store
+	first, err := Launch(context.Background(), spec, []Offer{mockAdventureOffer(false)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	first.Close()
+
+	textOnly := mockAdventureOffer(false)
+	textOnly.Caveats.Allow = map[Tier]Toggles{TierLow: {}}
+	textOnly.Caveats.Default = Choice{Tier: TierLow}
+	resumed, err := Resume(context.Background(), "narrowed", store, []Offer{textOnly}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(resumed.Close)
+	eventually(t, "features_reduced", func() bool { return slices.Equal(reduced(resumed), []string{"images"}) })
+}
+
+// A narrower share that takes away a feature the player had says so by a
+// code, so the player hears it in their own language and nothing of why.
+func TestAdaptThatTakesAFeatureAwaySaysSo(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	narrow := mockAdventureOffer(false)
+	narrow.Caveats.Allow = map[Tier]Toggles{TierLow: {}}
+	narrow.Caveats.Default = Choice{Tier: TierLow}
+	if err := s.Adapt([]Offer{narrow}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, "features_reduced", func() bool { return slices.Equal(errorCodes(s), []ErrorCode{ErrorFeaturesReduced}) })
+	// Narrowed once more to the same, nothing new is lost.
+	if err := s.Adapt([]Offer{narrow}); err != nil {
+		t.Fatal(err)
+	}
+	if got := errorCodes(s); len(got) != 1 {
+		t.Errorf("error codes %v, want still one", got)
+	}
+}
+
+// Offers that leave the session as it is change nothing: no new settling,
+// no adapters replaced, so a platform may pass them before every turn.
+func TestAdaptToTheSameOfferChangesNothing(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	settledEvents := func() int {
+		n := 0
+		for _, ev := range s.History() {
+			if ev.Stream == "settled" {
+				n++
+			}
+		}
+		return n
+	}
+	before := settledEvents()
+	if err := s.Adapt([]Offer{mockAdventureOffer(false)}); err != nil {
+		t.Fatal(err)
+	}
+	if got := settledEvents(); got != before {
+		t.Errorf("%d settled events, want still %d", got, before)
+	}
+	if got := errorCodes(s); len(got) != 0 {
+		t.Errorf("error codes %v, want none", got)
 	}
 }
 

@@ -27,6 +27,11 @@ type WorkshopView struct {
 	ShowPublicGames            bool    `json:"showPublicGames"`
 	ShowOtherParticipantsGames bool    `json:"showOtherParticipantsGames"`
 	AllowGameSharing           bool    `json:"allowGameSharing"`
+	// The workshop's limits, on whichever key pays: the tiers it allows
+	// (absent: every tier), and whether it allows images and audio.
+	AllowedTiers []string `json:"allowedTiers,omitempty"`
+	AllowsImages bool     `json:"allowsImages"`
+	AllowsAudio  bool     `json:"allowsAudio"`
 
 	// The caller's rights on the workshop, by section, and on the whole
 	// workshop.
@@ -140,6 +145,9 @@ func workshopView(w *core.WorkshopCard) WorkshopView {
 		ShowPublicGames:            w.ShowsPublicGames(),
 		ShowOtherParticipantsGames: w.ShowsOthersGames(),
 		AllowGameSharing:           w.AllowsGameSharing(),
+		AllowedTiers:               w.AllowedTiers(),
+		AllowsImages:               w.AllowsImages(),
+		AllowsAudio:                w.AllowsAudio(),
 		MayEditCard:                w.MayEditCard(),
 		MayEditSettings:            w.MayEditSettings(),
 		MayDelete:                  w.MayDelete(),

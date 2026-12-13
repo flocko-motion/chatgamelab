@@ -146,6 +146,43 @@ That floor is enforced automatically.
   exchange rate (`engine/published`), then adds the months up; the answer
   names the oldest day a rate it used is of.
 
+### A payer's caveats are the common minimum of its limits (#506)
+
+- **Limits and preferences are two things.** A limit caps what a payer pays
+  for: the tiers it allows and whether images and audio are allowed. A
+  preference only says which tier to start at. Limits come from the key's
+  budget state, from the share (`game_share.ai_quality_tier`, an
+  organisation's and the site's `free_use_ai_quality_tier`, each a cap: every
+  tier up to it) and from the current workshop (`allowed_tiers`,
+  `allows_images`, `allows_audio`, on whichever key pays). The preferences
+  are the site default, the workshop's tier and the person's own tier, the
+  most specific winning. Players are not asked before a game starts.
+- **The caveats are the common minimum** (`core.OfferFor`): every tier and
+  the platform's toggles, narrowed by each limit. Limits without a common
+  tier make no offer, and so does a spent budget; the payer chain then goes
+  on to the next payer. A genre that needs a toggle the caveats leave out
+  goes to the next payer as well.
+- **A budget is a limit on a key, computed, never stored.** A key holds two
+  optional amounts in whole euros a month (Europe/Berlin), the second above
+  the first (`core.Budget.check`, and a check constraint): from the first it
+  plays economically (economy tier, text only), from the second it pays
+  nothing that month. Its state is worked out from what it paid this month
+  (`usage`, all shares and purposes, a session under its start day) each
+  time it is asked; the sum is the core's own, ungated, and reaches no
+  endpoint. The key's card shows its spending through the gated usage query.
+- **Checked before each turn** (`session.BeforeTurn`): the platform builds
+  the payers anew before each typed input, on connecting and in the live
+  socket's guard, and adapts the running session to the first that can pay;
+  a begun turn finishes. With no payer the turn is refused and the session
+  stays resumable.
+- **The owner is told, the player is not.** The bell's `keyEconomical` and
+  `keySpent` are rules over the current state, one entry per key. Where a
+  game is played (starting, resuming, before a turn) the platform hands the
+  payers to `core.NoteBudgets`, which mails the owner once per state and
+  month (`api_key.budget_mailed_*`), in the owner's language; a list of
+  games mails nothing. Players learn only that features went away
+  (`features_reduced`) or that no key pays.
+
 ### The costs page is one view with a scope (#504, #505)
 
 - **One page, four scopes.** `/costs` (`features/costs`) shows usage for a

@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Scegli il livello di qualità IA per i tuoi giochi quando usi la tua chiave API. I livelli più alti costano di più ma possono avere una qualità superiore. Lascia vuoto per usare il valore predefinito del server."
       },
+      "budget": {
+        "amounts": "Economica da {{economy}}, stop a {{stop}}",
+        "column": "Budget",
+        "edit": "Budget mensile",
+        "estimated": "Una stima. La fattura effettiva del fornitore di IA può essere diversa.",
+        "modal": {
+          "description": "Due importi per mese di calendario, entrambi facoltativi. Conta tutto ciò che questa chiave paga, ovunque sia condivisa.",
+          "economy": "Economica da",
+          "economyHint": "Da questo importo la chiave paga solo il livello economico, solo testo.",
+          "invalid": "Un importo in euro interi maggiore di zero, ad esempio 20",
+          "stop": "Stop a",
+          "stopBelowEconomy": "Deve essere superiore all'importo per la modalità economica",
+          "stopHint": "Da questo importo la chiave non paga più nulla per questo mese. Se c'è un altro pagante, subentra lui.",
+          "title": "Budget mensile per {{name}}"
+        },
+        "noTurns": "Negli ultimi 30 giorni nessun turno è stato pagato con questa chiave.",
+        "none": "Nessun budget",
+        "renews": "Il mese ricomincia il {{date}}.",
+        "spentThisMonth": "Questo mese: {{spent}}",
+        "state": {
+          "economical": "Economica",
+          "open": "Nel budget",
+          "spent": "Esaurito"
+        },
+        "turnCost": "Un turno costa in media circa {{cost}} (ultimi 30 giorni)."
+      },
       "check": "Controlla chiave",
       "createModal": {
         "keyDescription": "La tua chiave verrà crittografata e archiviata in modo sicuro.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Metti in pausa il workshop",
         "isPausedHint": "Quando è in pausa, i partecipanti vedono un blocco e non possono interagire con i giochi",
         "joined": "Iscritto",
+        "limits": {
+          "audio": "Audio",
+          "hint": "Qualunque chiave paghi, i giochi di questo workshop usano solo questi livelli e queste funzioni.",
+          "images": "Immagini",
+          "title": "Limiti"
+        },
         "linkCopied": "Link copiato",
         "linkCopiedMessage": "Il link di invito è stato copiato negli appunti.",
         "loadError": "Impossibile caricare i workshop.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Accetta",
       "acknowledgeAll": "Segna tutto come letto",
+      "budget": {
+        "estimated": "Una stima.",
+        "keyEconomical": "Questo mese ha raggiunto {{economy}} (finora {{spent}}) e fino al {{renews}} paga solo il livello economico, solo testo.",
+        "keySpent": "Questo mese ha raggiunto {{stop}} (finora {{spent}}) e fino al {{renews}} non paga più nulla."
+      },
       "decline": "Rifiuta",
       "declineConfirm": "Sei sicuro di voler rifiutare questo invito?",
       "declineTitle": "Rifiuta invito",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Notifiche: {{count}} nuova",
       "titleWithCount_other": "Notifiche: {{count}} nuove",
       "types": {
+        "keyEconomical": "La tua chiave “{{key}}” ora gioca in modo economico",
+        "keySpent": "La tua chiave “{{key}}” ha esaurito il suo budget",
         "newOrganisations_one": "Una nuova organizzazione si è registrata",
         "newOrganisations_other": "{{count}} nuove organizzazioni si sono registrate",
         "pageApproved": "La pagina verificata della tua organizzazione è stata approvata",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Questo workshop è stato disattivato. Contatta il tuo insegnante o l'organizzatore del workshop."
   },
   "mail": {
+    "budget": {
+      "economical": "la tua chiave API “{{key}}” ha raggiunto questo mese il suo primo importo di {{economy}}. Finché il mese non ricomincia, paga solo il livello economico, solo testo, senza immagini né audio.",
+      "economicalSubject": "{{siteName}}: la tua chiave “{{key}}” ora gioca in modo economico (budget)",
+      "estimated": "Una stima basata sui prezzi dei fornitori di IA; la loro fattura effettiva può essere diversa.",
+      "greeting": "Ciao {{name}},",
+      "renews": "Il mese ricomincia il {{renews}}.",
+      "signature": "Il team di {{siteName}}\n{{operatorName}}",
+      "spent": "la tua chiave API “{{key}}” ha raggiunto questo mese il suo importo di stop di {{stop}}. Finché il mese non ricomincia, non paga più nulla; se è impostato un altro pagante, subentra lui.",
+      "spentSoFar": "Consumato questo mese: {{spent}}",
+      "spentSubject": "{{siteName}}: la tua chiave “{{key}}” ha esaurito il suo budget",
+      "where": "Puoi vedere quanto è costata la chiave, e modificarne il budget, in Chiavi API su {{siteName}}."
+    },
     "consent": {
       "address": "Indirizzo",
       "agreed": "A nome della tua organizzazione, hai accettato la seguente dichiarazione di consenso.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: dichiarazione di consenso per “{{organisation}}” confermata (versione {{version}})",
       "version": "Versione",
       "versionValue": "{{version}} (del {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "La connessione al gioco è stata persa. Ricarica la pagina per riprovare.",
+      "featuresReduced": "D'ora in poi immagini e audio non sono disponibili; la storia continua come testo.",
+      "featuresReducedImages": "D'ora in poi le immagini non sono disponibili; la storia continua.",
+      "featuresReducedSound": "D'ora in poi l'audio non è disponibile; la storia continua come testo.",
       "imageFailed": "Non è stato possibile creare l'immagine di questa scena. La storia continua.",
       "noMicrophone": "Nessun microfono. Controlla l'autorizzazione del browser per questa pagina.",
       "notHeard": "Le tue parole non sono state recepite. Parla di nuovo oppure scrivi.",

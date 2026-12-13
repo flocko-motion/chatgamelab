@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 	"sync"
 
 	"engine/internal/adapters"
@@ -191,9 +192,11 @@ func (s *Session) SetPrompt(name, text string) error {
 }
 
 // Adapt takes the platform's current offers, as a share changed while the game
-// runs. Offers with errors are left out. The stored preference is fitted to the
-// rest: a tier or toggle no longer allowed gives way, and the player is told
-// why. A session never changes platform: if none of the offers runs on it, or
+// runs; a platform may pass them before every turn. Offers with errors are
+// left out. The stored preference is fitted to the rest: a tier or toggle no
+// longer allowed gives way, and a feature the player loses is reported by
+// code (ErrorFeaturesReduced). Offers that leave the session as it is change
+// nothing. A session never changes platform: if none of the offers runs on it, or
 // what remains no longer meets the genre's needs, the session ends with an
 // error.
 func (s *Session) Adapt(offers []Offer) error {
@@ -220,11 +223,43 @@ func (s *Session) adapt(offers []Offer) error {
 		s.post(SessionEvent{Stream: "error", Value: "the game cannot continue: " + fail})
 		return errors.New(fail)
 	}
+	if settled.offer.ID == s.settled.offer.ID && settled.Choice == s.settled.Choice {
+		// Nothing changes for the session: the adapters stay, and so does
+		// the story thread's continuation.
+		s.settled.offer = settled.offer
+		return nil
+	}
+	s.reportLost(s.settled.Toggles, settled.Toggles)
 	s.settled = &settled
 	s.equip()
 	s.applySwitches()
 	s.announce(changes)
 	return nil
+}
+
+// reportLost tells the player of the toggles had that the settled ones leave
+// out, by code with the toggles' names as its text, so the playback-engine
+// says what went: pictures, sound or both. Called with mu held.
+func (s *Session) reportLost(had, settled Toggles) {
+	lost := had.Beyond(settled)
+	if len(lost) == 0 {
+		return
+	}
+	names := make([]string, len(lost))
+	for i, toggle := range lost {
+		names[i] = string(toggle)
+	}
+	s.postError(ErrorFeaturesReduced, strings.Join(names, ","))
+}
+
+// postError queues an error the game goes on after, as its code and text.
+// Called with mu held.
+func (s *Session) postError(code ErrorCode, text string) {
+	blob, err := json.Marshal(ErrorReport{Code: code, Text: text})
+	if err != nil {
+		return
+	}
+	s.post(SessionEvent{Stream: "error", Value: string(blob)})
 }
 
 // start settles the session and runs the game. The preference is the player's

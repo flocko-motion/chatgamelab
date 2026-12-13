@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Wybierz poziom jakości AI dla swoich gier podczas używania własnego klucza API. Wyższe poziomy kosztują więcej, ale mogą dawać lepszą jakość. Pozostaw puste, aby użyć domyślnego ustawienia serwera."
       },
+      "budget": {
+        "amounts": "Oszczędnie od {{economy}}, stop przy {{stop}}",
+        "column": "Budżet",
+        "edit": "Budżet miesięczny",
+        "estimated": "Szacunek. Rzeczywisty rachunek dostawcy AI może się różnić.",
+        "modal": {
+          "description": "Dwie kwoty na miesiąc kalendarzowy, obie opcjonalne. Liczy się wszystko, za co płaci ten klucz, niezależnie od tego, gdzie jest udostępniony.",
+          "economy": "Oszczędnie od",
+          "economyHint": "Od tej kwoty klucz płaci już tylko za oszczędny poziom, wyłącznie tekst.",
+          "invalid": "Kwota w pełnych euro większa od zera, np. 20",
+          "stop": "Stop przy",
+          "stopBelowEconomy": "Musi być wyższa niż kwota dla trybu oszczędnego",
+          "stopHint": "Od tej kwoty klucz w tym miesiącu nie płaci już nic. Jeśli jest inny płatnik, przejmuje on płatności.",
+          "title": "Budżet miesięczny dla {{name}}"
+        },
+        "noTurns": "W ostatnich 30 dniach tym kluczem nie opłacono żadnej tury.",
+        "none": "Brak budżetu",
+        "renews": "Nowy miesiąc zaczyna się {{date}}.",
+        "spentThisMonth": "W tym miesiącu: {{spent}}",
+        "state": {
+          "economical": "Oszczędnie",
+          "open": "W ramach budżetu",
+          "spent": "Wyczerpany"
+        },
+        "turnCost": "Tura kosztuje średnio około {{cost}} (ostatnie 30 dni)."
+      },
       "check": "Sprawdź klucz",
       "createModal": {
         "keyDescription": "Twój klucz zostanie zaszyfrowany i bezpiecznie przechowany.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Wstrzymaj warsztat",
         "isPausedHint": "Podczas pauzy uczestnicy widzą blokadę i nie mogą wchodzić w interakcję z grami",
         "joined": "Dołączył",
+        "limits": {
+          "audio": "Dźwięk",
+          "hint": "Niezależnie od tego, który klucz płaci, gry w tym warsztacie używają tylko tych poziomów i funkcji.",
+          "images": "Obrazy",
+          "title": "Ograniczenia"
+        },
         "linkCopied": "Skopiowano link",
         "linkCopiedMessage": "Link zaproszeniowy skopiowano do schowka.",
         "loadError": "Nie udało się wczytać warsztatów.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Akceptuj",
       "acknowledgeAll": "Oznacz wszystkie jako przeczytane",
+      "budget": {
+        "estimated": "Szacunek.",
+        "keyEconomical": "W tym miesiącu osiągnął {{economy}} (dotąd {{spent}}) i do {{renews}} płaci już tylko za oszczędny poziom, wyłącznie tekst.",
+        "keySpent": "W tym miesiącu osiągnął {{stop}} (dotąd {{spent}}) i do {{renews}} nie płaci już nic."
+      },
       "decline": "Odrzuć",
       "declineConfirm": "Czy na pewno chcesz odrzucić to zaproszenie?",
       "declineTitle": "Odrzuć zaproszenie",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Powiadomienia: {{count}} nowe",
       "titleWithCount_other": "Powiadomienia: {{count}} nowych",
       "types": {
+        "keyEconomical": "Twój klucz „{{key}}” gra teraz oszczędnie",
+        "keySpent": "Twój klucz „{{key}}” wyczerpał swój budżet",
         "newOrganisations_one": "Zarejestrowała się nowa organizacja",
         "newOrganisations_other": "Zarejestrowało się {{count}} nowych organizacji",
         "pageApproved": "Zweryfikowana strona Twojej organizacji została zatwierdzona",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Ten warsztat został dezaktywowany. Skontaktuj się z nauczycielem lub organizatorem."
   },
   "mail": {
+    "budget": {
+      "economical": "Twój klucz API „{{key}}” osiągnął w tym miesiącu swoją pierwszą kwotę: {{economy}}. Do początku nowego miesiąca płaci już tylko za oszczędny poziom, wyłącznie tekst, bez obrazów i dźwięku.",
+      "economicalSubject": "{{siteName}}: Twój klucz „{{key}}” gra teraz oszczędnie (budżet)",
+      "estimated": "Szacunek według cen dostawców AI; ich rzeczywisty rachunek może się różnić.",
+      "greeting": "Witaj {{name}},",
+      "renews": "Nowy miesiąc zaczyna się {{renews}}.",
+      "signature": "Zespół {{siteName}}\n{{operatorName}}",
+      "spent": "Twój klucz API „{{key}}” osiągnął w tym miesiącu swoją kwotę stop: {{stop}}. Do początku nowego miesiąca nie płaci już nic; jeśli ustawiono innego płatnika, przejmuje on płatności.",
+      "spentSoFar": "Wydano w tym miesiącu: {{spent}}",
+      "spentSubject": "{{siteName}}: Twój klucz „{{key}}” wyczerpał swój budżet",
+      "where": "Ile kosztował klucz, zobaczysz w sekcji Klucze API w {{siteName}}; tam też zmienisz jego budżet."
+    },
     "consent": {
       "address": "Adres",
       "agreed": "W imieniu swojej organizacji zaakceptowałeś(-aś) następującą deklarację zgody.",
@@ -2069,13 +2120,17 @@
       "greeting": "Witaj {{name}},",
       "operator": "Organ prowadzący",
       "organisation": "Organizacja",
-      "registered": "organizacja „{{organisation}}” jest teraz aktywna w {{siteName}}. Jesteś osobą kierującą organizacją i możesz już tworzyć warsztaty.",
-      "renewed": "dziękujemy! {{siteName}} ma teraz zgodę organizacji „{{organisation}}” na aktualne oświadczenie o zgodzie.",
+      "registered": "Organizacja „{{organisation}}” jest teraz aktywna w {{siteName}}. Jesteś osobą kierującą organizacją i możesz już tworzyć warsztaty.",
+      "renewed": "Dziękujemy! {{siteName}} ma teraz zgodę organizacji „{{organisation}}” na aktualne oświadczenie o zgodzie.",
       "signature": "Zespół {{siteName}}\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: organizacja „{{organisation}}” jest aktywna – oświadczenie o zgodzie",
       "subjectRenewed": "{{siteName}}: oświadczenie o zgodzie dla „{{organisation}}” potwierdzone (wersja {{version}})",
       "version": "Wersja",
       "versionValue": "{{version}} (stan na {{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Utracono połączenie z grą. Odśwież stronę, aby spróbować ponownie.",
+      "featuresReduced": "Od teraz obrazy i dźwięk nie są dostępne; historia toczy się dalej jako tekst.",
+      "featuresReducedImages": "Od teraz obrazy nie są dostępne; historia toczy się dalej.",
+      "featuresReducedSound": "Od teraz dźwięk nie jest dostępny; historia toczy się dalej jako tekst.",
       "imageFailed": "Nie udało się stworzyć obrazu do tej sceny. Historia toczy się dalej.",
       "noMicrophone": "Brak mikrofonu. Sprawdź uprawnienia przeglądarki dla tej strony.",
       "notHeard": "Nie udało się usłyszeć Twoich słów. Powiedz jeszcze raz albo wpisz tekst.",

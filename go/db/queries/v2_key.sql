@@ -27,6 +27,7 @@ ORDER BY k.created_at, k.id;
 SELECT s.id, s.created_at, s.created_by, s.api_key_id, s.source_share_id,
   k.name AS key_name, k.platform, right(k.key, 4)::text AS key_tail, k.is_default,
   k.last_usage_success, k.last_error_code, k.created_at AS key_created_at, k.modified_at AS key_modified_at,
+  k.budget_economy_eur, k.budget_stop_eur,
   u.id AS owner_id, COALESCE(u.name, '')::text AS owner_name,
   s.institution_id, o.name AS organisation_name,
   s.game_id, g.name AS game_name,
@@ -177,7 +178,8 @@ FROM api_key_share WHERE id = @id AND deleted_at IS NULL;
 
 -- name: V2PayerShare :one
 -- The key behind a share, as a session or a share link pays with it.
-SELECT s.id, k.id AS key_id, k.name, k.platform, k.last_usage_success, k.last_error_code
+SELECT s.id, k.id AS key_id, k.name, k.platform, k.last_usage_success, k.last_error_code,
+  k.budget_economy_eur, k.budget_stop_eur
 FROM api_key_share s JOIN api_key k ON k.id = s.api_key_id
 WHERE s.id = @id AND s.deleted_at IS NULL AND k.deleted_at IS NULL;
 

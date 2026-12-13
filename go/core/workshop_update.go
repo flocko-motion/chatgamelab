@@ -16,6 +16,8 @@ import (
 	"cgl/log"
 	"cgl/obj"
 
+	"engine"
+
 	schemafapi "github.com/flocko-motion/schemaf/api"
 	"github.com/google/uuid"
 )
@@ -90,6 +92,11 @@ type WorkshopChanges struct {
 	ShowsPublicGames  *bool
 	ShowsOthersGames  *bool
 	AllowsGameSharing *bool
+	// AllowedTiers are the tiers it allows (high, medium, low); empty or all
+	// three: every tier.
+	AllowedTiers *[]string
+	AllowsImages *bool
+	AllowsAudio  *bool
 
 	// settings
 	PromptConstraint  *string // "": none
@@ -152,6 +159,9 @@ func UpdateWorkshop(ctx context.Context, id uuid.UUID, ch WorkshopChanges) (*Wor
 		ShowPublicGames:            next.showsPublicGames,
 		ShowOtherParticipantsGames: next.showsOthersGames,
 		AllowGameSharing:           next.allowsGameSharing,
+		AllowedTiers:               next.allowedTiers,
+		AllowsImages:               next.allowsImages,
+		AllowsAudio:                next.allowsAudio,
 		PromptConstraints:          sqlString(next.promptConstraint),
 		PublicDescription:          sqlString(next.publicDescription),
 		PublicLinks:                links,
@@ -190,6 +200,17 @@ func (ch WorkshopChanges) applyCard(row *workshopRow) (bool, error) {
 		return false, refuse("unknown aiQualityTier %q; known: high, medium, low", *ch.AiQualityTier)
 	}
 	setOptional(&row.aiQualityTier, ch.AiQualityTier, &changed)
+	set(&row.allowsImages, ch.AllowsImages, &changed)
+	set(&row.allowsAudio, ch.AllowsAudio, &changed)
+	if ch.AllowedTiers != nil {
+		tiers, err := allowedTiersOf(*ch.AllowedTiers)
+		if err != nil {
+			return false, err
+		}
+		if !slices.Equal(tiers, row.allowedTiers) || (tiers == nil) != (row.allowedTiers == nil) {
+			row.allowedTiers, changed = tiers, true
+		}
+	}
 	if ch.PublicSlug != nil {
 		slug := normalizePublicSlug(*ch.PublicSlug)
 		if row.publicSlug == nil || slug != *row.publicSlug {
@@ -200,6 +221,26 @@ func (ch WorkshopChanges) applyCard(row *workshopRow) (bool, error) {
 		}
 	}
 	return changed, nil
+}
+
+// allowedTiersOf is a workshop's allowed tiers as stored: lowest first,
+// each once; nil for none named or all of them, which is every tier.
+func allowedTiersOf(names []string) ([]string, error) {
+	var tiers []string
+	for _, t := range engine.Tiers() {
+		if slices.Contains(names, string(t)) {
+			tiers = append(tiers, string(t))
+		}
+	}
+	for _, name := range names {
+		if !slices.Contains(tiers, name) {
+			return nil, refuse("unknown tier %q; known: high, medium, low", name)
+		}
+	}
+	if len(tiers) == len(engine.Tiers()) {
+		return nil, nil
+	}
+	return tiers, nil
 }
 
 // applySettings writes the settings' changes into row, validated, and says
