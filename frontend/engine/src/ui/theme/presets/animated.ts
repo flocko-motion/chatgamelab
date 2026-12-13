@@ -27,7 +27,7 @@ const scifiPreset: PresetDefinition = {
       borderColor: "cyan",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Analyzing...", style: "spinner" },
+    thinking: { style: "spinner" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "dark",
@@ -62,7 +62,7 @@ const cyberpunkPreset: PresetDefinition = {
       borderColor: "pink",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Jacking in...", style: "dots", streamingCursor: "pipe" },
+    thinking: { style: "dots", streamingCursor: "pipe" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "black",
@@ -98,7 +98,7 @@ const medievalPreset: PresetDefinition = {
       textEffect: "inkBleed",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "The tale unfolds...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "creme",
@@ -134,7 +134,7 @@ const mysteryPreset: PresetDefinition = {
       textEffect: "none",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Clues emerge...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "dark",
@@ -170,7 +170,7 @@ const mysticPreset: PresetDefinition = {
       textEffect: "fadeIn",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "The veil thins...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "fantasy" },
     statusFields: {
       bgColor: "dark",
@@ -204,7 +204,7 @@ const spacePreset: PresetDefinition = {
       borderColor: "cyan",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Scanning...", style: "spinner" },
+    thinking: { style: "spinner" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "dark",
@@ -239,7 +239,7 @@ const terminalPreset: PresetDefinition = {
       textEffect: "retro",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Loading...", style: "dots", streamingCursor: "pipe" },
+    thinking: { style: "dots", streamingCursor: "pipe" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "black",
@@ -279,7 +279,7 @@ const hackerPreset: PresetDefinition = {
       },
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "EXECUTING...", style: "dots", streamingCursor: "pipe" },
+    thinking: { style: "dots", streamingCursor: "pipe" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "black",
@@ -319,7 +319,7 @@ const playfulPreset: PresetDefinition = {
       textEffect: "rainbow",
     },
     cards: { borderThickness: "thick" },
-    thinking: { text: "Magic is happening...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "cyanLight",
@@ -358,7 +358,7 @@ const naturePreset: PresetDefinition = {
       borderColor: "emerald",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "The forest whispers...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "creme",
@@ -393,7 +393,7 @@ const oceanPreset: PresetDefinition = {
       borderColor: "cyan",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Waves crash...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "blueLight",
@@ -427,7 +427,7 @@ const underwaterPreset: PresetDefinition = {
       borderColor: "cyan",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Bubbles rise from the deep...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "dark",
@@ -463,7 +463,7 @@ const piratePreset: PresetDefinition = {
       textEffect: "inkBleed",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Arr, hold fast...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "dark",
@@ -498,7 +498,7 @@ const firePreset: PresetDefinition = {
       textEffect: "emberGlow",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Flames crackle...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "dark",
@@ -532,7 +532,7 @@ const techPreset: PresetDefinition = {
       borderColor: "cyan",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Processing...", style: "spinner" },
+    thinking: { style: "spinner" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "cyanLight",
@@ -567,7 +567,7 @@ const greenFantasyPreset: PresetDefinition = {
       textEffect: "inkBleed",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Magic awakens...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "fantasy" },
     statusFields: {
       bgColor: "dark",
@@ -605,7 +605,7 @@ const abstractPreset: PresetDefinition = {
       borderColor: "violet",
     },
     cards: { borderThickness: "thick" },
-    thinking: { text: "Creating...", style: "spinner" },
+    thinking: { style: "spinner" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "dark",
@@ -640,7 +640,7 @@ const romancePreset: PresetDefinition = {
       textEffect: "fadeIn",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Hearts flutter...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "roseLight",
@@ -681,7 +681,7 @@ const glitchPreset: PresetDefinition = {
       },
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "ERR0R...", style: "dots", streamingCursor: "block" },
+    thinking: { style: "dots", streamingCursor: "block" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "black",
@@ -716,7 +716,7 @@ const snowyPreset: PresetDefinition = {
       textEffect: "frost",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Snowflakes falling...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "white",
@@ -751,7 +751,7 @@ const fairyPreset: PresetDefinition = {
       textEffect: "fadeIn",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "The forest whispers...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "fantasy" },
     statusFields: {
       bgColor: "dark",
@@ -790,7 +790,7 @@ const junglePreset: PresetDefinition = {
       borderColor: "emerald",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "The jungle stirs...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "limeLight",
@@ -825,7 +825,7 @@ const gardenPreset: PresetDefinition = {
       borderColor: "emerald",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Flowers bloom...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "greenLight",
@@ -864,7 +864,7 @@ const circusPreset: PresetDefinition = {
       textEffect: "rainbow",
     },
     cards: { borderThickness: "thick" },
-    thinking: { text: "The show goes on...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "coralLight",
@@ -903,7 +903,7 @@ const nauticalPreset: PresetDefinition = {
       borderColor: "cyan",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Charting course...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "white",
@@ -943,7 +943,7 @@ const matrixPreset: PresetDefinition = {
       },
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Decrypting...", style: "dots", streamingCursor: "pipe" },
+    thinking: { style: "dots", streamingCursor: "pipe" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "black",

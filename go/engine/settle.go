@@ -15,13 +15,12 @@ import (
 // Settled is what a session runs on, sent on the `settled` stream whenever it
 // is decided or changes. Preference is the player's wish, for the platform to
 // store with the spec; Choice is what runs, which differs from the wish when the
-// offers no longer allow it, and Changes says how.
+// offers no longer allow it.
 type Settled struct {
 	Offer      string     `json:"offer"`
 	Platform   Platform   `json:"platform"`
 	Choice     Choice     `json:"choice"`
 	Preference Preference `json:"preference"`
-	Changes    []string   `json:"changes,omitempty"`
 }
 
 // Options is what the session may run on: the offers that can run the game,
@@ -53,7 +52,6 @@ type HalfOption struct {
 // as a detail, the models it runs on.
 type TierOption struct {
 	Tier    Tier                 `json:"tier"`
-	Label   string               `json:"label"`
 	Toggles Toggles              `json:"toggles"`
 	Models  map[ModelType]string `json:"models"`
 }
@@ -98,7 +96,7 @@ func DescribeOffer(g Genre, offer Offer) OfferOption {
 				}
 			}
 		}
-		option.Tiers = append(option.Tiers, TierOption{Tier: tier, Label: tier.Label(), Toggles: allowed, Models: models})
+		option.Tiers = append(option.Tiers, TierOption{Tier: tier, Toggles: allowed, Models: models})
 	}
 	return option
 }
@@ -124,8 +122,7 @@ func (s *Session) SetToggle(toggle Toggle, on bool) error {
 	pref.Toggles = pref.Toggles.With(toggle, on)
 	s.spec.Preference = &pref
 	s.applySwitches()
-	// A switch the player made explains nothing new; why the offers narrowed still holds.
-	s.announce(s.changes)
+	s.announce()
 	return nil
 }
 
@@ -208,9 +205,14 @@ func (s *Session) adapt(offers []Offer) error {
 	defer s.mu.Unlock()
 	s.offers = offers
 
-	settled, changes, fail := fit(*s.spec.Preference, offers, soundOffers(offers), s.spec.Subgenre)
+	settled, fail := fit(*s.spec.Preference, offers, soundOffers(offers), s.spec.Subgenre)
 	if fail != "" {
-		s.post(SessionEvent{Stream: "error", Value: "the game cannot continue: " + fail})
+		// Told as at start-up: the offers at hand cannot run this game. Why is
+		// for whoever debugs.
+		s.journal.Fail(JournalSession, "adapt", fail)
+		if blob, err := json.Marshal(Refusal{Problem: ProblemGenre, Message: fail}); err == nil {
+			s.post(SessionEvent{Stream: "problem", Value: string(blob)})
+		}
 		return errors.New(fail)
 	}
 	if settled.offer.ID == s.settled.offer.ID && settled.Choice == s.settled.Choice {
@@ -220,10 +222,11 @@ func (s *Session) adapt(offers []Offer) error {
 		return nil
 	}
 	s.reportLost(s.settled.Toggles, settled.Toggles)
+	s.reportLowered(s.settled.Tier, settled.Tier)
 	s.settled = &settled
 	s.equip()
 	s.applySwitches()
-	s.announce(changes)
+	s.announce()
 	return nil
 }
 
@@ -239,23 +242,32 @@ func (s *Session) reportLost(had, settled Toggles) {
 	for i, toggle := range lost {
 		names[i] = string(toggle)
 	}
-	s.postError(ErrorFeaturesReduced, strings.Join(names, ","))
+	s.post(errorEvent(ErrorReport{Code: ErrorFeaturesReduced, Text: strings.Join(names, ",")}))
 }
 
-// postError queues an error the game goes on after, as its code and text.
-// Called with mu held.
-func (s *Session) postError(code ErrorCode, text string) {
-	blob, err := json.Marshal(ErrorReport{Code: code, Text: text})
-	if err != nil {
+// reportLowered tells the player of a tier below the one had, by code with
+// both tiers as its params, so the playback-engine names them. A tier that
+// rises again is no news. Called with mu held.
+func (s *Session) reportLowered(had, settled Tier) {
+	if tierRank(settled) >= tierRank(had) {
 		return
 	}
-	s.post(SessionEvent{Stream: "error", Value: string(blob)})
+	s.post(errorEvent(ErrorReport{
+		Code:   ErrorTierLowered,
+		Params: map[string]string{"from": string(had.Normal()), "to": string(settled.Normal())},
+	}))
+}
+
+// errorEvent is an error report on the `error` stream.
+func errorEvent(report ErrorReport) SessionEvent {
+	blob, _ := json.Marshal(report) // a struct of strings always marshals
+	return SessionEvent{Stream: "error", Value: string(blob)}
 }
 
 // start settles the session and runs the game. The preference is what it
 // settled on unless the spec already carried one, which stays the wish.
 // Called with mu held, once.
-func (s *Session) start(settled settlement, changes []string) {
+func (s *Session) start(settled settlement) {
 	s.settled = &settled
 	if s.spec.Preference == nil {
 		s.spec.Preference = &Preference{Platform: settled.offer.Platform, Offer: settled.offer.ID, Choice: settled.Choice}
@@ -263,7 +275,7 @@ func (s *Session) start(settled settlement, changes []string) {
 	s.usage.price(settled.offer.Platform)
 	s.equip()
 	s.applySwitches()
-	s.announce(changes)
+	s.announce()
 	s.journal.Note(JournalSession, "settled", fmt.Sprintf("%s, tier %s", settled.offer.Platform, settled.Choice.Tier))
 	s.wiring.Graph.Start(s.ctx)
 }
@@ -273,7 +285,7 @@ func (s *Session) start(settled settlement, changes []string) {
 func (s *Session) equip() {
 	kit, err := s.spec.adapters(*s.settled)
 	if err != nil {
-		s.post(SessionEvent{Stream: "error", Value: err.Error()})
+		s.post(errorEvent(ErrorReport{Code: ErrorEquipFailed, Text: err.Error()}))
 		return
 	}
 	s.kit.close()
@@ -303,8 +315,7 @@ func (s *Session) applySwitches() {
 
 // announce sends what the session settled on, so the player can show it and
 // the platform can store the preference.
-func (s *Session) announce(changes []string) {
-	s.changes = changes
+func (s *Session) announce() {
 	view := s.settledView()
 	blob, err := json.Marshal(view)
 	if err != nil {
@@ -325,7 +336,6 @@ func (s *Session) settledView() *Settled {
 		Platform:   s.settled.offer.Platform,
 		Choice:     s.settled.Choice,
 		Preference: *s.spec.Preference,
-		Changes:    s.changes,
 	}
 }
 

@@ -4442,12 +4442,6 @@
       },
       "Settled": {
         "properties": {
-          "changes": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "choice": {
             "$ref": "#/components/schemas/Choice"
           },
@@ -4830,9 +4824,6 @@
       },
       "TierOption": {
         "properties": {
-          "label": {
-            "type": "string"
-          },
           "models": {
             "additionalProperties": {
               "type": "string"
@@ -4848,7 +4839,6 @@
         },
         "required": [
           "tier",
-          "label",
           "toggles",
           "models"
         ],

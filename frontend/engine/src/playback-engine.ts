@@ -31,7 +31,7 @@ import {
 } from "./protocol.js";
 import type { Conversation, ToggleName } from "./state.js";
 import { emptyState, explain, overReason, type PlaybackEngineState } from "./state.js";
-import { notice, type Notice, type TextKey } from "./texts.js";
+import { notice, tierKey, type Notice, type NoticeValue, type TextKey } from "./texts.js";
 import type { Transport, TransportMessage } from "./transport.js";
 import type { Speaker } from "./speaker.js";
 import type { Voice } from "./voice.js";
@@ -528,12 +528,15 @@ export class PlaybackEngine {
    * it. A picture that failed is said, and the turn stands. A clip of which
    * nothing came through ends its wait, and the player is told to speak again
    * or type. Features taken away, as by a budget or a workshop's limits, are
-   * told in the story and stay there. Anything else is kept as a note.
+   * told in the story and stay there, as is a tier lowered, by both tiers'
+   * names. A typed line the session did not take is said, and given back.
+   * Equipping that failed, and any error the page does not know, are
+   * unexpected: a lead in the player's language, the engine's words after it.
    */
   #applyError(value: string): void {
     const report = parseErrorReport(value);
     if (report === null) {
-      this.state.notes.push(`error: ${value}`);
+      this.state.notices.push(unexpected("errors.unexpected", value));
       return;
     }
     switch (report.code) {
@@ -553,6 +556,21 @@ export class PlaybackEngine {
         break;
       case "features_reduced":
         this.state.notices.push(notice(lostFeatures(report.text)));
+        break;
+      case "tier_lowered":
+        this.state.notices.push({
+          key: "errors.tierLowered",
+          values: { from: tierName(report.params?.["from"]), to: tierName(report.params?.["to"]) },
+        });
+        break;
+      case "equip_failed":
+        this.state.notices.push(unexpected("errors.equipFailed", report.text));
+        break;
+      case "input_refused":
+        // The line never became a turn: it goes back into the box.
+        if (this.#typed[0] === report.text) this.#typed.shift();
+        this.state.fault = { key: "errors.inputRefused", detail: report.params?.["reason"] ?? "" };
+        this.state.redo = report.text;
         break;
       case "voice_failed":
         // Only a clip this page sent: one replayed from history is long past.
@@ -717,7 +735,9 @@ function parseErrorReport(value: string): ErrorReport | null {
   if (typeof parsed !== "object" || parsed === null) return null;
   const report = parsed as Partial<ErrorReport>;
   if (typeof report.code !== "string" || !(ERROR_CODES as readonly string[]).includes(report.code)) return null;
-  return { code: report.code, text: typeof report.text === "string" ? report.text : "" };
+  const text = typeof report.text === "string" ? report.text : "";
+  if (typeof report.params !== "object" || report.params === null) return { code: report.code, text };
+  return { code: report.code, text, params: report.params };
 }
 
 /** Reads a props event's value, a JSON object of strings; one that does not read is null. */
@@ -745,6 +765,17 @@ function parseCast(value: string): { a: string; b: string } | null {
   } catch {
     return null;
   }
+}
+
+/** An unexpected failure: a lead in the player's language, and the engine's words after it, untranslated. */
+function unexpected(key: TextKey, detail: string): Notice {
+  return { key, values: { detail }, detail };
+}
+
+/** A tier by its name in the player's language; one the page does not know keeps the engine's word. */
+function tierName(tier: string | undefined): NoticeValue {
+  const key = tierKey(tier);
+  return key ? { key } : (tier ?? "");
 }
 
 /**

@@ -114,6 +114,9 @@ export type ErrorCode =
   | "image_failed"
   | "voice_failed"
   | "features_reduced"
+  | "equip_failed"
+  | "tier_lowered"
+  | "input_refused"
   ;
 
 /** Every error code; any other `error` value is a message for whoever debugs. */
@@ -122,6 +125,9 @@ export const ERROR_CODES: readonly ErrorCode[] = [
   "image_failed",
   "voice_failed",
   "features_reduced",
+  "equip_failed",
+  "tier_lowered",
+  "input_refused",
 ];
 
 /**
@@ -130,6 +136,7 @@ export const ERROR_CODES: readonly ErrorCode[] = [
  */
 export interface ErrorReport {
   readonly code: ErrorCode;
+  readonly params?: Record<string, string>;
   readonly text: string;
 }
 

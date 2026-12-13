@@ -21,14 +21,19 @@ export function text(key: TextKey): string {
   return current[group]?.[name] ?? (english[group] as Record<string, string>)[name] ?? key;
 }
 
+/** A text of a group keyed by names from elsewhere, such as blocks by their wiring's: the current language's, else English, else none. */
+function named(group: Group, name: string): string | undefined {
+  const own = current[group] as Partial<Record<string, string>> | undefined;
+  return own?.[name] ?? (english[group] as Record<string, string>)[name];
+}
+
 /**
  * What a block is called in the pipeline view, by its name in the wiring: a
  * name like "expand" says nothing to a player, "Narrate" does. A block with no
  * text keeps its name.
  */
 export function blockLabel(name: string): string {
-  const own = current.blocks as Partial<Record<string, string>> | undefined;
-  return own?.[name] ?? (english.blocks as Record<string, string>)[name] ?? name;
+  return named("blocks", name) ?? name;
 }
 
 /**
@@ -37,8 +42,7 @@ export function blockLabel(name: string): string {
  * prompt with no text keeps its name.
  */
 export function promptLabel(name: string): string {
-  const own = current.promptNames as Partial<Record<string, string>> | undefined;
-  return own?.[name] ?? (english.promptNames as Record<string, string>)[name] ?? name;
+  return named("promptNames", name) ?? name;
 }
 
 /**
@@ -47,9 +51,7 @@ export function promptLabel(name: string): string {
  * one without a text, is called as its block would be.
  */
 export function settingLabel(field: string | undefined, name: string): string {
-  const own = current.settings as Partial<Record<string, string>> | undefined;
-  const english_ = english.settings as Record<string, string>;
-  return (field && (own?.[field] ?? english_[field])) || blockLabel(name);
+  return (field && named("settings", field)) || blockLabel(name);
 }
 
 /**
@@ -57,14 +59,26 @@ export function settingLabel(field: string | undefined, name: string): string {
  * says more than its kind "props". A wire with no text is called by its kind.
  */
 export function wireLabel(from: string, to: string, kind: string, port?: string): string {
-  const own = current.wires as Partial<Record<string, string>> | undefined;
-  const english_ = english.wires as Record<string, string>;
   // A wire named by its port, where two run between the same blocks.
   for (const key of port ? [`${from}>${to}:${port}`, `${from}>${to}`] : [`${from}>${to}`]) {
-    const found = own?.[key] ?? english_[key];
+    const found = named("wires", key);
     if (found) return found;
   }
   return kind;
+}
+
+/**
+ * What the page says while the story is being written, by the theme preset
+ * the game uses: "Jacking in…" for cyberpunk. A preset without its own
+ * words says the default's.
+ */
+export function thinkingText(preset: string): string {
+  return named("thinking", preset) ?? text("thinking.default");
+}
+
+/** A tier's text by its name; null for a tier the page does not know. */
+export function tierKey(tier: string | undefined): TextKey | null {
+  return tier === "low" || tier === "medium" || tier === "high" ? `tiers.${tier}` : null;
 }
 
 /** A text with its {{placeholders}} filled in. */
@@ -107,9 +121,19 @@ export async function useLanguage(tag: string, page: string | URL): Promise<void
   }
 }
 
-/** Something to tell the player: a text by its key, and what went wrong, for whoever debugs. */
+/**
+ * What fills a notice's placeholder: words as they are, such as an error's,
+ * or a text by its key, said in the language current when the notice is.
+ */
+export type NoticeValue = string | number | { readonly key: TextKey };
+
+/**
+ * Something to tell the player: a text by its key with its placeholders'
+ * values, and what went wrong, for whoever debugs.
+ */
 export interface Notice {
   readonly key: TextKey;
+  readonly values?: Readonly<Record<string, NoticeValue>>;
   readonly detail?: string;
 }
 
@@ -118,6 +142,16 @@ export function notice(key: TextKey, cause?: unknown): Notice {
   if (cause === undefined) return { key };
   if (cause instanceof NoticeError) return cause.notice;
   return { key, detail: cause instanceof Error ? cause.message : String(cause) };
+}
+
+/** What a notice says to the player, in the current language. */
+export function said(told: Notice): string {
+  if (!told.values) return text(told.key);
+  const values: Record<string, string | number> = {};
+  for (const [name, value] of Object.entries(told.values)) {
+    values[name] = typeof value === "object" ? text(value.key) : value;
+  }
+  return filled(told.key, values);
 }
 
 /** A notice in a log line: its key and its detail. */

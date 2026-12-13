@@ -169,7 +169,7 @@ func TestAFailedTurnGoesOn(t *testing.T) {
 			}
 			var report ErrorReport
 			if err := json.Unmarshal([]byte(ev.Value), &report); err != nil ||
-				report != (ErrorReport{Code: ErrorTurnFailed, Text: "I cross the bridge"}) {
+				report.Code != ErrorTurnFailed || report.Text != "I cross the bridge" || report.Params != nil {
 				t.Fatalf("error event %q, want turn_failed with the line", ev.Value)
 			}
 			reported = true

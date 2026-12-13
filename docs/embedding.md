@@ -101,7 +101,7 @@ straight away.
 | `data-images` | no | `on` or `off`: whether the game draws pictures. |
 | `data-sound` | no | `on` or `off`: whether the game speaks and listens. A live conversation always keeps the sound on. |
 | `data-css` | no | An `https` address of a stylesheet, loaded as well as the `<style data-cgl>` blocks. |
-| `data-title` | no | The frame's title for screen readers; "Game" otherwise. |
+| `data-title` | no | The frame's title for screen readers; otherwise the game's own page names it, in the player's language. |
 
 **Player and request IDs** are your own: up to 128 characters of letters,
 digits and `.` `_` `:` `-`. Anything else, or a missing ID, starts nothing,

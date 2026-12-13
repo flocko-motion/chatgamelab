@@ -55,7 +55,7 @@ export interface PlaybackEngineState {
   audioChunks: number;
   /** Audio discards received, each dropping the speech of a reply made again. */
   audioDiscards: number;
-  /** Anything the client did not recognise, kept rather than dropped. */
+  /** Anything the client did not recognise, kept for whoever debugs. */
   notes: string[];
   /**
    * What happened in the session as the engine saw it, oldest first: loaded

@@ -42,7 +42,10 @@ function embed(host: HTMLElement): void {
   host.dataset["cglMounted"] = "";
   const frame = document.createElement("iframe");
   frame.src = address(host);
-  frame.title = host.dataset["title"] ?? "Game";
+  // The host's name for the frame; without one, the framed page's own title
+  // names it: the game's, in the player's language.
+  const title = host.dataset["title"];
+  if (title) frame.title = title;
   frame.allow = "microphone; autoplay";
   frame.style.border = "0";
   frame.style.width = "100%";

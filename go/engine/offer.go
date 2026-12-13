@@ -205,13 +205,20 @@ func Validate(spec SessionSpec, offers []Offer) []Issue {
 	runnable := runnableOffers(spec.Subgenre, offers, sound)
 	switch {
 	case spec.Preference != nil:
-		_, changes, fail := fit(*spec.Preference, offers, sound, spec.Subgenre)
+		settled, fail := fit(*spec.Preference, offers, sound, spec.Subgenre)
 		if fail != "" {
 			report(SeverityError, "preference", "%s", fail)
 			issues[len(issues)-1].Problem = ProblemGenre
+			break
 		}
-		for _, change := range changes {
-			report(SeverityWarning, "preference", "%s", change)
+		if wanted := spec.Preference.Tier.Normal(); settled.Tier != wanted {
+			report(SeverityWarning, "preference", "tier %s instead of %s: %s is not allowed", settled.Tier, wanted, wanted)
+		}
+		for _, toggle := range spec.Preference.Toggles.Beyond(settled.Toggles) {
+			report(SeverityWarning, "preference", "%s off: not allowed at %s", toggle, settled.Tier)
+		}
+		for _, toggle := range settled.Toggles.Beyond(spec.Preference.Toggles) {
+			report(SeverityWarning, "preference", "%s on: %s needs it", toggle, spec.Subgenre)
 		}
 	case len(runnable) == 0:
 		report(SeverityError, "offers", "no offer can run %s, which needs %v", spec.Subgenre, spec.Subgenre.Needs())
@@ -351,24 +358,25 @@ func allowsImages(offer Offer) bool {
 // opening decides how a session begins: on the stored preference, fitted to
 // the offers at hand, or else on the default of the first offer that can run
 // the genre. A session never waits for a choice. Validate has passed.
-func (spec SessionSpec) opening(offers []Offer) (settlement, []string) {
+func (spec SessionSpec) opening(offers []Offer) settlement {
 	sound := soundOffers(offers)
 	pref := spec.Preference
 	if pref == nil {
 		offer := offers[runnableOffers(spec.Subgenre, offers, sound)[0]]
 		pref = &Preference{Platform: offer.Platform, Offer: offer.ID, Choice: normal(offer.Caveats.Default)}
 	}
-	settled, changes, _ := fit(*pref, offers, sound, spec.Subgenre)
-	return settled, changes
+	settled, _ := fit(*pref, offers, sound, spec.Subgenre)
+	return settled
 }
 
 // fit settles a preference against the offers at hand: the offer with the
 // preference's ID, otherwise another on the same platform. It never refuses a
 // preference for being outside the caveats: it takes the closest that is
-// allowed, keeps on what the genre needs, and says what changed. It fails
-// only when no offer runs on the preference's platform, as a session never
-// changes platform, or when no allowed tier meets the genre's needs.
-func fit(pref Preference, offers []Offer, sound []bool, g Subgenre) (settlement, []string, string) {
+// allowed, and keeps on what the genre needs. It fails only when no offer
+// runs on the preference's platform, as a session never changes platform, or
+// when no allowed tier meets the genre's needs; the reason is for whoever
+// debugs.
+func fit(pref Preference, offers []Offer, sound []bool, g Subgenre) (settlement, string) {
 	index := -1
 	for i, offer := range offers {
 		if !sound[i] || offer.Platform != pref.Platform {
@@ -379,43 +387,38 @@ func fit(pref Preference, offers []Offer, sound []bool, g Subgenre) (settlement,
 		}
 	}
 	if index < 0 {
-		return settlement{}, nil, fmt.Sprintf("no offer runs on %s, and a session never changes platform", pref.Platform)
+		return settlement{}, fmt.Sprintf("no offer runs on %s, and a session never changes platform", pref.Platform)
 	}
 	offer := offers[index]
 
 	tiers := runningTiers(g, offer)
 	if len(tiers) == 0 {
-		return settlement{}, nil, fmt.Sprintf("%s needs %v, which the offer does not allow", g, g.Needs())
+		return settlement{}, fmt.Sprintf("%s needs %v, which the offer does not allow", g, g.Needs())
 	}
-	var changes []string
-	wanted := pref.Tier.Normal()
-	tier := closestTier(tiers, wanted)
-	if tier != wanted {
-		changes = append(changes, fmt.Sprintf("tier %s instead of %s: %s is not allowed", tier, wanted, wanted))
-	}
+	tier := closestTier(tiers, pref.Tier.Normal())
 	allowed, _ := offer.Caveats.allowed(tier)
 	toggles := pref.Toggles
 	for _, toggle := range pref.Toggles.Beyond(allowed) {
 		toggles = toggles.With(toggle, false)
-		changes = append(changes, fmt.Sprintf("%s off: not allowed at %s", toggle, tier))
 	}
 	for _, toggle := range missing(g, toggles) {
 		toggles = toggles.With(toggle, true)
-		changes = append(changes, fmt.Sprintf("%s on: %s needs it", toggle, g))
 	}
-	return settlement{offer: offer, Choice: Choice{Tier: tier, Toggles: toggles}}, changes, ""
+	return settlement{offer: offer, Choice: Choice{Tier: tier, Toggles: toggles}}, ""
 }
+
+// tierRank is a tier's place from the lowest up.
+func tierRank(t Tier) int { return slices.Index(adapters.Tiers(), t.Normal()) }
 
 // closestTier is the wanted tier if allowed, else the highest allowed below
 // it, else the lowest allowed above it.
 func closestTier(allowed []Tier, wanted Tier) Tier {
-	rank := func(t Tier) int { return slices.Index(adapters.Tiers(), t) }
 	best := Tier("")
 	for _, tier := range allowed {
 		if tier == wanted {
 			return tier
 		}
-		if rank(tier) < rank(wanted) {
+		if tierRank(tier) < tierRank(wanted) {
 			best = tier
 		}
 	}
@@ -423,7 +426,7 @@ func closestTier(allowed []Tier, wanted Tier) Tier {
 		return best
 	}
 	for _, tier := range allowed {
-		if rank(tier) > rank(wanted) {
+		if tierRank(tier) > tierRank(wanted) {
 			return tier
 		}
 	}

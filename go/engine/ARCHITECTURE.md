@@ -487,10 +487,13 @@ runs it on the code's tables.
 - **Adapting** is how the platform changes the offers of a running session,
   before each turn. The same offer and choice change nothing; another one
   settles anew. Toggles the session had that the new settlement leaves out
-  are switched off and named in a `features_reduced` error event; a resumed
-  session reports them against its stored preference the same way. The
-  playback-engine tells the player once, in the story, what went: pictures,
-  sound or both.
+  are switched off and named in a `features_reduced` error event, and a tier
+  below the one the session ran at in a `tier_lowered` event naming both; a
+  resumed session reports both against its stored preference the same way.
+  The playback-engine tells the player once, in the story, what went:
+  pictures, sound or both, or which tier it runs at now. Offers that cannot
+  run the game end it with the `genre` problem, told as at start-up;
+  the reason goes to the journal.
 - **Toggles are switches in a fixed graph.** The settled toggles are their
   starting positions; during play a toggle may go off at any time and on when
   the offer allows it at the session's tier. A block whose toggle is off does
@@ -925,14 +928,21 @@ playback-engine draws as the player's bubble. A
 `props` value is the status values as a JSON object; an `error` value the
 game goes on after is a JSON object of a code, such as `turn_failed`,
 `image_failed` or `voice_failed`, which the playback-engine says in the
-player's language, and the text the failed block was given.
+player's language, the text the failed block was given, and the params
+the code names, such as `tier_lowered`'s `from` and `to`. **The engine sends
+codes**, and the playback-engine chooses the words: a known condition is a code with a text of the
+page's; an unexpected failure (`equip_failed`, or an error the page does not
+know) is a lead in the player's language with the engine's words after it,
+untranslated, for whoever debugs.
 
 **Push-to-talk sends one clip per press**: the playback-engine records PCM16
 at 24 kHz mono while the button is held and sends it on release as one binary
 frame on the session's WebSocket, which the engine takes as one utterance. A
 recording stops and sends at 30 seconds; a press under 0.3 seconds sends
 nothing. A clip refused, as while voice input is off, comes back as the
-`voice_failed` error. An adapter wraps the clip as WAV where its provider
+`voice_failed` error; a typed line refused, as once the game is over, as
+`input_refused` with the line, which the playback-engine gives
+back to send again. An adapter wraps the clip as WAV where its provider
 wants a file.
 
 **Live audio is browser-direct, watched through a sideband:**
@@ -995,6 +1005,14 @@ wants to own when things render.
   output.
 - **One playback-engine** serves the platform and every embedder, through the same
   iframe.
+- **Every word it says is a text of the platform's**, under `playbackEngine`
+  in the language files, looked up by key (`src/texts.ts`) in the session's
+  language. The markup holds only the elements; `ui/labels.ts` gives them
+  their words at start-up and again once the session's language is known. The tab is
+  titled by the game, or by the site's name (`/api/site`) until it is known.
+  A theme preset's waiting line is a text by the preset's name; a line the
+  game's designer wrote is said as written. Anything the page does not
+  recognise is kept in its state for debugging.
 - **The playback-engine starts and resumes sessions itself.** Opened with a
   session ID it resumes that one; opened with `new` and a game or a share token
   it creates one, passing on a host page's `player` and `request` IDs with a

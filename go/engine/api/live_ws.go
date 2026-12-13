@@ -139,26 +139,28 @@ func (e LiveEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
 		}
 
 		var submitErr error
+		var req LiveInput
 		if typ == websocket.MessageBinary {
 			submitErr = s.Speak(data)
+		} else if err := json.Unmarshal(data, &req); err != nil {
+			submitErr = fmt.Errorf("malformed input: %w", err)
 		} else {
-			var req LiveInput
-			if err := json.Unmarshal(data, &req); err != nil {
-				submitErr = fmt.Errorf("malformed input: %w", err)
-			} else {
-				submitErr = s.Say(req.Text)
-			}
+			submitErr = s.Say(req.Text)
 		}
 
 		if submitErr != nil {
-			// Report and keep going: a client mistake is not a reason to end
-			// someone's conversation.
-			refused := submitErr.Error()
-			if typ == websocket.MessageBinary {
-				report, _ := json.Marshal(engine.ErrorReport{Code: engine.ErrorVoiceFailed})
-				refused = string(report)
+			// Report by code and keep going: a client mistake is not a reason
+			// to end someone's conversation.
+			report := engine.ErrorReport{Code: engine.ErrorVoiceFailed}
+			if typ != websocket.MessageBinary {
+				report = engine.ErrorReport{
+					Code:   engine.ErrorInputRefused,
+					Text:   req.Text,
+					Params: map[string]string{"reason": submitErr.Error()},
+				}
 			}
-			if err := wsJSON(ctx, conn, engine.SessionEvent{Stream: "error", Value: refused}); err != nil {
+			blob, _ := json.Marshal(report)
+			if err := wsJSON(ctx, conn, engine.SessionEvent{Stream: "error", Value: string(blob)}); err != nil {
 				return nil
 			}
 		}
