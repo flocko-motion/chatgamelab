@@ -8,7 +8,7 @@ import { useGamesTable, type UseGamesTableOptions } from "../hooks/useGamesTable
 import { useGameColumns } from "./useGameColumns";
 import { GameCard } from "@components/GameCard";
 import { GameEditor } from "./editor/GameEditor";
-import { SponsorGameModal } from "./SponsorGameModal";
+import { GameViewerModals } from "./GameViewerModals";
 import { WorkshopBadges } from "./WorkshopBadges";
 import { NewGameMenu } from "./NewGameMenu";
 import { useGameFilterLook } from "../hooks/useGameFilterLook";
@@ -104,26 +104,9 @@ export function GamesTable(props: GamesTableProps) {
         onCreate={state.createModal.submit}
         createLoading={state.createModal.loading}
         initialData={state.createModal.initialData}
-        saveAsOwn={state.createModal.saveAsOwn}
       />
 
-      <GameEditor
-        gameId={state.viewModal.gameId}
-        opened={state.viewModal.opened}
-        onClose={state.viewModal.close}
-        isOwner={state.viewModal.isOwner}
-        isOthersWorkshopGame={state.viewModal.isOthersWorkshopGame}
-        onSponsor={state.viewModal.onSponsor}
-        onCopy={state.viewModal.copy}
-        showShareSection
-        workshopId={state.viewModal.workshopId}
-      />
-
-      <SponsorGameModal
-        game={state.sponsorModal.game}
-        opened={state.sponsorModal.opened}
-        onClose={state.sponsorModal.close}
-      />
+      <GameViewerModals viewer={state.viewer} />
     </>
   );
 }

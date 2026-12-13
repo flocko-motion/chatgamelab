@@ -1,6 +1,7 @@
 import { Select, Stack, Textarea, TextInput } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Label } from "@components/typography";
+import { lockedUnless } from "../../lib/locked";
 import { genreWording, joinDuo, splitDuo, STATUS_FIELDS_MAX } from "../../lib/editorPages";
 import { NAME_MAX, type GameEditor } from "../../hooks/useGameEditor";
 import { useThemeOptions } from "../../hooks/useEditorChoices";
@@ -30,7 +31,7 @@ export function CardSection({ editor }: SectionProps) {
         onChange={(e) => set("name", e.target.value)}
         error={editor.nameError ? t(editor.nameError) : undefined}
         maxLength={NAME_MAX}
-        readOnly={!rights.card}
+        {...lockedUnless(rights.card)}
         required
         data-autofocus
       />
@@ -42,7 +43,7 @@ export function CardSection({ editor }: SectionProps) {
         onChange={(e) => set("description", e.target.value)}
         minRows={2}
         autosize
-        readOnly={!rights.card}
+        {...lockedUnless(rights.card)}
       />
     </Stack>
   );
@@ -71,7 +72,7 @@ export function StorySection({ editor, shows }: SectionProps) {
             onChange={(e) => set("systemMessageScenario", joinDuo(e.target.value, second))}
             minRows={4}
             autosize
-            readOnly={!rights.content}
+            {...lockedUnless(rights.content)}
             required
           />
           <Textarea
@@ -82,7 +83,7 @@ export function StorySection({ editor, shows }: SectionProps) {
             onChange={(e) => set("systemMessageScenario", joinDuo(first, e.target.value))}
             minRows={4}
             autosize
-            readOnly={!rights.content}
+            {...lockedUnless(rights.content)}
             required
           />
         </>
@@ -95,7 +96,7 @@ export function StorySection({ editor, shows }: SectionProps) {
           onChange={(e) => set("systemMessageScenario", e.target.value)}
           minRows={5}
           autosize
-          readOnly={!rights.content}
+          {...lockedUnless(rights.content)}
           required
         />
       )}
@@ -107,14 +108,14 @@ export function StorySection({ editor, shows }: SectionProps) {
         onChange={(e) => set("systemMessageGameStart", e.target.value)}
         minRows={3}
         autosize
-        readOnly={!rights.content}
+        {...lockedUnless(rights.content)}
         required
       />
       {shows("statusFields") && (
         <StatusFieldsEditor
           value={values.statusFields}
           onChange={(next) => set("statusFields", next)}
-          readOnly={!rights.content}
+          {...lockedUnless(rights.content)}
           max={STATUS_FIELDS_MAX}
           maxHint={t("games.statusFieldsEditor.maxHint")}
         />
@@ -137,7 +138,7 @@ export function LookSection({ editor, shows }: SectionProps) {
           placeholder={t("games.editor.look.imageStylePlaceholder")}
           value={values.imageStyle}
           onChange={(e) => set("imageStyle", e.target.value)}
-          readOnly={!rights.content}
+          {...lockedUnless(rights.content)}
           required
         />
       )}
@@ -154,7 +155,7 @@ export function LookSection({ editor, shows }: SectionProps) {
         onChange={(next) => set("theme", next ?? "")}
         clearable
         searchable
-        readOnly={!rights.card}
+        {...lockedUnless(rights.card)}
       />
     </Stack>
   );

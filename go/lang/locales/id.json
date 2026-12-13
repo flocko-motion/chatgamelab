@@ -807,6 +807,7 @@
           "waitingForApproval": "Halaman organisasi sedang menunggu persetujuan admin. Sampai disetujui, game tidak dapat dimulai di sana."
         },
         "fillIn": "Isi semua bagian sampai semuanya berwarna hijau.",
+        "fromSession": "Perubahan hanya berlaku untuk sesi baru; gim ini berlanjut tanpa perubahan.",
         "genre": {
           "pitch": {
             "adventure": "Pemain menjelajahi sebuah dunia. Game menceritakan apa yang terjadi, membuat gambar, dan menjaga skor.",
@@ -1969,7 +1970,7 @@
       "role-desc": "Peran (Z-A)"
     },
     "unnamed": "Tanpa Nama",
-    "viewGame": "Lihat Gim",
+    "viewGame": "Lihat gim",
     "workshop": {
       "inactive": {
         "description": "Workshop ini sedang tidak aktif. Tunggu sampai pemimpin workshop Anda mengaktifkannya kembali.",

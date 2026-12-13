@@ -807,6 +807,7 @@
           "waitingForApproval": "De Seitn von da Organisation wartet auf de Freigabe durch an Admin. Bis dahin startet des Spui dort ned."
         },
         "fillIn": "Füll d Abschnitte aus, bis olle grün san.",
+        "fromSession": "Änderunga gejtn nur für neie Sitzunga; des Spui laft unverändert weida.",
         "genre": {
           "pitch": {
             "adventure": "Da Spieler erkundet a Welt. Des Spui erzählt, wos passiert, malt Buidl und zählt mit.",

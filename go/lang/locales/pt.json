@@ -807,6 +807,7 @@
           "waitingForApproval": "A página da organização aguarda a aprovação de um administrador. Até lá, o jogo não começa nesse local."
         },
         "fillIn": "Preencha as seções até que todas fiquem verdes.",
+        "fromSession": "As alterações só se aplicam a novas sessões; este jogo continua sem alterações.",
         "genre": {
           "pitch": {
             "adventure": "A pessoa jogadora explora um mundo. O jogo conta o que acontece, cria imagens e mantém a pontuação.",
@@ -1969,7 +1970,7 @@
       "role-desc": "Função (Z-A)"
     },
     "unnamed": "Sem nome",
-    "viewGame": "Ver Jogo",
+    "viewGame": "Ver jogo",
     "workshop": {
       "inactive": {
         "description": "Esta oficina não está ativa no momento. Aguarde até que o responsável pela oficina a ative novamente.",

@@ -807,6 +807,7 @@
           "waitingForApproval": "Organisationens side afventer en administrators godkendelse. Indtil da starter spillet ikke der."
         },
         "fillIn": "Udfyld sektionerne, indtil alle er grønne.",
+        "fromSession": "Ændringer gælder kun for nye sessioner; dette spil fortsætter uændret.",
         "genre": {
           "pitch": {
             "adventure": "Spilleren udforsker en verden. Spillet fortæller, hvad der sker, maler billeder og holder regnskab.",

@@ -807,6 +807,7 @@
           "waitingForApproval": "Strona organizacji oczekuje na zatwierdzenie przez administratora. Do tego czasu nie można uruchamiać tam gry."
         },
         "fillIn": "Wypełniaj kolejne sekcje, aż wszystkie będą zielone.",
+        "fromSession": "Zmiany dotyczą tylko nowych sesji; ta gra toczy się dalej bez zmian.",
         "genre": {
           "pitch": {
             "adventure": "Gracz odkrywa świat. Gra opowiada, co się dzieje, tworzy obrazy i prowadzi punktację.",

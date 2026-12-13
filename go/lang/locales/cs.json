@@ -807,6 +807,7 @@
           "waitingForApproval": "Stránka organizace čeká na schválení administrátorem. Do té doby se na ní hra nespustí."
         },
         "fillIn": "Vyplňte jednotlivé části, dokud nebudou všechny zelené.",
+        "fromSession": "Změny platí jen pro nové relace; tato hra pokračuje beze změny.",
         "genre": {
           "pitch": {
             "adventure": "Hráč prozkoumává svět. Hra vypráví, co se děje, vytváří obrázky a vede skóre.",

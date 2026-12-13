@@ -807,6 +807,7 @@
           "waitingForApproval": "Stran organizacije čaka na odobritev skrbnika. Do takrat se igra tam ne more začeti."
         },
         "fillIn": "Izpolnite razdelke, dokler niso vsi zeleni.",
+        "fromSession": "Spremembe veljajo samo za nove seje; ta igra se nadaljuje nespremenjena.",
         "genre": {
           "pitch": {
             "adventure": "Igralec raziskuje svet. Igra pripoveduje, kaj se zgodi, ustvarja slike in beleži rezultat.",

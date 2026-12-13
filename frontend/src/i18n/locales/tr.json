@@ -807,6 +807,7 @@
           "waitingForApproval": "Kuruluşun sayfası bir yöneticinin onayını bekliyor. O zamana kadar oyun orada başlamaz."
         },
         "fillIn": "Tüm bölümler yeşil olana kadar doldur.",
+        "fromSession": "Değişiklikler yalnızca yeni oturumlar için geçerlidir; bu oyun değişmeden devam eder.",
         "genre": {
           "pitch": {
             "adventure": "Oyuncu bir dünyayı keşfeder. Oyun neler olduğunu anlatır, görseller oluşturur ve puan tutar.",
@@ -1969,7 +1970,7 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Adsız",
-    "viewGame": "Oyunu Görüntüle",
+    "viewGame": "Oyunu görüntüle",
     "workshop": {
       "inactive": {
         "description": "Bu atölye şu anda etkin değil. Atölye yürütücünüz tekrar etkinleştirene kadar bekleyin.",

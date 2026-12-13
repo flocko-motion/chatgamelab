@@ -807,6 +807,7 @@
           "waitingForApproval": "Organisaation sivu odottaa ylläpitäjän hyväksyntää. Siihen asti peli ei käynnisty siellä."
         },
         "fillIn": "Täytä osiot, kunnes kaikki ovat vihreitä.",
+        "fromSession": "Muutokset koskevat vain uusia istuntoja; tämä peli jatkuu muuttumattomana.",
         "genre": {
           "pitch": {
             "adventure": "Pelaaja tutkii maailmaa. Peli kertoo, mitä tapahtuu, luo kuvia ja pitää pisteitä.",

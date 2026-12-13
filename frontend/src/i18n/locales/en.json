@@ -877,6 +877,7 @@
         "titleNew": "New game",
         "titleEdit": "Edit game",
         "titleView": "Game",
+        "fromSession": "Changes only apply to new sessions; this game goes on unchanged.",
         "open": "Open",
         "untitled": "Untitled game",
         "othersGame": "This game is someone else's. You can look at everything, and make your own copy to change it.",
@@ -1853,7 +1854,7 @@
       "role-desc": "Role (Z-A)"
     },
     "unnamed": "Unnamed",
-    "viewGame": "View Game",
+    "viewGame": "View game",
     "workshop": {
       "inactive": {
         "title": "Workshop is not active",
