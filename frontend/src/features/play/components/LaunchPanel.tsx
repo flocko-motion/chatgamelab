@@ -3,16 +3,19 @@ import { useTranslation } from "react-i18next";
 import { ActionButton, PlayGameButton, TextButton } from "@components/buttons";
 import { BodyText, CardTitle, HelperText } from "@components/typography";
 import { problemText, type Problem } from "@/common/lib/playability";
-import type { Mode } from "@/api/types";
+import type { PlayOffer } from "@/api/types";
+import type { StartWishes } from "@/api/hooks";
 import type { LaunchView } from "../hooks/usePlaybackLaunch";
+import { usePlayChoice } from "../hooks/usePlayChoice";
+import { PlayDetails } from "./PlayDetails";
 
 interface LaunchPanelProps {
   view: Exclude<LaunchView, { kind: "playing" } | { kind: "advanced" }>;
   onContinue: (id: string) => void;
   onStartAnew: () => void;
   onTryAgain: () => void;
-  /** Starts the game live or in rounds, as the player chose. */
-  onChoose: (mode: Mode) => void;
+  /** Starts the game with what the player picked: the defaults, unless they adjusted the details. */
+  onPlay: (wishes: StartWishes) => void;
   /** Absent for a guest, who has no game list to go back to. */
   onBack?: () => void;
 }
@@ -26,15 +29,16 @@ const RETRYABLE: ReadonlyArray<Problem | "offline"> = [
 
 /**
  * The platform's panel in the play route's place until the session plays:
- * starting or opening, why a game cannot start or go on, or, for a share
- * link's guest, continuing the game in progress or starting anew.
+ * the start of a new game, starting or opening, why a game cannot start or
+ * go on, or, for a share link's guest, continuing the game in progress or
+ * starting anew.
  */
 export function LaunchPanel({
   view,
   onContinue,
   onStartAnew,
   onTryAgain,
-  onChoose,
+  onPlay,
   onBack,
 }: LaunchPanelProps) {
   const { t } = useTranslation(["common", "playbackEngine"]);
@@ -54,21 +58,8 @@ export function LaunchPanel({
     <TextButton onClick={onBack}>{t("play.launch.backToGames")}</TextButton>
   );
 
-  if (view.kind === "choose") {
-    return (
-      <Panel title={t("play.launch.chooseMode")}>
-        <BodyText>{t("play.launch.chooseModeHint")}</BodyText>
-        <Stack gap="xs" align="stretch">
-          <PlayGameButton size="md" onClick={() => onChoose("live")}>
-            {t("play.launch.live")}
-          </PlayGameButton>
-          <PlayGameButton size="md" onClick={() => onChoose("rounds")}>
-            {t("play.launch.rounds")}
-          </PlayGameButton>
-        </Stack>
-        {back}
-      </Panel>
-    );
+  if (view.kind === "ready") {
+    return <StartPanel offers={view.offers} onPlay={onPlay} back={back} />;
   }
 
   if (view.kind === "resumable") {
@@ -114,6 +105,46 @@ export function LaunchPanel({
           {t("play.launch.tryAgain")}
         </ActionButton>
       )}
+      {back}
+    </Panel>
+  );
+}
+
+/**
+ * Before a new game: Play, or live and turns where the key runs both,
+ * starting with the defaults; the details, folded underneath, adjust them
+ * for this game only.
+ */
+function StartPanel({
+  offers,
+  onPlay,
+  back,
+}: {
+  offers: readonly PlayOffer[];
+  onPlay: (wishes: StartWishes) => void;
+  back: React.ReactNode;
+}) {
+  const { t } = useTranslation("common");
+  const play = usePlayChoice(offers);
+  const { halves } = play;
+
+  return (
+    <Panel title={halves.length > 1 ? t("play.launch.chooseMode") : t("play.start.title")}>
+      {halves.length > 1 && <BodyText>{t("play.launch.chooseModeHint")}</BodyText>}
+      <Stack gap="xs" align="stretch">
+        {halves.length > 1 ? (
+          halves.map((half) => (
+            <PlayGameButton key={half.mode} size="md" onClick={() => onPlay(play.wishes(half.mode))}>
+              {t(`play.launch.${half.mode}`)}
+            </PlayGameButton>
+          ))
+        ) : (
+          <PlayGameButton size="md" onClick={() => onPlay(play.wishes(halves[0]?.mode))}>
+            {t("play.start.play")}
+          </PlayGameButton>
+        )}
+      </Stack>
+      <PlayDetails play={play} />
       {back}
     </Panel>
   );

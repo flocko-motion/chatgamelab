@@ -26,6 +26,7 @@ export type {
   Settled,
   Snapshot,
   ThreadFill,
+  Tier,
   TierOption,
   TranscriptLine,
   Toggles,
@@ -34,6 +35,7 @@ export type {
   TopologyNode,
   UsageRecord,
   UsageReport,
+  Wish,
 } from "../../src/api/generated/api.gen.js";
 
 /** Every route the platform serves; the playback-engine calls the engine's. */

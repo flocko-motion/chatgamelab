@@ -47,6 +47,7 @@ type (
 	Genre               = apiclient.GenreInfo
 	Theme               = apiclient.ThemeInfo
 	Snapshot            = apiclient.Snapshot
+	PlayOptions         = apiclient.PlayOptionsResp
 	Topology            = apiclient.Topology
 	SessionEvent        = apiclient.SessionEvent
 )

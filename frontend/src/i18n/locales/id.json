@@ -783,8 +783,8 @@
           "copy": "Salin snippet",
           "incomplete": "Pilih apa yang akan membayar untuk mendapatkan cuplikannya.",
           "mode": "Cara memainkan gim",
-          "modeChoose": "Pemain memilih",
-          "modeHint": "Gim ini dapat dimainkan secara langsung atau bergiliran. Pilih salah satu terlebih dahulu untuk melewati pertanyaan; jika kunci hanya mendukung satu mode, mode itulah yang digunakan.",
+          "modeDefault": "Default",
+          "modeHint": "Gim ini dapat dimainkan secara langsung atau bergiliran. Tanpa pilihan awal, gim dimainkan secara langsung; jika kunci hanya mendukung satu cara, cara itulah yang dimainkan.",
           "noKeys": "Kamu tidak memiliki kunci AI yang berfungsi untuk membayar. Tambahkan satu, atau minta organisasi kamu menyediakannya.",
           "noOrganisation": "Penyematan ditujukan untuk game milik organisasi: game yang ditulis dalam lokakarya organisasi tersebut, atau oleh pimpinan dan stafnya. Game ini bukan milik organisasi mana pun.",
           "noPages": "Daftarkan situs web organisasi Anda terlebih dahulu: halaman tempat game Anda akan berjalan. Admin akan menyetujuinya, lalu game dapat dimulai di sana.",
@@ -1644,6 +1644,26 @@
       "playGame": "Mainkan gim ini",
       "playNow": "Mainkan sekarang",
       "selectGameTitle": "Pilih Gim",
+      "start": {
+        "details": "Sesuaikan pengaturan",
+        "hideDetails": "Sembunyikan pengaturan",
+        "images": "Gambar",
+        "key": "Dibayar oleh",
+        "liveKeepsSound": "Saat berbicara langsung, suara selalu tetap menyala.",
+        "play": "Main",
+        "sound": "Suara",
+        "source": {
+          "institution_free_use": "Penggunaan bebas dari organisasi Anda",
+          "personal": "Kunci Anda sendiri",
+          "private_share": "Dibagikan dengan Anda",
+          "sponsor": "Sponsor",
+          "system_free_use": "Penggunaan bebas",
+          "workshop": "Lokakarya"
+        },
+        "thisGameOnly": "Pengaturan ini hanya berlaku untuk permainan ini; permainan berikutnya kembali dimulai dengan pengaturan default.",
+        "tier": "Kualitas",
+        "title": "Siap bermain?"
+      },
       "title": "Pilih Gim",
       "unfavorite": "Hapus dari favorit",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Tidak ada detail untuk kabel ini."
     },
     "launch": {
-      "chooseMode": "Bagaimana kamu ingin bermain?",
-      "live": "Berbicara langsung",
       "noGame": "Halaman ini memerlukan permainan untuk dimainkan: buka halaman ini dari halaman sebuah permainan.",
-      "rounds": "Bergiliran, dengan mengetik atau berbicara",
       "starting": "Memulai permainan…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Game ini telah berakhir. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja."
     },
     "picture": {
+      "again": "Buat gambar lagi",
       "enlarge": "Perbesar gambar",
-      "scene": "Gambar adegan"
+      "scene": "Gambar adegan",
+      "stop": "Berhenti membuat gambar baru",
+      "unavailable": "Gambar tidak tersedia dengan kunci ini"
     },
     "pipeline": {
       "compact": "Padatkan utas",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Dikirim ke percakapan"
     },
     "problems": {
-      "chooseMode": "Gim ini dapat dimainkan secara langsung atau bergiliran: pilih salah satunya.",
       "denied": "Kamu tidak dapat memainkan permainan ini.",
       "failed": "Terjadi kesalahan, dan permainan tidak dapat dilanjutkan.",
       "genre": "Kunci AI yang tersedia tidak dapat menjalankan jenis permainan ini.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Gaya suara"
     },
     "status": {
-      "choose": "Pilih cara bermain untuk memulai.",
       "connecting": "Menghubungkan…",
       "ended": "Permainan telah berakhir.",
       "over": "Game telah berakhir.",

@@ -783,8 +783,8 @@
           "copy": "Nuqul ka samee qaybta koodka",
           "incomplete": "Dooro waxa lacag bixinaya si aad u hesho snippet-ka.",
           "mode": "Sida ciyaarta loo ciyaarayo",
-          "modeChoose": "Ciyaaryahanku ha doorto",
-          "modeHint": "Ciyaartan waxaa loo ciyaari karaa si toos ah ama wareegyo. Mid hore u dooro si aad su'aasha uga gudubto; haddii furuhu awood u leeyahay hal hab oo keliya, kaas ayaa la ciyaarayaa.",
+          "modeDefault": "Caadi",
+          "modeHint": "Ciyaartan waxaa loo ciyaari karaa si toos ah ama wareegyo. Haddii aan wax hore loo dooran, si toos ah ayaa loo ciyaaraa; haddii furuhu mid keliya taageerayo, kaas ayaa la ciyaaraa.",
           "noKeys": "Ma lihid fure AI oo shaqaynaya oo lagu bixiyo lacagta. Mid ku dar ama ururkaaga waydii.",
           "noOrganisation": "Ciyaaraha urur ayaa lagu dhex dari karaa: ciyaaraha lagu qoray aqoon-is-weydaarsiyadiisa ama ay qoreen madaxdiisa iyo shaqaalihiisu. Ciyaartan urur kuma xirna.",
           "noPages": "Marka hore diiwaangeli degelka ururkaaga: bogga ay ciyaaruhu ka shaqayn doonaan. Maamule ayaa ansixinaya, dabadeed ciyaartu halkaas ayay ka bilaaban kartaa.",
@@ -1190,7 +1190,7 @@
       "openUserMenu": "Fur menu-ga isticmaale",
       "organization": "Urur",
       "profile": "Xogta",
-      "workshop": "Workshop"
+      "workshop": "Aqoon-is-weydaarsi"
     },
     "help": "Caawimaad",
     "home": {
@@ -1644,6 +1644,26 @@
       "playGame": "Ciyaar ciyaartan",
       "playNow": "Hadda Ciyaar",
       "selectGameTitle": "Dooro Ciyaar",
+      "start": {
+        "details": "Hagaaji dejimaha",
+        "hideDetails": "Qari dejimaha",
+        "images": "Sawirro",
+        "key": "Waxaa bixiya",
+        "liveKeepsSound": "Marka si toos ah loo hadlayo, codku had iyo jeer wuu shidan yahay.",
+        "play": "Ciyaar",
+        "sound": "Codka",
+        "source": {
+          "institution_free_use": "Isticmaal bilaash ah oo ururkaagu bixiyo",
+          "personal": "Furahaaga gaarka ah",
+          "private_share": "Lala wadaagay adiga",
+          "sponsor": "Kafaala-qaade",
+          "system_free_use": "Isticmaal bilaash ah",
+          "workshop": "Aqoon-is-weydaarsi"
+        },
+        "thisGameOnly": "Dejimahan waxay khuseeyaan ciyaartan oo keliya; ciyaarta xigta waxay mar kale ku bilaabanaysaa dejimaha caadiga ah.",
+        "tier": "Tayada",
+        "title": "Diyaar ma u tahay inaad ciyaarto?"
+      },
       "title": "Dooro Ciyaar",
       "unfavorite": "Ka saar kuwa la jecel yahay",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Xadhiggan faahfaahin looma hayo."
     },
     "launch": {
-      "chooseMode": "Sidee ayaad doonaysaa inaad u ciyaarto?",
-      "live": "Si toos ah u hadal",
       "noGame": "Boggan wuxuu u baahan yahay ciyaar lagu ciyaaro: ka fur bogga ciyaar.",
-      "rounds": "Wareegyo u ciyaar, adigoo qoraya ama hadlaya",
       "starting": "Ciyaarta ayaa bilaabanaysa…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Ciyaartani way dhammaatay. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa."
     },
     "picture": {
+      "again": "Mar kale samee sawirro",
       "enlarge": "Weyn sawirka",
-      "scene": "Sawirka muuqaalka"
+      "scene": "Sawirka muuqaalka",
+      "stop": "Jooji samaynta sawirro cusub",
+      "unavailable": "Sawirro lagama heli karo furahan"
     },
     "pipeline": {
       "compact": "Soo koob mawduuca",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Waxaa loo diray wada sheekaysiga"
     },
     "problems": {
-      "chooseMode": "Ciyaartan waxaa loo ciyaari karaa si toos ah ama wareegyo: mid dooro.",
       "denied": "Laguuma oggola inaad ciyaartan ciyaarto.",
       "failed": "Waxbaa khaldamay, ciyaartu ma sii socon karto.",
       "genre": "Furaha AI ee la heli karo ma wadi karo ciyaar noocan ah.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Qaabka codka"
     },
     "status": {
-      "choose": "Dooro sida loo ciyaarayo si aad u bilowdo.",
       "connecting": "Xidhiidh ayaa la samaynayaa…",
       "ended": "Ciyaartu way dhammaatay.",
       "over": "Ciyaartu way dhammaatay.",

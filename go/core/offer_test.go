@@ -41,8 +41,7 @@ func offerOf(t *testing.T, p Payer) PayerOffer {
 }
 
 // Without limits an offer allows every tier with every toggle its platform
-// has; the preferred tier is the default, with everything on, and the
-// player has nothing to choose.
+// has; the preferred tier is the default, with everything on.
 func TestOfferWithoutLimitsAllowsEveryTier(t *testing.T) {
 	share := uuid.New()
 	o := offerOf(t, candidate("openai", "high", share))
@@ -55,9 +54,6 @@ func TestOfferWithoutLimitsAllowsEveryTier(t *testing.T) {
 	}
 	if offer.Caveats.Default != (engine.Choice{Tier: engine.TierHigh, Toggles: toggles}) {
 		t.Errorf("default %v", offer.Caveats.Default)
-	}
-	if offer.Caveats.Customizable {
-		t.Error("the player may customize")
 	}
 	if issues := engine.Validate(engine.SessionSpec{Genre: engine.GenreAdventure}, []engine.Offer{offer}); len(issues) > 0 {
 		t.Errorf("the engine finds issues: %v", issues)

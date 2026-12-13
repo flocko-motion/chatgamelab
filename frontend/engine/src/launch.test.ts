@@ -72,7 +72,7 @@ test("a creation cut short repeats its one-time key", async () => {
   assert.deepEqual(onces, ["k1"]);
 });
 
-test("an embed may name live or rounds, which skips the choice", () => {
+test("an embed may name live or rounds", () => {
   assert.deepEqual(opening(new URLSearchParams("new&share=t1&mode=rounds")), {
     kind: "new",
     selector: { kind: "share", id: "t1", mode: "rounds" },
@@ -81,32 +81,35 @@ test("an embed may name live or rounds, which skips the choice", () => {
     kind: "new",
     selector: { kind: "game", id: "g1", mode: "live" },
   });
-  // Anything else is no mode, and the player chooses where there is a choice.
+  // Anything else is no mode: the default half plays.
   assert.deepEqual(opening(new URLSearchParams("new&game=g1&mode=loud")), {
     kind: "new",
     selector: { kind: "game", id: "g1" },
   });
 });
 
-test("a game that plays live and in rounds asks which, then creates in the mode chosen", async () => {
-  const bodies: Array<{ mode?: string; once?: string }> = [];
+test("an embed may wish for a tier, images and sound, each on or off", () => {
+  assert.deepEqual(opening(new URLSearchParams("new&share=t1&tier=high&images=off&sound=on")), {
+    kind: "new",
+    selector: { kind: "share", id: "t1", wish: { tier: "high", images: false, sound: true } },
+  });
+  // What is not a wish is left out, and the default holds for it.
+  assert.deepEqual(opening(new URLSearchParams("new&share=t1&tier=luxurious&images=maybe&sound=off")), {
+    kind: "new",
+    selector: { kind: "share", id: "t1", wish: { sound: false } },
+  });
+});
+
+test("creating sends the wishes along", async () => {
+  const bodies: unknown[] = [];
   const client = {
-    postApiEngineSessions: async (body: { mode?: string; once?: string }) => {
+    postApiEngineSessions: async (body: unknown) => {
       bodies.push(body);
-      if (!body.mode) {
-        throw new Response(JSON.stringify({ error: "choose", code: "choose_mode" }), { status: 422 });
-      }
       return { data: { id: "s1" } };
     },
   } as unknown as EngineClient;
-  const pending = transientMemory();
 
-  const asked = await create(client, { kind: "game", id: "g1" }, "en", pending);
-  assert.deepEqual(asked, { choose: true });
+  await create(client, { kind: "share", id: "t1", mode: "live", wish: { tier: "low", images: false } }, "en", transientMemory(), "k1");
 
-  const created = await create(client, { kind: "game", id: "g1", mode: "rounds" }, "en", pending);
-  assert.deepEqual(created, { id: "s1" });
-  // One intent: the choice carries on with the same one-time key.
-  assert.equal(bodies[1]?.mode, "rounds");
-  assert.equal(bodies[0]?.once, bodies[1]?.once);
+  assert.deepEqual(bodies, [{ share: "t1", language: "en", once: "k1", mode: "live", wish: { tier: "low", images: false } }]);
 });

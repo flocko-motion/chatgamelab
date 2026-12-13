@@ -1092,8 +1092,8 @@
           "snippetPlayer": "DEINE-BESUCHER-ID",
           "snippetRequest": "DEINE-AUFRUF-ID",
           "mode": "Wie das Spiel gespielt wird",
-          "modeChoose": "Spieler*in wählt",
-          "modeHint": "Dieses Spiel kann live oder abwechselnd gespielt werden. Wähle eins vor, um die Frage zu überspringen; kann der Schlüssel nur eins, wird das gespielt.",
+          "modeDefault": "Standard",
+          "modeHint": "Dieses Spiel kann live oder abwechselnd gespielt werden. Ohne Vorauswahl wird live gespielt; kann der Schlüssel nur eins, wird das gespielt.",
           "copy": "Snippet kopieren",
           "offNote": "Ausgeschaltet zeigt das Snippet nichts. Wieder eingeschaltet funktioniert dasselbe Snippet.",
           "styleLink": "Mit eigenem CSS gestalten →",
@@ -1576,6 +1576,26 @@
         "denied": "Du darfst dieses Spiel nicht spielen",
         "paused": "Der Workshop ist pausiert",
         "failed": "Kann gerade nicht gespielt werden"
+      },
+      "start": {
+        "title": "Bereit zum Spielen?",
+        "play": "Spielen",
+        "details": "Einstellungen anpassen",
+        "hideDetails": "Einstellungen ausblenden",
+        "key": "Bezahlt von",
+        "tier": "Qualität",
+        "images": "Bilder",
+        "sound": "Ton",
+        "liveKeepsSound": "Beim Live-Gespräch bleibt der Ton immer an.",
+        "thisGameOnly": "Diese Einstellungen gelten nur für dieses Spiel; das nächste beginnt wieder mit den Voreinstellungen.",
+        "source": {
+          "workshop": "Workshop",
+          "sponsor": "Sponsor",
+          "institution_free_use": "Freie Nutzung deiner Organisation",
+          "personal": "Dein eigener Schlüssel",
+          "system_free_use": "Freie Nutzung",
+          "private_share": "Mit dir geteilt"
+        }
       }
     },
     "profile": "Profil",
@@ -2175,8 +2195,7 @@
       "paused": "Der Workshop ist pausiert. Das Spiel geht weiter, sobald er fortgesetzt wird.",
       "failed": "Etwas ist schiefgelaufen, das Spiel kann nicht weitergehen.",
       "over": "Dieses Spiel ist zu Ende und kann nicht weitergehen.",
-      "hostRefused": "Die Website, in die dieses Spiel eingebettet ist, hat den Start nicht erlaubt.",
-      "chooseMode": "Dieses Spiel kann live oder abwechselnd gespielt werden: Wähle eins."
+      "hostRefused": "Die Website, in die dieses Spiel eingebettet ist, hat den Start nicht erlaubt."
     },
     "errors": {
       "serverUnreachable": "Der Spielserver ist nicht erreichbar.",
@@ -2196,17 +2215,13 @@
     },
     "launch": {
       "noGame": "Diese Seite braucht ein Spiel: Öffne sie über die Seite eines Spiels.",
-      "starting": "Das Spiel startet…",
-      "chooseMode": "Wie möchtest du spielen?",
-      "live": "Live sprechen",
-      "rounds": "Abwechselnd, geschrieben oder gesprochen"
+      "starting": "Das Spiel startet…"
     },
     "status": {
       "connecting": "Verbinden…",
       "reconnecting": "Erneut verbinden…",
       "ended": "Das Spiel ist zu Ende.",
       "over": "Das Spiel ist zu Ende.",
-      "choose": "Wähle, wie du spielen möchtest, um zu beginnen.",
       "settingScene": "Die Szene entsteht…",
       "wakingCharacter": "Die Figur erwacht…"
     },
@@ -2230,7 +2245,10 @@
     },
     "picture": {
       "enlarge": "Bild vergrößern",
-      "scene": "Szenenbild"
+      "scene": "Szenenbild",
+      "unavailable": "Mit diesem Schlüssel gibt es keine Bilder",
+      "stop": "Keine neuen Bilder mehr erstellen",
+      "again": "Wieder Bilder erstellen"
     },
     "pipeline": {
       "copyLayout": "Layout kopieren",

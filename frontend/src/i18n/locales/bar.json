@@ -383,7 +383,7 @@
       "label": "KI-Qualitätsstufn",
       "low": "Sparsam",
       "medium": "Ausgwogn",
-      "newSessionsOnly": "Daa Tarif gilt bloß fia neie Sitzunga. Laufa Sitzunga bleim beim alten Tarif.",
+      "newSessionsOnly": "De Stufn gilt bloß fia neie Sitzunga. Laufende Sitzunga bleim bei da Stufn, mit der s' o'gfangt ham.",
       "serverDefault": "Server-Standard"
     },
     "allGames": {
@@ -783,8 +783,8 @@
           "copy": "Snippet kopieren",
           "incomplete": "Wähl aus, wos zahlt, damitst des Snippet kriagst.",
           "mode": "Wie des Spiel gspielt wird",
-          "modeChoose": "Spieler wählt",
-          "modeHint": "Des Spiel kann live oder abwechselnd gspielt werden. Wähl eins vorher aus, dann wird die Frage übersprungen; wenn der Schlüssel bloß eins kann, wird des gspielt.",
+          "modeDefault": "Standard",
+          "modeHint": "Des Spui ko live oder abwechselnd gspuit wern. Ohne Vorauswahl werd live gspuit; ko da Schlüssl bloß oans, werd des gspuit.",
           "noKeys": "Du host koan funktionierenden KI-Schlüssel zum Zoin. Füg an hinzu oder frog dei Organisation.",
           "noOrganisation": "Einbetten gibt's für de Spiele von ana Organisation: de, de in ihre Workshops gschriebn worn san, oder von ihrer Leitung und ihre Mitarbeitenden. Des Spui ghört zu koana Organisation.",
           "noPages": "Registrier zuerst de Website von deiner Organisation: de Seitn, auf der eure Spiele laufen. A Admin gibt sie frei, dann kann des Spui dort starten.",
@@ -1644,6 +1644,26 @@
       "playGame": "Des Spui spuin",
       "playNow": "Glei spuin",
       "selectGameTitle": "Spui auswähln",
+      "start": {
+        "details": "Eistellunga opassn",
+        "hideDetails": "Eistellunga ausblendn",
+        "images": "Buidl",
+        "key": "Zahlt vo",
+        "liveKeepsSound": "Beim Live-Redn bleibt da Ton oiwei o.",
+        "play": "Spuin",
+        "sound": "Ton",
+        "source": {
+          "institution_free_use": "Freie Nutzung vo deiner Organisation",
+          "personal": "Dei eigener Schlüssl",
+          "private_share": "Mit dir teilt",
+          "sponsor": "Sponsor",
+          "system_free_use": "Freie Nutzung",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "De Eistellunga gein bloß fia des Spui; des nächste fangt wieda mit de Voreistellunga o.",
+        "tier": "Qualität",
+        "title": "Bereit zum Spuin?"
+      },
       "title": "Spui auswähln",
       "unfavorite": "Aus Favoriten entferna",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Zu dera Verbindung gibt's koane Details."
     },
     "launch": {
-      "chooseMode": "Wie möchtest spielen?",
-      "live": "Live reden",
       "noGame": "De Seitn braucht a Spui: Mach's über de Seitn von am Spui auf.",
-      "rounds": "Abwechselnd, zum Tippen oder zum Reden",
       "starting": "Des Spui startet …"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
     },
     "picture": {
+      "again": "Wieda Buidl macha",
       "enlarge": "Buidl vagrößern",
-      "scene": "Szenenbuidl"
+      "scene": "Szenenbuidl",
+      "stop": "Koane neichn Buidl mehr macha",
+      "unavailable": "Mit dem Schlüssl gibt's koane Buidl"
     },
     "pipeline": {
       "compact": "Thread komprimieren",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Ans Gspräch gschickt"
     },
     "problems": {
-      "chooseMode": "Des Spiel kann live oder abwechselnd gspielt werden: Wähl eins aus.",
       "denied": "Du derfst des Spui ned spuiln.",
       "failed": "Da is wos schiefganga, des Spui kann ned weitagehn.",
       "genre": "Da verfügbare KI-Schlüssel kann so a Art Spui ned ausfüahn.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Stimmbeschreibung"
     },
     "status": {
-      "choose": "Wähl aus, wia'd spuiln mechtst, damit's losgehn kann.",
       "connecting": "Verbinden …",
       "ended": "Des Spui is aus.",
       "over": "Des Spui is aus.",

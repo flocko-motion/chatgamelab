@@ -15,7 +15,7 @@ export interface SnippetParts {
   verified: boolean;
   /** The words standing in for what the host fills in, in the designer's language. */
   placeholders: { css: string; player: string; request: string };
-  /** Live or rounds, for a game that plays both; none lets the player choose. */
+  /** Live or rounds, for a game that plays both; none plays the default half, live. */
   mode?: Mode;
 }
 

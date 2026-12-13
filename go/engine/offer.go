@@ -37,11 +37,8 @@ type Caveats struct {
 	// a tier with no entry is not offered.
 	Allow map[Tier]Toggles `json:"allow"`
 
-	// Default is what a session gets when nobody chooses, inside Allow.
+	// Default is what a session gets when the player wishes for nothing, inside Allow.
 	Default Choice `json:"default"`
-
-	// Customizable lets the player choose within Allow; off, Default applies.
-	Customizable bool `json:"customizable,omitempty"`
 }
 
 // Choice is a tier and the toggles on at it.
@@ -56,6 +53,36 @@ type Preference struct {
 	Platform Platform `json:"platform"`
 	Offer    string   `json:"offer,omitempty"`
 	Choice
+}
+
+// Wish is what a player asks for before a game starts, from the platform's
+// start panel or an embed's address: each part optional, a missing one
+// keeping the offer's default. Sound covers every audio toggle.
+type Wish struct {
+	Tier   *Tier `json:"tier,omitempty"`
+	Images *bool `json:"images,omitempty"`
+	Sound  *bool `json:"sound,omitempty"`
+}
+
+// Preference is the wish on an offer: the offer's default with what the wish
+// names changed. Another tier brings every toggle it allows, as the default
+// brings its own. It is not checked against the caveats: every settle fits it.
+func (w Wish) Preference(offer Offer) Preference {
+	choice := normal(offer.Caveats.Default)
+	if w.Tier != nil && w.Tier.Normal() != choice.Tier {
+		choice.Tier = w.Tier.Normal()
+		// A tier the offer does not allow brings what the closest one does.
+		choice.Toggles, _ = offer.Caveats.allowed(closestTier(offer.Caveats.tiers(), choice.Tier))
+	}
+	if w.Images != nil {
+		choice.Toggles = choice.Toggles.With(ToggleImages, *w.Images)
+	}
+	if w.Sound != nil {
+		for _, toggle := range []Toggle{ToggleAudioOut, ToggleAudioIn, ToggleAudioLive} {
+			choice.Toggles = choice.Toggles.With(toggle, *w.Sound)
+		}
+	}
+	return Preference{Platform: offer.Platform, Offer: offer.ID, Choice: choice}
 }
 
 // MockOffer is the mock platform with every tier and toggle allowed and no
@@ -112,11 +139,7 @@ func Validate(spec SessionSpec, offers []Offer) []Issue {
 
 	spec, pickErr := spec.resolved(offers)
 	if pickErr != nil {
-		field, problem := "mode", RefusalOf(pickErr).Problem
-		if problem != ProblemChooseMode {
-			field = "genre"
-		}
-		issues = append(issues, Issue{Severity: SeverityError, Field: field, Message: pickErr.Error(), Problem: problem})
+		issues = append(issues, Issue{Severity: SeverityError, Field: "genre", Message: pickErr.Error(), Problem: RefusalOf(pickErr).Problem})
 		return issues
 	}
 	knownGenre := slices.Contains(Subgenres(), spec.Subgenre)
@@ -286,19 +309,22 @@ func (c Caveats) tiers() []Tier {
 	return out
 }
 
-// runnable reports whether an offer can run a genre: at its default when the
-// player may not choose, otherwise at some allowed tier.
+// runnable reports whether an offer can run a genre at some allowed tier.
 func runnable(g Subgenre, offer Offer) bool {
-	if !offer.Caveats.Customizable {
-		return missing(g, offer.Caveats.Default.Toggles) == nil
-	}
+	return len(runningTiers(g, offer)) > 0
+}
+
+// runningTiers is the offer's allowed tiers that allow what the genre needs,
+// cheapest first.
+func runningTiers(g Subgenre, offer Offer) []Tier {
+	var out []Tier
 	for _, tier := range offer.Caveats.tiers() {
 		allowed, _ := offer.Caveats.allowed(tier)
 		if missing(g, allowed) == nil {
-			return true
+			out = append(out, tier)
 		}
 	}
-	return false
+	return out
 }
 
 // runnableOffers indexes the sound offers that can run the genre: the ones a
@@ -322,29 +348,26 @@ func allowsImages(offer Offer) bool {
 	return false
 }
 
-// opening decides how a session begins: settled at once from a stored
-// preference or a single offer with nothing to choose, or waiting for the
-// player. Validate has passed.
-func (spec SessionSpec) opening(offers []Offer) (settled settlement, changes []string, choosing bool) {
+// opening decides how a session begins: on the stored preference, fitted to
+// the offers at hand, or else on the default of the first offer that can run
+// the genre. A session never waits for a choice. Validate has passed.
+func (spec SessionSpec) opening(offers []Offer) (settlement, []string) {
 	sound := soundOffers(offers)
-	if spec.Preference != nil {
-		settled, changes, _ = fit(*spec.Preference, offers, sound, spec.Subgenre)
-		return settled, changes, false
+	pref := spec.Preference
+	if pref == nil {
+		offer := offers[runnableOffers(spec.Subgenre, offers, sound)[0]]
+		pref = &Preference{Platform: offer.Platform, Offer: offer.ID, Choice: normal(offer.Caveats.Default)}
 	}
-	runnable := runnableOffers(spec.Subgenre, offers, sound)
-	if len(runnable) == 1 && !offers[runnable[0]].Caveats.Customizable {
-		offer := offers[runnable[0]]
-		return settlement{offer: offer, Choice: normal(offer.Caveats.Default)}, nil, false
-	}
-	return settlement{}, nil, true
+	settled, changes, _ := fit(*pref, offers, sound, spec.Subgenre)
+	return settled, changes
 }
 
-// fit settles a stored preference against the offers at hand: the offer with
-// the preference's ID, otherwise another on the same platform. It never refuses
-// a preference for being outside the caveats: it takes what is still allowed
-// and says what changed. It fails only when no offer runs on the preference's
-// platform, as a session never changes platform, or when what remains no
-// longer meets the genre's needs.
+// fit settles a preference against the offers at hand: the offer with the
+// preference's ID, otherwise another on the same platform. It never refuses a
+// preference for being outside the caveats: it takes the closest that is
+// allowed, keeps on what the genre needs, and says what changed. It fails
+// only when no offer runs on the preference's platform, as a session never
+// changes platform, or when no allowed tier meets the genre's needs.
 func fit(pref Preference, offers []Offer, sound []bool, g Subgenre) (settlement, []string, string) {
 	index := -1
 	for i, offer := range offers {
@@ -360,21 +383,25 @@ func fit(pref Preference, offers []Offer, sound []bool, g Subgenre) (settlement,
 	}
 	offer := offers[index]
 
+	tiers := runningTiers(g, offer)
+	if len(tiers) == 0 {
+		return settlement{}, nil, fmt.Sprintf("%s needs %v, which the offer does not allow", g, g.Needs())
+	}
 	var changes []string
 	wanted := pref.Tier.Normal()
-	tier := closestTier(offer.Caveats.tiers(), wanted)
+	tier := closestTier(tiers, wanted)
 	if tier != wanted {
-		changes = append(changes, fmt.Sprintf("tier %s instead of %s: %s is no longer allowed", tier, wanted, wanted))
+		changes = append(changes, fmt.Sprintf("tier %s instead of %s: %s is not allowed", tier, wanted, wanted))
 	}
 	allowed, _ := offer.Caveats.allowed(tier)
 	toggles := pref.Toggles
 	for _, toggle := range pref.Toggles.Beyond(allowed) {
 		toggles = toggles.With(toggle, false)
-		changes = append(changes, fmt.Sprintf("%s off: no longer allowed at %s", toggle, tier))
+		changes = append(changes, fmt.Sprintf("%s off: not allowed at %s", toggle, tier))
 	}
-
-	if lacks := missing(g, toggles); lacks != nil {
-		return settlement{}, changes, fmt.Sprintf("%s needs %v, which the offer no longer allows", g, lacks)
+	for _, toggle := range missing(g, toggles) {
+		toggles = toggles.With(toggle, true)
+		changes = append(changes, fmt.Sprintf("%s on: %s needs it", toggle, g))
 	}
 	return settlement{offer: offer, Choice: Choice{Tier: tier, Toggles: toggles}}, changes, ""
 }
@@ -401,36 +428,6 @@ func closestTier(allowed []Tier, wanted Tier) Tier {
 		}
 	}
 	return wanted
-}
-
-// chosen checks a choice sent from the dialog, naming an offer by its ID.
-// Unlike a stored preference it is refused outside the caveats: the player was
-// shown what is allowed.
-func chosen(g Subgenre, offers []Offer, id string, choice *Choice) (settlement, error) {
-	sound := soundOffers(offers)
-	index := slices.IndexFunc(offers, func(o Offer) bool { return o.ID == id })
-	if id == "" || index < 0 || !sound[index] || !runnable(g, offers[index]) {
-		return settlement{}, fmt.Errorf("there is no offer %q to choose", id)
-	}
-	offer := offers[index]
-	picked := offer.Caveats.Default
-	if choice != nil && offer.Caveats.Customizable {
-		picked = *choice
-		if !picked.Tier.Known() {
-			return settlement{}, fmt.Errorf("unknown tier %q", picked.Tier)
-		}
-		allowed, ok := offer.Caveats.allowed(picked.Tier)
-		if !ok {
-			return settlement{}, fmt.Errorf("offer %q does not allow tier %s", id, picked.Tier.Normal())
-		}
-		if beyond := picked.Toggles.Beyond(allowed); len(beyond) > 0 {
-			return settlement{}, fmt.Errorf("offer %q does not allow %v at %s", id, beyond, picked.Tier.Normal())
-		}
-	}
-	if lacks := missing(g, picked.Toggles); lacks != nil {
-		return settlement{}, fmt.Errorf("%s needs %v", g, lacks)
-	}
-	return settlement{offer: offer, Choice: normal(picked)}, nil
 }
 
 // normal reads a retired tier name in a choice.

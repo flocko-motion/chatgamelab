@@ -783,8 +783,8 @@
           "copy": "Kódrészlet másolása",
           "incomplete": "Válaszd ki, mi fizet a kódrészletért.",
           "mode": "Hogyan zajlik a játék",
-          "modeChoose": "A játékos választ",
-          "modeHint": "Ez a játék élőben vagy felváltva játszható. Válassz ki előre egy lehetőséget a kérdés kihagyásához; ha a kulcs csak az egyik módot támogatja, az lesz használva.",
+          "modeDefault": "Alapértelmezett",
+          "modeHint": "Ez a játék élőben vagy felváltva játszható. Előzetes választás nélkül élőben zajlik; ha a kulcs csak az egyiket támogatja, akkor azzal.",
           "noKeys": "Nincs használható MI-kulcsod a fizetéshez. Adj hozzá egyet, vagy kérj egyet a szervezetedtől.",
           "noOrganisation": "A beágyazás szervezetek játékaihoz használható: a műhelyeikben vagy a vezetőik és munkatársaik által írt játékokhoz. Ez a játék nem tartozik szervezethez.",
           "noPages": "Először regisztráld a szervezeted webhelyét: azt az oldalt, ahol a játékaitok futni fognak. Egy adminisztrátor jóváhagyja, ezután a játék ott is elindulhat.",
@@ -1644,6 +1644,26 @@
       "playGame": "Játék indítása",
       "playNow": "Játssz most",
       "selectGameTitle": "Válassz játékot",
+      "start": {
+        "details": "Beállítások módosítása",
+        "hideDetails": "Beállítások elrejtése",
+        "images": "Képek",
+        "key": "Fizeti",
+        "liveKeepsSound": "Élő beszélgetés közben a hang mindig bekapcsolva marad.",
+        "play": "Játék",
+        "sound": "Hang",
+        "source": {
+          "institution_free_use": "A szervezeted szabad használata",
+          "personal": "Saját kulcsod",
+          "private_share": "Megosztva veled",
+          "sponsor": "Szponzor",
+          "system_free_use": "Szabad használat",
+          "workshop": "Műhely"
+        },
+        "thisGameOnly": "Ezek a beállítások csak erre a játékra érvényesek; a következő ismét az alapértelmezett beállításokkal indul.",
+        "tier": "Minőség",
+        "title": "Készen állsz a játékra?"
+      },
       "title": "Válassz játékot",
       "unfavorite": "Eltávolítás a kedvencekből",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Ehhez a kapcsolathoz nincs részlet."
     },
     "launch": {
-      "chooseMode": "Hogyan szeretnél játszani?",
-      "live": "Élő beszélgetés",
       "noGame": "Ennek az oldalnak szüksége van egy játékra: nyisd meg egy játék oldaláról.",
-      "rounds": "Felváltva, gépelve vagy beszélve",
       "starting": "A játék indítása…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
     },
     "picture": {
+      "again": "Képek készítése újra",
       "enlarge": "Kép nagyítása",
-      "scene": "A jelenet képe"
+      "scene": "A jelenet képe",
+      "stop": "Új képek készítésének leállítása",
+      "unavailable": "Ezzel a kulccsal nincsenek képek"
     },
     "pipeline": {
       "compact": "Szál tömörítése",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Elküldve a beszélgetésbe"
     },
     "problems": {
-      "chooseMode": "Ez a játék élőben vagy felváltva játszható: válassz egy módot.",
       "denied": "Nem játszhatsz ezzel a játékkal.",
       "failed": "Valami hiba történt, a játék nem folytatódhat.",
       "genre": "A rendelkezésre álló API-kulcs nem tudja futtatni ezt a játéktípust.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Hangstílus"
     },
     "status": {
-      "choose": "A kezdéshez válaszd ki, hogyan szeretnél játszani.",
       "connecting": "Kapcsolódás…",
       "ended": "A játék véget ért.",
       "over": "A játék véget ért.",

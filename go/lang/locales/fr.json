@@ -783,8 +783,8 @@
           "copy": "Copier l’extrait",
           "incomplete": "Choisissez ce qui paie pour obtenir le snippet.",
           "mode": "Comment se joue le jeu",
-          "modeChoose": "Le joueur ou la joueuse choisit",
-          "modeHint": "Ce jeu peut être joué en direct ou à tour de rôle. Sélectionnez une option à l’avance pour éviter la question ; si la clé ne permet qu’un seul mode, celui-ci sera utilisé.",
+          "modeDefault": "Par défaut",
+          "modeHint": "Ce jeu peut être joué en direct ou à tour de rôle. Sans présélection, il se joue en direct ; si la clé ne permet qu’un seul mode, c’est celui-ci qui est utilisé.",
           "noKeys": "Vous n’avez aucune clé d’IA fonctionnelle pour payer. Ajoutez-en une ou demandez-en une à votre organisation.",
           "noOrganisation": "L’intégration concerne les jeux d’une organisation : ceux écrits dans ses ateliers ou par sa direction et son équipe. Ce jeu n’appartient à aucune organisation.",
           "noPages": "Enregistrez d’abord le site web de votre organisation : la page sur laquelle vos jeux seront exécutés. Un administrateur doit l’approuver avant que le jeu puisse y démarrer.",
@@ -1644,6 +1644,26 @@
       "playGame": "Jouer à ce jeu",
       "playNow": "Jouer maintenant",
       "selectGameTitle": "Choisissez un jeu",
+      "start": {
+        "details": "Ajuster les paramètres",
+        "hideDetails": "Masquer les paramètres",
+        "images": "Images",
+        "key": "Payé par",
+        "liveKeepsSound": "Quand vous parlez en direct, le son reste toujours activé.",
+        "play": "Jouer",
+        "sound": "Son",
+        "source": {
+          "institution_free_use": "Utilisation libre de votre organisation",
+          "personal": "Votre propre clé",
+          "private_share": "Partagé avec vous",
+          "sponsor": "Sponsor",
+          "system_free_use": "Utilisation libre",
+          "workshop": "Atelier"
+        },
+        "thisGameOnly": "Ces paramètres valent pour ce jeu uniquement ; le suivant repart avec les paramètres par défaut.",
+        "tier": "Qualité",
+        "title": "Prêt à jouer ?"
+      },
       "title": "Choisissez un jeu",
       "unfavorite": "Retirer des favoris",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Aucun détail pour cette connexion."
     },
     "launch": {
-      "chooseMode": "Comment voulez-vous jouer ?",
-      "live": "Parler en direct",
       "noGame": "Cette page nécessite un jeu : ouvre-la depuis la page d'un jeu.",
-      "rounds": "À tour de rôle, à l’écrit ou à l’oral",
       "starting": "Démarrage du jeu…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Ce jeu est terminé. Vous pouvez toujours relire tout ce qui a été dit et commencer un nouveau jeu quand vous le souhaitez."
     },
     "picture": {
+      "again": "Créer à nouveau des images",
       "enlarge": "Agrandir l'image",
-      "scene": "Image de la scène"
+      "scene": "Image de la scène",
+      "stop": "Ne plus créer de nouvelles images",
+      "unavailable": "Pas d'images avec cette clé"
     },
     "pipeline": {
       "compact": "Condenser le fil",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Envoyé à la conversation"
     },
     "problems": {
-      "chooseMode": "Ce jeu peut être joué en direct ou à tour de rôle : choisis une option.",
       "denied": "Vous n'êtes pas autorisé à jouer à ce jeu.",
       "failed": "Un problème est survenu et le jeu ne peut pas continuer.",
       "genre": "La clé d'IA disponible ne peut pas exécuter ce type de jeu.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Style de voix"
     },
     "status": {
-      "choose": "Choisissez comment jouer pour commencer.",
       "connecting": "Connexion…",
       "ended": "Le jeu est terminé.",
       "over": "Le jeu est terminé.",

@@ -2,23 +2,28 @@ import { Accordion, Badge, Center, Group, Loader, Paper, SegmentedControl, Stack
 import { useTranslation } from "react-i18next";
 import { PlayGameButton, TextButton } from "@components/buttons";
 import { BodyText, CardTitle, HelperText } from "@components/typography";
+import { useGamePlayOffers, type StartWishes } from "@/api/hooks";
 import type { Mode } from "@/api/types";
 import { useLaunchPrompts } from "../hooks/useLaunchPrompts";
+import { usePlayChoice } from "../hooks/usePlayChoice";
+import { PlayDetails } from "./PlayDetails";
 
 interface AdvancedLaunchPanelProps {
   game: string;
-  onStart: (prompts: Record<string, string>, mode?: Mode) => void;
+  onStart: (prompts: Record<string, string>, wishes: StartWishes) => void;
   onBack?: () => void;
 }
 
 /**
  * The advanced settings before a session starts, for those who may adapt a
  * session's prompts: live or rounds, for a genre that has both, then that
- * half's prompts, each open to a change, then the start.
+ * half's prompts, each open to a change, the start panel's details, then
+ * the start.
  */
 export function AdvancedLaunchPanel({ game, onStart, onBack }: AdvancedLaunchPanelProps) {
   const { t } = useTranslation(["common", "playbackEngine"]);
   const launch = useLaunchPrompts(game);
+  const play = usePlayChoice(useGamePlayOffers(game).data);
 
   // The play layout does not scroll (the game fills the screen), so this
   // panel scrolls itself: open prompts push the start below the fold.
@@ -79,9 +84,10 @@ export function AdvancedLaunchPanel({ game, onStart, onBack }: AdvancedLaunchPan
               ))}
             </Accordion>
           )}
+          <PlayDetails play={play} />
           <Group justify="space-between" wrap="wrap">
             {onBack ? <TextButton onClick={onBack}>{t("play.launch.backToGames")}</TextButton> : <span />}
-            <PlayGameButton size="md" disabled={launch.loading} onClick={() => onStart(launch.overrides(), launch.startMode)}>
+            <PlayGameButton size="md" disabled={launch.loading} onClick={() => onStart(launch.overrides(), play.wishes(launch.startMode))}>
               {t("play.advanced.start")}
             </PlayGameButton>
           </Group>

@@ -73,11 +73,12 @@ func (l limit) narrow(allow map[engine.Tier]engine.Toggles) {
 
 // OfferFor makes a payer an offer: every tier its limits leave, with the
 // toggles its platform has there; its tier, the nearest allowed, the
-// default with everything allowed on; no choice for the player. Its ID is
-// the key share's. The key is read on every call, so a rotated key applies
-// at once. A platform the engine does not run, a spent key, and limits that
-// leave no tier make none: a no_key refusal, so the next payer is tried and
-// the player hears nothing of budgets.
+// default with everything allowed on; the player may wish for anything
+// else the allowance holds, for one session. Its ID is the key share's.
+// The key is read on every call, so a rotated key applies at once. A
+// platform the engine does not run, a spent key, and limits that leave no
+// tier make none: a no_key refusal, so the next payer is tried and the
+// player hears nothing of budgets.
 func OfferFor(p Payer) (PayerOffer, error) {
 	platform := engine.Platform(p.Platform)
 	i := slices.IndexFunc(engine.Platforms(), func(info engine.PlatformInfo) bool { return info.ID == platform })

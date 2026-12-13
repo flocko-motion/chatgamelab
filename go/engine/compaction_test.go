@@ -9,7 +9,7 @@ import (
 // it on demand: the thread summarises at once, and the game plays on from
 // the summary. A block on no thread cannot.
 func TestSessionCompactsAThreadOnDemand(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	say(t, s, "I cross the bridge")
 	streams(t, s, "text")
 

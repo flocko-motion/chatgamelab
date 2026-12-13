@@ -261,7 +261,7 @@ type Session struct {
 	// mu guards what settling, adapting and toggling change: the spec's offers
 	// and preference, and the settlement.
 	mu sync.Mutex
-	// settled is nil while the player is choosing.
+	// settled is what the session runs on, set at launch.
 	settled *settlement
 	// over is the game's end, nil while it goes on; guarded by mu.
 	over *Over
@@ -507,16 +507,15 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 	s.forwardSignal(s.ctx, pauses, "pause")
 	s.forwardStops(stops)
 
-	if settled, changes, choosing := spec.opening(offers); !choosing {
-		s.mu.Lock()
-		if from != nil && s.spec.Preference != nil {
-			// What the player had when the session last ran, now left out.
-			s.reportLost(s.spec.Preference.Toggles, settled.Toggles)
-		}
-		s.start(settled, changes)
-		s.mu.Unlock()
-		s.flush()
+	settled, changes := spec.opening(offers)
+	s.mu.Lock()
+	if from != nil && s.spec.Preference != nil {
+		// What the player had when the session last ran, now left out.
+		s.reportLost(s.spec.Preference.Toggles, settled.Toggles)
 	}
+	s.start(settled, changes)
+	s.mu.Unlock()
+	s.flush()
 	return s, nil
 }
 
@@ -742,7 +741,6 @@ func (s *Session) Snapshot() Snapshot {
 	snapshot.Over = over
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	snapshot.Choosing = s.settled == nil && over == nil
 	snapshot.Settled = s.settledView()
 	return snapshot
 }
