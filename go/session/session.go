@@ -10,6 +10,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 
 	"cgl/core"
 	"cgl/log"
@@ -38,6 +39,7 @@ func CreateGameSession(ctx context.Context, gameID uuid.UUID, language string, m
 		return nil, core.PlayRefusal(err)
 	}
 	traceKeys(gameID, "", start.Steps)
+	core.NoteBudgets(ctx, start.Payers)
 	game, err := readGame(ctx, func() (*core.GameCard, error) { return start.Game, nil })
 	if err != nil {
 		return nil, err
@@ -63,6 +65,7 @@ func CreateShareSession(ctx context.Context, token string, host core.HostIDs, la
 	if err != nil {
 		return nil, core.PlayRefusal(err)
 	}
+	core.NoteBudgets(ctx, start.Payers)
 	game, err := readGame(ctx, func() (*core.GameCard, error) { return start.Game, nil })
 	if err != nil {
 		return nil, err
@@ -126,16 +129,9 @@ func ResumeSession(ctx context.Context, sessionID uuid.UUID) (*engine.Session, e
 	if err != nil {
 		return nil, core.PlayRefusal(err)
 	}
-	var payers []core.Payer
-	if r.LinkPays != nil {
-		payers = []core.Payer{*r.LinkPays}
-	} else {
-		var steps []core.PayerStep
-		payers, steps, err = core.Payers(ctx, r.GameID, r.Platform)
-		if err != nil {
-			return nil, core.PlayRefusal(err)
-		}
-		traceKeys(r.GameID, r.Platform, steps)
+	payers, err := payersOf(ctx, r)
+	if err != nil {
+		return nil, err
 	}
 	// The stored session already ran on this platform, so its genre fits.
 	offers, refused := core.Offers(payers, nil)
@@ -147,6 +143,63 @@ func ResumeSession(ctx context.Context, sessionID uuid.UUID) (*engine.Session, e
 		return nil, core.PlayRefusal(err)
 	}
 	return engine.Resume(ctx, sessionID.String(), r.Store, []engine.Offer{chosen.Offer}, r.Cover)
+}
+
+// payersOf are who may pay for a stored session from here on: the link's
+// key for a session from a share link while the link pays, otherwise the
+// caller's payers on the session's platform. The session is being played,
+// so a key's budget reached is told its owner (core.NoteBudgets).
+func payersOf(ctx context.Context, r *core.Resuming) ([]core.Payer, error) {
+	if r.LinkPays != nil {
+		payers := []core.Payer{*r.LinkPays}
+		core.NoteBudgets(ctx, payers)
+		return payers, nil
+	}
+	payers, steps, err := core.Payers(ctx, r.GameID, r.Platform)
+	if err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	traceKeys(r.GameID, r.Platform, steps)
+	core.NoteBudgets(ctx, payers)
+	return payers, nil
+}
+
+// BeforeTurn settles who pays for the running session's next turn, before
+// the turn starts: a share revoked, a key's budget reached, a workshop's
+// limits changed apply here. The first payer whose key worked at its last
+// check pays (no provider is asked); the session takes its offer, and a
+// feature the player loses is told them by code (engine.Session.Adapt).
+// Without a payer the turn does not start: the refusal is what a start
+// would answer, and the session stays, to go on once someone pays again.
+// A turn that has begun is never stopped.
+func BeforeTurn(ctx context.Context, sessionID uuid.UUID, live *engine.Session) error {
+	r, err := core.NextTurn(ctx, sessionID)
+	if err != nil {
+		return core.PlayRefusal(err)
+	}
+	payers, err := payersOf(ctx, r)
+	if err != nil {
+		return err
+	}
+	needs := live.Subgenre().Needs()
+	offers, refused := core.Offers(payers, func(o core.PayerOffer) error {
+		for _, toggle := range needs {
+			if !o.Toggles.Has(toggle) {
+				return engine.Refuse(engine.ProblemGenre, fmt.Sprintf("the key on %s cannot run %s", o.Offer.Platform, live.Subgenre()))
+			}
+		}
+		return nil
+	})
+	chosen, err := core.FirstPlayable(offers, refused, func(o core.PayerOffer) error { return o.Payer.LastCheck() }, core.NoKey)
+	if err != nil {
+		return core.PlayRefusal(err)
+	}
+	if !r.Paying(chosen.Payer) {
+		if err := r.PaidBy(ctx, chosen.Payer); err != nil {
+			return core.PlayRefusal(err)
+		}
+	}
+	return live.Adapt([]engine.Offer{chosen.Offer})
 }
 
 // gameFacts are what a session's spec is built from.

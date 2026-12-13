@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "자신의 API 키를 사용할 때 게임의 AI 품질 수준을 선택합니다. 높은 등급일수록 비용이 더 들지만 품질이 향상될 수 있습니다. 비워두면 서버 기본값을 사용합니다."
       },
+      "budget": {
+        "amounts": "절약 시작 금액 {{economy}}, 중지 금액 {{stop}}",
+        "column": "예산",
+        "edit": "월 예산",
+        "estimated": "추정 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
+        "modal": {
+          "description": "달력 기준으로 한 달에 두 가지 금액을 정할 수 있으며, 둘 다 선택 사항입니다. 이 키가 결제하는 모든 비용이 어디에서 공유되었든 합산됩니다.",
+          "economy": "절약 시작 금액",
+          "economyHint": "이 금액부터 이 키는 절약형 등급의 텍스트만 결제합니다.",
+          "invalid": "0보다 큰 유로 정수 금액, 예: 20",
+          "stop": "중지 금액",
+          "stopBelowEconomy": "절약 시작 금액보다 커야 합니다",
+          "stopHint": "이 금액부터 이 키는 이번 달에 더 이상 결제하지 않습니다. 다른 결제 주체가 있으면 그쪽이 이어받습니다.",
+          "title": "{{name}}의 월 예산"
+        },
+        "noTurns": "최근 30일 동안 이 키로 결제된 턴이 없습니다.",
+        "none": "예산 없음",
+        "renews": "{{date}}에 새 달이 시작됩니다.",
+        "spentThisMonth": "이번 달: {{spent}}",
+        "state": {
+          "economical": "절약 중",
+          "open": "예산 이내",
+          "spent": "소진됨"
+        },
+        "turnCost": "턴당 평균 약 {{cost}}의 비용이 듭니다(최근 30일)."
+      },
       "check": "키 확인",
       "createModal": {
         "keyDescription": "귀하의 키는 암호화되어 안전하게 보관됩니다.",
@@ -1464,6 +1490,12 @@
         "isPaused": "워크숍 일시중지",
         "isPausedHint": "일시중지되면 참가자는 잠금 오버레이를 보고 게임과 상호작용할 수 없습니다",
         "joined": "참여일",
+        "limits": {
+          "audio": "오디오",
+          "hint": "어떤 키가 결제하든 이 워크숍의 게임은 이 등급과 기능만 사용합니다.",
+          "images": "이미지",
+          "title": "제한"
+        },
         "linkCopied": "링크가 복사되었습니다",
         "linkCopiedMessage": "초대 링크가 클립보드에 복사되었습니다.",
         "loadError": "워크숍을 불러오지 못했습니다.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "수락",
       "acknowledgeAll": "모두 읽음으로 표시",
+      "budget": {
+        "estimated": "추정 금액입니다.",
+        "keyEconomical": "이번 달 {{economy}}에 도달했으며(지금까지 {{spent}}), {{renews}}까지 절약형 등급의 텍스트만 결제합니다.",
+        "keySpent": "이번 달 {{stop}}에 도달했으며(지금까지 {{spent}}), {{renews}}까지 더 이상 결제하지 않습니다."
+      },
       "decline": "거절",
       "declineConfirm": "이 초대를 정말 거절하시겠습니까?",
       "declineTitle": "초대 거절",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "알림: 새 알림 {{count}}개",
       "titleWithCount_other": "알림: 새 알림 {{count}}개",
       "types": {
+        "keyEconomical": "“{{key}}” 키가 이제 절약 모드로 작동합니다",
+        "keySpent": "“{{key}}” 키의 예산이 소진되었습니다",
         "newOrganisations_one": "새 기관이 등록되었습니다",
         "newOrganisations_other": "{{count}}개의 새 기관이 등록되었습니다",
         "pageApproved": "조직의 인증된 페이지가 승인되었습니다",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "이 워크숍은 비활성화되었습니다. 교사 또는 워크숍 주최자에게 문의하세요."
   },
   "mail": {
+    "budget": {
+      "economical": "“{{key}}” API 키가 이번 달 첫 번째 금액인 {{economy}}에 도달했습니다. 새 달이 시작될 때까지 이 키는 절약형 등급의 텍스트만 결제하며, 이미지와 소리는 제공되지 않습니다.",
+      "economicalSubject": "{{siteName}}: “{{key}}” 키가 이제 절약 모드로 작동합니다(예산)",
+      "estimated": "AI 제공업체의 가격을 기준으로 추정한 금액입니다. 실제 청구 금액은 다를 수 있습니다.",
+      "greeting": "{{name}}님, 안녕하세요.",
+      "renews": "{{renews}}에 새 달이 시작됩니다.",
+      "signature": "{{siteName}} 팀 드림\n{{operatorName}}",
+      "spent": "“{{key}}” API 키가 이번 달 중지 금액인 {{stop}}에 도달했습니다. 새 달이 시작될 때까지 이 키는 더 이상 결제하지 않습니다. 다른 결제 주체가 설정되어 있으면 그쪽이 이어받습니다.",
+      "spentSoFar": "이번 달 사용 금액: {{spent}}",
+      "spentSubject": "{{siteName}}: “{{key}}” 키의 예산이 소진되었습니다",
+      "where": "키의 비용 확인과 예산 변경은 {{siteName}}의 API 키 메뉴에서 할 수 있습니다."
+    },
     "consent": {
       "address": "주소",
       "agreed": "귀하는 기관을 대표하여 다음 동의 선언에 동의했습니다.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: “{{organisation}}” 기관의 동의 선언 확인됨 (버전 {{version}})",
       "version": "버전",
       "versionValue": "{{version}}({{date}} 기준)"
+    },
+    "format": {
+      "date": "{{year}}. {{month}}. {{day}}.",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "게임 연결이 끊어졌습니다. 다시 시도하려면 새로고침하세요.",
+      "featuresReduced": "이제부터 이미지와 소리를 사용할 수 없습니다. 이야기는 텍스트로 계속됩니다.",
+      "featuresReducedImages": "이제부터 이미지를 사용할 수 없습니다. 이야기는 계속됩니다.",
+      "featuresReducedSound": "이제부터 소리를 사용할 수 없습니다. 이야기는 텍스트로 계속됩니다.",
       "imageFailed": "이 장면의 이미지를 만들 수 없습니다. 이야기는 계속됩니다.",
       "noMicrophone": "마이크가 없습니다. 이 페이지에 대한 브라우저의 권한을 확인하세요.",
       "notHeard": "말씀이 전달되지 않았습니다. 다시 말하거나 입력하세요.",

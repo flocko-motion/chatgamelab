@@ -387,6 +387,44 @@
         ],
         "type": "object"
       },
+      "BudgetNoticeView": {
+        "properties": {
+          "apiKeyId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "apiKeyName": {
+            "type": "string"
+          },
+          "economyEur": {
+            "type": "integer"
+          },
+          "renews": {
+            "type": "string"
+          },
+          "spentEur": {
+            "type": "number"
+          },
+          "stopEur": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "apiKeyId",
+          "apiKeyName",
+          "spentEur",
+          "renews"
+        ],
+        "type": "object"
+      },
+      "BudgetState": {
+        "enum": [
+          "open",
+          "economical",
+          "spent"
+        ],
+        "type": "string"
+      },
       "CheckNameResp": {
         "properties": {
           "available": {
@@ -2181,6 +2219,34 @@
         ],
         "type": "object"
       },
+      "KeyBudgetView": {
+        "properties": {
+          "economyEur": {
+            "type": "integer"
+          },
+          "renews": {
+            "type": "string"
+          },
+          "spentEur": {
+            "type": "number"
+          },
+          "state": {
+            "$ref": "#/components/schemas/BudgetState"
+          },
+          "stopEur": {
+            "type": "integer"
+          },
+          "turnCostEur": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "spentEur",
+          "state",
+          "renews"
+        ],
+        "type": "object"
+      },
       "KeyMeta": {
         "properties": {
           "createdAt": {
@@ -2772,7 +2838,9 @@
           "newOrganisations",
           "pagesWaiting",
           "pageApproved",
-          "pageTurnedDown"
+          "pageTurnedDown",
+          "keyEconomical",
+          "keySpent"
         ],
         "type": "string"
       },
@@ -2781,6 +2849,9 @@
           "at": {
             "format": "date-time",
             "type": "string"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/BudgetNoticeView"
           },
           "count": {
             "type": "integer"
@@ -3380,6 +3451,9 @@
       },
       "OwnApiKeyView": {
         "properties": {
+          "budget": {
+            "$ref": "#/components/schemas/KeyBudgetView"
+          },
           "key": {
             "$ref": "#/components/schemas/ApiKeyView"
           },
@@ -3396,7 +3470,8 @@
         "required": [
           "key",
           "selfShare",
-          "shares"
+          "shares",
+          "budget"
         ],
         "type": "object"
       },
@@ -4222,6 +4297,17 @@
           "workshopId": {
             "format": "uuid",
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "SetApiKeyBudgetReq": {
+        "properties": {
+          "economyEur": {
+            "type": "integer"
+          },
+          "stopEur": {
+            "type": "integer"
           }
         },
         "type": "object"
@@ -5142,6 +5228,18 @@
             "type": "string"
           },
           "allowGameSharing": {
+            "type": "boolean"
+          },
+          "allowedTiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "allowsAudio": {
+            "type": "boolean"
+          },
+          "allowsImages": {
             "type": "boolean"
           },
           "isPaused": {
@@ -6220,6 +6318,18 @@
           "allowGameSharing": {
             "type": "boolean"
           },
+          "allowedTiers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "allowsAudio": {
+            "type": "boolean"
+          },
+          "allowsImages": {
+            "type": "boolean"
+          },
           "defaultApiKeyShareId": {
             "format": "uuid",
             "type": "string"
@@ -6309,6 +6419,8 @@
           "showPublicGames",
           "showOtherParticipantsGames",
           "allowGameSharing",
+          "allowsImages",
+          "allowsAudio",
           "mayEditCard",
           "mayEditSettings",
           "mayDelete",
@@ -6719,6 +6831,63 @@
           }
         ],
         "summary": "Is ShareApiKeyEndpoint at v1's path."
+      }
+    },
+    "/api/apikeys/{id}/budget": {
+      "put": {
+        "description": "The key is named by one of its shares. From the first amount the key\npays only for the economy tier, text only; from the second it pays\nnothing more that month. Answers the budget as it now stands.",
+        "operationId": "putApiApikeysIdBudget",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetApiKeyBudgetReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyBudgetView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Gives a key its monthly budget, for its owner."
       }
     },
     "/api/apikeys/{id}/check": {
@@ -14570,7 +14739,7 @@
         "summary": "Returns a workshop the caller may read: one of their"
       },
       "patch": {
-        "description": "Only what is given changes. An empty aiQualityTier, promptConstraints or\npublicDescription removes it; an empty publicLinks list clears the links.\nSwitching public off ends the public page's share links.",
+        "description": "Only what is given changes. An empty aiQualityTier, promptConstraints or\npublicDescription removes it; an empty publicLinks list clears the links;\nan empty allowedTiers list allows every tier.\nSwitching public off ends the public page's share links.",
         "operationId": "patchApiWorkshopsId",
         "parameters": [
           {

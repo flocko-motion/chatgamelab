@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "使用你自己的 API 密钥时，为游戏选择 AI 质量等级。等级越高成本越高，但质量可能更好。留空则使用服务器默认。"
       },
+      "budget": {
+        "amounts": "经济模式起始金额 {{economy}}，停止金额 {{stop}}",
+        "column": "预算",
+        "edit": "每月预算",
+        "estimated": "此为估算。AI 服务提供商的实际账单可能有所不同。",
+        "modal": {
+          "description": "每个日历月两个金额，均为可选。此密钥支付的所有费用都计入其中，无论它在何处共享。",
+          "economy": "经济模式起始金额",
+          "economyHint": "达到此金额后，该密钥只支付经济等级，仅限文字。",
+          "invalid": "大于零的整欧元金额，例如 20",
+          "stop": "停止金额",
+          "stopBelowEconomy": "必须高于经济模式起始金额",
+          "stopHint": "达到此金额后，该密钥本月不再支付任何费用。如有其他付费方，则由其接替。",
+          "title": "{{name}} 的每月预算"
+        },
+        "noTurns": "最近 30 天内没有用此密钥支付过回合。",
+        "none": "无预算",
+        "renews": "新的月份从 {{date}} 开始。",
+        "spentThisMonth": "本月：{{spent}}",
+        "state": {
+          "economical": "经济",
+          "open": "预算内",
+          "spent": "已用完"
+        },
+        "turnCost": "每回合平均约 {{cost}}（最近 30 天）。"
+      },
       "check": "检查密钥",
       "createModal": {
         "keyDescription": "你的密钥会被加密并安全存储。",
@@ -1464,6 +1490,12 @@
         "isPaused": "暂停工作坊",
         "isPausedHint": "暂停后，参与者会看到锁定覆盖层并无法操作游戏",
         "joined": "加入时间",
+        "limits": {
+          "audio": "音频",
+          "hint": "无论哪把密钥付费，此工作坊中的游戏都只使用这些等级和功能。",
+          "images": "图片",
+          "title": "限制"
+        },
         "linkCopied": "链接已复制",
         "linkCopiedMessage": "邀请链接已复制到剪贴板。",
         "loadError": "加载工作坊失败。",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "接受",
       "acknowledgeAll": "全部标记为已读",
+      "budget": {
+        "estimated": "此为估算。",
+        "keyEconomical": "该密钥本月已达到 {{economy}}（目前已用 {{spent}}），在 {{renews}} 之前只支付经济等级，仅限文字。",
+        "keySpent": "该密钥本月已达到 {{stop}}（目前已用 {{spent}}），在 {{renews}} 之前不再支付任何费用。"
+      },
       "decline": "拒绝",
       "declineConfirm": "确定要拒绝这条邀请吗？",
       "declineTitle": "拒绝邀请",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "通知：{{count}} 条新通知",
       "titleWithCount_other": "通知：{{count}} 条新通知",
       "types": {
+        "keyEconomical": "您的密钥“{{key}}”现已进入经济模式",
+        "keySpent": "您的密钥“{{key}}”预算已用完",
         "newOrganisations_one": "有一个新组织注册",
         "newOrganisations_other": "有 {{count}} 个新组织注册",
         "pageApproved": "您组织的认证页面已获批准",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "该工作坊已停用，请联系教师或组织者。"
   },
   "mail": {
+    "budget": {
+      "economical": "你的 API 密钥“{{key}}”本月已达到第一个金额 {{economy}}。在新的月份开始之前，它只支付经济等级，仅限文字，不含图片和声音。",
+      "economicalSubject": "{{siteName}}：你的密钥“{{key}}”现已进入经济模式（预算）",
+      "estimated": "根据 AI 服务提供商的价格估算；其实际账单可能有所不同。",
+      "greeting": "你好，{{name}}：",
+      "renews": "新的月份从 {{renews}} 开始。",
+      "signature": "{{siteName}} 团队\n{{operatorName}}",
+      "spent": "你的 API 密钥“{{key}}”本月已达到停止金额 {{stop}}。在新的月份开始之前，它不再支付任何费用；如已设置其他付费方，则由其接替。",
+      "spentSoFar": "本月已用：{{spent}}",
+      "spentSubject": "{{siteName}}：你的密钥“{{key}}”预算已用完",
+      "where": "你可以在 {{siteName}} 的“API 密钥”中查看该密钥的费用，并修改其预算。"
+    },
     "consent": {
       "address": "地址",
       "agreed": "你已代表所在组织同意以下声明。",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}：已确认“{{organisation}}”的同意声明（版本 {{version}}）",
       "version": "版本",
       "versionValue": "{{version}}（截至 {{date}}）"
+    },
+    "format": {
+      "date": "{{year}}年{{month}}月{{day}}日",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "与游戏的连接已丢失。重新加载页面后再试。",
+      "featuresReduced": "从现在起，图片和声音不可用；故事将以文字形式继续。",
+      "featuresReducedImages": "从现在起，图片不可用；故事将继续。",
+      "featuresReducedSound": "从现在起，声音不可用；故事将以文字形式继续。",
       "imageFailed": "无法生成这个场景的图片。故事将继续进行。",
       "noMicrophone": "未检测到麦克风。请检查浏览器对本页面的权限设置。",
       "notHeard": "没有听清你说的话。请再说一次，或输入文字。",

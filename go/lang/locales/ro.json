@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Alege nivelul de calitate AI pentru jocurile tale atunci când folosești propria cheie API. Nivelurile mai înalte costă mai mult, dar pot oferi calitate superioară. Lasă gol pentru a folosi setarea implicită a serverului."
       },
+      "budget": {
+        "amounts": "Economic de la {{economy}}, oprire la {{stop}}",
+        "column": "Buget",
+        "edit": "Buget lunar",
+        "estimated": "O estimare. Factura reală a furnizorului AI poate fi diferită.",
+        "modal": {
+          "description": "Două sume pe lună calendaristică, ambele opționale. Contează tot ce plătește această cheie, oriunde ar fi partajată.",
+          "economy": "Economic de la",
+          "economyHint": "De la această sumă, cheia plătește doar nivelul economic, numai text.",
+          "invalid": "O sumă în euro întregi, mai mare decât zero, de exemplu 20",
+          "stop": "Oprire la",
+          "stopBelowEconomy": "Trebuie să fie mai mare decât suma pentru modul economic",
+          "stopHint": "De la această sumă, cheia nu mai plătește nimic luna aceasta. Acolo unde există un alt plătitor, acesta preia plata.",
+          "title": "Buget lunar pentru {{name}}"
+        },
+        "noTurns": "Nicio rundă nu a fost plătită cu această cheie în ultimele 30 de zile.",
+        "none": "Fără buget",
+        "renews": "Luna începe din nou pe {{date}}.",
+        "spentThisMonth": "Luna aceasta: {{spent}}",
+        "state": {
+          "economical": "Economic",
+          "open": "În buget",
+          "spent": "Epuizat"
+        },
+        "turnCost": "O rundă costă în medie aproximativ {{cost}} (ultimele 30 de zile)."
+      },
       "check": "Verifică cheia",
       "createModal": {
         "keyDescription": "Cheia ta va fi criptată și stocată în siguranță.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Pauză atelier",
         "isPausedHint": "Când este pe pauză, participanții văd un ecran blocat și nu pot interacționa cu jocurile",
         "joined": "S-a alăturat",
+        "limits": {
+          "audio": "Sunet",
+          "hint": "Indiferent ce cheie plătește, jocurile din acest atelier folosesc doar aceste niveluri și funcții.",
+          "images": "Imagini",
+          "title": "Limite"
+        },
         "linkCopied": "Link copiat",
         "linkCopiedMessage": "Linkul de invitație a fost copiat în clipboard.",
         "loadError": "Nu s-au putut încărca atelierele.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Acceptă",
       "acknowledgeAll": "Marchează toate ca citite",
+      "budget": {
+        "estimated": "O estimare.",
+        "keyEconomical": "A atins {{economy}} luna aceasta ({{spent}} până acum) și plătește doar nivelul economic, numai text, până pe {{renews}}.",
+        "keySpent": "A atins {{stop}} luna aceasta ({{spent}} până acum) și nu mai plătește nimic până pe {{renews}}."
+      },
       "decline": "Respinge",
       "declineConfirm": "Sigur vrei să respingi această invitație?",
       "declineTitle": "Respinge invitația",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Notificări: {{count}} nouă",
       "titleWithCount_other": "Notificări: {{count}} noi",
       "types": {
+        "keyEconomical": "Cheia ta „{{key}}” joacă acum economic",
+        "keySpent": "Cheia ta „{{key}}” și-a epuizat bugetul",
         "newOrganisations_one": "O organizație nouă s-a înregistrat",
         "newOrganisations_other": "{{count}} organizații noi s-au înregistrat",
         "pageApproved": "Pagina verificată a organizației dumneavoastră a fost aprobată",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Acest atelier a fost dezactivat. Contactează profesorul sau organizatorul atelierului."
   },
   "mail": {
+    "budget": {
+      "economical": "cheia ta API „{{key}}” a atins luna aceasta prima sumă, de {{economy}}. Până când luna începe din nou, plătește doar nivelul economic, numai text, fără imagini și sunet.",
+      "economicalSubject": "{{siteName}}: cheia ta „{{key}}” joacă acum economic (buget)",
+      "estimated": "O estimare după prețurile furnizorilor AI; factura lor reală poate fi diferită.",
+      "greeting": "Bună, {{name}},",
+      "renews": "Luna începe din nou pe {{renews}}.",
+      "signature": "Echipa ta {{siteName}}\n{{operatorName}}",
+      "spent": "cheia ta API „{{key}}” a atins luna aceasta suma de oprire, de {{stop}}. Până când luna începe din nou, nu mai plătește nimic; acolo unde este setat un alt plătitor, acesta preia plata.",
+      "spentSoFar": "Consumat luna aceasta: {{spent}}",
+      "spentSubject": "{{siteName}}: cheia ta „{{key}}” și-a epuizat bugetul",
+      "where": "La Chei API pe {{siteName}} poți vedea cât a costat cheia și tot acolo îi poți schimba bugetul."
+    },
     "consent": {
       "address": "Adresă",
       "agreed": "În numele organizației tale, ai aprobat următoarea declarație de consimțământ.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: declarația de consimțământ pentru „{{organisation}}” a fost confirmată (versiunea {{version}})",
       "version": "Versiune",
       "versionValue": "{{version}} (din {{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Conexiunea cu jocul s-a pierdut. Reîncarcă pagina pentru a încerca din nou.",
+      "featuresReduced": "De acum înainte, imaginile și sunetul nu sunt disponibile; povestea continuă ca text.",
+      "featuresReducedImages": "De acum înainte, imaginile nu sunt disponibile; povestea continuă.",
+      "featuresReducedSound": "De acum înainte, sunetul nu este disponibil; povestea continuă ca text.",
       "imageFailed": "Imaginea pentru această scenă nu a putut fi creată. Povestea continuă.",
       "noMicrophone": "Nu există niciun microfon. Verifică permisiunea browserului pentru această pagină.",
       "notHeard": "Nu s-au auzit cuvintele tale. Vorbește din nou sau scrie.",

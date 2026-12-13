@@ -21,18 +21,24 @@ import (
 // Who pays for a session: the first of these that applies and whose key
 // works (the engine checks it, session/session.go), at most maxPayers:
 //
-//  1. the key of the workshop the player is in, at the workshop's tier;
+//  1. the key of the workshop the player is in;
 //  2. the share sponsoring the game, for whoever plays it;
 //  3. their organisation's free-use key, for its members, not its guests;
-//  4. their own default key, at their own tier;
+//  4. their own default key;
 //  5. the site's free-use key.
 //
 // Every payer pays by a share of its key. The workshop's and the
 // organisation's keys are their organisation's own shares (SetWorkshopKey,
 // SetOrganisationFreeUseKey), so whoever may use them may play with them;
 // the site's free use is a share of the admin's key for the site
-// (SetFreeUseKey). Without a tier of its own a payer plays at the
-// site's default.
+// (SetFreeUseKey).
+//
+// What each payer pays for is narrowed by its limits (offer.go): the tier a
+// share is given at (the organisation's free use, the site's, a share link's)
+// caps it, the workshop the player is in narrows every payer, and the key's
+// budget narrows or stops it. The tier a session prefers is the same for
+// every payer, the most specific one set: the player's own tier, else the
+// workshop's, else the site's default.
 
 // maxPayers caps the candidates a session tries.
 const maxPayers = 3
@@ -43,8 +49,11 @@ type Payer struct {
 	KeyID    uuid.UUID
 	KeyName  string
 	Platform string
-	Tier     string // high, medium or low, never empty
-	Source   string // obj.ApiKeyType*
+	Tier     string      // the tier preferred (high, medium or low), never empty: the most specific preference
+	Source   string      // obj.ApiKeyType*
+	Budget   BudgetState // where the key stands against its budget this month; "" counts as open
+
+	limits []limit // the places that narrow what it pays for: its share, the workshop
 
 	chosen bool // the core picked it: only then its key is read
 
@@ -146,9 +155,10 @@ type source struct {
 // the game's sponsor, which payers adds for each game. A game list reads the
 // cascade once for all its games.
 type cascade struct {
-	defaultTier string
-	before      []source // the workshop's key
-	after       []source // the organisation's free use, the own key, the site's free use
+	prefer   string   // the tier preferred, the most specific one set
+	workshop []limit  // the limits of the workshop the caller is in
+	before   []source // the workshop's key
+	after    []source // the organisation's free use, the own key, the site's free use
 }
 
 // loadCascade loads the caller's sources of payers, as Payers orders them.
@@ -158,27 +168,37 @@ func loadCascade(ctx context.Context) (*cascade, error) {
 	if err != nil {
 		return nil, err
 	}
-	c := &cascade{defaultTier: string(engine.TierMedium)}
-	if settings.DefaultAiQualityTier != "" {
-		c.defaultTier = settings.DefaultAiQualityTier
-	}
-	tierOf := func(t sql.NullString) string {
-		if t.Valid && t.String != "" {
-			return t.String
-		}
-		return c.defaultTier
-	}
 	inWorkshop, freeUse, own := payerGrants(ctx)
 	caller := from(ctx)
+	current := caller.CurrentWorkshop()
+	c := &cascade{}
+
+	var ws *db.Workshop
+	var workshopTier, ownTier sql.NullString
+	if current != nil {
+		if row, err := q.V2GetWorkshopByID(ctx, *current); err == nil {
+			ws = &row
+			workshopTier = row.AiQualityTier
+			c.workshop = workshopLimits(row.AllowedTiers, row.AllowsImages, row.AllowsAudio)
+		}
+	}
+	if me := caller.Account(); me != nil {
+		user, err := q.V2GetUserByID(ctx, *me)
+		if err != nil {
+			return nil, err
+		}
+		ownTier = user.AiQualityTier
+	}
+	c.prefer = preferredTier(settings.DefaultAiQualityTier, workshopTier, ownTier)
 
 	// 1. the workshop's key
 	workshop := source{name: obj.ApiKeyTypeWorkshop, skip: "not in a workshop"}
-	if w := caller.CurrentWorkshop(); w != nil && inWorkshop {
-		if ws, err := q.V2GetWorkshopByID(ctx, *w); err == nil {
-			workshop = c.byShare(ctx, obj.ApiKeyTypeWorkshop, ws.DefaultApiKeyShareID, tierOf(ws.AiQualityTier))
-		} else {
-			workshop.skip = "workshop gone"
-		}
+	switch {
+	case current == nil || !inWorkshop:
+	case ws == nil:
+		workshop.skip = "workshop gone"
+	default:
+		workshop = c.byShare(ctx, obj.ApiKeyTypeWorkshop, ws.DefaultApiKeyShareID)
 	}
 	c.before = []source{workshop}
 
@@ -186,7 +206,7 @@ func loadCascade(ctx context.Context) (*cascade, error) {
 	orgFree := source{name: obj.ApiKeyTypeInstitutionFreeUse, skip: "no organisation's free use for this caller"}
 	if org := caller.Organisation(); org != nil && freeUse {
 		if inst, err := q.V2GetInstitutionByID(ctx, *org); err == nil {
-			orgFree = c.byShare(ctx, obj.ApiKeyTypeInstitutionFreeUse, inst.FreeUseApiKeyShareID, tierOf(inst.FreeUseAiQualityTier))
+			orgFree = c.byShare(ctx, obj.ApiKeyTypeInstitutionFreeUse, inst.FreeUseApiKeyShareID, shareLimits(inst.FreeUseAiQualityTier)...)
 		} else {
 			orgFree.skip = "organisation gone"
 		}
@@ -199,25 +219,62 @@ func loadCascade(ctx context.Context) (*cascade, error) {
 		if err != nil {
 			return nil, err
 		}
-		user, err := q.V2GetUserByID(ctx, *me)
-		if err != nil {
-			return nil, err
-		}
 		if len(shares) > 0 {
-			ownKey = c.byShare(ctx, obj.ApiKeyTypePersonal, uuid.NullUUID{UUID: shares[0], Valid: true}, tierOf(user.AiQualityTier))
+			ownKey = c.byShare(ctx, obj.ApiKeyTypePersonal, uuid.NullUUID{UUID: shares[0], Valid: true})
 		} else {
 			ownKey.skip = "no default key"
 		}
 	}
 
 	// 5. the site's free use
-	site := c.byShare(ctx, obj.ApiKeyTypeSystemFreeUse, settings.FreeUseApiKeyShareID, tierOf(settings.FreeUseAiQualityTier))
+	site := c.byShare(ctx, obj.ApiKeyTypeSystemFreeUse, settings.FreeUseApiKeyShareID, shareLimits(settings.FreeUseAiQualityTier)...)
 	c.after = []source{orgFree, ownKey, site}
 	return c, nil
 }
 
-// byShare is a source paying by a share, at tier.
-func (c *cascade) byShare(ctx context.Context, name string, share uuid.NullUUID, tier string) source {
+// preferredTier is the tier preferred: the most specific one set of the
+// site's default (medium without one), then each of specific, most general
+// first, such as the workshop's tier and the person's own.
+func preferredTier(siteDefault string, specific ...sql.NullString) string {
+	tier := string(engine.TierMedium)
+	if siteDefault != "" {
+		tier = siteDefault
+	}
+	for _, t := range specific {
+		if t.Valid && t.String != "" {
+			tier = t.String
+		}
+	}
+	return tier
+}
+
+// shareLimits are the limits of a share given at tier: every tier up to it;
+// none without one.
+func shareLimits(tier sql.NullString) []limit {
+	if !tier.Valid || tier.String == "" {
+		return nil
+	}
+	return []limit{{source: "share", tiers: tiersUpTo(engine.Tier(tier.String))}}
+}
+
+// workshopLimits are a workshop's limits: the tiers it allows (none set:
+// every tier), and whether it allows images and audio.
+func workshopLimits(tiers []string, images, audio bool) []limit {
+	l := limit{source: "workshop", noImages: !images, noAudio: !audio}
+	if tiers != nil {
+		l.tiers = []engine.Tier{}
+		for _, t := range tiers {
+			l.tiers = append(l.tiers, engine.Tier(t).Normal())
+		}
+	}
+	if l.tiers == nil && !l.noImages && !l.noAudio {
+		return nil
+	}
+	return []limit{l}
+}
+
+// byShare is a source paying by a share, under the share's own limits.
+func (c *cascade) byShare(ctx context.Context, name string, share uuid.NullUUID, limits ...limit) source {
 	if !share.Valid {
 		return source{name: name, skip: "none configured"}
 	}
@@ -225,7 +282,9 @@ func (c *cascade) byShare(ctx context.Context, name string, share uuid.NullUUID,
 	if err != nil {
 		return source{name: name, skip: "share gone"}
 	}
-	p := Payer{ShareID: s.ID, KeyID: s.KeyID, KeyName: s.Name, Platform: s.Platform, Tier: tier}.
+	p := Payer{ShareID: s.ID, KeyID: s.KeyID, KeyName: s.Name, Platform: s.Platform,
+		Budget: budgetStateOf(ctx, s.KeyID, budgetOf(s.BudgetEconomyEur, s.BudgetStopEur)),
+		limits: limits}.
 		lastChecked(s.LastUsageSuccess, s.LastErrorCode)
 	return source{name: name, payer: &p}
 }
@@ -238,7 +297,7 @@ func (c *cascade) payers(ctx context.Context, game uuid.UUID, platform string) (
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return nil, nil, err
 	}
-	sources := append(append(slices.Clone(c.before), c.byShare(ctx, obj.ApiKeyTypeSponsor, sponsor, c.defaultTier)), c.after...)
+	sources := append(append(slices.Clone(c.before), c.byShare(ctx, obj.ApiKeyTypeSponsor, sponsor)), c.after...)
 
 	var payers []Payer
 	var steps []PayerStep
@@ -250,6 +309,8 @@ func (c *cascade) payers(ctx context.Context, game uuid.UUID, platform string) (
 		}
 		p := *src.payer
 		p.Source = src.name
+		p.Tier = c.prefer
+		p.limits = append(slices.Clone(p.limits), c.workshop...)
 		switch {
 		case seen[p.KeyID]:
 			steps = append(steps, PayerStep{Source: src.name, Result: "skipped", Detail: "duplicate key", Payer: &p})

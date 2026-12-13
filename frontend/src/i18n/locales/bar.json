@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Wähle d'KI-Qualitätsstufn fia dei Spiele, wennst an eigenen API-Schlüssl nutzt. Höhere Stufn kostn mehr, san aber oft besser. Lass leer, wenn da Server-Standard ziagn soi."
       },
+      "budget": {
+        "amounts": "Sparsam ab {{economy}}, Stopp bei {{stop}}",
+        "column": "Budget",
+        "edit": "Monatsbudget",
+        "estimated": "A Schätzung. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
+        "modal": {
+          "description": "Zwoa Beträg pro Kalendermonat, beide freiwillig. Es zählt ois, was der Schlüssl zahlt, wo a aa immer freigebn is.",
+          "economy": "Sparsam ab",
+          "economyHint": "Ab dem Betrag zahlt da Schlüssl bloß no de Sparstufn, nur Text.",
+          "invalid": "A Betrog in ganze Euro über null, zum Beispiel 20",
+          "stop": "Stopp bei",
+          "stopBelowEconomy": "Muass höher sei ois da Betrog fürs Sparsame",
+          "stopHint": "Ab dem Betrag zahlt da Schlüssl de Monat nix mehr. Wo's an weidern Zahler gibt, übernimmt der.",
+          "title": "Monatsbudget fia {{name}}"
+        },
+        "noTurns": "In de letztn 30 Dog is koa Spuizug mit dem Schlüssl zahlt worn.",
+        "none": "Koa Budget",
+        "renews": "Da Monat fangt am {{date}} nei o.",
+        "spentThisMonth": "De Monat: {{spent}}",
+        "state": {
+          "economical": "Sparsam",
+          "open": "Im Budget",
+          "spent": "Aufbraucht"
+        },
+        "turnCost": "A Spuizug kost im Schnitt so um de {{cost}} (de letztn 30 Dog)."
+      },
       "check": "Schlüssl prüfen",
       "createModal": {
         "keyDescription": "Dei Schlüssl werd verschlüsselt und sicha gspeichat.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Workshop pausiern",
         "isPausedHint": "Wenn pausiert, seng Teilnehmer/innen a Sperroverlay und kennan nix macha",
         "joined": "Beitretn",
+        "limits": {
+          "audio": "Ton",
+          "hint": "Wurscht, wecher Schlüssl zahlt: Spui in dem Workshop nutzn bloß de Stufn und Funktionen.",
+          "images": "Buidl",
+          "title": "Grenzn"
+        },
         "linkCopied": "Link kopiert",
         "linkCopiedMessage": "Da Einladungslink is in dei Zwischenablage.",
         "loadError": "Workshops ham si ned laden lassn.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Annehmen",
       "acknowledgeAll": "Alle als glesen markieren",
+      "budget": {
+        "estimated": "A Schätzung.",
+        "keyEconomical": "Er hod de Monat {{economy}} erreicht (bis jetzt {{spent}}) und zahlt bis zum {{renews}} bloß no de Sparstufn, nur Text.",
+        "keySpent": "Er hod de Monat {{stop}} erreicht (bis jetzt {{spent}}) und zahlt bis zum {{renews}} nix mehr."
+      },
       "decline": "Ablehnen",
       "declineConfirm": "Bist da sicha, dassd diese Einladung ablehnst?",
       "declineTitle": "Einladung ablehnen",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Benachrichtigungen: {{count}} nei",
       "titleWithCount_other": "Benachrichtigungen: {{count}} nei",
       "types": {
+        "keyEconomical": "Dei Schlüssl „{{key}}“ spuit jetzt sparsam",
+        "keySpent": "Dei Schlüssl „{{key}}“ hod sei Budget aufbraucht",
         "newOrganisations_one": "A neie Organisation hat si registriert",
         "newOrganisations_other": "{{count}} neie Organisationen ham si registriert",
         "pageApproved": "De verifizierte Seitn vo deiner Organisation is freigegebn worn",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Dieser Workshop is deaktiviert. Bitte meld di bei da Lehrkraft oder Organisation."
   },
   "mail": {
+    "budget": {
+      "economical": "dei API-Schlüssl „{{key}}“ hod de Monat sein erstn Betrag vo {{economy}} erreicht. Bis da Monat nei ofangt, zahlt a bloß no de Sparstufn, nur Text, ohne Buidl und Ton.",
+      "economicalSubject": "{{siteName}}: Dei Schlüssl „{{key}}“ spuit jetzt sparsam (Budget)",
+      "estimated": "A Schätzung nach de Preis vo de KI-Anbieter; de echte Rechnung ko anders ausfoin.",
+      "greeting": "Hallo {{name}},",
+      "renews": "Da Monat fangt am {{renews}} nei o.",
+      "signature": "Dei Team von {{siteName}}\n{{operatorName}}",
+      "spent": "dei API-Schlüssl „{{key}}“ hod de Monat sein Stopp-Betrag vo {{stop}} erreicht. Bis da Monat nei ofangt, zahlt a nix mehr; wo a weidara Zahler eigstellt is, übernimmt der.",
+      "spentSoFar": "De Monat verbraucht: {{spent}}",
+      "spentSubject": "{{siteName}}: Dei Schlüssl „{{key}}“ hod sei Budget aufbraucht",
+      "where": "Was da Schlüssl kost hod, siehgst unter API-Schlüssel auf {{siteName}}; do änderst aa sei Budget."
+    },
     "consent": {
       "address": "Anschrift",
       "agreed": "Du hast im Namen deiner Einrichtung da folgenden Einverständniserklärung zugestimmt.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: Einverständniserklärung für „{{organisation}}“ bestätigt (Version {{version}})",
       "version": "Version",
       "versionValue": "{{version}} (Stand {{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Die Verbindung zum Spui is abbrocha. Lad d Seitn neu, dass'd es no amoi probiern kannst.",
+      "featuresReduced": "Buidl und Ton gibt's ab jetzt koane mehr; de Gschicht geht als Text weida.",
+      "featuresReducedImages": "Buidl gibt's ab jetzt koane mehr; de Gschicht geht weida.",
+      "featuresReducedSound": "Ton gibt's ab jetzt koan mehr; de Gschicht geht als Text weida.",
       "imageFailed": "Des Buidl für de Szene hod ned erstellt wern kenna. De Gschicht geht weida.",
       "noMicrophone": "Koans Mikrofon. Prüaf de Browser-Erlaubnis für de Seitn.",
       "notHeard": "Dei Weda san ned durchkemma. Red no amoi, oder schreibs.",

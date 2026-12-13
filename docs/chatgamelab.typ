@@ -442,10 +442,9 @@ session may use what all of them allow:
   images and audio, on whichever key pays.
 
 *Preferences* say which tier a session plays at, from the most general to the
-most specific: the site's default, the workshop's tier, the player's own tier,
-and the player's choice before the game begins. The most specific one set
-applies, within the limits. A game whose genre needs a feature the limits leave
-out is paid by the next payer.
+most specific: the site's default, the workshop's tier and the player's own
+tier. The most specific one set applies, within the limits. A game whose
+genre needs a feature the limits leave out is paid by the next payer.
 
 When the limits narrow during play, the player hears what changes for them,
 such as that images and audio are gone. Budgets and keys stay the business of

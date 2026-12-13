@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/lib/pq"
 	"github.com/sqlc-dev/pqtype"
 )
 
@@ -51,7 +52,7 @@ func (q *Queries) V2CreateWorkshop(ctx context.Context, arg V2CreateWorkshopPara
 
 const v2GetWorkshopByID = `-- name: V2GetWorkshopByID :one
 
-SELECT id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links FROM workshop WHERE id = $1 AND deleted_at IS NULL
+SELECT id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links, allowed_tiers, allows_images, allows_audio FROM workshop WHERE id = $1 AND deleted_at IS NULL
 `
 
 // Carried over from v1 unchanged (#344); the core uses these.
@@ -79,6 +80,9 @@ func (q *Queries) V2GetWorkshopByID(ctx context.Context, id uuid.UUID) (Workshop
 		&i.PublicSlug,
 		&i.PublicDescription,
 		&i.PublicLinks,
+		pq.Array(&i.AllowedTiers),
+		&i.AllowsImages,
+		&i.AllowsAudio,
 	)
 	return i, err
 }
@@ -225,7 +229,7 @@ INSERT INTO workshop (
   $14, $15,
   $16, $17
 )
-RETURNING id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links
+RETURNING id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links, allowed_tiers, allows_images, allows_audio
 `
 
 type V2SeedWorkshopParams struct {
@@ -291,6 +295,9 @@ func (q *Queries) V2SeedWorkshop(ctx context.Context, arg V2SeedWorkshopParams) 
 		&i.PublicSlug,
 		&i.PublicDescription,
 		&i.PublicLinks,
+		pq.Array(&i.AllowedTiers),
+		&i.AllowsImages,
+		&i.AllowsAudio,
 	)
 	return i, err
 }
@@ -326,13 +333,16 @@ UPDATE workshop SET
   show_public_games             = $7::bool,
   show_other_participants_games = $8::bool,
   allow_game_sharing            = $9::bool,
+  allowed_tiers                 = $10::text[],
+  allows_images                 = $11::bool,
+  allows_audio                  = $12::bool,
   -- settings
-  prompt_constraints            = $10::text,
-  public_description            = $11::text,
-  public_links                  = $12::jsonb,
-  modified_by                   = $13::uuid,
+  prompt_constraints            = $13::text,
+  public_description            = $14::text,
+  public_links                  = $15::jsonb,
+  modified_by                   = $16::uuid,
   modified_at                   = now()
-WHERE id = $14::uuid AND deleted_at IS NULL
+WHERE id = $17::uuid AND deleted_at IS NULL
 `
 
 type V2UpdateWorkshopParams struct {
@@ -345,6 +355,9 @@ type V2UpdateWorkshopParams struct {
 	ShowPublicGames            bool                  `json:"show_public_games"`
 	ShowOtherParticipantsGames bool                  `json:"show_other_participants_games"`
 	AllowGameSharing           bool                  `json:"allow_game_sharing"`
+	AllowedTiers               []string              `json:"allowed_tiers"`
+	AllowsImages               bool                  `json:"allows_images"`
+	AllowsAudio                bool                  `json:"allows_audio"`
 	PromptConstraints          sql.NullString        `json:"prompt_constraints"`
 	PublicDescription          sql.NullString        `json:"public_description"`
 	PublicLinks                pqtype.NullRawMessage `json:"public_links"`
@@ -366,6 +379,9 @@ func (q *Queries) V2UpdateWorkshop(ctx context.Context, arg V2UpdateWorkshopPara
 		arg.ShowPublicGames,
 		arg.ShowOtherParticipantsGames,
 		arg.AllowGameSharing,
+		pq.Array(arg.AllowedTiers),
+		arg.AllowsImages,
+		arg.AllowsAudio,
 		arg.PromptConstraints,
 		arg.PublicDescription,
 		arg.PublicLinks,
@@ -433,6 +449,7 @@ SELECT w.id, w.name, w.institution_id, o.name AS organisation_name,
   -- card
   w.active, w.is_paused, w.public, w.public_slug, w.ai_quality_tier,
   w.show_public_games, w.show_other_participants_games, w.allow_game_sharing,
+  w.allowed_tiers, w.allows_images, w.allows_audio,
   -- settings
   w.prompt_constraints, w.default_api_key_share_id, w.public_description, w.public_links,
   -- the sections: NULL (no caller, no organisation, no workshop) is false
@@ -513,6 +530,9 @@ type V2WorkshopsRow struct {
 	ShowPublicGames            bool                  `json:"show_public_games"`
 	ShowOtherParticipantsGames bool                  `json:"show_other_participants_games"`
 	AllowGameSharing           bool                  `json:"allow_game_sharing"`
+	AllowedTiers               []string              `json:"allowed_tiers"`
+	AllowsImages               bool                  `json:"allows_images"`
+	AllowsAudio                bool                  `json:"allows_audio"`
 	PromptConstraints          sql.NullString        `json:"prompt_constraints"`
 	DefaultApiKeyShareID       uuid.NullUUID         `json:"default_api_key_share_id"`
 	PublicDescription          sql.NullString        `json:"public_description"`
@@ -579,6 +599,9 @@ func (q *Queries) V2Workshops(ctx context.Context, arg V2WorkshopsParams) ([]V2W
 			&i.ShowPublicGames,
 			&i.ShowOtherParticipantsGames,
 			&i.AllowGameSharing,
+			pq.Array(&i.AllowedTiers),
+			&i.AllowsImages,
+			&i.AllowsAudio,
 			&i.PromptConstraints,
 			&i.DefaultApiKeyShareID,
 			&i.PublicDescription,

@@ -71,6 +71,31 @@ func (q *Queries) V2NewOrganisationsNotice(ctx context.Context, arg V2NewOrganis
 	return i, err
 }
 
+const v2NotificationStart = `-- name: V2NotificationStart :one
+SELECT (n.start IS NOT NULL)::bool AS known, COALESCE(n.start, now())::timestamptz AS start
+FROM (SELECT notification_start($1::uuid, $2::text, $3::uuid) AS start) n
+`
+
+type V2NotificationStartParams struct {
+	UserID  uuid.UUID     `json:"user_id"`
+	Type    string        `json:"type"`
+	Subject uuid.NullUUID `json:"subject"`
+}
+
+type V2NotificationStartRow struct {
+	Known bool      `json:"known"`
+	Start time.Time `json:"start"`
+}
+
+// Where the user's notifications of a type (and subject) start, for a type
+// whose facts the core reads itself; NULL: no fact is news to them.
+func (q *Queries) V2NotificationStart(ctx context.Context, arg V2NotificationStartParams) (V2NotificationStartRow, error) {
+	row := q.db.QueryRowContext(ctx, v2NotificationStart, arg.UserID, arg.Type, arg.Subject)
+	var i V2NotificationStartRow
+	err := row.Scan(&i.Known, &i.Start)
+	return i, err
+}
+
 const v2PageApprovedNotice = `-- name: V2PageApprovedNotice :many
 SELECT v.approved_at::timestamptz AS at
 FROM verified_page v

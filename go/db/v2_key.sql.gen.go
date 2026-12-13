@@ -170,7 +170,7 @@ func (q *Queries) V2ForgetKeyOwner(ctx context.Context, userID uuid.UUID) error 
 }
 
 const v2GetApiKeyByID = `-- name: V2GetApiKeyByID :one
-SELECT id, created_by, created_at, modified_by, modified_at, user_id, name, platform, key, is_default, last_usage_success, last_error_code, deleted_at FROM api_key WHERE id = $1 AND deleted_at IS NULL
+SELECT id, created_by, created_at, modified_by, modified_at, user_id, name, platform, key, is_default, last_usage_success, last_error_code, deleted_at, budget_economy_eur, budget_stop_eur, budget_set_at, budget_mailed_month, budget_mailed_state FROM api_key WHERE id = $1 AND deleted_at IS NULL
 `
 
 // A living key, with its secret.
@@ -191,6 +191,11 @@ func (q *Queries) V2GetApiKeyByID(ctx context.Context, id uuid.UUID) (ApiKey, er
 		&i.LastUsageSuccess,
 		&i.LastErrorCode,
 		&i.DeletedAt,
+		&i.BudgetEconomyEur,
+		&i.BudgetStopEur,
+		&i.BudgetSetAt,
+		&i.BudgetMailedMonth,
+		&i.BudgetMailedState,
 	)
 	return i, err
 }
@@ -226,6 +231,7 @@ const v2KeyShares = `-- name: V2KeyShares :many
 SELECT s.id, s.created_at, s.created_by, s.api_key_id, s.source_share_id,
   k.name AS key_name, k.platform, right(k.key, 4)::text AS key_tail, k.is_default,
   k.last_usage_success, k.last_error_code, k.created_at AS key_created_at, k.modified_at AS key_modified_at,
+  k.budget_economy_eur, k.budget_stop_eur,
   u.id AS owner_id, COALESCE(u.name, '')::text AS owner_name,
   s.institution_id, o.name AS organisation_name,
   s.game_id, g.name AS game_name,
@@ -298,6 +304,8 @@ type V2KeySharesRow struct {
 	LastErrorCode    sql.NullString `json:"last_error_code"`
 	KeyCreatedAt     time.Time      `json:"key_created_at"`
 	KeyModifiedAt    time.Time      `json:"key_modified_at"`
+	BudgetEconomyEur sql.NullInt32  `json:"budget_economy_eur"`
+	BudgetStopEur    sql.NullInt32  `json:"budget_stop_eur"`
 	OwnerID          uuid.UUID      `json:"owner_id"`
 	OwnerName        string         `json:"owner_name"`
 	InstitutionID    uuid.NullUUID  `json:"institution_id"`
@@ -356,6 +364,8 @@ func (q *Queries) V2KeyShares(ctx context.Context, arg V2KeySharesParams) ([]V2K
 			&i.LastErrorCode,
 			&i.KeyCreatedAt,
 			&i.KeyModifiedAt,
+			&i.BudgetEconomyEur,
+			&i.BudgetStopEur,
 			&i.OwnerID,
 			&i.OwnerName,
 			&i.InstitutionID,
@@ -574,7 +584,8 @@ func (q *Queries) V2OwnerSharesInOrganisation(ctx context.Context, arg V2OwnerSh
 }
 
 const v2PayerShare = `-- name: V2PayerShare :one
-SELECT s.id, k.id AS key_id, k.name, k.platform, k.last_usage_success, k.last_error_code
+SELECT s.id, k.id AS key_id, k.name, k.platform, k.last_usage_success, k.last_error_code,
+  k.budget_economy_eur, k.budget_stop_eur
 FROM api_key_share s JOIN api_key k ON k.id = s.api_key_id
 WHERE s.id = $1 AND s.deleted_at IS NULL AND k.deleted_at IS NULL
 `
@@ -586,6 +597,8 @@ type V2PayerShareRow struct {
 	Platform         string         `json:"platform"`
 	LastUsageSuccess sql.NullBool   `json:"last_usage_success"`
 	LastErrorCode    sql.NullString `json:"last_error_code"`
+	BudgetEconomyEur sql.NullInt32  `json:"budget_economy_eur"`
+	BudgetStopEur    sql.NullInt32  `json:"budget_stop_eur"`
 }
 
 // The key behind a share, as a session or a share link pays with it.
@@ -599,6 +612,8 @@ func (q *Queries) V2PayerShare(ctx context.Context, id uuid.UUID) (V2PayerShareR
 		&i.Platform,
 		&i.LastUsageSuccess,
 		&i.LastErrorCode,
+		&i.BudgetEconomyEur,
+		&i.BudgetStopEur,
 	)
 	return i, err
 }

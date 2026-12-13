@@ -115,6 +115,7 @@ export type ErrorCode =
   | "turn_failed"
   | "image_failed"
   | "voice_failed"
+  | "features_reduced"
   ;
 
 /** Every error code; any other `error` value is a message for whoever debugs. */
@@ -122,6 +123,7 @@ export const ERROR_CODES: readonly ErrorCode[] = [
   "turn_failed",
   "image_failed",
   "voice_failed",
+  "features_reduced",
 ];
 
 /**
@@ -147,6 +149,7 @@ export interface Refusal {
 
 /** A text frame the playback-engine sends on the live WebSocket: typed input. */
 export interface LiveInput {
+  readonly pushToTalk?: boolean;
   readonly text: string;
 }
 

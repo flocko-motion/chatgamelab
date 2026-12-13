@@ -9,6 +9,7 @@ import {
   IconKey,
   IconPlus,
   IconRefresh,
+  IconWallet,
 } from "@tabler/icons-react";
 import {
   ActionButton,
@@ -30,7 +31,9 @@ import { translateErrorCode } from "@/common/lib/errorHelpers";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 import { keyShareGroups } from "../lib/keyShareGroups";
 import { useApiKeyManagement } from "../hooks/useApiKeyManagement";
+import { useKeyBudget } from "../hooks/useKeyBudget";
 import { ApiKeyShares } from "./ApiKeyShares";
+import { KeyBudgetBadge, KeyBudgetModal } from "./KeyBudget";
 import { KeyStatus } from "./KeyStatus";
 import { NewKeyFields } from "./NewKeyFields";
 
@@ -43,6 +46,7 @@ export function ApiKeyManagement() {
   const branding = useBranding();
   const { isMobile } = useResponsiveDesign();
   const state = useApiKeyManagement(t);
+  const budget = useKeyBudget();
   const { list, defaultKey } = state;
 
   const keyName = (item: OwnApiKey) => item.key.name || t("apiKeys.unnamed");
@@ -119,6 +123,15 @@ export function ApiKeyManagement() {
   const actions = (item: OwnApiKey) => (
     <Group gap={2} wrap="nowrap" justify="flex-end">
       {checkButton(item)}
+      {item.selfShare && (
+        <Tooltip label={t("apiKeys.budget.edit")} withArrow>
+          <GenericIconButton
+            icon={<IconWallet size={18} />}
+            onClick={() => budget.modal.open(item)}
+            aria-label={t("apiKeys.budget.edit")}
+          />
+        </Tooltip>
+      )}
       <Tooltip label={t("costs.open")} withArrow>
         <GenericIconButton
           icon={<IconCoinEuro size={18} />}
@@ -156,6 +169,12 @@ export function ApiKeyManagement() {
       render: status,
     },
     {
+      key: "budget",
+      header: t("apiKeys.budget.column"),
+      visibleFrom: "md",
+      render: (item) => <KeyBudgetBadge summary={budget.summary(item)} />,
+    },
+    {
       key: "shares",
       header: t("apiKeys.shares.toggle"),
       visibleFrom: "md",
@@ -173,7 +192,7 @@ export function ApiKeyManagement() {
       visibleFrom: "lg",
       render: (item) => <HelperText>{addedOn(item)}</HelperText>,
     },
-    { key: "actions", header: "", render: actions, width: 130, interactive: true },
+    { key: "actions", header: "", render: actions, width: 170, interactive: true },
   ];
 
   const renderCard = (item: OwnApiKey) => (
@@ -191,6 +210,7 @@ export function ApiKeyManagement() {
             {platformCell(item)}
             {status(item)}
             {lastError(item) && <HelperText c="red.6">{lastError(item)}</HelperText>}
+            <KeyBudgetBadge summary={budget.summary(item)} />
             <HelperText>
               {t("apiKeys.addedOn")}: {addedOn(item)}
             </HelperText>
@@ -318,6 +338,11 @@ export function ApiKeyManagement() {
           </Group>
         </Stack>
       </Modal>
+
+      <KeyBudgetModal
+        modal={budget.modal}
+        keyName={budget.modal.item ? keyName(budget.modal.item) : t("apiKeys.unnamed")}
+      />
 
       <Modal
         opened={deleteModal.opened}

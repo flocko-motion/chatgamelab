@@ -129,6 +129,32 @@ test("a clip of which nothing came through ends its wait and says so", () => {
   assert.equal(playback.state.utterances.length, 0);
 });
 
+test("features taken away mid-game are said once in the story and stay said past the next reply", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("error", JSON.stringify({ code: "features_reduced", text: "images,audio-out" })));
+  transport.receive(event("text", "The rain keeps falling."));
+
+  assert.deepEqual(playback.state.notices.map((n) => n.key), ["errors.featuresReduced"]);
+  assert.equal(playback.state.fault, null);
+});
+
+test("features taken away are told as what went: pictures, or sound", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("error", JSON.stringify({ code: "features_reduced", text: "images" })));
+  transport.receive(event("error", JSON.stringify({ code: "features_reduced", text: "audio-in,audio-live" })));
+
+  assert.deepEqual(
+    playback.state.notices.map((n) => n.key),
+    ["errors.featuresReducedImages", "errors.featuresReducedSound"],
+  );
+});
+
 test("a replayed voice failure is long past", () => {
   const transport = new FakeTransport();
   const playback = new PlaybackEngine(transport);

@@ -314,6 +314,7 @@ func (l organisationKeys) Query(ctx context.Context, q ListQuery) (Page[*KeyShar
 type OwnKey struct {
 	Self   *KeyShareCard
 	Shares []*KeyShareCard
+	Budget KeyBudget
 }
 
 // OwnKeys is the list of the caller's keys, oldest first.
@@ -347,6 +348,13 @@ func (ownKeys) Query(ctx context.Context, q ListQuery) (Page[OwnKey], error) {
 			}
 		}
 		keys = append(keys, key)
+	}
+	budgets, err := keyBudgets(ctx, keys)
+	if err != nil {
+		return Page[OwnKey]{}, err
+	}
+	for i := range keys {
+		keys[i].Budget = budgets[keys[i].Self.Key.ID]
 	}
 	return pageItems(keys, q, itemRules[OwnKey]{
 		search: func(k OwnKey) []string { return []string{k.Self.Key.Name, k.Self.Key.Platform} },

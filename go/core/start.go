@@ -18,12 +18,13 @@ import (
 const NoKey = "no API key is available for this game"
 
 // GameStart is how a new session of a game would start for the caller: the
-// offers it may run on, in order, and the refusal of the payers that do not
-// fit, earliest first.
+// offers it may run on, in order, the refusal of the payers that do not
+// fit, earliest first, and every payer considered (for NoteBudgets).
 type GameStart struct {
 	Game    *GameCard
 	Offers  []PayerOffer
 	Refused error
+	Payers  []Payer
 	Steps   []PayerStep // why each source of payers did or did not count, for telemetry
 }
 
@@ -59,7 +60,7 @@ func StartShare(ctx context.Context, link *LinkPlay) (*GameStart, error) {
 		return nil, err
 	}
 	offers, refused := Offers([]Payer{link.Payer}, RunsGenre(engine.Genre(link.Game.Genre())))
-	return &GameStart{Game: link.Game, Offers: offers, Refused: refused}, nil
+	return &GameStart{Game: link.Game, Offers: offers, Refused: refused, Payers: []Payer{link.Payer}}, nil
 }
 
 // Playability is, for each game card, whether the caller can start it now:
@@ -123,5 +124,5 @@ func (s *starter) start(ctx context.Context, card *GameCard) (*GameStart, error)
 		return nil, err
 	}
 	offers, refused := Offers(payers, RunsGenre(engine.Genre(card.Genre())))
-	return &GameStart{Game: card, Offers: offers, Refused: refused, Steps: steps}, nil
+	return &GameStart{Game: card, Offers: offers, Refused: refused, Payers: payers, Steps: steps}, nil
 }

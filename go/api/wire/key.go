@@ -110,3 +110,24 @@ func keyShareView(s *core.KeyShareCard) KeyShareView {
 	}
 	return v
 }
+
+// KeyBudgetView is a key's monthly budget as its owner sees it on the key's
+// card: both amounts in whole euros (absent: not set), what it spent this
+// month in euros, estimated, the state that follows (open, economical,
+// spent), the day the month starts afresh, and what a turn has cost on
+// average lately (absent: no turn played).
+type KeyBudgetView struct {
+	EconomyEUR  *int32           `json:"economyEur,omitempty"`
+	StopEUR     *int32           `json:"stopEur,omitempty"`
+	SpentEUR    float64          `json:"spentEur"`
+	State       core.BudgetState `json:"state"`
+	Renews      string           `json:"renews"` // YYYY-MM-DD
+	TurnCostEUR *float64         `json:"turnCostEur,omitempty"`
+}
+
+func KeyBudgetViewOf(b core.KeyBudget) KeyBudgetView {
+	return KeyBudgetView{
+		EconomyEUR: b.EconomyEUR, StopEUR: b.StopEUR, SpentEUR: b.SpentEUR, State: b.State,
+		Renews: b.Renews.Format(time.DateOnly), TurnCostEUR: b.TurnCostEUR,
+	}
+}

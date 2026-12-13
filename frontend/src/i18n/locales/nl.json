@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Kies het AI-kwaliteitsniveau voor je games bij gebruik van je eigen API-sleutel. Hogere niveaus kosten meer maar kunnen betere kwaliteit hebben. Laat leeg om de serverstandaard te gebruiken."
       },
+      "budget": {
+        "amounts": "Zuinig vanaf {{economy}}, stoppen bij {{stop}}",
+        "column": "Budget",
+        "edit": "Maandbudget",
+        "estimated": "Een schatting. De werkelijke factuur van de AI-aanbieder kan afwijken.",
+        "modal": {
+          "description": "Twee bedragen per kalendermaand, allebei optioneel. Alles wat deze sleutel betaalt telt mee, waar hij ook gedeeld is.",
+          "economy": "Zuinig vanaf",
+          "economyHint": "Vanaf dit bedrag betaalt de sleutel alleen nog het zuinige niveau, alleen tekst.",
+          "invalid": "Een bedrag in hele euro's boven nul, bijvoorbeeld 20",
+          "stop": "Stoppen bij",
+          "stopBelowEconomy": "Moet hoger zijn dan het bedrag voor zuinig",
+          "stopHint": "Vanaf dit bedrag betaalt de sleutel deze maand niets meer. Waar er een andere betaler is, neemt die het over.",
+          "title": "Maandbudget voor {{name}}"
+        },
+        "noTurns": "In de laatste 30 dagen is er geen beurt met deze sleutel betaald.",
+        "none": "Geen budget",
+        "renews": "De nieuwe maand begint op {{date}}.",
+        "spentThisMonth": "Deze maand: {{spent}}",
+        "state": {
+          "economical": "Zuinig",
+          "open": "Binnen budget",
+          "spent": "Opgebruikt"
+        },
+        "turnCost": "Een beurt kost gemiddeld ongeveer {{cost}} (laatste 30 dagen)."
+      },
       "check": "Sleutel controleren",
       "createModal": {
         "keyDescription": "Je sleutel wordt versleuteld en veilig opgeslagen.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Workshop pauzeren",
         "isPausedHint": "Wanneer gepauzeerd zien deelnemers een vergrendeld scherm en kunnen ze niet met games interactie hebben",
         "joined": "Lid geworden",
+        "limits": {
+          "audio": "Audio",
+          "hint": "Welke sleutel ook betaalt, spellen in deze workshop gebruiken alleen deze niveaus en functies.",
+          "images": "Afbeeldingen",
+          "title": "Grenzen"
+        },
         "linkCopied": "Link gekopieerd",
         "linkCopiedMessage": "De uitnodigingslink is naar je klembord gekopieerd.",
         "loadError": "Workshops laden mislukt.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Accepteren",
       "acknowledgeAll": "Alles als gelezen markeren",
+      "budget": {
+        "estimated": "Een schatting.",
+        "keyEconomical": "Hij heeft deze maand {{economy}} bereikt (tot nu toe {{spent}}) en betaalt tot {{renews}} alleen nog het zuinige niveau, alleen tekst.",
+        "keySpent": "Hij heeft deze maand {{stop}} bereikt (tot nu toe {{spent}}) en betaalt tot {{renews}} niets meer."
+      },
       "decline": "Afwijzen",
       "declineConfirm": "Weet je zeker dat je deze uitnodiging wilt afwijzen?",
       "declineTitle": "Uitnodiging afwijzen",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Meldingen: {{count}} nieuw",
       "titleWithCount_other": "Meldingen: {{count}} nieuwe",
       "types": {
+        "keyEconomical": "Je sleutel “{{key}}” speelt nu zuinig",
+        "keySpent": "Je sleutel “{{key}}” heeft zijn budget opgebruikt",
         "newOrganisations_one": "Er heeft zich een nieuwe organisatie geregistreerd",
         "newOrganisations_other": "{{count}} nieuwe organisaties hebben zich geregistreerd",
         "pageApproved": "De geverifieerde pagina van je organisatie is goedgekeurd",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Deze workshop is gedeactiveerd. Neem contact op met je docent of organisator."
   },
   "mail": {
+    "budget": {
+      "economical": "je API-sleutel “{{key}}” heeft deze maand zijn eerste bedrag van {{economy}} bereikt. Tot de nieuwe maand begint, betaalt hij alleen nog het zuinige niveau, alleen tekst, zonder afbeeldingen of geluid.",
+      "economicalSubject": "{{siteName}}: je sleutel “{{key}}” speelt nu zuinig (budget)",
+      "estimated": "Een schatting op basis van de prijzen van de AI-aanbieders; hun werkelijke factuur kan afwijken.",
+      "greeting": "Hallo {{name}},",
+      "renews": "De nieuwe maand begint op {{renews}}.",
+      "signature": "Je team van {{siteName}}\n{{operatorName}}",
+      "spent": "je API-sleutel “{{key}}” heeft deze maand zijn stopbedrag van {{stop}} bereikt. Tot de nieuwe maand begint, betaalt hij niets meer; waar een andere betaler is ingesteld, neemt die het over.",
+      "spentSoFar": "Deze maand verbruikt: {{spent}}",
+      "spentSubject": "{{siteName}}: je sleutel “{{key}}” heeft zijn budget opgebruikt",
+      "where": "Wat de sleutel heeft gekost, zie je onder API-sleutels op {{siteName}}; daar pas je ook het budget aan."
+    },
     "consent": {
       "address": "Adres",
       "agreed": "Namens je organisatie heb je ingestemd met de volgende verklaring van instemming.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: toestemmingsverklaring voor “{{organisation}}” bevestigd (versie {{version}})",
       "version": "Versie",
       "versionValue": "{{version}} (per {{date}})"
+    },
+    "format": {
+      "date": "{{day}}-{{month}}-{{year}}",
+      "euros": "€ {{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "De verbinding met het spel is verbroken. Laad de pagina opnieuw om het nog eens te proberen.",
+      "featuresReduced": "Vanaf nu zijn afbeeldingen en geluid niet beschikbaar; het verhaal gaat verder als tekst.",
+      "featuresReducedImages": "Vanaf nu zijn afbeeldingen niet beschikbaar; het verhaal gaat verder.",
+      "featuresReducedSound": "Vanaf nu is geluid niet beschikbaar; het verhaal gaat verder als tekst.",
       "imageFailed": "De afbeelding voor deze scène kon niet worden gemaakt. Het verhaal gaat verder.",
       "noMicrophone": "Geen microfoon. Controleer de browsertoestemming voor deze pagina.",
       "notHeard": "Je woorden zijn niet overgekomen. Spreek opnieuw of typ.",

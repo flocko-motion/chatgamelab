@@ -11,6 +11,7 @@ SELECT w.id, w.name, w.institution_id, o.name AS organisation_name,
   -- card
   w.active, w.is_paused, w.public, w.public_slug, w.ai_quality_tier,
   w.show_public_games, w.show_other_participants_games, w.allow_game_sharing,
+  w.allowed_tiers, w.allows_images, w.allows_audio,
   -- settings
   w.prompt_constraints, w.default_api_key_share_id, w.public_description, w.public_links,
   -- the sections: NULL (no caller, no organisation, no workshop) is false
@@ -75,6 +76,9 @@ UPDATE workshop SET
   show_public_games             = @show_public_games::bool,
   show_other_participants_games = @show_other_participants_games::bool,
   allow_game_sharing            = @allow_game_sharing::bool,
+  allowed_tiers                 = sqlc.narg(allowed_tiers)::text[],
+  allows_images                 = @allows_images::bool,
+  allows_audio                  = @allows_audio::bool,
   -- settings
   prompt_constraints            = sqlc.narg(prompt_constraints)::text,
   public_description            = sqlc.narg(public_description)::text,

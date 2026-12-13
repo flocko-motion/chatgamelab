@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Valitse AI-laatutaso peleillesi käyttäessäsi omaa API-avaintasi. Korkeammat tasot maksavat enemmän, mutta voivat tuottaa parempaa laatua. Jätä tyhjäksi käyttääksesi palvelimen oletusta."
       },
+      "budget": {
+        "amounts": "Säästeliäs alkaen {{economy}}, pysäytys kohdassa {{stop}}",
+        "column": "Budjetti",
+        "edit": "Kuukausibudjetti",
+        "estimated": "Arvio. AI-palveluntarjoajan todellinen lasku voi poiketa siitä.",
+        "modal": {
+          "description": "Kaksi summaa kalenterikuukautta kohden, molemmat vapaaehtoisia. Kaikki, mitä tämä avain maksaa, lasketaan mukaan, missä tahansa se on jaettu.",
+          "economy": "Säästeliäs alkaen",
+          "economyHint": "Tästä summasta alkaen avain maksaa vain säästeliään tason, pelkkää tekstiä.",
+          "invalid": "Summa kokonaisina euroina, yli nollan, esim. 20",
+          "stop": "Pysäytys kohdassa",
+          "stopBelowEconomy": "Täytyy olla suurempi kuin säästeliään tilan summa",
+          "stopHint": "Tästä summasta alkaen avain ei maksa tässä kuussa enää mitään. Jos toinen maksaja on olemassa, se jatkaa.",
+          "title": "Kuukausibudjetti: {{name}}"
+        },
+        "noTurns": "Tällä avaimella ei ole maksettu yhtään vuoroa viimeisten 30 päivän aikana.",
+        "none": "Ei budjettia",
+        "renews": "Uusi kuukausi alkaa {{date}}.",
+        "spentThisMonth": "Tässä kuussa: {{spent}}",
+        "state": {
+          "economical": "Säästeliäs",
+          "open": "Budjetin rajoissa",
+          "spent": "Käytetty loppuun"
+        },
+        "turnCost": "Vuoro maksaa keskimäärin noin {{cost}} (viimeiset 30 päivää)."
+      },
       "check": "Tarkista avain",
       "createModal": {
         "keyDescription": "Avaimesi salataan ja tallennetaan turvallisesti.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Keskeytä työpaja",
         "isPausedHint": "Kun keskeytetty, osallistujat näkevät lukitun näkymän eivätkä voi olla vuorovaikutuksessa pelien kanssa",
         "joined": "Liittynyt",
+        "limits": {
+          "audio": "Ääni",
+          "hint": "Maksoipa mikä avain tahansa, tämän työpajan pelit käyttävät vain näitä tasoja ja toimintoja.",
+          "images": "Kuvat",
+          "title": "Rajoitukset"
+        },
         "linkCopied": "Linkki kopioitu",
         "linkCopiedMessage": "Kutsulinkki on kopioitu leikepöydällesi.",
         "loadError": "Työpajojen lataus epäonnistui.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Hyväksy",
       "acknowledgeAll": "Merkitse kaikki luetuiksi",
+      "budget": {
+        "estimated": "Arvio.",
+        "keyEconomical": "Se on saavuttanut tässä kuussa summan {{economy}} (tähän mennessä {{spent}}) ja maksaa {{renews}} asti vain säästeliään tason, pelkkää tekstiä.",
+        "keySpent": "Se on saavuttanut tässä kuussa summan {{stop}} (tähän mennessä {{spent}}) eikä maksa {{renews}} asti enää mitään."
+      },
       "decline": "Hylkää",
       "declineConfirm": "Haluatko varmasti hylätä tämän kutsun?",
       "declineTitle": "Hylkää kutsu",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Ilmoitukset: {{count}} uusi",
       "titleWithCount_other": "Ilmoitukset: {{count}} uutta",
       "types": {
+        "keyEconomical": "Avaimesi ”{{key}}” pelaa nyt säästeliäästi",
+        "keySpent": "Avaimesi ”{{key}}” on käyttänyt budjettinsa loppuun",
         "newOrganisations_one": "Uusi organisaatio on rekisteröity",
         "newOrganisations_other": "{{count}} uutta organisaatiota on rekisteröity",
         "pageApproved": "Organisaatiosi vahvistettu sivu on hyväksytty",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Tämä työpaja on poistettu käytöstä. Ota yhteyttä opettajaasi tai työpajan järjestäjään."
   },
   "mail": {
+    "budget": {
+      "economical": "API-avaimesi ”{{key}}” on saavuttanut tässä kuussa ensimmäisen summansa {{economy}}. Uuden kuukauden alkuun asti se maksaa vain säästeliään tason: pelkkää tekstiä, ilman kuvia ja ääntä.",
+      "economicalSubject": "{{siteName}}: avaimesi ”{{key}}” pelaa nyt säästeliäästi (budjetti)",
+      "estimated": "Arvio AI-palveluntarjoajien hintojen perusteella; niiden todellinen lasku voi poiketa siitä.",
+      "greeting": "Hei {{name}},",
+      "renews": "Uusi kuukausi alkaa {{renews}}.",
+      "signature": "Palvelun {{siteName}} tiimi\n{{operatorName}}",
+      "spent": "API-avaimesi ”{{key}}” on saavuttanut tässä kuussa pysäytyssummansa {{stop}}. Uuden kuukauden alkuun asti se ei maksa enää mitään; jos toinen maksaja on asetettu, se jatkaa.",
+      "spentSoFar": "Käytetty tässä kuussa: {{spent}}",
+      "spentSubject": "{{siteName}}: avaimesi ”{{key}}” on käyttänyt budjettinsa loppuun",
+      "where": "Näet, mitä avain on maksanut, ja voit muuttaa sen budjettia kohdassa API-avaimet palvelussa {{siteName}}."
+    },
     "consent": {
       "address": "Osoite",
       "agreed": "Hyväksyit seuraavan suostumusilmoituksen organisaatiosi puolesta.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: organisaation ”{{organisation}}” suostumusilmoitus vahvistettu (versio {{version}})",
       "version": "Versio",
       "versionValue": "{{version}} ({{date}})"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Yhteys peliin katkesi. Lataa sivu uudelleen yrittääksesi uudelleen.",
+      "featuresReduced": "Tästä eteenpäin kuvat ja ääni eivät ole käytettävissä; tarina jatkuu tekstinä.",
+      "featuresReducedImages": "Tästä eteenpäin kuvat eivät ole käytettävissä; tarina jatkuu.",
+      "featuresReducedSound": "Tästä eteenpäin ääni ei ole käytettävissä; tarina jatkuu tekstinä.",
       "imageFailed": "Tämän kohtauksen kuvaa ei voitu luoda. Tarina jatkuu.",
       "noMicrophone": "Mikrofonia ei ole. Tarkista selaimen tälle sivulle myöntämä lupa.",
       "notHeard": "Sanojasi ei kuultu. Puhu uudelleen tai kirjoita.",

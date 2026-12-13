@@ -33,6 +33,9 @@ const (
 	TierHigh   = adapters.TierHigh
 )
 
+// Tiers is every tier, from the lowest to the highest.
+func Tiers() []Tier { return adapters.Tiers() }
+
 // ModelClass is re-exported so a caller can name one without importing internal/.
 type ModelClass = adapters.ModelClass
 
@@ -506,6 +509,10 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 
 	if settled, changes, choosing := spec.opening(offers); !choosing {
 		s.mu.Lock()
+		if from != nil && s.spec.Preference != nil {
+			// What the player had when the session last ran, now left out.
+			s.reportLost(s.spec.Preference.Toggles, settled.Toggles)
+		}
 		s.start(settled, changes)
 		s.mu.Unlock()
 		s.flush()

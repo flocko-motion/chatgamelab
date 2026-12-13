@@ -14,19 +14,24 @@ import (
 )
 
 type ApiKey struct {
-	ID               uuid.UUID      `json:"id"`
-	CreatedBy        uuid.NullUUID  `json:"created_by"`
-	CreatedAt        time.Time      `json:"created_at"`
-	ModifiedBy       uuid.NullUUID  `json:"modified_by"`
-	ModifiedAt       time.Time      `json:"modified_at"`
-	UserID           uuid.NullUUID  `json:"user_id"`
-	Name             string         `json:"name"`
-	Platform         string         `json:"platform"`
-	Key              string         `json:"key"`
-	IsDefault        bool           `json:"is_default"`
-	LastUsageSuccess sql.NullBool   `json:"last_usage_success"`
-	LastErrorCode    sql.NullString `json:"last_error_code"`
-	DeletedAt        sql.NullTime   `json:"deleted_at"`
+	ID                uuid.UUID      `json:"id"`
+	CreatedBy         uuid.NullUUID  `json:"created_by"`
+	CreatedAt         time.Time      `json:"created_at"`
+	ModifiedBy        uuid.NullUUID  `json:"modified_by"`
+	ModifiedAt        time.Time      `json:"modified_at"`
+	UserID            uuid.NullUUID  `json:"user_id"`
+	Name              string         `json:"name"`
+	Platform          string         `json:"platform"`
+	Key               string         `json:"key"`
+	IsDefault         bool           `json:"is_default"`
+	LastUsageSuccess  sql.NullBool   `json:"last_usage_success"`
+	LastErrorCode     sql.NullString `json:"last_error_code"`
+	DeletedAt         sql.NullTime   `json:"deleted_at"`
+	BudgetEconomyEur  sql.NullInt32  `json:"budget_economy_eur"`
+	BudgetStopEur     sql.NullInt32  `json:"budget_stop_eur"`
+	BudgetSetAt       sql.NullTime   `json:"budget_set_at"`
+	BudgetMailedMonth sql.NullString `json:"budget_mailed_month"`
+	BudgetMailedState sql.NullString `json:"budget_mailed_state"`
 }
 
 type ApiKeyShare struct {
@@ -380,4 +385,7 @@ type Workshop struct {
 	PublicSlug                 sql.NullString        `json:"public_slug"`
 	PublicDescription          sql.NullString        `json:"public_description"`
 	PublicLinks                pqtype.NullRawMessage `json:"public_links"`
+	AllowedTiers               []string              `json:"allowed_tiers"`
+	AllowsImages               bool                  `json:"allows_images"`
+	AllowsAudio                bool                  `json:"allows_audio"`
 }

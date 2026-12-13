@@ -60,6 +60,8 @@ WHERE u.id = @id;
 -- link, whether it is on, its mode, and its verified page's ID and callback.
 SELECT gs.id, gs.game_id, gs.workshop_id, gs.institution_id, gs.remaining, gs.ai_quality_tier,
   gs.created_by, gs.api_key_share_id, w.ai_quality_tier AS workshop_tier,
+  w.allowed_tiers AS workshop_allowed_tiers, COALESCE(w.allows_images, true)::bool AS workshop_allows_images,
+  COALESCE(w.allows_audio, true)::bool AS workshop_allows_audio,
   gs.embed, gs.enabled, gs.embed_mode, gs.verified_page_id, vp.page_id AS verified_page_key, vp.callback_url,
   (vp.approved_at IS NOT NULL)::bool AS verified_page_approved,
   (o.id IS NOT NULL AND (o.suspended_at IS NOT NULL

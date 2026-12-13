@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Odaberite razinu kvalitete AI-ja za svoje igre kada koristite vlastiti API ključ. Više razine skuplje su, ali mogu imati bolju kvalitetu. Ostavite prazno za korištenje zadanog poslužitelja."
       },
+      "budget": {
+        "amounts": "Ekonomično od {{economy}}, zaustavi kod {{stop}}",
+        "column": "Budžet",
+        "edit": "Mjesečni budžet",
+        "estimated": "Procjena. Stvarni račun pružatelja AI usluge može se razlikovati.",
+        "modal": {
+          "description": "Dva iznosa po kalendarskom mjesecu, oba neobavezna. Računa se sve što ovaj ključ plaća, gdje god je podijeljen.",
+          "economy": "Ekonomično od",
+          "economyHint": "Od ovog iznosa ključ plaća samo ekonomičnu razinu, samo tekst.",
+          "invalid": "Iznos u cijelim eurima veći od nule, npr. 20",
+          "stop": "Zaustavi kod",
+          "stopBelowEconomy": "Mora biti veći od iznosa za ekonomični način",
+          "stopHint": "Od ovog iznosa ključ ovaj mjesec više ništa ne plaća. Ako postoji drugi platitelj, on preuzima.",
+          "title": "Mjesečni budžet za {{name}}"
+        },
+        "noTurns": "U zadnjih 30 dana ovim ključem nije plaćen nijedan potez.",
+        "none": "Bez budžeta",
+        "renews": "Mjesec počinje iznova {{date}}.",
+        "spentThisMonth": "Ovaj mjesec: {{spent}}",
+        "state": {
+          "economical": "Ekonomično",
+          "open": "U okviru budžeta",
+          "spent": "Potrošen"
+        },
+        "turnCost": "Jedan potez u prosjeku stoji oko {{cost}} (zadnjih 30 dana)."
+      },
       "check": "Provjeri ključ",
       "createModal": {
         "keyDescription": "Vaš ključ bit će šifriran i sigurno pohranjen.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Pauziraj radionicu",
         "isPausedHint": "Kad je pauzirano, sudionici vide zaključani sloj i ne mogu komunicirati s igrama",
         "joined": "Pridruženi",
+        "limits": {
+          "audio": "Zvuk",
+          "hint": "Bez obzira na to koji ključ plaća, igre u ovoj radionici koriste samo ove razine i funkcije.",
+          "images": "Slike",
+          "title": "Ograničenja"
+        },
         "linkCopied": "Poveznica kopirana",
         "linkCopiedMessage": "Poveznica s pozivnicom kopirana je u međuspremnik.",
         "loadError": "Učitavanje radionica nije uspjelo.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Prihvati",
       "acknowledgeAll": "Označi sve kao pročitano",
+      "budget": {
+        "estimated": "Procjena.",
+        "keyEconomical": "Ovaj je mjesec dosegnuo {{economy}} (dosad {{spent}}) i do {{renews}} plaća samo ekonomičnu razinu, samo tekst.",
+        "keySpent": "Ovaj je mjesec dosegnuo {{stop}} (dosad {{spent}}) i do {{renews}} više ništa ne plaća."
+      },
       "decline": "Odbij",
       "declineConfirm": "Jeste li sigurni da želite odbiti ovu pozivnicu?",
       "declineTitle": "Odbij pozivnicu",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Obavijesti: {{count}} nova",
       "titleWithCount_other": "Obavijesti: {{count}} novih",
       "types": {
+        "keyEconomical": "Vaš ključ „{{key}}” sada igra ekonomično",
+        "keySpent": "Vaš ključ „{{key}}” potrošio je svoj budžet",
         "newOrganisations_one": "Registrirana je nova organizacija",
         "newOrganisations_other": "Registrirano je {{count}} novih organizacija",
         "pageApproved": "Verificirana stranica vaše organizacije je odobrena",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Ova radionica je deaktivirana. Obratite se svom učitelju ili organizatoru radionice."
   },
   "mail": {
+    "budget": {
+      "economical": "vaš API ključ „{{key}}” ovaj je mjesec dosegnuo svoj prvi iznos od {{economy}}. Dok mjesec ne počne iznova, plaća samo ekonomičnu razinu, samo tekst, bez slika i zvuka.",
+      "economicalSubject": "{{siteName}}: vaš ključ „{{key}}” sada igra ekonomično (budžet)",
+      "estimated": "Procjena prema cijenama pružatelja AI usluga; njihov stvarni račun može se razlikovati.",
+      "greeting": "Pozdrav {{name}},",
+      "renews": "Mjesec počinje iznova {{renews}}.",
+      "signature": "Vaš tim {{siteName}}\n{{operatorName}}",
+      "spent": "vaš API ključ „{{key}}” ovaj je mjesec dosegnuo svoj iznos zaustavljanja od {{stop}}. Dok mjesec ne počne iznova, više ništa ne plaća; ako je postavljen drugi platitelj, on preuzima.",
+      "spentSoFar": "Potrošeno ovaj mjesec: {{spent}}",
+      "spentSubject": "{{siteName}}: vaš ključ „{{key}}” potrošio je svoj budžet",
+      "where": "Koliko je ključ stajao vidite pod API ključevi na usluzi {{siteName}}; ondje mijenjate i njegov budžet."
+    },
     "consent": {
       "address": "Adresa",
       "agreed": "U ime svoje organizacije prihvatili ste sljedeću izjavu o suglasnosti.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: izjava o suglasnosti za organizaciju „{{organisation}}” potvrđena (verzija {{version}})",
       "version": "Verzija",
       "versionValue": "{{version}} (od {{date}})"
+    },
+    "format": {
+      "date": "{{day}}. {{month}}. {{year}}.",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Veza s igrom je prekinuta. Ponovno učitaj stranicu i pokušaj opet.",
+      "featuresReduced": "Od sada slike i zvuk nisu dostupni; priča se nastavlja kao tekst.",
+      "featuresReducedImages": "Od sada slike nisu dostupne; priča se nastavlja.",
+      "featuresReducedSound": "Od sada zvuk nije dostupan; priča se nastavlja kao tekst.",
       "imageFailed": "Slika za ovu scenu nije se mogla izraditi. Priča se nastavlja.",
       "noMicrophone": "Nema mikrofona. Provjerite dopuštenje preglednika za ovu stranicu.",
       "notHeard": "Vaše riječi nisu se čule. Govorite ponovno ili upišite tekst.",

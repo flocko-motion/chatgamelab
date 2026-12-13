@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Escolha o nível de qualidade da IA para seus jogos ao usar sua própria chave de API. Níveis mais altos custam mais, mas podem ter qualidade superior. Deixe vazio para usar o padrão do servidor."
       },
+      "budget": {
+        "amounts": "Econômico a partir de {{economy}}, parar em {{stop}}",
+        "column": "Orçamento",
+        "edit": "Orçamento mensal",
+        "estimated": "Uma estimativa. A fatura real do provedor de IA pode ser diferente.",
+        "modal": {
+          "description": "Dois valores por mês do calendário, ambos opcionais. Conta tudo o que esta chave paga, onde quer que esteja compartilhada.",
+          "economy": "Econômico a partir de",
+          "economyHint": "A partir deste valor, a chave paga apenas o nível econômico, só texto.",
+          "invalid": "Um valor em euros inteiros acima de zero, por exemplo 20",
+          "stop": "Parar em",
+          "stopBelowEconomy": "Deve ser maior que o valor do modo econômico",
+          "stopHint": "A partir deste valor, a chave não paga mais nada neste mês. Onde houver outro pagador, ele assume.",
+          "title": "Orçamento mensal para {{name}}"
+        },
+        "noTurns": "Nenhuma jogada foi paga com esta chave nos últimos 30 dias.",
+        "none": "Sem orçamento",
+        "renews": "O mês recomeça em {{date}}.",
+        "spentThisMonth": "Este mês: {{spent}}",
+        "state": {
+          "economical": "Econômico",
+          "open": "Dentro do orçamento",
+          "spent": "Esgotado"
+        },
+        "turnCost": "Uma jogada custa em média cerca de {{cost}} (últimos 30 dias)."
+      },
       "check": "Verificar chave",
       "createModal": {
         "keyDescription": "Sua chave será criptografada e armazenada com segurança.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Pausar workshop",
         "isPausedHint": "Quando pausado, os participantes veem uma sobreposição bloqueada e não podem interagir com os jogos",
         "joined": "Ingressou",
+        "limits": {
+          "audio": "Áudio",
+          "hint": "Qualquer que seja a chave que paga, os jogos deste workshop usam apenas estes níveis e funções.",
+          "images": "Imagens",
+          "title": "Limites"
+        },
         "linkCopied": "Link copiado",
         "linkCopiedMessage": "O link de convite foi copiado para sua área de transferência.",
         "loadError": "Falha ao carregar workshops.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Aceitar",
       "acknowledgeAll": "Marcar todas como lidas",
+      "budget": {
+        "estimated": "Uma estimativa.",
+        "keyEconomical": "Ela atingiu {{economy}} este mês ({{spent}} até agora) e paga apenas o nível econômico, só texto, até {{renews}}.",
+        "keySpent": "Ela atingiu {{stop}} este mês ({{spent}} até agora) e não paga mais nada até {{renews}}."
+      },
       "decline": "Recusar",
       "declineConfirm": "Tem certeza de que deseja recusar este convite?",
       "declineTitle": "Recusar Convite",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Notificações: {{count}} nova",
       "titleWithCount_other": "Notificações: {{count}} novas",
       "types": {
+        "keyEconomical": "Sua chave “{{key}}” agora joga de forma econômica",
+        "keySpent": "Sua chave “{{key}}” esgotou o orçamento",
         "newOrganisations_one": "Uma nova organização foi registrada",
         "newOrganisations_other": "{{count}} novas organizações foram registradas",
         "pageApproved": "A página verificada da sua organização foi aprovada",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Este workshop foi desativado. Contate seu professor ou organizador do workshop."
   },
   "mail": {
+    "budget": {
+      "economical": "sua chave de API “{{key}}” atingiu este mês o primeiro valor, de {{economy}}. Até o mês recomeçar, ela paga apenas o nível econômico, só texto, sem imagens nem som.",
+      "economicalSubject": "{{siteName}}: sua chave “{{key}}” agora joga de forma econômica (orçamento)",
+      "estimated": "Uma estimativa com base nos preços dos provedores de IA; a fatura real deles pode ser diferente.",
+      "greeting": "Olá, {{name}},",
+      "renews": "O mês recomeça em {{renews}}.",
+      "signature": "Sua equipe de {{siteName}}\n{{operatorName}}",
+      "spent": "sua chave de API “{{key}}” atingiu este mês o valor de parada, de {{stop}}. Até o mês recomeçar, ela não paga mais nada; onde outro pagador estiver definido, ele assume.",
+      "spentSoFar": "Gasto este mês: {{spent}}",
+      "spentSubject": "{{siteName}}: sua chave “{{key}}” esgotou o orçamento",
+      "where": "Em Chaves de API, em {{siteName}}, você vê quanto a chave custou e também pode alterar o orçamento dela."
+    },
     "consent": {
       "address": "Endereço",
       "agreed": "Em nome da sua organização, você concordou com a seguinte declaração de consentimento.",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}: declaração de consentimento para “{{organisation}}” confirmada (versão {{version}})",
       "version": "Versão",
       "versionValue": "{{version}} (em {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "A conexão com o jogo foi perdida. Recarregue a página para tentar novamente.",
+      "featuresReduced": "A partir de agora, imagens e som não estão disponíveis; a história continua em texto.",
+      "featuresReducedImages": "A partir de agora, as imagens não estão disponíveis; a história continua.",
+      "featuresReducedSound": "A partir de agora, o som não está disponível; a história continua em texto.",
       "imageFailed": "Não foi possível criar a imagem desta cena. A história continua.",
       "noMicrophone": "Nenhum microfone encontrado. Verifique a permissão do navegador para esta página.",
       "notHeard": "Não foi possível ouvir suas palavras. Fale novamente ou digite.",

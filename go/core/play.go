@@ -56,7 +56,7 @@ type LinkPlay struct {
 	OrganisationID *uuid.UUID
 	AuthorID       *uuid.UUID
 	Remaining      *int32 // plays left; nil: unlimited
-	Payer          Payer  // its share's key, at the link's tier
+	Payer          Payer  // its share's key, under the link's and its workshop's limits
 	// OutsideID is the guest a verified page's visitor is, the host's player
 	// ID hashed with the link (EmbedPlay); empty otherwise.
 	OutsideID string
@@ -120,18 +120,22 @@ func linkPlay(ctx context.Context, token sql.NullString, id uuid.NullUUID) (*lin
 	if !acceptsKeys(k.Platform) {
 		return nil, refuse("the share link's key is for a platform not supported yet")
 	}
-	// the tier: the workshop's for a workshop's link, else the link's own,
-	// else the site's default
-	tier := r.AiQualityTier
-	if r.WorkshopID.Valid {
-		tier = r.WorkshopTier
+	// The link's tier caps it, its workshop narrows it; the tier preferred is
+	// the player's own, else the workshop's, else the site's default.
+	settings, err := store.Queries().V2GetSystemSettings(ctx)
+	if err != nil {
+		return nil, err
 	}
-	if !tier.Valid || tier.String == "" {
-		settings, err := store.Queries().V2GetSystemSettings(ctx)
-		tier = sql.NullString{String: string(engine.TierMedium), Valid: true}
-		if err == nil && settings.DefaultAiQualityTier != "" {
-			tier.String = settings.DefaultAiQualityTier
+	var ownTier sql.NullString
+	if me := from(ctx).Account(); me != nil {
+		if user, err := store.Queries().V2GetUserByID(ctx, *me); err == nil {
+			ownTier = user.AiQualityTier
 		}
+	}
+	prefer := preferredTier(settings.DefaultAiQualityTier, r.WorkshopTier, ownTier)
+	limits := shareLimits(r.AiQualityTier)
+	if r.WorkshopID.Valid {
+		limits = append(limits, workshopLimits(r.WorkshopAllowedTiers, r.WorkshopAllowsImages, r.WorkshopAllowsAudio)...)
 	}
 	play := &linkPlayRow{
 		LinkPlay: LinkPlay{
@@ -139,7 +143,9 @@ func linkPlay(ctx context.Context, token sql.NullString, id uuid.NullUUID) (*lin
 			AuthorID: ptrUUID(r.CreatedBy),
 			Payer: Payer{
 				ShareID: k.ID, KeyID: k.KeyID, KeyName: k.Name, Platform: k.Platform,
-				Tier: tier.String, Source: obj.ApiKeyTypeSponsor, chosen: true,
+				Tier: prefer, Source: obj.ApiKeyTypeSponsor, chosen: true,
+				Budget: budgetStateOf(ctx, k.KeyID, budgetOf(k.BudgetEconomyEur, k.BudgetStopEur)),
+				limits: limits,
 			}.lastChecked(k.LastUsageSuccess, k.LastErrorCode),
 		},
 		gameID: r.GameID, enabled: r.Enabled, mode: EmbedMode(r.EmbedMode.String),
@@ -300,6 +306,7 @@ var ErrNoPlaysLeft = sessionstore.ErrNoPlaysLeft
 // Resuming is a stored session as its resume needs it.
 type Resuming struct {
 	id       uuid.UUID
+	share    uuid.NullUUID // the share it pays by now
 	GameID   uuid.UUID
 	Platform string
 	LinkPays *Payer // the link's key, while the link exists and its key is on the session's platform
@@ -312,6 +319,21 @@ type Resuming struct {
 // ResumeSession opens a stored session to resume it, for a caller the
 // session guard lets play it (OpenSession).
 func ResumeSession(ctx context.Context, id uuid.UUID) (*Resuming, error) {
+	return resuming(ctx, id, true)
+}
+
+// NextTurn opens a running session to settle who pays for its next turn,
+// as a resume does, for a caller the session guard lets play it: what pays
+// may have changed since (a share revoked, a budget reached, a workshop's
+// limits). It reads no cover.
+func NextTurn(ctx context.Context, id uuid.UUID) (*Resuming, error) {
+	return resuming(ctx, id, false)
+}
+
+// Paying is whether p is the payer the session pays by now.
+func (r *Resuming) Paying(p Payer) bool { return r.share.Valid && r.share.UUID == p.ShareID }
+
+func resuming(ctx context.Context, id uuid.UUID, withCover bool) (*Resuming, error) {
 	if err := OpenSession(ctx, id, PlaySession); err != nil {
 		return nil, err
 	}
@@ -319,11 +341,13 @@ func ResumeSession(ctx context.Context, id uuid.UUID) (*Resuming, error) {
 	if err != nil {
 		return nil, engine.Refuse(engine.ProblemUnknown, "there is no session "+id.String())
 	}
-	r := &Resuming{id: id, GameID: row.GameID, Platform: row.Platform, Store: sessionstore.SessionStore{}}
-	if cover, err := store.Queries().V2GameCover(ctx, row.GameID); err == nil {
-		r.Cover = cover.Image
-	} else if !errors.Is(err, sql.ErrNoRows) {
-		return nil, err
+	r := &Resuming{id: id, GameID: row.GameID, Platform: row.Platform, Store: sessionstore.SessionStore{}, share: row.ApiKeyShareID}
+	if withCover {
+		if cover, err := store.Queries().V2GameCover(ctx, row.GameID); err == nil {
+			r.Cover = cover.Image
+		} else if !errors.Is(err, sql.ErrNoRows) {
+			return nil, err
+		}
 	}
 	if row.GameShareID.Valid {
 		// an embed link switched off pays no more, for a session begun before either

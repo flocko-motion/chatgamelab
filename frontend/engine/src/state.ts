@@ -69,6 +69,11 @@ export interface PlaybackEngineState {
   refusal: Refusal | null;
   /** A fault during play that leaves the controls working, such as a rejected key. */
   fault: Notice | null;
+  /**
+   * What changed in how the game is played, told in the story where it
+   * happened and kept there, such as images and sound no longer available.
+   */
+  notices: Notice[];
   /** A line the player sent whose turn the engine dropped, given back to send again. */
   redo: string | null;
   /** Whether a spoken line was sent and what was heard has not come back yet. */
@@ -120,6 +125,7 @@ export function emptyState(): PlaybackEngineState {
     problem: null,
     refusal: null,
     fault: null,
+    notices: [],
     redo: null,
     hearing: false,
     topology: null,

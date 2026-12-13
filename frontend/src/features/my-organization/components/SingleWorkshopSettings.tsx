@@ -1,4 +1,4 @@
-import { Alert, Badge, Card, Center, Group, Loader, Select, Stack, Switch, Textarea, Tooltip } from "@mantine/core";
+import { Alert, Badge, Card, Center, Chip, Group, Loader, Select, Stack, Switch, Textarea, Tooltip } from "@mantine/core";
 import { IconAlertCircle, IconKey, IconLink, IconMail, IconUser } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { GenericIconButton } from "@components/buttons";
@@ -127,6 +127,33 @@ export function SingleWorkshopSettings({
               disabled={state.updating}
             />
             <HelperText>{t("aiQualityTier.newSessionsOnly")}</HelperText>
+            <Stack gap={4}>
+              <Label>{t("myOrganization.workshops.limits.title")}</Label>
+              <HelperText>{t("myOrganization.workshops.limits.hint")}</HelperText>
+              <Chip.Group multiple value={state.limits.tiers} onChange={state.limits.setTiers}>
+                <Group gap="xs">
+                  {state.limits.tierOptions.map((tier) => (
+                    <Chip key={tier.value} value={tier.value} size="sm" disabled={state.updating}>
+                      {tier.label}
+                    </Chip>
+                  ))}
+                </Group>
+              </Chip.Group>
+              <Switch
+                size="sm"
+                label={t("myOrganization.workshops.limits.images")}
+                checked={state.limits.images}
+                disabled={state.updating}
+                onChange={(e) => state.limits.setImages(e.currentTarget.checked)}
+              />
+              <Switch
+                size="sm"
+                label={t("myOrganization.workshops.limits.audio")}
+                checked={state.limits.audio}
+                disabled={state.updating}
+                onChange={(e) => state.limits.setAudio(e.currentTarget.checked)}
+              />
+            </Stack>
             <Textarea
               label={t("myOrganization.workshops.promptConstraintsLabel")}
               placeholder={state.promptPlaceholder}

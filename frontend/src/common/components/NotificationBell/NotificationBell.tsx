@@ -18,6 +18,8 @@ import {
   IconCircleCheck,
   IconCircleX,
   IconHourglass,
+  IconPigMoney,
+  IconWalletOff,
   type Icon,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
@@ -26,7 +28,7 @@ import { BodyText, HelperText } from "@components/typography";
 import type { InviteCardView, NotificationType, NotificationView } from "@/api/types";
 import { useTranslateRole } from "@/common/lib/roles";
 import { formatRelativeTime } from "@/common/lib/formatters";
-import { useNotificationBell, type BellInvite } from "@/common/hooks/useNotificationBell";
+import { useNotificationBell, type BellInvite, type BellNotification } from "@/common/hooks/useNotificationBell";
 import classes from "./NotificationBell.module.css";
 
 const TYPE_ICONS: Record<NotificationType, { icon: Icon; color: string }> = {
@@ -34,6 +36,8 @@ const TYPE_ICONS: Record<NotificationType, { icon: Icon; color: string }> = {
   pagesWaiting: { icon: IconHourglass, color: "var(--mantine-color-accent-7)" },
   pageApproved: { icon: IconCircleCheck, color: "var(--mantine-color-green-7)" },
   pageTurnedDown: { icon: IconCircleX, color: "var(--mantine-color-red-7)" },
+  keyEconomical: { icon: IconPigMoney, color: "var(--mantine-color-yellow-7)" },
+  keySpent: { icon: IconWalletOff, color: "var(--mantine-color-red-7)" },
 };
 
 /**
@@ -90,8 +94,12 @@ export function NotificationBell() {
           ) : (
             <ScrollArea.Autosize mah="70vh" type="auto">
               <Stack gap="xs">
-                {bell.notifications.map((n) => (
-                  <NotificationEntry key={`${n.type}:${n.subject ?? ""}`} notification={n} onOpen={bell.openNotification} />
+                {bell.notifications.map((entry) => (
+                  <NotificationEntry
+                    key={`${entry.notification.type}:${entry.notification.subject ?? ""}`}
+                    entry={entry}
+                    onOpen={bell.openNotification}
+                  />
                 ))}
                 {bell.invites.map((entry) => (
                   <InviteEntry
@@ -135,10 +143,10 @@ export function NotificationBell() {
 
 /** One notification: its text, how many it folds and when; clicking leads to its target. */
 function NotificationEntry({
-  notification: n,
+  entry: { notification: n, budget },
   onOpen,
 }: {
-  notification: NotificationView;
+  entry: BellNotification;
   onOpen: (n: NotificationView) => void;
 }) {
   const { t, i18n } = useTranslation("common");
@@ -147,7 +155,13 @@ function NotificationEntry({
     <UnstyledButton className={classes.entry} onClick={() => onOpen(n)}>
       <TypeIcon size={20} color={color} style={{ flexShrink: 0, marginTop: 2 }} />
       <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
-        <BodyText size="sm">{t(`notifications.types.${n.type}`, { count: n.count })}</BodyText>
+        <BodyText size="sm">{t(`notifications.types.${n.type}`, { count: n.count, ...budget })}</BodyText>
+        {budget && (
+          <>
+            <HelperText size="xs">{t(`notifications.budget.${n.type}`, budget)}</HelperText>
+            <HelperText size="xs">{t("notifications.budget.estimated")}</HelperText>
+          </>
+        )}
         <HelperText size="xs">{formatRelativeTime(n.at, i18n.language)}</HelperText>
       </Stack>
     </UnstyledButton>

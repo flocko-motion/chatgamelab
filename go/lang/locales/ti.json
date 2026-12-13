@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "ሓደ ውድብ AI ጥራይ ምርጫ ጨዋታትካ ስትጥቀም ዝምክንያት ቁልፊኻ ተመርጽ። ዝልዕሉ ደረጃ ዋጋ ይንፍስ እዩ ግን ጥራይ ይሕብ። ባዶ ንናይ ሰርቨር ነባሪ ተወዲእ።"
       },
+      "budget": {
+        "amounts": "ቁጠባዊ ካብ {{economy}}፣ ደው ኣብ {{stop}}",
+        "column": "በጀት",
+        "edit": "ወርሓዊ በጀት",
+        "estimated": "ግምት እዩ። ናይ ኣቕራቢ AI ናይ ብሓቂ ሕሳብ ክፈላለ ይኽእል እዩ።",
+        "modal": {
+          "description": "ኣብ ሓደ ወርሒ ካሌንደር ክልተ መጠናት፣ ክልቲኦም ኣማራጺ እዮም። እዚ ቁልፊ ዝኸፍሎ ኩሉ ይቑጸር፣ ኣበይ ይካፈል ብዘየገድስ።",
+          "economy": "ቁጠባዊ ካብ",
+          "economyHint": "ካብዚ መጠን ጀሚሩ እቲ ቁልፊ ንቁጠባዊ ደረጃ ጥራይ ይኸፍል፣ ጽሑፍ ጥራይ።",
+          "invalid": "ብሙሉእ ዩሮ ካብ ዜሮ ዝበዝሕ መጠን፡ ንኣብነት 20",
+          "stop": "ደው ኣብ",
+          "stopBelowEconomy": "ካብ መጠን ቁጠባዊ ኣገባብ ክበዝሕ ኣለዎ",
+          "stopHint": "ካብዚ መጠን ጀሚሩ እቲ ቁልፊ ኣብዚ ወርሒ ካልእ ኣይከፍልን። ካልእ ከፋሊ ኣብ ዘለዎ፣ ንሱ ይትክእ።",
+          "title": "ወርሓዊ በጀት፦ {{name}}"
+        },
+        "noTurns": "ኣብ ዝሓለፉ 30 መዓልቲ ብዚ ቁልፊ ዝተኸፍለ ተራ የለን።",
+        "none": "በጀት የለን",
+        "renews": "ወርሒ ኣብ {{date}} ብሓድሽ ይጅምር።",
+        "spentThisMonth": "ኣብዚ ወርሒ፦ {{spent}}",
+        "state": {
+          "economical": "ቁጠባዊ",
+          "open": "ኣብ ውሽጢ በጀት",
+          "spent": "ተወዲኡ"
+        },
+        "turnCost": "ሓደ ተራ ብማእከላይ ኣስታት {{cost}} የኽፍል (ዝሓለፉ 30 መዓልቲ)።"
+      },
       "check": "መፍትሕ መርምር",
       "createModal": {
         "keyDescription": "ቁልፊኹም ይተርክብ እና ብዕላማዊ ይተኣበራ።",
@@ -1464,6 +1490,12 @@
         "isPaused": "ወርክሾፕ ምሕላው",
         "isPausedHint": "እቲ ወርክሾፕ ምሕላው እንተኮይኑ ተሳታፊታት ኣብ ላሕሊ ተዓባብሉ ጨዋታታት ኣይንበሩን።",
         "joined": "ተቐማጢ",
+        "limits": {
+          "audio": "ድምጺ",
+          "hint": "ዝኸፍል ቁልፊ ዝኾነ ይኹን፣ ጸወታታት ኣብዚ ወርክሾፕ እዞም ደረጃታትን ባህርያትን ጥራይ ይጥቀሙ።",
+          "images": "ስእልታት",
+          "title": "ገደባት"
+        },
         "linkCopied": "ሊንክ ተኮፊዩ",
         "linkCopiedMessage": "ሊንክ እቶት ናብ ቅርጻ-ቆፅሪ ተኮፊዩ።",
         "loadError": "ወርክሾፕታት ምምጻት ኣይተኻኣለን።",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "ተቐበል",
       "acknowledgeAll": "ኩሎም ከም ዝተነበቡ ምልክት ግበር",
+      "budget": {
+        "estimated": "ግምት እዩ።",
+        "keyEconomical": "እቲ ቁልፊ ኣብዚ ወርሒ {{economy}} በጺሑ (ክሳብ ሕጂ {{spent}})፣ ክሳብ {{renews}} ድማ ንቁጠባዊ ደረጃ ጥራይ ይኸፍል፣ ጽሑፍ ጥራይ።",
+        "keySpent": "እቲ ቁልፊ ኣብዚ ወርሒ {{stop}} በጺሑ (ክሳብ ሕጂ {{spent}})፣ ክሳብ {{renews}} ድማ ካልእ ኣይከፍልን።"
+      },
       "decline": "ኣትቕበል",
       "declineConfirm": "እዚ እቶት ክትነእት ትደሊ ዶ?",
       "declineTitle": "እቶት ኣትቕበል",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "መልእኽቲታት፦ {{count}} ሓድሽ",
       "titleWithCount_other": "መልእኽቲታት፦ {{count}} ሓደሽቲ",
       "types": {
+        "keyEconomical": "ቁልፍኻ “{{key}}” ሕጂ ብቑጠባ ይጻወት ኣሎ",
+        "keySpent": "ቁልፍኻ “{{key}}” በጀቱ ወዲኡ",
         "newOrganisations_one": "ሓዳስ ማሕበር ተመዝጊባ",
         "newOrganisations_other": "{{count}} ሓደሽቲ ማሕበራት ተመዝጊበን",
         "pageApproved": "ዝተረጋገጸ ገጽ ትካልኩም ጸዲቑ",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "ይእቲ ወርክሾፕ ተቆርጸ። መምህርካ ወይ ኣስተዳዳሪ ወርክሾፕ መርዳእ።"
   },
   "mail": {
+    "budget": {
+      "economical": "API ቁልፍኻ “{{key}}” ኣብዚ ወርሒ ቀዳማይ መጠኑ {{economy}} በጺሑ። ወርሒ ብሓድሽ ክሳብ ዝጅምር፣ ንቁጠባዊ ደረጃ ጥራይ ይኸፍል፣ ጽሑፍ ጥራይ፣ ብዘይ ስእልታትን ድምጽን።",
+      "economicalSubject": "{{siteName}}: ቁልፍኻ “{{key}}” ሕጂ ብቑጠባ ይጻወት ኣሎ (በጀት)",
+      "estimated": "ብመሰረት ዋጋታት ኣቕረብቲ AI ዝተገመተ፤ ናይ ብሓቂ ሕሳቦም ክፈላለ ይኽእል እዩ።",
+      "greeting": "ሰላም {{name}},",
+      "renews": "ወርሒ ኣብ {{renews}} ብሓድሽ ይጅምር።",
+      "signature": "ጉጅለኹም ናይ {{siteName}}\n{{operatorName}}",
+      "spent": "API ቁልፍኻ “{{key}}” ኣብዚ ወርሒ መጠን ደው ምባሉ {{stop}} በጺሑ። ወርሒ ብሓድሽ ክሳብ ዝጅምር፣ ካልእ ኣይከፍልን፤ ካልእ ከፋሊ ዝተወሰነሉ ቦታ፣ ንሱ ይትክእ።",
+      "spentSoFar": "ኣብዚ ወርሒ ዝወጸ፦ {{spent}}",
+      "spentSubject": "{{siteName}}: ቁልፍኻ “{{key}}” በጀቱ ወዲኡ",
+      "where": "እቲ ቁልፊ ክንደይ ከም ዘኽፈለ፣ ኣብ {{siteName}} ኣብ ትሕቲ API ቁልፊታት ክትርእዮ ትኽእል፤ ኣብኡ በጀቱ እውን ክትቕይሮ ትኽእል።"
+    },
     "consent": {
       "address": "ኣድራሻ",
       "agreed": "ብስም ትካልኩም ነዚ ዝስዕብ መግለጺ ስምምዕ ተቐቢልካዮ።",
@@ -2076,6 +2127,10 @@
       "subjectRenewed": "{{siteName}}፦ መግለጺ ስምምዕ ን“{{organisation}}” ተረጋጊጹ (ስሪት {{version}})",
       "version": "ስሪት",
       "versionValue": "{{version}} (ካብ {{date}})"
+    },
+    "format": {
+      "date": "{{day}}/{{month}}/{{year}}",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "ርክብ ናብ ጸወታ ተቋሪጹ። እንደገና ንምፍታን ነዛ ገጽ እንደገና ጽዓና።",
+      "featuresReduced": "ካብ ሕጂ ንደሓር ስእልታትን ድምጽን ኣይርከቡን፤ ዛንታ ብጽሑፍ ይቕጽል።",
+      "featuresReducedImages": "ካብ ሕጂ ንደሓር ስእልታት ኣይርከቡን፤ ዛንታ ይቕጽል።",
+      "featuresReducedSound": "ካብ ሕጂ ንደሓር ድምጺ ኣይርከብን፤ ዛንታ ብጽሑፍ ይቕጽል።",
       "imageFailed": "ናይዚ ትዕይንቲ ስእሊ ክፍጠር ኣይከኣለን። ዛንታ ግን ይቕጽል።",
       "noMicrophone": "ማይክሮፎን የለን። ፍቓድ ናይ መርበብ ሓበሬታ ነዛ ገጽ መርምር።",
       "notHeard": "ቃላትካ ኣይተሰምዑን። እንደገና ተዛረብ፣ ወይ ጽሓፍ።",

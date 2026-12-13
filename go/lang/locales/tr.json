@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Kendi API anahtarınızı kullanırken oyunlarınız için yapay zekâ kalite seviyesini seçin. Daha yüksek seviyeler daha pahalıdır ancak kaliteyi artırabilir. Sunucu varsayılanını kullanmak için boş bırakın."
       },
+      "budget": {
+        "amounts": "Ekonomik moda geçiş: {{economy}}, durdurma eşiği: {{stop}}",
+        "column": "Bütçe",
+        "edit": "Aylık bütçe",
+        "estimated": "Bir tahmindir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
+        "modal": {
+          "description": "Takvim ayı başına iki tutar, ikisi de isteğe bağlı. Bu anahtarın ödediği her şey sayılır, nerede paylaşılmış olursa olsun.",
+          "economy": "Ekonomik moda geçiş",
+          "economyHint": "Bu tutardan itibaren anahtar yalnızca ekonomik seviyeyi öder, yalnızca metin.",
+          "invalid": "Sıfırdan büyük, tam euro cinsinden bir tutar, örneğin 20",
+          "stop": "Durdurma eşiği",
+          "stopBelowEconomy": "Ekonomik moda geçiş tutarından yüksek olmalı",
+          "stopHint": "Bu tutardan itibaren anahtar bu ay başka bir şey ödemez. Başka bir ödeyen varsa o devralır.",
+          "title": "Aylık bütçe: {{name}}"
+        },
+        "noTurns": "Son 30 günde bu anahtarla hiç tur ödenmedi.",
+        "none": "Bütçe yok",
+        "renews": "Yeni ay {{date}} tarihinde başlıyor.",
+        "spentThisMonth": "Bu ay: {{spent}}",
+        "state": {
+          "economical": "Ekonomik",
+          "open": "Bütçe dahilinde",
+          "spent": "Tükendi"
+        },
+        "turnCost": "Bir tur ortalama yaklaşık {{cost}} tutuyor (son 30 gün)."
+      },
       "check": "Anahtarı kontrol et",
       "createModal": {
         "keyDescription": "Anahtarınız şifrelenip güvenle saklanacaktır.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Atölyeyi duraklat",
         "isPausedHint": "Duraklatıldığında katılımcılar kilitli bir ekran görür ve oyunlarla etkileşime giremez",
         "joined": "Katıldı",
+        "limits": {
+          "audio": "Ses",
+          "hint": "Hangi anahtar öderse ödesin, bu atölyedeki oyunlar yalnızca bu seviyeleri ve özellikleri kullanır.",
+          "images": "Görseller",
+          "title": "Sınırlar"
+        },
         "linkCopied": "Bağlantı kopyalandı",
         "linkCopiedMessage": "Davet bağlantısı panoya kopyalandı.",
         "loadError": "Atölyeler yüklenemedi.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Kabul Et",
       "acknowledgeAll": "Tümünü okundu olarak işaretle",
+      "budget": {
+        "estimated": "Bir tahmindir.",
+        "keyEconomical": "Anahtar bu ay {{economy}} tutarına ulaştı (şimdiye kadar {{spent}}) ve {{renews}} tarihine kadar yalnızca ekonomik seviyeyi öder, yalnızca metin.",
+        "keySpent": "Anahtar bu ay {{stop}} tutarına ulaştı (şimdiye kadar {{spent}}) ve {{renews}} tarihine kadar başka bir şey ödemez."
+      },
       "decline": "Reddet",
       "declineConfirm": "Bu daveti reddetmek istediğinizden emin misiniz?",
       "declineTitle": "Daveti Reddet",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Bildirimler: {{count}} yeni",
       "titleWithCount_other": "Bildirimler: {{count}} yeni",
       "types": {
+        "keyEconomical": "“{{key}}” anahtarınız artık ekonomik oynuyor",
+        "keySpent": "“{{key}}” anahtarınız bütçesini tüketti",
         "newOrganisations_one": "Yeni bir kuruluş kaydoldu",
         "newOrganisations_other": "{{count}} yeni kuruluş kaydoldu",
         "pageApproved": "Kuruluşunuzun doğrulanmış sayfası onaylandı",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Bu atölye devre dışı bırakıldı. Lütfen öğretmeniniz veya atölye organizatörünüzle iletişime geçin."
   },
   "mail": {
+    "budget": {
+      "economical": "“{{key}}” API anahtarın bu ay {{economy}} tutarındaki ilk eşiğine ulaştı. Yeni ay başlayana kadar yalnızca ekonomik seviyeyi öder: yalnızca metin, görsel ve ses olmadan.",
+      "economicalSubject": "{{siteName}}: “{{key}}” anahtarın artık ekonomik oynuyor (bütçe)",
+      "estimated": "Yapay zekâ sağlayıcılarının fiyatlarına göre bir tahmindir; gerçek faturaları farklı olabilir.",
+      "greeting": "Merhaba {{name}},",
+      "renews": "Yeni ay {{renews}} tarihinde başlıyor.",
+      "signature": "{{siteName}} ekibin\n{{operatorName}}",
+      "spent": "“{{key}}” API anahtarın bu ay {{stop}} tutarındaki durdurma eşiğine ulaştı. Yeni ay başlayana kadar başka bir şey ödemez; başka bir ödeyen ayarlanmışsa o devralır.",
+      "spentSoFar": "Bu ay harcanan: {{spent}}",
+      "spentSubject": "{{siteName}}: “{{key}}” anahtarın bütçesini tüketti",
+      "where": "Anahtarın ne kadar tuttuğunu {{siteName}} üzerinde API anahtarları bölümünde görebilir, bütçesini de orada değiştirebilirsin."
+    },
     "consent": {
       "address": "Adres",
       "agreed": "Kuruluşunuz adına aşağıdaki onay beyanını onayladınız.",
@@ -2070,12 +2121,16 @@
       "operator": "İşleten kuruluş",
       "organisation": "Kuruluş",
       "registered": "“{{organisation}}” kuruluşu artık {{siteName}} üzerinde etkin. Kuruluşun yöneticisisin ve artık atölyeler oluşturabilirsin.",
-      "renewed": "teşekkürler! {{siteName}} artık “{{organisation}}” kuruluşunun güncel onay beyanına verdiği onaya sahip.",
+      "renewed": "Teşekkürler! {{siteName}} artık “{{organisation}}” kuruluşunun güncel onay beyanına verdiği onaya sahip.",
       "signature": "{{siteName}} ekibin\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: “{{organisation}}” kuruluşu etkinleştirildi – onay beyanı",
       "subjectRenewed": "{{siteName}}: “{{organisation}}” için onay beyanı doğrulandı (sürüm {{version}})",
       "version": "Sürüm",
       "versionValue": "{{version}} ({{date}} itibarıyla)"
+    },
+    "format": {
+      "date": "{{day}}.{{month}}.{{year}}",
+      "euros": "€{{amount}}"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Oyunla bağlantı kesildi. Tekrar denemek için sayfayı yeniden yükle.",
+      "featuresReduced": "Bundan sonra görseller ve ses kullanılamıyor; hikâye metin olarak devam ediyor.",
+      "featuresReducedImages": "Bundan sonra görseller kullanılamıyor; hikâye devam ediyor.",
+      "featuresReducedSound": "Bundan sonra ses kullanılamıyor; hikâye metin olarak devam ediyor.",
       "imageFailed": "Bu sahne için görsel oluşturulamadı. Hikâye devam ediyor.",
       "noMicrophone": "Mikrofon yok. Tarayıcının bu sayfa için izinlerini kontrol et.",
       "notHeard": "Söylediklerin duyulmadı. Tekrar konuş veya yaz.",

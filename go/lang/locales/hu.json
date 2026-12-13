@@ -447,6 +447,32 @@
       "aiQualityTier": {
         "description": "Válaszd ki az MI minőségi szintjét, amikor a saját API-kulcsod használod. A magasabb szintek többe kerülnek, de jobb minőséget adhatnak. Hagyd üresen a szerver alapértelmezett használatához."
       },
+      "budget": {
+        "amounts": "Takarékos ettől: {{economy}}, leállás ennél: {{stop}}",
+        "column": "Keret",
+        "edit": "Havi keret",
+        "estimated": "Becslés. Az MI-szolgáltató tényleges számlája eltérhet.",
+        "modal": {
+          "description": "Két összeg naptári hónaponként, mindkettő elhagyható. Minden számít, amit ez a kulcs fizet, bárhol is van megosztva.",
+          "economy": "Takarékos ettől",
+          "economyHint": "Ettől az összegtől a kulcs már csak a takarékos szintet fizeti, csak szöveget.",
+          "invalid": "Egész euróban megadott, nullánál nagyobb összeg, pl. 20",
+          "stop": "Leállás ennél",
+          "stopBelowEconomy": "Nagyobbnak kell lennie a takarékos összegnél",
+          "stopHint": "Ettől az összegtől a kulcs ebben a hónapban már semmit sem fizet. Ha van másik fizető, az veszi át.",
+          "title": "Havi keret: {{name}}"
+        },
+        "noTurns": "Az elmúlt 30 napban ezzel a kulccsal egyetlen kört sem fizettek.",
+        "none": "Nincs keret",
+        "renews": "Az új hónap kezdete: {{date}}.",
+        "spentThisMonth": "Ebben a hónapban: {{spent}}",
+        "state": {
+          "economical": "Takarékos",
+          "open": "Kereten belül",
+          "spent": "Elfogyott"
+        },
+        "turnCost": "Egy kör átlagosan kb. {{cost}} (az elmúlt 30 nap alapján)."
+      },
       "check": "Kulcs ellenőrzése",
       "createModal": {
         "keyDescription": "A kulcsod titkosítva, biztonságosan kerül tárolásra.",
@@ -1464,6 +1490,12 @@
         "isPaused": "Műhely szüneteltetése",
         "isPausedHint": "Szüneteltetéskor a résztvevők zárolt felületet látnak, és nem léphetnek interakcióba a játékokkal",
         "joined": "Csatlakozott",
+        "limits": {
+          "audio": "Hang",
+          "hint": "Bármelyik kulcs fizet is, a műhely játékai csak ezeket a szinteket és funkciókat használják.",
+          "images": "Képek",
+          "title": "Korlátok"
+        },
         "linkCopied": "Link másolva",
         "linkCopiedMessage": "A meghívó link a vágólapra került.",
         "loadError": "Nem sikerült betölteni a műhelyeket.",
@@ -1532,6 +1564,11 @@
     "notifications": {
       "accept": "Elfogadás",
       "acknowledgeAll": "Összes megjelölése olvasottként",
+      "budget": {
+        "estimated": "Becslés.",
+        "keyEconomical": "Ebben a hónapban elérte ezt az összeget: {{economy}} (eddig {{spent}}). Mostantól csak a takarékos szintet fizeti, csak szöveget, eddig: {{renews}}.",
+        "keySpent": "Ebben a hónapban elérte ezt az összeget: {{stop}} (eddig {{spent}}). Mostantól semmit sem fizet, eddig: {{renews}}."
+      },
       "decline": "Elutasítás",
       "declineConfirm": "Biztosan elutasítod ezt a meghívót?",
       "declineTitle": "Meghívó elutasítása",
@@ -1542,6 +1579,8 @@
       "titleWithCount_one": "Értesítések: {{count}} új",
       "titleWithCount_other": "Értesítések: {{count}} új",
       "types": {
+        "keyEconomical": "A kulcsod, „{{key}}”, mostantól takarékosan játszik",
+        "keySpent": "A kulcsod, „{{key}}”, elhasználta a keretét",
         "newOrganisations_one": "Új szervezet regisztrált",
         "newOrganisations_other": "{{count}} új szervezet regisztrált",
         "pageApproved": "Szervezetének hitelesített oldalát jóváhagyták",
@@ -2057,6 +2096,18 @@
     "workshopInactive": "Ez a műhely deaktiválva lett. Vedd fel a kapcsolatot a tanároddal vagy szerveződdel."
   },
   "mail": {
+    "budget": {
+      "economical": "az API-kulcsod, „{{key}}”, ebben a hónapban elérte az első összegét ({{economy}}). Amíg új hónap nem kezdődik, már csak a takarékos szintet fizeti: csak szöveget, kép és hang nélkül.",
+      "economicalSubject": "{{siteName}}: a kulcsod, „{{key}}”, mostantól takarékosan játszik (keret)",
+      "estimated": "Becslés az MI-szolgáltatók árai alapján; a tényleges számlájuk eltérhet.",
+      "greeting": "Szia, {{name}}!",
+      "renews": "Az új hónap kezdete: {{renews}}.",
+      "signature": "{{siteName}} csapata\n{{operatorName}}",
+      "spent": "az API-kulcsod, „{{key}}”, ebben a hónapban elérte a leállási összegét ({{stop}}). Amíg új hónap nem kezdődik, már semmit sem fizet; ha másik fizető van beállítva, az veszi át.",
+      "spentSoFar": "Ebben a hónapban elhasználva: {{spent}}",
+      "spentSubject": "{{siteName}}: a kulcsod, „{{key}}”, elhasználta a keretét",
+      "where": "Hogy mennyibe került a kulcs, azt az API-kulcsok alatt látod ({{siteName}}); ott a keretét is módosíthatod."
+    },
     "consent": {
       "address": "Cím",
       "agreed": "Intézményed nevében elfogadtad az alábbi hozzájárulási nyilatkozatot.",
@@ -2071,11 +2122,15 @@
       "organisation": "Szervezet",
       "registered": "a „{{organisation}}” szervezet mostantól aktív a(z) {{siteName}} oldalon. Te vagy a szervezet vezetője, és mostantól műhelyfoglalkozásokat hozhatsz létre.",
       "renewed": "köszönjük! A(z) {{siteName}} mostantól rendelkezik a „{{organisation}}” szervezet hozzájárulásával az aktuális hozzájárulási nyilatkozathoz.",
-      "signature": "A(z) {{siteName}} csapata\n{{operatorName}}",
+      "signature": "{{siteName}} csapata\n{{operatorName}}",
       "subjectRegistered": "{{siteName}}: a „{{organisation}}” szervezet aktív – hozzájárulási nyilatkozat",
       "subjectRenewed": "{{siteName}}: a „{{organisation}}” szervezet hozzájárulási nyilatkozata megerősítve ({{version}}. verzió)",
       "version": "Verzió",
       "versionValue": "{{version}} (állapot: {{date}})"
+    },
+    "format": {
+      "date": "{{year}}. {{month}}. {{day}}.",
+      "euros": "{{amount}} €"
     }
   },
   "myWorkshop": {
@@ -2226,6 +2281,9 @@
     },
     "errors": {
       "connectionLost": "Megszakadt a kapcsolat a játékkal. Töltsd újra az oldalt, és próbáld meg újra.",
+      "featuresReduced": "Mostantól nem érhető el kép és hang; a történet szövegként folytatódik.",
+      "featuresReducedImages": "Mostantól nem érhető el kép; a történet folytatódik.",
+      "featuresReducedSound": "Mostantól nem érhető el hang; a történet szövegként folytatódik.",
       "imageFailed": "Nem sikerült elkészíteni a jelenet képét. A történet folytatódik.",
       "noMicrophone": "Nincs mikrofon. Ellenőrizd a böngésző ezen oldalra vonatkozó engedélyét.",
       "notHeard": "Nem érkezett meg, amit mondtál. Mondd el újra, vagy írd be.",

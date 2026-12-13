@@ -532,7 +532,33 @@
         "hint": "This platform is not supported yet. Its keys stay stored but are not used. You can remove them."
       },
       "check": "Check key",
-      "keyEndsWith": "The key ends with these characters"
+      "keyEndsWith": "The key ends with these characters",
+      "budget": {
+        "column": "Budget",
+        "edit": "Monthly budget",
+        "none": "No budget",
+        "state": {
+          "open": "Within budget",
+          "economical": "Economical",
+          "spent": "Used up"
+        },
+        "spentThisMonth": "This month: {{spent}}",
+        "estimated": "An estimate. The AI provider's actual bill may differ.",
+        "renews": "The month starts afresh on {{date}}.",
+        "turnCost": "A turn costs about {{cost}} on average (last 30 days).",
+        "noTurns": "No turns paid with this key in the last 30 days.",
+        "modal": {
+          "title": "Monthly budget for {{name}}",
+          "description": "Two amounts per calendar month, both optional. Everything this key pays counts, wherever it is shared.",
+          "economy": "Economical from",
+          "economyHint": "From this amount the key pays only for the economy tier, text only.",
+          "stop": "Stop at",
+          "stopHint": "From this amount the key pays nothing more this month. Another payer takes over where there is one.",
+          "invalid": "An amount in whole euros above zero, such as 20",
+          "stopBelowEconomy": "Must be higher than the economy amount"
+        },
+        "amounts": "Economical from {{economy}}, stop at {{stop}}"
+      }
     },
     "back": "Back",
     "cancel": "Cancel",
@@ -1400,7 +1426,13 @@
         "title": "Workshops",
         "unpause": "Unpause workshop",
         "usedCount": "{{count}} uses",
-        "viewInviteLink": "View Invite Link"
+        "viewInviteLink": "View Invite Link",
+        "limits": {
+          "title": "Limits",
+          "hint": "Whichever key pays, games in this workshop use only these tiers and features.",
+          "images": "Images",
+          "audio": "Audio"
+        }
       },
       "publicPage": {
         "links": {
@@ -1472,10 +1504,17 @@
         "pagesWaiting_one": "A verified page is waiting for approval",
         "pagesWaiting_other": "{{count}} verified pages are waiting for approval",
         "pageApproved": "Your organisation’s verified page has been approved",
-        "pageTurnedDown": "Your organisation’s verified page was not approved, or its approval was withdrawn"
+        "pageTurnedDown": "Your organisation’s verified page was not approved, or its approval was withdrawn",
+        "keyEconomical": "Your key “{{key}}” now plays economically",
+        "keySpent": "Your key “{{key}}” has used up its budget"
       },
       "workshopInvite": "Workshop Invitation",
-      "workshopInviteDescription": "You have been invited to join this workshop."
+      "workshopInviteDescription": "You have been invited to join this workshop.",
+      "budget": {
+        "keyEconomical": "It has reached {{economy}} this month ({{spent}} so far) and pays only for economy, text only, until {{renews}}.",
+        "keySpent": "It has reached {{stop}} this month ({{spent}} so far) and pays nothing more until {{renews}}.",
+        "estimated": "An estimate."
+      }
     },
     "play": {
       "cloneGame": "Clone to my games",
@@ -2150,7 +2189,10 @@
       "turnFailed": "The story could not go on from that. Send it again, or try something else.",
       "openingFailed": "The story could not begin. Write what you want to do, and it starts from there.",
       "imageFailed": "The picture for this scene could not be made. The story goes on.",
-      "notHeard": "Your words did not come through. Speak again, or type."
+      "notHeard": "Your words did not come through. Speak again, or type.",
+      "featuresReduced": "From here on, pictures and sound are not available; the story goes on as text.",
+      "featuresReducedImages": "From here on, pictures are not available; the story goes on.",
+      "featuresReducedSound": "From here on, sound is not available; the story goes on as text."
     },
     "launch": {
       "noGame": "This page needs a game to play: open it from a game's page.",
@@ -2477,6 +2519,22 @@
       "versionValue": "{{version}} (as of {{date}})",
       "checksum": "Checksum",
       "signature": "Your {{siteName}} team\n{{operatorName}}"
+    },
+    "budget": {
+      "economicalSubject": "{{siteName}}: your key “{{key}}” now plays economically (budget)",
+      "spentSubject": "{{siteName}}: your key “{{key}}” has used up its budget",
+      "greeting": "Hello {{name}},",
+      "economical": "your API key “{{key}}” has reached its first amount of {{economy}} this month. Until the month starts afresh it pays only for the economy tier, text only, without images or sound.",
+      "spent": "your API key “{{key}}” has reached its stop amount of {{stop}} this month. Until the month starts afresh it pays nothing more; where another payer is set, it takes over.",
+      "spentSoFar": "Spent this month: {{spent}}",
+      "estimated": "An estimate from the AI providers' prices; their actual bill may differ.",
+      "renews": "The month starts afresh on {{renews}}.",
+      "where": "You can see what the key cost, and change its budget, under API keys on {{siteName}}.",
+      "signature": "Your {{siteName}} team\n{{operatorName}}"
+    },
+    "format": {
+      "euros": "€{{amount}}",
+      "date": "{{day}}/{{month}}/{{year}}"
     }
   }
 }

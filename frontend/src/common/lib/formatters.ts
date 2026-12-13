@@ -109,6 +109,25 @@ export function formatCost(euros: number, locale?: string): string {
 }
 
 /**
+ * Formats an estimated amount in whole euros, the way budgets and their
+ * spending are thought of: an amount above nothing and below one euro reads
+ * as "< 1 €"; no amount is a dash.
+ *
+ * @param euros - The amount in euros, or undefined for none
+ * @param locale - The UI language (i18n.language)
+ * @returns e.g. "20 €", "< 1 €" or "–"
+ */
+export function formatBudgetEuros(euros: number | undefined, locale?: string): string {
+  if (euros === undefined) return '–';
+  const money = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  });
+  return euros > 0 && euros < 1 ? `< ${money.format(1)}` : money.format(Math.round(euros));
+}
+
+/**
  * Formats an estimated total in euros with the sign that says what kind of
  * estimate it is, the same in every language: `~` when every model in it had
  * a price, `≥` when one had none and the total is a lower bound.
