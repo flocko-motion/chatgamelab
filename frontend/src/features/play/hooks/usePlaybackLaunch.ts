@@ -2,11 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
   useCreateSession,
+  useFetchPlayOffers,
   useFetchShareInfo,
   useOpenSession,
   type NewSession,
+  type PlayTarget,
+  type StartWishes,
 } from "@/api/hooks";
-import type { Mode } from "@/api/types";
+import type { PlayOffer } from "@/api/types";
 import {
   problemFromError,
   unplayable,
@@ -20,8 +23,16 @@ export type LaunchView =
   | { readonly kind: "working"; readonly text: "starting" | "opening" }
   /** The starter adapts the game's prompts before the session starts. */
   | { readonly kind: "advanced"; readonly game: string }
-  /** The game plays live and in rounds, and the player chooses which. */
-  | { readonly kind: "choose"; readonly what: NewSession }
+  /**
+   * A new game is ready to start: Play starts it with the defaults, the
+   * details adjust them. The keys that can pay come first to last, the
+   * default first.
+   */
+  | {
+      readonly kind: "ready";
+      readonly what: PlayTarget;
+      readonly offers: readonly PlayOffer[];
+    }
   | {
       readonly kind: "refused";
       readonly problem: Problem | "offline";
@@ -42,7 +53,8 @@ const GONE: ReadonlyArray<Problem> = ["unknown", "denied", "stale"];
 
 /**
  * Comes to a session for a play route, on the platform: a game or a share
- * link gets a new session, which the address then names; a session is
+ * link gets the start panel, then a new session, which the address then
+ * names; a session is
  * opened before the playback-engine shows it, so a refusal is the
  * platform's to say. A share link's guest is offered to continue the
  * session this browser played through the link: continuing takes no play,
@@ -60,6 +72,7 @@ export function usePlaybackLaunch(
   const { mutateAsync: create } = useCreateSession();
   const { mutateAsync: open } = useOpenSession();
   const fetchShareInfo = useFetchShareInfo();
+  const fetchPlayOffers = useFetchPlayOffers();
   // Bumped to run the launch again, as Try again does.
   const [attempt, setAttempt] = useState(0);
   // What the launch came to, for the target and attempt it ran for; until
@@ -105,12 +118,22 @@ export function usePlaybackLaunch(
         toSession(id);
         return null;
       } catch (thrown) {
-        const problem = await problemFromError(thrown);
-        if (problem === "choose_mode") return { kind: "choose", what };
-        return { kind: "refused", problem, when: "start" };
+        return { kind: "refused", problem: await problemFromError(thrown), when: "start" };
       }
     },
     [create, language, toSession],
+  );
+
+  /** The start panel for a new game, with the keys that can pay; or why it cannot start. */
+  const toStart = useCallback(
+    async (what: PlayTarget): Promise<LaunchView> => {
+      try {
+        return { kind: "ready", what, offers: await fetchPlayOffers(what) };
+      } catch (thrown) {
+        return { kind: "refused", problem: await problemFromError(thrown), when: "start" };
+      }
+    },
+    [fetchPlayOffers],
   );
 
   useEffect(() => {
@@ -181,15 +204,14 @@ export function usePlaybackLaunch(
         show({ kind: "refused", problem: startRefused, when: "start" });
         return;
       }
-      show({ kind: "working", text: "starting" });
-      show(await start({ share: token }));
+      show(await toStart({ share: token }));
     }
 
     switch (target.kind) {
       case "game":
         // With advanced settings, the session starts once the prompts are set.
         if (advanced) show({ kind: "advanced", game: target.id });
-        else void start({ game: target.id }).then(show);
+        else void toStart({ game: target.id }).then(show);
         break;
       case "session":
         void launchSession(target.id);
@@ -207,7 +229,7 @@ export function usePlaybackLaunch(
     advanced,
     ready,
     attempt,
-    start,
+    toStart,
     open,
     fetchShareInfo,
     setView,
@@ -216,24 +238,23 @@ export function usePlaybackLaunch(
   return {
     view,
     continueSession: toSession,
+    /** Starting anew goes through the start panel, as every new game does. */
     startAnew: () => {
-      setView({ kind: "working", text: "starting" });
-      void start({ share: target.id }).then(
-        (refused) => refused && setView(refused),
-      );
+      setView({ kind: "working", text: "opening" });
+      void toStart({ share: target.id }).then(setView);
     },
     tryAgain: () => setAttempt((n) => n + 1),
-    /** Starts the game the player chose to play live or in rounds. */
-    choose: (mode: Mode) => {
-      if (view.kind !== "choose") return;
-      const what = { ...view.what, mode };
+    /** Starts the game from the start panel, with what the player picked. */
+    play: (wishes: StartWishes) => {
+      if (view.kind !== "ready") return;
+      const what: NewSession = { ...view.what, ...wishes };
       setView({ kind: "working", text: "starting" });
       void start(what).then((refused) => refused && setView(refused));
     },
     /** Starts the game with its prompts adapted, from the advanced settings. */
-    startWithPrompts: (prompts: Record<string, string>, mode?: Mode) => {
+    startWithPrompts: (prompts: Record<string, string>, wishes: StartWishes) => {
       setView({ kind: "working", text: "starting" });
-      void start({ game: target.id, prompts, mode }).then(
+      void start({ game: target.id, prompts, ...wishes }).then(
         (refused) => refused && setView(refused),
       );
     },

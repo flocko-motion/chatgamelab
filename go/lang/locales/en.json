@@ -1092,8 +1092,8 @@
           "snippetPlayer": "YOUR-VISITOR-ID",
           "snippetRequest": "YOUR-REQUEST-ID",
           "mode": "How the game plays",
-          "modeChoose": "Player chooses",
-          "modeHint": "This game can be played live or in turns. Preselect one to skip the question; where the key runs only one, that one plays.",
+          "modeDefault": "Default",
+          "modeHint": "This game can be played live or in turns. Without a preselection it plays live; where the key runs only one, that one plays.",
           "copy": "Copy snippet",
           "offNote": "Turned off, the snippet shows nothing. Turned on again, the same snippet works.",
           "styleLink": "Style it with your own CSS →",
@@ -1576,6 +1576,26 @@
         "denied": "You may not play this game",
         "paused": "The workshop is paused",
         "failed": "Cannot be played right now"
+      },
+      "start": {
+        "title": "Ready to play?",
+        "play": "Play",
+        "details": "Adjust settings",
+        "hideDetails": "Hide settings",
+        "key": "Paid by",
+        "tier": "Quality",
+        "images": "Pictures",
+        "sound": "Sound",
+        "liveKeepsSound": "Talking live always keeps the sound on.",
+        "thisGameOnly": "These settings hold for this game only; the next one starts with the defaults again.",
+        "source": {
+          "workshop": "Workshop",
+          "sponsor": "Sponsor",
+          "institution_free_use": "Free use of your organisation",
+          "personal": "Your own key",
+          "system_free_use": "Free use",
+          "private_share": "Shared with you"
+        }
       }
     },
     "profile": "Profile",
@@ -2175,8 +2195,7 @@
       "paused": "The workshop is paused. The game goes on when it resumes.",
       "failed": "Something went wrong, and the game cannot go on.",
       "over": "This game is over, so it cannot go on.",
-      "hostRefused": "The website this game is embedded in did not let it start.",
-      "chooseMode": "This game can be played live or in turns: choose one."
+      "hostRefused": "The website this game is embedded in did not let it start."
     },
     "errors": {
       "serverUnreachable": "Cannot reach the game server.",
@@ -2196,17 +2215,13 @@
     },
     "launch": {
       "noGame": "This page needs a game to play: open it from a game's page.",
-      "starting": "Starting the game…",
-      "chooseMode": "How do you want to play?",
-      "live": "Talk live",
-      "rounds": "Take turns, typed or spoken"
+      "starting": "Starting the game…"
     },
     "status": {
       "connecting": "Connecting…",
       "reconnecting": "Reconnecting…",
       "ended": "The game has ended.",
       "over": "The game is over.",
-      "choose": "Choose how to play to begin.",
       "settingScene": "Setting the scene…",
       "wakingCharacter": "Waking the character…"
     },
@@ -2230,7 +2245,10 @@
     },
     "picture": {
       "enlarge": "Enlarge the picture",
-      "scene": "Scene picture"
+      "scene": "Scene picture",
+      "unavailable": "Pictures are not available with this key",
+      "stop": "Stop making new pictures",
+      "again": "Make pictures again"
     },
     "pipeline": {
       "copyLayout": "Copy layout",

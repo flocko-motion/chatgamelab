@@ -783,8 +783,8 @@
           "copy": "Kopjo fragmentin",
           "incomplete": "Zgjidhni çfarë paguan për të marrë fragmentin e kodit.",
           "mode": "Si luhet loja",
-          "modeChoose": "Lojtari zgjedh",
-          "modeHint": "Kjo lojë mund të luhet drejtpërdrejt ose me radhë. Zgjidhni paraprakisht njërën për ta anashkaluar pyetjen; nëse çelësi lejon vetëm njërën, ajo do të përdoret.",
+          "modeDefault": "Parazgjedhje",
+          "modeHint": "Kjo lojë mund të luhet drejtpërdrejt ose me radhë. Pa një zgjedhje paraprake luhet drejtpërdrejt; nëse çelësi mbështet vetëm njërën mënyrë, luhet ajo.",
           "noKeys": "Nuk ke asnjë çelës funksional të IA-së për të paguar. Shto një ose kërkoje nga organizata jote.",
           "noOrganisation": "Përfshirja është për lojërat e një organizate: lojërat e shkruara në punëtoritë e saj ose nga drejtuesit dhe stafi i saj. Kjo lojë nuk i përket asnjë organizate.",
           "noPages": "Regjistroni fillimisht faqen e internetit të organizatës suaj: faqen ku do të ekzekutohen lojërat tuaja. Një administrator e miraton atë dhe më pas loja mund të nisë aty.",
@@ -1644,6 +1644,26 @@
       "playGame": "Luaj këtë lojë",
       "playNow": "Luaj tani",
       "selectGameTitle": "Zgjidh një lojë",
+      "start": {
+        "details": "Përshtat cilësimet",
+        "hideDetails": "Fshih cilësimet",
+        "images": "Figura",
+        "key": "Paguar nga",
+        "liveKeepsSound": "Gjatë bisedës drejtpërdrejt zëri mbetet gjithmonë i ndezur.",
+        "play": "Luaj",
+        "sound": "Zëri",
+        "source": {
+          "institution_free_use": "Përdorim falas nga organizata juaj",
+          "personal": "Çelësi juaj",
+          "private_share": "Ndarë me ju",
+          "sponsor": "Sponsor",
+          "system_free_use": "Përdorim falas",
+          "workshop": "Punëtori"
+        },
+        "thisGameOnly": "Këto cilësime vlejnë vetëm për këtë lojë; loja tjetër nis përsëri me cilësimet e parazgjedhura.",
+        "tier": "Cilësia",
+        "title": "Gati për të luajtur?"
+      },
       "title": "Zgjidh një lojë",
       "unfavorite": "Hiq nga të preferuarat",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Nuk ka detaje për këtë lidhje."
     },
     "launch": {
-      "chooseMode": "Si dëshironi të luani?",
-      "live": "Flisni drejtpërdrejt",
       "noGame": "Kjo faqe ka nevojë për një lojë për t'u luajtur: hape nga faqja e një loje.",
-      "rounds": "Me radhë, duke shkruar ose duke folur",
       "starting": "Po nis loja…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Kjo lojë ka përfunduar. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash."
     },
     "picture": {
+      "again": "Krijo sërish figura",
       "enlarge": "Zmadho figurën",
-      "scene": "Figura e skenës"
+      "scene": "Figura e skenës",
+      "stop": "Mos krijo më figura të reja",
+      "unavailable": "Me këtë çelës nuk ka figura"
     },
     "pipeline": {
       "compact": "Ngjesh temën",
@@ -2405,7 +2425,6 @@
       "injectionSent": "U dërgua në bisedë"
     },
     "problems": {
-      "chooseMode": "Kjo lojë mund të luhet drejtpërdrejt ose me radhë: zgjidhni njërën.",
       "denied": "Nuk ke leje ta luash këtë lojë.",
       "failed": "Diçka shkoi keq dhe loja nuk mund të vazhdojë.",
       "genre": "Çelësi i disponueshëm i IA-së nuk mund të ekzekutojë këtë lloj loje.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Stili i zërit"
     },
     "status": {
-      "choose": "Zgjidh mënyrën si dëshiron të luash për të filluar.",
       "connecting": "Po lidhet…",
       "ended": "Loja ka përfunduar.",
       "over": "Loja ka përfunduar.",

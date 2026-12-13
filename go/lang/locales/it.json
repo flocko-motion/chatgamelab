@@ -783,8 +783,8 @@
           "copy": "Copia snippet",
           "incomplete": "Scegli cosa paga per ottenere lo snippet.",
           "mode": "Come si gioca",
-          "modeChoose": "Sceglie il giocatore",
-          "modeHint": "Questo gioco può essere giocato dal vivo o a turni. Preselezionane uno per saltare la domanda; se la chiave ne supporta solo uno, verrà usato quello.",
+          "modeDefault": "Predefinito",
+          "modeHint": "Questo gioco può essere giocato dal vivo o a turni. Senza una preselezione si gioca dal vivo; se la chiave supporta una sola modalità, si gioca in quella.",
           "noKeys": "Non hai una chiave IA funzionante con cui pagare. Aggiungine una o chiedila alla tua organizzazione.",
           "noOrganisation": "L'incorporamento è disponibile per i giochi di un'organizzazione: quelli creati nei suoi workshop o dalla sua direzione e dal suo staff. Questo gioco non appartiene a nessuna organizzazione.",
           "noPages": "Registra prima il sito web della tua organizzazione: la pagina in cui verranno eseguiti i vostri giochi. Un amministratore dovrà approvarla, dopodiché il gioco potrà iniziare lì.",
@@ -1644,6 +1644,26 @@
       "playGame": "Gioca a questo gioco",
       "playNow": "Gioca ora",
       "selectGameTitle": "Seleziona un gioco",
+      "start": {
+        "details": "Modifica impostazioni",
+        "hideDetails": "Nascondi impostazioni",
+        "images": "Immagini",
+        "key": "Pagato da",
+        "liveKeepsSound": "Quando parli dal vivo, l'audio resta sempre attivo.",
+        "play": "Gioca",
+        "sound": "Audio",
+        "source": {
+          "institution_free_use": "Uso libero della tua organizzazione",
+          "personal": "La tua chiave",
+          "private_share": "Condiviso con te",
+          "sponsor": "Sponsor",
+          "system_free_use": "Uso libero",
+          "workshop": "Laboratorio"
+        },
+        "thisGameOnly": "Queste impostazioni valgono solo per questo gioco; il prossimo ricomincia con le impostazioni predefinite.",
+        "tier": "Qualità",
+        "title": "Pronto a giocare?"
+      },
       "title": "Seleziona un gioco",
       "unfavorite": "Rimuovi dai preferiti",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Nessun dettaglio per questo collegamento."
     },
     "launch": {
-      "chooseMode": "Come vuoi giocare?",
-      "live": "Parla dal vivo",
       "noGame": "Questa pagina richiede un gioco: aprila dalla pagina di un gioco.",
-      "rounds": "A turni, scrivendo o parlando",
       "starting": "Avvio del gioco…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Questo gioco è terminato. Puoi comunque rileggere tutto ciò che è stato detto e iniziare una nuova partita quando vuoi."
     },
     "picture": {
+      "again": "Crea di nuovo immagini",
       "enlarge": "Ingrandisci l'immagine",
-      "scene": "Immagine della scena"
+      "scene": "Immagine della scena",
+      "stop": "Non creare più nuove immagini",
+      "unavailable": "Con questa chiave non ci sono immagini"
     },
     "pipeline": {
       "compact": "Compatta thread",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Inviato alla conversazione"
     },
     "problems": {
-      "chooseMode": "Questo gioco può essere giocato dal vivo o a turni: scegline uno.",
       "denied": "Non puoi giocare a questo gioco.",
       "failed": "Qualcosa è andato storto e il gioco non può continuare.",
       "genre": "La chiave API dell'IA disponibile non può eseguire questo tipo di gioco.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Stile della voce"
     },
     "status": {
-      "choose": "Scegli come giocare per iniziare.",
       "connecting": "Connessione…",
       "ended": "Il gioco è terminato.",
       "over": "Il gioco è terminato.",

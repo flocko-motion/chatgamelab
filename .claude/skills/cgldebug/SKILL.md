@@ -43,7 +43,7 @@ It holds:
 - `state`: the playback engine's whole state (`src/state.ts`,
   `PlaybackEngineState`): `connection`, `phases` per block, `runs`,
   `started`, `invited`, `voice`, `paused`, `pausing`, `resuming`,
-  `choosing`, `problem`, `fault`, `refusal`, `utterances`, `topology`,
+  `problem`, `fault`, `refusal`, `utterances`, `topology`,
   `journal`. The picture is given by its size only.
 - `state.journal`: **the engine's own record of the session, read it
   first.** It lives on the server, so it covers what happened before this

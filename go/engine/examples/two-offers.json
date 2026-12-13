@@ -44,8 +44,7 @@
           "toggles": {
             "images": true
           }
-        },
-        "customizable": true
+        }
       }
     }
   ]

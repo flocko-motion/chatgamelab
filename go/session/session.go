@@ -1,6 +1,6 @@
 // package: session / engine sessions from the platform's data
 // type:    logic
-// job:     creates and resumes engine sessions: one checked offer from the payers, the rule, the spec.
+// job:     creates and resumes engine sessions (one checked offer from the payers, the rule, the spec, the player's wishes); lists what a new session's start panel offers.
 // limits:  no HTTP; every read and write and every access decision is the secure core's (core/play.go,
 //
 //	core/session.go), for the caller in the context; running the session is the engine's.
@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 
 	"cgl/core"
 	"cgl/log"
@@ -27,76 +28,157 @@ type Created struct {
 	Replaced []uuid.UUID
 }
 
+// Start is what the player asks for as a new session starts, each part
+// optional: the language, the half (live or rounds, where the game's genre
+// plays both, engine.PickSubgenre), the key share to pay by its offer's ID,
+// the tier, images and sound, and prompts adapting the chosen half's by name
+// (for a caller who may, core.MayPresetPrompts). A wish is never refused:
+// a key that cannot pay gives way to the next, and what the limits do not
+// allow is fitted to the closest allowed.
+type Start struct {
+	Language string
+	Mode     engine.Mode
+	Offer    string
+	Wish     *engine.Wish
+	Prompts  map[string]string
+}
+
 // CreateGameSession launches a session of a game for the caller. As starting
-// a game anew, it replaces their earlier sessions of that game. Prompts adapt
-// the genre's prompts by name, for a caller who may (core.MayPresetPrompts).
-// The context outlives the request, as the session's lifetime. Mode is the
-// player's wish, live or rounds, where the game's genre plays both
-// (engine.PickSubgenre); prompts then adapt the chosen half's.
-func CreateGameSession(ctx context.Context, gameID uuid.UUID, language string, mode engine.Mode, prompts map[string]string) (*Created, error) {
-	start, err := core.StartGame(ctx, gameID)
+// a game anew, it replaces their earlier sessions of that game. The context
+// outlives the request, as the session's lifetime.
+func CreateGameSession(ctx context.Context, gameID uuid.UUID, start Start) (*Created, error) {
+	starting, err := core.StartGame(ctx, gameID)
 	if err != nil {
 		return nil, core.PlayRefusal(err)
 	}
-	traceKeys(gameID, "", start.Steps)
-	core.NoteBudgets(ctx, start.Payers)
-	game, err := readGame(ctx, func() (*core.GameCard, error) { return start.Game, nil })
+	traceKeys(gameID, "", starting.Steps)
+	core.NoteBudgets(ctx, starting.Payers)
+	game, err := readGame(ctx, func() (*core.GameCard, error) { return starting.Game, nil })
 	if err != nil {
 		return nil, err
 	}
-	chosen, err := firstWorking(ctx, start.Offers, start.Refused, core.NoKey)
+	chosen, err := firstWorking(ctx, wishedFirst(starting.Offers, start.Offer), starting.Refused, core.NoKey)
 	if err != nil {
 		return nil, err
 	}
-	return launch(ctx, game, chosen.Offer, chosen.Payer, nil, language, mode, prompts, true)
+	return launch(ctx, game, chosen, nil, start, true)
 }
 
 // CreateShareSession launches a session from a share link, for a guest or a
 // signed-in player playing it. The link's key pays, and the play counts
 // against the link's limit with the launch. An embed link of the verified
-// mode starts only on its host's yes, asked with host's IDs. Mode is the
-// player's wish, live or rounds, as for CreateGameSession.
-func CreateShareSession(ctx context.Context, token string, host core.HostIDs, language string, mode engine.Mode, prompts map[string]string) (*Created, error) {
+// mode starts only on its host's yes, asked with host's IDs. The start's
+// wishes apply as for CreateGameSession.
+func CreateShareSession(ctx context.Context, token string, host core.HostIDs, start Start) (*Created, error) {
 	link, err := core.EmbedPlay(ctx, token, host)
 	if err != nil {
 		return nil, core.PlayRefusal(err)
 	}
-	start, err := core.StartShare(ctx, link)
+	starting, err := core.StartShare(ctx, link)
 	if err != nil {
 		return nil, core.PlayRefusal(err)
 	}
-	core.NoteBudgets(ctx, start.Payers)
-	game, err := readGame(ctx, func() (*core.GameCard, error) { return start.Game, nil })
+	core.NoteBudgets(ctx, starting.Payers)
+	game, err := readGame(ctx, func() (*core.GameCard, error) { return starting.Game, nil })
 	if err != nil {
 		return nil, err
 	}
-	chosen, err := firstWorking(ctx, start.Offers, start.Refused, core.NoKey)
+	chosen, err := firstWorking(ctx, wishedFirst(starting.Offers, start.Offer), starting.Refused, core.NoKey)
 	if err != nil {
 		return nil, err
 	}
-	return launch(ctx, game, chosen.Offer, chosen.Payer, link, language, mode, prompts, false)
+	return launch(ctx, game, chosen, link, start, false)
+}
+
+// wishedFirst is the offers with the one the player wishes to pay, by its ID,
+// moved to the front; the rest keep the payer order.
+func wishedFirst(offers []core.PayerOffer, id string) []core.PayerOffer {
+	i := slices.IndexFunc(offers, func(o core.PayerOffer) bool { return o.Offer.ID == id })
+	if id == "" || i <= 0 {
+		return offers
+	}
+	return slices.Concat(offers[i:i+1], offers[:i], offers[i+1:])
+}
+
+// PlayOffer is a key share that can pay for a new session, as the start
+// panel shows it: the key's name, where its share comes from
+// (obj.ApiKeyType*), and what it allows for the game's genre.
+type PlayOffer struct {
+	KeyName string             `json:"keyName"`
+	Source  string             `json:"source"`
+	Option  engine.OfferOption `json:"option"`
+}
+
+// GamePlayOffers is what the caller may pick from before a new session of a
+// game starts: the keys that can pay, the default first. Refused as the
+// start would be when none can; like the game views it asks no provider.
+func GamePlayOffers(ctx context.Context, gameID uuid.UUID) ([]PlayOffer, error) {
+	starting, err := core.StartGame(ctx, gameID)
+	if err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	return startOffers(starting)
+}
+
+// SharePlayOffers is GamePlayOffers for a share link: its one key, if it can pay.
+func SharePlayOffers(ctx context.Context, token string) ([]PlayOffer, error) {
+	link, err := core.ShareLinkPlay(ctx, token)
+	if err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	starting, err := core.StartShare(ctx, link)
+	if err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	return startOffers(starting)
+}
+
+func startOffers(starting *core.GameStart) ([]PlayOffer, error) {
+	if err := starting.Playable(); err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers), nil
+}
+
+// playOffers describes the offers whose key worked at its last check, in
+// the payer order.
+func playOffers(g engine.Genre, offers []core.PayerOffer) []PlayOffer {
+	out := []PlayOffer{}
+	for _, o := range offers {
+		if o.Payer.LastCheck() != nil {
+			continue
+		}
+		out = append(out, PlayOffer{KeyName: o.Payer.KeyName, Source: o.Payer.Source, Option: engine.DescribeOffer(g, o.Offer)})
+	}
+	return out
 }
 
 // launch starts the session under a fresh id, in the store the core hands
 // out for it: its first save creates the session and does what the start
 // takes, all in one transaction, so a refused launch leaves nothing behind.
-func launch(ctx context.Context, game *gameFacts, offer engine.Offer, payer core.Payer, link *core.LinkPlay, language string, mode engine.Mode, prompts map[string]string, replace bool) (*Created, error) {
-	if len(prompts) > 0 && !core.MayPresetPrompts(ctx) {
+func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, link *core.LinkPlay, start Start, replace bool) (*Created, error) {
+	offer, payer := chosen.Offer, chosen.Payer
+	if len(start.Prompts) > 0 && !core.MayPresetPrompts(ctx) {
 		return nil, engine.Refuse(engine.ProblemDenied, "only admins, heads and staff adapt a session's prompts")
 	}
 	facts, err := core.ReadPlayRuleFacts(ctx, link)
 	if err != nil {
 		return nil, core.PlayRefusal(err)
 	}
-	spec := gameSpec(game, playerLanguage(core.PlayerLanguage(ctx), language), resolveRule(facts))
+	spec := gameSpec(game, playerLanguage(core.PlayerLanguage(ctx), start.Language), resolveRule(facts))
 	spec.GalleryImage = galleryImage(ctx, game.card)
-	spec.PromptOverride = prompts
-	// Which half plays is settled before anything is stored: a game whose
-	// halves both fit and no mode asked is refused for the player to choose,
-	// and leaves nothing behind.
-	spec.Mode = mode
-	if spec.Subgenre, err = engine.PickSubgenre(spec.Genre, mode, []engine.Offer{offer}); err != nil {
+	spec.PromptOverride = start.Prompts
+	// Which half plays is settled before anything is stored: a game no half
+	// of which fits is refused and leaves nothing behind.
+	spec.Mode = start.Mode
+	if spec.Subgenre, err = engine.PickSubgenre(spec.Genre, start.Mode, []engine.Offer{offer}); err != nil {
 		return nil, err
+	}
+	// The wish holds for this session only, stored with it; the engine fits
+	// it to the limits.
+	if start.Wish != nil {
+		pref := start.Wish.Preference(offer)
+		spec.Preference = &pref
 	}
 	store, player, err := core.LaunchStore(ctx, core.NewPlay{
 		Game: game.ID, Link: link, Payer: payer, Platform: string(offer.Platform),

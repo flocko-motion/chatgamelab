@@ -106,6 +106,17 @@ func main() {
 			spec.ID = newID()
 			spec.Language = req.Language
 			spec.Mode = req.Mode
+			if req.Wish != nil {
+				// The wish goes on the offer it names, or the first.
+				offer := usable[0]
+				for _, o := range usable {
+					if o.ID == req.Offer {
+						offer = o
+					}
+				}
+				pref := req.Wish.Preference(offer)
+				spec.Preference = &pref
+			}
 			spec.Persist = store
 			if len(req.PromptOverride) > 0 {
 				spec.PromptOverride = req.PromptOverride

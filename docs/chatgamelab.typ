@@ -69,14 +69,11 @@ A session is one player playing one game. Creating it takes:
 - the game;
 - the player, who may be a guest;
 - one or more shared API keys;
-- optionally, the player's preferences.
+- optionally, the player's choices.
 
-Before the game begins, the player chooses where there is something to choose:
-
-- *One key, fixed*: the game starts straight away with that key's settings.
-- *One key, customizable*: the player tunes the settings within what the key
-  allows, such as picking one of its quality tiers.
-- *Several keys*: the player picks one, then tunes it if it is customizable.
+A game starts with the defaults (@paying). Before it begins, the player may
+adjust it within the limits: which key pays, the quality tier, pictures and
+sound. The choice holds for that session only.
 
 A session runs in the player's preferred language: the game is translated into
 it when the session is created.
@@ -437,7 +434,7 @@ session may use what all of them allow:
 
 - *the key*, through its budget (@budgets);
 - *the share*: whoever shares a key decides which tiers and features it
-  allows, and whether players may choose within that;
+  allows;
 - *the workshop*: its staff decide which tiers it allows and whether it allows
   images and audio, on whichever key pays.
 
@@ -549,6 +546,9 @@ snippet; switching it on again brings back the same snippet.
 The embed is configured to a shared API keys whose share pays for its sessions,
 at its tier, with the link's play limit and the key's caveats, like a share
 link. Changing the paying key keeps the snippet.
+
+The embed link may set the half, the tier, pictures and sound for its
+players.
 
 == Verified pages
 

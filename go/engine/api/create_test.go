@@ -308,10 +308,9 @@ func TestCloseEndsEverySession(t *testing.T) {
 	}
 }
 
-// A game whose genre plays live and in rounds on the offers is refused with
-// choose_mode until the player chooses; the same one-time key then creates
-// it in the mode chosen.
-func TestCreateAsksLiveOrRounds(t *testing.T) {
+// A game whose genre plays live and in rounds on the offers starts in the
+// mode wished for, and live without a wish: it never waits for a choice.
+func TestCreateTakesTheModeWished(t *testing.T) {
 	store := &engine.MemoryPersist{}
 	var launched engine.Subgenre
 	a := api.New(api.Options{Dev: func() bool { return true },
@@ -332,14 +331,12 @@ func TestCreateAsksLiveOrRounds(t *testing.T) {
 	srv := httptest.NewServer(serve(a))
 	t.Cleanup(srv.Close)
 
-	resp := post(t, srv.URL+"/api/engine/sessions", api.CreateRequest{Game: "troll", Once: "k1"})
-	var refusal struct{ Code string }
-	_ = json.NewDecoder(resp.Body).Decode(&refusal)
-	if resp.StatusCode != http.StatusUnprocessableEntity || refusal.Code != string(engine.ProblemChooseMode) {
-		t.Fatalf("no mode: %s %+v, want 422 choose_mode", resp.Status, refusal)
+	created(t, post(t, srv.URL+"/api/engine/sessions", api.CreateRequest{Game: "troll", Once: "k1"}))
+	if launched != engine.SubgenreNPCLive {
+		t.Errorf("no wish launched %q, want npc-live", launched)
 	}
-	created(t, post(t, srv.URL+"/api/engine/sessions", api.CreateRequest{Game: "troll", Once: "k1", Mode: engine.ModeRounds}))
+	created(t, post(t, srv.URL+"/api/engine/sessions", api.CreateRequest{Game: "troll", Once: "k2", Mode: engine.ModeRounds}))
 	if launched != engine.SubgenreNPCRounds {
-		t.Errorf("launched %q, want npc-rounds", launched)
+		t.Errorf("rounds wished launched %q, want npc-rounds", launched)
 	}
 }

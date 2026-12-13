@@ -292,11 +292,6 @@ export interface Choice {
   toggles: Toggles;
 }
 
-export interface ChooseRequest {
-  choice?: Choice;
-  offer: string;
-}
-
 export interface ClassCost {
   class: ModelClass;
   costEur: number;
@@ -404,11 +399,13 @@ export interface CreateRequest {
   game?: string;
   language?: string;
   mode?: Mode;
+  offer?: string;
   once: string;
   player?: string;
   promptOverride?: Record<string, string>;
   request?: string;
   share?: string;
+  wish?: Wish;
 }
 
 export interface CreateResponse {
@@ -760,6 +757,11 @@ export interface GuestTokenResp {
   token: string;
 }
 
+export interface HalfOption {
+  mode: Mode;
+  needs: Toggle[];
+}
+
 export interface InjectionRequest {
   kind: string;
   text: string;
@@ -1097,8 +1099,8 @@ export interface ObserverState {
 }
 
 export interface OfferOption {
-  customizable: boolean;
   default: Choice;
+  halves: HalfOption[];
   name: string;
   offer: string;
   platform: Platform;
@@ -1106,7 +1108,6 @@ export interface OfferOption {
 }
 
 export interface Options {
-  choosing: boolean;
   offers: OfferOption[];
   settled?: Settled;
 }
@@ -1248,6 +1249,16 @@ export interface PlatformInfo {
   tiers: TierModels[];
   toggles: Toggles;
   userKeys: boolean;
+}
+
+export interface PlayOffer {
+  keyName: string;
+  option: OfferOption;
+  source: string;
+}
+
+export interface PlayOptionsResp {
+  offers: PlayOffer[];
 }
 
 export interface Preference {
@@ -1562,7 +1573,6 @@ export interface SiteRuleTexts {
 }
 
 export interface Snapshot {
-  choosing: boolean;
   conversation?: string;
   over?: Over;
   phases: Record<string, string>;
@@ -2019,6 +2029,12 @@ export interface VoiceSampleResp {
 export interface VoiceSlot {
   choices: VoiceChoice[];
   name: string;
+}
+
+export interface Wish {
+  images?: boolean;
+  sound?: boolean;
+  tier?: Tier;
 }
 
 export interface Workshop {
@@ -2890,28 +2906,6 @@ export class Api<
       }),
 
     /**
-     * @description A choice outside the offer's caveats is refused.
-     *
-     * @name PostApiEngineSessionsIdChoose
-     * @summary Takes the player's choice among a session's offers.
-     * @request POST:/api/engine/sessions/{id}/choose
-     * @secure
-     */
-    postApiEngineSessionsIdChoose: (
-      id: string,
-      data: ChooseRequest,
-      params: RequestParams = {},
-    ) =>
-      this.request<void, Error>({
-        path: `/api/engine/sessions/${id}/choose`,
-        method: "POST",
-        body: data,
-        secure: true,
-        type: "application/json",
-        ...params,
-      }),
-
-    /**
      * @description The provider's id stays server-side, keeping a spendable key and a steerable conversation off the client.
      *
      * @name PostApiEngineSessionsIdConnect
@@ -3723,6 +3717,23 @@ export class Api<
       this.request<FavouriteResp, Error>({
         path: `/api/games/${id}/favourite`,
         method: "POST",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description game: which key pays, the half, the tier, images and sound. Refused as the start would be (denied, paused, no_key, genre, …) when no key can pay; like the game views it asks no provider.
+     *
+     * @name GetApiGamesIdPlayOptions
+     * @summary Lists what the caller may pick before starting a
+     * @request GET:/api/games/{id}/play-options
+     * @secure
+     */
+    getApiGamesIdPlayOptions: (id: string, params: RequestParams = {}) =>
+      this.request<PlayOptionsResp, Error>({
+        path: `/api/games/${id}/play-options`,
+        method: "GET",
         secure: true,
         format: "json",
         ...params,
@@ -4639,6 +4650,21 @@ export class Api<
     getApiPlayTokenInfo: (token: string, params: RequestParams = {}) =>
       this.request<GuestGameInfoResp, Error>({
         path: `/api/play/${token}/info`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description game through a share link: the half, the tier, images and sound on the link's key. Refused as the start would be (no_plays, paused, genre, …). Counts towards the token lock, as it looks up a share token.
+     *
+     * @name GetApiPlayTokenOptions
+     * @summary Lists what a player may pick before starting a
+     * @request GET:/api/play/{token}/options
+     */
+    getApiPlayTokenOptions: (token: string, params: RequestParams = {}) =>
+      this.request<PlayOptionsResp, Error>({
+        path: `/api/play/${token}/options`,
         method: "GET",
         format: "json",
         ...params,

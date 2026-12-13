@@ -783,8 +783,8 @@
           "copy": "Kopier kodebit",
           "incomplete": "Velg hva som skal betale for å få kodebiten.",
           "mode": "Slik spilles spillet",
-          "modeChoose": "Spilleren velger",
-          "modeHint": "Dette spillet kan spilles live eller etter tur. Velg én på forhånd for å hoppe over spørsmålet. Hvis nøkkelen bare støtter én, spilles den modusen.",
+          "modeDefault": "Standard",
+          "modeHint": "Dette spillet kan spilles live eller etter tur. Uten forhåndsvalg spilles det live; hvis nøkkelen bare støtter én av dem, spilles den.",
           "noKeys": "Du har ingen fungerende KI-nøkkel å betale med. Legg til en, eller spør organisasjonen din om en.",
           "noOrganisation": "Innebygging er for en organisasjons spill: spillene som er skrevet i workshopene deres, eller av ledelsen og de ansatte. Dette spillet tilhører ingen organisasjon.",
           "noPages": "Registrer organisasjonens nettsted først: siden spillene deres skal kjøre på. En administrator godkjenner den, og deretter kan spillet starte der.",
@@ -1012,8 +1012,8 @@
       "privacyHintShort": "Kan bli offentlig synlig – ikke bruk ekte navn.",
       "privateShare": {
         "active": "Privat deling er aktiv. Alle med lenken under kan spille dette spillet anonymt.",
-        "aiQualityTier": "KI-kvalitet",
-        "aiQualityTierDescription": "Velg KI-modellkvaliteten for gjester som bruker denne delingslenken.",
+        "aiQualityTier": "AI-kvalitet",
+        "aiQualityTierDescription": "Velg AI-modellkvaliteten for gjester som bruker denne delingslenken.",
         "copyLink": "Kopier lenke",
         "createModalTitle": "Opprett privat delingslenke",
         "description": "Opprett en privat delelenke slik at alle med den kan spille dette spillet anonymt. Du velger hvilken API-nøkkel som betaler for sesjonene.",
@@ -1644,6 +1644,26 @@
       "playGame": "Spill dette spillet",
       "playNow": "Spill nå",
       "selectGameTitle": "Velg et spill",
+      "start": {
+        "details": "Juster innstillinger",
+        "hideDetails": "Skjul innstillinger",
+        "images": "Bilder",
+        "key": "Betales av",
+        "liveKeepsSound": "Når du snakker live, er lyden alltid på.",
+        "play": "Spill",
+        "sound": "Lyd",
+        "source": {
+          "institution_free_use": "Fri bruk fra organisasjonen din",
+          "personal": "Din egen nøkkel",
+          "private_share": "Delt med deg",
+          "sponsor": "Sponsor",
+          "system_free_use": "Fri bruk",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Disse innstillingene gjelder bare for dette spillet; det neste starter igjen med standardinnstillingene.",
+        "tier": "Kvalitet",
+        "title": "Klar til å spille?"
+      },
       "title": "Velg et spill",
       "unfavorite": "Fjern fra favoritter",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Ingen detaljer for denne forbindelsen."
     },
     "launch": {
-      "chooseMode": "Hvordan vil du spille?",
-      "live": "Snakk live",
       "noGame": "Denne siden trenger et spill for å kunne spilles: Åpne den fra siden til et spill.",
-      "rounds": "Ta turer, skriftlig eller muntlig",
       "starting": "Starter spillet…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Dette spillet er over. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil."
     },
     "picture": {
+      "again": "Lag bilder igjen",
       "enlarge": "Forstørr bildet",
-      "scene": "Scenebilde"
+      "scene": "Scenebilde",
+      "stop": "Slutt å lage nye bilder",
+      "unavailable": "Med denne nøkkelen finnes det ingen bilder"
     },
     "pipeline": {
       "compact": "Komprimer tråd",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Sendt til samtalen"
     },
     "problems": {
-      "chooseMode": "Dette spillet kan spilles live eller etter tur: velg én.",
       "denied": "Du har ikke lov til å spille dette spillet.",
       "failed": "Noe gikk galt, og spillet kan ikke fortsette.",
       "genre": "Den tilgjengelige AI-nøkkelen kan ikke kjøre denne typen spill.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Stemmekarakter"
     },
     "status": {
-      "choose": "Velg hvordan du vil spille for å begynne.",
       "connecting": "Kobler til…",
       "ended": "Spillet er over.",
       "over": "Spillet er over.",

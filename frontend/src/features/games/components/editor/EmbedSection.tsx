@@ -85,10 +85,10 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
                 <Stack gap={4}>
                   <Label>{t("games.editor.embed.mode")}</Label>
                   <SegmentedControl
-                    value={panel.mode ?? "choose"}
-                    onChange={(value) => panel.setMode(value === "choose" ? null : (value as Mode))}
+                    value={panel.mode ?? "default"}
+                    onChange={(value) => panel.setMode(value === "default" ? null : (value as Mode))}
                     data={[
-                      { value: "choose", label: t("games.editor.embed.modeChoose") },
+                      { value: "default", label: t("games.editor.embed.modeDefault") },
                       ...panel.modes.map((mode) => ({ value: mode, label: t(`play.launch.${mode}`) })),
                     ]}
                   />

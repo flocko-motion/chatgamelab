@@ -53,6 +53,8 @@ export const queryKeys = {
     ["userSessions", params] as const,
   /** What a share link offers now: its game and plays left. */
   shareInfo: (token: string) => ["shareInfo", token] as const,
+  playOffers: (target: { readonly game: string } | { readonly share: string }) =>
+    ["playOffers", "game" in target ? { game: target.game } : { share: target.share }] as const,
 
   // Users
   users: ["users"] as const,

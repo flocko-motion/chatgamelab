@@ -16,14 +16,13 @@ var both = Toggles{Images: true, AudioOut: true}
 
 // mockAdventureOffer allows low and medium with pictures and narration, and
 // defaults to medium with pictures only.
-func mockAdventureOffer(customizable bool) Offer {
+func mockAdventureOffer() Offer {
 	return Offer{
 		Platform: PlatformMock,
 		ID:       "share-a",
 		Caveats: Caveats{
-			Allow:        map[Tier]Toggles{TierLow: both, TierMedium: both},
-			Default:      Choice{Tier: TierMedium, Toggles: Toggles{Images: true}},
-			Customizable: customizable,
+			Allow:   map[Tier]Toggles{TierLow: both, TierMedium: both},
+			Default: Choice{Tier: TierMedium, Toggles: Toggles{Images: true}},
 		},
 	}
 }
@@ -34,7 +33,7 @@ type game struct {
 	offers []Offer
 }
 
-func (g game) opening() (settlement, []string, bool) { return g.spec.opening(g.offers) }
+func (g game) opening() (settlement, []string) { return g.spec.opening(g.offers) }
 
 func check(g game) []Issue { return Validate(g.spec, g.offers) }
 
@@ -75,46 +74,113 @@ func spent(s *Session, node string) UsageRecord {
 	return UsageRecord{}
 }
 
-// --- When the dialog appears ---
+// --- How a session starts ---
 
-func TestOneFixedOfferStartsAtOnce(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
-	snapshot := s.Snapshot()
-	if snapshot.Choosing || snapshot.Settled == nil {
-		t.Fatalf("snapshot = %+v, want settled without a dialog", snapshot)
+// A session never waits for a choice: it starts on its default.
+func TestASessionStartsAtOnceOnTheDefault(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
+	settled := s.Snapshot().Settled
+	if settled == nil {
+		t.Fatal("the session did not settle")
 	}
-	if got := snapshot.Settled.Choice; got.Tier != TierMedium || got.Toggles != (Toggles{Images: true}) {
+	if got := settled.Choice; got.Tier != TierMedium || got.Toggles != (Toggles{Images: true}) {
 		t.Errorf("settled %+v, want the default", got)
 	}
 }
 
-func TestOneCustomizableOfferWaitsForTheChoice(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(true)))
-	if !s.Snapshot().Choosing {
-		t.Fatal("a customizable offer must show the dialog")
-	}
-	if err := s.Say("hello"); err != ErrChoosing {
-		t.Errorf("Say before the choice = %v, want ErrChoosing", err)
-	}
-}
-
-func TestTwoOffersAlwaysWaitForTheChoice(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false), MockOffer()))
-	options := s.Options()
-	if !options.Choosing || len(options.Offers) != 2 {
-		t.Fatalf("options = %+v, want a dialog with both offers", options)
-	}
-	if err := s.Choose("mock", nil); err != nil {
-		t.Fatal(err)
-	}
-	if s.Snapshot().Choosing {
-		t.Error("still choosing after the choice")
+// With several offers and no wish, the first that can run the game pays.
+func TestSeveralOffersStartOnTheFirstThatRunsTheGame(t *testing.T) {
+	text := mockAdventureOffer()
+	text.Caveats = Caveats{Allow: map[Tier]Toggles{TierLow: {}}, Default: Choice{Tier: TierLow}}
+	s := launchOrFail(t, game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{text, MockOffer()}})
+	if settled := s.Snapshot().Settled; settled == nil || settled.Offer != "mock" {
+		t.Fatalf("settled = %+v, want the offer that runs npc-live", settled)
 	}
 }
 
-// An offer that cannot run the genre is not shown.
+// A default the genre cannot run on gives way to the closest tier it can,
+// with what it needs switched on.
+func TestTheDefaultIsFittedToTheGenresNeeds(t *testing.T) {
+	offer := MockOffer()
+	offer.Caveats = Caveats{
+		Allow:   map[Tier]Toggles{TierLow: {}, TierMedium: {AudioLive: true}},
+		Default: Choice{Tier: TierLow},
+	}
+	s := launchOrFail(t, game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{offer}})
+	if got := s.Snapshot().Settled.Choice; got != (Choice{Tier: TierMedium, Toggles: Toggles{AudioLive: true}}) {
+		t.Errorf("settled %+v, want medium with audio-live", got)
+	}
+}
+
+// A wish starts from the offer's default and changes only what it names:
+// a tier, images, sound.
+func TestAWishChangesOnlyWhatItNames(t *testing.T) {
+	offer := mockAdventureOffer()
+	low, on, off := TierLow, true, false
+	for name, tc := range map[string]struct {
+		wish Wish
+		want Choice
+	}{
+		"nothing":    {Wish{}, Choice{Tier: TierMedium, Toggles: Toggles{Images: true}}},
+		"tier":       {Wish{Tier: &low}, Choice{Tier: TierLow, Toggles: both}},
+		"images off": {Wish{Images: &off}, Choice{Tier: TierMedium}},
+		"sound on":   {Wish{Sound: &on}, Choice{Tier: TierMedium, Toggles: Toggles{Images: true, AudioOut: true, AudioIn: true, AudioLive: true}}},
+	} {
+		t.Run(name, func(t *testing.T) {
+			pref := tc.wish.Preference(offer)
+			if pref.Platform != PlatformMock || pref.Offer != "share-a" || pref.Choice != tc.want {
+				t.Errorf("preference %+v, want %+v on share-a", pref, tc.want)
+			}
+		})
+	}
+}
+
+// A tier wished for brings what that tier allows, as the default does at
+// its own; what the wish names still holds.
+func TestAWishedTierBringsItsFeatures(t *testing.T) {
+	offer := mockAdventureOffer()
+	offer.Caveats.Default = Choice{Tier: TierLow}
+	medium, off := TierMedium, false
+	if got := (Wish{Tier: &medium}).Preference(offer).Choice; got != (Choice{Tier: TierMedium, Toggles: both}) {
+		t.Errorf("medium wished: %+v, want medium with everything it allows", got)
+	}
+	if got := (Wish{Tier: &medium, Images: &off}).Preference(offer).Choice; got != (Choice{Tier: TierMedium, Toggles: Toggles{AudioOut: true}}) {
+		t.Errorf("medium without pictures: %+v", got)
+	}
+}
+
+// A wish beyond what the offer allows is fitted to the closest allowed,
+// without an error: a tier above it, sound it does not allow at that tier.
+func TestAWishIsFittedToTheLimits(t *testing.T) {
+	offer := mockAdventureOffer()
+	high, on := TierHigh, true
+	spec := adventure(offer)
+	pref := Wish{Tier: &high, Sound: &on}.Preference(offer)
+	spec.spec.Preference = &pref
+	if issues := check(spec); hasError(issues) {
+		t.Fatalf("issues = %v, want the wish fitted, not refused", issues)
+	}
+	s := launchOrFail(t, spec)
+	if got := s.Snapshot().Settled.Choice; got != (Choice{Tier: TierMedium, Toggles: both}) {
+		t.Errorf("settled %+v, want medium with pictures and narration", got)
+	}
+}
+
+// A wish never stops the game: what the genre needs stays on.
+func TestAWishKeepsWhatTheGenreNeeds(t *testing.T) {
+	off := false
+	offer := MockOffer()
+	pref := Wish{Sound: &off}.Preference(offer)
+	spec := game{spec: SessionSpec{Subgenre: SubgenreNPCLive, Preference: &pref}, offers: []Offer{offer}}
+	s := launchOrFail(t, spec)
+	if !s.Snapshot().Settled.Choice.Toggles.AudioLive {
+		t.Error("audio-live went off, which npc-live needs")
+	}
+}
+
+// An offer that cannot run the genre is not listed.
 func TestOptionsLeaveOutOffersThatCannotRunTheGenre(t *testing.T) {
-	text := mockAdventureOffer(false)
+	text := mockAdventureOffer()
 	text.Caveats = Caveats{
 		Allow:   map[Tier]Toggles{TierLow: {}},
 		Default: Choice{Tier: TierLow},
@@ -125,17 +191,13 @@ func TestOptionsLeaveOutOffersThatCannotRunTheGenre(t *testing.T) {
 	if len(options.Offers) != 1 || options.Offers[0].Offer != "mock" {
 		t.Errorf("options = %+v, want only the offer that runs npc-live", options.Offers)
 	}
-	// One runnable offer with nothing to choose starts at once.
-	if options.Choosing {
-		t.Error("a single runnable fixed offer must not show a dialog")
-	}
 }
 
-// The options carry what the dialog shows: labels and allowances, models as a detail.
+// The options carry labels and allowances, models as a detail.
 func TestOptionsDescribeEachOffer(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(true)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	offer := s.Options().Offers[0]
-	if offer.Name != "Mock" || !offer.Customizable || len(offer.Tiers) != 2 {
+	if offer.Name != "Mock" || len(offer.Tiers) != 2 {
 		t.Fatalf("offer = %+v", offer)
 	}
 	low := offer.Tiers[0]
@@ -144,98 +206,11 @@ func TestOptionsDescribeEachOffer(t *testing.T) {
 	}
 }
 
-// --- The choice ---
-
-func TestChoiceWithinTheCaveatsStartsTheGame(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(true)))
-	if err := s.Choose("share-a", &Choice{Tier: TierLow}); err != nil {
-		t.Fatal(err)
-	}
-	settled := s.Snapshot().Settled
-	// Less than the default: a lower tier, pictures off.
-	if settled.Choice != (Choice{Tier: TierLow}) {
-		t.Errorf("settled %+v, want low with everything off", settled.Choice)
-	}
-	if settled.Preference.Platform != PlatformMock || settled.Preference.Offer != "share-a" {
-		t.Errorf("preference = %+v, want the platform and the offer's ref", settled.Preference)
-	}
-}
-
-func TestChoiceOutsideTheCaveatsIsRefused(t *testing.T) {
-	for name, choice := range map[string]Choice{
-		"tier not allowed":   {Tier: TierHigh},
-		"toggle not allowed": {Tier: TierLow, Toggles: Toggles{AudioIn: true}},
-		"unknown tier":       {Tier: "luxurious"},
-	} {
-		t.Run(name, func(t *testing.T) {
-			s := launchOrFail(t, adventure(mockAdventureOffer(true)))
-			if err := s.Choose("share-a", &choice); err == nil {
-				t.Error("a choice outside the caveats was accepted")
-			}
-			if !s.Snapshot().Choosing {
-				t.Error("a refused choice must leave the dialog up")
-			}
-		})
-	}
-}
-
-// With customizable off the default applies, whatever the player sends.
-func TestChoiceOnAFixedOfferTakesTheDefault(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false), MockOffer()))
-	if err := s.Choose("share-a", &Choice{Tier: TierLow, Toggles: both}); err != nil {
-		t.Fatal(err)
-	}
-	if got := s.Snapshot().Settled.Choice; got != (Choice{Tier: TierMedium, Toggles: Toggles{Images: true}}) {
-		t.Errorf("settled %+v, want the default", got)
-	}
-}
-
-func TestChoiceMustMeetTheGenresNeeds(t *testing.T) {
-	custom := MockOffer()
-	custom.Caveats.Customizable = true
-	s := launchOrFail(t, game{spec: SessionSpec{Subgenre: SubgenreNPCLive}, offers: []Offer{custom}})
-	err := s.Choose("mock", &Choice{Tier: TierLow, Toggles: Toggles{Images: true}})
-	if err == nil || !strings.Contains(err.Error(), "audio-live") {
-		t.Errorf("err = %v, want the missing audio-live refused", err)
-	}
-}
-
-// Nothing runs before the choice, so nothing is billed.
-func TestNothingIsBilledBeforeTheChoice(t *testing.T) {
-	s := launchOrFail(t, game{spec: SessionSpec{Subgenre: SubgenreNPCLive, Scenario: "a keeper"}, offers: []Offer{
-		MockOffer(), secondMock(),
-	}})
-	time.Sleep(150 * time.Millisecond)
-	if cost := s.Usage().TotalCost; cost != 0 {
-		t.Fatalf("billed %v before the choice", cost)
-	}
-	if s.Snapshot().Started {
-		t.Fatal("the game started before the choice")
-	}
-
-	if err := s.Choose("mock", nil); err != nil {
-		t.Fatal(err)
-	}
-	eventually(t, "the game to start", func() bool { return s.Snapshot().Started })
-}
-
-// A reloading page finds the session still choosing, and the same options.
-func TestReloadWhileChoosingShowsTheDialogAgain(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(true), MockOffer()))
-	first, again := s.Options(), s.Options()
-	if !s.Snapshot().Choosing || !again.Choosing || len(again.Offers) != len(first.Offers) {
-		t.Errorf("reload saw %+v, want the dialog as before", again)
-	}
-	if len(s.Topology().Nodes) == 0 {
-		t.Error("the graph must be there while choosing")
-	}
-}
-
 // --- Toggles during play ---
 
 // Pictures off stops new pictures and their billing; pictures already made stay.
 func TestImagesOffStopsNewPicturesAndTheirBilling(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	// The opening makes the first picture, before the player acts.
 	eventually(t, "the opening's picture", func() bool { return spent(s, "image").Images == 1 })
 	eventually(t, "the opening's prose", func() bool { return spent(s, "expand").OutputTokens > 0 })
@@ -261,7 +236,7 @@ func TestImagesOffStopsNewPicturesAndTheirBilling(t *testing.T) {
 }
 
 func TestToggleOnNeedsTheOffersAllowance(t *testing.T) {
-	narrow := mockAdventureOffer(false)
+	narrow := mockAdventureOffer()
 	narrow.Caveats.Allow = map[Tier]Toggles{TierMedium: {Images: true}}
 	s := launchOrFail(t, adventure(narrow))
 	if err := s.SetToggle(ToggleAudioOut, true); err == nil {
@@ -278,7 +253,7 @@ func TestToggleOnNeedsTheOffersAllowance(t *testing.T) {
 // A toggle off at the start has a wired block that does nothing: narration
 // off, Expand speaks nothing and bills no audio, and stays wired.
 func TestToggleOffLeavesItsBlockUnbilled(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	if err := s.Say("I cross the bridge"); err != nil {
 		t.Fatal(err)
 	}
@@ -299,7 +274,7 @@ func storedPreference(tier Tier, toggles Toggles) *Preference {
 }
 
 func TestStoredPreferenceSkipsTheDialog(t *testing.T) {
-	spec := adventure(mockAdventureOffer(true), MockOffer())
+	spec := adventure(mockAdventureOffer(), MockOffer())
 	spec.spec.Preference = storedPreference(TierLow, both)
 	s := launchOrFail(t, spec)
 	settled := s.Snapshot().Settled
@@ -310,7 +285,7 @@ func TestStoredPreferenceSkipsTheDialog(t *testing.T) {
 
 // A share that no longer allows what the player chose gives way rather than refusing.
 func TestStoredPreferenceIsFittedToTheOffers(t *testing.T) {
-	narrow := mockAdventureOffer(false)
+	narrow := mockAdventureOffer()
 	narrow.Caveats.Allow = map[Tier]Toggles{TierLow: {AudioOut: true}}
 	narrow.Caveats.Default = Choice{Tier: TierLow}
 	spec := adventure(narrow)
@@ -352,11 +327,11 @@ func TestClosestTier(t *testing.T) {
 }
 
 func TestStoredPreferenceKeepsItsSource(t *testing.T) {
-	other := mockAdventureOffer(false)
+	other := mockAdventureOffer()
 	other.ID = "share-b"
-	spec := adventure(other, mockAdventureOffer(false))
+	spec := adventure(other, mockAdventureOffer())
 	spec.spec.Preference = storedPreference(TierMedium, Toggles{})
-	if settled, _, _ := spec.opening(); settled.offer.ID != "share-a" {
+	if settled, _ := spec.opening(); settled.offer.ID != "share-a" {
 		t.Errorf("settled on offer %q, want the one the preference names", settled.offer.ID)
 	}
 }
@@ -373,8 +348,8 @@ func TestStoredPreferenceNeverChangesPlatform(t *testing.T) {
 // --- Adapting a running session ---
 
 func TestAdaptGivesWayToANarrowerShare(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
-	narrow := mockAdventureOffer(false)
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
+	narrow := mockAdventureOffer()
 	narrow.Caveats.Allow = map[Tier]Toggles{TierLow: {}}
 	narrow.Caveats.Default = Choice{Tier: TierLow}
 	if err := s.Adapt([]Offer{narrow}); err != nil {
@@ -386,7 +361,7 @@ func TestAdaptGivesWayToANarrowerShare(t *testing.T) {
 	}
 
 	// The share is restored: the wish comes back.
-	if err := s.Adapt([]Offer{mockAdventureOffer(false)}); err != nil {
+	if err := s.Adapt([]Offer{mockAdventureOffer()}); err != nil {
 		t.Fatal(err)
 	}
 	if got := s.Snapshot().Settled.Choice; got != (Choice{Tier: TierMedium, Toggles: Toggles{Images: true}}) {
@@ -432,8 +407,8 @@ func reduced(s *Session) []string {
 // The report names the toggles lost, so the player is told only what went:
 // pictures taken away with the sound kept says pictures.
 func TestAFeatureTakenAwayIsNamed(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
-	soundOnly := mockAdventureOffer(false)
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
+	soundOnly := mockAdventureOffer()
 	soundOnly.Caveats.Allow = map[Tier]Toggles{TierMedium: {AudioOut: true}}
 	soundOnly.Caveats.Default = Choice{Tier: TierMedium, Toggles: Toggles{AudioOut: true}}
 	if err := s.Adapt([]Offer{soundOnly}); err != nil {
@@ -446,16 +421,16 @@ func TestAFeatureTakenAwayIsNamed(t *testing.T) {
 // as a turn on them would.
 func TestResumeOnNarrowerOffersSaysWhatWasLost(t *testing.T) {
 	store := &MemoryPersist{}
-	spec := adventure(mockAdventureOffer(false)).spec
+	spec := adventure(mockAdventureOffer()).spec
 	spec.ID = "narrowed"
 	spec.Persist = store
-	first, err := Launch(context.Background(), spec, []Offer{mockAdventureOffer(false)})
+	first, err := Launch(context.Background(), spec, []Offer{mockAdventureOffer()})
 	if err != nil {
 		t.Fatal(err)
 	}
 	first.Close()
 
-	textOnly := mockAdventureOffer(false)
+	textOnly := mockAdventureOffer()
 	textOnly.Caveats.Allow = map[Tier]Toggles{TierLow: {}}
 	textOnly.Caveats.Default = Choice{Tier: TierLow}
 	resumed, err := Resume(context.Background(), "narrowed", store, []Offer{textOnly}, nil)
@@ -469,8 +444,8 @@ func TestResumeOnNarrowerOffersSaysWhatWasLost(t *testing.T) {
 // A narrower share that takes away a feature the player had says so by a
 // code, so the player hears it in their own language and nothing of why.
 func TestAdaptThatTakesAFeatureAwaySaysSo(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
-	narrow := mockAdventureOffer(false)
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
+	narrow := mockAdventureOffer()
 	narrow.Caveats.Allow = map[Tier]Toggles{TierLow: {}}
 	narrow.Caveats.Default = Choice{Tier: TierLow}
 	if err := s.Adapt([]Offer{narrow}); err != nil {
@@ -489,7 +464,7 @@ func TestAdaptThatTakesAFeatureAwaySaysSo(t *testing.T) {
 // Offers that leave the session as it is change nothing: no new settling,
 // no adapters replaced, so a platform may pass them before every turn.
 func TestAdaptToTheSameOfferChangesNothing(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	settledEvents := func() int {
 		n := 0
 		for _, ev := range s.History() {
@@ -500,7 +475,7 @@ func TestAdaptToTheSameOfferChangesNothing(t *testing.T) {
 		return n
 	}
 	before := settledEvents()
-	if err := s.Adapt([]Offer{mockAdventureOffer(false)}); err != nil {
+	if err := s.Adapt([]Offer{mockAdventureOffer()}); err != nil {
 		t.Fatal(err)
 	}
 	if got := settledEvents(); got != before {
@@ -512,7 +487,7 @@ func TestAdaptToTheSameOfferChangesNothing(t *testing.T) {
 }
 
 func TestAdaptToAnotherPlatformEndsTheSession(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	if err := s.Adapt([]Offer{oneOffer(PlatformOpenAI, TierLow, both)}); err == nil {
 		t.Fatal("a session switched platform")
 	}
@@ -527,21 +502,21 @@ func TestAdaptToAnotherPlatformEndsTheSession(t *testing.T) {
 // the preference.
 func TestSettlingIsAnnouncedAndStored(t *testing.T) {
 	store := &MemoryPersist{}
-	spec := adventure(mockAdventureOffer(true))
+	spec := adventure(mockAdventureOffer())
 	spec.spec.Persist = store
 	spec.spec.ID = "announced"
-	s := launchOrFail(t, spec)
-	if err := s.Choose("share-a", &Choice{Tier: TierLow, Toggles: both}); err != nil {
-		t.Fatal(err)
-	}
+	low, on := TierLow, true
+	pref := Wish{Tier: &low, Sound: &on}.Preference(mockAdventureOffer())
+	spec.spec.Preference = &pref
+	launchOrFail(t, spec)
 
 	eventually(t, "the preference to be stored", func() bool {
 		stored, err := store.LoadState(context.Background(), "announced")
 		return err == nil && stored.Spec.Preference != nil
 	})
 	stored, _ := store.LoadState(context.Background(), "announced")
-	if pref := stored.Spec.Preference; pref.Tier != TierLow || pref.Toggles != both || pref.Offer != "share-a" {
-		t.Errorf("stored %+v, want the player's choice", pref)
+	if pref := stored.Spec.Preference; pref.Tier != TierLow || !pref.Toggles.Images || !pref.Toggles.AudioOut || pref.Offer != "share-a" {
+		t.Errorf("stored %+v, want the player's wish", pref)
 	}
 }
 
@@ -594,7 +569,7 @@ func TestVoiceChoicesOnlyWarn(t *testing.T) {
 // A broken offer is left out: its errors become warnings, and only a spec
 // with no usable offer is refused.
 func TestBrokenOffersAreLeftOut(t *testing.T) {
-	outside := mockAdventureOffer(false)
+	outside := mockAdventureOffer()
 	outside.Caveats.Default = Choice{Tier: TierHigh}
 	lacking := oneOffer(PlatformMistral, TierLow, Toggles{AudioLive: true})
 	keyless := oneOffer(PlatformOpenAI, TierLow, Toggles{})
@@ -639,23 +614,23 @@ func TestBrokenOffersAreLeftOut(t *testing.T) {
 
 // An ID an earlier offer uses leaves the later one out.
 func TestDuplicateIDIsLeftOut(t *testing.T) {
-	custom := MockOffer()
-	custom.Caveats.Customizable = true
-	spec := adventure(MockOffer(), custom)
+	other := MockOffer()
+	other.Caveats.Default.Tier = TierLow
+	spec := adventure(MockOffer(), other)
 	if issues := check(spec); hasError(issues) || !hasWarningAt(issues, "offers[1].id") {
 		t.Errorf("issues = %v, want the second offer left out", issues)
 	}
 	s := launchOrFail(t, spec)
-	if s.Snapshot().Choosing {
-		t.Error("the left-out customizable offer still asked for a choice")
+	if got := s.Snapshot().Settled.Choice.Tier; got != TierMedium {
+		t.Errorf("settled at %s, want the first offer's default", got)
 	}
 }
 
 func TestAdaptLeavesOutBrokenOffers(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
-	broken := mockAdventureOffer(false)
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
+	broken := mockAdventureOffer()
 	broken.Caveats.Default = Choice{Tier: TierHigh}
-	sound := mockAdventureOffer(false)
+	sound := mockAdventureOffer()
 	sound.ID = "share-b"
 	if err := s.Adapt([]Offer{broken, sound}); err != nil {
 		t.Fatalf("a broken offer next to a sound one ended the session: %v", err)
@@ -671,7 +646,7 @@ func TestAdaptLeavesOutBrokenOffers(t *testing.T) {
 // Nobody reads the stream: events pile up to the buffer's end, and the
 // session must still answer.
 func TestNoReaderNeverHangsTheSession(t *testing.T) {
-	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s := launchOrFail(t, adventure(mockAdventureOffer()))
 	for i := range 2 * subscriberBuffer {
 		if err := s.SetToggle(ToggleImages, i%2 == 0); err != nil {
 			t.Fatal(err)
@@ -730,4 +705,23 @@ func secondMock() Offer {
 	o := MockOffer()
 	o.ID = "mock-2"
 	return o
+}
+
+// An offer as the platform's start panel shows it: the halves of the genre it
+// runs, with what each needs, and its tiers.
+func TestDescribeOfferListsTheHalvesItRuns(t *testing.T) {
+	text := Offer{Platform: PlatformMock, ID: "text", Caveats: Caveats{
+		Allow:   map[Tier]Toggles{TierMedium: {Images: true}},
+		Default: Choice{Tier: TierMedium, Toggles: Toggles{Images: true}},
+	}}
+	if got := DescribeOffer(GenreNPC, text).Halves; len(got) != 1 || got[0].Mode != ModeRounds {
+		t.Errorf("halves %+v, want rounds only", got)
+	}
+	both := DescribeOffer(GenreNPC, MockOffer())
+	if len(both.Halves) != 2 || both.Halves[0].Mode != ModeLive || !slices.Contains(both.Halves[0].Needs, ToggleAudioLive) {
+		t.Errorf("halves %+v, want live (needing audio-live), then rounds", both.Halves)
+	}
+	if both.Offer != "mock" || both.Name != "Mock" || len(both.Tiers) != 3 || both.Default.Tier != TierMedium {
+		t.Errorf("offer %+v", both)
+	}
 }

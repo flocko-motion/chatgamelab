@@ -783,8 +783,8 @@
           "copy": "Kodu kopyala",
           "incomplete": "Kod parçacığını almak için neyin ödeme yaptığını seçin.",
           "mode": "Oyunun oynanma şekli",
-          "modeChoose": "Oyuncu seçer",
-          "modeHint": "Bu oyun canlı veya sırayla oynanabilir. Soruyu atlamak için birini önceden seç; anahtar yalnızca birini destekliyorsa o seçenek oynanır.",
+          "modeDefault": "Varsayılan",
+          "modeHint": "Bu oyun canlı veya sırayla oynanabilir. Ön seçim yoksa canlı oynanır; anahtar yalnızca birini destekliyorsa o oynanır.",
           "noKeys": "Ödeme yapmak için kullanabileceğin çalışan bir yapay zekâ anahtarın yok. Bir tane ekle veya kuruluşundan iste.",
           "noOrganisation": "Gömme özelliği bir kuruluşun oyunları içindir: atölyelerinde veya yöneticileri ve çalışanları tarafından yazılan oyunlar. Bu oyun herhangi bir kuruluşa ait değil.",
           "noPages": "Önce kuruluşunuzun web sitesini kaydedin: oyunlarınızın çalışacağı sayfayı. Bir yönetici bunu onayladıktan sonra oyun orada başlayabilir.",
@@ -1644,6 +1644,26 @@
       "playGame": "Bu oyunu oyna",
       "playNow": "Hemen oyna",
       "selectGameTitle": "Bir Oyun Seç",
+      "start": {
+        "details": "Ayarları düzenle",
+        "hideDetails": "Ayarları gizle",
+        "images": "Görseller",
+        "key": "Ödeyen",
+        "liveKeepsSound": "Canlı konuşmada ses her zaman açık kalır.",
+        "play": "Oyna",
+        "sound": "Ses",
+        "source": {
+          "institution_free_use": "Kuruluşunun ücretsiz kullanımı",
+          "personal": "Kendi anahtarın",
+          "private_share": "Seninle paylaşıldı",
+          "sponsor": "Sponsor",
+          "system_free_use": "Ücretsiz kullanım",
+          "workshop": "Atölye"
+        },
+        "thisGameOnly": "Bu ayarlar yalnızca bu oyun için geçerlidir; sonraki oyun yine varsayılan ayarlarla başlar.",
+        "tier": "Kalite",
+        "title": "Oynamaya hazır mısın?"
+      },
       "title": "Oyun Seç",
       "unfavorite": "Favorilerden çıkar",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Bu bağlantı için ayrıntı yok."
     },
     "launch": {
-      "chooseMode": "Nasıl oynamak istiyorsun?",
-      "live": "Canlı konuş",
       "noGame": "Bu sayfada oynanacak bir oyun gerekiyor: Bir oyunun sayfasından aç.",
-      "rounds": "Sırayla, yazarak veya konuşarak",
       "starting": "Oyun başlatılıyor…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
     },
     "picture": {
+      "again": "Yeniden resim oluştur",
       "enlarge": "Resmi büyüt",
-      "scene": "Sahne resmi"
+      "scene": "Sahne resmi",
+      "stop": "Yeni resim oluşturmayı durdur",
+      "unavailable": "Bu anahtarla resim yok"
     },
     "pipeline": {
       "compact": "Konuyu sıkıştır",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Konuşmaya gönderildi"
     },
     "problems": {
-      "chooseMode": "Bu oyun canlı veya sırayla oynanabilir: birini seç.",
       "denied": "Bu oyunu oynamana izin verilmiyor.",
       "failed": "Bir şeyler ters gitti ve oyun devam edemiyor.",
       "genre": "Kullanılabilir yapay zekâ anahtarı bu tür bir oyunu çalıştıramıyor.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Ses tarzı"
     },
     "status": {
-      "choose": "Başlamak için nasıl oynamak istediğini seç.",
       "connecting": "Bağlanıyor…",
       "ended": "Oyun sona erdi.",
       "over": "Oyun sona erdi.",

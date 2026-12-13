@@ -26,9 +26,15 @@ type CreateRequest struct {
 	// repeat within OnceWindow answers the same session.
 	Once string `json:"once"`
 	// Mode is the player's wish, live or rounds, for a game whose genre
-	// plays both on the offers at hand; without one, such a game is refused
-	// with choose_mode for the player to choose. A wish, never a lock.
+	// plays both on the offers at hand; without one, it plays live. A wish,
+	// never a lock.
 	Mode engine.Mode `json:"mode,omitempty"`
+	// Offer names the key share the player wishes to pay, by its offer's ID;
+	// without one, or with one that cannot pay, the first that can pays.
+	Offer string `json:"offer,omitempty"`
+	// Wish is the tier, images and sound the player asks for, each optional;
+	// what the limits do not allow is fitted to the closest allowed.
+	Wish *engine.Wish `json:"wish,omitempty"`
 	// PromptOverride adapts the genre's prompts by name before the session
 	// starts; whoever serves the engine decides who may.
 	PromptOverride map[string]string `json:"promptOverride,omitempty"`
@@ -87,30 +93,6 @@ func (e InputEndpoint) Handle(ctx context.Context, req InputRequest) (Accepted, 
 		return Accepted{}, badRequest("the input carries neither text nor audio")
 	}
 	if err != nil {
-		return Accepted{}, rejected(err)
-	}
-	return Accepted{}, nil
-}
-
-// ChooseRequest is the player's choice among the session's offers.
-type ChooseRequest struct {
-	ID     string         `path:"id"`
-	Offer  string         `json:"offer"`
-	Choice *engine.Choice `json:"choice,omitempty"`
-}
-
-// ChooseEndpoint takes the player's choice; one outside the offer's caveats is refused.
-type ChooseEndpoint struct{ API *API }
-
-func (ChooseEndpoint) Method() string             { return "POST" }
-func (ChooseEndpoint) Path() string               { return "/api/engine/sessions/{id}/choose" }
-func (ChooseEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthNone }
-func (e ChooseEndpoint) Handle(ctx context.Context, req ChooseRequest) (Accepted, error) {
-	s, err := e.API.Session(ctx, req.ID)
-	if err != nil {
-		return Accepted{}, err
-	}
-	if err := s.Choose(req.Offer, req.Choice); err != nil {
 		return Accepted{}, rejected(err)
 	}
 	return Accepted{}, nil

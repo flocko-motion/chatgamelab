@@ -236,5 +236,9 @@ export {
   useCreateSession,
   useOpenSession,
   useFetchShareInfo,
+  useFetchPlayOffers,
+  useGamePlayOffers,
   type NewSession,
+  type PlayTarget,
+  type StartWishes,
 } from "./usePlay";

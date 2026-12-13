@@ -783,8 +783,8 @@
           "copy": "Kopiraj isječak",
           "incomplete": "Odaberite što plaća kako biste dobili isječak koda.",
           "mode": "Način igranja",
-          "modeChoose": "Igrač odabire",
-          "modeHint": "Ova se igra može igrati uživo ili naizmjenično. Odaberite jednu opciju unaprijed kako biste preskočili pitanje; ako ključ podržava samo jednu opciju, igra se na taj način.",
+          "modeDefault": "Zadano",
+          "modeHint": "Ova se igra može igrati uživo ili naizmjenično. Bez unaprijed odabranog načina igra se uživo; ako ključ podržava samo jedan način, igra se na taj način.",
           "noKeys": "Nemate nijedan ispravan ključ umjetne inteligencije za plaćanje. Dodajte ga ili zatražite od svoje organizacije.",
           "noOrganisation": "Ugrađivanje je namijenjeno igrama organizacije: igrama izrađenima na njezinim radionicama ili igrama njezina vodstva i zaposlenika. Ova igra ne pripada nijednoj organizaciji.",
           "noPages": "Najprije registrirajte web-stranicu svoje organizacije: stranicu na kojoj će se pokretati vaše igre. Administrator je odobrava, a zatim se igra ondje može pokrenuti.",
@@ -1644,6 +1644,26 @@
       "playGame": "Igraj ovu igru",
       "playNow": "Igraj sada",
       "selectGameTitle": "Odaberi igru",
+      "start": {
+        "details": "Prilagodi postavke",
+        "hideDetails": "Sakrij postavke",
+        "images": "Slike",
+        "key": "Plaća",
+        "liveKeepsSound": "Tijekom razgovora uživo zvuk je uvijek uključen.",
+        "play": "Igraj",
+        "sound": "Zvuk",
+        "source": {
+          "institution_free_use": "Slobodno korištenje vaše organizacije",
+          "personal": "Vaš vlastiti ključ",
+          "private_share": "Podijeljeno s vama",
+          "sponsor": "Sponzor",
+          "system_free_use": "Slobodno korištenje",
+          "workshop": "Radionica"
+        },
+        "thisGameOnly": "Ove postavke vrijede samo za ovu igru; sljedeća ponovno počinje sa zadanim postavkama.",
+        "tier": "Kvaliteta",
+        "title": "Spremni za igru?"
+      },
       "title": "Odaberi igru",
       "unfavorite": "Ukloni iz favorita",
       "unplayable": {
@@ -2371,10 +2391,7 @@
       "wireNoDetail": "Za ovu vezu nema pojedinosti."
     },
     "launch": {
-      "chooseMode": "Kako želite igrati?",
-      "live": "Razgovaraj uživo",
       "noGame": "Ovoj je stranici potrebna igra: otvorite je sa stranice neke igre.",
-      "rounds": "Igraj naizmjenično, tipkanjem ili govorom",
       "starting": "Igra se pokreće…"
     },
     "over": {
@@ -2382,8 +2399,11 @@
       "unknown": "Ova je igra završena. I dalje možete pročitati sve što je rečeno i započeti novu igru kad god želite."
     },
     "picture": {
+      "again": "Ponovno izrađuj slike",
       "enlarge": "Povećaj sliku",
-      "scene": "Slika scene"
+      "scene": "Slika scene",
+      "stop": "Prestani izrađivati nove slike",
+      "unavailable": "S ovim ključem nema slika"
     },
     "pipeline": {
       "compact": "Sažmi nit",
@@ -2405,7 +2425,6 @@
       "injectionSent": "Poslano u razgovor"
     },
     "problems": {
-      "chooseMode": "Ova se igra može igrati uživo ili naizmjenično: odaberite jednu opciju.",
       "denied": "Ne smijete igrati ovu igru.",
       "failed": "Nešto je pošlo po zlu i igra se ne može nastaviti.",
       "genre": "Dostupni ključ umjetne inteligencije ne može pokretati ovu vrstu igre.",
@@ -2464,7 +2483,6 @@
       "voiceStyle": "Stil glasa"
     },
     "status": {
-      "choose": "Odaberite način igranja za početak.",
       "connecting": "Povezivanje…",
       "ended": "Igra je završila.",
       "over": "Igra je završena.",

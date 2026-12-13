@@ -5,6 +5,9 @@
 package testutil
 
 import (
+	"fmt"
+	"time"
+
 	"cgl/apiclient"
 
 	"github.com/google/uuid"
@@ -15,6 +18,8 @@ type NewSession struct {
 	game, share, language, once string
 	hostPlayer, hostRequest     string
 	mode                        string
+	offer                       string
+	wish                        *apiclient.Wish
 }
 
 // ForGame creates a session of a game.
@@ -35,6 +40,40 @@ func (n NewSession) InLanguage(language string) NewSession { n.language = langua
 
 // InMode asks to play live or in rounds, for a game whose genre plays both.
 func (n NewSession) InMode(mode string) NewSession { n.mode = mode; return n }
+
+// PaidBy wishes for the key share with that offer ID to pay, as the start
+// panel names it.
+func (n NewSession) PaidBy(offer string) NewSession { n.offer = offer; return n }
+
+// AtTier wishes for a tier: low, medium or high.
+func (n NewSession) AtTier(tier string) NewSession {
+	t := apiclient.Tier(tier)
+	n.wish = withWish(n.wish)
+	n.wish.Tier = &t
+	return n
+}
+
+// WithImages wishes for pictures on or off.
+func (n NewSession) WithImages(on bool) NewSession {
+	n.wish = withWish(n.wish)
+	n.wish.Images = &on
+	return n
+}
+
+// WithSound wishes for sound on or off.
+func (n NewSession) WithSound(on bool) NewSession {
+	n.wish = withWish(n.wish)
+	n.wish.Sound = &on
+	return n
+}
+
+func withWish(w *apiclient.Wish) *apiclient.Wish {
+	if w == nil {
+		return &apiclient.Wish{}
+	}
+	copied := *w
+	return &copied
+}
 
 // Once sends a one-time key; without one, every creation gets a fresh key.
 func (n NewSession) Once(key string) NewSession { n.once = key; return n }
@@ -63,7 +102,23 @@ func (n NewSession) request() apiclient.CreateRequest {
 		mode := apiclient.Mode(n.mode)
 		req.Mode = &mode
 	}
+	if n.offer != "" {
+		req.Offer = &n.offer
+	}
+	req.Wish = n.wish
 	return req
+}
+
+// GamePlayOptions is what the caller may pick before starting a game: the
+// keys that can pay, the default first.
+func (c caller) GamePlayOptions(gameID string) (PlayOptions, error) {
+	return decode[PlayOptions](c.api.GetApiGamesIdPlayOptionsWithResponse(ctx(), gameID))
+}
+
+// SharePlayOptions is what the caller may pick before starting a game
+// through a share link.
+func (c caller) SharePlayOptions(token string) (PlayOptions, error) {
+	return decode[PlayOptions](c.api.GetApiPlayTokenOptionsWithResponse(ctx(), token))
 }
 
 // CreateSession creates a session, as the caller's playback-engine does, and
@@ -76,6 +131,22 @@ func (c caller) CreateSession(n NewSession) (string, error) {
 // SessionState is a session's state.
 func (c caller) SessionState(sessionID string) (Snapshot, error) {
 	return decode[Snapshot](c.api.GetApiEngineSessionsIdStateWithResponse(ctx(), sessionID))
+}
+
+// SettledState is a session's state once it reports what it runs on;
+// an error when it has not within a few seconds.
+func (c caller) SettledState(sessionID string) (Snapshot, error) {
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		state, err := c.SessionState(sessionID)
+		if err != nil || state.Settled != nil {
+			return state, err
+		}
+		if time.Now().After(deadline) {
+			return state, fmt.Errorf("session %s never settled", sessionID)
+		}
+		time.Sleep(50 * time.Millisecond)
+	}
 }
 
 // SessionTopology is the shape of a session's game.

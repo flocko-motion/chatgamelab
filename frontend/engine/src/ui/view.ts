@@ -236,7 +236,7 @@ export class View {
    * dots, under the name Insights gives it, so a player sees it is not stuck.
    */
   #renderPreparing(state: PlaybackEngineState): void {
-    const running = state.connection === "open" && !state.choosing ? preparing(state) : [];
+    const running = state.connection === "open" ? preparing(state) : [];
     const list = this.elements.preparing;
     list.hidden = running.length === 0;
     const shown = [...list.children].map((line) => (line as HTMLElement).dataset.node);
@@ -548,7 +548,6 @@ export class View {
     }
     // Over: no controls at all; the feed's last line says why.
     if (state.over) return stopped(text("status.over"));
-    if (state.choosing) return stopped(text("status.choose"));
     if (!state.started) return waiting(text("status.settingScene"));
     // A live genre waits for the player's audio connection; once its control exists, that speaks.
     if (voiceMode(state) === "full-duplex" && audio === null) return waiting(text("status.wakingCharacter"));

@@ -82,7 +82,7 @@ func TestPickSubgenre(t *testing.T) {
 		want    Subgenre
 		problem Problem
 	}{
-		{"both fit, none asked", GenreNPC, "", []Offer{live}, "", ProblemChooseMode},
+		{"both fit, none asked", GenreNPC, "", []Offer{live}, SubgenreNPCLive, ""},
 		{"both fit, live asked", GenreNPC, ModeLive, []Offer{live}, SubgenreNPCLive, ""},
 		{"both fit, rounds asked", GenreNPC, ModeRounds, []Offer{live}, SubgenreNPCRounds, ""},
 		{"only rounds fits", GenreNPC, "", []Offer{plain}, SubgenreNPCRounds, ""},
@@ -90,7 +90,7 @@ func TestPickSubgenre(t *testing.T) {
 		{"one half", GenreAdventure, "", []Offer{live}, SubgenreAdventureRounds, ""},
 		{"the missing half asked", GenreAdventure, ModeLive, []Offer{live}, SubgenreAdventureRounds, ""},
 		{"no half fits", GenreDiscussion, "", []Offer{plain}, "", ProblemGenre},
-		{"either offer", GenreNPC, "", []Offer{plain, live}, "", ProblemChooseMode},
+		{"either offer", GenreNPC, "", []Offer{plain, live}, SubgenreNPCLive, ""},
 	}
 	for _, c := range cases {
 		got, err := PickSubgenre(c.genre, c.mode, c.offers)
@@ -376,9 +376,9 @@ func TestSpecResolvesItsHalf(t *testing.T) {
 			t.Errorf("%+v resolved to %s/%s, %v; want %s/%s", c.spec, got.Genre, got.Subgenre, err, c.genre, c.half)
 		}
 	}
-	_, err := SessionSpec{Genre: GenreNPC}.resolved([]Offer{MockOffer()})
-	if err == nil || RefusalOf(err).Problem != ProblemChooseMode {
-		t.Errorf("both halves fitting and no wish: %v, want choose_mode", err)
+	got, err := SessionSpec{Genre: GenreNPC}.resolved([]Offer{MockOffer()})
+	if err != nil || got.Subgenre != SubgenreNPCLive {
+		t.Errorf("both halves fitting and no wish: %s, %v; want the first half, live", got.Subgenre, err)
 	}
 	issues := Validate(SessionSpec{Genre: GenreAdventure, Subgenre: SubgenreNPCLive}, []Offer{MockOffer()})
 	if !hasError(issues) {

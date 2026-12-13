@@ -85,13 +85,21 @@ The snippet carries `data-token`, `data-player` and `data-request`, and
 `data-mode` when a way to play is preselected on the Sharing page. The others
 you add yourself.
 
+`data-mode`, `data-tier`, `data-images` and `data-sound` are wishes: a
+missing one means the game's default, and what the paying key does not
+allow gives way to the closest it does, without an error. The game starts
+straight away.
+
 | Attribute on `[data-cgl-embed]` | Required | Meaning |
 |---|---|---|
 | `data-token` | yes | The game's embed token, set by the Sharing page. |
 | `data-player` | yes | Your ID of the visitor. The same player ID plays as the same guest; another ID is another guest. |
 | `data-request` | yes | Your ID of this page view. Your callback checks it, so a copied snippet starts nothing. |
 | `data-lang` | no | The player's language, such as `de`; the browser's otherwise. |
-| `data-mode` | no | `live` or `rounds`, for a game that plays both ways: the player is not asked. Where only one way works, that one plays. |
+| `data-mode` | no | `live` or `rounds`, for a game that plays both ways; `live` otherwise. Where only one way works, that one plays. |
+| `data-tier` | no | `low`, `medium` or `high`: the quality the game plays at. |
+| `data-images` | no | `on` or `off`: whether the game draws pictures. |
+| `data-sound` | no | `on` or `off`: whether the game speaks and listens. A live conversation always keeps the sound on. |
 | `data-css` | no | An `https` address of a stylesheet, loaded as well as the `<style data-cgl>` blocks. |
 | `data-title` | no | The frame's title for screen readers; "Game" otherwise. |
 

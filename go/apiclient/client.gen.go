@@ -1144,12 +1144,6 @@ type Choice struct {
 	Toggles Toggles `json:"toggles"`
 }
 
-// ChooseRequest defines model for ChooseRequest.
-type ChooseRequest struct {
-	Choice *Choice `json:"choice,omitempty"`
-	Offer  string  `json:"offer"`
-}
-
 // ClassCost defines model for ClassCost.
 type ClassCost struct {
 	Class   ModelClass `json:"class"`
@@ -1264,11 +1258,13 @@ type CreateRequest struct {
 	Game           *string            `json:"game,omitempty"`
 	Language       *string            `json:"language,omitempty"`
 	Mode           *Mode              `json:"mode,omitempty"`
+	Offer          *string            `json:"offer,omitempty"`
 	Once           string             `json:"once"`
 	Player         *string            `json:"player,omitempty"`
 	PromptOverride *map[string]string `json:"promptOverride,omitempty"`
 	Request        *string            `json:"request,omitempty"`
 	Share          *string            `json:"share,omitempty"`
+	Wish           *Wish              `json:"wish,omitempty"`
 }
 
 // CreateResponse defines model for CreateResponse.
@@ -1647,6 +1643,12 @@ type GuestTokenResp struct {
 	Token string `json:"token"`
 }
 
+// HalfOption defines model for HalfOption.
+type HalfOption struct {
+	Mode  Mode     `json:"mode"`
+	Needs []Toggle `json:"needs"`
+}
+
 // InjectionRequest defines model for InjectionRequest.
 type InjectionRequest struct {
 	Kind string `json:"kind"`
@@ -2004,19 +2006,18 @@ type ObserverState struct {
 
 // OfferOption defines model for OfferOption.
 type OfferOption struct {
-	Customizable bool         `json:"customizable"`
-	Default      Choice       `json:"default"`
-	Name         string       `json:"name"`
-	Offer        string       `json:"offer"`
-	Platform     Platform     `json:"platform"`
-	Tiers        []TierOption `json:"tiers"`
+	Default  Choice       `json:"default"`
+	Halves   []HalfOption `json:"halves"`
+	Name     string       `json:"name"`
+	Offer    string       `json:"offer"`
+	Platform Platform     `json:"platform"`
+	Tiers    []TierOption `json:"tiers"`
 }
 
 // Options defines model for Options.
 type Options struct {
-	Choosing bool          `json:"choosing"`
-	Offers   []OfferOption `json:"offers"`
-	Settled  *Settled      `json:"settled,omitempty"`
+	Offers  []OfferOption `json:"offers"`
+	Settled *Settled      `json:"settled,omitempty"`
 }
 
 // OrganisationConsentView defines model for OrganisationConsentView.
@@ -2181,6 +2182,18 @@ type PlatformInfo struct {
 	Tiers        []TierModels          `json:"tiers"`
 	Toggles      Toggles               `json:"toggles"`
 	UserKeys     bool                  `json:"userKeys"`
+}
+
+// PlayOffer defines model for PlayOffer.
+type PlayOffer struct {
+	KeyName string      `json:"keyName"`
+	Option  OfferOption `json:"option"`
+	Source  string      `json:"source"`
+}
+
+// PlayOptionsResp defines model for PlayOptionsResp.
+type PlayOptionsResp struct {
+	Offers []PlayOffer `json:"offers"`
 }
 
 // Preference defines model for Preference.
@@ -2523,7 +2536,6 @@ type SiteRuleTexts struct {
 
 // Snapshot defines model for Snapshot.
 type Snapshot struct {
-	Choosing     bool              `json:"choosing"`
 	Conversation *string           `json:"conversation,omitempty"`
 	Over         *Over             `json:"over,omitempty"`
 	Phases       map[string]string `json:"phases"`
@@ -3025,6 +3037,13 @@ type VoiceSlot struct {
 	Name    string        `json:"name"`
 }
 
+// Wish defines model for Wish.
+type Wish struct {
+	Images *bool `json:"images,omitempty"`
+	Sound  *bool `json:"sound,omitempty"`
+	Tier   *Tier `json:"tier,omitempty"`
+}
+
 // Workshop defines model for Workshop.
 type Workshop struct {
 	Active                     bool                   `json:"active"`
@@ -3324,9 +3343,6 @@ type PostApiAuthProviderLoginJSONRequestBody PostApiAuthProviderLoginJSONBody
 
 // PostApiEngineSessionsJSONRequestBody defines body for PostApiEngineSessions for application/json ContentType.
 type PostApiEngineSessionsJSONRequestBody = CreateRequest
-
-// PostApiEngineSessionsIdChooseJSONRequestBody defines body for PostApiEngineSessionsIdChoose for application/json ContentType.
-type PostApiEngineSessionsIdChooseJSONRequestBody = ChooseRequest
 
 // PostApiEngineSessionsIdConnectJSONRequestBody defines body for PostApiEngineSessionsIdConnect for application/json ContentType.
 type PostApiEngineSessionsIdConnectJSONRequestBody = ConnectRequest
@@ -3909,24 +3925,6 @@ type ClientInterface interface {
 	// Corresponds with POST /api/engine/sessions (the `PostApiEngineSessions` operationId).
 	PostApiEngineSessions(ctx context.Context, body PostApiEngineSessionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// PostApiEngineSessionsIdChooseWithBody Takes the player's choice among a session's offers.
-	//
-	// A choice outside the offer's caveats is refused.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-	PostApiEngineSessionsIdChooseWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PostApiEngineSessionsIdChoose Takes the player's choice among a session's offers.
-	//
-	// A choice outside the offer's caveats is refused.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-	PostApiEngineSessionsIdChoose(ctx context.Context, id string, body PostApiEngineSessionsIdChooseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// PostApiEngineSessionsIdConnectWithBody Brokers the browser's offer to talk to a session's character.
 	//
 	// The provider's id stays server-side, keeping a spendable key and a
@@ -4491,6 +4489,16 @@ type ClientInterface interface {
 	// Corresponds with POST /api/games/{id}/favourite (the `PostApiGamesIdFavourite` operationId).
 	PostApiGamesIdFavourite(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiGamesIdPlayOptions Lists what the caller may pick before starting a
+	//
+	// game: which key pays, the half, the tier, images and sound.
+	//
+	// Refused as the start would be (denied, paused, no_key, genre, …) when no
+	// key can pay; like the game views it asks no provider.
+	//
+	// Corresponds with GET /api/games/{id}/play-options (the `GetApiGamesIdPlayOptions` operationId).
+	GetApiGamesIdPlayOptions(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiGamesIdPrivateShare Lists a game's share links the caller may
 	//
 	// see: those they made, of their game, paid by their keys or their
@@ -5053,6 +5061,17 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/play/{token}/info (the `GetApiPlayTokenInfo` operationId).
 	GetApiPlayTokenInfo(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiPlayTokenOptions Lists what a player may pick before starting a
+	//
+	// game through a share link: the half, the tier, images and sound on the
+	// link's key.
+	//
+	// Refused as the start would be (no_plays, paused, genre, …). Counts towards
+	// the token lock, as it looks up a share token.
+	//
+	// Corresponds with GET /api/play/{token}/options (the `GetApiPlayTokenOptions` operationId).
+	GetApiPlayTokenOptions(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiPublicWorkshopsSlug Returns a public workshop's name, description
 	//
@@ -6604,44 +6623,6 @@ func (c *Client) PostApiEngineSessions(ctx context.Context, body PostApiEngineSe
 	return c.Client.Do(req)
 }
 
-// PostApiEngineSessionsIdChooseWithBody Takes the player's choice among a session's offers.
-//
-// A choice outside the offer's caveats is refused.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-func (c *Client) PostApiEngineSessionsIdChooseWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiEngineSessionsIdChooseRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// PostApiEngineSessionsIdChoose Takes the player's choice among a session's offers.
-//
-// A choice outside the offer's caveats is refused.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-func (c *Client) PostApiEngineSessionsIdChoose(ctx context.Context, id string, body PostApiEngineSessionsIdChooseJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostApiEngineSessionsIdChooseRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // PostApiEngineSessionsIdConnectWithBody Brokers the browser's offer to talk to a session's character.
 //
 // The provider's id stays server-side, keeping a spendable key and a
@@ -7766,6 +7747,26 @@ func (c *Client) DeleteApiGamesIdFavourite(ctx context.Context, id string, reqEd
 // Corresponds with POST /api/games/{id}/favourite (the `PostApiGamesIdFavourite` operationId).
 func (c *Client) PostApiGamesIdFavourite(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostApiGamesIdFavouriteRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiGamesIdPlayOptions Lists what the caller may pick before starting a
+//
+// game: which key pays, the half, the tier, images and sound.
+//
+// Refused as the start would be (denied, paused, no_key, genre, …) when no
+// key can pay; like the game views it asks no provider.
+//
+// Corresponds with GET /api/games/{id}/play-options (the `GetApiGamesIdPlayOptions` operationId).
+func (c *Client) GetApiGamesIdPlayOptions(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiGamesIdPlayOptionsRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -8919,6 +8920,27 @@ func (c *Client) GetApiPlatforms(ctx context.Context, reqEditors ...RequestEdito
 // Corresponds with GET /api/play/{token}/info (the `GetApiPlayTokenInfo` operationId).
 func (c *Client) GetApiPlayTokenInfo(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiPlayTokenInfoRequest(c.Server, token)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiPlayTokenOptions Lists what a player may pick before starting a
+//
+// game through a share link: the half, the tier, images and sound on the
+// link's key.
+//
+// Refused as the start would be (no_plays, paused, genre, …). Counts towards
+// the token lock, as it looks up a share token.
+//
+// Corresponds with GET /api/play/{token}/options (the `GetApiPlayTokenOptions` operationId).
+func (c *Client) GetApiPlayTokenOptions(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiPlayTokenOptionsRequest(c.Server, token)
 	if err != nil {
 		return nil, err
 	}
@@ -11598,53 +11620,6 @@ func NewPostApiEngineSessionsRequestWithBody(server string, contentType string, 
 	return req, nil
 }
 
-// NewPostApiEngineSessionsIdChooseRequest calls the generic PostApiEngineSessionsIdChoose builder with application/json body
-func NewPostApiEngineSessionsIdChooseRequest(server string, id string, body PostApiEngineSessionsIdChooseJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPostApiEngineSessionsIdChooseRequestWithBody(server, id, "application/json", bodyReader)
-}
-
-// NewPostApiEngineSessionsIdChooseRequestWithBody constructs an http.Request for the PostApiEngineSessionsIdChoose method, with any body, and a specified content type
-func NewPostApiEngineSessionsIdChooseRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/engine/sessions/%s/choose", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewPostApiEngineSessionsIdConnectRequest calls the generic PostApiEngineSessionsIdConnect builder with application/json body
 func NewPostApiEngineSessionsIdConnectRequest(server string, id string, body PostApiEngineSessionsIdConnectJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -13390,6 +13365,40 @@ func NewPostApiGamesIdFavouriteRequest(server string, id string) (*http.Request,
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiGamesIdPlayOptionsRequest constructs an http.Request for the GetApiGamesIdPlayOptions method
+func NewGetApiGamesIdPlayOptionsRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/games/%s/play-options", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -15443,6 +15452,40 @@ func NewGetApiPlayTokenInfoRequest(server string, token string) (*http.Request, 
 	}
 
 	operationPath := fmt.Sprintf("/api/play/%s/info", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiPlayTokenOptionsRequest constructs an http.Request for the GetApiPlayTokenOptions method
+func NewGetApiPlayTokenOptionsRequest(server string, token string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/play/%s/options", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -18434,24 +18477,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/engine/sessions (the `PostApiEngineSessions` operationId).
 	PostApiEngineSessionsWithResponse(ctx context.Context, body PostApiEngineSessionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiEngineSessionsResponse, error)
 
-	// PostApiEngineSessionsIdChooseWithBodyWithResponse Takes the player's choice among a session's offers.
-	//
-	// A choice outside the offer's caveats is refused.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-	PostApiEngineSessionsIdChooseWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiEngineSessionsIdChooseResponse, error)
-
-	// PostApiEngineSessionsIdChooseWithResponse Takes the player's choice among a session's offers.
-	//
-	// A choice outside the offer's caveats is refused.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-	PostApiEngineSessionsIdChooseWithResponse(ctx context.Context, id string, body PostApiEngineSessionsIdChooseJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiEngineSessionsIdChooseResponse, error)
-
 	// PostApiEngineSessionsIdConnectWithBodyWithResponse Brokers the browser's offer to talk to a session's character.
 	//
 	// The provider's id stays server-side, keeping a spendable key and a
@@ -19073,6 +19098,18 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/games/{id}/favourite (the `PostApiGamesIdFavourite` operationId).
 	PostApiGamesIdFavouriteWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*PostApiGamesIdFavouriteResponse, error)
+
+	// GetApiGamesIdPlayOptionsWithResponse Lists what the caller may pick before starting a
+	//
+	// game: which key pays, the half, the tier, images and sound.
+	//
+	// Refused as the start would be (denied, paused, no_key, genre, …) when no
+	// key can pay; like the game views it asks no provider.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/games/{id}/play-options (the `GetApiGamesIdPlayOptions` operationId).
+	GetApiGamesIdPlayOptionsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiGamesIdPlayOptionsResponse, error)
 
 	// GetApiGamesIdPrivateShareWithResponse Lists a game's share links the caller may
 	//
@@ -19698,6 +19735,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/play/{token}/info (the `GetApiPlayTokenInfo` operationId).
 	GetApiPlayTokenInfoWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*GetApiPlayTokenInfoResponse, error)
+
+	// GetApiPlayTokenOptionsWithResponse Lists what a player may pick before starting a
+	//
+	// game through a share link: the half, the tier, images and sound on the
+	// link's key.
+	//
+	// Refused as the start would be (no_plays, paused, genre, …). Counts towards
+	// the token lock, as it looks up a share token.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/play/{token}/options (the `GetApiPlayTokenOptions` operationId).
+	GetApiPlayTokenOptionsWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*GetApiPlayTokenOptionsResponse, error)
 
 	// GetApiPublicWorkshopsSlugWithResponse Returns a public workshop's name, description
 	//
@@ -21772,47 +21822,6 @@ func (r PostApiEngineSessionsResponse) ContentType() string {
 	return ""
 }
 
-type PostApiEngineSessionsIdChooseResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *Error
-}
-
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r PostApiEngineSessionsIdChooseResponse) GetJSONDefault() *Error {
-	return r.JSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r PostApiEngineSessionsIdChooseResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r PostApiEngineSessionsIdChooseResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PostApiEngineSessionsIdChooseResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PostApiEngineSessionsIdChooseResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type PostApiEngineSessionsIdConnectResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -23773,6 +23782,54 @@ func (r PostApiGamesIdFavouriteResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiGamesIdFavouriteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiGamesIdPlayOptionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PlayOptionsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiGamesIdPlayOptionsResponse) GetJSON200() *PlayOptionsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiGamesIdPlayOptionsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiGamesIdPlayOptionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiGamesIdPlayOptionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiGamesIdPlayOptionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiGamesIdPlayOptionsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -25947,6 +26004,54 @@ func (r GetApiPlayTokenInfoResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiPlayTokenInfoResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiPlayTokenOptionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PlayOptionsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiPlayTokenOptionsResponse) GetJSON200() *PlayOptionsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiPlayTokenOptionsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiPlayTokenOptionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiPlayTokenOptionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiPlayTokenOptionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiPlayTokenOptionsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29275,36 +29380,6 @@ func (c *ClientWithResponses) PostApiEngineSessionsWithResponse(ctx context.Cont
 	return ParsePostApiEngineSessionsResponse(rsp)
 }
 
-// PostApiEngineSessionsIdChooseWithBodyWithResponse Takes the player's choice among a session's offers.
-//
-// A choice outside the offer's caveats is refused.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-func (c *ClientWithResponses) PostApiEngineSessionsIdChooseWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiEngineSessionsIdChooseResponse, error) {
-	rsp, err := c.PostApiEngineSessionsIdChooseWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiEngineSessionsIdChooseResponse(rsp)
-}
-
-// PostApiEngineSessionsIdChooseWithResponse Takes the player's choice among a session's offers.
-//
-// A choice outside the offer's caveats is refused.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/engine/sessions/{id}/choose (the `PostApiEngineSessionsIdChoose` operationId).
-func (c *ClientWithResponses) PostApiEngineSessionsIdChooseWithResponse(ctx context.Context, id string, body PostApiEngineSessionsIdChooseJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiEngineSessionsIdChooseResponse, error) {
-	rsp, err := c.PostApiEngineSessionsIdChoose(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePostApiEngineSessionsIdChooseResponse(rsp)
-}
-
 // PostApiEngineSessionsIdConnectWithBodyWithResponse Brokers the browser's offer to talk to a session's character.
 //
 // The provider's id stays server-side, keeping a spendable key and a
@@ -30267,6 +30342,24 @@ func (c *ClientWithResponses) PostApiGamesIdFavouriteWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParsePostApiGamesIdFavouriteResponse(rsp)
+}
+
+// GetApiGamesIdPlayOptionsWithResponse Lists what the caller may pick before starting a
+//
+// game: which key pays, the half, the tier, images and sound.
+//
+// Refused as the start would be (denied, paused, no_key, genre, …) when no
+// key can pay; like the game views it asks no provider.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/games/{id}/play-options (the `GetApiGamesIdPlayOptions` operationId).
+func (c *ClientWithResponses) GetApiGamesIdPlayOptionsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiGamesIdPlayOptionsResponse, error) {
+	rsp, err := c.GetApiGamesIdPlayOptions(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiGamesIdPlayOptionsResponse(rsp)
 }
 
 // GetApiGamesIdPrivateShareWithResponse Lists a game's share links the caller may
@@ -31246,6 +31339,25 @@ func (c *ClientWithResponses) GetApiPlayTokenInfoWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseGetApiPlayTokenInfoResponse(rsp)
+}
+
+// GetApiPlayTokenOptionsWithResponse Lists what a player may pick before starting a
+//
+// game through a share link: the half, the tier, images and sound on the
+// link's key.
+//
+// Refused as the start would be (no_plays, paused, genre, …). Counts towards
+// the token lock, as it looks up a share token.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/play/{token}/options (the `GetApiPlayTokenOptions` operationId).
+func (c *ClientWithResponses) GetApiPlayTokenOptionsWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*GetApiPlayTokenOptionsResponse, error) {
+	rsp, err := c.GetApiPlayTokenOptions(ctx, token, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiPlayTokenOptionsResponse(rsp)
 }
 
 // GetApiPublicWorkshopsSlugWithResponse Returns a public workshop's name, description
@@ -33419,35 +33531,6 @@ func ParsePostApiEngineSessionsResponse(rsp *http.Response) (*PostApiEngineSessi
 	return response, nil
 }
 
-// ParsePostApiEngineSessionsIdChooseResponse parses an HTTP response from a PostApiEngineSessionsIdChooseWithResponse call
-func ParsePostApiEngineSessionsIdChooseResponse(rsp *http.Response) (*PostApiEngineSessionsIdChooseResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PostApiEngineSessionsIdChooseResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
-		var dest Error
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSONDefault = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParsePostApiEngineSessionsIdConnectResponse parses an HTTP response from a PostApiEngineSessionsIdConnectWithResponse call
 func ParsePostApiEngineSessionsIdConnectResponse(rsp *http.Response) (*PostApiEngineSessionsIdConnectResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -34791,6 +34874,39 @@ func ParsePostApiGamesIdFavouriteResponse(rsp *http.Response) (*PostApiGamesIdFa
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest FavouriteResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiGamesIdPlayOptionsResponse parses an HTTP response from a GetApiGamesIdPlayOptionsWithResponse call
+func ParseGetApiGamesIdPlayOptionsResponse(rsp *http.Response) (*GetApiGamesIdPlayOptionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiGamesIdPlayOptionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PlayOptionsResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -36290,6 +36406,39 @@ func ParseGetApiPlayTokenInfoResponse(rsp *http.Response) (*GetApiPlayTokenInfoR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest GuestGameInfoResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiPlayTokenOptionsResponse parses an HTTP response from a GetApiPlayTokenOptionsWithResponse call
+func ParseGetApiPlayTokenOptionsResponse(rsp *http.Response) (*GetApiPlayTokenOptionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiPlayTokenOptionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PlayOptionsResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

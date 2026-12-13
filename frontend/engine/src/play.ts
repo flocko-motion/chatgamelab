@@ -5,18 +5,12 @@
  *
  *   node dist/play.js <origin> <session>
  *   node dist/play.js <origin> --new=game:bridge --once=k1
- *   node dist/play.js <origin> <session> --bad=own-key:high:images --choose=own-key:low:images,audio-live
  *
  * The origin serves the engine at /api/engine/…: the platform, or the dev server.
  *
  * Opened with --new it creates the session the way the page does, asking a
  * second time with the same one-time key to see the same session answer, and
  * rebuilds as a reload would to see it resume.
- *
- * A session waiting for the player's choice is answered from the flags: --bad
- * is sent first and must be refused, the page is then rebuilt as a reload would
- * and must still be choosing, and --choose is the choice that starts the game.
- * A choice is an offer's ID, optionally with a tier and the toggles to turn on.
  *
  * What it cannot do is hold a live conversation. A live genre's audio runs
  * over WebRTC between a browser and the model, and node has neither a
@@ -30,7 +24,7 @@
  *
  *   node dist/play.js <origin> <session> --speak
  */
-import { engineClient, liveURL, type Choice, type SessionRef } from "./client.js";
+import { engineClient, liveURL, type SessionRef } from "./client.js";
 import { create, transientMemory, type Selector } from "./launch.js";
 import { PlaybackEngine } from "./playback-engine.js";
 import { holdsToTalk, transcript, voiceMode } from "./state.js";
@@ -62,29 +56,8 @@ try {
     console.log(`resumed:    ${playback.state.topology !== null}`);
   }
 
-  console.log(`choosing:   ${playback.state.choosing}`);
-  if (playback.state.choosing) {
-    console.log(`offers:     ${playback.state.options?.offers.length ?? 0}`);
-    const bad = flag("bad");
-    if (bad) {
-      const [offer, choice] = parseChoice(bad);
-      const accepted = await playback.choose(sessionRef, offer, choice);
-      console.log(`refused:    ${!accepted}`);
-      if (accepted) throw new Error(`the engine accepted a choice outside the caveats: ${bad}`);
-    }
-    // A reload while choosing must find the dialog again.
-    await playback.rebuild(sessionRef);
-    console.log(`reloaded:   choosing=${playback.state.choosing}`);
-
-    const wanted = flag("choose");
-    if (!wanted) throw new Error("the session waits for a choice and none was given (--choose)");
-    const [offer, choice] = parseChoice(wanted);
-    if (!(await playback.choose(sessionRef, offer, choice))) {
-      throw new Error(`the choice was refused: ${playback.state.problem ? describe(playback.state.problem) : "?"}`);
-    }
-    await playback.until((state) => state.settled !== null, 10_000);
-    console.log(`settled:    ${playback.state.settled?.choice.tier} ${JSON.stringify(playback.state.settled?.choice.toggles)}`);
-  }
+  await playback.until((state) => state.settled !== null, 10_000);
+  console.log(`settled:    ${playback.state.settled?.choice.tier} ${JSON.stringify(playback.state.settled?.choice.toggles)}`);
 
   // The init stem runs without anybody acting, which is the point of it: the
   // portrait is made and the gate opens before a player is asked for anything.
@@ -137,7 +110,6 @@ async function createSession(wanted: string): Promise<string> {
   const once = flag("once");
 
   const created = await create(client, selector, "en", pending, once);
-  if ("choose" in created) throw new Error("the game plays live and in rounds: name one with --mode=live or --mode=rounds");
   if ("notice" in created) {
     console.log(`refused:    ${describe(created.notice)}`);
     throw new NoticeError(created.notice);
@@ -158,28 +130,4 @@ function spokenClip(seconds: number): ArrayBuffer {
     samples[i] = Math.round(Math.sin((2 * Math.PI * 220 * i) / rate) * 0.3 * 32767);
   }
   return samples.buffer;
-}
-
-/** Says a text names one of the engine's tiers. */
-function isTier(text: string | undefined): text is Choice["tier"] {
-  return text === "low" || text === "medium" || text === "high";
-}
-
-/** Reads "own-key:low:images,audio-live" as that offer at low with those toggles on. */
-function parseChoice(text: string): [string, Choice | undefined] {
-  const [offer, tier, toggles] = text.split(":");
-  if (!isTier(tier)) return [offer ?? "", undefined];
-  const on = new Set((toggles ?? "").split(",").filter(Boolean));
-  return [
-    offer ?? "",
-    {
-      tier,
-      toggles: {
-        images: on.has("images"),
-        "audio-out": on.has("audio-out"),
-        "audio-in": on.has("audio-in"),
-        "audio-live": on.has("audio-live"),
-      },
-    },
-  ];
 }
