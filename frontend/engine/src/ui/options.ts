@@ -4,8 +4,8 @@
  * paint the state and pass the player's decision on; the engine decides.
  */
 import type { Choice, OfferOption, Options, Toggles } from "../client.js";
-import { text } from "../texts.js";
-import { TOGGLE_LABELS, allows, switches, type PlaybackEngineState, type ToggleName } from "../state.js";
+import { said, text } from "../texts.js";
+import { TOGGLE_TEXTS, allows, switches, tierText, type PlaybackEngineState, type ToggleName } from "../state.js";
 
 export interface OptionsElements {
   form: HTMLFormElement;
@@ -22,7 +22,7 @@ export interface OptionsHandlers {
   onToggle(toggle: ToggleName, on: boolean): void;
 }
 
-const TOGGLES = Object.keys(TOGGLE_LABELS) as ToggleName[];
+const TOGGLES = Object.keys(TOGGLE_TEXTS) as ToggleName[];
 
 export class OptionsDialog {
   #shown: Options | null = null;
@@ -62,9 +62,14 @@ export class OptionsDialog {
       this.#draw();
     }
     this.elements.problem.hidden = !(open && state.problem);
-    this.elements.problem.textContent = open && state.problem ? text(state.problem.key) : "";
+    this.elements.problem.textContent = open && state.problem ? said(state.problem) : "";
 
     this.#renderPictures(state);
+  }
+
+  /** Says the dialog again in the language now current. */
+  relabel(): void {
+    if (this.#shown) this.#draw();
   }
 
   /**
@@ -79,11 +84,7 @@ export class OptionsDialog {
     const on = settled.choice.toggles.images;
     button.setAttribute("aria-pressed", String(on));
     button.disabled = !on && !allows(state, "images");
-    button.title = button.disabled
-      ? "Pictures are not available with this key"
-      : on
-        ? "Stop making new pictures"
-        : "Make pictures again";
+    button.title = text(button.disabled ? "picture.unavailable" : on ? "picture.stop" : "picture.again");
     // The label goes at a phone's width, so the button names itself.
     button.setAttribute("aria-label", button.title);
   }
@@ -140,7 +141,7 @@ export class OptionsDialog {
         for (const toggle of TOGGLES) if (!tier.toggles[toggle]) this.#toggles = { ...this.#toggles, [toggle]: false };
         this.#draw();
       });
-      label.append(radio, element("span", "", tier.label), element("small", "offer-models", models(tier.models)));
+      label.append(radio, element("span", "", tierText(tier.tier)), element("small", "offer-models", models(tier.models)));
       tiers.append(label);
     }
     tune.append(tiers);
@@ -156,7 +157,7 @@ export class OptionsDialog {
       box.addEventListener("change", () => {
         this.#toggles = { ...this.#toggles, [toggle]: box.checked };
       });
-      label.append(box, element("span", "", TOGGLE_LABELS[toggle]));
+      label.append(box, element("span", "", text(TOGGLE_TEXTS[toggle])));
       toggles.append(label);
     }
     tune.append(toggles);
@@ -167,16 +168,15 @@ export class OptionsDialog {
 /** What an offer allows, in a line: its tiers, and what a fixed one runs with. */
 function summary(offer: OfferOption): string {
   if (!offer.customizable) {
-    const tier = offer.tiers.find((t) => t.tier === offer.default.tier)?.label ?? offer.default.tier;
-    return [tier, ...on(offer.default.toggles)].join(" · ");
+    return [tierText(offer.default.tier), ...on(offer.default.toggles)].join(" · ");
   }
-  const tiers = offer.tiers.map((t) => t.label).join(", ");
+  const tiers = offer.tiers.map((t) => tierText(t.tier)).join(", ");
   const features = new Set(offer.tiers.flatMap((t) => on(t.toggles)));
   return [tiers, ...features].join(" · ");
 }
 
 function on(toggles: Toggles): string[] {
-  return TOGGLES.filter((toggle) => toggles[toggle]).map((toggle) => TOGGLE_LABELS[toggle]);
+  return TOGGLES.filter((toggle) => toggles[toggle]).map((toggle) => text(TOGGLE_TEXTS[toggle]));
 }
 
 /** The models behind a tier, as a detail: the story's and the pictures'. */

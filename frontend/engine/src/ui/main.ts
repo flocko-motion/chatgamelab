@@ -6,7 +6,7 @@ import { engineClient, liveURL, refusalOf, type SessionRef } from "../client.js"
 import { PlaybackEngine } from "../playback-engine.js";
 import { create, opening, transientMemory, type Memory, type Opening, type Selector } from "../launch.js";
 import { explain, holdsToTalk } from "../state.js";
-import { notice, text, useLanguage, type Notice } from "../texts.js";
+import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
 import { mountEmbed } from "./embed.js";
@@ -24,6 +24,7 @@ import { InsightsTabs } from "./tabs.js";
 import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
 import { OptionsDialog } from "./options.js";
+import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
 import { PRESETS } from "./theme/presets/index.js";
 import { textRenderer } from "./theme/text-effects/index.js";
@@ -52,6 +53,17 @@ const launch = new LaunchPanel({
 
 // Before anything is said, so the first words are already in the player's language.
 await useLanguage(params.get("lang") ?? navigator.language, location.href);
+labelPage();
+// The site's name titles the tab until the game's is known; a server that
+// does not say it (the engine's own dev server) leaves the tab to the game.
+let siteName: string | undefined;
+void client
+  .getApiSite()
+  .then((site) => {
+    siteName = site.data.branding.siteName;
+    if (!document.title) document.title = pageTitle(undefined, siteName);
+  })
+  .catch(() => {});
 
 const opened = opening(params);
 const sessionID = await resolve(opened);
@@ -250,6 +262,7 @@ required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
 });
 
 playback.subscribe((state) => {
+  document.title = pageTitle(state.topology?.title, siteName);
   view.render(state);
   // Paused, ended or switched off: whatever was held is let go.
   if (!view.holdsLive) liveHold.cancel();
@@ -297,6 +310,8 @@ void playback.restore(session).then(async () => {
     // The session's language is fixed at creation, and wins over the page's.
     document.documentElement.lang = topology.language;
     await useLanguage(topology.language, location.href);
+    labelPage();
+    options.relabel();
     talk.refresh();
     liveHold.refresh();
     insights.relabel();
@@ -347,7 +362,7 @@ async function resolve(open: Opening): Promise<string> {
     case "resume": {
       const refused = await probe(open.id);
       if (!refused) return open.id;
-      return launch.ask(text(refused.key), []);
+      return launch.ask(said(refused), []);
     }
     case "new":
       return start(open.selector);
@@ -368,7 +383,7 @@ async function start(selector: Selector): Promise<string> {
     const chosen = await launch.ask(text("launch.chooseMode"), [live, text("launch.rounds")]);
     return start({ ...selector, mode: chosen === live ? "live" : "rounds" });
   }
-  return launch.ask(text(created.notice.key), []);
+  return launch.ask(said(created.notice), []);
 }
 
 /** Whether a session can be had, and if not, why; reaching it restores it. */

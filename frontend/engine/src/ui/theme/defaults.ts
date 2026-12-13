@@ -53,7 +53,6 @@ export const DEFAULT_GAME_THEME: GameTheme = {
   },
 
   thinking: {
-    text: "The story unfolds...",
     style: "dots",
     streamingCursor: "dots",
   },

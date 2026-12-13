@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "změněno",
-        "hint": "Upravte podněty, se kterými se tato relace spouští. Změněné podněty jsou označené; vše ostatní probíhá tak, jak byla hra vytvořena. Podněty lze během hraní dále měnit v přehledech.",
+        "hint": "Upravte podněty, se kterými se tato relace spouští. Změněné podněty jsou označené; vše ostatní probíhá tak, jak byla hra vytvořena. Podněty lze během hraní dále měnit ve vhledu do AI.",
         "loading": "Načítání podnětů…",
         "reset": "Zpět k původnímu",
         "start": "Spustit hru",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Spojení se hrou bylo přerušeno. Načti stránku znovu a zkus to znovu.",
+      "equipFailed": "Při přípravě AI se něco pokazilo: {{detail}}",
       "featuresReduced": "Od této chvíle nejsou obrázky ani zvuk k dispozici; příběh pokračuje jako text.",
       "featuresReducedImages": "Od této chvíle nejsou obrázky k dispozici; příběh pokračuje.",
       "featuresReducedSound": "Od této chvíle není zvuk k dispozici; příběh pokračuje jako text.",
       "imageFailed": "Obrázek této scény se nepodařilo vytvořit. Příběh pokračuje.",
+      "inputRefused": "Tvůj vstup se do hry nedostal. Pošli ho za chvíli znovu.",
       "noMicrophone": "Žádný mikrofon. Zkontroluj oprávnění prohlížeče pro tuto stránku.",
       "notHeard": "Vaše slova nebyla zaznamenána. Řekněte to znovu nebo napište.",
       "openingFailed": "Příběh nemohl začít. Napiš, co chceš udělat, a od toho se bude pokračovat.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Herní server není dostupný.",
       "startFailed": "Hru se nepodařilo spustit.",
       "switchFailed": "Tuto funkci se nepodařilo přepnout.",
+      "tierLowered": "Od teď hra běží na úrovni „{{to}}“ místo „{{from}}“; příběh pokračuje.",
       "turnFailed": "Příběh na to nemohl navázat. Pošli to znovu nebo zkus něco jiného.",
+      "unexpected": "Něco se pokazilo: {{detail}}",
       "voiceFailed": "Nepodařilo se připojit tvůj hlas."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Rozbalit",
       "feed": "Historie",
       "fill": "{{share}} % · {{tokens}} z {{window}} tokenů",
-      "hide": "Skrýt přehled",
+      "hide": "Skrýt vhled do AI",
       "images": "{{n}} obrázků",
-      "label": "Přehled",
+      "label": "Vhled do AI",
       "lastCarried": "naposledy přeneseno",
       "lastInputs": "poslední vstupy",
       "lastOutputs": "poslední výstupy",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Kliknutím na blok nebo spojení v procesu si přečteš, co udělalo.",
       "role": "role",
       "settingEmpty": "Hra toto pole ponechává prázdné.",
-      "show": "Zobrazit přehled",
+      "show": "Zobrazit vhled do AI",
       "spent": "spotřebováno",
       "state": "stav",
       "tabGuardrail": "Ochranné pravidlo",
@@ -2382,8 +2386,11 @@
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
     },
     "picture": {
+      "again": "Znovu vytvářet obrázky",
       "enlarge": "Zvětšit obrázek",
-      "scene": "Obrázek scény"
+      "scene": "Obrázek scény",
+      "stop": "Přestat vytvářet nové obrázky",
+      "unavailable": "S tímto klíčem nejsou obrázky k dispozici"
     },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: připojeno",
       "connecting": "Relay: není spuštěn"
     },
+    "screen": {
+      "input": "Co uděláš?",
+      "pipeline": "průběh",
+      "resizeInsights": "Změnit velikost průběhu a podrobností",
+      "resizePanels": "Změnit velikost panelů",
+      "send": "Odeslat",
+      "start": "Spustit hru",
+      "theme": "Vzhled",
+      "title": "Hra · {{siteName}}"
+    },
     "settings": {
       "cover": "Galerijní obrázek",
       "description": "Popis",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Pokračovat v rozhovoru",
       "resuming": "Pokračuje se…",
       "resumingAction": "V rozhovoru se pokračuje"
+    },
+    "thinking": {
+      "abstract": "Tvoří se…",
+      "adventure": "Cesta pokračuje…",
+      "barbie": "Čekají tě báječné věci…",
+      "candy": "Sladkosti jsou na cestě…",
+      "circus": "Show pokračuje…",
+      "cyberpunk": "Připojuju se…",
+      "default": "Příběh se odvíjí…",
+      "desert": "Vzduch se tetelí horkem…",
+      "detective": "Probíhá vyšetřování…",
+      "educational": "Zpracovává se…",
+      "fairy": "Les šeptá…",
+      "fire": "Plameny praskají…",
+      "garden": "Květiny kvetou…",
+      "glitch": "CH7B4…",
+      "greenFantasy": "Magie se probouzí…",
+      "hacker": "PROVÁDÍ SE…",
+      "horror": "Něco se hýbe…",
+      "jungle": "Džungle se probouzí…",
+      "matrix": "Dešifruje se…",
+      "medieval": "Pověst se odvíjí…",
+      "minimal": "Načítání…",
+      "mystery": "Objevují se stopy…",
+      "mystic": "Závoj řídne…",
+      "nature": "Les šeptá…",
+      "nautical": "Určujeme kurz…",
+      "noir": "Stíny promlouvají…",
+      "ocean": "Vlny se tříští…",
+      "pirate": "Arr, drž se pevně…",
+      "playful": "Děje se kouzlo…",
+      "retro": "Načítání…",
+      "romance": "Srdce se chvějí…",
+      "school": "Přemýšlím…",
+      "scifi": "Probíhá analýza…",
+      "snowy": "Padají sněhové vločky…",
+      "space": "Probíhá skenování…",
+      "spielfieber": "Načítá se další level…",
+      "steampunk": "Ozubená kola se točí…",
+      "storybook": "Bylo nebylo…",
+      "sunshine": "Rodí se skvělý nápad…",
+      "superhero": "Další okno…",
+      "tech": "Zpracovává se…",
+      "terminal": "Načítání…",
+      "underwater": "Z hlubin stoupají bubliny…",
+      "western": "Prach se usazuje…",
+      "zombie": "Už jdou…"
+    },
+    "tiers": {
+      "high": "Vysoká",
+      "low": "Úsporná",
+      "medium": "Vyvážená"
+    },
+    "toggles": {
+      "audioIn": "Hlasový vstup",
+      "audioLive": "Živý hlas",
+      "audioOut": "Hlas vypravěče",
+      "images": "Obrázky"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

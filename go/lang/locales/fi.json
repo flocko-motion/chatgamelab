@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "muutettu",
-        "hint": "Muokkaa kehotteita, joilla tämä istunto alkaa. Muutetut kehotteet on merkitty; kaikki muu toimii pelin alkuperäisen rakenteen mukaan. Kehotteita voi muuttaa edelleen pelin aikana kohdassa Näkymät.",
+        "hint": "Muokkaa kehotteita, joilla tämä istunto alkaa. Muutetut kehotteet on merkitty; kaikki muu toimii pelin alkuperäisen rakenteen mukaan. Kehotteita voi muuttaa edelleen pelin aikana kohdassa AI-näkymä.",
         "loading": "Kehotteita ladataan…",
         "reset": "Takaisin alkuperäiseen",
         "start": "Käynnistä peli",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Yhteys peliin katkesi. Lataa sivu uudelleen yrittääksesi uudelleen.",
+      "equipFailed": "Tekoälyn valmistelussa meni jotain pieleen: {{detail}}",
       "featuresReduced": "Tästä eteenpäin kuvat ja ääni eivät ole käytettävissä; tarina jatkuu tekstinä.",
       "featuresReducedImages": "Tästä eteenpäin kuvat eivät ole käytettävissä; tarina jatkuu.",
       "featuresReducedSound": "Tästä eteenpäin ääni ei ole käytettävissä; tarina jatkuu tekstinä.",
       "imageFailed": "Tämän kohtauksen kuvaa ei voitu luoda. Tarina jatkuu.",
+      "inputRefused": "Viestisi ei päässyt peliin asti. Lähetä se uudelleen hetken päästä.",
       "noMicrophone": "Mikrofonia ei ole. Tarkista selaimen tälle sivulle myöntämä lupa.",
       "notHeard": "Sanojasi ei kuultu. Puhu uudelleen tai kirjoita.",
       "openingFailed": "Tarinaa ei voitu aloittaa. Kirjoita, mitä haluat tehdä, niin tarina alkaa siitä.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Pelipalvelimeen ei saada yhteyttä.",
       "startFailed": "Peliä ei voitu käynnistää.",
       "switchFailed": "Tätä ominaisuutta ei voitu vaihtaa.",
+      "tierLowered": "Tästä eteenpäin peli toimii tasolla ”{{to}}” tason ”{{from}}” sijaan; tarina jatkuu.",
       "turnFailed": "Tarina ei voinut jatkua siitä. Lähetä se uudelleen tai kokeile jotain muuta.",
+      "unexpected": "Jotain meni pieleen: {{detail}}",
       "voiceFailed": "Ääntäsi ei voitu yhdistää."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Laajenna",
       "feed": "Historia",
       "fill": "{{share}} % · {{tokens}} / {{window}} tokenia",
-      "hide": "Piilota tiedot",
+      "hide": "Piilota AI-näkymä",
       "images": "{{n}} kuvaa",
-      "label": "Tiedot",
+      "label": "AI-näkymä",
       "lastCarried": "viimeksi kuljetettu",
       "lastInputs": "viimeisimmät syötteet",
       "lastOutputs": "viimeisimmät tulosteet",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Napsauta työnkulun lohkoa tai yhteyttä nähdäksesi, mitä se teki.",
       "role": "rooli",
       "settingEmpty": "Peli jättää tämän tyhjäksi.",
-      "show": "Näytä tiedot",
+      "show": "Näytä AI-näkymä",
       "spent": "käytetty",
       "state": "tila",
       "tabGuardrail": "Suojaraja",
@@ -2382,8 +2386,11 @@
       "unknown": "Peli on päättynyt. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat."
     },
     "picture": {
+      "again": "Luo taas kuvia",
       "enlarge": "Suurenna kuva",
-      "scene": "Kohtauksen kuva"
+      "scene": "Kohtauksen kuva",
+      "stop": "Älä luo enää uusia kuvia",
+      "unavailable": "Tällä avaimella ei ole kuvia"
     },
     "pipeline": {
       "compact": "Tiivistä ketju",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: yhdistetty",
       "connecting": "Relay: ei käynnissä"
     },
+    "screen": {
+      "input": "Mitä teet?",
+      "pipeline": "kulku",
+      "resizeInsights": "Muuta kulun ja tietojen kokoa",
+      "resizePanels": "Muuta paneelien kokoa",
+      "send": "Lähetä",
+      "start": "Aloita peli",
+      "theme": "Teema",
+      "title": "Peli · {{siteName}}"
+    },
     "settings": {
       "cover": "Gallerian kuva",
       "description": "Kuvaus",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Jatka keskustelua",
       "resuming": "Jatketaan…",
       "resumingAction": "Keskustelua jatketaan"
+    },
+    "thinking": {
+      "abstract": "Luodaan…",
+      "adventure": "Matka jatkuu…",
+      "barbie": "Upeita asioita odottaa…",
+      "candy": "Makeaa tulossa…",
+      "circus": "Show jatkuu…",
+      "cyberpunk": "Kytkeydyn verkkoon…",
+      "default": "Tarina avautuu…",
+      "desert": "Kuumuus väreilee…",
+      "detective": "Tutkitaan…",
+      "educational": "Käsitellään…",
+      "fairy": "Metsä kuiskaa…",
+      "fire": "Liekit rätisevät…",
+      "garden": "Kukat kukkivat…",
+      "glitch": "V1RH3…",
+      "greenFantasy": "Taika herää…",
+      "hacker": "SUORITETAAN…",
+      "horror": "Jokin liikahtaa…",
+      "jungle": "Viidakko herää…",
+      "matrix": "Puretaan salausta…",
+      "medieval": "Taru avautuu…",
+      "minimal": "Ladataan…",
+      "mystery": "Vihjeitä ilmaantuu…",
+      "mystic": "Verho ohenee…",
+      "nature": "Metsä kuiskaa…",
+      "nautical": "Kurssia piirretään…",
+      "noir": "Varjot puhuvat…",
+      "ocean": "Aallot murtuvat…",
+      "pirate": "Arr, pidä kiinni…",
+      "playful": "Taikaa tapahtuu…",
+      "retro": "Ladataan…",
+      "romance": "Sydämet lepattavat…",
+      "school": "Mietitään…",
+      "scifi": "Analysoidaan…",
+      "snowy": "Lumihiutaleita sataa…",
+      "space": "Skannataan…",
+      "spielfieber": "Seuraava taso latautuu…",
+      "steampunk": "Rattaat pyörivät…",
+      "storybook": "Olipa kerran…",
+      "sunshine": "Loistava idea syntyy…",
+      "superhero": "Seuraava ruutu…",
+      "tech": "Käsitellään…",
+      "terminal": "Ladataan…",
+      "underwater": "Kuplia nousee syvyyksistä…",
+      "western": "Pöly laskeutuu…",
+      "zombie": "Ne tulevat…"
+    },
+    "tiers": {
+      "high": "Korkea",
+      "low": "Säästeliäs",
+      "medium": "Tasapainoinen"
+    },
+    "toggles": {
+      "audioIn": "Puheentunnistus",
+      "audioLive": "Live-ääni",
+      "audioOut": "Kertojan ääni",
+      "images": "Kuvat"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "tyyli",

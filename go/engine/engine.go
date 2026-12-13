@@ -267,8 +267,6 @@ type Session struct {
 	over *Over
 	// offers are the live offers, never stored: passed at launch, replaced by Adapt.
 	offers []Offer
-	// changes say why the settlement differs from the preference.
-	changes []string
 	// toldRejected says the slots have told the player their key was rejected.
 	toldRejected bool
 	// pushToTalk is whether the player speaks by holding a button, as the page
@@ -507,13 +505,14 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 	s.forwardSignal(s.ctx, pauses, "pause")
 	s.forwardStops(stops)
 
-	if settled, changes, choosing := spec.opening(offers); !choosing {
+	if settled, choosing := spec.opening(offers); !choosing {
 		s.mu.Lock()
 		if from != nil && s.spec.Preference != nil {
 			// What the player had when the session last ran, now left out.
 			s.reportLost(s.spec.Preference.Toggles, settled.Toggles)
+			s.reportLowered(s.spec.Preference.Tier, settled.Tier)
 		}
-		s.start(settled, changes)
+		s.start(settled)
 		s.mu.Unlock()
 		s.flush()
 	}

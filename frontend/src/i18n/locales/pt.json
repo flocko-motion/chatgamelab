@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "alterado",
-        "hint": "Adapte os prompts com os quais esta sessão começa. Os prompts alterados estão marcados; todo o resto funciona como o jogo foi criado. Os prompts ainda podem ser alterados durante o jogo, em Informações.",
+        "hint": "Adapte os prompts com os quais esta sessão começa. Os prompts alterados estão marcados; todo o resto funciona como o jogo foi criado. Os prompts ainda podem ser alterados durante o jogo, em Visão da IA.",
         "loading": "Carregando os prompts…",
         "reset": "Voltar ao original",
         "start": "Iniciar o jogo",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "A conexão com o jogo foi perdida. Recarregue a página para tentar novamente.",
+      "equipFailed": "Algo deu errado ao preparar a IA: {{detail}}",
       "featuresReduced": "A partir de agora, imagens e som não estão disponíveis; a história continua em texto.",
       "featuresReducedImages": "A partir de agora, as imagens não estão disponíveis; a história continua.",
       "featuresReducedSound": "A partir de agora, o som não está disponível; a história continua em texto.",
       "imageFailed": "Não foi possível criar a imagem desta cena. A história continua.",
+      "inputRefused": "Sua mensagem não chegou ao jogo. Envie novamente daqui a pouco.",
       "noMicrophone": "Nenhum microfone encontrado. Verifique a permissão do navegador para esta página.",
       "notHeard": "Não foi possível ouvir suas palavras. Fale novamente ou digite.",
       "openingFailed": "Não foi possível começar a história. Escreva o que você quer fazer, e ela começará a partir daí.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Não foi possível acessar o servidor do jogo.",
       "startFailed": "Não foi possível iniciar o jogo.",
       "switchFailed": "Não foi possível alternar este recurso.",
+      "tierLowered": "A partir de agora, o jogo roda no nível “{{to}}” em vez de “{{from}}”; a história continua.",
       "turnFailed": "Não foi possível dar continuidade à história a partir disso. Envie novamente ou tente outra coisa.",
+      "unexpected": "Algo deu errado: {{detail}}",
       "voiceFailed": "Não foi possível conectar sua voz."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Expandir",
       "feed": "Histórico",
       "fill": "{{share}}% · {{tokens}} de {{window}} tokens",
-      "hide": "Ocultar informações",
+      "hide": "Ocultar Visão da IA",
       "images": "{{n}} imagens",
-      "label": "Informações",
+      "label": "Visão da IA",
       "lastCarried": "último transportado",
       "lastInputs": "últimas entradas",
       "lastOutputs": "últimas saídas",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Clique em um bloco ou conexão do fluxo para ver o que ele fez.",
       "role": "papel",
       "settingEmpty": "O jogo deixa isso vazio.",
-      "show": "Mostrar informações",
+      "show": "Mostrar Visão da IA",
       "spent": "gasto",
       "state": "estado",
       "tabGuardrail": "Regra de proteção",
@@ -2382,8 +2386,11 @@
       "unknown": "Este jogo terminou. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser."
     },
     "picture": {
+      "again": "Criar imagens novamente",
       "enlarge": "Ampliar a imagem",
-      "scene": "Imagem da cena"
+      "scene": "Imagem da cena",
+      "stop": "Parar de criar novas imagens",
+      "unavailable": "As imagens não estão disponíveis com esta chave"
     },
     "pipeline": {
       "compact": "Compactar tópico",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: conectado",
       "connecting": "Relay: não está em execução"
     },
+    "screen": {
+      "input": "O que você faz?",
+      "pipeline": "fluxo",
+      "resizeInsights": "Redimensionar o fluxo e os detalhes",
+      "resizePanels": "Redimensionar os painéis",
+      "send": "Enviar",
+      "start": "Iniciar o jogo",
+      "theme": "Tema",
+      "title": "Jogo · {{siteName}}"
+    },
     "settings": {
       "cover": "Imagem da galeria",
       "description": "Descrição",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Retomar a conversa",
       "resuming": "Retomando…",
       "resumingAction": "Retomando a conversa"
+    },
+    "thinking": {
+      "abstract": "Criando…",
+      "adventure": "A jornada continua…",
+      "barbie": "Coisas fabulosas te esperam…",
+      "candy": "Doçuras a caminho…",
+      "circus": "O show continua…",
+      "cyberpunk": "Conectando…",
+      "default": "A história se desenrola…",
+      "desert": "O calor tremula…",
+      "detective": "Investigando…",
+      "educational": "Processando…",
+      "fairy": "A floresta sussurra…",
+      "fire": "Chamas crepitam…",
+      "garden": "Flores desabrocham…",
+      "glitch": "3RR0…",
+      "greenFantasy": "A magia desperta…",
+      "hacker": "EXECUTANDO…",
+      "horror": "Algo se mexe…",
+      "jungle": "A selva se agita…",
+      "matrix": "Descriptografando…",
+      "medieval": "A lenda se desenrola…",
+      "minimal": "Carregando…",
+      "mystery": "Pistas surgem…",
+      "mystic": "O véu se afina…",
+      "nature": "A floresta sussurra…",
+      "nautical": "Traçando o rumo…",
+      "noir": "As sombras falam…",
+      "ocean": "As ondas quebram…",
+      "pirate": "Arr, segura firme…",
+      "playful": "A mágica está acontecendo…",
+      "retro": "Carregando…",
+      "romance": "Corações palpitam…",
+      "school": "Pensando…",
+      "scifi": "Analisando…",
+      "snowy": "Flocos de neve caindo…",
+      "space": "Escaneando…",
+      "spielfieber": "Carregando próxima fase…",
+      "steampunk": "Engrenagens girando…",
+      "storybook": "Era uma vez…",
+      "sunshine": "Uma ideia brilhante surge…",
+      "superhero": "Próximo quadrinho…",
+      "tech": "Processando…",
+      "terminal": "Carregando…",
+      "underwater": "Bolhas sobem das profundezas…",
+      "western": "A poeira assenta…",
+      "zombie": "Eles estão vindo…"
+    },
+    "tiers": {
+      "high": "Alta",
+      "low": "Econômica",
+      "medium": "Equilibrada"
+    },
+    "toggles": {
+      "audioIn": "Entrada de voz",
+      "audioLive": "Voz ao vivo",
+      "audioOut": "Narração",
+      "images": "Imagens"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "estilo",

@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "spremenjeno",
-        "hint": "Prilagodite pozive, s katerimi se začne ta seja. Spremenjeni pozivi so označeni; vse drugo poteka tako, kot je igra zgrajena. Pozive lahko med igranjem še vedno spremenite v vpogledih.",
+        "hint": "Prilagodite pozive, s katerimi se začne ta seja. Spremenjeni pozivi so označeni; vse drugo poteka tako, kot je igra zgrajena. Pozive lahko med igranjem še vedno spremenite v razdelku Vpogled v UI.",
         "loading": "Nalaganje pozivov …",
         "reset": "Nazaj na izvirnik",
         "start": "Začni igro",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Povezava z igro je bila prekinjena. Znova naloži stran in poskusi še enkrat.",
+      "equipFailed": "Pri pripravi UI je šlo nekaj narobe: {{detail}}",
       "featuresReduced": "Od zdaj slike in zvok niso na voljo; zgodba se nadaljuje kot besedilo.",
       "featuresReducedImages": "Od zdaj slike niso na voljo; zgodba se nadaljuje.",
       "featuresReducedSound": "Od zdaj zvok ni na voljo; zgodba se nadaljuje kot besedilo.",
       "imageFailed": "Slike za ta prizor ni bilo mogoče ustvariti. Zgodba se nadaljuje.",
+      "inputRefused": "Vaše besedilo ni prišlo do igre. Čez trenutek ga pošljite še enkrat.",
       "noMicrophone": "Ni mikrofona. Preverite dovoljenje brskalnika za to stran.",
       "notHeard": "Vaših besed nisem zaznal. Spregovorite znova ali jih vnesite.",
       "openingFailed": "Zgodba se ni mogla začeti. Napišite, kaj želite storiti, in začela se bo od tam.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Igralni strežnik ni dosegljiv.",
       "startFailed": "Igre ni bilo mogoče zagnati.",
       "switchFailed": "Te funkcije ni bilo mogoče preklopiti.",
+      "tierLowered": "Od zdaj igra teče na ravni »{{to}}« namesto »{{from}}«; zgodba se nadaljuje.",
       "turnFailed": "Zgodba se od tega ni mogla nadaljevati. Pošljite še enkrat ali poskusite nekaj drugega.",
+      "unexpected": "Nekaj je šlo narobe: {{detail}}",
       "voiceFailed": "Povezave z vašim glasom ni bilo mogoče vzpostaviti."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Razširi",
       "feed": "Zgodovina",
       "fill": "{{share}} % · {{tokens}} od {{window}} žetonov",
-      "hide": "Skrij vpoglede",
+      "hide": "Skrij vpogled v UI",
       "images": "slike: {{n}}",
-      "label": "Vpogledi",
+      "label": "Vpogled v UI",
       "lastCarried": "nazadnje preneseno",
       "lastInputs": "zadnji vhodi",
       "lastOutputs": "zadnji izhodi",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Kliknite blok ali povezavo v poteku, da preberete, kaj je naredil.",
       "role": "vloga",
       "settingEmpty": "Igra to pušča prazno.",
-      "show": "Prikaži vpoglede",
+      "show": "Prikaži vpogled v UI",
       "spent": "porabljeno",
       "state": "stanje",
       "tabGuardrail": "Varovalo",
@@ -2382,8 +2386,11 @@
       "unknown": "Te igre je konec. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro."
     },
     "picture": {
+      "again": "Spet ustvarjaj slike",
       "enlarge": "Povečaj sliko",
-      "scene": "Slika prizora"
+      "scene": "Slika prizora",
+      "stop": "Ne ustvarjaj več novih slik",
+      "unavailable": "S tem ključem slike niso na voljo"
     },
     "pipeline": {
       "compact": "Strni nit",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: povezan",
       "connecting": "Relay: ne deluje"
     },
+    "screen": {
+      "input": "Kaj narediš?",
+      "pipeline": "potek",
+      "resizeInsights": "Spremeni velikost poteka in podrobnosti",
+      "resizePanels": "Spremeni velikost podoken",
+      "send": "Pošlji",
+      "start": "Začni igro",
+      "theme": "Videz",
+      "title": "Igra · {{siteName}}"
+    },
     "settings": {
       "cover": "Slika iz galerije",
       "description": "Opis",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Nadaljuj pogovor",
       "resuming": "Nadaljevanje …",
       "resumingAction": "Pogovor se nadaljuje"
+    },
+    "thinking": {
+      "abstract": "Ustvarjanje…",
+      "adventure": "Pot se nadaljuje…",
+      "barbie": "Čaka te nekaj čudovitega…",
+      "candy": "Sladkarije so na poti…",
+      "circus": "Predstava se nadaljuje…",
+      "cyberpunk": "Priklapljam se…",
+      "default": "Zgodba se odvija…",
+      "desert": "Vročina migota…",
+      "detective": "Preiskava poteka…",
+      "educational": "Obdelava…",
+      "fairy": "Gozd šepeta…",
+      "fire": "Plameni prasketajo…",
+      "garden": "Rože cvetijo…",
+      "glitch": "N4P4K4…",
+      "greenFantasy": "Čarovnija se prebuja…",
+      "hacker": "IZVAJANJE…",
+      "horror": "Nekaj se premika…",
+      "jungle": "Džungla oživlja…",
+      "matrix": "Dešifriranje…",
+      "medieval": "Pripoved se odvija…",
+      "minimal": "Nalaganje…",
+      "mystery": "Pojavljajo se namigi…",
+      "mystic": "Tančica se tanjša…",
+      "nature": "Gozd šepeta…",
+      "nautical": "Določanje smeri…",
+      "noir": "Sence govorijo…",
+      "ocean": "Valovi se lomijo…",
+      "pirate": "Arr, drži se…",
+      "playful": "Dogaja se čarovnija…",
+      "retro": "Nalaganje…",
+      "romance": "Srca trepetajo…",
+      "school": "Razmišljam…",
+      "scifi": "Analiza…",
+      "snowy": "Snežinke padajo…",
+      "space": "Skeniranje…",
+      "spielfieber": "Nalaganje naslednje stopnje…",
+      "steampunk": "Zobniki se vrtijo…",
+      "storybook": "Nekoč je bilo…",
+      "sunshine": "Rodi se bleščeča zamisel…",
+      "superhero": "Naslednja sličica…",
+      "tech": "Obdelava…",
+      "terminal": "Nalaganje…",
+      "underwater": "Mehurčki se dvigajo iz globin…",
+      "western": "Prah se poleže…",
+      "zombie": "Prihajajo…"
+    },
+    "tiers": {
+      "high": "Visoka",
+      "low": "Varčna",
+      "medium": "Uravnotežena"
+    },
+    "toggles": {
+      "audioIn": "Glasovni vnos",
+      "audioLive": "Glas v živo",
+      "audioOut": "Glas pripovedovalca",
+      "images": "Slike"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "slog",

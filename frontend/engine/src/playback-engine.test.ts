@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PlaybackEngine } from "./playback-engine.js";
 import type { Speaker } from "./speaker.js";
+import { said } from "./texts.js";
 import type { Transport, TransportHandlers } from "./transport.js";
 
 /** A transport the test speaks through, standing in for the engine. */
@@ -153,6 +154,62 @@ test("features taken away are told as what went: pictures, or sound", () => {
     playback.state.notices.map((n) => n.key),
     ["errors.featuresReducedImages", "errors.featuresReducedSound"],
   );
+});
+
+test("a game the offers can no longer run is told as at start-up", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("problem", JSON.stringify({ problem: "genre", message: "no offer runs on mock" })));
+
+  assert.equal(playback.state.fault && said(playback.state.fault), "The available AI key cannot run this kind of game.");
+});
+
+test("equipping that failed is told by a lead in the player's language, with the error after it", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("error", JSON.stringify({ code: "equip_failed", text: "openai: unknown tier \"x\"" })));
+
+  assert.deepEqual(playback.state.notices.map(said), ['Something went wrong while preparing the AI: openai: unknown tier "x"']);
+});
+
+test("a lowered tier is told with both tiers named", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("error", JSON.stringify({ code: "tier_lowered", text: "", params: { from: "high", to: "low" } })));
+
+  assert.deepEqual(playback.state.notices.map(said), ["From here on, the game runs at Economy instead of High; the story goes on."]);
+});
+
+test("an error the page does not know is a lead with the engine's words after it", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  transport.receive(event("error", "the wiring broke"));
+
+  assert.deepEqual(playback.state.notices.map(said), ["Something went wrong: the wiring broke"]);
+});
+
+test("a line the session did not take is said, and given back to send again", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+  playback.say("I open the door");
+
+  transport.receive(event("error", JSON.stringify({
+    code: "input_refused",
+    text: "I open the door",
+    params: { reason: "the session is waiting for the player's choice" },
+  })));
+
+  assert.equal(playback.state.fault && said(playback.state.fault), "Your line did not reach the game. Send it again in a moment.");
+  assert.equal(playback.state.redo, "I open the door");
 });
 
 test("a replayed voice failure is long past", () => {

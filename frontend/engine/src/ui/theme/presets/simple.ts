@@ -27,7 +27,7 @@ const defaultPreset: PresetDefinition = {
       borderColor: "slate",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "The story unfolds...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "white",
@@ -61,7 +61,7 @@ const minimalPreset: PresetDefinition = {
       borderColor: "slate",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Loading...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "white",
@@ -96,7 +96,7 @@ const horrorPreset: PresetDefinition = {
       textEffect: "bloodDrip",
     },
     cards: { borderThickness: "none" },
-    thinking: { text: "Something stirs...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "dark",
@@ -130,7 +130,7 @@ const adventurePreset: PresetDefinition = {
       borderColor: "emerald",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "The journey continues...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "creme",
@@ -164,7 +164,7 @@ const detectivePreset: PresetDefinition = {
       borderColor: "amber",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Investigating...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "creme",
@@ -199,7 +199,7 @@ const noirPreset: PresetDefinition = {
       textEffect: "shadowPulse",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "The shadows speak...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "black",
@@ -233,7 +233,7 @@ const steampunkPreset: PresetDefinition = {
       borderColor: "brown",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Gears turning...", style: "spinner" },
+    thinking: { style: "spinner" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "creme",
@@ -267,7 +267,7 @@ const zombiePreset: PresetDefinition = {
       borderColor: "emerald",
     },
     cards: { borderThickness: "none" },
-    thinking: { text: "They are coming...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "dark",
@@ -301,7 +301,7 @@ const barbiePreset: PresetDefinition = {
       borderColor: "pink",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Fabulous things await...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "pinkLight",
@@ -336,7 +336,7 @@ const retroPreset: PresetDefinition = {
       textEffect: "retro",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Loading...", style: "spinner" },
+    thinking: { style: "spinner" },
     typography: { messages: "mono" },
     statusFields: {
       bgColor: "dark",
@@ -370,7 +370,7 @@ const westernPreset: PresetDefinition = {
       borderColor: "amber",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Dust settles...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "creme",
@@ -405,7 +405,7 @@ const desertPreset: PresetDefinition = {
       textEffect: "emberGlow",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Heat shimmers...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "amberLight",
@@ -439,7 +439,7 @@ const schoolPreset: PresetDefinition = {
       borderColor: "sky",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Thinking...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "skyLight",
@@ -474,7 +474,7 @@ const candyPreset: PresetDefinition = {
       textEffect: "rainbow",
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Sweet things coming...", style: "pulse" },
+    thinking: { style: "pulse" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "sunshineLight",
@@ -508,7 +508,7 @@ const superheroPreset: PresetDefinition = {
       borderColor: "slate",
     },
     cards: { borderThickness: "thick" },
-    thinking: { text: "Next panel...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "white",
@@ -546,7 +546,7 @@ const sunshinePreset: PresetDefinition = {
       borderColor: "sunshine",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "A bright idea forms...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "sunshineLight",
@@ -590,7 +590,7 @@ const storybookPreset: PresetDefinition = {
       },
     },
     cards: { borderThickness: "medium" },
-    thinking: { text: "Once upon a time...", style: "typewriter" },
+    thinking: { style: "typewriter" },
     typography: { messages: "serif" },
     statusFields: {
       bgColor: "creme",
@@ -624,7 +624,7 @@ const educationalPreset: PresetDefinition = {
       borderColor: "slate",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Processing...", style: "dots" },
+    thinking: { style: "dots" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "white",
@@ -660,7 +660,7 @@ const spielfieberPreset: PresetDefinition = {
       borderColor: "brown",
     },
     cards: { borderThickness: "thin" },
-    thinking: { text: "Loading next level...", style: "dots", streamingCursor: "none" },
+    thinking: { style: "dots", streamingCursor: "none" },
     typography: { messages: "sans" },
     statusFields: {
       bgColor: "white",

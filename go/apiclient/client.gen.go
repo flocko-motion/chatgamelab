@@ -2472,7 +2472,6 @@ type SetWorkshopApiKeyReq struct {
 
 // Settled defines model for Settled.
 type Settled struct {
-	Changes    *[]string  `json:"changes,omitempty"`
 	Choice     Choice     `json:"choice"`
 	Offer      string     `json:"offer"`
 	Platform   Platform   `json:"platform"`
@@ -2602,7 +2601,6 @@ type TierModels struct {
 
 // TierOption defines model for TierOption.
 type TierOption struct {
-	Label   string            `json:"label"`
 	Models  map[string]string `json:"models"`
 	Tier    Tier              `json:"tier"`
 	Toggles Toggles           `json:"toggles"`

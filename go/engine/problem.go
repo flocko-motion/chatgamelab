@@ -73,18 +73,33 @@ const (
 	// feature the player had, such as images or audio; the game goes on
 	// without it. It says nothing of why.
 	ErrorFeaturesReduced ErrorCode = "features_reduced"
+	// ErrorEquipFailed: the settled offer's models could not be put to use,
+	// which no valid offer leads to. Its text is the error, a detail the
+	// player reads after a lead in their language.
+	ErrorEquipFailed ErrorCode = "equip_failed"
+	// ErrorTierLowered: what pays for the session no longer allows the tier
+	// it ran at, so it goes on at a lower one; its params name both, as
+	// "from" and "to".
+	ErrorTierLowered ErrorCode = "tier_lowered"
+	// ErrorInputRefused: the session did not take a typed line, as while
+	// the player has yet to choose or once the game is over. Its text is the
+	// line, for the player to send again; its "reason" param is why, for
+	// whoever debugs.
+	ErrorInputRefused ErrorCode = "input_refused"
 )
 
 // ErrorCodes is every error code, the source of the generated TypeScript union.
 func ErrorCodes() []ErrorCode {
-	return []ErrorCode{ErrorTurnFailed, ErrorImageFailed, ErrorVoiceFailed, ErrorFeaturesReduced}
+	return []ErrorCode{ErrorTurnFailed, ErrorImageFailed, ErrorVoiceFailed, ErrorFeaturesReduced, ErrorEquipFailed, ErrorTierLowered, ErrorInputRefused}
 }
 
 // ErrorReport is an error the game goes on after, as JSON in an `error`
-// event's value: the code, and the text the failed block was given.
+// event's value: the code, the text the failed block was given, and what
+// else the code names, such as a tier_lowered's "from" and "to".
 type ErrorReport struct {
-	Code ErrorCode `json:"code"`
-	Text string    `json:"text"`
+	Code   ErrorCode         `json:"code"`
+	Text   string            `json:"text"`
+	Params map[string]string `json:"params,omitempty"`
 }
 
 // Refusal is an error that names its problem. It travels as JSON in a

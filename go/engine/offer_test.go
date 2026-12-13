@@ -34,7 +34,7 @@ type game struct {
 	offers []Offer
 }
 
-func (g game) opening() (settlement, []string, bool) { return g.spec.opening(g.offers) }
+func (g game) opening() (settlement, bool) { return g.spec.opening(g.offers) }
 
 func check(g game) []Issue { return Validate(g.spec, g.offers) }
 
@@ -139,7 +139,7 @@ func TestOptionsDescribeEachOffer(t *testing.T) {
 		t.Fatalf("offer = %+v", offer)
 	}
 	low := offer.Tiers[0]
-	if low.Tier != TierLow || low.Label != "Economy" || low.Toggles != both || low.Models[ModelImage] == "" {
+	if low.Tier != TierLow || low.Toggles != both || low.Models[ModelImage] == "" {
 		t.Errorf("low = %+v", low)
 	}
 }
@@ -325,8 +325,14 @@ func TestStoredPreferenceIsFittedToTheOffers(t *testing.T) {
 	if settled.Choice != (Choice{Tier: TierLow, Toggles: Toggles{AudioOut: true}}) {
 		t.Errorf("settled %+v, want low with narration only", settled.Choice)
 	}
-	if len(settled.Changes) != 2 {
-		t.Errorf("changes = %v, want the tier and the pictures explained", settled.Changes)
+	warned := 0
+	for _, issue := range issues {
+		if issue.Field == "preference" && issue.Severity == SeverityWarning {
+			warned++
+		}
+	}
+	if warned != 2 {
+		t.Errorf("issues = %v, want the tier and the pictures explained", issues)
 	}
 	// The wish stays, so a share that allows more again gets it back.
 	if settled.Preference.Tier != TierMedium || !settled.Preference.Toggles.Images {
@@ -356,7 +362,7 @@ func TestStoredPreferenceKeepsItsSource(t *testing.T) {
 	other.ID = "share-b"
 	spec := adventure(other, mockAdventureOffer(false))
 	spec.spec.Preference = storedPreference(TierMedium, Toggles{})
-	if settled, _, _ := spec.opening(); settled.offer.ID != "share-a" {
+	if settled, _ := spec.opening(); settled.offer.ID != "share-a" {
 		t.Errorf("settled on offer %q, want the one the preference names", settled.offer.ID)
 	}
 }
@@ -381,8 +387,8 @@ func TestAdaptGivesWayToANarrowerShare(t *testing.T) {
 		t.Fatal(err)
 	}
 	settled := s.Snapshot().Settled
-	if settled.Choice != (Choice{Tier: TierLow}) || len(settled.Changes) == 0 {
-		t.Errorf("settled = %+v, want low, pictures off, and why", settled)
+	if settled.Choice != (Choice{Tier: TierLow}) {
+		t.Errorf("settled = %+v, want low and pictures off", settled)
 	}
 
 	// The share is restored: the wish comes back.
@@ -476,13 +482,13 @@ func TestAdaptThatTakesAFeatureAwaySaysSo(t *testing.T) {
 	if err := s.Adapt([]Offer{narrow}); err != nil {
 		t.Fatal(err)
 	}
-	eventually(t, "features_reduced", func() bool { return slices.Equal(errorCodes(s), []ErrorCode{ErrorFeaturesReduced}) })
+	eventually(t, "features_reduced", func() bool { return slices.Equal(reduced(s), []string{"images"}) })
 	// Narrowed once more to the same, nothing new is lost.
 	if err := s.Adapt([]Offer{narrow}); err != nil {
 		t.Fatal(err)
 	}
-	if got := errorCodes(s); len(got) != 1 {
-		t.Errorf("error codes %v, want still one", got)
+	if got := reduced(s); len(got) != 1 {
+		t.Errorf("features_reduced %v, want still one", got)
 	}
 }
 
@@ -520,6 +526,32 @@ func TestAdaptToAnotherPlatformEndsTheSession(t *testing.T) {
 	case <-s.ctx.Done():
 	case <-time.After(time.Second):
 		t.Error("the session kept running after a hard failure")
+	}
+}
+
+// A game that cannot go on on the offers at hand says so by the problem it
+// starts with, so the player reads it in their language; the reason stays in
+// the journal.
+func TestAdaptThatCannotGoOnSaysGenre(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	events := s.Events()
+	if err := s.Adapt([]Offer{oneOffer(PlatformOpenAI, TierLow, both)}); err == nil {
+		t.Fatal("a session switched platform")
+	}
+	var problems []Problem
+	for ev := range events {
+		var r Refusal
+		switch ev.Stream {
+		case "problem":
+			if json.Unmarshal([]byte(ev.Value), &r) == nil {
+				problems = append(problems, r.Problem)
+			}
+		case "error":
+			t.Errorf("error event %q, want none", ev.Value)
+		}
+	}
+	if !slices.Equal(problems, []Problem{ProblemGenre}) {
+		t.Errorf("problems %v, want genre", problems)
 	}
 }
 
@@ -730,4 +762,84 @@ func secondMock() Offer {
 	o := MockOffer()
 	o.ID = "mock-2"
 	return o
+}
+
+// Equipping that fails is unexpected: the player is told by a code, and the
+// error goes along as the detail for whoever debugs.
+func TestEquipThatFailsSaysSoByCode(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	s.mu.Lock()
+	broken := *s.settled
+	broken.offer.Platform = "nowhere"
+	s.settled = &broken
+	s.equip()
+	s.mu.Unlock()
+	s.flush()
+	eventually(t, "equip_failed", func() bool {
+		for _, report := range errorReports(s) {
+			if report.Code == ErrorEquipFailed && strings.Contains(report.Text, "unknown tier") {
+				return true
+			}
+		}
+		return false
+	})
+}
+
+// lowered is the from and to of the session's tier_lowered reports.
+func lowered(s *Session) []string {
+	var tiers []string
+	for _, report := range errorReports(s) {
+		if report.Code == ErrorTierLowered {
+			tiers = append(tiers, report.Params["from"]+">"+report.Params["to"])
+		}
+	}
+	return tiers
+}
+
+// A share that no longer allows the tier the session ran at says so by a
+// code naming both tiers; the tier coming back is no news.
+func TestAdaptThatLowersTheTierSaysSo(t *testing.T) {
+	s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+	narrow := mockAdventureOffer(false)
+	narrow.Caveats.Allow = map[Tier]Toggles{TierLow: both}
+	narrow.Caveats.Default = Choice{Tier: TierLow}
+	if err := s.Adapt([]Offer{narrow}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, "tier_lowered", func() bool { return slices.Equal(lowered(s), []string{"medium>low"}) })
+
+	if err := s.Adapt([]Offer{mockAdventureOffer(false)}); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Adapt([]Offer{mockAdventureOffer(false)}); err != nil {
+		t.Fatal(err)
+	}
+	eventually(t, "the tier back", func() bool { return s.Snapshot().Settled.Choice.Tier == TierMedium })
+	if got := lowered(s); len(got) != 1 {
+		t.Errorf("tier_lowered %v, want still one", got)
+	}
+}
+
+// A session resumed on offers that no longer allow its tier says so, as a
+// turn on them would.
+func TestResumeAtALowerTierSaysSo(t *testing.T) {
+	store := &MemoryPersist{}
+	spec := adventure(mockAdventureOffer(false)).spec
+	spec.ID = "lowered"
+	spec.Persist = store
+	first, err := Launch(context.Background(), spec, []Offer{mockAdventureOffer(false)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	first.Close()
+
+	low := mockAdventureOffer(false)
+	low.Caveats.Allow = map[Tier]Toggles{TierLow: both}
+	low.Caveats.Default = Choice{Tier: TierLow}
+	resumed, err := Resume(context.Background(), "lowered", store, []Offer{low}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(resumed.Close)
+	eventually(t, "tier_lowered", func() bool { return slices.Equal(lowered(resumed), []string{"medium>low"}) })
 }

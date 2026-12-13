@@ -181,7 +181,8 @@ That floor is enforced automatically.
   payers to `core.NoteBudgets`, which mails the owner once per state and
   month (`api_key.budget_mailed_*`), in the owner's language; a list of
   games mails nothing. Players learn only that features went away
-  (`features_reduced`) or that no key pays.
+  (`features_reduced`), that the game runs at a lower tier
+  (`tier_lowered`), or that no key pays.
 
 ### The costs page is one view with a scope (#504, #505)
 

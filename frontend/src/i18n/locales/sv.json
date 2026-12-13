@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "ändrad",
-        "hint": "Anpassa de prompter som den här sessionen startar med. Ändrade prompter är markerade; allt annat körs som spelet är byggt. Prompterna kan fortfarande ändras under spelets gång, i Insikter.",
+        "hint": "Anpassa de prompter som den här sessionen startar med. Ändrade prompter är markerade; allt annat körs som spelet är byggt. Prompterna kan fortfarande ändras under spelets gång, i AI-insikt.",
         "loading": "Läser in prompterna …",
         "reset": "Tillbaka till originalet",
         "start": "Starta spelet",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Anslutningen till spelet förlorades. Ladda om sidan för att försöka igen.",
+      "equipFailed": "Något gick fel när AI:n förbereddes: {{detail}}",
       "featuresReduced": "Från och med nu finns inga bilder eller ljud; berättelsen fortsätter som text.",
       "featuresReducedImages": "Från och med nu finns inga bilder; berättelsen fortsätter.",
       "featuresReducedSound": "Från och med nu finns inget ljud; berättelsen fortsätter som text.",
       "imageFailed": "Bilden för den här scenen kunde inte skapas. Berättelsen fortsätter.",
+      "inputRefused": "Din text kom inte fram till spelet. Skicka den igen om en liten stund.",
       "noMicrophone": "Ingen mikrofon. Kontrollera webbläsarens behörighet för den här sidan.",
       "notHeard": "Dina ord kom inte fram. Tala igen eller skriv.",
       "openingFailed": "Berättelsen kunde inte börja. Skriv vad du vill göra, så börjar den därifrån.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Det går inte att nå spelservern.",
       "startFailed": "Det gick inte att starta spelet.",
       "switchFailed": "Det gick inte att växla den här funktionen.",
+      "tierLowered": "Från och med nu körs spelet på nivån ”{{to}}” i stället för ”{{from}}”; berättelsen fortsätter.",
       "turnFailed": "Berättelsen kunde inte fortsätta därifrån. Skicka det igen eller försök med något annat.",
+      "unexpected": "Något gick fel: {{detail}}",
       "voiceFailed": "Det gick inte att ansluta din röst."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Fäll ut",
       "feed": "Historik",
       "fill": "{{share}} % · {{tokens}} av {{window}} token",
-      "hide": "Dölj insikter",
+      "hide": "Dölj AI-insikt",
       "images": "{{n}} bilder",
-      "label": "Insikter",
+      "label": "AI-insikt",
       "lastCarried": "senast buret",
       "lastInputs": "senaste indata",
       "lastOutputs": "senaste utdata",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Klicka på ett block eller en ledning i flödet för att se vad det gjorde.",
       "role": "roll",
       "settingEmpty": "Spelet lämnar detta tomt.",
-      "show": "Visa insikter",
+      "show": "Visa AI-insikt",
       "spent": "förbrukat",
       "state": "tillstånd",
       "tabGuardrail": "Skyddsräcke",
@@ -2382,8 +2386,11 @@
       "unknown": "Det här spelet är slut. Du kan fortfarande läsa allt som sades och starta ett nytt spel när du vill."
     },
     "picture": {
+      "again": "Skapa bilder igen",
       "enlarge": "Förstora bilden",
-      "scene": "Scenbild"
+      "scene": "Scenbild",
+      "stop": "Sluta skapa nya bilder",
+      "unavailable": "Med den här nyckeln finns inga bilder"
     },
     "pipeline": {
       "compact": "Komprimera tråd",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: ansluten",
       "connecting": "Relay: körs inte"
     },
+    "screen": {
+      "input": "Vad gör du?",
+      "pipeline": "flöde",
+      "resizeInsights": "Ändra storlek på flödet och detaljerna",
+      "resizePanels": "Ändra storlek på panelerna",
+      "send": "Skicka",
+      "start": "Starta spelet",
+      "theme": "Tema",
+      "title": "Spel · {{siteName}}"
+    },
     "settings": {
       "cover": "Galleribild",
       "description": "Beskrivning",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Fortsätt samtalet",
       "resuming": "Fortsätter…",
       "resumingAction": "Samtalet fortsätter"
+    },
+    "thinking": {
+      "abstract": "Skapar…",
+      "adventure": "Resan fortsätter…",
+      "barbie": "Fantastiska saker väntar…",
+      "candy": "Sötsaker på väg…",
+      "circus": "Showen fortsätter…",
+      "cyberpunk": "Kopplar upp mig…",
+      "default": "Berättelsen tar form…",
+      "desert": "Hettan dallrar…",
+      "detective": "Utredning pågår…",
+      "educational": "Bearbetar…",
+      "fairy": "Skogen viskar…",
+      "fire": "Lågorna sprakar…",
+      "garden": "Blommor slår ut…",
+      "glitch": "F3L…",
+      "greenFantasy": "Magin vaknar…",
+      "hacker": "KÖR…",
+      "horror": "Något rör sig…",
+      "jungle": "Djungeln vaknar…",
+      "matrix": "Dekrypterar…",
+      "medieval": "Sagan tar form…",
+      "minimal": "Laddar…",
+      "mystery": "Ledtrådar dyker upp…",
+      "mystic": "Slöjan tunnas ut…",
+      "nature": "Skogen viskar…",
+      "nautical": "Kursen sätts…",
+      "noir": "Skuggorna talar…",
+      "ocean": "Vågorna bryts…",
+      "pirate": "Arr, håll i dig…",
+      "playful": "Magi händer…",
+      "retro": "Laddar…",
+      "romance": "Hjärtan fladdrar…",
+      "school": "Funderar…",
+      "scifi": "Analyserar…",
+      "snowy": "Snöflingor faller…",
+      "space": "Skannar…",
+      "spielfieber": "Nästa nivå laddas…",
+      "steampunk": "Kugghjulen snurrar…",
+      "storybook": "Det var en gång…",
+      "sunshine": "En ljus idé tar form…",
+      "superhero": "Nästa ruta…",
+      "tech": "Bearbetar…",
+      "terminal": "Laddar…",
+      "underwater": "Bubblor stiger ur djupet…",
+      "western": "Dammet lägger sig…",
+      "zombie": "De kommer…"
+    },
+    "tiers": {
+      "high": "Hög",
+      "low": "Sparsam",
+      "medium": "Balanserad"
+    },
+    "toggles": {
+      "audioIn": "Röstinmatning",
+      "audioLive": "Liveröst",
+      "audioOut": "Berättarröst",
+      "images": "Bilder"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

@@ -194,3 +194,45 @@ func TestTheBeatIsSetOnDevServersOnly(t *testing.T) {
 		t.Error("a server that is no dev server set the beat")
 	}
 }
+
+// A typed line the session does not take, as while the player has yet to
+// choose, comes back by code with the line, so the page says it in the
+// player's language and gives the line back; why goes along for whoever
+// debugs.
+func TestARefusedLineComesBackByCode(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
+	offer := engine.MockOffer()
+	offer.Caveats.Customizable = true
+	session, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "early"}, []engine.Offer{offer})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer session.Close()
+	srv := newServer(t, "early", session)
+	conn := dialLive(t, ctx, srv, "early")
+
+	line, _ := json.Marshal(api.LiveInput{Text: "I open the door"})
+	if err := conn.Write(ctx, websocket.MessageText, line); err != nil {
+		t.Fatal(err)
+	}
+	for {
+		_, data, err := conn.Read(ctx)
+		if err != nil {
+			t.Fatal("no error event came back")
+		}
+		var ev engine.SessionEvent
+		if json.Unmarshal(data, &ev) != nil || ev.Stream != "error" {
+			continue
+		}
+		var report engine.ErrorReport
+		if err := json.Unmarshal([]byte(ev.Value), &report); err != nil {
+			t.Fatalf("error event %q, want a report", ev.Value)
+		}
+		if report.Code != engine.ErrorInputRefused || report.Text != "I open the door" || report.Params["reason"] == "" {
+			t.Errorf("report %+v, want input_refused with the line and why", report)
+		}
+		return
+	}
+}

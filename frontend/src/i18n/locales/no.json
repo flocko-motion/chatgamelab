@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "endret",
-        "hint": "Tilpass instruksjonene denne økten starter med. Endrede instruksjoner er markert; alt annet kjører slik spillet er laget. Instruksjonene kan fortsatt endres mens du spiller, under Innsikt.",
+        "hint": "Tilpass instruksjonene denne økten starter med. Endrede instruksjoner er markert; alt annet kjører slik spillet er laget. Instruksjonene kan fortsatt endres mens du spiller, under AI-innsikt.",
         "loading": "Laster inn instruksjonene …",
         "reset": "Tilbake til originalen",
         "start": "Start spillet",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Forbindelsen til spillet gikk tapt. Last inn siden på nytt for å prøve igjen.",
+      "equipFailed": "Noe gikk galt under klargjøringen av AI-en: {{detail}}",
       "featuresReduced": "Fra nå av er bilder og lyd ikke tilgjengelige; historien fortsetter som tekst.",
       "featuresReducedImages": "Fra nå av er bilder ikke tilgjengelige; historien fortsetter.",
       "featuresReducedSound": "Fra nå av er lyd ikke tilgjengelig; historien fortsetter som tekst.",
       "imageFailed": "Bildet til denne scenen kunne ikke opprettes. Historien fortsetter.",
+      "inputRefused": "Teksten din kom ikke frem til spillet. Send den på nytt om et øyeblikk.",
       "noMicrophone": "Ingen mikrofon. Sjekk nettleserens tillatelse for denne siden.",
       "notHeard": "Jeg hørte ikke ordene dine. Snakk igjen, eller skriv.",
       "openingFailed": "Historien kunne ikke begynne. Skriv hva du vil gjøre, så starter den derfra.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Kan ikke nå spillserveren.",
       "startFailed": "Kunne ikke starte spillet.",
       "switchFailed": "Kunne ikke slå av eller på denne funksjonen.",
+      "tierLowered": "Fra nå av kjører spillet på nivået «{{to}}» i stedet for «{{from}}»; historien fortsetter.",
       "turnFailed": "Historien kunne ikke fortsette derfra. Send det på nytt, eller prøv noe annet.",
+      "unexpected": "Noe gikk galt: {{detail}}",
       "voiceFailed": "Kunne ikke koble til stemmen din."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Vis",
       "feed": "Historikk",
       "fill": "{{share}} % · {{tokens}} av {{window}} tokens",
-      "hide": "Skjul innsikt",
+      "hide": "Skjul AI-innsikt",
       "images": "{{n}} bilder",
-      "label": "Innsikt",
+      "label": "AI-innsikt",
       "lastCarried": "sist båret",
       "lastInputs": "siste inndata",
       "lastOutputs": "siste utdata",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Klikk på en blokk eller en forbindelse i arbeidsflyten for å lese hva den gjorde.",
       "role": "rolle",
       "settingEmpty": "Spillet lar dette stå tomt.",
-      "show": "Vis innsikt",
+      "show": "Vis AI-innsikt",
       "spent": "brukt",
       "state": "tilstand",
       "tabGuardrail": "Regel",
@@ -2382,8 +2386,11 @@
       "unknown": "Dette spillet er over. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil."
     },
     "picture": {
+      "again": "Lag bilder igjen",
       "enlarge": "Forstørr bildet",
-      "scene": "Scenebilde"
+      "scene": "Scenebilde",
+      "stop": "Slutt å lage nye bilder",
+      "unavailable": "Bilder er ikke tilgjengelige med denne nøkkelen"
     },
     "pipeline": {
       "compact": "Komprimer tråd",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: tilkoblet",
       "connecting": "Relay: kjører ikke"
     },
+    "screen": {
+      "input": "Hva gjør du?",
+      "pipeline": "forløp",
+      "resizeInsights": "Endre størrelse på forløp og detaljer",
+      "resizePanels": "Endre størrelse på panelene",
+      "send": "Send",
+      "start": "Start spillet",
+      "theme": "Tema",
+      "title": "Spill · {{siteName}}"
+    },
     "settings": {
       "cover": "Galleribilde",
       "description": "Beskrivelse",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Fortsett samtalen",
       "resuming": "Fortsetter…",
       "resumingAction": "Samtalen fortsetter"
+    },
+    "thinking": {
+      "abstract": "Skaper…",
+      "adventure": "Reisen fortsetter…",
+      "barbie": "Fantastiske ting venter…",
+      "candy": "Noe søtt er på vei…",
+      "circus": "Showet fortsetter…",
+      "cyberpunk": "Kobler meg på…",
+      "default": "Historien utfolder seg…",
+      "desert": "Heten dirrer…",
+      "detective": "Etterforskning pågår…",
+      "educational": "Behandler…",
+      "fairy": "Skogen hvisker…",
+      "fire": "Flammer knitrer…",
+      "garden": "Blomster blomstrer…",
+      "glitch": "F31L…",
+      "greenFantasy": "Magien våkner…",
+      "hacker": "UTFØRER…",
+      "horror": "Noe rører seg…",
+      "jungle": "Jungelen rører seg…",
+      "matrix": "Dekrypterer…",
+      "medieval": "Sagaen utfolder seg…",
+      "minimal": "Laster…",
+      "mystery": "Spor dukker opp…",
+      "mystic": "Sløret blir tynnere…",
+      "nature": "Skogen hvisker…",
+      "nautical": "Setter kursen…",
+      "noir": "Skyggene taler…",
+      "ocean": "Bølger bryter…",
+      "pirate": "Arr, hold deg fast…",
+      "playful": "Magi skjer…",
+      "retro": "Laster…",
+      "romance": "Hjerter flagrer…",
+      "school": "Tenker…",
+      "scifi": "Analyserer…",
+      "snowy": "Snøfnugg faller…",
+      "space": "Skanner…",
+      "spielfieber": "Neste nivå lastes…",
+      "steampunk": "Tannhjul går rundt…",
+      "storybook": "Det var en gang…",
+      "sunshine": "En lys idé tar form…",
+      "superhero": "Neste rute…",
+      "tech": "Behandler…",
+      "terminal": "Laster…",
+      "underwater": "Bobler stiger fra dypet…",
+      "western": "Støvet legger seg…",
+      "zombie": "De kommer…"
+    },
+    "tiers": {
+      "high": "Høy",
+      "low": "Sparsom",
+      "medium": "Balansert"
+    },
+    "toggles": {
+      "audioIn": "Taleinndata",
+      "audioLive": "Direkte stemme",
+      "audioOut": "Fortellerstemme",
+      "images": "Bilder"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stil",

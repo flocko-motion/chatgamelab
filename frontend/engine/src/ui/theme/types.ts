@@ -258,7 +258,11 @@ export interface CardStyleConfig {
 
 /** AI thinking state configuration */
 export interface ThinkingConfig {
-  text: string;
+  /**
+   * The game designer's own words, said as written. Without them the page
+   * says its preset's, in the player's language.
+   */
+  text?: string;
   style: ThinkingStyle;
   /** Cursor shown while streaming text */
   streamingCursor: StreamingCursor;

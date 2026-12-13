@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "gändert",
-        "hint": "Pass de Prompts o, mit denen de Sitzung startet. Gänderte Prompts san markiert; alles andere lafft, wia des Spui baut is. Währendm Spuin kannst de Prompts in de Einblicke weiter ändern.",
+        "hint": "Pass de Prompts o, mit denen de Sitzung startet. Gänderte Prompts san markiert; alles andere lafft, wia des Spui baut is. Währendm Spuin kannst de Prompts im KI-Einblick weiter ändern.",
         "loading": "De Prompts werden gladen …",
         "reset": "Zruck zum Original",
         "start": "Spui starten",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Die Verbindung zum Spui is abbrocha. Lad d Seitn neu, dass'd es no amoi probiern kannst.",
+      "equipFailed": "Beim Herrichtn vo da KI is wos schiafganga: {{detail}}",
       "featuresReduced": "Buidl und Ton gibt's ab jetzt koane mehr; de Gschicht geht als Text weida.",
       "featuresReducedImages": "Buidl gibt's ab jetzt koane mehr; de Gschicht geht weida.",
       "featuresReducedSound": "Ton gibt's ab jetzt koan mehr; de Gschicht geht als Text weida.",
       "imageFailed": "Des Buidl für de Szene hod ned erstellt wern kenna. De Gschicht geht weida.",
+      "inputRefused": "Dei Eingob is ned beim Spui okemma. Schick's glei no amoi.",
       "noMicrophone": "Koans Mikrofon. Prüaf de Browser-Erlaubnis für de Seitn.",
       "notHeard": "Dei Weda san ned durchkemma. Red no amoi, oder schreibs.",
       "openingFailed": "De Gschicht hod ned anfangen kenna. Schreib, wos'd macha mechtst, nachad geht's von do aus los.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Der Spuiserver is ned erreichbar.",
       "startFailed": "Des Spui hod ned gstartet wern kenna.",
       "switchFailed": "De Funktion hod ned umgschaltet wern kenna.",
+      "tierLowered": "Ab jetzt lafft des Spui auf da Stufn „{{to}}“ statt „{{from}}“; de Gschicht geht weida.",
       "turnFailed": "De Gschicht hod do ned weitermacha kenna. Schick's no amoi oder probier wos Anders.",
+      "unexpected": "Do is wos schiafganga: {{detail}}",
       "voiceFailed": "Dei Stimm hod ned verbunden wern kenna."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Aufklappen",
       "feed": "Verlauf",
       "fill": "{{share}} % · {{tokens}} vo {{window}} Tokens",
-      "hide": "Einblicke ausblenden",
+      "hide": "KI-Einblick ausblendn",
       "images": "{{n}} Buidl",
-      "label": "Einblicke",
+      "label": "KI-Einblick",
       "lastCarried": "zletzt trogn",
       "lastInputs": "letzte Eingabn",
       "lastOutputs": "letzte Ausgabn",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Klick im Ablauf auf an Baustein oder a Verbindung, damitst siehst, wos dort passiert is.",
       "role": "Roin",
       "settingEmpty": "Des Spui lasst des leer.",
-      "show": "Einblicke o'zeigen",
+      "show": "KI-Einblick zoagn",
       "spent": "vabraucht",
       "state": "Zuastand",
       "tabGuardrail": "Jugendschutz",
@@ -2382,8 +2386,11 @@
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
     },
     "picture": {
+      "again": "Wieder Buidl macha",
       "enlarge": "Buidl vagrößern",
-      "scene": "Szenenbuidl"
+      "scene": "Szenenbuidl",
+      "stop": "Koane neien Buidl mehr macha",
+      "unavailable": "Mit dem Schlüssl gibt's koane Buidl"
     },
     "pipeline": {
       "compact": "Thread komprimieren",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: verbundn",
       "connecting": "Relay: lafft ned"
     },
+    "screen": {
+      "input": "Wos duast?",
+      "pipeline": "Oblauf",
+      "resizeInsights": "Größ vom Oblauf und de Details ändern",
+      "resizePanels": "Größ vo de Bereiche ändern",
+      "send": "Schicka",
+      "start": "Spui startn",
+      "theme": "Design",
+      "title": "Spui · {{siteName}}"
+    },
     "settings": {
       "cover": "Galeriebild",
       "description": "Beschreibung",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Gspräch weidamacha",
       "resuming": "Geht weida …",
       "resumingAction": "Gspräch geht weida"
+    },
+    "thinking": {
+      "abstract": "Wird erschaffa…",
+      "adventure": "De Reis geht weida…",
+      "barbie": "Wos Fabelhafts wart auf di…",
+      "candy": "Wos Siaßes is unterwegs…",
+      "circus": "De Show geht weida…",
+      "cyberpunk": "I klink mi ei…",
+      "default": "De Gschicht entfoit si…",
+      "desert": "De Hitz flimmert…",
+      "detective": "Es wird ermittelt…",
+      "educational": "Wird verarbeit…",
+      "fairy": "Da Woid fliastert…",
+      "fire": "Flamma knistern…",
+      "garden": "Bleame bliahn…",
+      "glitch": "F3HL4…",
+      "greenFantasy": "Magie erwacht…",
+      "hacker": "WIRD AUSGFÜHRT…",
+      "horror": "Do rührt si wos…",
+      "jungle": "Da Dschungl rührt si…",
+      "matrix": "Wird entschlüsselt…",
+      "medieval": "De Sag entfoit si…",
+      "minimal": "Lad…",
+      "mystery": "Hinweis tauchn auf…",
+      "mystic": "Da Schleier wird dünner…",
+      "nature": "Da Woid fliastert…",
+      "nautical": "Kurs wird gsetzt…",
+      "noir": "De Schattn redn…",
+      "ocean": "Weun brechn…",
+      "pirate": "Arr, hoit di fest…",
+      "playful": "Do passiert Zauberei…",
+      "retro": "Lad…",
+      "romance": "Herzn flattern…",
+      "school": "Wird überlegt…",
+      "scifi": "Analyse lafft…",
+      "snowy": "Schneeflockn foin…",
+      "space": "Scan lafft…",
+      "spielfieber": "Nächsts Level lad…",
+      "steampunk": "Zahnradl drahn si…",
+      "storybook": "Es war amoi…",
+      "sunshine": "A zündende Idee kimmt…",
+      "superhero": "Nächsts Panel…",
+      "tech": "Wird verarbeit…",
+      "terminal": "Lad…",
+      "underwater": "Blasn steign aus da Tiaf…",
+      "western": "Da Staub legt si…",
+      "zombie": "Sie kemman…"
+    },
+    "tiers": {
+      "high": "Hoch",
+      "low": "Sparsam",
+      "medium": "Ausgwogn"
+    },
+    "toggles": {
+      "audioIn": "Spracheingab",
+      "audioLive": "Live-Stimm",
+      "audioOut": "Erzählstimm",
+      "images": "Buidl"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "Stil",

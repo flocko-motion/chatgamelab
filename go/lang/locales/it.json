@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "modificato",
-        "hint": "Modifica i prompt con cui inizia questa sessione. I prompt modificati sono contrassegnati; tutto il resto funziona come è stato creato il gioco. I prompt possono ancora essere modificati durante il gioco, nella sezione Approfondimenti.",
+        "hint": "Modifica i prompt con cui inizia questa sessione. I prompt modificati sono contrassegnati; tutto il resto funziona come è stato creato il gioco. I prompt possono ancora essere modificati durante il gioco, nella sezione Approfondimenti IA.",
         "loading": "Caricamento dei prompt…",
         "reset": "Torna all'originale",
         "start": "Avvia il gioco",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "La connessione al gioco è stata persa. Ricarica la pagina per riprovare.",
+      "equipFailed": "Qualcosa è andato storto durante la preparazione dell'IA: {{detail}}",
       "featuresReduced": "D'ora in poi immagini e audio non sono disponibili; la storia continua come testo.",
       "featuresReducedImages": "D'ora in poi le immagini non sono disponibili; la storia continua.",
       "featuresReducedSound": "D'ora in poi l'audio non è disponibile; la storia continua come testo.",
       "imageFailed": "Non è stato possibile creare l'immagine di questa scena. La storia continua.",
+      "inputRefused": "Il tuo messaggio non è arrivato al gioco. Invialo di nuovo tra un attimo.",
       "noMicrophone": "Nessun microfono. Controlla l'autorizzazione del browser per questa pagina.",
       "notHeard": "Le tue parole non sono state recepite. Parla di nuovo oppure scrivi.",
       "openingFailed": "Non è stato possibile iniziare la storia. Scrivi ciò che vuoi fare e la storia partirà da lì.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Impossibile raggiungere il server del gioco.",
       "startFailed": "Non è stato possibile avviare il gioco.",
       "switchFailed": "Non è stato possibile cambiare questa funzione.",
+      "tierLowered": "D'ora in poi il gioco funziona al livello «{{to}}» invece di «{{from}}»; la storia continua.",
       "turnFailed": "La storia non ha potuto proseguire da lì. Invia di nuovo il messaggio o prova qualcos'altro.",
+      "unexpected": "Qualcosa è andato storto: {{detail}}",
       "voiceFailed": "Non è stato possibile collegare la tua voce."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Espandi",
       "feed": "Cronologia",
       "fill": "{{share}}% · {{tokens}} di {{window}} token",
-      "hide": "Nascondi approfondimenti",
+      "hide": "Nascondi approfondimenti IA",
       "images": "{{n}} immagini",
-      "label": "Approfondimenti",
+      "label": "Approfondimenti IA",
       "lastCarried": "ultimo trasportato",
       "lastInputs": "ultimi input",
       "lastOutputs": "ultimi output",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Fai clic su un blocco o su un collegamento nella pipeline per vedere cosa ha fatto.",
       "role": "ruolo",
       "settingEmpty": "Il gioco lascia vuoto questo campo.",
-      "show": "Mostra approfondimenti",
+      "show": "Mostra approfondimenti IA",
       "spent": "speso",
       "state": "stato",
       "tabGuardrail": "Regola di tutela",
@@ -2382,8 +2386,11 @@
       "unknown": "Questo gioco è terminato. Puoi comunque rileggere tutto ciò che è stato detto e iniziare una nuova partita quando vuoi."
     },
     "picture": {
+      "again": "Crea di nuovo immagini",
       "enlarge": "Ingrandisci l'immagine",
-      "scene": "Immagine della scena"
+      "scene": "Immagine della scena",
+      "stop": "Smetti di creare nuove immagini",
+      "unavailable": "Con questa chiave le immagini non sono disponibili"
     },
     "pipeline": {
       "compact": "Compatta thread",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: connesso",
       "connecting": "Relay: non in esecuzione"
     },
+    "screen": {
+      "input": "Cosa fai?",
+      "pipeline": "flusso",
+      "resizeInsights": "Ridimensiona il flusso e i dettagli",
+      "resizePanels": "Ridimensiona i pannelli",
+      "send": "Invia",
+      "start": "Inizia il gioco",
+      "theme": "Tema",
+      "title": "Gioco · {{siteName}}"
+    },
     "settings": {
       "cover": "Immagine della galleria",
       "description": "Descrizione",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Riprendi la conversazione",
       "resuming": "Ripresa…",
       "resumingAction": "La conversazione riprende"
+    },
+    "thinking": {
+      "abstract": "Creazione in corso…",
+      "adventure": "Il viaggio continua…",
+      "barbie": "Ti aspettano cose favolose…",
+      "candy": "Arrivano cose dolci…",
+      "circus": "Lo spettacolo continua…",
+      "cyberpunk": "Mi collego alla rete…",
+      "default": "La storia prende forma…",
+      "desert": "Il caldo tremola…",
+      "detective": "Indagini in corso…",
+      "educational": "Elaborazione…",
+      "fairy": "La foresta sussurra…",
+      "fire": "Le fiamme crepitano…",
+      "garden": "I fiori sbocciano…",
+      "glitch": "3RR0R3…",
+      "greenFantasy": "La magia si risveglia…",
+      "hacker": "ESECUZIONE…",
+      "horror": "Qualcosa si muove…",
+      "jungle": "La giungla si agita…",
+      "matrix": "Decrittazione…",
+      "medieval": "Il racconto prende forma…",
+      "minimal": "Caricamento…",
+      "mystery": "Emergono indizi…",
+      "mystic": "Il velo si assottiglia…",
+      "nature": "La foresta sussurra…",
+      "nautical": "Tracciamo la rotta…",
+      "noir": "Le ombre parlano…",
+      "ocean": "Le onde si infrangono…",
+      "pirate": "Arr, tieniti forte…",
+      "playful": "Sta succedendo una magia…",
+      "retro": "Caricamento…",
+      "romance": "I cuori palpitano…",
+      "school": "Sto pensando…",
+      "scifi": "Analisi in corso…",
+      "snowy": "Cadono fiocchi di neve…",
+      "space": "Scansione…",
+      "spielfieber": "Caricamento del prossimo livello…",
+      "steampunk": "Gli ingranaggi girano…",
+      "storybook": "C'era una volta…",
+      "sunshine": "Nasce un'idea brillante…",
+      "superhero": "Prossima vignetta…",
+      "tech": "Elaborazione…",
+      "terminal": "Caricamento…",
+      "underwater": "Bolle salgono dagli abissi…",
+      "western": "La polvere si posa…",
+      "zombie": "Stanno arrivando…"
+    },
+    "tiers": {
+      "high": "Alta",
+      "low": "Economica",
+      "medium": "Bilanciata"
+    },
+    "toggles": {
+      "audioIn": "Input vocale",
+      "audioLive": "Voce dal vivo",
+      "audioOut": "Voce narrante",
+      "images": "Immagini"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "stile",

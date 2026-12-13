@@ -1,0 +1,58 @@
+/**
+ * The words of the page's own markup, said in the current language: index.html
+ * holds only the elements, and this gives them their words. Words a part of
+ * the page keeps current itself, such as the notice or the talk button's, are
+ * set here for the start and kept by that part after.
+ */
+import { filled, text, type TextKey } from "../texts.js";
+
+/** Where a text goes: an element's words, its aria-label, its aria-label and tooltip, or an input's placeholder. */
+type Place = "text" | "aria" | "ariaAndTitle" | "placeholder";
+
+const LABELS: readonly (readonly [selector: string, place: Place, key: TextKey])[] = [
+  ["#pictures .tool-label", "text", "toggles.images"],
+  ["#theme", "ariaAndTitle", "screen.theme"],
+  [".options-title", "text", "launch.chooseMode"],
+  ["#options-start", "text", "screen.start"],
+  ["#notice-text", "text", "status.connecting"],
+  ["#talk", "ariaAndTitle", "talk.pauseAction"],
+  ["#typed", "placeholder", "screen.input"],
+  ["#send", "ariaAndTitle", "screen.send"],
+  ["#split", "aria", "screen.resizePanels"],
+  [".insights-graph .pane-head h2", "text", "screen.pipeline"],
+  ["#insights-split", "aria", "screen.resizeInsights"],
+];
+
+/** Says the markup's words in the current language; an element the page lacks is passed over. */
+export function labelPage(root: ParentNode = document): void {
+  for (const [selector, place, key] of LABELS) {
+    const element = root.querySelector<HTMLElement>(selector);
+    if (!element) continue;
+    const words = text(key);
+    switch (place) {
+      case "text":
+        element.textContent = words;
+        break;
+      case "aria":
+        element.setAttribute("aria-label", words);
+        break;
+      case "ariaAndTitle":
+        element.setAttribute("aria-label", words);
+        element.title = words;
+        break;
+      case "placeholder":
+        element.setAttribute("placeholder", words);
+        break;
+    }
+  }
+}
+
+/**
+ * What the browser tab says: the game's title once the page knows it,
+ * otherwise the site's name in the current language, and nothing until
+ * either is known.
+ */
+export function pageTitle(game: string | undefined, siteName: string | undefined): string {
+  if (game) return game;
+  return siteName ? filled("screen.title", { siteName }) : "";
+}

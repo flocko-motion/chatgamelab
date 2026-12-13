@@ -1506,7 +1506,6 @@ export interface SetWorkshopApiKeyReq {
 }
 
 export interface Settled {
-  changes?: string[];
   choice: Choice;
   offer: string;
   platform: Platform;
@@ -1628,7 +1627,6 @@ export interface TierModels {
 }
 
 export interface TierOption {
-  label: string;
   models: Record<string, string>;
   tier: Tier;
   toggles: Toggles;

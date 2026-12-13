@@ -1,7 +1,7 @@
 /** Everything the UI could draw, so a test can play a full game and assert on it without a DOM. */
 import type { JournalEntry, Options, Settled, Toggles, Topology, UsageReport } from "./client.js";
 import { OVER_REASONS, type OverReason, type Phase, type Problem, type Refusal } from "./protocol.js";
-import type { Notice, TextKey } from "./texts.js";
+import { text, tierKey, type Notice, type TextKey } from "./texts.js";
 import type { VoiceState } from "./voice.js";
 
 /** "reconnecting" means the game is coming back; "failed" means it is not. */
@@ -55,7 +55,7 @@ export interface PlaybackEngineState {
   audioChunks: number;
   /** Audio discards received, each dropping the speech of a reply made again. */
   audioDiscards: number;
-  /** Anything the client did not recognise, kept rather than dropped. */
+  /** Anything the client did not recognise, kept for whoever debugs. */
   notes: string[];
   /**
    * What happened in the session as the engine saw it, oldest first: loaded
@@ -188,13 +188,19 @@ export function explain(refusal: Refusal): Notice {
 /** A toggle's name in its JSON form. */
 export type ToggleName = keyof Toggles;
 
-/** What each toggle means to a player. */
-export const TOGGLE_LABELS: Record<ToggleName, string> = {
-  images: "Pictures",
-  "audio-out": "Narration",
-  "audio-in": "Voice input",
-  "audio-live": "Live voice",
+/** What each toggle is called for a player, by its text. */
+export const TOGGLE_TEXTS: Record<ToggleName, TextKey> = {
+  images: "toggles.images",
+  "audio-out": "toggles.audioOut",
+  "audio-in": "toggles.audioIn",
+  "audio-live": "toggles.audioLive",
 };
+
+/** What a tier is called for a player; one the page does not know keeps its name. */
+export function tierText(tier: string): string {
+  const key = tierKey(tier);
+  return key ? text(key) : tier;
+}
 
 /** Whether the settled offer allows a toggle at the settled tier, so it may go on. */
 export function allows(state: PlaybackEngineState, toggle: ToggleName): boolean {

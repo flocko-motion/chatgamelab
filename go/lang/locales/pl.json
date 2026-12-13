@@ -1601,7 +1601,7 @@
     "play": {
       "advanced": {
         "edited": "zmieniono",
-        "hint": "Dostosuj prompty, z którymi rozpoczyna się ta sesja. Zmienione prompty są oznaczone; cała reszta działa tak, jak została zbudowana gra. Prompty można nadal zmieniać podczas gry, w sekcji Wgląd.",
+        "hint": "Dostosuj prompty, z którymi rozpoczyna się ta sesja. Zmienione prompty są oznaczone; cała reszta działa tak, jak została zbudowana gra. Prompty można nadal zmieniać podczas gry, w sekcji Wgląd AI.",
         "loading": "Ładowanie promptów…",
         "reset": "Wróć do oryginału",
         "start": "Uruchom grę",
@@ -2281,10 +2281,12 @@
     },
     "errors": {
       "connectionLost": "Utracono połączenie z grą. Odśwież stronę, aby spróbować ponownie.",
+      "equipFailed": "Coś poszło nie tak podczas przygotowywania AI: {{detail}}",
       "featuresReduced": "Od teraz obrazy i dźwięk nie są dostępne; historia toczy się dalej jako tekst.",
       "featuresReducedImages": "Od teraz obrazy nie są dostępne; historia toczy się dalej.",
       "featuresReducedSound": "Od teraz dźwięk nie jest dostępny; historia toczy się dalej jako tekst.",
       "imageFailed": "Nie udało się stworzyć obrazu do tej sceny. Historia toczy się dalej.",
+      "inputRefused": "Twój tekst nie dotarł do gry. Wyślij go ponownie za chwilę.",
       "noMicrophone": "Brak mikrofonu. Sprawdź uprawnienia przeglądarki dla tej strony.",
       "notHeard": "Nie udało się usłyszeć Twoich słów. Powiedz jeszcze raz albo wpisz tekst.",
       "openingFailed": "Nie udało się rozpocząć historii. Napisz, co chcesz zrobić, a historia zacznie się od tego.",
@@ -2292,7 +2294,9 @@
       "serverUnreachable": "Nie można połączyć się z serwerem gry.",
       "startFailed": "Nie udało się uruchomić gry.",
       "switchFailed": "Nie udało się przełączyć tej funkcji.",
+      "tierLowered": "Od teraz gra działa na poziomie „{{to}}” zamiast „{{from}}”; historia toczy się dalej.",
       "turnFailed": "Historia nie mogła potoczyć się dalej na tej podstawie. Wyślij to ponownie albo spróbuj czegoś innego.",
+      "unexpected": "Coś poszło nie tak: {{detail}}",
       "voiceFailed": "Nie udało się połączyć z twoim głosem."
     },
     "guardrail": {
@@ -2341,9 +2345,9 @@
       "expand": "Rozwiń",
       "feed": "Historia",
       "fill": "{{share}}% · {{tokens}} z {{window}} tokenów",
-      "hide": "Ukryj informacje",
+      "hide": "Ukryj wgląd AI",
       "images": "obrazy: {{n}}",
-      "label": "Informacje",
+      "label": "Wgląd AI",
       "lastCarried": "ostatnio przeniesiono",
       "lastInputs": "ostatnie wejścia",
       "lastOutputs": "ostatnie wyjścia",
@@ -2356,7 +2360,7 @@
       "pickBlock": "Kliknij blok lub połączenie w potoku, aby zobaczyć, co zrobiło.",
       "role": "rola",
       "settingEmpty": "Gra pozostawia to puste.",
-      "show": "Pokaż informacje",
+      "show": "Pokaż wgląd AI",
       "spent": "zużyto",
       "state": "stan",
       "tabGuardrail": "Zabezpieczenie",
@@ -2382,8 +2386,11 @@
       "unknown": "Ta gra się skończyła. Nadal możesz przeczytać wszystko, co zostało powiedziane, i rozpocząć nową grę, kiedy tylko zechcesz."
     },
     "picture": {
+      "again": "Znów twórz obrazy",
       "enlarge": "Powiększ obraz",
-      "scene": "Obraz sceny"
+      "scene": "Obraz sceny",
+      "stop": "Przestań tworzyć nowe obrazy",
+      "unavailable": "Z tym kluczem obrazy nie są dostępne"
     },
     "pipeline": {
       "compact": "Kompaktuj wątek",
@@ -2454,6 +2461,16 @@
       "connected": "Relay: połączony",
       "connecting": "Relay: nie działa"
     },
+    "screen": {
+      "input": "Co robisz?",
+      "pipeline": "przebieg",
+      "resizeInsights": "Zmień rozmiar przebiegu i szczegółów",
+      "resizePanels": "Zmień rozmiar paneli",
+      "send": "Wyślij",
+      "start": "Rozpocznij grę",
+      "theme": "Motyw",
+      "title": "Gra · {{siteName}}"
+    },
     "settings": {
       "cover": "Obraz z galerii",
       "description": "Opis",
@@ -2489,6 +2506,64 @@
       "resumeAction": "Wznów rozmowę",
       "resuming": "Wznawianie…",
       "resumingAction": "Rozmowa jest wznawiana"
+    },
+    "thinking": {
+      "abstract": "Tworzenie…",
+      "adventure": "Podróż trwa dalej…",
+      "barbie": "Czekają na ciebie bajeczne rzeczy…",
+      "candy": "Słodkości w drodze…",
+      "circus": "Przedstawienie trwa…",
+      "cyberpunk": "Podłączam się…",
+      "default": "Historia się rozwija…",
+      "desert": "Upał faluje…",
+      "detective": "Trwa śledztwo…",
+      "educational": "Przetwarzanie…",
+      "fairy": "Las szepcze…",
+      "fire": "Płomienie trzaskają…",
+      "garden": "Kwiaty kwitną…",
+      "glitch": "8ŁĄD…",
+      "greenFantasy": "Magia się budzi…",
+      "hacker": "WYKONYWANIE…",
+      "horror": "Coś się porusza…",
+      "jungle": "Dżungla budzi się do życia…",
+      "matrix": "Odszyfrowywanie…",
+      "medieval": "Opowieść się rozwija…",
+      "minimal": "Ładowanie…",
+      "mystery": "Pojawiają się tropy…",
+      "mystic": "Zasłona się przerzedza…",
+      "nature": "Las szepcze…",
+      "nautical": "Wyznaczanie kursu…",
+      "noir": "Cienie przemawiają…",
+      "ocean": "Fale się rozbijają…",
+      "pirate": "Arr, trzymaj się mocno…",
+      "playful": "Dzieje się magia…",
+      "retro": "Ładowanie…",
+      "romance": "Serca trzepoczą…",
+      "school": "Myślę…",
+      "scifi": "Analiza…",
+      "snowy": "Płatki śniegu spadają…",
+      "space": "Skanowanie…",
+      "spielfieber": "Ładowanie następnego poziomu…",
+      "steampunk": "Zębatki się obracają…",
+      "storybook": "Dawno, dawno temu…",
+      "sunshine": "Rodzi się świetny pomysł…",
+      "superhero": "Następny kadr…",
+      "tech": "Przetwarzanie…",
+      "terminal": "Ładowanie…",
+      "underwater": "Bąbelki wznoszą się z głębin…",
+      "western": "Kurz opada…",
+      "zombie": "Nadchodzą…"
+    },
+    "tiers": {
+      "high": "Wysoka",
+      "low": "Oszczędna",
+      "medium": "Zrównoważona"
+    },
+    "toggles": {
+      "audioIn": "Wprowadzanie głosowe",
+      "audioLive": "Głos na żywo",
+      "audioOut": "Głos narratora",
+      "images": "Obrazy"
     },
     "wires": {
       "adapted-style\u003eimage-prompt": "styl",

@@ -13,7 +13,7 @@ import {
   type AudioState,
   type PlaybackEngineState,
 } from "../state.js";
-import { blockLabel, text, type TextKey } from "../texts.js";
+import { blockLabel, said, text, thinkingText, type TextKey } from "../texts.js";
 import { Flowchart } from "./flowchart.js";
 import { applyTheme } from "./theme/apply.js";
 import { mergeTheme, statusEmoji } from "./theme/resolve.js";
@@ -117,7 +117,6 @@ interface Painted {
 
 export class View {
   #renderedUtterances = 0;
-  #renderedNotes = 0;
   #renderedNotices = 0;
   #shownImage: string | null = null;
   #shownProps: Record<string, string> | null = null;
@@ -134,6 +133,7 @@ export class View {
   /** The line saying why the game is over, kept last in the feed. */
   #overLine: HTMLElement | null = null;
   #theme: GameTheme = mergeTheme(undefined);
+  #preset = "default";
   #stopBackground: () => void = () => {};
   #last: PlaybackEngineState | null = null;
   /** The player's choice to be heard only while holding a button, in a live conversation. */
@@ -161,12 +161,13 @@ export class View {
       if (!document.fullscreenElement) elements.lightbox.hidden = true;
     });
     this.#watchDock();
-    this.setTheme(this.#theme);
+    this.setTheme(this.#theme, this.#preset);
   }
 
   /** Restyles the game half, restarting text effects and the background animation. */
   setTheme(theme: GameTheme, preset = "default"): void {
     this.#theme = theme;
+    this.#preset = preset;
     applyTheme(this.elements.root, theme, preset);
 
     this.#stopBackground();
@@ -290,7 +291,6 @@ export class View {
     this.#cards.clear();
     this.#narratives.clear();
     this.#renderedUtterances = 0;
-    this.#renderedNotes = 0;
     this.#renderedNotices = 0;
     this.#shownImage = null;
     this.#pendingImage = null;
@@ -501,13 +501,8 @@ export class View {
 
     // Correcting blocks are wired to the character, so their findings never reach this feed.
 
-    for (let i = this.#renderedNotes; i < state.notes.length; i++) {
-      this.#append(part(element("div", "system-message", String(state.notes[i])), "system-message"));
-    }
-    this.#renderedNotes = state.notes.length;
-
-    for (const said of state.notices.slice(this.#renderedNotices)) {
-      this.#append(part(element("div", "system-message", text(said.key)), "system-message"));
+    for (const told of state.notices.slice(this.#renderedNotices)) {
+      this.#append(part(element("div", "system-message", said(told)), "system-message"));
     }
     this.#renderedNotices = state.notices.length;
 
@@ -525,14 +520,16 @@ export class View {
     const awaiting = this.#sent || state.hearing || state.utterances.at(-1)?.speaker === "player";
     this.elements.thinking.hidden = blocked !== null || !(fault || awaiting);
     this.elements.thinking.classList.toggle("fault", fault !== null);
-    this.elements.thinkingText.textContent = fault ? text(fault.key) : this.#theme.thinking.text;
+    this.elements.thinkingText.textContent = fault
+      ? said(fault)
+      : (this.#theme.thinking.text ?? thinkingText(this.#preset));
   }
 
   /** What makes the controls useless; a pause is absent, as the microphone resumes it. */
   #unavailable(state: PlaybackEngineState): Unavailable | null {
     const audio = audioState(state);
     // A fault yields to a control still there to press, so a failed resume keeps its retry.
-    if (state.problem && audio === null) return stopped(text(state.problem.key));
+    if (state.problem && audio === null) return stopped(said(state.problem));
 
     // Socket trouble is said in the bar, where a player waiting for their turn looks.
     switch (state.connection) {
