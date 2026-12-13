@@ -807,6 +807,7 @@
           "waitingForApproval": "Stranica organizacije čeka odobrenje administratora. Do tada se igra tamo ne može pokrenuti."
         },
         "fillIn": "Popuni odjeljke dok svi ne postanu zeleni.",
+        "fromSession": "Izmjene vrijede samo za nove sesije; ova igra se nastavlja nepromijenjena.",
         "genre": {
           "pitch": {
             "adventure": "Igrač istražuje svijet. Igra opisuje šta se dešava, stvara slike i vodi rezultat.",

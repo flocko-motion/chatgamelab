@@ -807,6 +807,7 @@
           "waitingForApproval": "La página de la organización está esperando la aprobación de un administrador. Hasta entonces, el juego no se iniciará allí."
         },
         "fillIn": "Completa las secciones hasta que todas estén en verde.",
+        "fromSession": "Los cambios solo se aplican a las sesiones nuevas; esta partida sigue sin cambios.",
         "genre": {
           "pitch": {
             "adventure": "La persona jugadora explora un mundo. El juego cuenta lo que ocurre, pinta imágenes y lleva la puntuación.",

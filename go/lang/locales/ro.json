@@ -807,6 +807,7 @@
           "waitingForApproval": "Pagina organizației așteaptă aprobarea unui administrator. Până atunci, jocul nu pornește acolo."
         },
         "fillIn": "Completează secțiunile până când toate devin verzi.",
+        "fromSession": "Modificările se aplică doar sesiunilor noi; acest joc continuă neschimbat.",
         "genre": {
           "pitch": {
             "adventure": "Jucătorul explorează o lume. Jocul povestește ce se întâmplă, creează imagini și ține scorul.",

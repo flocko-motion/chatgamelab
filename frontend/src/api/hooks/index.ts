@@ -72,6 +72,7 @@ export {
 // Sessions
 export {
   useUserSessions,
+  useSessionGame,
   useGameSessionMap,
   useDeleteSession,
   type UseUserSessionsParams,

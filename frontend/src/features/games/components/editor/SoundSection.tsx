@@ -4,6 +4,7 @@ import { IconAlertCircle, IconRefresh } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { DangerButton, GenericButtonWithText, TextButton } from "@components/buttons";
 import { CardTitle, HelperText } from "@components/typography";
+import { lockedUnless } from "../../lib/locked";
 import { genreWording } from "../../lib/editorPages";
 import { useGenreFields, useVoiceSlots, voiceChoice, withVoice } from "../../hooks/useGenreFields";
 import type { GameEditor } from "../../hooks/useGameEditor";
@@ -39,7 +40,7 @@ export function SoundSection({ editor, preview }: { editor: GameEditor; preview:
           onChange={(e) => set("voiceStyle", e.target.value)}
           minRows={2}
           autosize
-          readOnly={!rights.content}
+          {...lockedUnless(rights.content)}
         />
       )}
 

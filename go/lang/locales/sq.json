@@ -807,6 +807,7 @@
           "waitingForApproval": "Faqja e organizatës pret miratimin e një administratori. Deri atëherë, loja nuk nis aty."
         },
         "fillIn": "Plotëso seksionet derisa të gjitha të bëhen të gjelbra.",
+        "fromSession": "Ndryshimet vlejnë vetëm për seancat e reja; kjo lojë vazhdon e pandryshuar.",
         "genre": {
           "pitch": {
             "adventure": "Lojtari eksploron një botë. Loja tregon çfarë ndodh, krijon figura dhe mban rezultatin.",

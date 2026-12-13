@@ -807,6 +807,7 @@
           "waitingForApproval": "Bogga ururku wuxuu sugayaa ansixinta maamule. Ilaa markaas ciyaartu halkaas kama bilaabanayso."
         },
         "fillIn": "Buuxi qaybaha ilaa dhammaantood cagaar noqdaan.",
+        "fromSession": "Isbeddelladu waxay khuseeyaan oo keliya fadhiyada cusub; ciyaartan way sii socotaa iyadoo aan isbeddelin.",
         "genre": {
           "pitch": {
             "adventure": "Ciyaartoygu wuxuu sahamiyaa adduun. Ciyaartu waxay sheegtaa waxa dhacaya, sawirro ayay samaysaa, dhibcahana way tirisaa.",
@@ -1989,7 +1990,7 @@
       "role-desc": "Door (Z-A)"
     },
     "unnamed": "Aan magac lahayn",
-    "viewGame": "Daawo Ciyaarta",
+    "viewGame": "Daawo ciyaarta",
     "workshop": {
       "inactive": {
         "description": "Aqoon-is-weydaarsigani hadda ma shaqaynayo. Sug ilaa hoggaamiyaha aqoon-is-weydaarsigu mar kale shido.",

@@ -24,6 +24,7 @@ import { ROUTES } from "../common/routes/routes";
 import { PUBLIC_WORKSHOP_PREFIX } from "../common/lib/publicWorkshop";
 import { CODE_LINK_PREFIX } from "../common/lib/wordToken";
 import { PlaybackHost } from "../features/play/PlaybackHost";
+import { ViewGameButton } from "../features/play/components/ViewGameButton";
 import { playbackTarget } from "../features/play/playback";
 import {
   isAdmin,
@@ -306,7 +307,16 @@ function RootComponent() {
         navItems={isFullyAuthenticated ? navItems : []}
         headerProps={
           isFullyAuthenticated
-            ? { ...headerProps, withoutTabBar: true }
+            ? {
+                ...headerProps,
+                withoutTabBar: true,
+                // A running session's game, to look at or edit; not for
+                // players who are not signed in.
+                pageAction:
+                  playback.kind === "session" ? (
+                    <ViewGameButton sessionId={playback.id} />
+                  ) : undefined,
+              }
             : { isSignedOut: true }
         }
       >

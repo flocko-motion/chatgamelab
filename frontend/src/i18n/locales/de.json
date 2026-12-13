@@ -877,6 +877,7 @@
         "titleNew": "Neues Spiel",
         "titleEdit": "Spiel bearbeiten",
         "titleView": "Spiel",
+        "fromSession": "Änderungen gelten nur für neue Sitzungen; dieses Spiel läuft unverändert weiter.",
         "open": "Öffnen",
         "untitled": "Spiel ohne Titel",
         "othersGame": "Dieses Spiel gehört jemand anderem. Du kannst dir alles ansehen und eine eigene Kopie machen, um es zu ändern.",

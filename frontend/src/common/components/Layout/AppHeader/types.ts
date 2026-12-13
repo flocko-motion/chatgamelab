@@ -30,4 +30,6 @@ export interface AppHeaderProps {
    * burger keeps the full menu.
    */
   withoutTabBar?: boolean;
+  /** What the page offers in the top bar, before the user's menu: the game's button above a session. */
+  pageAction?: React.ReactNode;
 }

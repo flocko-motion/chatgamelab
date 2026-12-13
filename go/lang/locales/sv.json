@@ -807,6 +807,7 @@
           "waitingForApproval": "Organisationens sida väntar på en administratörs godkännande. Fram till dess startar spelet inte där."
         },
         "fillIn": "Fyll i avsnitten tills alla är gröna.",
+        "fromSession": "Ändringar gäller bara nya sessioner; det här spelet fortsätter oförändrat.",
         "genre": {
           "pitch": {
             "adventure": "Spelaren utforskar en värld. Spelet berättar vad som händer, målar upp bilder och håller räkningen.",

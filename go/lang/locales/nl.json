@@ -807,6 +807,7 @@
           "waitingForApproval": "De pagina van de organisatie wacht op goedkeuring door een beheerder. Tot die tijd start het spel daar niet."
         },
         "fillIn": "Vul de onderdelen in totdat ze allemaal groen zijn.",
+        "fromSession": "Wijzigingen gelden alleen voor nieuwe sessies; dit spel gaat ongewijzigd verder.",
         "genre": {
           "pitch": {
             "adventure": "De speler verkent een wereld. Het spel vertelt wat er gebeurt, maakt afbeeldingen en houdt de score bij.",
@@ -1989,7 +1990,7 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Naamloos",
-    "viewGame": "Game bekijken",
+    "viewGame": "Spel bekijken",
     "workshop": {
       "inactive": {
         "description": "Deze workshop is momenteel niet actief. Wacht tot je workshopbegeleider hem weer inschakelt.",

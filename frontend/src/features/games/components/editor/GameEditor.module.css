@@ -89,3 +89,12 @@
 .genreCard:focus-visible {
   border-color: var(--mantine-primary-color-filled);
 }
+
+/* A field the caller may not change looks locked, on every page: greyed,
+   with a not-allowed cursor (lockedUnless marks it). */
+.window :global(.mantine-Input-input[data-locked]) {
+  background: var(--mantine-color-disabled);
+  border-color: var(--mantine-color-disabled-border);
+  color: var(--mantine-color-dimmed);
+  cursor: not-allowed;
+}

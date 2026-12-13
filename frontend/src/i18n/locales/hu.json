@@ -807,6 +807,7 @@
           "waitingForApproval": "A szervezet oldala egy adminisztrátor jóváhagyására vár. Addig a játék nem indul el ott."
         },
         "fillIn": "Töltsd ki a szakaszokat, amíg mind zöld nem lesz.",
+        "fromSession": "A módosítások csak az új munkamenetekre vonatkoznak; ez a játék változatlanul folytatódik.",
         "genre": {
           "pitch": {
             "adventure": "A játékos felfedez egy világot. A játék elmeséli, mi történik, képeket fest és nyilvántartja az eredményt.",
