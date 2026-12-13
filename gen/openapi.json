@@ -5313,6 +5313,71 @@
         },
         "type": "object"
       },
+      "UsageActiveDaysCount": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "least": {
+            "type": "integer"
+          },
+          "most": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "least",
+          "count"
+        ],
+        "type": "object"
+      },
+      "UsageCounts": {
+        "properties": {
+          "activitySince": {
+            "type": "string"
+          },
+          "games": {
+            "$ref": "#/components/schemas/UsageGameCount"
+          },
+          "organisations": {
+            "$ref": "#/components/schemas/UsageOrganisationCount"
+          },
+          "persons": {
+            "$ref": "#/components/schemas/UsagePersonCounts"
+          },
+          "workshops": {
+            "$ref": "#/components/schemas/UsageWorkshopCount"
+          }
+        },
+        "required": [
+          "persons",
+          "games"
+        ],
+        "type": "object"
+      },
+      "UsageCountsResp": {
+        "properties": {
+          "counts": {
+            "$ref": "#/components/schemas/UsageCounts"
+          }
+        },
+        "type": "object"
+      },
+      "UsageGameCount": {
+        "properties": {
+          "new": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "new"
+        ],
+        "type": "object"
+      },
       "UsageGroup": {
         "enum": [
           "month",
@@ -5358,6 +5423,110 @@
         },
         "required": [
           "deleted"
+        ],
+        "type": "object"
+      },
+      "UsageOrganisationCount": {
+        "properties": {
+          "suspended": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "withoutConsent": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "suspended",
+          "withoutConsent"
+        ],
+        "type": "object"
+      },
+      "UsagePeopleResp": {
+        "properties": {
+          "people": {
+            "items": {
+              "$ref": "#/components/schemas/UsagePerson"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "people",
+          "total"
+        ],
+        "type": "object"
+      },
+      "UsagePerson": {
+        "properties": {
+          "activeDays": {
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "lastActive": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownKey": {
+            "type": "boolean"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UsageRole"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "activeDays",
+          "ownKey"
+        ],
+        "type": "object"
+      },
+      "UsagePersonCounts": {
+        "properties": {
+          "active": {
+            "type": "integer"
+          },
+          "byActiveDays": {
+            "items": {
+              "$ref": "#/components/schemas/UsageActiveDaysCount"
+            },
+            "type": "array"
+          },
+          "byRole": {
+            "items": {
+              "$ref": "#/components/schemas/UsageRoleCount"
+            },
+            "type": "array"
+          },
+          "new": {
+            "type": "integer"
+          },
+          "ownKey": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "byRole",
+          "new",
+          "active",
+          "byActiveDays",
+          "ownKey"
         ],
         "type": "object"
       },
@@ -5481,6 +5650,30 @@
         ],
         "type": "object"
       },
+      "UsageRole": {
+        "enum": [
+          "admin",
+          "head",
+          "staff",
+          "individual",
+          "guest"
+        ],
+        "type": "string"
+      },
+      "UsageRoleCount": {
+        "properties": {
+          "count": {
+            "type": "integer"
+          },
+          "role": {
+            "$ref": "#/components/schemas/UsageRole"
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
       "UsageSum": {
         "properties": {
           "apiKey": {
@@ -5600,6 +5793,21 @@
           "images",
           "sessions",
           "turns"
+        ],
+        "type": "object"
+      },
+      "UsageWorkshopCount": {
+        "properties": {
+          "active": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "total",
+          "active"
         ],
         "type": "object"
       },
@@ -13409,6 +13617,164 @@
           }
         ],
         "summary": "Sums the usage of AI models: the estimated cost in US"
+      }
+    },
+    "/api/usage/counts": {
+      "get": {
+        "description": "whole site (no id), an organisation (institutionId) or a workshop\n(workshopId). from and to bound the period (YYYY-MM-DD, both included)\nin which persons are active or new, workshops active and games new.\n\nThe persons of the whole site are every account, of an organisation its\nhead and staff, of a workshop its guests. A person is active on a day on\nwhich their account made at least one signed-in request; guests are never\nmarked active. Activity counts from activitySince on. A person has a key of\ntheir own when a key they own worked at least once, whenever.\n\nWorkshops are counted for the whole site and an organisation: all, and\nthose in which a session was started in the period. The whole site also\ncounts its organisations: all, suspended, and without a consent to the\ncurrent declaration.\n\nThe admin reads every area; head and staff read their organisation and\nits workshops. Anyone else gets no counts. A missing or wrong day, a to\nbefore its from, both ids at once, and an id that is none are refused with\n400.",
+        "operationId": "getApiUsageCounts",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "institutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workshopId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageCountsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Counts what lies in an area of the usage page: the"
+      }
+    },
+    "/api/usage/people": {
+      "get": {
+        "description": "GetUsageCountsEndpoint counts them: each with name, role, the days active in\nthe period, the last day active, and whether they have a key of their own\nthat worked. The most active in the period come first, then by last active\nday and name; limit and offset page them (limit 0 or none: all), total is\nhow many there are. Sessions and costs are never by person: playing stays\nanonymous.\n\nThe admin reads every account; head and staff the members of their\norganisation and the guests of its workshops. Anyone else gets none.",
+        "operationId": "getApiUsagePeople",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "institutionId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workshopId",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsagePeopleResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lists the persons of an area of the usage page, as"
       }
     },
     "/api/user/me": {

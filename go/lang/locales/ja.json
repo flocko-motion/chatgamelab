@@ -589,7 +589,6 @@
       },
       "note": "{{date}}時点の価格にもとづく推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
       "noteUndated": "推定です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
-      "open": "コストを表示",
       "period": "月",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "セッション：{{count}}",
-      "title": "コスト",
       "turns": "ターン：{{count}}"
     },
     "create": "作成",
@@ -1990,6 +1988,58 @@
       "role-desc": "役割（Z-A）"
     },
     "unnamed": "名前なし",
+    "usage": {
+      "activityNotYet": "アクティビティはまだ集計されていません。",
+      "activitySince": "アクティビティは{{date}}から集計しています。",
+      "counts": {
+        "bands": {
+          "open": "{{more}}日超：{{count}}",
+          "range": "{{least}}–{{most}}日：{{count}}",
+          "single": "{{days}}日：{{count}}"
+        },
+        "games": {
+          "new": "今月の新規：{{count}}",
+          "title": "ゲーム"
+        },
+        "organisations": {
+          "suspended": "停止中：{{count}}",
+          "title": "組織",
+          "withoutConsent": "現行の宣言に未同意：{{count}}"
+        },
+        "persons": {
+          "active": "今月アクティブ：{{count}}",
+          "activeDays": "アクティブ日数：{{bands}}",
+          "new": "今月の新規：{{count}}",
+          "ownKey": "自分のAPIキーあり：{{count}}",
+          "role": "{{role}}：{{count}}",
+          "title": "人数"
+        },
+        "title": "この範囲",
+        "total": "合計{{count}}",
+        "workshops": {
+          "active": "今月プレイあり：{{count}}",
+          "title": "ワークショップ"
+        }
+      },
+      "errors": {
+        "loadFailed": "数値を読み込めませんでした。"
+      },
+      "open": "利用状況を表示",
+      "people": {
+        "activeDays": "アクティブ日数：{{count}}",
+        "empty": "ここには誰もいません。",
+        "lastActive": "最終アクティブ：{{date}}",
+        "more": "さらに表示",
+        "neverActive": "まだアクティブではありません",
+        "ownKey": "自分のAPIキー",
+        "shown": "{{shown}} / {{total}}",
+        "title": "個人別一覧"
+      },
+      "roles": {
+        "registering": "登録中"
+      },
+      "title": "利用状況"
+    },
     "viewGame": "ゲームを表示",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "管理パネル",
     "allGames": "ゲーム",
-    "costs": "コスト",
     "create": "自分のゲームを作る",
     "createGame": "ゲームを作成",
     "dashboard": "ダッシュボード",
@@ -2214,6 +2263,7 @@
     "play": "ゲームをプレイ",
     "rooms": "ルーム",
     "serverSettings": "サーバー設定",
+    "usage": "利用状況",
     "workshopSettings": "ワークショップ設定"
   },
   "playbackEngine": {

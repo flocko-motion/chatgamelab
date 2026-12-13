@@ -589,7 +589,6 @@
       },
       "note": "Procjena prema cijenama od {{date}}. Stvarni račun AI provajdera može se razlikovati.",
       "noteUndated": "Ovo je procjena. Stvarni račun AI provajdera može se razlikovati.",
-      "open": "Prikaži troškove",
       "period": "Mjesec",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesije: {{count}}",
-      "title": "Troškovi",
       "turns": "Potezi: {{count}}"
     },
     "create": "Kreiraj",
@@ -1990,6 +1988,58 @@
       "role-desc": "Uloga (Ž-A)"
     },
     "unnamed": "Neimenovano",
+    "usage": {
+      "activityNotYet": "Aktivnost se još ne broji.",
+      "activitySince": "Aktivnost se broji od {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "više od {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dana: {{count}}",
+          "single": "{{days}} dan: {{count}}"
+        },
+        "games": {
+          "new": "Nove u mjesecu: {{count}}",
+          "title": "Igre"
+        },
+        "organisations": {
+          "suspended": "Suspendovane: {{count}}",
+          "title": "Organizacije",
+          "withoutConsent": "Bez saglasnosti s aktuelnom izjavom: {{count}}"
+        },
+        "persons": {
+          "active": "Aktivni u mjesecu: {{count}}",
+          "activeDays": "Aktivni dani: {{bands}}",
+          "new": "Novi u mjesecu: {{count}}",
+          "ownKey": "S vlastitim API ključem: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Osobe"
+        },
+        "title": "U ovom području",
+        "total": "Ukupno {{count}}",
+        "workshops": {
+          "active": "Igrano u mjesecu: {{count}}",
+          "title": "Radionice"
+        }
+      },
+      "errors": {
+        "loadFailed": "Brojke nije moguće učitati."
+      },
+      "open": "Prikaži korištenje",
+      "people": {
+        "activeDays": "Aktivni dani: {{count}}",
+        "empty": "Ovdje nema nikoga.",
+        "lastActive": "Posljednja aktivnost: {{date}}",
+        "more": "Prikaži više",
+        "neverActive": "Još nije aktivan",
+        "ownKey": "Vlastiti API ključ",
+        "shown": "{{shown}} od {{total}}",
+        "title": "Osobe po imenu"
+      },
+      "roles": {
+        "registering": "U registraciji"
+      },
+      "title": "Korištenje"
+    },
     "viewGame": "Pogledaj igru",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Admin panel",
     "allGames": "Igre",
-    "costs": "Troškovi",
     "create": "Kreiraj vlastitu igru",
     "createGame": "Kreiraj igru",
     "dashboard": "Kontrolna tabla",
@@ -2214,6 +2263,7 @@
     "play": "Igraj igru",
     "rooms": "Sobe",
     "serverSettings": "Postavke servera",
+    "usage": "Korištenje",
     "workshopSettings": "Postavke radionice"
   },
   "playbackEngine": {

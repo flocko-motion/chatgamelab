@@ -11,7 +11,7 @@ import {
 } from "@/api/hooks";
 import type { PlatformInfo } from "@/api/types";
 import { isListNarrowed } from "@/common/lib/listNarrowed";
-import { useOpenCosts } from "@/common/hooks/useOpenCosts";
+import { useOpenUsage } from "@/common/hooks/useOpenUsage";
 import { useAuth } from "@/providers/AuthProvider";
 import { ownKeyListPreset, type KeyPlatform } from "../lib/ownKeyListPresets";
 import { useNewKeyForm } from "./useNewKeyForm";
@@ -127,13 +127,13 @@ export function useApiKeyManagement(t: (key: string) => string) {
     }
   };
 
-  const openCosts = useOpenCosts();
+  const openUsage = useOpenUsage();
 
   return {
     list,
     narrowed,
     /** Opens what the key cost. */
-    openCosts: (item: OwnApiKey) => openCosts({ apiKeyId: item.key.id }),
+    openUsage: (item: OwnApiKey) => openUsage({ apiKeyId: item.key.id }),
     platformOf,
     defaultKey,
     defaultKeyPlatformName: defaultKey ? (platformOf(defaultKey.platform)?.name ?? defaultKey.platform) : undefined,

@@ -589,7 +589,6 @@
       },
       "note": "Arvio {{date}} voimassa olleiden hintojen mukaan. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
       "noteUndated": "Arvio. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
-      "open": "Näytä kustannukset",
       "period": "Kuukausi",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Istuntoja: {{count}}",
-      "title": "Kustannukset",
       "turns": "Siirtoja: {{count}}"
     },
     "create": "Luo",
@@ -1990,6 +1988,58 @@
       "role-desc": "Rooli (Ö-A)"
     },
     "unnamed": "Nimetön",
+    "usage": {
+      "activityNotYet": "Aktiivisuutta ei vielä lasketa.",
+      "activitySince": "Aktiivisuutta lasketaan {{date}} alkaen.",
+      "counts": {
+        "bands": {
+          "open": "yli {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} päivää: {{count}}",
+          "single": "{{days}} päivä: {{count}}"
+        },
+        "games": {
+          "new": "Uusia kuukauden aikana: {{count}}",
+          "title": "Pelit"
+        },
+        "organisations": {
+          "suspended": "Jäädytetty: {{count}}",
+          "title": "Organisaatiot",
+          "withoutConsent": "Ilman suostumusta nykyiseen ilmoitukseen: {{count}}"
+        },
+        "persons": {
+          "active": "Aktiivisia kuukauden aikana: {{count}}",
+          "activeDays": "Aktiiviset päivät: {{bands}}",
+          "new": "Uusia kuukauden aikana: {{count}}",
+          "ownKey": "Oma API-avain: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Henkilöt"
+        },
+        "title": "Tällä alueella",
+        "total": "Yhteensä {{count}}",
+        "workshops": {
+          "active": "Pelattu kuukauden aikana: {{count}}",
+          "title": "Työpajat"
+        }
+      },
+      "errors": {
+        "loadFailed": "Lukuja ei voitu ladata."
+      },
+      "open": "Näytä käyttö",
+      "people": {
+        "activeDays": "Aktiiviset päivät: {{count}}",
+        "empty": "Täällä ei ole ketään.",
+        "lastActive": "Viimeksi aktiivinen: {{date}}",
+        "more": "Näytä lisää",
+        "neverActive": "Ei vielä aktiivinen",
+        "ownKey": "Oma API-avain",
+        "shown": "{{shown}} / {{total}}",
+        "title": "Henkilöt nimeltä"
+      },
+      "roles": {
+        "registering": "Rekisteröitymässä"
+      },
+      "title": "Käyttö"
+    },
     "viewGame": "Näytä peli",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Ylläpitopaneeli",
     "allGames": "Pelit",
-    "costs": "Kustannukset",
     "create": "Luo oma peli",
     "createGame": "Luo peli",
     "dashboard": "Kojelauta",
@@ -2214,6 +2263,7 @@
     "play": "Pelaa peli",
     "rooms": "Huoneet",
     "serverSettings": "Palvelinasetukset",
+    "usage": "Käyttö",
     "workshopSettings": "Työpaja-asetukset"
   },
   "playbackEngine": {

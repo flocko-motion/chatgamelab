@@ -589,7 +589,6 @@
       },
       "note": "Stima in base ai prezzi al {{date}}. La fattura effettiva del fornitore IA può essere diversa.",
       "noteUndated": "Una stima. La fattura effettiva del fornitore IA può essere diversa.",
-      "open": "Mostra i costi",
       "period": "Mese",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sessioni: {{count}}",
-      "title": "Costi",
       "turns": "Mosse: {{count}}"
     },
     "create": "Crea",
@@ -1990,6 +1988,58 @@
       "role-desc": "Ruolo (Z-A)"
     },
     "unnamed": "Senza nome",
+    "usage": {
+      "activityNotYet": "L'attività non viene ancora contata.",
+      "activitySince": "L'attività viene contata dal {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "più di {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} giorni: {{count}}",
+          "single": "{{days}} giorno: {{count}}"
+        },
+        "games": {
+          "new": "Nuovi nel mese: {{count}}",
+          "title": "Giochi"
+        },
+        "organisations": {
+          "suspended": "Sospese: {{count}}",
+          "title": "Organizzazioni",
+          "withoutConsent": "Senza consenso alla dichiarazione attuale: {{count}}"
+        },
+        "persons": {
+          "active": "Attive nel mese: {{count}}",
+          "activeDays": "Giorni di attività: {{bands}}",
+          "new": "Nuove nel mese: {{count}}",
+          "ownKey": "Con una propria chiave API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Persone"
+        },
+        "title": "In quest'area",
+        "total": "{{count}} in tutto",
+        "workshops": {
+          "active": "Con partite nel mese: {{count}}",
+          "title": "Laboratori"
+        }
+      },
+      "errors": {
+        "loadFailed": "Non è stato possibile caricare i dati."
+      },
+      "open": "Mostra l'utilizzo",
+      "people": {
+        "activeDays": "Giorni di attività: {{count}}",
+        "empty": "Qui non c'è nessuno.",
+        "lastActive": "Ultima attività: {{date}}",
+        "more": "Mostra altro",
+        "neverActive": "Non ancora attiva",
+        "ownKey": "Chiave API propria",
+        "shown": "{{shown}} di {{total}}",
+        "title": "Persone per nome"
+      },
+      "roles": {
+        "registering": "In registrazione"
+      },
+      "title": "Utilizzo"
+    },
     "viewGame": "Visualizza gioco",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Pannello amministratore",
     "allGames": "Giochi",
-    "costs": "Costi",
     "create": "Crea il tuo gioco",
     "createGame": "Crea gioco",
     "dashboard": "Dashboard",
@@ -2214,6 +2263,7 @@
     "play": "Gioca a un gioco",
     "rooms": "Stanze",
     "serverSettings": "Impostazioni server",
+    "usage": "Utilizzo",
     "workshopSettings": "Impostazioni workshop"
   },
   "playbackEngine": {

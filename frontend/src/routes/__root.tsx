@@ -57,9 +57,9 @@ function RootComponent() {
   const theme = useMantineTheme();
   const pathname = location.pathname;
   const isHomePage = pathname === ROUTES.HOME;
-  // The costs page opened for the whole site, as the admin panel opens it.
-  const isSiteCosts =
-    pathname.startsWith(ROUTES.COSTS) &&
+  // The usage page opened for the whole site, as the admin panel opens it.
+  const isSiteUsage =
+    pathname.startsWith(ROUTES.USAGE) &&
     !["apiKeyId", "institutionId", "workshopId"].some((scope) => scope in location.search);
 
   // Workshop mode: Guests OR staff/head who entered workshop mode
@@ -231,7 +231,7 @@ function RootComponent() {
         pathname.startsWith(ROUTES.ADMIN_SERVER_SETTINGS) ||
         pathname.startsWith(ROUTES.ADMIN_ORGANIZATIONS) ||
         pathname.startsWith(ROUTES.ADMIN_USERS) ||
-        isSiteCosts,
+        isSiteUsage,
       children: [
         {
           label: t("serverSettings"),
@@ -252,10 +252,10 @@ function RootComponent() {
           active: pathname.startsWith(ROUTES.ADMIN_USERS),
         },
         {
-          label: t("costs"),
+          label: t("usage"),
           icon: <IconCoinEuro size={18} />,
-          onClick: () => navigate({ to: ROUTES.COSTS as "/" }),
-          active: isSiteCosts,
+          onClick: () => navigate({ to: ROUTES.USAGE as "/" }),
+          active: isSiteUsage,
         },
       ],
     });

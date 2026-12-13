@@ -589,7 +589,6 @@
       },
       "note": "برآورد بر پایهٔ قیمت‌های {{date}}. صورت‌حساب واقعی ارائه‌دهندهٔ هوش مصنوعی ممکن است متفاوت باشد.",
       "noteUndated": "این یک برآورد است. صورت‌حساب واقعی ارائه‌دهندهٔ هوش مصنوعی ممکن است متفاوت باشد.",
-      "open": "نمایش هزینه‌ها",
       "period": "ماه",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "نشست‌ها: {{count}}",
-      "title": "هزینه‌ها",
       "turns": "نوبت‌ها: {{count}}"
     },
     "create": "ایجاد",
@@ -1990,6 +1988,58 @@
       "role-desc": "نقش (ی-الف)"
     },
     "unnamed": "بدون نام",
+    "usage": {
+      "activityNotYet": "فعالیت هنوز شمرده نمی‌شود.",
+      "activitySince": "فعالیت از {{date}} شمرده می‌شود.",
+      "counts": {
+        "bands": {
+          "open": "بیش از {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} روز: {{count}}",
+          "single": "{{days}} روز: {{count}}"
+        },
+        "games": {
+          "new": "جدید در ماه: {{count}}",
+          "title": "بازی‌ها"
+        },
+        "organisations": {
+          "suspended": "تعلیق‌شده: {{count}}",
+          "title": "سازمان‌ها",
+          "withoutConsent": "بدون موافقت با اعلامیهٔ فعلی: {{count}}"
+        },
+        "persons": {
+          "active": "فعال در ماه: {{count}}",
+          "activeDays": "روزهای فعال: {{bands}}",
+          "new": "جدید در ماه: {{count}}",
+          "ownKey": "با کلید API خودشان: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "افراد"
+        },
+        "title": "در این بخش",
+        "total": "{{count}} در مجموع",
+        "workshops": {
+          "active": "بازی‌شده در ماه: {{count}}",
+          "title": "کارگاه‌ها"
+        }
+      },
+      "errors": {
+        "loadFailed": "اعداد بارگذاری نشدند."
+      },
+      "open": "نمایش استفاده",
+      "people": {
+        "activeDays": "روزهای فعال: {{count}}",
+        "empty": "کسی اینجا نیست.",
+        "lastActive": "آخرین فعالیت: {{date}}",
+        "more": "نمایش بیشتر",
+        "neverActive": "هنوز فعال نشده",
+        "ownKey": "کلید API خود",
+        "shown": "{{shown}} از {{total}}",
+        "title": "افراد با نام"
+      },
+      "roles": {
+        "registering": "در حال ثبت‌نام"
+      },
+      "title": "استفاده"
+    },
     "viewGame": "مشاهده بازی",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "پنل مدیریت",
     "allGames": "بازی‌ها",
-    "costs": "هزینه‌ها",
     "create": "بازی خود را بسازید",
     "createGame": "ایجاد بازی",
     "dashboard": "داشبورد",
@@ -2214,6 +2263,7 @@
     "play": "بازی کردن",
     "rooms": "اتاق‌ها",
     "serverSettings": "تنظیمات سرور",
+    "usage": "استفاده",
     "workshopSettings": "تنظیمات کارگاه"
   },
   "playbackEngine": {

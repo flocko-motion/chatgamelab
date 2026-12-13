@@ -589,7 +589,6 @@
       },
       "note": "Anslått ut fra prisene per {{date}}. Den faktiske regningen fra KI-leverandøren kan avvike.",
       "noteUndated": "Et anslag. Den faktiske regningen fra KI-leverandøren kan avvike.",
-      "open": "Vis kostnader",
       "period": "Måned",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Økter: {{count}}",
-      "title": "Kostnader",
       "turns": "Omganger: {{count}}"
     },
     "create": "Opprett",
@@ -1990,6 +1988,58 @@
       "role-desc": "Rolle (Å-A)"
     },
     "unnamed": "Uten navn",
+    "usage": {
+      "activityNotYet": "Aktivitet telles ikke ennå.",
+      "activitySince": "Aktivitet telles fra {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "mer enn {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dager: {{count}}",
+          "single": "{{days}} dag: {{count}}"
+        },
+        "games": {
+          "new": "Nye i måneden: {{count}}",
+          "title": "Spill"
+        },
+        "organisations": {
+          "suspended": "Suspendert: {{count}}",
+          "title": "Organisasjoner",
+          "withoutConsent": "Uten samtykke til gjeldende erklæring: {{count}}"
+        },
+        "persons": {
+          "active": "Aktive i måneden: {{count}}",
+          "activeDays": "Aktive dager: {{bands}}",
+          "new": "Nye i måneden: {{count}}",
+          "ownKey": "Med egen API-nøkkel: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Personer"
+        },
+        "title": "I dette området",
+        "total": "{{count}} totalt",
+        "workshops": {
+          "active": "Spilt i i måneden: {{count}}",
+          "title": "Workshoper"
+        }
+      },
+      "errors": {
+        "loadFailed": "Tallene kunne ikke lastes inn."
+      },
+      "open": "Vis bruk",
+      "people": {
+        "activeDays": "Aktive dager: {{count}}",
+        "empty": "Det er ingen her.",
+        "lastActive": "Sist aktiv: {{date}}",
+        "more": "Vis flere",
+        "neverActive": "Ikke aktiv ennå",
+        "ownKey": "Egen API-nøkkel",
+        "shown": "{{shown}} av {{total}}",
+        "title": "Personer etter navn"
+      },
+      "roles": {
+        "registering": "Under registrering"
+      },
+      "title": "Bruk"
+    },
     "viewGame": "Vis spill",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Adminpanel",
     "allGames": "Spill",
-    "costs": "Kostnader",
     "create": "Lag ditt eget spill",
     "createGame": "Opprett spill",
     "dashboard": "Dashbord",
@@ -2214,6 +2263,7 @@
     "play": "Spill et spill",
     "rooms": "Rom",
     "serverSettings": "Serverinnstillinger",
+    "usage": "Bruk",
     "workshopSettings": "Workshop-innstillinger"
   },
   "playbackEngine": {

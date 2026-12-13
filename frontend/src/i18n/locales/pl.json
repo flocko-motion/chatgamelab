@@ -589,7 +589,6 @@
       },
       "note": "Oszacowano według cen z dnia {{date}}. Rzeczywisty rachunek dostawcy AI może się różnić.",
       "noteUndated": "Szacunek. Rzeczywisty rachunek dostawcy AI może się różnić.",
-      "open": "Pokaż koszty",
       "period": "Miesiąc",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesje: {{count}}",
-      "title": "Koszty",
       "turns": "Tury: {{count}}"
     },
     "create": "Utwórz",
@@ -1990,6 +1988,58 @@
       "role-desc": "Rola (Z-A)"
     },
     "unnamed": "Bez nazwy",
+    "usage": {
+      "activityNotYet": "Aktywność nie jest jeszcze liczona.",
+      "activitySince": "Aktywność jest liczona od {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "ponad {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} dni: {{count}}",
+          "single": "{{days}} dzień: {{count}}"
+        },
+        "games": {
+          "new": "Nowe w miesiącu: {{count}}",
+          "title": "Gry"
+        },
+        "organisations": {
+          "suspended": "Zawieszone: {{count}}",
+          "title": "Organizacje",
+          "withoutConsent": "Bez zgody na aktualną deklarację: {{count}}"
+        },
+        "persons": {
+          "active": "Aktywne w miesiącu: {{count}}",
+          "activeDays": "Dni aktywności: {{bands}}",
+          "new": "Nowe w miesiącu: {{count}}",
+          "ownKey": "Z własnym kluczem API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Osoby"
+        },
+        "title": "W tym obszarze",
+        "total": "Łącznie {{count}}",
+        "workshops": {
+          "active": "Z grami w miesiącu: {{count}}",
+          "title": "Warsztaty"
+        }
+      },
+      "errors": {
+        "loadFailed": "Nie udało się załadować danych."
+      },
+      "open": "Pokaż użytkowanie",
+      "people": {
+        "activeDays": "Dni aktywności: {{count}}",
+        "empty": "Nikogo tu nie ma.",
+        "lastActive": "Ostatnio aktywna: {{date}}",
+        "more": "Pokaż więcej",
+        "neverActive": "Jeszcze nieaktywna",
+        "ownKey": "Własny klucz API",
+        "shown": "{{shown}} z {{total}}",
+        "title": "Imienna lista osób"
+      },
+      "roles": {
+        "registering": "W trakcie rejestracji"
+      },
+      "title": "Użytkowanie"
+    },
     "viewGame": "Podgląd gry",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Panel administratora",
     "allGames": "Gry",
-    "costs": "Koszty",
     "create": "Stwórz własną grę",
     "createGame": "Utwórz grę",
     "dashboard": "Pulpit",
@@ -2214,6 +2263,7 @@
     "play": "Zagraj w grę",
     "rooms": "Pokoje",
     "serverSettings": "Ustawienia serwera",
+    "usage": "Użytkowanie",
     "workshopSettings": "Ustawienia warsztatu"
   },
   "playbackEngine": {

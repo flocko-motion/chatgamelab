@@ -589,7 +589,6 @@
       },
       "note": "Perkiraan berdasarkan harga per {{date}}. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
       "noteUndated": "Sebuah perkiraan. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
-      "open": "Tampilkan biaya",
       "period": "Bulan",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesi: {{count}}",
-      "title": "Biaya",
       "turns": "Giliran: {{count}}"
     },
     "create": "Buat",
@@ -1990,6 +1988,58 @@
       "role-desc": "Peran (Z-A)"
     },
     "unnamed": "Tanpa Nama",
+    "usage": {
+      "activityNotYet": "Aktivitas belum dihitung.",
+      "activitySince": "Aktivitas dihitung sejak {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "lebih dari {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} hari: {{count}}",
+          "single": "{{days}} hari: {{count}}"
+        },
+        "games": {
+          "new": "Baru pada bulan ini: {{count}}",
+          "title": "Gim"
+        },
+        "organisations": {
+          "suspended": "Ditangguhkan: {{count}}",
+          "title": "Organisasi",
+          "withoutConsent": "Tanpa persetujuan atas deklarasi terbaru: {{count}}"
+        },
+        "persons": {
+          "active": "Aktif pada bulan ini: {{count}}",
+          "activeDays": "Hari aktif: {{bands}}",
+          "new": "Baru pada bulan ini: {{count}}",
+          "ownKey": "Dengan kunci API sendiri: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Orang"
+        },
+        "title": "Di area ini",
+        "total": "Total {{count}}",
+        "workshops": {
+          "active": "Dimainkan pada bulan ini: {{count}}",
+          "title": "Lokakarya"
+        }
+      },
+      "errors": {
+        "loadFailed": "Angka tidak dapat dimuat."
+      },
+      "open": "Tampilkan penggunaan",
+      "people": {
+        "activeDays": "Hari aktif: {{count}}",
+        "empty": "Tidak ada siapa pun di sini.",
+        "lastActive": "Terakhir aktif: {{date}}",
+        "more": "Tampilkan lebih banyak",
+        "neverActive": "Belum aktif",
+        "ownKey": "Kunci API sendiri",
+        "shown": "{{shown}} dari {{total}}",
+        "title": "Orang menurut nama"
+      },
+      "roles": {
+        "registering": "Sedang mendaftar"
+      },
+      "title": "Penggunaan"
+    },
     "viewGame": "Lihat gim",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Panel Admin",
     "allGames": "Permainan",
-    "costs": "Biaya",
     "create": "Buat Gim Anda Sendiri",
     "createGame": "Buat Gim",
     "dashboard": "Dasbor",
@@ -2214,6 +2263,7 @@
     "play": "Mainkan Gim",
     "rooms": "Ruang",
     "serverSettings": "Pengaturan Server",
+    "usage": "Penggunaan",
     "workshopSettings": "Pengaturan Lokakarya"
   },
   "playbackEngine": {

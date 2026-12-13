@@ -17,7 +17,7 @@ interface CostSectionProps {
 }
 
 /**
- * One part of the costs page for a month: its sum in euros, marked as an
+ * One part of the usage page for a month: its sum in euros, marked as an
  * estimate, with how much was played; then the sum by class of model and,
  * level by level, by what it was spent on.
  */

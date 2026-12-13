@@ -589,7 +589,6 @@
       },
       "note": "Waxaa lagu qiyaasay qiimayaasha {{date}}. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
       "noteUndated": "Waa qiyaas. Biilka dhabta ah ee bixiyaha AI wuu ka duwanaan karaa.",
-      "open": "Muuji kharashyada",
       "period": "Bil",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Fadhiyo: {{count}}",
-      "title": "Kharashyada",
       "turns": "Wareegyo: {{count}}"
     },
     "create": "Abuur",
@@ -1990,6 +1988,58 @@
       "role-desc": "Door (Z-A)"
     },
     "unnamed": "Aan magac lahayn",
+    "usage": {
+      "activityNotYet": "Firfircoonida weli lama tiriyo.",
+      "activitySince": "Firfircoonida waxaa la tirinayaa laga bilaabo {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "in ka badan {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} maalmood: {{count}}",
+          "single": "{{days}} maalin: {{count}}"
+        },
+        "games": {
+          "new": "Cusub bishan: {{count}}",
+          "title": "Ciyaaraha"
+        },
+        "organisations": {
+          "suspended": "La hakiyay: {{count}}",
+          "title": "Ururada",
+          "withoutConsent": "Aan oggolaan bayaanka hadda jira: {{count}}"
+        },
+        "persons": {
+          "active": "Firfircoon bishan: {{count}}",
+          "activeDays": "Maalmaha firfircoonida: {{bands}}",
+          "new": "Cusub bishan: {{count}}",
+          "ownKey": "Leh fure API u gaar ah: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Dadka"
+        },
+        "title": "Qaybtan",
+        "total": "Wadar ahaan {{count}}",
+        "workshops": {
+          "active": "Lagu ciyaaray bishan: {{count}}",
+          "title": "Workshops"
+        }
+      },
+      "errors": {
+        "loadFailed": "Tirooyinka lama soo rari karin."
+      },
+      "open": "Muuji isticmaalka",
+      "people": {
+        "activeDays": "Maalmaha firfircoonida: {{count}}",
+        "empty": "Halkan qofna ma joogo.",
+        "lastActive": "Markii ugu dambeysay firfircoon: {{date}}",
+        "more": "Muuji wax badan",
+        "neverActive": "Weli ma firfircoonin",
+        "ownKey": "Fure API u gaar ah",
+        "shown": "{{shown}} ka mid ah {{total}}",
+        "title": "Dadka magacooda"
+      },
+      "roles": {
+        "registering": "Diiwaangelin ku jira"
+      },
+      "title": "Isticmaalka"
+    },
     "viewGame": "Daawo ciyaarta",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Gudiga Maamulka",
     "allGames": "Ciyaaraha",
-    "costs": "Kharashyada",
     "create": "Abuur Ciyaartaada",
     "createGame": "Abuur Ciyaar",
     "dashboard": "Dashboard",
@@ -2214,6 +2263,7 @@
     "play": "Ciyaar Ciyaar",
     "rooms": "Qolalka",
     "serverSettings": "Dejimaha Server-ka",
+    "usage": "Isticmaalka",
     "workshopSettings": "Dejinta Workshop"
   },
   "playbackEngine": {

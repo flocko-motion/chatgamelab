@@ -23,6 +23,8 @@ export const queryKeys = {
 
   // Usage: what play and editing cost
   usage: (query: Record<string, unknown>) => ["usage", query] as const,
+  usageCounts: (query: Record<string, unknown>) => ["usage", "counts", query] as const,
+  usagePeople: (query: Record<string, unknown>) => ["usage", "people", query] as const,
 
   // Platforms
   platforms: ["platforms"] as const,

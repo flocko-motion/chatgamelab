@@ -589,7 +589,6 @@
       },
       "note": "د {{date}} نېټې د بیو له مخې اټکل شوی. د AI چمتوکوونکي اصلي بل ښايي توپیر ولري.",
       "noteUndated": "یو اټکل. د AI چمتوکوونکي اصلي بل ښايي توپیر ولري.",
-      "open": "لګښتونه وښایئ",
       "period": "میاشت",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "ناستې: {{count}}",
-      "title": "لګښتونه",
       "turns": "وارونه: {{count}}"
     },
     "create": "جوړ کړئ",
@@ -1990,6 +1988,58 @@
       "role-desc": "ونډه (Z-A)"
     },
     "unnamed": "بې نومه",
+    "usage": {
+      "activityNotYet": "فعالیت لا نه شمېرل کېږي.",
+      "activitySince": "فعالیت له {{date}} راهیسې شمېرل کېږي.",
+      "counts": {
+        "bands": {
+          "open": "له {{more}} ډېر: {{count}}",
+          "range": "{{least}}–{{most}} ورځې: {{count}}",
+          "single": "{{days}} ورځ: {{count}}"
+        },
+        "games": {
+          "new": "په میاشت کې نوې: {{count}}",
+          "title": "لوبې"
+        },
+        "organisations": {
+          "suspended": "ځنډول شوي: {{count}}",
+          "title": "سازمانونه",
+          "withoutConsent": "د اوسنۍ اعلامیې له موافقې پرته: {{count}}"
+        },
+        "persons": {
+          "active": "په میاشت کې فعال: {{count}}",
+          "activeDays": "فعالې ورځې: {{bands}}",
+          "new": "په میاشت کې نوي: {{count}}",
+          "ownKey": "له خپلې API کیلي سره: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "کسان"
+        },
+        "title": "په دې برخه کې",
+        "total": "ټول {{count}}",
+        "workshops": {
+          "active": "په میاشت کې پکې لوبې شوې: {{count}}",
+          "title": "ورکشاپونه"
+        }
+      },
+      "errors": {
+        "loadFailed": "شمېرې پورته نه شوې."
+      },
+      "open": "کارونه وښایئ",
+      "people": {
+        "activeDays": "فعالې ورځې: {{count}}",
+        "empty": "دلته هېڅوک نشته.",
+        "lastActive": "وروستی فعالیت: {{date}}",
+        "more": "نور وښایئ",
+        "neverActive": "لا فعال نه دی",
+        "ownKey": "خپله API کیلي",
+        "shown": "{{shown}} له {{total}}",
+        "title": "کسان د نوم له مخې"
+      },
+      "roles": {
+        "registering": "د ثبت په حال کې"
+      },
+      "title": "کارونه"
+    },
     "viewGame": "لوبه وګورئ",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "د مدیر کړکۍ",
     "allGames": "لوبې",
-    "costs": "لګښتونه",
     "create": "خپله لوبه جوړه کړئ",
     "createGame": "لوبه جوړه کړئ",
     "dashboard": "ډشبورډ",
@@ -2214,6 +2263,7 @@
     "play": "لوبه وکړئ",
     "rooms": "خونې",
     "serverSettings": "د سرور ترتیبات",
+    "usage": "کارونه",
     "workshopSettings": "د ورکشاپ ترتیبات"
   },
   "playbackEngine": {

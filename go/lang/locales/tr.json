@@ -589,7 +589,6 @@
       },
       "note": "{{date}} tarihli fiyatlara göre tahmin edilmiştir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
       "noteUndated": "Bir tahmindir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
-      "open": "Maliyetleri göster",
       "period": "Ay",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Oturumlar: {{count}}",
-      "title": "Maliyetler",
       "turns": "Turlar: {{count}}"
     },
     "create": "Oluştur",
@@ -1990,6 +1988,58 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Adsız",
+    "usage": {
+      "activityNotYet": "Etkinlik henüz sayılmıyor.",
+      "activitySince": "Etkinlik {{date}} tarihinden beri sayılıyor.",
+      "counts": {
+        "bands": {
+          "open": "{{more}} günden fazla: {{count}}",
+          "range": "{{least}}–{{most}} gün: {{count}}",
+          "single": "{{days}} gün: {{count}}"
+        },
+        "games": {
+          "new": "Ay içinde yeni: {{count}}",
+          "title": "Oyunlar"
+        },
+        "organisations": {
+          "suspended": "Askıya alınmış: {{count}}",
+          "title": "Kuruluşlar",
+          "withoutConsent": "Güncel beyana onay vermemiş: {{count}}"
+        },
+        "persons": {
+          "active": "Ay içinde etkin: {{count}}",
+          "activeDays": "Etkin günler: {{bands}}",
+          "new": "Ay içinde yeni: {{count}}",
+          "ownKey": "Kendi API anahtarıyla: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Kişiler"
+        },
+        "title": "Bu alanda",
+        "total": "Toplam {{count}}",
+        "workshops": {
+          "active": "Ay içinde oynanan: {{count}}",
+          "title": "Atölyeler"
+        }
+      },
+      "errors": {
+        "loadFailed": "Rakamlar yüklenemedi."
+      },
+      "open": "Kullanımı göster",
+      "people": {
+        "activeDays": "Etkin günler: {{count}}",
+        "empty": "Burada kimse yok.",
+        "lastActive": "Son etkinlik: {{date}}",
+        "more": "Daha fazla göster",
+        "neverActive": "Henüz etkin değil",
+        "ownKey": "Kendi API anahtarı",
+        "shown": "{{shown}} / {{total}}",
+        "title": "Ada göre kişiler"
+      },
+      "roles": {
+        "registering": "Kayıt aşamasında"
+      },
+      "title": "Kullanım"
+    },
     "viewGame": "Oyunu görüntüle",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Yönetici Paneli",
     "allGames": "Oyunlar",
-    "costs": "Maliyetler",
     "create": "Kendi Oyununuzu Oluşturun",
     "createGame": "Oyun Oluştur",
     "dashboard": "Pano",
@@ -2214,6 +2263,7 @@
     "play": "Oyun Oyna",
     "rooms": "Odalar",
     "serverSettings": "Sunucu Ayarları",
+    "usage": "Kullanım",
     "workshopSettings": "Atölye Ayarları"
   },
   "playbackEngine": {

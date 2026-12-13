@@ -19,6 +19,8 @@ var Rules = map[Role]Grants{
 			{Edit, SiteSettings, Everywhere},
 			{Manage, Site, Everywhere},
 			{Read, Usage, Everywhere},              // what every key paid and how much was played: sums, no player
+			{Read, Activity, Everywhere},           // every account's days of activity and own key, never what it did
+			{Create, Activity, Own},                // their own days of activity, marked as they use the site
 			{Create, OrganisationCard, Everywhere}, // with its operator and address
 			{Read, OrganisationCard, Everywhere},
 			{List, OrganisationCard, Everywhere},
@@ -138,6 +140,11 @@ var Rules = map[Role]Grants{
 			// what the organisation costs, head and staff alike: sums, no player
 			{Read, Usage, OfOwnOrganisation},     // what was played in it, whichever key paid
 			{Read, Usage, PaidByOwnOrganisation}, // what the keys shared with it paid, wherever it was played
+			// who is active in it, on the usage page: its members, and the
+			// guests of its workshops
+			{Read, Activity, MemberOfOwnOrganisation},
+			{Read, Activity, GuestOfOwnOrganisation},
+			{Create, Activity, Own}, // their own days of activity, marked as they use the site
 
 			// the organisation's games: made in its workshops, or by its head or
 			// staff while they are; they work on them as their designers do
@@ -184,6 +191,7 @@ var Rules = map[Role]Grants{
 			{Read, OrganisationDetails, OfOwnOrganisation},
 			{Edit, OrganisationDetails, OfOwnOrganisation},
 			{Read, OrganisationRecord, OfOwnOrganisation},
+			{Create, Activity, Own}, // a suspended organisation's members still use the site
 		},
 	},
 	Staff: {
@@ -235,6 +243,11 @@ var Rules = map[Role]Grants{
 			// what the organisation costs, head and staff alike: sums, no player
 			{Read, Usage, OfOwnOrganisation},     // what was played in it, whichever key paid
 			{Read, Usage, PaidByOwnOrganisation}, // what the keys shared with it paid, wherever it was played
+			// who is active in it, on the usage page: its members, and the
+			// guests of its workshops
+			{Read, Activity, MemberOfOwnOrganisation},
+			{Read, Activity, GuestOfOwnOrganisation},
+			{Create, Activity, Own}, // their own days of activity, marked as they use the site
 
 			// the organisation's games: made in its workshops, or by its head or
 			// staff while they are; they work on them as their designers do
@@ -272,6 +285,9 @@ var Rules = map[Role]Grants{
 		InWorkshop: {
 			{List, GameCard, OfCurrentWorkshop}, // all of them, whatever the workshop's settings
 		},
+		Suspended: {
+			{Create, Activity, Own}, // a suspended organisation's members still use the site
+		},
 	},
 	// Guest has no grants of its own: Everyone's, and SignedIn's in a
 	// workshop, are all a guest holds.
@@ -288,6 +304,7 @@ var Rules = map[Role]Grants{
 			{Leave, WorkshopCard, Current},
 
 			{Edit, UserContact, Own},
+			{Create, Activity, Own}, // their own days of activity, marked as they use the site
 
 			{Share, GameCard, Own}, // if sharing is possible at all: who pays is the key share's (#451)
 			{Share, GameCard, Public},

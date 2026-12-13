@@ -589,7 +589,6 @@
       },
       "note": "Оценка по цените към {{date}}. Действителната сметка от доставчика на AI може да се различава.",
       "noteUndated": "Това е оценка. Действителната сметка от доставчика на AI може да се различава.",
-      "open": "Покажи разходите",
       "period": "Месец",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Сесии: {{count}}",
-      "title": "Разходи",
       "turns": "Ходове: {{count}}"
     },
     "create": "Създай",
@@ -1990,6 +1988,58 @@
       "role-desc": "Роля (Я-А)"
     },
     "unnamed": "Без име",
+    "usage": {
+      "activityNotYet": "Активността все още не се отчита.",
+      "activitySince": "Активността се отчита от {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "повече от {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} дни: {{count}}",
+          "single": "{{days}} ден: {{count}}"
+        },
+        "games": {
+          "new": "Нови през месеца: {{count}}",
+          "title": "Игри"
+        },
+        "organisations": {
+          "suspended": "Спрени: {{count}}",
+          "title": "Организации",
+          "withoutConsent": "Без съгласие с текущата декларация: {{count}}"
+        },
+        "persons": {
+          "active": "Активни през месеца: {{count}}",
+          "activeDays": "Активни дни: {{bands}}",
+          "new": "Нови през месеца: {{count}}",
+          "ownKey": "Със собствен API ключ: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Хора"
+        },
+        "title": "В тази област",
+        "total": "Общо {{count}}",
+        "workshops": {
+          "active": "Играно в тях през месеца: {{count}}",
+          "title": "Работилници"
+        }
+      },
+      "errors": {
+        "loadFailed": "Числата не можаха да бъдат заредени."
+      },
+      "open": "Покажи използването",
+      "people": {
+        "activeDays": "Активни дни: {{count}}",
+        "empty": "Тук няма никого.",
+        "lastActive": "Последна активност: {{date}}",
+        "more": "Покажи още",
+        "neverActive": "Все още не е активен",
+        "ownKey": "Собствен API ключ",
+        "shown": "{{shown}} от {{total}}",
+        "title": "Хора по име"
+      },
+      "roles": {
+        "registering": "В регистрация"
+      },
+      "title": "Използване"
+    },
     "viewGame": "Преглед на играта",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Админ панел",
     "allGames": "Игри",
-    "costs": "Разходи",
     "create": "Създай своя игра",
     "createGame": "Създай игра",
     "dashboard": "Табло",
@@ -2214,6 +2263,7 @@
     "play": "Играй игра",
     "rooms": "Стаи",
     "serverSettings": "Настройки на сървъра",
+    "usage": "Използване",
     "workshopSettings": "Настройки на работилницата"
   },
   "playbackEngine": {

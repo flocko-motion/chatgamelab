@@ -589,7 +589,6 @@
       },
       "note": "{{date}} 기준 가격으로 추정한 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
       "noteUndated": "추정 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
-      "open": "비용 보기",
       "period": "월",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "세션: {{count}}",
-      "title": "비용",
       "turns": "턴: {{count}}"
     },
     "create": "생성",
@@ -1990,6 +1988,58 @@
       "role-desc": "역할 (Z-A)"
     },
     "unnamed": "이름 없음",
+    "usage": {
+      "activityNotYet": "활동은 아직 집계되지 않습니다.",
+      "activitySince": "활동은 {{date}}부터 집계됩니다.",
+      "counts": {
+        "bands": {
+          "open": "{{more}}일 초과: {{count}}",
+          "range": "{{least}}–{{most}}일: {{count}}",
+          "single": "{{days}}일: {{count}}"
+        },
+        "games": {
+          "new": "이 달 신규: {{count}}",
+          "title": "게임"
+        },
+        "organisations": {
+          "suspended": "정지됨: {{count}}",
+          "title": "기관",
+          "withoutConsent": "현재 선언에 동의하지 않음: {{count}}"
+        },
+        "persons": {
+          "active": "이 달 활동: {{count}}",
+          "activeDays": "활동 일수: {{bands}}",
+          "new": "이 달 신규: {{count}}",
+          "ownKey": "자체 API 키 보유: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "사람"
+        },
+        "title": "이 영역",
+        "total": "총 {{count}}",
+        "workshops": {
+          "active": "이 달 플레이됨: {{count}}",
+          "title": "워크숍"
+        }
+      },
+      "errors": {
+        "loadFailed": "수치를 불러올 수 없습니다."
+      },
+      "open": "이용 현황 보기",
+      "people": {
+        "activeDays": "활동 일수: {{count}}",
+        "empty": "여기에는 아무도 없습니다.",
+        "lastActive": "마지막 활동: {{date}}",
+        "more": "더 보기",
+        "neverActive": "아직 활동 없음",
+        "ownKey": "자체 API 키",
+        "shown": "{{shown}} / {{total}}",
+        "title": "개인별 목록"
+      },
+      "roles": {
+        "registering": "등록 중"
+      },
+      "title": "이용 현황"
+    },
     "viewGame": "게임 보기",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "관리자 패널",
     "allGames": "게임",
-    "costs": "비용",
     "create": "나만의 게임 만들기",
     "createGame": "게임 만들기",
     "dashboard": "대시보드",
@@ -2214,6 +2263,7 @@
     "play": "게임 플레이",
     "rooms": "방",
     "serverSettings": "서버 설정",
+    "usage": "이용 현황",
     "workshopSettings": "워크숍 설정"
   },
   "playbackEngine": {

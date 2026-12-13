@@ -1,9 +1,9 @@
 import type { UsageQuery } from "@/api/hooks";
 import type { UsageGroup } from "@/api/types";
-import type { CostsTarget } from "@/common/hooks/useOpenCosts";
+import type { UsageTarget } from "@/common/hooks/useOpenUsage";
 
 /**
- * What the costs page is opened for: one key, one organisation, one
+ * What the usage page is opened for: one key, one organisation, one
  * workshop, or the whole site. The scope only says what to ask for; the
  * server answers what the caller may see of it.
  */
@@ -14,7 +14,7 @@ export type CostScope =
   | { kind: "workshop"; id: string };
 
 /** The scope the page's address names; without one, the whole site. */
-export function scopeOf(search: CostsTarget): CostScope {
+export function scopeOf(search: UsageTarget): CostScope {
   if (search.apiKeyId) return { kind: "apiKey", id: search.apiKeyId };
   if (search.institutionId) return { kind: "institution", id: search.institutionId };
   if (search.workshopId) return { kind: "workshop", id: search.workshopId };
@@ -61,4 +61,22 @@ export function sectionsOf(scope: CostScope): CostSection[] {
 /** The grouping whose row names the scope, for the page's heading. */
 export function scopeGroup(scope: CostScope): UsageGroup | undefined {
   return scope.kind === "site" ? undefined : scope.kind;
+}
+
+/**
+ * The area of the scope whose persons, workshops and games the page counts:
+ * the whole site, an organisation or a workshop. A key has none: who plays
+ * on a key is none of its owner's business.
+ */
+export function areaOf(scope: CostScope): { institutionId?: string; workshopId?: string } | undefined {
+  switch (scope.kind) {
+    case "site":
+      return {};
+    case "institution":
+      return { institutionId: scope.id };
+    case "workshop":
+      return { workshopId: scope.id };
+    case "apiKey":
+      return undefined;
+  }
 }

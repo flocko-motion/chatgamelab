@@ -589,7 +589,6 @@
       },
       "note": "Процена према ценама од {{date}}. Стварни рачун пружаоца услуга вештачке интелигенције може се разликовати.",
       "noteUndated": "Процена. Стварни рачун пружаоца услуга вештачке интелигенције може се разликовати.",
-      "open": "Прикажи трошкове",
       "period": "Месец",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Сесије: {{count}}",
-      "title": "Трошкови",
       "turns": "Потези: {{count}}"
     },
     "create": "Креирај",
@@ -1990,6 +1988,58 @@
       "role-desc": "Улога (Š-A)"
     },
     "unnamed": "Без назива",
+    "usage": {
+      "activityNotYet": "Активност се још не броји.",
+      "activitySince": "Активност се броји од {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "више од {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} дана: {{count}}",
+          "single": "{{days}} дан: {{count}}"
+        },
+        "games": {
+          "new": "Нове у месецу: {{count}}",
+          "title": "Игре"
+        },
+        "organisations": {
+          "suspended": "Блокиране: {{count}}",
+          "title": "Организације",
+          "withoutConsent": "Без сагласности са актуелном изјавом: {{count}}"
+        },
+        "persons": {
+          "active": "Активни у месецу: {{count}}",
+          "activeDays": "Активни дани: {{bands}}",
+          "new": "Нови у месецу: {{count}}",
+          "ownKey": "Са сопственим API кључем: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Особе"
+        },
+        "title": "У овој области",
+        "total": "Укупно: {{count}}",
+        "workshops": {
+          "active": "Игране у месецу: {{count}}",
+          "title": "Радионице"
+        }
+      },
+      "errors": {
+        "loadFailed": "Подаци нису могли да се учитају."
+      },
+      "open": "Прикажи коришћење",
+      "people": {
+        "activeDays": "Активни дани: {{count}}",
+        "empty": "Овде нема никога.",
+        "lastActive": "Последња активност: {{date}}",
+        "more": "Прикажи још",
+        "neverActive": "Још није активан",
+        "ownKey": "Сопствени API кључ",
+        "shown": "{{shown}} од {{total}}",
+        "title": "Особе по имену"
+      },
+      "roles": {
+        "registering": "У регистрацији"
+      },
+      "title": "Коришћење"
+    },
     "viewGame": "Погледај игру",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Админ панел",
     "allGames": "Игре",
-    "costs": "Трошкови",
     "create": "Креирај своју игру",
     "createGame": "Креирај игру",
     "dashboard": "Контролна табла",
@@ -2214,6 +2263,7 @@
     "play": "Играј игру",
     "rooms": "Собе",
     "serverSettings": "Подешавања сервера",
+    "usage": "Коришћење",
     "workshopSettings": "Подешавања радионице"
   },
   "playbackEngine": {

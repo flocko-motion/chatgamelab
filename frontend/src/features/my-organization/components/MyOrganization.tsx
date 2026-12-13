@@ -12,7 +12,7 @@ import { IconAlertCircle, IconCoinEuro, IconUsers, IconSchool, IconKey, IconShie
 import { useTranslation } from 'react-i18next';
 import { BodyText, HelperText, Label, PageTitle } from '@components/typography';
 import { TextButton } from '@components/buttons';
-import { useOpenCosts } from '@/common/hooks/useOpenCosts';
+import { useOpenUsage } from '@/common/hooks/useOpenUsage';
 import { useOrganisation, useSystemConstraints, useUpdateOrganisation } from '@/api/hooks';
 import { useAuth } from '@/providers/AuthProvider';
 import { getUserInstitutionId } from '@/common/lib/roles';
@@ -53,7 +53,7 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
     canEditSettings,
   });
 
-  const openCosts = useOpenCosts();
+  const openUsage = useOpenUsage();
   const updateOrganisation = useUpdateOrganisation();
   const orgConstraintEmpty = !institution?.promptConstraints?.trim();
   // The site's fallback, shown while the organisation sets no constraint.
@@ -81,13 +81,13 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
               <HelperText>{institution.name}</HelperText>
             )}
           </Stack>
-          {/* Shown to whoever the server lets see the organisation's costs. */}
+          {/* Shown to whoever the server lets see the organisation's usage. */}
           {institution?.mayReadUsage && (
             <TextButton
               leftSection={<IconCoinEuro size={16} />}
-              onClick={() => openCosts({ institutionId })}
+              onClick={() => openUsage({ institutionId })}
             >
-              {t('costs.title')}
+              {t('usage.title')}
             </TextButton>
           )}
         </Group>

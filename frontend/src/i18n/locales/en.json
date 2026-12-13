@@ -1926,8 +1926,6 @@
       "logout": "Log out"
     },
     "costs": {
-      "title": "Costs",
-      "open": "Show costs",
       "period": "Month",
       "empty": "Nothing was used here in this month.",
       "sessions": "Sessions: {{count}}",
@@ -1998,6 +1996,58 @@
           "site": "Server key",
           "siteNamed": "Server key: {{name}}"
         }
+      }
+    },
+    "usage": {
+      "title": "Usage",
+      "open": "Show usage",
+      "activitySince": "Activity counts from {{date}}.",
+      "activityNotYet": "Activity is not counted yet.",
+      "errors": {
+        "loadFailed": "The figures could not be loaded."
+      },
+      "roles": {
+        "registering": "Registering"
+      },
+      "counts": {
+        "title": "In this area",
+        "total": "{{count}} in all",
+        "persons": {
+          "title": "People",
+          "role": "{{role}}: {{count}}",
+          "active": "Active in the month: {{count}}",
+          "activeDays": "Days active: {{bands}}",
+          "new": "New in the month: {{count}}",
+          "ownKey": "With their own API key: {{count}}"
+        },
+        "bands": {
+          "single": "{{days}} day: {{count}}",
+          "range": "{{least}}–{{most}} days: {{count}}",
+          "open": "more than {{more}}: {{count}}"
+        },
+        "workshops": {
+          "title": "Workshops",
+          "active": "Played in during the month: {{count}}"
+        },
+        "games": {
+          "title": "Games",
+          "new": "New in the month: {{count}}"
+        },
+        "organisations": {
+          "title": "Organisations",
+          "suspended": "Suspended: {{count}}",
+          "withoutConsent": "Without consent to the current declaration: {{count}}"
+        }
+      },
+      "people": {
+        "title": "People by name",
+        "empty": "Nobody is here.",
+        "activeDays": "Days active: {{count}}",
+        "lastActive": "Last active: {{date}}",
+        "neverActive": "Not active yet",
+        "ownKey": "Own API key",
+        "shown": "{{shown}} of {{total}}",
+        "more": "Show more"
       }
     }
   },
@@ -2176,7 +2226,7 @@
     "workshopSettings": "Workshop Settings",
     "me": "Me",
     "mainMenu": "Main menu",
-    "costs": "Costs"
+    "usage": "Usage"
   },
   "playbackEngine": {
     "over": {

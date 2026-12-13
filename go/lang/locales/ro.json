@@ -589,7 +589,6 @@
       },
       "note": "Estimat după prețurile din {{date}}. Factura reală a furnizorului AI poate fi diferită.",
       "noteUndated": "O estimare. Factura reală a furnizorului AI poate fi diferită.",
-      "open": "Arată costurile",
       "period": "Lună",
       "rows": {
         "apiKey": {
@@ -636,7 +635,6 @@
         }
       },
       "sessions": "Sesiuni: {{count}}",
-      "title": "Costuri",
       "turns": "Runde: {{count}}"
     },
     "create": "Creează",
@@ -1990,6 +1988,58 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Fără nume",
+    "usage": {
+      "activityNotYet": "Activitatea nu se numără încă.",
+      "activitySince": "Activitatea se numără din {{date}}.",
+      "counts": {
+        "bands": {
+          "open": "peste {{more}}: {{count}}",
+          "range": "{{least}}–{{most}} zile: {{count}}",
+          "single": "{{days}} zi: {{count}}"
+        },
+        "games": {
+          "new": "Noi în lună: {{count}}",
+          "title": "Jocuri"
+        },
+        "organisations": {
+          "suspended": "Suspendate: {{count}}",
+          "title": "Organizații",
+          "withoutConsent": "Fără consimțământ la declarația actuală: {{count}}"
+        },
+        "persons": {
+          "active": "Active în lună: {{count}}",
+          "activeDays": "Zile active: {{bands}}",
+          "new": "Noi în lună: {{count}}",
+          "ownKey": "Cu propria cheie API: {{count}}",
+          "role": "{{role}}: {{count}}",
+          "title": "Persoane"
+        },
+        "title": "În această zonă",
+        "total": "{{count}} în total",
+        "workshops": {
+          "active": "Cu jocuri în lună: {{count}}",
+          "title": "Ateliere"
+        }
+      },
+      "errors": {
+        "loadFailed": "Cifrele nu au putut fi încărcate."
+      },
+      "open": "Arată utilizarea",
+      "people": {
+        "activeDays": "Zile active: {{count}}",
+        "empty": "Nu este nimeni aici.",
+        "lastActive": "Ultima activitate: {{date}}",
+        "more": "Arată mai multe",
+        "neverActive": "Încă inactivă",
+        "ownKey": "Cheie API proprie",
+        "shown": "{{shown}} din {{total}}",
+        "title": "Persoane după nume"
+      },
+      "roles": {
+        "registering": "În curs de înregistrare"
+      },
+      "title": "Utilizare"
+    },
     "viewGame": "Vezi jocul",
     "workshop": {
       "inactive": {
@@ -2193,7 +2243,6 @@
   "navigation": {
     "adminPanel": "Panou de administrare",
     "allGames": "Jocuri",
-    "costs": "Costuri",
     "create": "Creează-ți propriul joc",
     "createGame": "Creează joc",
     "dashboard": "Panou",
@@ -2214,6 +2263,7 @@
     "play": "Joacă un joc",
     "rooms": "Săli",
     "serverSettings": "Setările serverului",
+    "usage": "Utilizare",
     "workshopSettings": "Setări atelier"
   },
   "playbackEngine": {

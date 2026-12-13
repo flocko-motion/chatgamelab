@@ -848,6 +848,33 @@ func (e UsagePurpose) Valid() bool {
 	}
 }
 
+// Defines values for UsageRole.
+const (
+	UsageRoleAdmin      UsageRole = "admin"
+	UsageRoleGuest      UsageRole = "guest"
+	UsageRoleHead       UsageRole = "head"
+	UsageRoleIndividual UsageRole = "individual"
+	UsageRoleStaff      UsageRole = "staff"
+)
+
+// Valid indicates whether the value is a known member of the UsageRole enum.
+func (e UsageRole) Valid() bool {
+	switch e {
+	case UsageRoleAdmin:
+		return true
+	case UsageRoleGuest:
+		return true
+	case UsageRoleHead:
+		return true
+	case UsageRoleIndividual:
+		return true
+	case UsageRoleStaff:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserFilter.
 const (
 	UserFilterNoGuests UserFilter = "noGuests"
@@ -2783,6 +2810,33 @@ type UpdateWorkshopReq struct {
 	ShowPublicGames            *bool                 `json:"showPublicGames,omitempty"`
 }
 
+// UsageActiveDaysCount defines model for UsageActiveDaysCount.
+type UsageActiveDaysCount struct {
+	Count int  `json:"count"`
+	Least int  `json:"least"`
+	Most  *int `json:"most,omitempty"`
+}
+
+// UsageCounts defines model for UsageCounts.
+type UsageCounts struct {
+	ActivitySince *string                 `json:"activitySince,omitempty"`
+	Games         UsageGameCount          `json:"games"`
+	Organisations *UsageOrganisationCount `json:"organisations,omitempty"`
+	Persons       UsagePersonCounts       `json:"persons"`
+	Workshops     *UsageWorkshopCount     `json:"workshops,omitempty"`
+}
+
+// UsageCountsResp defines model for UsageCountsResp.
+type UsageCountsResp struct {
+	Counts *UsageCounts `json:"counts,omitempty"`
+}
+
+// UsageGameCount defines model for UsageGameCount.
+type UsageGameCount struct {
+	New   int `json:"new"`
+	Total int `json:"total"`
+}
+
 // UsageGroup defines model for UsageGroup.
 type UsageGroup string
 
@@ -2797,6 +2851,39 @@ type UsageKeyLabel struct {
 type UsageLabel struct {
 	Deleted bool    `json:"deleted"`
 	Name    *string `json:"name,omitempty"`
+}
+
+// UsageOrganisationCount defines model for UsageOrganisationCount.
+type UsageOrganisationCount struct {
+	Suspended      int `json:"suspended"`
+	Total          int `json:"total"`
+	WithoutConsent int `json:"withoutConsent"`
+}
+
+// UsagePeopleResp defines model for UsagePeopleResp.
+type UsagePeopleResp struct {
+	People []UsagePerson `json:"people"`
+	Total  int           `json:"total"`
+}
+
+// UsagePerson defines model for UsagePerson.
+type UsagePerson struct {
+	ActiveDays int                `json:"activeDays"`
+	Id         openapi_types.UUID `json:"id"`
+	LastActive *string            `json:"lastActive,omitempty"`
+	Name       string             `json:"name"`
+	OwnKey     bool               `json:"ownKey"`
+	Role       *UsageRole         `json:"role,omitempty"`
+}
+
+// UsagePersonCounts defines model for UsagePersonCounts.
+type UsagePersonCounts struct {
+	Active       int                    `json:"active"`
+	ByActiveDays []UsageActiveDaysCount `json:"byActiveDays"`
+	ByRole       []UsageRoleCount       `json:"byRole"`
+	New          int                    `json:"new"`
+	OwnKey       int                    `json:"ownKey"`
+	Total        int                    `json:"total"`
 }
 
 // UsagePurpose defines model for UsagePurpose.
@@ -2837,6 +2924,15 @@ type UsageResp struct {
 	Rows []UsageSum `json:"rows"`
 }
 
+// UsageRole defines model for UsageRole.
+type UsageRole string
+
+// UsageRoleCount defines model for UsageRoleCount.
+type UsageRoleCount struct {
+	Count int        `json:"count"`
+	Role  *UsageRole `json:"role,omitempty"`
+}
+
 // UsageSum defines model for UsageSum.
 type UsageSum struct {
 	ApiKey                 *UsageKeyLabel      `json:"apiKey,omitempty"`
@@ -2871,6 +2967,12 @@ type UsageSum struct {
 	Turns                  int                 `json:"turns"`
 	Workshop               *UsageLabel         `json:"workshop,omitempty"`
 	WorkshopId             *openapi_types.UUID `json:"workshopId,omitempty"`
+}
+
+// UsageWorkshopCount defines model for UsageWorkshopCount.
+type UsageWorkshopCount struct {
+	Active int `json:"active"`
+	Total  int `json:"total"`
 }
 
 // User defines model for User.
@@ -3268,6 +3370,24 @@ type GetApiUsageParams struct {
 	GameShareId          *string       `form:"gameShareId,omitempty" json:"gameShareId,omitempty"`
 	Purpose              *UsagePurpose `form:"purpose,omitempty" json:"purpose,omitempty"`
 	GroupBy              *[]UsageGroup `form:"groupBy,omitempty" json:"groupBy,omitempty"`
+}
+
+// GetApiUsageCountsParams defines parameters for GetApiUsageCounts.
+type GetApiUsageCountsParams struct {
+	From          *string `form:"from,omitempty" json:"from,omitempty"`
+	To            *string `form:"to,omitempty" json:"to,omitempty"`
+	InstitutionId *string `form:"institutionId,omitempty" json:"institutionId,omitempty"`
+	WorkshopId    *string `form:"workshopId,omitempty" json:"workshopId,omitempty"`
+}
+
+// GetApiUsagePeopleParams defines parameters for GetApiUsagePeople.
+type GetApiUsagePeopleParams struct {
+	From          *string `form:"from,omitempty" json:"from,omitempty"`
+	To            *string `form:"to,omitempty" json:"to,omitempty"`
+	InstitutionId *string `form:"institutionId,omitempty" json:"institutionId,omitempty"`
+	WorkshopId    *string `form:"workshopId,omitempty" json:"workshopId,omitempty"`
+	Limit         *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset        *int    `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetApiUsersParams defines parameters for GetApiUsers.
@@ -5441,6 +5561,46 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
 	GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiUsageCounts Counts what lies in an area of the usage page: the
+	//
+	// whole site (no id), an organisation (institutionId) or a workshop
+	// (workshopId). from and to bound the period (YYYY-MM-DD, both included)
+	// in which persons are active or new, workshops active and games new.
+	//
+	// The persons of the whole site are every account, of an organisation its
+	// head and staff, of a workshop its guests. A person is active on a day on
+	// which their account made at least one signed-in request; guests are never
+	// marked active. Activity counts from activitySince on. A person has a key of
+	// their own when a key they own worked at least once, whenever.
+	//
+	// Workshops are counted for the whole site and an organisation: all, and
+	// those in which a session was started in the period. The whole site also
+	// counts its organisations: all, suspended, and without a consent to the
+	// current declaration.
+	//
+	// The admin reads every area; head and staff read their organisation and
+	// its workshops. Anyone else gets no counts. A missing or wrong day, a to
+	// before its from, both ids at once, and an id that is none are refused with
+	// 400.
+	//
+	// Corresponds with GET /api/usage/counts (the `GetApiUsageCounts` operationId).
+	GetApiUsageCounts(ctx context.Context, params *GetApiUsageCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiUsagePeople Lists the persons of an area of the usage page, as
+	//
+	// GetUsageCountsEndpoint counts them: each with name, role, the days active in
+	// the period, the last day active, and whether they have a key of their own
+	// that worked. The most active in the period come first, then by last active
+	// day and name; limit and offset page them (limit 0 or none: all), total is
+	// how many there are. Sessions and costs are never by person: playing stays
+	// anonymous.
+	//
+	// The admin reads every account; head and staff the members of their
+	// organisation and the guests of its workshops. Anyone else gets none.
+	//
+	// Corresponds with GET /api/usage/people (the `GetApiUsagePeople` operationId).
+	GetApiUsagePeople(ctx context.Context, params *GetApiUsagePeopleParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiUserMe The authenticated caller
 	//
@@ -9630,6 +9790,66 @@ func (c *Client) PostApiUpdatesRequest(ctx context.Context, body PostApiUpdatesR
 // Corresponds with GET /api/usage (the `GetApiUsage` operationId).
 func (c *Client) GetApiUsage(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiUsageRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiUsageCounts Counts what lies in an area of the usage page: the
+//
+// whole site (no id), an organisation (institutionId) or a workshop
+// (workshopId). from and to bound the period (YYYY-MM-DD, both included)
+// in which persons are active or new, workshops active and games new.
+//
+// The persons of the whole site are every account, of an organisation its
+// head and staff, of a workshop its guests. A person is active on a day on
+// which their account made at least one signed-in request; guests are never
+// marked active. Activity counts from activitySince on. A person has a key of
+// their own when a key they own worked at least once, whenever.
+//
+// Workshops are counted for the whole site and an organisation: all, and
+// those in which a session was started in the period. The whole site also
+// counts its organisations: all, suspended, and without a consent to the
+// current declaration.
+//
+// The admin reads every area; head and staff read their organisation and
+// its workshops. Anyone else gets no counts. A missing or wrong day, a to
+// before its from, both ids at once, and an id that is none are refused with
+// 400.
+//
+// Corresponds with GET /api/usage/counts (the `GetApiUsageCounts` operationId).
+func (c *Client) GetApiUsageCounts(ctx context.Context, params *GetApiUsageCountsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiUsageCountsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiUsagePeople Lists the persons of an area of the usage page, as
+//
+// GetUsageCountsEndpoint counts them: each with name, role, the days active in
+// the period, the last day active, and whether they have a key of their own
+// that worked. The most active in the period come first, then by last active
+// day and name; limit and offset page them (limit 0 or none: all), total is
+// how many there are. Sessions and costs are never by person: playing stays
+// anonymous.
+//
+// The admin reads every account; head and staff the members of their
+// organisation and the guests of its workshops. Anyone else gets none.
+//
+// Corresponds with GET /api/usage/people (the `GetApiUsagePeople` operationId).
+func (c *Client) GetApiUsagePeople(ctx context.Context, params *GetApiUsagePeopleParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiUsagePeopleRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -16495,6 +16715,210 @@ func NewGetApiUsageRequest(server string, params *GetApiUsageParams) (*http.Requ
 	return req, nil
 }
 
+// NewGetApiUsageCountsRequest constructs an http.Request for the GetApiUsageCounts method
+func NewGetApiUsageCountsRequest(server string, params *GetApiUsageCountsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/usage/counts")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "institutionId", *params.InstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WorkshopId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workshopId", *params.WorkshopId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiUsagePeopleRequest constructs an http.Request for the GetApiUsagePeople method
+func NewGetApiUsagePeopleRequest(server string, params *GetApiUsagePeopleParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/usage/people")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InstitutionId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "institutionId", *params.InstitutionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WorkshopId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workshopId", *params.WorkshopId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiUserMeRequest constructs an http.Request for the GetApiUserMe method
 func NewGetApiUserMeRequest(server string) (*http.Request, error) {
 	var err error
@@ -20149,6 +20573,50 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/usage (the `GetApiUsage` operationId).
 	GetApiUsageWithResponse(ctx context.Context, params *GetApiUsageParams, reqEditors ...RequestEditorFn) (*GetApiUsageResponse, error)
+
+	// GetApiUsageCountsWithResponse Counts what lies in an area of the usage page: the
+	//
+	// whole site (no id), an organisation (institutionId) or a workshop
+	// (workshopId). from and to bound the period (YYYY-MM-DD, both included)
+	// in which persons are active or new, workshops active and games new.
+	//
+	// The persons of the whole site are every account, of an organisation its
+	// head and staff, of a workshop its guests. A person is active on a day on
+	// which their account made at least one signed-in request; guests are never
+	// marked active. Activity counts from activitySince on. A person has a key of
+	// their own when a key they own worked at least once, whenever.
+	//
+	// Workshops are counted for the whole site and an organisation: all, and
+	// those in which a session was started in the period. The whole site also
+	// counts its organisations: all, suspended, and without a consent to the
+	// current declaration.
+	//
+	// The admin reads every area; head and staff read their organisation and
+	// its workshops. Anyone else gets no counts. A missing or wrong day, a to
+	// before its from, both ids at once, and an id that is none are refused with
+	// 400.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/usage/counts (the `GetApiUsageCounts` operationId).
+	GetApiUsageCountsWithResponse(ctx context.Context, params *GetApiUsageCountsParams, reqEditors ...RequestEditorFn) (*GetApiUsageCountsResponse, error)
+
+	// GetApiUsagePeopleWithResponse Lists the persons of an area of the usage page, as
+	//
+	// GetUsageCountsEndpoint counts them: each with name, role, the days active in
+	// the period, the last day active, and whether they have a key of their own
+	// that worked. The most active in the period come first, then by last active
+	// day and name; limit and offset page them (limit 0 or none: all), total is
+	// how many there are. Sessions and costs are never by person: playing stays
+	// anonymous.
+	//
+	// The admin reads every account; head and staff the members of their
+	// organisation and the guests of its workshops. Anyone else gets none.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/usage/people (the `GetApiUsagePeople` operationId).
+	GetApiUsagePeopleWithResponse(ctx context.Context, params *GetApiUsagePeopleParams, reqEditors ...RequestEditorFn) (*GetApiUsagePeopleResponse, error)
 
 	// GetApiUserMeWithResponse The authenticated caller
 	//
@@ -27203,6 +27671,102 @@ func (r GetApiUsageResponse) ContentType() string {
 	return ""
 }
 
+type GetApiUsageCountsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UsageCountsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiUsageCountsResponse) GetJSON200() *UsageCountsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiUsageCountsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiUsageCountsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiUsageCountsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiUsageCountsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiUsageCountsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiUsagePeopleResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UsagePeopleResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiUsagePeopleResponse) GetJSON200() *UsagePeopleResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiUsagePeopleResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiUsagePeopleResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiUsagePeopleResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiUsagePeopleResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiUsagePeopleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiUserMeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -31951,6 +32515,62 @@ func (c *ClientWithResponses) GetApiUsageWithResponse(ctx context.Context, param
 		return nil, err
 	}
 	return ParseGetApiUsageResponse(rsp)
+}
+
+// GetApiUsageCountsWithResponse Counts what lies in an area of the usage page: the
+//
+// whole site (no id), an organisation (institutionId) or a workshop
+// (workshopId). from and to bound the period (YYYY-MM-DD, both included)
+// in which persons are active or new, workshops active and games new.
+//
+// The persons of the whole site are every account, of an organisation its
+// head and staff, of a workshop its guests. A person is active on a day on
+// which their account made at least one signed-in request; guests are never
+// marked active. Activity counts from activitySince on. A person has a key of
+// their own when a key they own worked at least once, whenever.
+//
+// Workshops are counted for the whole site and an organisation: all, and
+// those in which a session was started in the period. The whole site also
+// counts its organisations: all, suspended, and without a consent to the
+// current declaration.
+//
+// The admin reads every area; head and staff read their organisation and
+// its workshops. Anyone else gets no counts. A missing or wrong day, a to
+// before its from, both ids at once, and an id that is none are refused with
+// 400.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/usage/counts (the `GetApiUsageCounts` operationId).
+func (c *ClientWithResponses) GetApiUsageCountsWithResponse(ctx context.Context, params *GetApiUsageCountsParams, reqEditors ...RequestEditorFn) (*GetApiUsageCountsResponse, error) {
+	rsp, err := c.GetApiUsageCounts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiUsageCountsResponse(rsp)
+}
+
+// GetApiUsagePeopleWithResponse Lists the persons of an area of the usage page, as
+//
+// GetUsageCountsEndpoint counts them: each with name, role, the days active in
+// the period, the last day active, and whether they have a key of their own
+// that worked. The most active in the period come first, then by last active
+// day and name; limit and offset page them (limit 0 or none: all), total is
+// how many there are. Sessions and costs are never by person: playing stays
+// anonymous.
+//
+// The admin reads every account; head and staff the members of their
+// organisation and the guests of its workshops. Anyone else gets none.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/usage/people (the `GetApiUsagePeople` operationId).
+func (c *ClientWithResponses) GetApiUsagePeopleWithResponse(ctx context.Context, params *GetApiUsagePeopleParams, reqEditors ...RequestEditorFn) (*GetApiUsagePeopleResponse, error) {
+	rsp, err := c.GetApiUsagePeople(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiUsagePeopleResponse(rsp)
 }
 
 // GetApiUserMeWithResponse The authenticated caller
@@ -37230,6 +37850,72 @@ func ParseGetApiUsageResponse(rsp *http.Response) (*GetApiUsageResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UsageResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiUsageCountsResponse parses an HTTP response from a GetApiUsageCountsWithResponse call
+func ParseGetApiUsageCountsResponse(rsp *http.Response) (*GetApiUsageCountsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiUsageCountsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UsageCountsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiUsagePeopleResponse parses an HTTP response from a GetApiUsagePeopleWithResponse call
+func ParseGetApiUsagePeopleResponse(rsp *http.Response) (*GetApiUsagePeopleResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiUsagePeopleResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UsagePeopleResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

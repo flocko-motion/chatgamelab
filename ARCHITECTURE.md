@@ -18,7 +18,8 @@ That floor is enforced automatically.
   `core.Resolve` once per request; it builds the caller from the hook's
   `*api.Admission`, the only way to one. Every core function works for the
   caller in its ctx; no code hands a caller around. Handlers pass `ctx` and
-  decide nothing.
+  decide nothing. Being the one entry of every route, `Resolve` also marks
+  the account's day as active (see the usage page below).
 - **The rules are one table.** `go/core/internal/rules/rules.go`: per role,
   grouped by context, one grant per line as `{Action, Entity, Relation}`. Not
   listed means refused; admin is no exception. Code never checks a role.
@@ -183,9 +184,9 @@ That floor is enforced automatically.
   games mails nothing. Players learn only that features went away
   (`features_reduced`) or that no key pays.
 
-### The costs page is one view with a scope (#504, #505)
+### The usage page is one view with a scope (#504, #505, #541)
 
-- **One page, four scopes.** `/costs` (`features/costs`) shows usage for a
+- **One page, four scopes.** `/usage` (`features/usage`) shows usage for a
   key, an organisation, a workshop (named in the address) or the whole site.
   A scope is a filter of the usage query and the groupings its sum splits
   into (`lib/scope.ts`); an organisation has two parts, play in it and what
@@ -195,6 +196,22 @@ That floor is enforced automatically.
   scope's filter, the month and one grouping. The page shows the rows it
   gets as they come, and a scope the caller may not see answers empty. The links to the page follow the server's `mayReadUsage` on
   an organisation and a workshop.
+- **What lies in an area is a second query.** `GET /api/usage/counts` and
+  `GET /api/usage/people` (`core/activity.go`) count and list the persons,
+  workshops, games and organisations of the whole site, an organisation or
+  a workshop for a period; a key's scope has no area. The gate is
+  `{Read, Activity}`: everywhere for the admin, the members of and guests in
+  the own organisation for head and staff. A caller who may not read the
+  area gets no counts, and the page leaves the block out.
+- **Activity is marked in `core.Resolve`.** Once the caller is resolved, the
+  core marks today (UTC, as `usage.day`) for the caller's account in
+  `account_activity`, one row per account and day, gone with the account,
+  where the caller holds `{Create, Activity, Own}`: every role but a
+  guest's. Activity counts from `system_settings.activity_since`, the day
+  the table was made. An in-memory map of each account's last marked day
+  keeps it to one `INSERT … ON CONFLICT DO NOTHING` per account and day; a
+  restart or a second instance only writes one insert more. `play` keeps no
+  account: sessions and costs stay anonymous.
 
 ### Insights are part of playing (#455)
 
