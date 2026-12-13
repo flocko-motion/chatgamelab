@@ -28,6 +28,9 @@ func TestTheSafetyFilterEndsTheGame(t *testing.T) {
 	if err := awaitConnection(ctx, s); err != nil {
 		t.Fatal(err)
 	}
+	// An injection reaches only an open conversation; the character's first
+	// words say it is open.
+	waitFor(t, s, "text", "")
 	if err := s.Inject("observer", "direction", mock.ContentFiltered); err != nil {
 		t.Fatal(err)
 	}
