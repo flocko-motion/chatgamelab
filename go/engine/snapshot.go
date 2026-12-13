@@ -39,10 +39,7 @@ type Snapshot struct {
 	// that is not told sits waiting for a moment that has already passed.
 	Conversation string `json:"conversation,omitempty"`
 
-	// Choosing is true while the session waits for the player's choice, so a
-	// reloading page shows the dialog again.
-	Choosing bool `json:"choosing"`
-	// Settled is what the session runs on, once it has settled.
+	// Settled is what the session runs on.
 	Settled *Settled `json:"settled,omitempty"`
 	// Over is the game's end, so a reloading page shows it instead of the controls.
 	Over *Over `json:"over,omitempty"`

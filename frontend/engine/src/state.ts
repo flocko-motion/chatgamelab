@@ -98,9 +98,7 @@ export interface PlaybackEngineState {
   pausing: boolean;
   /** The same, the other way: a resume asked for and not yet live. */
   resuming: boolean;
-  /** Whether the session waits for the player to choose how to play. */
-  choosing: boolean;
-  /** What the player may choose from. Null until fetched. */
+  /** What the session may run on, for what a switch may turn on. Null until fetched. */
   options: Options | null;
   /** What the session runs on, once it has settled. */
   settled: Settled | null;
@@ -138,7 +136,6 @@ export function emptyState(): PlaybackEngineState {
     paused: false,
     pausing: false,
     resuming: false,
-    choosing: false,
     options: null,
     settled: null,
     over: null,
@@ -176,7 +173,6 @@ const PROBLEM_TEXT: Record<Problem, TextKey> = {
   failed: "problems.failed",
   over: "problems.over",
   host_refused: "problems.hostRefused",
-  choose_mode: "problems.chooseMode",
 };
 
 /** A refusal as a notice: its problem says what to tell the player, its message is the detail. */
@@ -187,14 +183,6 @@ export function explain(refusal: Refusal): Notice {
 
 /** A toggle's name in its JSON form. */
 export type ToggleName = keyof Toggles;
-
-/** What each toggle means to a player. */
-export const TOGGLE_LABELS: Record<ToggleName, string> = {
-  images: "Pictures",
-  "audio-out": "Narration",
-  "audio-in": "Voice input",
-  "audio-live": "Live voice",
-};
 
 /** Whether the settled offer allows a toggle at the settled tier, so it may go on. */
 export function allows(state: PlaybackEngineState, toggle: ToggleName): boolean {

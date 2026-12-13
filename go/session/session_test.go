@@ -1,8 +1,10 @@
 package session
 
 import (
+	"slices"
 	"testing"
 
+	"cgl/core"
 	"engine"
 )
 
@@ -44,5 +46,52 @@ func TestPlayerLanguage(t *testing.T) {
 		if got := playerLanguage(c.profile, c.requested); got != c.want {
 			t.Errorf("playerLanguage(%q, %q) = %q, want %q", c.profile, c.requested, got, c.want)
 		}
+	}
+}
+
+func payerOffer(id string) core.PayerOffer {
+	offer := engine.MockOffer()
+	offer.ID = id
+	return core.PayerOffer{Payer: core.Payer{KeyName: id + " key", Source: "workshop"}, Offer: offer}
+}
+
+func offerIDs(offers []core.PayerOffer) []string {
+	var out []string
+	for _, o := range offers {
+		out = append(out, o.Offer.ID)
+	}
+	return out
+}
+
+// The key the player wishes to pay is tried first; the others follow in the
+// payer order, so a wished key that cannot pay gives way to the next.
+func TestTheWishedKeyIsTriedFirst(t *testing.T) {
+	offers := []core.PayerOffer{payerOffer("a"), payerOffer("b"), payerOffer("c")}
+	for _, tc := range []struct {
+		wish string
+		want []string
+	}{
+		{"", []string{"a", "b", "c"}},
+		{"c", []string{"c", "a", "b"}},
+		{"gone", []string{"a", "b", "c"}},
+	} {
+		if got := offerIDs(wishedFirst(offers, tc.wish)); !slices.Equal(got, tc.want) {
+			t.Errorf("wish %q: order %v, want %v", tc.wish, got, tc.want)
+		}
+	}
+	if got := offerIDs(offers); !slices.Equal(got, []string{"a", "b", "c"}) {
+		t.Errorf("the payer order changed to %v", got)
+	}
+}
+
+// The start panel lists each key that can pay with what it allows, the
+// first as the default.
+func TestPlayOffersListTheKeysThatCanPay(t *testing.T) {
+	got := playOffers(engine.GenreNPC, []core.PayerOffer{payerOffer("a"), payerOffer("b")})
+	if len(got) != 2 || got[0].Option.Offer != "a" || got[0].KeyName != "a key" || got[0].Source != "workshop" {
+		t.Fatalf("offers %+v", got)
+	}
+	if len(got[0].Option.Halves) != 2 || len(got[0].Option.Tiers) != 3 {
+		t.Errorf("offer a described as %+v", got[0].Option)
 	}
 }

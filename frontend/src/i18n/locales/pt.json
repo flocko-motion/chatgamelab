@@ -781,8 +781,8 @@
           "copy": "Copiar trecho",
           "incomplete": "Escolha o que será pago para obter o trecho.",
           "mode": "Como o jogo é jogado",
-          "modeChoose": "O jogador escolhe",
-          "modeHint": "Este jogo pode ser jogado ao vivo ou à vez. Pré-selecione uma opção para pular a pergunta; se a chave só permitir uma, essa será usada.",
+          "modeDefault": "Padrão",
+          "modeHint": "Este jogo pode ser jogado ao vivo ou à vez. Sem uma pré-seleção, ele é jogado ao vivo; se a chave só permitir um modo, é esse que é jogado.",
           "noKeys": "Você não tem uma chave de IA funcionando para pagar. Adicione uma ou peça uma à sua organização.",
           "noOrganisation": "A incorporação é para os jogos de uma organização: os jogos escritos nos workshops dela ou por sua direção e equipe. Este jogo não pertence a nenhuma organização.",
           "noPages": "Registre primeiro o site da sua organização: a página onde seus jogos serão executados. Um administrador a aprova e, depois, o jogo poderá começar ali.",
@@ -805,6 +805,7 @@
           "waitingForApproval": "A página da organização aguarda a aprovação de um administrador. Até lá, o jogo não começa nesse local."
         },
         "fillIn": "Preencha as seções até que todas fiquem verdes.",
+        "fromSession": "As alterações só se aplicam a novas sessões; este jogo continua sem alterações.",
         "genre": {
           "pitch": {
             "adventure": "A pessoa jogadora explora um mundo. O jogo conta o que acontece, cria imagens e mantém a pontuação.",
@@ -1642,6 +1643,26 @@
       "playGame": "Jogar este jogo",
       "playNow": "Jogar agora",
       "selectGameTitle": "Selecione um Jogo",
+      "start": {
+        "details": "Ajustar configurações",
+        "hideDetails": "Ocultar configurações",
+        "images": "Imagens",
+        "key": "Pago por",
+        "liveKeepsSound": "Ao falar ao vivo, o som fica sempre ligado.",
+        "play": "Jogar",
+        "sound": "Som",
+        "source": {
+          "institution_free_use": "Uso livre da sua organização",
+          "personal": "Sua própria chave",
+          "private_share": "Compartilhado com você",
+          "sponsor": "Patrocinador",
+          "system_free_use": "Uso livre",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Estas configurações valem só para este jogo; o próximo começa de novo com as configurações padrão.",
+        "tier": "Qualidade",
+        "title": "Pronto para jogar?"
+      },
       "title": "Selecione um Jogo",
       "unfavorite": "Remover dos favoritos",
       "unplayable": {
@@ -2019,14 +2040,14 @@
       },
       "title": "Uso"
     },
-    "viewGame": "Ver Jogo",
+    "viewGame": "Ver jogo",
     "workshop": {
       "inactive": {
         "description": "Esta oficina não está ativa no momento. Aguarde até que o responsável pela oficina a ative novamente.",
         "noCode": "Nenhum código está armazenado neste dispositivo. O responsável pela oficina pode informar o seu código.",
         "photoFirst": "Se você sair da sua conta, seu código desaparecerá deste dispositivo. Tire uma foto dele antes.",
         "showCode": "Mostrar meu código de acesso",
-        "title": "A oficina não está ativa"
+        "title": "O workshop não está ativo"
       }
     }
   },
@@ -2421,10 +2442,7 @@
       "wireNoDetail": "Sem detalhes para esta conexão."
     },
     "launch": {
-      "chooseMode": "Como você quer jogar?",
-      "live": "Falar ao vivo",
       "noGame": "Esta página precisa de um jogo para jogar: abra-a pela página de um jogo.",
-      "rounds": "Jogar à vez, escrevendo ou falando",
       "starting": "Iniciando o jogo…"
     },
     "over": {
@@ -2432,8 +2450,11 @@
       "unknown": "Este jogo terminou. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser."
     },
     "picture": {
+      "again": "Voltar a criar imagens",
       "enlarge": "Ampliar a imagem",
-      "scene": "Imagem da cena"
+      "scene": "Imagem da cena",
+      "stop": "Deixar de criar novas imagens",
+      "unavailable": "Com esta chave não há imagens"
     },
     "pipeline": {
       "compact": "Compactar tópico",
@@ -2455,7 +2476,6 @@
       "injectionSent": "Enviado para a conversa"
     },
     "problems": {
-      "chooseMode": "Este jogo pode ser jogado ao vivo ou à vez: escolha uma opção.",
       "denied": "Você não pode jogar este jogo.",
       "failed": "Algo deu errado, e o jogo não pode continuar.",
       "genre": "A chave de IA disponível não pode executar este tipo de jogo.",
@@ -2514,7 +2534,6 @@
       "voiceStyle": "Estilo de voz"
     },
     "status": {
-      "choose": "Escolha como jogar para começar.",
       "connecting": "Conectando…",
       "ended": "O jogo terminou.",
       "over": "O jogo terminou.",

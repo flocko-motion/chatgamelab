@@ -781,8 +781,8 @@
           "copy": "Kopírovat úryvek kódu",
           "incomplete": "Vyberte, co se má zaplatit, abyste získali úryvek kódu.",
           "mode": "Jak se hra hraje",
-          "modeChoose": "Hráč vybírá",
-          "modeHint": "Tuto hru lze hrát živě nebo střídavě na tahy. Předem vyber jednu možnost a přeskoč otázku; pokud klíč podporuje jen jednu možnost, použije se ta.",
+          "modeDefault": "Výchozí",
+          "modeHint": "Tuto hru lze hrát živě nebo střídavě na tahy. Bez předvolby se hraje živě; pokud klíč podporuje jen jednu možnost, hraje se ta.",
           "noKeys": "Nemáte žádný funkční klíč AI, kterým by bylo možné platit. Přidejte nějaký nebo o něj požádejte svou organizaci.",
           "noOrganisation": "Vkládání je určeno pro hry organizace: hry vytvořené na jejích workshopech nebo jejím vedením a zaměstnanci. Tato hra nepatří žádné organizaci.",
           "noPages": "Nejprve zaregistrujte web své organizace: stránku, na které budou vaše hry spuštěny. Administrátor ji schválí a poté tam bude možné hru spustit.",
@@ -805,6 +805,7 @@
           "waitingForApproval": "Stránka organizace čeká na schválení administrátorem. Do té doby se na ní hra nespustí."
         },
         "fillIn": "Vyplňte jednotlivé části, dokud nebudou všechny zelené.",
+        "fromSession": "Změny platí jen pro nové relace; tato hra pokračuje beze změny.",
         "genre": {
           "pitch": {
             "adventure": "Hráč prozkoumává svět. Hra vypráví, co se děje, vytváří obrázky a vede skóre.",
@@ -1621,7 +1622,7 @@
       },
       "launch": {
         "backToGames": "Zpět ke hrám",
-        "cannotOpen": "Tuto hru nelze spustit",
+        "cannotOpen": "V této hře nelze pokračovat",
         "cannotStart": "Tuto hru nelze začít",
         "chooseMode": "Jak chceš hrát?",
         "chooseModeHint": "Mluv s postavou živě, nebo se střídejte na tahy při psaní či mluvení.",
@@ -1642,6 +1643,26 @@
       "playGame": "Hrát tuto hru",
       "playNow": "Hrát nyní",
       "selectGameTitle": "Vyberte hru",
+      "start": {
+        "details": "Upravit nastavení",
+        "hideDetails": "Skrýt nastavení",
+        "images": "Obrázky",
+        "key": "Platí",
+        "liveKeepsSound": "Při živém rozhovoru zůstává zvuk vždy zapnutý.",
+        "play": "Hrát",
+        "sound": "Zvuk",
+        "source": {
+          "institution_free_use": "Volné využití od tvé organizace",
+          "personal": "Tvůj vlastní klíč",
+          "private_share": "Sdíleno s tebou",
+          "sponsor": "Sponzor",
+          "system_free_use": "Volné využití",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Tato nastavení platí jen pro tuto hru; další hra začne opět s výchozím nastavením.",
+        "tier": "Kvalita",
+        "title": "Připraven/a hrát?"
+      },
       "title": "Vyberte hru",
       "unfavorite": "Odebrat z oblíbených",
       "unplayable": {
@@ -2421,10 +2442,7 @@
       "wireNoDetail": "K tomuto spojení nejsou žádné podrobnosti."
     },
     "launch": {
-      "chooseMode": "Jak chceš hrát?",
-      "live": "Mluvit živě",
       "noGame": "Tato stránka potřebuje hru: otevři ji ze stránky hry.",
-      "rounds": "Střídat se, psát nebo mluvit",
       "starting": "Hra se spouští…"
     },
     "over": {
@@ -2432,8 +2450,11 @@
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
     },
     "picture": {
+      "again": "Znovu vytvářet obrázky",
       "enlarge": "Zvětšit obrázek",
-      "scene": "Obrázek scény"
+      "scene": "Obrázek scény",
+      "stop": "Přestat vytvářet nové obrázky",
+      "unavailable": "S tímto klíčem nejsou obrázky k dispozici"
     },
     "pipeline": {
       "compact": "Zkomprimovat vlákno",
@@ -2455,7 +2476,6 @@
       "injectionSent": "Odesláno do konverzace"
     },
     "problems": {
-      "chooseMode": "Tuto hru lze hrát živě nebo střídavě na tahy: vyber jednu možnost.",
       "denied": "Tuto hru nesmíš hrát.",
       "failed": "Něco se pokazilo a hra nemůže pokračovat.",
       "genre": "Dostupný klíč AI nemůže spustit tento typ hry.",
@@ -2514,7 +2534,6 @@
       "voiceStyle": "Styl hlasu"
     },
     "status": {
-      "choose": "Pro začátek si vyber, jak chceš hrát.",
       "connecting": "Připojování…",
       "ended": "Hra skončila.",
       "over": "Hra skončila.",

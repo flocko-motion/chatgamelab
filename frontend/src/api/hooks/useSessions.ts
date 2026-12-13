@@ -15,15 +15,32 @@ export interface UseUserSessionsParams {
   sortBy?: "game" | "model" | "lastPlayed";
 }
 
-export function useUserSessions(params?: UseUserSessionsParams) {
+function userSessionsQuery(params?: UseUserSessionsParams) {
   const { search, sortBy } = params || {};
-
-  return useQuery<SessionView[], ApiError>({
+  return {
     queryKey: [...queryKeys.userSessions, { search, sortBy }],
     queryFn: () =>
       api.getApiSessions({ search, sortBy })
         .then((response) => response.data),
+  };
+}
+
+export function useUserSessions(params?: UseUserSessionsParams) {
+  return useQuery<SessionView[], ApiError>(userSessionsQuery(params));
+}
+
+/**
+ * The game one of the caller's sessions plays: from their sessions, read
+ * afresh on mount and listed newest activity first, so the session played
+ * now is among them. Undefined while they load, and for a session that is
+ * not theirs.
+ */
+export function useSessionGame(sessionId: string): string | undefined {
+  const { data: sessions } = useQuery<SessionView[], ApiError>({
+    ...userSessionsQuery(),
+    refetchOnMount: "always",
   });
+  return sessions?.find((session) => session.id === sessionId)?.gameId;
 }
 
 // Hook to get a map of gameId -> session for quick lookup

@@ -454,20 +454,6 @@
         ],
         "type": "object"
       },
-      "ChooseRequest": {
-        "properties": {
-          "choice": {
-            "$ref": "#/components/schemas/Choice"
-          },
-          "offer": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "offer"
-        ],
-        "type": "object"
-      },
       "ClassCost": {
         "properties": {
           "class": {
@@ -778,6 +764,9 @@
           "mode": {
             "$ref": "#/components/schemas/Mode"
           },
+          "offer": {
+            "type": "string"
+          },
           "once": {
             "type": "string"
           },
@@ -795,6 +784,9 @@
           },
           "share": {
             "type": "string"
+          },
+          "wish": {
+            "$ref": "#/components/schemas/Wish"
           }
         },
         "required": [
@@ -1945,6 +1937,24 @@
         ],
         "type": "object"
       },
+      "HalfOption": {
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/Mode"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/Toggle"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "mode",
+          "needs"
+        ],
+        "type": "object"
+      },
       "InjectionRequest": {
         "properties": {
           "kind": {
@@ -3065,11 +3075,14 @@
       },
       "OfferOption": {
         "properties": {
-          "customizable": {
-            "type": "boolean"
-          },
           "default": {
             "$ref": "#/components/schemas/Choice"
+          },
+          "halves": {
+            "items": {
+              "$ref": "#/components/schemas/HalfOption"
+            },
+            "type": "array"
           },
           "name": {
             "type": "string"
@@ -3091,17 +3104,14 @@
           "offer",
           "platform",
           "name",
-          "customizable",
           "default",
-          "tiers"
+          "tiers",
+          "halves"
         ],
         "type": "object"
       },
       "Options": {
         "properties": {
-          "choosing": {
-            "type": "boolean"
-          },
           "offers": {
             "items": {
               "$ref": "#/components/schemas/OfferOption"
@@ -3113,7 +3123,6 @@
           }
         },
         "required": [
-          "choosing",
           "offers"
         ],
         "type": "object"
@@ -3620,6 +3629,39 @@
           "genres",
           "tiers",
           "models"
+        ],
+        "type": "object"
+      },
+      "PlayOffer": {
+        "properties": {
+          "keyName": {
+            "type": "string"
+          },
+          "option": {
+            "$ref": "#/components/schemas/OfferOption"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyName",
+          "source",
+          "option"
+        ],
+        "type": "object"
+      },
+      "PlayOptionsResp": {
+        "properties": {
+          "offers": {
+            "items": {
+              "$ref": "#/components/schemas/PlayOffer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "offers"
         ],
         "type": "object"
       },
@@ -4559,9 +4601,6 @@
       },
       "Snapshot": {
         "properties": {
-          "choosing": {
-            "type": "boolean"
-          },
           "conversation": {
             "type": "string"
           },
@@ -4594,8 +4633,7 @@
           "started",
           "phases",
           "props",
-          "usage",
-          "choosing"
+          "usage"
         ],
         "type": "object"
       },
@@ -6279,6 +6317,20 @@
         ],
         "type": "object"
       },
+      "Wish": {
+        "properties": {
+          "images": {
+            "type": "boolean"
+          },
+          "sound": {
+            "type": "boolean"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/Tier"
+          }
+        },
+        "type": "object"
+      },
       "Workshop": {
         "properties": {
           "active": {
@@ -7849,57 +7901,6 @@
           }
         ],
         "summary": "Starts a session from a game or a share token."
-      }
-    },
-    "/api/engine/sessions/{id}/choose": {
-      "post": {
-        "description": "A choice outside the offer's caveats is refused.",
-        "operationId": "postApiEngineSessionsIdChoose",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChooseRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "security": [
-          {},
-          {
-            "bearerAuth": []
-          },
-          {
-            "cookieAuth": []
-          }
-        ],
-        "summary": "Takes the player's choice among a session's offers."
       }
     },
     "/api/engine/sessions/{id}/connect": {
@@ -10052,6 +10053,53 @@
           }
         ],
         "summary": "Marks a game as one of the caller's favorites."
+      }
+    },
+    "/api/games/{id}/play-options": {
+      "get": {
+        "description": "game: which key pays, the half, the tier, images and sound.\n\nRefused as the start would be (denied, paused, no_key, genre, …) when no\nkey can pay; like the game views it asks no provider.",
+        "operationId": "getApiGamesIdPlay-options",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayOptionsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lists what the caller may pick before starting a"
       }
     },
     "/api/games/{id}/private-share": {
@@ -12432,6 +12480,45 @@
           }
         },
         "summary": "Returns the game a share token plays, for the"
+      }
+    },
+    "/api/play/{token}/options": {
+      "get": {
+        "description": "game through a share link: the half, the tier, images and sound on the\nlink's key.\n\nRefused as the start would be (no_plays, paused, genre, …). Counts towards\nthe token lock, as it looks up a share token.",
+        "operationId": "getApiPlayTokenOptions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayOptionsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Lists what a player may pick before starting a"
       }
     },
     "/api/public/workshops/{slug}": {

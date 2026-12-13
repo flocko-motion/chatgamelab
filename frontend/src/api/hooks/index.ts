@@ -73,6 +73,7 @@ export {
 // Sessions
 export {
   useUserSessions,
+  useSessionGame,
   useGameSessionMap,
   useDeleteSession,
   type UseUserSessionsParams,
@@ -237,5 +238,9 @@ export {
   useCreateSession,
   useOpenSession,
   useFetchShareInfo,
+  useFetchPlayOffers,
+  useGamePlayOffers,
   type NewSession,
+  type PlayTarget,
+  type StartWishes,
 } from "./usePlay";

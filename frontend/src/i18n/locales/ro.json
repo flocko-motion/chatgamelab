@@ -781,8 +781,8 @@
           "copy": "Copiază fragmentul",
           "incomplete": "Alege ce plătește pentru a primi fragmentul de cod.",
           "mode": "Cum se joacă jocul",
-          "modeChoose": "Alege jucătorul",
-          "modeHint": "Acest joc poate fi jucat live sau pe rând. Selectează una dintre opțiuni în prealabil pentru a omite întrebarea; dacă cheia permite doar una dintre ele, aceea va fi folosită.",
+          "modeDefault": "Implicit",
+          "modeHint": "Acest joc poate fi jucat live sau pe rând. Fără o preselecție se joacă live; dacă cheia permite doar unul dintre moduri, se joacă acela.",
           "noKeys": "Nu ai nicio cheie AI funcțională cu care să plătești. Adaugă una sau cere una organizației tale.",
           "noOrganisation": "Încorporarea este destinată jocurilor unei organizații: jocuri scrise în atelierele sale sau de conducerea și angajații săi. Acest joc nu aparține niciunei organizații.",
           "noPages": "Înregistrează mai întâi site-ul organizației tale: pagina pe care vor rula jocurile. Un administrator îl aprobă, apoi jocul poate porni acolo.",
@@ -805,6 +805,7 @@
           "waitingForApproval": "Pagina organizației așteaptă aprobarea unui administrator. Până atunci, jocul nu pornește acolo."
         },
         "fillIn": "Completează secțiunile până când toate devin verzi.",
+        "fromSession": "Modificările se aplică doar sesiunilor noi; acest joc continuă neschimbat.",
         "genre": {
           "pitch": {
             "adventure": "Jucătorul explorează o lume. Jocul povestește ce se întâmplă, creează imagini și ține scorul.",
@@ -1642,6 +1643,26 @@
       "playGame": "Joacă acest joc",
       "playNow": "Joacă acum",
       "selectGameTitle": "Selectează un joc",
+      "start": {
+        "details": "Ajustează setările",
+        "hideDetails": "Ascunde setările",
+        "images": "Imagini",
+        "key": "Plătit de",
+        "liveKeepsSound": "Când vorbești live, sunetul rămâne mereu pornit.",
+        "play": "Joacă",
+        "sound": "Sunet",
+        "source": {
+          "institution_free_use": "Utilizare gratuită oferită de organizația ta",
+          "personal": "Cheia ta proprie",
+          "private_share": "Partajat cu tine",
+          "sponsor": "Sponsor",
+          "system_free_use": "Utilizare gratuită",
+          "workshop": "Atelier"
+        },
+        "thisGameOnly": "Aceste setări sunt valabile doar pentru acest joc; următorul începe din nou cu setările implicite.",
+        "tier": "Calitate",
+        "title": "Gata de joc?"
+      },
       "title": "Selectează un joc",
       "unfavorite": "Elimină din favorite",
       "unplayable": {
@@ -2421,10 +2442,7 @@
       "wireNoDetail": "Nu există detalii pentru această conexiune."
     },
     "launch": {
-      "chooseMode": "Cum vrei să joci?",
-      "live": "Vorbește live",
       "noGame": "Această pagină are nevoie de un joc: deschide-o din pagina unui joc.",
-      "rounds": "Pe rând, prin tastare sau vorbind",
       "starting": "Jocul pornește…"
     },
     "over": {
@@ -2432,8 +2450,11 @@
       "unknown": "Acest joc s-a încheiat. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești."
     },
     "picture": {
+      "again": "Creează din nou imagini",
       "enlarge": "Mărește imaginea",
-      "scene": "Imaginea scenei"
+      "scene": "Imaginea scenei",
+      "stop": "Nu mai crea imagini noi",
+      "unavailable": "Cu această cheie nu există imagini"
     },
     "pipeline": {
       "compact": "Compactează firul",
@@ -2455,7 +2476,6 @@
       "injectionSent": "Trimis în conversație"
     },
     "problems": {
-      "chooseMode": "Acest joc poate fi jucat live sau pe rând: alege una dintre opțiuni.",
       "denied": "Nu ai voie să joci acest joc.",
       "failed": "Ceva nu a mers bine, iar jocul nu poate continua.",
       "genre": "Cheia AI disponibilă nu poate rula acest tip de joc.",
@@ -2514,7 +2534,6 @@
       "voiceStyle": "Stilul vocii"
     },
     "status": {
-      "choose": "Alege cum vrei să joci pentru a începe.",
       "connecting": "Se conectează…",
       "ended": "Jocul s-a încheiat.",
       "over": "Jocul s-a încheiat.",

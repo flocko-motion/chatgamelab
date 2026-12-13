@@ -1,17 +1,37 @@
 import { useCallback } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../client/api";
 import { queryKeys } from "../queryKeys";
-import type { CreateRequest, GuestGameInfoResp, Mode } from "../generated/api.gen";
+import type { CreateRequest, GuestGameInfoResp, Mode, PlayOffer, Wish } from "../generated/api.gen";
 
-/**
- * A session to create: a game's, its prompts adapted where prompts says, or a
- * share link's. A mode, live or rounds, is the player's wish for a game that
- * plays both.
- */
-export type NewSession =
-  | { readonly game: string; readonly prompts?: Record<string, string>; readonly mode?: Mode }
-  | { readonly share: string; readonly mode?: Mode };
+/** What the player wishes for a new session, each part optional: the server fits it to the limits. */
+export interface StartWishes {
+  /** Live or rounds, for a game that plays both. */
+  readonly mode?: Mode;
+  /** The key share to pay, by its offer's ID. */
+  readonly offer?: string;
+  /** The tier, images and sound. */
+  readonly wish?: Wish;
+}
+
+/** What a new session plays: a game, or a share link by its token. */
+export type PlayTarget = { readonly game: string } | { readonly share: string };
+
+/** A session to create: a game's, its prompts adapted where prompts says, or a share link's. */
+export type NewSession = StartWishes &
+  ({ readonly game: string; readonly prompts?: Record<string, string> } | { readonly share: string });
+
+/** The query for what may be picked before a new session of a target starts, fresh each time. */
+function playOffersQuery(target: PlayTarget) {
+  return {
+    queryKey: queryKeys.playOffers(target),
+    queryFn: () =>
+      ("game" in target ? api.getApiGamesIdPlayOptions(target.game) : api.getApiPlayTokenOptions(target.share)).then(
+        (r) => r.data.offers,
+      ),
+    staleTime: 0,
+  };
+}
 
 const ONCE_PREFIX = "cgl.once.";
 
@@ -32,10 +52,11 @@ export function useCreateSession() {
       const once = tabStorage.get(slot) ?? randomKey();
       tabStorage.set(slot, once);
       try {
+        const wishes = { mode: what.mode, offer: what.offer, wish: what.wish };
         const request: CreateRequest =
           "game" in what
-            ? { game: what.game, promptOverride: what.prompts, language, once, mode: what.mode }
-            : { share: what.share, language, once, mode: what.mode };
+            ? { game: what.game, promptOverride: what.prompts, language, once, ...wishes }
+            : { share: what.share, language, once, ...wishes };
         const { data } = await api.postApiEngineSessions(request);
         tabStorage.remove(slot);
         return data.id;
@@ -82,6 +103,22 @@ export function useFetchShareInfo() {
       }),
     [queryClient],
   );
+}
+
+/**
+ * Reads what the player may pick before a new session of a game or a share
+ * link starts: the keys that can pay, the default first. Fresh on every
+ * call, as keys and limits change. Throws as the generated client does,
+ * with the refusal a start would answer.
+ */
+export function useFetchPlayOffers() {
+  const queryClient = useQueryClient();
+  return useCallback((target: PlayTarget) => queryClient.fetchQuery<PlayOffer[]>(playOffersQuery(target)), [queryClient]);
+}
+
+/** What the caller may pick before starting a game, as a query, for the advanced settings. */
+export function useGamePlayOffers(game: string) {
+  return useQuery<PlayOffer[]>(playOffersQuery({ game }));
 }
 
 function randomKey(): string {

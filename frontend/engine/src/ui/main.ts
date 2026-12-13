@@ -23,7 +23,7 @@ import { Insights } from "./insights.js";
 import { InsightsTabs } from "./tabs.js";
 import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
-import { OptionsDialog } from "./options.js";
+import { PicturesSwitch } from "./pictures.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
 import { PRESETS } from "./theme/presets/index.js";
 import { textRenderer } from "./theme/text-effects/index.js";
@@ -207,17 +207,9 @@ const collapsibles = new Collapsibles(required<HTMLElement>("#insights"), {
   details: required<HTMLButtonElement>("#details-fold"),
 });
 
-const options = new OptionsDialog({
-  form: required<HTMLFormElement>("#options"),
-  offers: required<HTMLElement>("#options-offers"),
-  problem: required<HTMLElement>("#options-problem"),
-  start: required<HTMLButtonElement>("#options-start"),
-  scene: required<HTMLElement>(".scene-area"),
-  pictures: required<HTMLButtonElement>("#pictures"),
-}, {
-  onChoose: (offer, choice) => void playback.choose(session, offer, choice),
-  onToggle: (toggle, on) => void playback.setToggle(session, toggle, on),
-});
+const pictures = new PicturesSwitch(required<HTMLButtonElement>("#pictures"), (on) =>
+  void playback.setToggle(session, "images", on),
+);
 
 // A dropped turn's line goes back into the box once, unless the player has
 // started typing something else, so sending it again is one press.
@@ -255,7 +247,7 @@ playback.subscribe((state) => {
   if (!view.holdsLive) liveHold.cancel();
   // Voice input went off, or the game cannot be played: a recording goes.
   if (!holdsToTalk(state) || hold.disabled) talk.cancel();
-  options.render(state);
+  pictures.render(state);
   details.refresh(state);
   insights.render(state);
   problems.render(state.journal);
@@ -354,20 +346,12 @@ async function resolve(open: Opening): Promise<string> {
   }
 }
 
-/**
- * Creates a session, or says why it cannot be had. A game that plays live
- * and in turns has the player choose, unless the page named a mode.
- */
+/** Creates a session with the wishes the page names, or says why it cannot be had. */
 async function start(selector: Selector): Promise<string> {
   const language = params.get("lang") ?? navigator.language;
   launch.wait(text("launch.starting"));
   const created = await create(client, selector, language, pending);
   if ("id" in created) return created.id;
-  if ("choose" in created) {
-    const live = text("launch.live");
-    const chosen = await launch.ask(text("launch.chooseMode"), [live, text("launch.rounds")]);
-    return start({ ...selector, mode: chosen === live ? "live" : "rounds" });
-  }
   return launch.ask(text(created.notice.key), []);
 }
 

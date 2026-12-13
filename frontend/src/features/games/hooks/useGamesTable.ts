@@ -10,25 +10,13 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import { notifications } from "@mantine/notifications";
 import { useTranslation } from "react-i18next";
-import {
-  useCreateGame,
-  useFetchGame,
-  useGame,
-  useGames,
-  useGenres,
-  useImportGameCover,
-} from "@/api/hooks";
+import { useCreateGame, useGames, useGenres, useImportGameCover } from "@/api/hooks";
 import { extractRawErrorCode } from "@/common/types/errorCodes";
 import type { CreateGameReq, GameView } from "@/api/types";
 import { useAuth } from "@/providers/AuthProvider";
 import { isOrganisationMember } from "@/common/lib/roles";
 import type { CreateGameFormData } from "../types";
-import {
-  gameToFormData,
-  GameFileError,
-  readGameFile,
-  type ImportedCover,
-} from "../lib";
+import { GameFileError, readGameFile, type ImportedCover } from "../lib";
 import {
   GAME_LIST_PRESETS,
   withGenreFilter,
@@ -39,6 +27,7 @@ import type { GameEditRights } from "./useGameEditor";
 import { useFavoriteState } from "./useFavoriteState";
 import { useGameNavigation } from "@/common/hooks/useGameNavigation";
 import { useGameSessionState } from "./useGameSessionState";
+import { useGameViewer } from "./useGameViewer";
 
 export interface UseGamesTableOptions {
   preset: GameListPreset;
@@ -131,36 +120,35 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
   const { playGame, continueGame, restartGame, openGame } = useGameNavigation();
   const { isFavorite, toggleFavorite } = useFavoriteState();
 
-  // ── Viewing and editing one game ────────────────────────────────────────
+  // ── Viewing, editing, copying and sponsoring one game ─────────────────
   // The game comes from the server with the caller's rights on it, also when
-  // it is opened by link (/games/<id>).
-  const [viewingId, setViewingId] = useState<string | null>(initialGameId ?? null);
+  // it is opened by link (/games/<id>); a modal opened on mount says when it
+  // closes, once.
   const openedOnMount = useRef(!!initialGameId || !!initialCreate);
-  const { data: viewedGame } = useGame(viewingId ?? undefined);
-  const viewedPermissions = viewedGame ? permissions(viewedGame) : null;
-
-  const view = useCallback((game: GameView) => setViewingId(game.id), []);
-
   const closeMountModal = () => {
     if (openedOnMount.current) {
       openedOnMount.current = false;
       onModalClose?.();
     }
   };
+  const viewer = useGameViewer({
+    initialGameId,
+    onClose: closeMountModal,
+    workshopId,
+    onCopied: config.openCreatedGame
+      ? (game) => {
+          if (game.id) navigate({ to: "/games/$gameId", params: { gameId: game.id } });
+        }
+      : undefined,
+  });
+  const { open } = viewer;
+  const view = useCallback((game: GameView) => open(game.id), [open]);
 
-  const closeView = () => {
-    setViewingId(null);
-    closeMountModal();
-  };
-
-  // ── Creating, copying, importing ────────────────────────────────────────
+  // ── Creating, importing ─────────────────────────────────────────────────
   const createGame = useCreateGame();
-  const fetchGame = useFetchGame();
-  // copy: the form holds someone else's game, which saving makes the caller's own.
   // cover: the picture an imported .cgl file brought along, made the new game's cover once it exists.
   const [creating, setCreating] = useState<{
     initialData: Partial<CreateGameFormData> | null;
-    copy?: boolean;
     cover?: ImportedCover;
   } | null>(
     initialCreate
@@ -206,16 +194,9 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
     try {
       const cover = creating?.cover;
       const newGame = await withImportedCover(await createGame.mutateAsync(request), cover);
-      const wasCopy = !!creating?.copy;
       setCreating(null);
-      if (wasCopy) {
-        notifications.show({ message: t("games.editModal.savedAsOwn"), color: "green" });
-      }
       if (config.openCreatedGame && newGame.id) {
         navigate({ to: "/games/$gameId", params: { gameId: newGame.id } });
-      } else if (wasCopy && newGame.id) {
-        // The editor goes on with the game as the caller's own now.
-        setViewingId(newGame.id);
       }
       return newGame;
     } catch {
@@ -223,19 +204,6 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
       return undefined;
     }
   };
-
-  /** Copies a game, loaded with all the caller may read of it. */
-  const copy = async (gameId: string) => {
-    const full = await fetchGame(gameId);
-    setViewingId(null);
-    setCreating({ initialData: gameToFormData(full), copy: true });
-  };
-
-  /**
-   * Opens a game in the editor as itself: to change when the caller may, to
-   * look at otherwise, with a copy of their own a button away.
-   */
-  const open = view;
 
   const openImport = () => fileInputRef.current?.click();
 
@@ -260,9 +228,6 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
     return () => clearTimeout(timer);
   }, [autoImport, fileInputRef]);
 
-  // ── Sponsoring ──────────────────────────────────────────────────────────
-  const [sponsoring, setSponsoring] = useState<GameView | null>(null);
-
   return {
     config,
     list: { ...list, isInitialLoading: list.isInitialLoading || sessionsLoading },
@@ -275,43 +240,22 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
     openGame,
     continueGame,
     restartGame,
-    view: open,
-    copy,
+    /**
+     * Opens a game in the editor as itself: to change when the caller may, to
+     * look at otherwise, with a copy of their own a button away.
+     */
+    view,
     openCreate,
     openImport,
     importFile,
-    viewModal: {
-      gameId: viewingId,
-      opened: !!viewingId,
-      close: closeView,
-      isOwner: viewedPermissions?.isOwner ?? false,
-      /** Someone else's game of the workshop: the delete page says so (a fact). */
-      isOthersWorkshopGame:
-        !!viewedGame && !!viewedPermissions && !viewedPermissions.isOwner && isWorkshopGame(viewedGame),
-      /** Makes the caller's own copy of the game they are looking at. */
-      copy: () => {
-        if (viewingId) void copy(viewingId);
-      },
-      // Sponsoring sets the game's key: a settings change. Workshop lists
-      // don't offer it (the workshop's key plays there).
-      onSponsor:
-        viewedPermissions?.rights.settings && preset !== "workshop" && viewedGame
-          ? () => setSponsoring(viewedGame)
-          : undefined,
-      workshopId,
-    },
+    /** The viewed game's editor, its copy and its sponsoring. */
+    viewer,
     createModal: {
       opened: !!creating,
       initialData: creating?.initialData ?? null,
-      saveAsOwn: !!creating?.copy,
       close: closeCreate,
       submit: submitCreate,
       loading: createGame.isPending || importCover.isPending,
-    },
-    sponsorModal: {
-      game: sponsoring,
-      opened: !!sponsoring,
-      close: () => setSponsoring(null),
     },
   };
 }

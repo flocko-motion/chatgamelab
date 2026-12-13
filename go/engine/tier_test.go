@@ -30,7 +30,7 @@ func TestModelsComeFromTheSettledTier(t *testing.T) {
 	if issues := check(spec); hasError(issues) {
 		t.Fatal(issues)
 	}
-	settled, _, _ := spec.opening()
+	settled, _ := spec.opening()
 
 	if settled.Tier != TierHigh {
 		t.Fatalf("settled on %s, want high", settled.Tier)
@@ -73,7 +73,7 @@ func TestMaxIsReadAsHigh(t *testing.T) {
 		}
 	}
 
-	settled, _, _ := spec.opening()
+	settled, _ := spec.opening()
 	if settled.Tier != TierHigh {
 		t.Errorf("settled tier = %q, want high", settled.Tier)
 	}

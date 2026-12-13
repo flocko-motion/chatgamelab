@@ -11,7 +11,7 @@ import (
 // stream receives something; off, they are silent on the text story model.
 func TestNarrationFollowsItsToggle(t *testing.T) {
 	t.Run("on", func(t *testing.T) {
-		g := adventure(mockAdventureOffer(false))
+		g := adventure(mockAdventureOffer())
 		g.spec.Preference = storedPreference(TierMedium, both)
 		s := launchOrFail(t, g)
 
@@ -26,7 +26,7 @@ func TestNarrationFollowsItsToggle(t *testing.T) {
 	})
 
 	t.Run("off", func(t *testing.T) {
-		s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+		s := launchOrFail(t, adventure(mockAdventureOffer()))
 
 		say(t, s, "I cross the bridge")
 		if seen := streams(t, s, "text", "image", "props"); seen["audio"] {
@@ -42,7 +42,7 @@ func TestNarrationFollowsItsToggle(t *testing.T) {
 	})
 
 	t.Run("switched mid-game", func(t *testing.T) {
-		s := launchOrFail(t, adventure(mockAdventureOffer(false)))
+		s := launchOrFail(t, adventure(mockAdventureOffer()))
 
 		say(t, s, "I cross the bridge")
 		if seen := streams(t, s, "text", "image", "props"); seen["audio"] {

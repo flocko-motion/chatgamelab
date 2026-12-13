@@ -10,3 +10,4 @@ go/events/*.go
 go/legal/*.go
 go/mail/*.go
 go/obj/*.go
+go/session/*.go

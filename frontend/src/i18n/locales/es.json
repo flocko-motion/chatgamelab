@@ -781,8 +781,8 @@
           "copy": "Copiar fragmento",
           "incomplete": "Elige qué paga para obtener el fragmento de código.",
           "mode": "Cómo se juega",
-          "modeChoose": "El jugador elige",
-          "modeHint": "Este juego se puede jugar en directo o por turnos. Preselecciona una opción para omitir la pregunta; si la clave solo permite una, se jugará de esa forma.",
+          "modeDefault": "Predeterminado",
+          "modeHint": "Este juego se puede jugar en directo o por turnos. Sin una preselección se juega en directo; si la clave solo permite una forma, se juega de esa forma.",
           "noKeys": "No tienes ninguna clave de IA funcional con la que pagar. Añade una o pídesela a tu organización.",
           "noOrganisation": "La integración está destinada a los juegos de una organización: los creados en sus talleres o por su dirección y su personal. Este juego no pertenece a ninguna organización.",
           "noPages": "Registra primero el sitio web de tu organización: la página donde se ejecutarán vuestros juegos. Un administrador la aprobará y entonces el juego podrá iniciarse allí.",
@@ -805,6 +805,7 @@
           "waitingForApproval": "La página de la organización está esperando la aprobación de un administrador. Hasta entonces, el juego no se iniciará allí."
         },
         "fillIn": "Completa las secciones hasta que todas estén en verde.",
+        "fromSession": "Los cambios solo se aplican a las sesiones nuevas; esta partida sigue sin cambios.",
         "genre": {
           "pitch": {
             "adventure": "La persona jugadora explora un mundo. El juego cuenta lo que ocurre, pinta imágenes y lleva la puntuación.",
@@ -1642,6 +1643,26 @@
       "playGame": "Jugar este juego",
       "playNow": "Jugar ahora",
       "selectGameTitle": "Selecciona un juego",
+      "start": {
+        "details": "Ajustar la configuración",
+        "hideDetails": "Ocultar la configuración",
+        "images": "Imágenes",
+        "key": "Pagado por",
+        "liveKeepsSound": "Al hablar en directo, el sonido siempre permanece activado.",
+        "play": "Jugar",
+        "sound": "Sonido",
+        "source": {
+          "institution_free_use": "Uso libre de tu organización",
+          "personal": "Tu propia clave",
+          "private_share": "Compartido contigo",
+          "sponsor": "Patrocinador",
+          "system_free_use": "Uso libre",
+          "workshop": "Taller"
+        },
+        "thisGameOnly": "Esta configuración solo se aplica a este juego; el siguiente vuelve a empezar con los valores predeterminados.",
+        "tier": "Calidad",
+        "title": "¿Listo para jugar?"
+      },
       "title": "Selecciona un juego",
       "unfavorite": "Quitar de favoritos",
       "unplayable": {
@@ -2421,10 +2442,7 @@
       "wireNoDetail": "No hay detalles de esta conexión."
     },
     "launch": {
-      "chooseMode": "¿Cómo quieres jugar?",
-      "live": "Hablar en directo",
       "noGame": "Esta página necesita un juego para poder jugar: ábrela desde la página de un juego.",
-      "rounds": "Por turnos, escribiendo o hablando",
       "starting": "Iniciando el juego…"
     },
     "over": {
@@ -2432,8 +2450,11 @@
       "unknown": "Este juego ha terminado. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras."
     },
     "picture": {
+      "again": "Volver a crear imágenes",
       "enlarge": "Ampliar la imagen",
-      "scene": "Imagen de la escena"
+      "scene": "Imagen de la escena",
+      "stop": "Dejar de crear imágenes nuevas",
+      "unavailable": "Con esta clave no hay imágenes"
     },
     "pipeline": {
       "compact": "Compactar hilo",
@@ -2455,7 +2476,6 @@
       "injectionSent": "Enviado a la conversación"
     },
     "problems": {
-      "chooseMode": "Este juego se puede jugar en directo o por turnos: elige una opción.",
       "denied": "No tienes permiso para jugar a este juego.",
       "failed": "Algo salió mal y el juego no puede continuar.",
       "genre": "La clave de IA disponible no puede ejecutar este tipo de juego.",
@@ -2514,7 +2534,6 @@
       "voiceStyle": "Estilo de voz"
     },
     "status": {
-      "choose": "Elige cómo quieres jugar para comenzar.",
       "connecting": "Conectando…",
       "ended": "El juego ha terminado.",
       "over": "El juego ha terminado.",

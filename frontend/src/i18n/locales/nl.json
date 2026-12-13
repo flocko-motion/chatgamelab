@@ -383,7 +383,7 @@
       "label": "AI-kwaliteitsniveau",
       "low": "Zuinig",
       "medium": "Gebalanceerd",
-      "newSessionsOnly": "Deze klasse is alleen van toepassing op nieuwe sessies. Bestaande sessies behouden de klasse waarmee ze zijn gestart.",
+      "newSessionsOnly": "Dit niveau geldt alleen voor nieuwe sessies. Bestaande sessies behouden het niveau waarmee ze zijn gestart.",
       "serverDefault": "Serverstandaard"
     },
     "allGames": {
@@ -781,8 +781,8 @@
           "copy": "Snippet kopiëren",
           "incomplete": "Kies wat betaalt om de snippet te krijgen.",
           "mode": "Hoe het spel wordt gespeeld",
-          "modeChoose": "Speler kiest",
-          "modeHint": "Dit spel kan live of om de beurt worden gespeeld. Kies vooraf een optie om de vraag over te slaan; als de sleutel maar één optie ondersteunt, wordt die gebruikt.",
+          "modeDefault": "Standaard",
+          "modeHint": "Dit spel kan live of om de beurt worden gespeeld. Zonder voorkeuze wordt het live gespeeld; als de sleutel maar één van de twee ondersteunt, wordt die gespeeld.",
           "noKeys": "Je hebt geen werkende AI-sleutel om mee te betalen. Voeg er een toe of vraag je organisatie erom.",
           "noOrganisation": "Insluiten is bedoeld voor spellen van een organisatie: spellen die in haar workshops zijn geschreven of door haar leiding en medewerkers zijn gemaakt. Dit spel hoort bij geen enkele organisatie.",
           "noPages": "Registreer eerst de website van je organisatie: de pagina waarop jullie spellen zullen draaien. Een beheerder keurt deze goed, daarna kan het spel daar starten.",
@@ -805,6 +805,7 @@
           "waitingForApproval": "De pagina van de organisatie wacht op goedkeuring door een beheerder. Tot die tijd start het spel daar niet."
         },
         "fillIn": "Vul de onderdelen in totdat ze allemaal groen zijn.",
+        "fromSession": "Wijzigingen gelden alleen voor nieuwe sessies; dit spel gaat ongewijzigd verder.",
         "genre": {
           "pitch": {
             "adventure": "De speler verkent een wereld. Het spel vertelt wat er gebeurt, maakt afbeeldingen en houdt de score bij.",
@@ -1642,6 +1643,26 @@
       "playGame": "Deze game spelen",
       "playNow": "Nu spelen",
       "selectGameTitle": "Kies een game",
+      "start": {
+        "details": "Instellingen aanpassen",
+        "hideDetails": "Instellingen verbergen",
+        "images": "Afbeeldingen",
+        "key": "Betaald door",
+        "liveKeepsSound": "Bij live praten blijft het geluid altijd aan.",
+        "play": "Spelen",
+        "sound": "Geluid",
+        "source": {
+          "institution_free_use": "Vrij gebruik van je organisatie",
+          "personal": "Je eigen sleutel",
+          "private_share": "Met je gedeeld",
+          "sponsor": "Sponsor",
+          "system_free_use": "Vrij gebruik",
+          "workshop": "Workshop"
+        },
+        "thisGameOnly": "Deze instellingen gelden alleen voor dit spel; het volgende begint weer met de standaardinstellingen.",
+        "tier": "Kwaliteit",
+        "title": "Klaar om te spelen?"
+      },
       "title": "Kies een game",
       "unfavorite": "Verwijderen uit favorieten",
       "unplayable": {
@@ -2019,7 +2040,7 @@
       },
       "title": "Gebruik"
     },
-    "viewGame": "Game bekijken",
+    "viewGame": "Spel bekijken",
     "workshop": {
       "inactive": {
         "description": "Deze workshop is momenteel niet actief. Wacht tot je workshopbegeleider hem weer inschakelt.",
@@ -2421,10 +2442,7 @@
       "wireNoDetail": "Geen details voor deze verbinding."
     },
     "launch": {
-      "chooseMode": "Hoe wil je spelen?",
-      "live": "Live praten",
       "noGame": "Deze pagina heeft een spel nodig om te kunnen spelen: open de pagina via de pagina van een spel.",
-      "rounds": "Om de beurt, getypt of gesproken",
       "starting": "Het spel wordt gestart…"
     },
     "over": {
@@ -2432,8 +2450,11 @@
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
     },
     "picture": {
+      "again": "Weer afbeeldingen maken",
       "enlarge": "Afbeelding vergroten",
-      "scene": "Afbeelding van de scène"
+      "scene": "Afbeelding van de scène",
+      "stop": "Geen nieuwe afbeeldingen meer maken",
+      "unavailable": "Met deze sleutel zijn er geen afbeeldingen"
     },
     "pipeline": {
       "compact": "Thread comprimeren",
@@ -2455,7 +2476,6 @@
       "injectionSent": "Naar het gesprek verzonden"
     },
     "problems": {
-      "chooseMode": "Dit spel kan live of om de beurt worden gespeeld: kies één optie.",
       "denied": "Je mag dit spel niet spelen.",
       "failed": "Er is iets misgegaan en het spel kan niet verdergaan.",
       "genre": "De beschikbare AI-sleutel kan dit soort spel niet uitvoeren.",
@@ -2514,7 +2534,6 @@
       "voiceStyle": "Stemstijl"
     },
     "status": {
-      "choose": "Kies hoe je wilt spelen om te beginnen.",
       "connecting": "Verbinden…",
       "ended": "Het spel is afgelopen.",
       "over": "Het spel is afgelopen.",

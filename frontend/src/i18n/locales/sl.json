@@ -781,8 +781,8 @@
           "copy": "Kopiraj izsek",
           "incomplete": "Izberite, kaj naj plača, da dobite izsek kode.",
           "mode": "Kako se igra igra",
-          "modeChoose": "Izbere igralec_ka",
-          "modeHint": "To igro je mogoče igrati v živo ali izmenično. Vnaprej izberite eno možnost, da preskočite vprašanje; če ključ podpira samo eno možnost, se uporabi ta.",
+          "modeDefault": "Privzeto",
+          "modeHint": "To igro je mogoče igrati v živo ali izmenično. Brez predizbire se igra v živo; če ključ podpira le en način, se igra ta.",
           "noKeys": "Nimate delujočega ključa umetne inteligence za plačilo. Dodajte ga ali zanj prosite svojo organizacijo.",
           "noOrganisation": "Vdelava je namenjena igram organizacije: igram, napisanih na njenih delavnicah ali s strani njenega vodstva in zaposlenih. Ta igra ni povezana z nobeno organizacijo.",
           "noPages": "Najprej registrirajte spletno mesto svoje organizacije: stran, na kateri se bodo izvajale vaše igre. Skrbnik ga odobri, nato se lahko igra tam začne.",
@@ -805,6 +805,7 @@
           "waitingForApproval": "Stran organizacije čaka na odobritev skrbnika. Do takrat se igra tam ne more začeti."
         },
         "fillIn": "Izpolnite razdelke, dokler niso vsi zeleni.",
+        "fromSession": "Spremembe veljajo samo za nove seje; ta igra se nadaljuje nespremenjena.",
         "genre": {
           "pitch": {
             "adventure": "Igralec raziskuje svet. Igra pripoveduje, kaj se zgodi, ustvarja slike in beleži rezultat.",
@@ -1642,6 +1643,26 @@
       "playGame": "Igraj to igro",
       "playNow": "Igraj zdaj",
       "selectGameTitle": "Izberite igro",
+      "start": {
+        "details": "Prilagodi nastavitve",
+        "hideDetails": "Skrij nastavitve",
+        "images": "Slike",
+        "key": "Plača",
+        "liveKeepsSound": "Pri pogovoru v živo zvok vedno ostane vklopljen.",
+        "play": "Igraj",
+        "sound": "Zvok",
+        "source": {
+          "institution_free_use": "Prosta uporaba vaše organizacije",
+          "personal": "Vaš lastni ključ",
+          "private_share": "Deljeno z vami",
+          "sponsor": "Sponzor",
+          "system_free_use": "Prosta uporaba",
+          "workshop": "Delavnica"
+        },
+        "thisGameOnly": "Te nastavitve veljajo samo za to igro; naslednja se spet začne s privzetimi nastavitvami.",
+        "tier": "Kakovost",
+        "title": "Pripravljeni na igro?"
+      },
       "title": "Izberite igro",
       "unfavorite": "Odstrani iz priljubljenih",
       "unplayable": {
@@ -2421,10 +2442,7 @@
       "wireNoDetail": "Za to povezavo ni podrobnosti."
     },
     "launch": {
-      "chooseMode": "Kako želite igrati?",
-      "live": "Pogovor v živo",
       "noGame": "Ta stran za igranje potrebuje igro: odpri jo s strani igre.",
-      "rounds": "Izmenično, s tipkanjem ali govorom",
       "starting": "Igra se začenja…"
     },
     "over": {
@@ -2432,8 +2450,11 @@
       "unknown": "Te igre je konec. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro."
     },
     "picture": {
+      "again": "Spet ustvarjaj slike",
       "enlarge": "Povečaj sliko",
-      "scene": "Slika prizora"
+      "scene": "Slika prizora",
+      "stop": "Ne ustvarjaj več novih slik",
+      "unavailable": "S tem ključem slik ni"
     },
     "pipeline": {
       "compact": "Strni nit",
@@ -2455,7 +2476,6 @@
       "injectionSent": "Poslano v pogovor"
     },
     "problems": {
-      "chooseMode": "To igro je mogoče igrati v živo ali izmenično: izberi eno možnost.",
       "denied": "Te igre ne smete igrati.",
       "failed": "Nekaj je šlo narobe in igra se ne more nadaljevati.",
       "genre": "Razpoložljivi ključ AI ne more izvajati te vrste igre.",
@@ -2514,7 +2534,6 @@
       "voiceStyle": "Opis glasu"
     },
     "status": {
-      "choose": "Izberite način igranja za začetek.",
       "connecting": "Povezovanje…",
       "ended": "Igra se je končala.",
       "over": "Igre je konec.",
