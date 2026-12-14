@@ -1654,9 +1654,9 @@
         "hideDetails": "Ascunde setările",
         "images": "Imagini",
         "key": "Plătit de",
-        "liveKeepsSound": "Când vorbești live, sunetul rămâne mereu pornit.",
         "play": "Joacă",
-        "sound": "Sunet",
+        "pushToTalk": "Apasă ca să vorbești într-o conversație live",
+        "sound": "Citește răspunsurile cu voce tare",
         "source": {
           "institution_free_use": "Utilizare gratuită oferită de organizația ta",
           "personal": "Cheia ta proprie",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Utilizare gratuită",
           "workshop": "Atelier"
         },
-        "thisGameOnly": "Aceste setări sunt valabile doar pentru acest joc; următorul începe din nou cu setările implicite.",
         "tier": "Calitate",
-        "title": "Gata de joc?"
+        "title": "Gata de joc?",
+        "whatIsKept": "Acest browser ține minte sunetul și „Apasă ca să vorbești”; celelalte setări sunt valabile doar pentru acest joc."
       },
       "title": "Selectează un joc",
       "unfavorite": "Elimină din favorite",

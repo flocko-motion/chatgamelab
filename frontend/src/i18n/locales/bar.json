@@ -1654,9 +1654,9 @@
         "hideDetails": "Eistellunga ausblendn",
         "images": "Buidl",
         "key": "Zahlt vo",
-        "liveKeepsSound": "Beim Live-Redn bleibt da Ton oiwei o.",
         "play": "Spuin",
-        "sound": "Ton",
+        "pushToTalk": "Sprechtastn beim Live-Gspräch",
+        "sound": "Antwortn vorlesn",
         "source": {
           "institution_free_use": "Freie Nutzung vo deiner Organisation",
           "personal": "Dei eigener Schlüssl",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Freie Nutzung",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "De Eistellunga gein bloß fia des Spui; des nächste fangt wieda mit de Voreistellunga o.",
         "tier": "Qualität",
-        "title": "Bereit zum Spuin?"
+        "title": "Bereit zum Spuin?",
+        "whatIsKept": "Ton und Sprechtastn merkt si der Browser; de andern Eistellunga gein bloß fia des Spui."
       },
       "title": "Spui auswähln",
       "unfavorite": "Aus Favoriten entferna",

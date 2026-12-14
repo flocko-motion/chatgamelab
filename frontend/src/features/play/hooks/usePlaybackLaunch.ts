@@ -15,6 +15,7 @@ import {
   unplayable,
   type Problem,
 } from "@/common/lib/playability";
+import { rememberLinkChoices } from "../lib/remembered";
 import { shareSessions } from "../lib/shareSessions";
 import type { PlaybackTarget } from "../playback";
 
@@ -67,6 +68,8 @@ export function usePlaybackLaunch(
   ready: boolean,
 ) {
   const navigate = useNavigate();
+  // A link's own choices (`?ptt=`) are kept once, before the start panel reads them.
+  useState(() => rememberLinkChoices(window.location.search));
   // A game started with advanced settings waits for its prompts.
   const advanced = target.kind === "game" && !!target.advanced;
   const { mutateAsync: create } = useCreateSession();

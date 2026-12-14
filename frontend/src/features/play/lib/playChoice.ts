@@ -3,21 +3,18 @@ import type { HalfOption, Mode, PlayOffer, Tier, TierOption, Wish } from "@/api/
 
 /**
  * What the player picked in the start panel's details: the key that pays,
- * by its offer's ID, and a wish holding only what they changed from that
- * key's default. It holds for one game: every new game starts from the
- * defaults again.
+ * by its offer's ID, and a wish holding only what differs from that key's
+ * default. The key, tier and pictures hold for one game; sound starts from
+ * what this browser remembers (`remembered.ts`).
  */
 export interface PlayChoice {
   readonly offer: string;
   readonly wish: Wish;
 }
 
-/** The toggles sound stands for: every audio toggle. */
-const SOUND = ["audio-out", "audio-in", "audio-live"] as const;
-
-/** The default: the first key that can pay, at its default. */
-export function defaultChoice(offers: readonly PlayOffer[]): PlayChoice {
-  return { offer: offers[0]?.option.offer ?? "", wish: {} };
+/** The default: the first key that can pay, at its default, with what this browser remembers. */
+export function defaultChoice(offers: readonly PlayOffer[], kept: Wish = {}): PlayChoice {
+  return { offer: offers[0]?.option.offer ?? "", wish: kept };
 }
 
 /** The key picked, or the default where it is gone. */
@@ -32,15 +29,13 @@ export interface PanelView {
   /** Whether pictures may be switched at the tier, and whether they are on. */
   readonly imagesAllowed: boolean;
   readonly images: boolean;
+  /** Whether replies in turns may be read aloud at the tier, and whether they are. */
   readonly soundAllowed: boolean;
   readonly sound: boolean;
+  /** Whether the key runs a live conversation, where push-to-talk is a choice. */
+  readonly pushToTalkAllowed: boolean;
   /** The halves the key runs, live first: two buttons where there are two. */
   readonly halves: readonly HalfOption[];
-  /**
-   * Whether sound stays on whatever is picked, in some half (as talking live)
-   * or in every one, when there is nothing to switch.
-   */
-  readonly soundNeeded: "never" | "some" | "always";
 }
 
 export function panelView(offer: PlayOffer, wish: Wish): PanelView {
@@ -48,34 +43,33 @@ export function panelView(offer: PlayOffer, wish: Wish): PanelView {
   const tier = wish.tier ?? option.default.tier;
   const allowed = option.tiers.find((t) => t.tier === tier)?.toggles;
   const imagesAllowed = !!allowed?.images;
-  const soundAllowed = SOUND.some((toggle) => allowed?.[toggle]);
+  // Sound is whether replies are read aloud: a game in turns only, as talking live always speaks.
+  const soundAllowed = !!allowed?.["audio-out"] && option.halves.some((half) => half.mode === "rounds");
   // Another tier brings every toggle it allows, as the default brings its own.
   const base = tier === option.default.tier ? option.default.toggles : allowed;
-  const soundByDefault = SOUND.some((toggle) => base?.[toggle]);
-  const needing = option.halves.filter((half) => half.needs.some((need) => (SOUND as readonly string[]).includes(need)));
-  const soundNeeded = needing.length === 0 ? "never" : needing.length === option.halves.length ? "always" : "some";
   return {
     tier,
     tiers: option.tiers,
     imagesAllowed,
     images: imagesAllowed && (wish.images ?? !!base?.images),
-    soundAllowed: soundAllowed && soundNeeded !== "always",
-    sound: soundAllowed && (soundNeeded === "always" || (wish.sound ?? soundByDefault)),
+    soundAllowed,
+    sound: soundAllowed && (wish.sound ?? !!base?.["audio-out"]),
+    pushToTalkAllowed: option.halves.some((half) => half.mode === "live"),
     halves: option.halves,
-    soundNeeded,
   };
 }
 
 /**
  * Whether the details have anything to offer: more than one key, more than
- * one tier, or pictures or sound to switch. Without, only Play remains.
+ * one tier, or pictures, sound or push-to-talk to switch. Without, only Play
+ * remains.
  */
 export function hasDetails(offers: readonly PlayOffer[], choice: PlayChoice): boolean {
   const offer = pickedOffer(offers, choice);
   if (!offer) return false;
   if (offers.length > 1 || offer.option.tiers.length > 1) return true;
   const view = panelView(offer, choice.wish);
-  return view.imagesAllowed || view.soundAllowed;
+  return view.imagesAllowed || view.soundAllowed || view.pushToTalkAllowed;
 }
 
 /** What a start sends for the choice, in a half where the genre has one; nothing to pick sends only the half. */

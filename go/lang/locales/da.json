@@ -1654,9 +1654,9 @@
         "hideDetails": "Skjul indstillinger",
         "images": "Billeder",
         "key": "Betales af",
-        "liveKeepsSound": "Når du taler live, er lyden altid slået til.",
         "play": "Spil",
-        "sound": "Lyd",
+        "pushToTalk": "Tryk for at tale i en live-samtale",
+        "sound": "Læs svar højt",
         "source": {
           "institution_free_use": "Fri brug fra din organisation",
           "personal": "Din egen nøgle",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Fri brug",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "Disse indstillinger gælder kun for dette spil; det næste starter igen med standardindstillingerne.",
         "tier": "Kvalitet",
-        "title": "Klar til at spille?"
+        "title": "Klar til at spille?",
+        "whatIsKept": "Denne browser husker lyd og tryk for at tale; de øvrige indstillinger gælder kun for dette spil."
       },
       "title": "Vælg et spil",
       "unfavorite": "Fjern fra favoritter",

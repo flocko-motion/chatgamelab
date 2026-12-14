@@ -1654,9 +1654,9 @@
         "hideDetails": "Nascondi impostazioni",
         "images": "Immagini",
         "key": "Pagato da",
-        "liveKeepsSound": "Quando parli dal vivo, l'audio resta sempre attivo.",
         "play": "Gioca",
-        "sound": "Audio",
+        "pushToTalk": "Premi per parlare in una conversazione dal vivo",
+        "sound": "Leggi le risposte ad alta voce",
         "source": {
           "institution_free_use": "Uso libero della tua organizzazione",
           "personal": "La tua chiave",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Uso libero",
           "workshop": "Laboratorio"
         },
-        "thisGameOnly": "Queste impostazioni valgono solo per questo gioco; il prossimo ricomincia con le impostazioni predefinite.",
         "tier": "Qualità",
-        "title": "Pronto a giocare?"
+        "title": "Pronto a giocare?",
+        "whatIsKept": "Questo browser ricorda l'audio e «Premi per parlare»; le altre impostazioni valgono solo per questo gioco."
       },
       "title": "Seleziona un gioco",
       "unfavorite": "Rimuovi dai preferiti",

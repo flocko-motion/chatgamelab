@@ -23,14 +23,12 @@ export function engineRoot(): URL {
 
 /**
  * The playback-engine's address for a session the web app has opened, in the
- * player's language. `?ptt=1` or `?ptt=0` on the page's own address is passed
- * on, so a room of devices can be set to push-to-talk by their links.
+ * player's language. Push-to-talk travels through this browser's memory
+ * (`lib/remembered.ts`), which a link's `?ptt=` sets.
  */
-export function playbackURL(sessionId: string, language: string, page: string = window.location.search): string {
+export function playbackURL(sessionId: string, language: string): string {
   const url = new URL("playback-engine/", engineRoot());
   url.searchParams.set("session", sessionId);
   url.searchParams.set("lang", language);
-  const ptt = new URLSearchParams(page).get("ptt");
-  if (ptt === "1" || ptt === "0") url.searchParams.set("ptt", ptt);
   return url.toString();
 }

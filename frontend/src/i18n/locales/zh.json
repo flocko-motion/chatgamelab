@@ -1654,9 +1654,9 @@
         "hideDetails": "隐藏设置",
         "images": "图片",
         "key": "付费方",
-        "liveKeepsSound": "实时交谈时声音始终保持开启。",
         "play": "开始游戏",
-        "sound": "声音",
+        "pushToTalk": "实时对话中按键说话",
+        "sound": "朗读回复",
         "source": {
           "institution_free_use": "你所在组织的免费使用",
           "personal": "你自己的密钥",
@@ -1665,9 +1665,9 @@
           "system_free_use": "免费使用",
           "workshop": "工作坊"
         },
-        "thisGameOnly": "这些设置仅适用于本次游戏；下一局游戏将重新使用默认设置。",
         "tier": "质量",
-        "title": "准备好开始游戏了吗？"
+        "title": "准备好开始游戏了吗？",
+        "whatIsKept": "此浏览器会记住声音和按键说话设置；其他设置仅适用于本次游戏。"
       },
       "title": "选择游戏",
       "unfavorite": "移出收藏",

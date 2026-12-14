@@ -106,9 +106,11 @@ voice.setPushToTalk(pushToTalk);
 playback.setPushToTalk(pushToTalk);
 const typed = required<HTMLInputElement>("#typed");
 const hold = required<HTMLButtonElement>("#hold");
-// Whether a game played in turns speaks its replies is the player's choice
-// too, kept by this browser: someone who turned the sound off finds the next
-// game silent as well. Off, the server makes no voice, which costs nothing.
+// Whether a game played in turns reads its replies aloud is the player's
+// choice too, kept by this browser as push-to-talk is: it is the next game's
+// default, which the start panel shows and an embed's `data-sound` overrides.
+// Off, the server makes no voice, which costs nothing. The web app's start
+// panel keeps the same keys (`frontend/src/features/play/lib/remembered.ts`).
 const SOUND = "cgl.sound";
 const sound = required<HTMLButtonElement>("#sound");
 
@@ -255,8 +257,6 @@ sound.addEventListener("click", () => {
 // What the session last said about its narration, so the speaker follows a
 // change made anywhere: here or in another tab.
 let narrating: boolean | null = null;
-// The remembered choice applies once, to a session that settled speaking.
-let soundRemembered = false;
 
 // A dropped turn's line goes back into the box once, unless the player has
 // started typing something else, so sending it again is one press.
@@ -295,10 +295,6 @@ playback.subscribe((state) => {
   if (now !== narrating) {
     narrating = now;
     if (now !== null) audio.muted = !now;
-  }
-  if (!soundRemembered && now !== null) {
-    soundRemembered = true;
-    if (now && remembered(SOUND) === false) setSound(false);
   }
   // Paused, ended or switched off: whatever was held is let go.
   if (!view.holdsLive) liveHold.cancel();
@@ -408,7 +404,10 @@ async function resolve(open: Opening): Promise<string> {
 async function start(selector: Selector): Promise<string> {
   const language = params.get("lang") ?? navigator.language;
   launch.wait(text("launch.starting"));
-  const created = await create(client, selector, language, pending);
+  // Sound the page names wins; otherwise the player's last choice here holds.
+  const sound = selector.wish?.sound ?? remembered(SOUND);
+  const wished: Selector = sound === undefined ? selector : { ...selector, wish: { ...selector.wish, sound } };
+  const created = await create(client, wished, language, pending);
   if ("id" in created) return created.id;
   return launch.ask(said(created.notice), []);
 }

@@ -1592,9 +1592,9 @@
         "key": "Paid by",
         "tier": "Quality",
         "images": "Pictures",
-        "sound": "Sound",
-        "liveKeepsSound": "Talking live always keeps the sound on.",
-        "thisGameOnly": "These settings hold for this game only; the next one starts with the defaults again.",
+        "sound": "Read replies aloud",
+        "pushToTalk": "Push to talk in a live conversation",
+        "whatIsKept": "This browser remembers sound and push to talk; the other settings hold for this game only.",
         "source": {
           "workshop": "Workshop",
           "sponsor": "Sponsor",

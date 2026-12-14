@@ -1592,9 +1592,9 @@
         "key": "Bezahlt von",
         "tier": "Qualität",
         "images": "Bilder",
-        "sound": "Ton",
-        "liveKeepsSound": "Beim Live-Gespräch bleibt der Ton immer an.",
-        "thisGameOnly": "Diese Einstellungen gelten nur für dieses Spiel; das nächste beginnt wieder mit den Voreinstellungen.",
+        "sound": "Antworten vorlesen",
+        "pushToTalk": "Sprechtaste im Live-Gespräch",
+        "whatIsKept": "Ton und Sprechtaste merkt sich dieser Browser; die übrigen Einstellungen gelten nur für dieses Spiel.",
         "source": {
           "workshop": "Workshop",
           "sponsor": "Sponsor",

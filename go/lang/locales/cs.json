@@ -1654,9 +1654,9 @@
         "hideDetails": "Skrýt nastavení",
         "images": "Obrázky",
         "key": "Platí",
-        "liveKeepsSound": "Při živém rozhovoru zůstává zvuk vždy zapnutý.",
         "play": "Hrát",
-        "sound": "Zvuk",
+        "pushToTalk": "Mluvení tlačítkem v živém rozhovoru",
+        "sound": "Předčítat odpovědi",
         "source": {
           "institution_free_use": "Volné využití od tvé organizace",
           "personal": "Tvůj vlastní klíč",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Volné využití",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "Tato nastavení platí jen pro tuto hru; další hra začne opět s výchozím nastavením.",
         "tier": "Kvalita",
-        "title": "Připraven/a hrát?"
+        "title": "Připraven/a hrát?",
+        "whatIsKept": "Zvuk a mluvení tlačítkem si tento prohlížeč pamatuje; ostatní nastavení platí jen pro tuto hru."
       },
       "title": "Vyberte hru",
       "unfavorite": "Odebrat z oblíbených",

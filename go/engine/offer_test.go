@@ -124,7 +124,7 @@ func TestAWishChangesOnlyWhatItNames(t *testing.T) {
 		"nothing":    {Wish{}, Choice{Tier: TierMedium, Toggles: Toggles{Images: true}}},
 		"tier":       {Wish{Tier: &low}, Choice{Tier: TierLow, Toggles: both}},
 		"images off": {Wish{Images: &off}, Choice{Tier: TierMedium}},
-		"sound on":   {Wish{Sound: &on}, Choice{Tier: TierMedium, Toggles: Toggles{Images: true, AudioOut: true, AudioIn: true, AudioLive: true}}},
+		"sound on":   {Wish{Sound: &on}, Choice{Tier: TierMedium, Toggles: Toggles{Images: true, AudioOut: true}}},
 	} {
 		t.Run(name, func(t *testing.T) {
 			pref := tc.wish.Preference(offer)

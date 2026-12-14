@@ -1654,9 +1654,9 @@
         "hideDetails": "Ocultar configurações",
         "images": "Imagens",
         "key": "Pago por",
-        "liveKeepsSound": "Ao falar ao vivo, o som fica sempre ligado.",
         "play": "Jogar",
-        "sound": "Som",
+        "pushToTalk": "Pressione para falar numa conversa ao vivo",
+        "sound": "Ler as respostas em voz alta",
         "source": {
           "institution_free_use": "Uso livre da sua organização",
           "personal": "Sua própria chave",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Uso livre",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "Estas configurações valem só para este jogo; o próximo começa de novo com as configurações padrão.",
         "tier": "Qualidade",
-        "title": "Pronto para jogar?"
+        "title": "Pronto para jogar?",
+        "whatIsKept": "Este navegador lembra o som e o pressione para falar; as outras configurações valem só para este jogo."
       },
       "title": "Selecione um Jogo",
       "unfavorite": "Remover dos favoritos",

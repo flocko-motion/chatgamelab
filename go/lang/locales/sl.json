@@ -1654,9 +1654,9 @@
         "hideDetails": "Skrij nastavitve",
         "images": "Slike",
         "key": "Plača",
-        "liveKeepsSound": "Pri pogovoru v živo zvok vedno ostane vklopljen.",
         "play": "Igraj",
-        "sound": "Zvok",
+        "pushToTalk": "Pritisni za govor v pogovoru v živo",
+        "sound": "Glasno beri odgovore",
         "source": {
           "institution_free_use": "Prosta uporaba vaše organizacije",
           "personal": "Vaš lastni ključ",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Prosta uporaba",
           "workshop": "Delavnica"
         },
-        "thisGameOnly": "Te nastavitve veljajo samo za to igro; naslednja se spet začne s privzetimi nastavitvami.",
         "tier": "Kakovost",
-        "title": "Pripravljeni na igro?"
+        "title": "Pripravljeni na igro?",
+        "whatIsKept": "Ta brskalnik si zapomni zvok in »Pritisni za govor«; druge nastavitve veljajo samo za to igro."
       },
       "title": "Izberite igro",
       "unfavorite": "Odstrani iz priljubljenih",
