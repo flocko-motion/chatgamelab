@@ -15,4 +15,6 @@ var npcLiveLayout = ports.Layout{
 	"player-input-audio": {X: 5, Y: 279},
 	"live-session":       {X: 110, Y: 279},
 	"observer":           {X: 260, Y: 279},
+	// Only a game in another language than English names its sounds anew.
+	"sounds": {X: 110, Y: 360},
 }
