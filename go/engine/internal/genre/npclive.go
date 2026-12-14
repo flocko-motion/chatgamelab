@@ -205,6 +205,11 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	})
 
 	outText := blocks.NewPlayerOutputText("out-text", "text")
+	// The player's lines: typed ones whole, as the turn-based genres show
+	// them; spoken ones as they are transcribed, so the player sees what
+	// was understood.
+	outSaid := blocks.NewPlayerOutputText("out-said", "said")
+	outHeard := blocks.NewPlayerOutputText("out-heard", "heard")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 
@@ -302,8 +307,8 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 		PromptUses:   uses,
 		Guardrail:    cfg.Guardrail,
 		GuardrailUse: guardrailUse,
-		// Speech only: GPT-Live cannot deliver user text into a conversation.
-		Inputs: []ports.InputMode{ports.InputAudioFullDuplex},
+		// Speech, and a line typed now and then, which the character answers aloud.
+		Inputs: []ports.InputMode{ports.InputAudioFullDuplex, ports.InputText},
 		// One picture, kept in view for the whole conversation.
 		Imagery: ports.ImageryStanding,
 	}
@@ -316,10 +321,18 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	g.ConnectTextOut(gate, live)
 	w.Speak = func(b []byte) error { mic.Speak(b); return nil }
 
+	typed := blocks.NewPlayerInputText("player-input-text")
+	// Held, as the mic is, until preparation is done.
+	g.ConnectState(gate, typed)
+	g.ConnectPlayerText(typed, live)
+	g.ConnectTextOut(typed, outSaid)
+	w.Say = typed.Say
+
 	g.ConnectOpening(greeting, live)
-	g.ConnectAudioOut(live, outAudio)   // speech to the player
-	g.ConnectTextOut(live, outText)     // transcript as chat history
-	g.ConnectTranscript(live, observer) // both speakers, with their timing
+	g.ConnectAudioOut(live, outAudio)         // speech to the player
+	g.ConnectTextOut(live, outText)           // transcript as chat history
+	g.ConnectSecondaryTextOut(live, outHeard) // the player's words, as understood
+	g.ConnectTranscript(live, observer)       // both speakers, with their timing
 	// The director acts only while a conversation is open.
 	g.ConnectState(live, observer)
 	g.ConnectInjectionOut(observer, live) // the back edge

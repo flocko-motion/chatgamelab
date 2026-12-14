@@ -359,6 +359,22 @@ func (c *liveConn) SayAloud(ctx context.Context, text string) error {
 	return c.append(ctx, "session.commentary.append", text)
 }
 
+// Typed goes in as thinking, GPT-Live's way to take typed input: a note of
+// what the player typed, which the model answers aloud. An append holds up
+// to 500 tokens, so a long line is cut to fit.
+func (c *liveConn) Typed(ctx context.Context, text string) error {
+	if r := []rune(text); len(r) > typedRunes {
+		text = string(r[:typedRunes]) + "…"
+	}
+	return c.append(ctx, "session.thinking.append", fmt.Sprintf(typedNote, text))
+}
+
+// typedNote frames a typed line, so the model answers it as speech.
+const typedNote = "The player typed this instead of saying it: «%s». Answer it aloud now, in character, as if they had said it."
+
+// typedRunes keeps a typed line and its note within an append's 500 tokens.
+const typedRunes = 1200
+
 // append puts text into the running session; each kind has its own event,
 // and each is acknowledged by its own "…appended".
 func (c *liveConn) append(ctx context.Context, kind, text string) error {

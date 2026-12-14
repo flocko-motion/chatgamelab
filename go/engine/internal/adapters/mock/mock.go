@@ -123,6 +123,12 @@ func (c *liveConn) SayAloud(_ context.Context, text string) error {
 	return nil
 }
 
+// Typed is answered at once, marked so a test can tell it from the script.
+func (c *liveConn) Typed(_ context.Context, text string) error {
+	c.say("(answers the typed line: " + text + ")")
+	return nil
+}
+
 // talkingPace spaces paced lines at least minUtteranceGap apart, so the block can split them.
 func (c *liveConn) talkingPace() time.Duration {
 	if c.pace <= 0 {

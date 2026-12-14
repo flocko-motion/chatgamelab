@@ -28,6 +28,11 @@ export interface Utterance {
   text: string;
   /** Set once the utterance is known to be finished. */
   complete: boolean;
+  /**
+   * A player's line in a live conversation as the engine understood their
+   * speech, on the `heard` stream: it fills in while they speak.
+   */
+  readonly heard?: boolean;
 }
 
 /** "open" is a conversation running with nobody on this end, as a reload leaves it. */
