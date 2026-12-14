@@ -40,12 +40,13 @@ and configured by prompt into whatever role a genre needs:
 | Block | Mechanism | Roles |
 | --- | --- | --- |
 | **Tool call** | one single-shot call, text in; text out, or with a schema JSON whose fields wires take | rephrase, condense, translate, describe a voice |
+| **Tool call on a stream** | a tool call on streamed text: an injected indicator finds the spans to process, each goes to one call, and the answer replaces exactly that span; the rest passes on at once, in order. Its own memory, empty at the start, answers a span it has answered before | the live characters' sounds in the game's language |
 | **Tool call that takes audio** | one clip of speech in, a structured result out | rephrase of a spoken action, hearing the player's words |
 | **Threaded call** | a call on a continuing conversation, spoken while narration is on; its message is its prompt, or, when it answers, the player's input; a cue on its opening input goes once, as the game's own message | Expand, sharing Outline's thread, and narration; NPC-Rounds' character |
 | **Threaded call with a structured result** | a threaded call whose reply is JSON of a schema | Outline: its outline, image prompt and status |
 | **Image generation** | prompt in, image out | scene illustration |
 | **Gallery image** | a picture it is given, out once; the image generation's output and gate cycle, with no call | the NPC genres' picture |
-| **Live session** | a long-lived, full-duplex speech-to-speech connection | NPC-Live's conversation |
+| **Live session** | a long-lived, full-duplex speech-to-speech connection; the character's words stream out, each utterance closed | NPC-Live's conversation |
 | **Observer** | reads a live conversation's transcript, both sides with their timing, and directs it, on a log of its own | NPC-Live's director |
 
 A new short transformation is a prompt on an existing block, which keeps the
@@ -83,7 +84,9 @@ set, written by hand.
   the problem sink, which ends the session; or to any block that takes text.
   The completeness check refuses a failure output left unwired. The provider's
   reason stays on the block's state report, for the graph view, which draws
-  failure edges apart as a pale red line.
+  failure edges apart as a pale red line. The tool call on a stream keeps its
+  stream going instead: a span whose call fails, or does not answer in time,
+  passes on as it came, so it has no failure output.
 - A handful of genres justify neither a DSL nor a generic scheduler, so the
   graph stays Go and keeps its type safety.
 
@@ -304,6 +307,13 @@ first. Without its first words the game starts on the instruction alone. The loo
 single live session, keeping the player's voice and the reply directly
 connected.
 
+The transcript names the character's sounds in English, in square brackets
+(`[laugh]`), whatever language it speaks. In a game in another language, a
+tool call on a stream between the live session and the page names each sound
+in the game's language (`[lacht]`), from the tooling model, once per sound and
+game; the voice never waits for it. The director, the conversation's memory
+and Insights read the transcript, with the provider's English.
+
 Control comes from the side: an **observer**, shown as the director, reads
 the conversation and steps in only in an emergency: the conversation dies,
 leaves its track, or the character drops its role. While it runs, the
@@ -439,7 +449,7 @@ written into the engine.
 
 | Toggle | Model type | Used by |
 | --- | --- | --- |
-| — | **tooling** | rephrase, translate, observer |
+| — | **tooling** | rephrase, translate, observer, the live characters' sounds |
 | — | **story** | Outline and Expand, on one continuing conversation; NPC-Rounds' character |
 | `images` | **image** | image generation |
 | `audio-out` | **speech** | the story model, speaking: Outline and Expand, or NPC-Rounds' character, while narration is on |

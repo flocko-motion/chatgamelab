@@ -18,6 +18,9 @@ func TestEveryPromptHasItsBlock(t *testing.T) {
 		"npc-live":   mustNPCLive(t, mockNPCConfig("")),
 		"npc-rounds": npcRounds(t, NPCRoundsConfig{}),
 		"npc-duo":    mustNPCDuo(t, mockDuoConfig("")),
+		// A game in another language than English has a prompt more, naming sounds.
+		"npc-live in German": mustNPCLive(t, inGerman(mockNPCConfig(""))),
+		"npc-duo in German":  mustNPCDuo(t, inGermanDuo(mockDuoConfig(""))),
 	} {
 		t.Run(name, func(t *testing.T) {
 			if got, want := slices.Sorted(maps.Keys(w.PromptUses)), slices.Sorted(maps.Keys(w.Prompts)); !slices.Equal(got, want) {

@@ -206,20 +206,28 @@ func (b *ToolCall) RestoreState(s string) {
 // query asks the tool, retrying a failure that may pass after each backoff,
 // and a reply that does not fit the schema.
 func (b *ToolCall) query(ctx context.Context, text string) (string, error) {
+	return askWithBackoff(ctx, b.Backoff, &b.meter, func(ctx context.Context) (string, adapters.Usage, error) {
+		return b.ask(ctx, text)
+	})
+}
+
+// askWithBackoff makes a call, and makes it again after each backoff while
+// its failure may pass or its reply could not be used; every attempt is
+// billed on the meter. It gives up when the backoffs or the context run out.
+func askWithBackoff(ctx context.Context, backoff []time.Duration, m *meter, ask func(context.Context) (string, adapters.Usage, error)) (string, error) {
 	for attempt := 0; ; attempt++ {
-		reply, used, err := b.ask(ctx, text)
+		reply, used, err := ask(ctx)
+		m.bill(used)
 		if err == nil {
-			b.meter.bill(used)
 			return reply, nil
 		}
-		b.meter.bill(used)
 		if !errors.Is(err, adapters.ErrTransient) && !errors.Is(err, adapters.ErrBadReply) {
 			return "", err
 		}
-		if attempt == len(b.Backoff) {
+		if attempt == len(backoff) {
 			return "", errExhausted{err}
 		}
-		if !sleep(ctx, b.Backoff[attempt]) {
+		if !sleep(ctx, backoff[attempt]) {
 			return "", ctx.Err()
 		}
 	}

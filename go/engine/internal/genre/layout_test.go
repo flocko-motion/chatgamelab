@@ -15,7 +15,10 @@ func TestGenreLayoutsPlaceEveryBlock(t *testing.T) {
 		layout ports.Layout
 	}{
 		{"adventure", adventure(t, AdventureConfig{}), adventureLayout},
-		{"npc-live", mustNPCLive(t, mockNPCConfig("Suitable for a 13-year-old.")), npcLiveLayout},
+		// In German, which wires every block the genre has: its sounds are
+		// named anew.
+		{"npc-live", mustNPCLive(t, inGerman(mockNPCConfig("Suitable for a 13-year-old."))), npcLiveLayout},
+		{"npc-duo", mustNPCDuo(t, inGermanDuo(mockDuoConfig("Suitable for a 13-year-old."))), npcDuoLayout},
 		{"npc-rounds", npcRounds(t, NPCRoundsConfig{}), npcRoundsLayout},
 	}
 	for _, c := range cases {

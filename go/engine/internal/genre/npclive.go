@@ -149,6 +149,9 @@ func voiceBriefTail(voices []adapters.BuiltinVoice, language, scenario string, c
 var NPCLivePrompts = Prompts{
 	PromptDirector: directorPrompt,
 
+	// Names the character's sounds in the game's language, for the player.
+	PromptTranslateSounds: translateSoundsPrompt,
+
 	// Rewrites the author's voice style as a voice's qualities a provider makes.
 	PromptVoiceBrief: voiceBriefPrompt,
 
@@ -204,7 +207,10 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 		Absent: cfg.IdleAfter,
 	})
 
-	outText := blocks.NewPlayerOutputText("out-text", "text")
+	outText := blocks.NewPlayerOutputStream("out-text", "text")
+	// The character's sounds, named in English in the transcript, reach the
+	// player in the game's language; the director reads them as they came.
+	sounds := newCharacterSounds(cfg.Tool, prompts, cfg.Language, "sounds")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 
@@ -307,6 +313,7 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 		// One picture, kept in view for the whole conversation.
 		Imagery: ports.ImageryStanding,
 	}
+	sounds.settlePrompt(w)
 
 	mic := blocks.NewPlayerInputAudio("player-input-audio")
 	g.ConnectAudioOut(mic, live)
@@ -318,7 +325,7 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 
 	g.ConnectOpening(greeting, live)
 	g.ConnectAudioOut(live, outAudio)   // speech to the player
-	g.ConnectTextOut(live, outText)     // transcript as chat history
+	sounds.connect(g, 0, live, outText) // the character's words as chat history
 	g.ConnectTranscript(live, observer) // both speakers, with their timing
 	// The director acts only while a conversation is open.
 	g.ConnectState(live, observer)

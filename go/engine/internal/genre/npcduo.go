@@ -115,6 +115,9 @@ const duoDirectorPrompt = "You are the director of a live voice scene between tw
 var NPCDuoPrompts = Prompts{
 	PromptDuoDirector: duoDirectorPrompt,
 
+	// Names the characters' sounds in the game's language, for the player.
+	PromptTranslateSounds: translateSoundsPrompt,
+
 	// Names both characters and casts each in a voice of its own.
 	PromptCast: "You cast two characters of a game in voices. You are given who each is, A and B. Give each " +
 		"a short name to show above its lines, the name the character goes by, and pick for each the " +
@@ -195,8 +198,10 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 		Quiet: 3 * time.Second,
 	})
 
-	outTextA := blocks.NewPlayerOutputText("out-text-a", "text")
-	outTextB := blocks.NewPlayerOutputText("out-text-b", "text-b")
+	outTextA := blocks.NewPlayerOutputStream("out-text-a", "text")
+	outTextB := blocks.NewPlayerOutputStream("out-text-b", "text-b")
+	// Each character's sounds reach the player in the game's language.
+	sounds := newCharacterSounds(cfg.Tool, prompts, cfg.Language, "sounds-a", "sounds-b")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 	outCast := blocks.NewPlayerOutputText("out-cast", "cast")
@@ -286,6 +291,7 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 		Inputs:       []ports.InputMode{ports.InputAudioFullDuplex},
 		Imagery:      ports.ImageryStanding,
 	}
+	sounds.settlePrompt(w)
 
 	// The player's voice reaches both: the browser mixes it into each.
 	mic := blocks.NewPlayerInputAudio("player-input-audio")
@@ -300,8 +306,8 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 	g.ConnectOpening(greeting, liveA)
 	g.ConnectAudioOut(liveA, outAudio)
 	g.ConnectAudioOut(liveB, outAudio)
-	g.ConnectTextOut(liveA, outTextA)
-	g.ConnectTextOut(liveB, outTextB)
+	sounds.connect(g, 0, liveA, outTextA)
+	sounds.connect(g, 1, liveB, outTextB)
 	// The director hears both, the player through the first's ears, and
 	// follows the first's conversation: the two open and close together.
 	g.ConnectTranscript(liveA, observer)
@@ -433,4 +439,7 @@ var npcDuoLayout = ports.Layout{
 	"live-a":             {X: 0, Y: 300},
 	"director":           {X: 110, Y: 330},
 	"live-b":             {X: 220, Y: 300},
+	// Only a game in another language than English names its sounds anew.
+	"sounds-a": {X: 0, Y: 400},
+	"sounds-b": {X: 220, Y: 400},
 }

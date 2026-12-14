@@ -57,7 +57,8 @@ type LiveSession struct {
 	Hear func(ports.Fragment) (ports.Fragment, bool)
 
 	audio ports.AudioBroadcast
-	text  ports.TextBroadcast
+	// text is the character's words as they come, each utterance closed.
+	text ports.StreamBroadcast
 	// heard is the transcript as it comes, both speakers, with timing.
 	heard ports.FragmentBroadcast
 	state ports.StateBroadcast
@@ -249,7 +250,10 @@ func (b *LiveSession) AudioOutPort() <-chan ports.AudioChunk { return b.audio.Su
 // TranscriptOutPort is the conversation as it is heard, both speakers, each
 // fragment with its timing: for a block that follows the whole exchange.
 func (b *LiveSession) TranscriptOutPort() <-chan ports.Fragment { return b.heard.Subscribe() }
-func (b *LiveSession) TextOutPort() <-chan string               { return b.text.Subscribe() }
+
+// StreamOutPort is the character's words as they come, each utterance closed
+// with PieceClose.
+func (b *LiveSession) StreamOutPort() <-chan ports.Piece { return b.text.Subscribe() }
 
 // RequiredInputs names audio so the wiring shows where the player's voice goes.
 func (b *LiveSession) RequiredInputs() []ports.Kind {
@@ -258,7 +262,7 @@ func (b *LiveSession) RequiredInputs() []ports.Kind {
 
 // RequiredOutputs stops a genre wiring a character nobody can hear.
 func (b *LiveSession) RequiredOutputs() []ports.Kind {
-	return []ports.Kind{ports.KindAudio, ports.KindText}
+	return []ports.Kind{ports.KindAudio, ports.KindStream}
 }
 
 func (b *LiveSession) UsageOutPort() <-chan ports.Usage { return b.usage.Subscribe() }
@@ -869,7 +873,7 @@ func (b *LiveSession) handle(e adapters.LiveEvent) {
 		b.drops = 0
 		b.mu.Unlock()
 		b.speak(true)
-		b.text.Send(e.Text)
+		b.text.Send(ports.Piece(e.Text))
 		b.reschedule(e.Text)
 
 	case adapters.EventAudio:
@@ -946,7 +950,7 @@ func silenceAfter(pending string) time.Duration {
 	return pauseGap
 }
 
-// endUtterance marks the boundary in-band as an empty delta, so it stays ordered with the text.
+// endUtterance marks the boundary in-band with PieceClose, so it stays ordered with the text.
 func (b *LiveSession) endUtterance() {
 	b.mu.Lock()
 	if b.pending == "" {
@@ -956,15 +960,15 @@ func (b *LiveSession) endUtterance() {
 	b.pending = ""
 	b.mu.Unlock()
 
-	b.text.Send("")
+	b.text.Send(ports.PieceClose)
 	b.speak(false)
 }
 
 // notice is an engine message, an utterance of its own, so the history keeps it.
 func (b *LiveSession) notice(text string) {
 	b.endUtterance()
-	b.text.Send(text)
-	b.text.Send("")
+	b.text.Send(ports.Piece(text))
+	b.text.Send(ports.PieceClose)
 }
 
 // flush closes an utterance left open when the conversation stops.
