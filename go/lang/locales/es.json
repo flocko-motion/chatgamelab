@@ -1654,9 +1654,9 @@
         "hideDetails": "Ocultar la configuración",
         "images": "Imágenes",
         "key": "Pagado por",
-        "liveKeepsSound": "Al hablar en directo, el sonido siempre permanece activado.",
         "play": "Jugar",
-        "sound": "Sonido",
+        "pushToTalk": "Pulsar para hablar en una conversación en directo",
+        "sound": "Leer las respuestas en voz alta",
         "source": {
           "institution_free_use": "Uso libre de tu organización",
           "personal": "Tu propia clave",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Uso libre",
           "workshop": "Taller"
         },
-        "thisGameOnly": "Esta configuración solo se aplica a este juego; el siguiente vuelve a empezar con los valores predeterminados.",
         "tier": "Calidad",
-        "title": "¿Listo para jugar?"
+        "title": "¿Listo para jugar?",
+        "whatIsKept": "Este navegador recuerda el sonido y «Pulsar para hablar»; el resto de la configuración solo se aplica a este juego."
       },
       "title": "Selecciona un juego",
       "unfavorite": "Quitar de favoritos",
@@ -2580,7 +2580,9 @@
       "recording": "Escuchando… suelta para enviar",
       "resumeAction": "Reanudar la conversación",
       "resuming": "Reanudando…",
-      "resumingAction": "Reanudando la conversación"
+      "resumingAction": "Reanudando la conversación",
+      "soundOff": "El sonido está desactivado: las respuestas llegan solo como texto. Haz clic para activarlo.",
+      "soundOn": "El sonido está activado: las respuestas se leen en voz alta. Haz clic para desactivarlo."
     },
     "thinking": {
       "abstract": "Creando…",

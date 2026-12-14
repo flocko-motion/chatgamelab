@@ -1654,9 +1654,9 @@
         "hideDetails": "Instellingen verbergen",
         "images": "Afbeeldingen",
         "key": "Betaald door",
-        "liveKeepsSound": "Bij live praten blijft het geluid altijd aan.",
         "play": "Spelen",
-        "sound": "Geluid",
+        "pushToTalk": "Drukken om te praten in een livegesprek",
+        "sound": "Antwoorden voorlezen",
         "source": {
           "institution_free_use": "Vrij gebruik van je organisatie",
           "personal": "Je eigen sleutel",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Vrij gebruik",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "Deze instellingen gelden alleen voor dit spel; het volgende begint weer met de standaardinstellingen.",
         "tier": "Kwaliteit",
-        "title": "Klaar om te spelen?"
+        "title": "Klaar om te spelen?",
+        "whatIsKept": "Deze browser onthoudt geluid en drukken om te praten; de andere instellingen gelden alleen voor dit spel."
       },
       "title": "Kies een game",
       "unfavorite": "Verwijderen uit favorieten",
@@ -2580,7 +2580,9 @@
       "recording": "Luisteren… loslaten om te verzenden",
       "resumeAction": "Gesprek hervatten",
       "resuming": "Hervatten…",
-      "resumingAction": "Gesprek wordt hervat"
+      "resumingAction": "Gesprek wordt hervat",
+      "soundOff": "Geluid staat uit: antwoorden komen alleen als tekst. Klik om het aan te zetten.",
+      "soundOn": "Geluid staat aan: antwoorden worden voorgelezen. Klik om het uit te zetten."
     },
     "thinking": {
       "abstract": "Creëren…",

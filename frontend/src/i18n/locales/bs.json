@@ -1654,9 +1654,9 @@
         "hideDetails": "Sakrij postavke",
         "images": "Slike",
         "key": "Plaća",
-        "liveKeepsSound": "Pri razgovoru uživo zvuk uvijek ostaje uključen.",
         "play": "Igraj",
-        "sound": "Zvuk",
+        "pushToTalk": "Pritisni za govor u razgovoru uživo",
+        "sound": "Čitaj odgovore naglas",
         "source": {
           "institution_free_use": "Besplatno korištenje vaše organizacije",
           "personal": "Vaš vlastiti ključ",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Besplatno korištenje",
           "workshop": "Radionica"
         },
-        "thisGameOnly": "Ove postavke vrijede samo za ovu igru; sljedeća ponovo počinje sa zadanim postavkama.",
         "tier": "Kvalitet",
-        "title": "Spremni za igru?"
+        "title": "Spremni za igru?",
+        "whatIsKept": "Ovaj preglednik pamti zvuk i „Pritisni za govor“; ostale postavke vrijede samo za ovu igru."
       },
       "title": "Odaberite igru",
       "unfavorite": "Ukloni iz favorita",
@@ -2580,7 +2580,9 @@
       "recording": "Slušam… pusti za slanje",
       "resumeAction": "Nastavi razgovor",
       "resuming": "Nastavlja se…",
-      "resumingAction": "Razgovor se nastavlja"
+      "resumingAction": "Razgovor se nastavlja",
+      "soundOff": "Zvuk je isključen: odgovori stižu samo kao tekst. Klikni da ga uključiš.",
+      "soundOn": "Zvuk je uključen: odgovori se čitaju naglas. Klikni da ga isključiš."
     },
     "thinking": {
       "abstract": "Stvara se…",

@@ -1654,9 +1654,9 @@
         "hideDetails": "Ayarları gizle",
         "images": "Görseller",
         "key": "Ödeyen",
-        "liveKeepsSound": "Canlı konuşmada ses her zaman açık kalır.",
         "play": "Oyna",
-        "sound": "Ses",
+        "pushToTalk": "Canlı sohbette bas konuş",
+        "sound": "Yanıtları sesli oku",
         "source": {
           "institution_free_use": "Kuruluşunun ücretsiz kullanımı",
           "personal": "Kendi anahtarın",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Ücretsiz kullanım",
           "workshop": "Atölye"
         },
-        "thisGameOnly": "Bu ayarlar yalnızca bu oyun için geçerlidir; sonraki oyun yine varsayılan ayarlarla başlar.",
         "tier": "Kalite",
-        "title": "Oynamaya hazır mısın?"
+        "title": "Oynamaya hazır mısın?",
+        "whatIsKept": "Bu tarayıcı sesi ve bas konuşu hatırlar; diğer ayarlar yalnızca bu oyun için geçerlidir."
       },
       "title": "Oyun Seç",
       "unfavorite": "Favorilerden çıkar",
@@ -2580,7 +2580,9 @@
       "recording": "Dinliyorum… göndermek için bırak",
       "resumeAction": "Konuşmaya devam et",
       "resuming": "Devam ediliyor…",
-      "resumingAction": "Konuşmaya devam ediliyor"
+      "resumingAction": "Konuşmaya devam ediliyor",
+      "soundOff": "Ses kapalı: yanıtlar yalnızca metin olarak gelir. Açmak için tıkla.",
+      "soundOn": "Ses açık: yanıtlar sesli okunur. Kapatmak için tıkla."
     },
     "thinking": {
       "abstract": "Oluşturuluyor…",

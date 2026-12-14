@@ -8,8 +8,8 @@ import type { PlayChoiceState } from "../hooks/usePlayChoice";
 
 /**
  * The start panel's details, folded under its buttons: which key pays,
- * where several can, the tier, and pictures and sound, each within what the
- * key allows. Opening them is optional: Play starts with the defaults.
+ * where several can, the tier, pictures, sound and push-to-talk, each within
+ * what the key allows. Opening them is optional: Play starts with the defaults.
  * Nothing left to choose shows nothing.
  */
 export function PlayDetails({ play }: { play: PlayChoiceState }) {
@@ -62,10 +62,14 @@ export function PlayDetails({ play }: { play: PlayChoiceState }) {
               onChange={(event) => play.wish({ sound: event.currentTarget.checked })}
             />
           )}
-          {details.soundAllowed && !details.sound && details.soundNeeded === "some" && (
-            <HelperText>{t("play.start.liveKeepsSound")}</HelperText>
+          {details.pushToTalkAllowed && (
+            <Switch
+              label={t("play.start.pushToTalk")}
+              checked={play.pushToTalk}
+              onChange={(event) => play.setPushToTalk(event.currentTarget.checked)}
+            />
           )}
-          <HelperText>{t("play.start.thisGameOnly")}</HelperText>
+          <HelperText>{t("play.start.whatIsKept")}</HelperText>
         </Stack>
       </Collapse>
     </Stack>

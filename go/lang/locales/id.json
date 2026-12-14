@@ -1654,9 +1654,9 @@
         "hideDetails": "Sembunyikan pengaturan",
         "images": "Gambar",
         "key": "Dibayar oleh",
-        "liveKeepsSound": "Saat berbicara langsung, suara selalu tetap menyala.",
         "play": "Main",
-        "sound": "Suara",
+        "pushToTalk": "Tekan untuk bicara dalam percakapan langsung",
+        "sound": "Bacakan jawaban",
         "source": {
           "institution_free_use": "Penggunaan bebas dari organisasi Anda",
           "personal": "Kunci Anda sendiri",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Penggunaan bebas",
           "workshop": "Lokakarya"
         },
-        "thisGameOnly": "Pengaturan ini hanya berlaku untuk permainan ini; permainan berikutnya kembali dimulai dengan pengaturan default.",
         "tier": "Kualitas",
-        "title": "Siap bermain?"
+        "title": "Siap bermain?",
+        "whatIsKept": "Browser ini mengingat suara dan tekan untuk bicara; pengaturan lainnya hanya berlaku untuk permainan ini."
       },
       "title": "Pilih Gim",
       "unfavorite": "Hapus dari favorit",
@@ -2580,7 +2580,9 @@
       "recording": "Sedang mendengarkan… lepaskan untuk mengirim",
       "resumeAction": "Lanjutkan percakapan",
       "resuming": "Melanjutkan…",
-      "resumingAction": "Percakapan sedang dilanjutkan"
+      "resumingAction": "Percakapan sedang dilanjutkan",
+      "soundOff": "Suara nonaktif: balasan hanya muncul sebagai teks. Klik untuk mengaktifkannya.",
+      "soundOn": "Suara aktif: balasan dibacakan dengan keras. Klik untuk menonaktifkannya."
     },
     "thinking": {
       "abstract": "Sedang mencipta…",

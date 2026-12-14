@@ -1654,9 +1654,9 @@
         "hideDetails": "Beállítások elrejtése",
         "images": "Képek",
         "key": "Fizeti",
-        "liveKeepsSound": "Élő beszélgetés közben a hang mindig bekapcsolva marad.",
         "play": "Játék",
-        "sound": "Hang",
+        "pushToTalk": "Nyomd és beszélj élő beszélgetésben",
+        "sound": "Válaszok felolvasása",
         "source": {
           "institution_free_use": "A szervezeted szabad használata",
           "personal": "Saját kulcsod",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Szabad használat",
           "workshop": "Műhely"
         },
-        "thisGameOnly": "Ezek a beállítások csak erre a játékra érvényesek; a következő ismét az alapértelmezett beállításokkal indul.",
         "tier": "Minőség",
-        "title": "Készen állsz a játékra?"
+        "title": "Készen állsz a játékra?",
+        "whatIsKept": "A hangot és a Nyomd és beszélj beállítást ez a böngésző megjegyzi; a többi beállítás csak erre a játékra érvényes."
       },
       "title": "Válassz játékot",
       "unfavorite": "Eltávolítás a kedvencekből",
@@ -2580,7 +2580,9 @@
       "recording": "Hallgatom… a küldéshez engedd el",
       "resumeAction": "Beszélgetés folytatása",
       "resuming": "Folytatás…",
-      "resumingAction": "A beszélgetés folytatódik"
+      "resumingAction": "A beszélgetés folytatódik",
+      "soundOff": "A hang ki van kapcsolva: a válaszok csak szövegként érkeznek. Kattints a bekapcsolásához.",
+      "soundOn": "A hang be van kapcsolva: a válaszokat felolvassa. Kattints a kikapcsolásához."
     },
     "thinking": {
       "abstract": "Alkotás…",

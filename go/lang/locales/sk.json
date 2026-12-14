@@ -1654,9 +1654,9 @@
         "hideDetails": "Skryť nastavenia",
         "images": "Obrázky",
         "key": "Platí",
-        "liveKeepsSound": "Pri rozhovore naživo zostáva zvuk vždy zapnutý.",
         "play": "Hrať",
-        "sound": "Zvuk",
+        "pushToTalk": "Stlač a hovor v živom rozhovore",
+        "sound": "Čítať odpovede nahlas",
         "source": {
           "institution_free_use": "Voľné používanie od tvojej organizácie",
           "personal": "Tvoj vlastný kľúč",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Voľné používanie",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "Tieto nastavenia platia len pre túto hru; ďalšia sa začne opäť s predvolenými nastaveniami.",
         "tier": "Kvalita",
-        "title": "Pripravený hrať?"
+        "title": "Pripravený hrať?",
+        "whatIsKept": "Zvuk a „Stlač a hovor“ si tento prehliadač pamätá; ostatné nastavenia platia len pre túto hru."
       },
       "title": "Vyberte hru",
       "unfavorite": "Odstrániť z obľúbených",
@@ -2580,7 +2580,9 @@
       "recording": "Počúvam … pusti na odoslanie",
       "resumeAction": "Pokračovať v rozhovore",
       "resuming": "Pokračuje sa …",
-      "resumingAction": "V rozhovore sa pokračuje"
+      "resumingAction": "V rozhovore sa pokračuje",
+      "soundOff": "Zvuk je vypnutý: odpovede prichádzajú len ako text. Klikni, aby si ho zapol.",
+      "soundOn": "Zvuk je zapnutý: odpovede sa čítajú nahlas. Klikni, aby si ho vypol."
     },
     "thinking": {
       "abstract": "Tvorí sa…",

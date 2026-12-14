@@ -57,7 +57,14 @@ export class AudioIO implements Speaker {
     this.#stream = null;
   }
 
+  /**
+   * While muted, frames are dropped as they come: the server stops speaking
+   * from the next reply, and the one under way falls silent at once.
+   */
+  muted = false;
+
   play(pcm: ArrayBuffer): void {
+    if (this.muted) return;
     const generation = this.#generation;
     this.#queue = this.#queue
       .then(() => (generation === this.#generation ? this.#schedule(pcm, generation) : undefined))

@@ -73,7 +73,8 @@ A session is one player playing one game. Creating it takes:
 
 A game starts with the defaults (@paying). Before it begins, the player may
 adjust it within the limits: which key pays, the quality tier, pictures and
-sound. The choice holds for that session only.
+sound. The browser remembers sound and push-to-talk for the next game; the
+rest holds for that session only.
 
 A session runs in the player's language: the AI plays the game in it, and the
 game's own words the player reads, such as its status fields, are translated

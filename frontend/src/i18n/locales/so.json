@@ -1654,9 +1654,9 @@
         "hideDetails": "Qari dejimaha",
         "images": "Sawirro",
         "key": "Waxaa bixiya",
-        "liveKeepsSound": "Marka si toos ah loo hadlayo, codku had iyo jeer wuu shidan yahay.",
         "play": "Ciyaar",
-        "sound": "Codka",
+        "pushToTalk": "Riix si aad u hadasho wadahadal toos ah",
+        "sound": "Jawaabaha kor u akhri",
         "source": {
           "institution_free_use": "Isticmaal bilaash ah oo ururkaagu bixiyo",
           "personal": "Furahaaga gaarka ah",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Isticmaal bilaash ah",
           "workshop": "Aqoon-is-weydaarsi"
         },
-        "thisGameOnly": "Dejimahan waxay khuseeyaan ciyaartan oo keliya; ciyaarta xigta waxay mar kale ku bilaabanaysaa dejimaha caadiga ah.",
         "tier": "Tayada",
-        "title": "Diyaar ma u tahay inaad ciyaarto?"
+        "title": "Diyaar ma u tahay inaad ciyaarto?",
+        "whatIsKept": "Biraawsarkani wuxuu xusuustaa codka iyo riix si aad u hadasho; dejimaha kale waxay khuseeyaan ciyaartan oo keliya."
       },
       "title": "Dooro Ciyaar",
       "unfavorite": "Ka saar kuwa la jecel yahay",
@@ -2580,7 +2580,9 @@
       "recording": "Waan dhagaysanayaa… sii daa si aad u dirto",
       "resumeAction": "Sii wad wada-hadalka",
       "resuming": "Waa la sii wadayaa…",
-      "resumingAction": "Wada-hadalka waa la sii wadayaa"
+      "resumingAction": "Wada-hadalka waa la sii wadayaa",
+      "soundOff": "Codku wuu dansan yahay: jawaabuhu waxay u yimaadaan qoraal oo keliya. Guji si aad u shido.",
+      "soundOn": "Codku wuu shidan yahay: jawaabaha kor ayaa loo akhriyaa. Guji si aad u damiso."
     },
     "thinking": {
       "abstract": "Waa la abuurayaa…",

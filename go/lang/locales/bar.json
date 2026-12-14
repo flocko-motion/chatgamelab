@@ -1654,9 +1654,9 @@
         "hideDetails": "Eistellunga ausblendn",
         "images": "Buidl",
         "key": "Zahlt vo",
-        "liveKeepsSound": "Beim Live-Redn bleibt da Ton oiwei o.",
         "play": "Spuin",
-        "sound": "Ton",
+        "pushToTalk": "Sprechtastn beim Live-Gspräch",
+        "sound": "Antwortn vorlesn",
         "source": {
           "institution_free_use": "Freie Nutzung vo deiner Organisation",
           "personal": "Dei eigener Schlüssl",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Freie Nutzung",
           "workshop": "Workshop"
         },
-        "thisGameOnly": "De Eistellunga gein bloß fia des Spui; des nächste fangt wieda mit de Voreistellunga o.",
         "tier": "Qualität",
-        "title": "Bereit zum Spuin?"
+        "title": "Bereit zum Spuin?",
+        "whatIsKept": "Ton und Sprechtastn merkt si der Browser; de andern Eistellunga gein bloß fia des Spui."
       },
       "title": "Spui auswähln",
       "unfavorite": "Aus Favoriten entferna",
@@ -2580,7 +2580,9 @@
       "recording": "I los zua… zum Schicka loslossn",
       "resumeAction": "Gspräch weidamacha",
       "resuming": "Geht weida …",
-      "resumingAction": "Gspräch geht weida"
+      "resumingAction": "Gspräch geht weida",
+      "soundOff": "Ton is aus: D' Antwortn kemman grod ois Text. Klick, damit er wieder o is.",
+      "soundOn": "Ton is o: D' Antwortn wern vorglesn. Klick, damit er aus is."
     },
     "thinking": {
       "abstract": "Wird erschaffa…",

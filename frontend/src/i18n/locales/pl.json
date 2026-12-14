@@ -1654,9 +1654,9 @@
         "hideDetails": "Ukryj ustawienia",
         "images": "Obrazy",
         "key": "Płaci",
-        "liveKeepsSound": "Podczas rozmowy na żywo dźwięk jest zawsze włączony.",
         "play": "Graj",
-        "sound": "Dźwięk",
+        "pushToTalk": "Naciśnij, aby mówić w rozmowie na żywo",
+        "sound": "Czytaj odpowiedzi na głos",
         "source": {
           "institution_free_use": "Darmowe korzystanie w twojej organizacji",
           "personal": "Twój własny klucz",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Darmowe korzystanie",
           "workshop": "Warsztat"
         },
-        "thisGameOnly": "Te ustawienia dotyczą tylko tej gry; następna zaczyna się znowu z ustawieniami domyślnymi.",
         "tier": "Jakość",
-        "title": "Gotowy do gry?"
+        "title": "Gotowy do gry?",
+        "whatIsKept": "Ta przeglądarka zapamiętuje dźwięk i „Naciśnij, aby mówić”; pozostałe ustawienia dotyczą tylko tej gry."
       },
       "title": "Wybierz grę",
       "unfavorite": "Usuń z ulubionych",
@@ -2580,7 +2580,9 @@
       "recording": "Słucham… puść, aby wysłać",
       "resumeAction": "Wznów rozmowę",
       "resuming": "Wznawianie…",
-      "resumingAction": "Rozmowa jest wznawiana"
+      "resumingAction": "Rozmowa jest wznawiana",
+      "soundOff": "Dźwięk jest wyłączony: odpowiedzi pojawiają się tylko jako tekst. Kliknij, aby go włączyć.",
+      "soundOn": "Dźwięk jest włączony: odpowiedzi są czytane na głos. Kliknij, aby go wyłączyć."
     },
     "thinking": {
       "abstract": "Tworzenie…",

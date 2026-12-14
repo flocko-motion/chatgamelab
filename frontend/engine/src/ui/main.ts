@@ -5,7 +5,7 @@
 import { engineClient, liveURL, refusalOf, type SessionRef } from "../client.js";
 import { PlaybackEngine } from "../playback-engine.js";
 import { create, opening, transientMemory, type Memory, type Opening, type Selector } from "../launch.js";
-import { explain, holdsToTalk } from "../state.js";
+import { explain, holdsToTalk, narration } from "../state.js";
 import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
@@ -106,6 +106,13 @@ voice.setPushToTalk(pushToTalk);
 playback.setPushToTalk(pushToTalk);
 const typed = required<HTMLInputElement>("#typed");
 const hold = required<HTMLButtonElement>("#hold");
+// Whether a game played in turns reads its replies aloud is the player's
+// choice too, kept by this browser as push-to-talk is: it is the next game's
+// default, which the start panel shows and an embed's `data-sound` overrides.
+// Off, the server makes no voice, which costs nothing. The web app's start
+// panel keeps the same keys (`frontend/src/features/play/lib/remembered.ts`).
+const SOUND = "cgl.sound";
+const sound = required<HTMLButtonElement>("#sound");
 
 const details = new Details(
   required<HTMLElement>("#details-title"),
@@ -156,6 +163,7 @@ const view = new View({
   audioLabel: required<HTMLElement>("#audio-label"),
   typed,
   hold,
+  sound,
   ptt: required<HTMLButtonElement>("#ptt"),
   pttLabel: required<HTMLElement>("#ptt-label"),
   holdLive: required<HTMLButtonElement>("#hold-live"),
@@ -223,6 +231,33 @@ const pictures = new PicturesSwitch(required<HTMLButtonElement>("#pictures"), (o
   void playback.setToggle(session, "images", on),
 );
 
+/** A remembered yes or no, or nothing for a choice never made in this browser. */
+function remembered(key: string): boolean | undefined {
+  const kept = preferences.get(key);
+  return kept === "1" ? true : kept === "0" ? false : undefined;
+}
+
+/** Turns the spoken replies on or off: silent at once, and no voice made from the next reply. */
+function setSound(on: boolean): void {
+  if (!on) audio.discard();
+  audio.muted = !on;
+  void playback.setToggle(session, "audio-out", on).then((done) => {
+    // Refused: the speaker follows what the session still does.
+    if (!done) audio.muted = narration(playback.state) === false;
+  });
+}
+
+sound.addEventListener("click", () => {
+  if (sound.disabled) return;
+  const on = sound.dataset.state !== "on";
+  preferences.set(SOUND, on ? "1" : "0");
+  setSound(on);
+});
+
+// What the session last said about its narration, so the speaker follows a
+// change made anywhere: here or in another tab.
+let narrating: boolean | null = null;
+
 // A dropped turn's line goes back into the box once, unless the player has
 // started typing something else, so sending it again is one press.
 let givenBack: string | null = null;
@@ -256,6 +291,11 @@ required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
 playback.subscribe((state) => {
   document.title = pageTitle(state.topology?.title, siteName);
   view.render(state);
+  const now = narration(state);
+  if (now !== narrating) {
+    narrating = now;
+    if (now !== null) audio.muted = !now;
+  }
   // Paused, ended or switched off: whatever was held is let go.
   if (!view.holdsLive) liveHold.cancel();
   // Voice input went off, or the game cannot be played: a recording goes.
@@ -364,7 +404,10 @@ async function resolve(open: Opening): Promise<string> {
 async function start(selector: Selector): Promise<string> {
   const language = params.get("lang") ?? navigator.language;
   launch.wait(text("launch.starting"));
-  const created = await create(client, selector, language, pending);
+  // Sound the page names wins; otherwise the player's last choice here holds.
+  const sound = selector.wish?.sound ?? remembered(SOUND);
+  const wished: Selector = sound === undefined ? selector : { ...selector, wish: { ...selector.wish, sound } };
+  const created = await create(client, wished, language, pending);
   if ("id" in created) return created.id;
   return launch.ask(said(created.notice), []);
 }

@@ -1654,9 +1654,9 @@
         "hideDetails": "Piilota asetukset",
         "images": "Kuvat",
         "key": "Maksaja",
-        "liveKeepsSound": "Reaaliaikaisessa keskustelussa ääni on aina päällä.",
         "play": "Pelaa",
-        "sound": "Ääni",
+        "pushToTalk": "Paina puhuaksesi live-keskustelussa",
+        "sound": "Lue vastaukset ääneen",
         "source": {
           "institution_free_use": "Organisaatiosi vapaa käyttö",
           "personal": "Oma avaimesi",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Vapaa käyttö",
           "workshop": "Työpaja"
         },
-        "thisGameOnly": "Nämä asetukset koskevat vain tätä peliä; seuraava alkaa taas oletusasetuksilla.",
         "tier": "Laatu",
-        "title": "Valmiina pelaamaan?"
+        "title": "Valmiina pelaamaan?",
+        "whatIsKept": "Tämä selain muistaa äänen ja Paina puhuaksesi -valinnan; muut asetukset koskevat vain tätä peliä."
       },
       "title": "Valitse peli",
       "unfavorite": "Poista suosikeista",
@@ -2580,7 +2580,9 @@
       "recording": "Kuuntelen… vapauta lähettääksesi",
       "resumeAction": "Jatka keskustelua",
       "resuming": "Jatketaan…",
-      "resumingAction": "Keskustelua jatketaan"
+      "resumingAction": "Keskustelua jatketaan",
+      "soundOff": "Ääni on pois päältä: vastaukset tulevat vain tekstinä. Napsauta, niin se menee päälle.",
+      "soundOn": "Ääni on päällä: vastaukset luetaan ääneen. Napsauta, niin se menee pois päältä."
     },
     "thinking": {
       "abstract": "Luodaan…",

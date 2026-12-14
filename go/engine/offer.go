@@ -57,7 +57,8 @@ type Preference struct {
 
 // Wish is what a player asks for before a game starts, from the platform's
 // start panel or an embed's address: each part optional, a missing one
-// keeping the offer's default. Sound covers every audio toggle.
+// keeping the offer's default. Sound is whether replies are read aloud
+// (audio-out); voice input and talking live keep what the offer gives.
 type Wish struct {
 	Tier   *Tier `json:"tier,omitempty"`
 	Images *bool `json:"images,omitempty"`
@@ -78,9 +79,7 @@ func (w Wish) Preference(offer Offer) Preference {
 		choice.Toggles = choice.Toggles.With(ToggleImages, *w.Images)
 	}
 	if w.Sound != nil {
-		for _, toggle := range []Toggle{ToggleAudioOut, ToggleAudioIn, ToggleAudioLive} {
-			choice.Toggles = choice.Toggles.With(toggle, *w.Sound)
-		}
+		choice.Toggles = choice.Toggles.With(ToggleAudioOut, *w.Sound)
 	}
 	return Preference{Platform: offer.Platform, Offer: offer.ID, Choice: choice}
 }

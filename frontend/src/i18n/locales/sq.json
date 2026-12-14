@@ -1654,9 +1654,9 @@
         "hideDetails": "Fshih cilësimet",
         "images": "Figura",
         "key": "Paguar nga",
-        "liveKeepsSound": "Gjatë bisedës drejtpërdrejt zëri mbetet gjithmonë i ndezur.",
         "play": "Luaj",
-        "sound": "Zëri",
+        "pushToTalk": "Shtyp për të folur në një bisedë të drejtpërdrejtë",
+        "sound": "Lexo përgjigjet me zë",
         "source": {
           "institution_free_use": "Përdorim falas nga organizata juaj",
           "personal": "Çelësi juaj",
@@ -1665,9 +1665,9 @@
           "system_free_use": "Përdorim falas",
           "workshop": "Punëtori"
         },
-        "thisGameOnly": "Këto cilësime vlejnë vetëm për këtë lojë; loja tjetër nis përsëri me cilësimet e parazgjedhura.",
         "tier": "Cilësia",
-        "title": "Gati për të luajtur?"
+        "title": "Gati për të luajtur?",
+        "whatIsKept": "Ky shfletues mban mend zërin dhe „Shtyp për të folur”; cilësimet e tjera vlejnë vetëm për këtë lojë."
       },
       "title": "Zgjidh një lojë",
       "unfavorite": "Hiq nga të preferuarat",
@@ -2580,7 +2580,9 @@
       "recording": "Po dëgjoj… lëshoje për ta dërguar",
       "resumeAction": "Vazhdo bisedën",
       "resuming": "Po vazhdon…",
-      "resumingAction": "Biseda po vazhdon"
+      "resumingAction": "Biseda po vazhdon",
+      "soundOff": "Zëri është joaktiv: përgjigjet vijnë vetëm si tekst. Kliko për ta aktivizuar.",
+      "soundOn": "Zëri është aktiv: përgjigjet lexohen me zë. Kliko për ta çaktivizuar."
     },
     "thinking": {
       "abstract": "Po krijohet…",
