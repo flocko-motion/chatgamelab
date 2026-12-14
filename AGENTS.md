@@ -163,3 +163,21 @@ After changing `schemaf.toml`, `go/db/migrations/`, `go/db/queries/` or the
 endpoint structs in `go/api/*.go`, run `./schemaf.sh codegen`. It writes
 `go/api/endpoints.gen.go`, `gen/openapi.json` and the generated clients; the
 OpenAPI spec comes from the endpoint structs and their doc comments.
+
+**Rebase and regenerate before tests and before every push.**
+`gen/inputs.sha256` is one digest over all codegen inputs, and those inputs
+reach far (`gen/schema-sources`: `go/core`, `go/engine/...`, `go/obj` and
+more). Two branches that are each fresh on their own are stale together, and
+CI, the release build and the merge all fail on it. So, before running the
+tests, before opening a pull request and before every later push to it:
+
+1. `git fetch origin && git rebase origin/v2/development`;
+2. `./schemaf.sh codegen`;
+3. commit what it changed (staged by the owner, as always), then run the
+   tests.
+
+The base moves while a pull request waits, so do this again whenever
+`v2/development` has moved before the merge. A failing "Generated Files"
+check or a "generated files are stale" message always means this step was
+skipped: fix it with these three steps, never by editing `gen/inputs.sha256`
+by hand.
