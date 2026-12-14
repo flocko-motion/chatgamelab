@@ -412,3 +412,32 @@ test("the engine is told how the player speaks on connecting, and again on a cha
   playback.setPushToTalk(false);
   assert.deepEqual(sent, [JSON.stringify({ pushToTalk: true }), JSON.stringify({ pushToTalk: false })]);
 });
+
+test("a status field shows its label in the player's language, and its own name without one", async () => {
+  const { statusLabel } = await import("./state.js");
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+  assert.equal(statusLabel(playback.state, "Health"), "Health", "no labels yet, the game's name");
+
+  transport.receive(event("labels", JSON.stringify({ Health: "Gesundheit" })));
+  assert.equal(statusLabel(playback.state, "Health"), "Gesundheit");
+  assert.equal(statusLabel(playback.state, "Gold"), "Gold", "a field without a label keeps its name");
+
+  transport.receive(event("labels", "{}"));
+  assert.equal(statusLabel(playback.state, "Health"), "Gesundheit", "a failed translation takes nothing away");
+});
+
+test("a page that loads later reads the labels off the topology", async () => {
+  const { statusLabel } = await import("./state.js");
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+  transport.receive(event("labels", JSON.stringify({ Health: "Gesundheit" })));
+
+  const topology = { nodes: [], edges: [], statusLabels: { Gold: "Goldstücke", Health: "Leben" } };
+  const client = { getApiEngineSessionsIdTopology: async () => ({ data: topology }) };
+  await playback.loadTopology({ client, id: "s1" } as unknown as Parameters<typeof playback.loadTopology>[0]);
+  assert.equal(statusLabel(playback.state, "Gold"), "Goldstücke");
+  assert.equal(statusLabel(playback.state, "Health"), "Gesundheit", "labels from play stand over the topology's");
+});

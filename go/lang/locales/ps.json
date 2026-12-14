@@ -2292,6 +2292,8 @@
       "rephrase": "کړنه بیا بیانول",
       "rephrase-audio": "خبره پوهېدل",
       "start-game": "پیل",
+      "status-names": "د حالت برخې",
+      "translate-status": "د حالت برخې ژباړل",
       "voice": "غږ تولیدول",
       "voice-brief": "غږ تشریح کول"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "وینا درک کول",
       "scene": "د انځور چوکاټ",
       "summary": "د لنډیز غوښتنه",
+      "translate-status": "د حالت برخې ژباړل",
       "voice-brief": "غږ بیانول"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "اشاره",
       "start-game\u003elive-session": "اشاره",
       "start-game\u003eoutline": "لارښوونه",
+      "status-names\u003etranslate-status": "نومونه",
+      "translate-status\u003estart-game": "چمتو",
       "voice-brief\u003evoice:description": "تشریح",
       "voice-brief\u003evoice:voice": "بدیل غږ",
       "voice\u003elive-session:secondary": "د غږ سټایل",

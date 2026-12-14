@@ -2292,6 +2292,8 @@
       "rephrase": "Přeformulovat akci",
       "rephrase-audio": "Porozumět řeči",
       "start-game": "Spustit",
+      "status-names": "Stavová pole",
+      "translate-status": "Přeložit stavová pole",
       "voice": "Generovat hlas",
       "voice-brief": "Popsat hlas"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Porozumět řeči",
       "scene": "Rám obrazu",
       "summary": "Žádost o shrnutí",
+      "translate-status": "Přeložit stavová pole",
       "voice-brief": "Popsat hlas"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "startovní signál",
       "start-game\u003elive-session": "startovní signál",
       "start-game\u003eoutline": "zadání",
+      "status-names\u003etranslate-status": "názvy",
+      "translate-status\u003estart-game": "hotovo",
       "voice-brief\u003evoice:description": "popis",
       "voice-brief\u003evoice:voice": "náhradní hlas",
       "voice\u003elive-session:secondary": "styl hlasu",

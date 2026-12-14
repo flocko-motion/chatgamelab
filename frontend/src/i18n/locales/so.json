@@ -2292,6 +2292,8 @@
       "rephrase": "Dib u sheeg falka",
       "rephrase-audio": "Faham hadalka",
       "start-game": "Bilow",
+      "status-names": "Meelaha xaaladda",
+      "translate-status": "Turjun meelaha xaaladda",
       "voice": "Cod soo saar",
       "voice-brief": "Codka sharax"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Faham hadalka",
       "scene": "Qaabka sawirka",
       "summary": "Codso soo koobid",
+      "translate-status": "Turjun meelaha xaaladda",
       "voice-brief": "Sharax codka"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "calaamad",
       "start-game\u003elive-session": "calaamad",
       "start-game\u003eoutline": "tilmaam",
+      "status-names\u003etranslate-status": "magacyada",
+      "translate-status\u003estart-game": "diyaar",
       "voice-brief\u003evoice:description": "sharaxaad",
       "voice-brief\u003evoice:voice": "cod beddel",
       "voice\u003elive-session:secondary": "qaabka codka",

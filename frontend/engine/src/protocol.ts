@@ -19,6 +19,7 @@ export type StreamName =
   | "connect"
   | "pause"
   | "settled"
+  | "labels"
   | "error"
   | "problem"
   | "journal"

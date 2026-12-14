@@ -148,6 +148,12 @@ type SessionSpec struct {
 	// Language is the player's, fixed at creation, as a BCP 47 tag such as "de".
 	Language string `json:"language,omitempty"`
 
+	// StatusLabels are the status fields' names as the player reads them, in
+	// the player's language, by the game's own names: translated once, when
+	// the session is created, for display only. The model, the stored status
+	// and the theme keep the game's names. A name without one shows as it is.
+	StatusLabels map[string]string `json:"statusLabels,omitempty"`
+
 	// InitPrompt is the game's starting message. NPC-Live's gate sends it once
 	// preparation is done, so the character speaks first; Adventure's System
 	// Message carries it as how the game starts.
@@ -254,7 +260,7 @@ const StreamHeartbeat = "heartbeat"
 
 // StreamNames is every stream a genre can wire, and the source of the generated TypeScript union.
 func StreamNames() []string {
-	return []string{"text", "text-b", "cast", "said", "audio", "image", "props", "state", "usage", "connect", "pause", "settled", "error", "problem", "journal", StreamOver, StreamHeartbeat}
+	return []string{"text", "text-b", "cast", "said", "audio", "image", "props", "state", "usage", "connect", "pause", "settled", genre.StreamLabels, "error", "problem", "journal", StreamOver, StreamHeartbeat}
 }
 
 type Session struct {
@@ -544,6 +550,9 @@ func (s *Session) merge(ctx context.Context) {
 						if props := readProps(v); props != nil {
 							s.recorder.recordProps(props)
 						}
+					}
+					if name == genre.StreamLabels {
+						s.label(readProps(v))
 					}
 					s.hub.publish(ev)
 				}
@@ -1044,6 +1053,9 @@ func (s *Session) Topology() ports.Topology {
 	t.Title = s.spec.Title
 	t.Theme = s.spec.Theme
 	t.Language = s.spec.Language
+	s.mu.Lock()
+	t.StatusLabels = maps.Clone(s.spec.StatusLabels)
+	s.mu.Unlock()
 	t.Imagery = string(s.wiring.Imagery)
 	if s.wiring.Partner != nil {
 		t.Seats = []string{"", genre.SeatPartner}
@@ -1060,6 +1072,18 @@ func (s *Session) Topology() ports.Topology {
 	}
 	slices.Sort(t.Switches)
 	return t
+}
+
+// label stores the status fields' labels with the spec, so a page that
+// loads later reads them on the topology; none leaves the game's names.
+func (s *Session) label(labels map[string]string) {
+	if len(labels) == 0 {
+		return
+	}
+	s.mu.Lock()
+	s.spec.StatusLabels = labels
+	s.mu.Unlock()
+	s.checkpoint()
 }
 
 // Mermaid is the wiring as a flowchart.

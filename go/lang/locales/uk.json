@@ -2292,6 +2292,8 @@
       "rephrase": "Перефразувати дію",
       "rephrase-audio": "Зрозуміти мовлення",
       "start-game": "Початок",
+      "status-names": "Поля стану",
+      "translate-status": "Перекласти поля стану",
       "voice": "Згенерувати голос",
       "voice-brief": "Описати голос"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Розпізнати мовлення",
       "scene": "Кадр",
       "summary": "Запит на підсумок",
+      "translate-status": "Перекласти поля стану",
       "voice-brief": "Описати голос"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "сигнал початку",
       "start-game\u003elive-session": "сигнал початку",
       "start-game\u003eoutline": "промпт",
+      "status-names\u003etranslate-status": "назви",
+      "translate-status\u003estart-game": "готово",
       "voice-brief\u003evoice:description": "опис",
       "voice-brief\u003evoice:voice": "запасний голос",
       "voice\u003elive-session:secondary": "стиль голосу",

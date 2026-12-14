@@ -198,6 +198,14 @@ it; Expand turns the outline into prose.
   the youth-protection rule. Both are skipped when no offer allows pictures;
   either failing ends the start. Their results are kept, so a resumed session
   never makes them again.
+- **The status fields' labels** come from a third tool call before the gate,
+  for a game with status fields in a session with a language: it answers one
+  label per field in the player's language, and a name already in it stays
+  as it is. The labels are for the player's eyes only; the prompts, the
+  stored status and the theme's emojis keep the game's own names. The reply
+  is kept, so a resumed session never asks again, and reaches the page on
+  the `labels` stream; a failed call leaves the page the game's names, and
+  the game goes on.
 - **The world has the initiative.** The gate sends the Initialization Prompt
   straight to Outline, skipping Rephrase, and the opening runs through Outline
   and Expand into narration, a picture and the initial status. The opening's
@@ -732,7 +740,11 @@ resolves nothing against platform data.
 - **Theme** — the playback-engine's look, one of its presets; empty is the
   default look. Listed by `GET themes`.
 - **Language** — the player's, fixed at creation and carried to the
-  playback-engine.
+  playback-engine. The genres' prompts have the model play in it; the game's
+  scenario, starting message and description stay in the designer's words.
+- **Status labels** — the status fields' names in the player's language, by
+  the game's own names, stored once the genre has them and carried to the
+  playback-engine on the topology, for display only.
 - **The player's preference** — the wish described above, naming an offer by
   its ID, once the player has chosen.
 - **The voices**: the game's choice for each voice slot.
@@ -925,7 +937,10 @@ text with the rest; on the `audio` stream an empty frame drops the speech
 still playing and queued, so a reply made again speaks from its start. A
 `said` value is one whole line of the player's, typed or as heard, which the
 playback-engine draws as the player's bubble. A
-`props` value is the status values as a JSON object; an `error` value the
+`props` value is the status values as a JSON object, by the game's own
+names; a `labels` value names them in the player's language, a JSON object
+by the same names, which the playback-engine shows in place of each name it
+covers. An `error` value the
 game goes on after is a JSON object of a code, such as `turn_failed`,
 `image_failed` or `voice_failed`, which the playback-engine says in the
 player's language, the text the failed block was given, and the params

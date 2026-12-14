@@ -2292,6 +2292,8 @@
       "rephrase": "アクションを言い換え",
       "rephrase-audio": "音声を理解",
       "start-game": "開始",
+      "status-names": "ステータス項目",
+      "translate-status": "ステータス項目を翻訳する",
       "voice": "音声を生成",
       "voice-brief": "声を説明"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "音声を理解する",
       "scene": "画像のフレーム",
       "summary": "要約の依頼",
+      "translate-status": "ステータス項目を翻訳する",
       "voice-brief": "声を説明"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "きっかけ",
       "start-game\u003elive-session": "きっかけ",
       "start-game\u003eoutline": "プロンプト",
+      "status-names\u003etranslate-status": "名前",
+      "translate-status\u003estart-game": "準備完了",
       "voice-brief\u003evoice:description": "説明",
       "voice-brief\u003evoice:voice": "代替の声",
       "voice\u003elive-session:secondary": "声の説明",

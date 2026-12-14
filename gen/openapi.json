@@ -4929,6 +4929,12 @@
             },
             "type": "array"
           },
+          "statusLabels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
           "switches": {
             "items": {
               "type": "string"

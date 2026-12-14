@@ -2292,6 +2292,8 @@
       "rephrase": "Actie herformuleren",
       "rephrase-audio": "Spraak begrijpen",
       "start-game": "Start",
+      "status-names": "Statusvelden",
+      "translate-status": "Statusvelden vertalen",
       "voice": "Stem genereren",
       "voice-brief": "Stem beschrijven"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Spraak begrijpen",
       "scene": "Beeldkader",
       "summary": "Samenvatting vragen",
+      "translate-status": "Statusvelden vertalen",
       "voice-brief": "Stem beschrijven"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "startsein",
       "start-game\u003elive-session": "startsein",
       "start-game\u003eoutline": "prompt",
+      "status-names\u003etranslate-status": "namen",
+      "translate-status\u003estart-game": "klaar",
       "voice-brief\u003evoice:description": "beschrijving",
       "voice-brief\u003evoice:voice": "reservestem",
       "voice\u003elive-session:secondary": "stembeschrijving",

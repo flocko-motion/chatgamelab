@@ -2548,7 +2548,8 @@
       "voice-brief": "Stimme beschreiben",
       "character": "Die Figur (System Message)",
       "hold-the-line": "Standhaft bleiben",
-      "hear-player": "Sprache verstehen"
+      "hear-player": "Sprache verstehen",
+      "translate-status": "Statusfelder übersetzen"
     },
     "blocks": {
       "image-style": "Stil anpassen",
@@ -2576,7 +2577,9 @@
       "cast": "Stimmen besetzen",
       "cast-brief": "Figuren",
       "character": "Figur",
-      "hearing": "Sprache verstehen"
+      "hearing": "Sprache verstehen",
+      "translate-status": "Statusfelder übersetzen",
+      "status-names": "Statusfelder"
     },
     "settings": {
       "scenario": "Szenario",
@@ -2631,7 +2634,9 @@
       "live-a\u003edirector": "Transkript",
       "live-b\u003edirector": "Transkript",
       "director\u003elive-a": "Einwurf",
-      "director\u003elive-b": "Einwurf"
+      "director\u003elive-b": "Einwurf",
+      "status-names\u003etranslate-status": "Namen",
+      "translate-status\u003estart-game": "bereit"
     }
   },
   "mail": {
