@@ -473,7 +473,7 @@ func TestEventSchemaComesFromTheGraph(t *testing.T) {
 				t.Fatal("a genre with no streams cannot show anybody anything")
 			}
 			known := map[string]bool{}
-			for _, name := range []string{"text", "said", "heard", "audio", "image", "props", "labels", "error", "problem"} {
+			for _, name := range []string{"text", "said", "audio", "image", "props", "labels", "error", "problem"} {
 				known[name] = true
 			}
 			for _, sink := range w.Sinks() {

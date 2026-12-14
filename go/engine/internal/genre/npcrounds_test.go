@@ -43,7 +43,7 @@ func TestNPCRoundsFlow(t *testing.T) {
 	defer cancel()
 	thread := &recordingThread{}
 	w := npcRounds(t, NPCRoundsConfig{Thread: thread, GameStart: "A traveller walks up to the bridge.", Guardrail: testGuardrail})
-	image, text, said := streamOf(w, "image"), utterances(streamOf(w, "text")), streamOf(w, "said")
+	image, text, said := streamOf(w, "image"), utterances(streamOf(w, "text")), utterances(streamOf(w, "said"))
 	w.Graph.Start(ctx)
 
 	receiveLine(t, image, "the cover")
@@ -107,7 +107,7 @@ func TestNPCRoundsSpeaks(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	w := npcRounds(t, NPCRoundsConfig{})
-	text, said, audio := utterances(streamOf(w, "text")), streamOf(w, "said"), streamOf(w, "audio")
+	text, said, audio := utterances(streamOf(w, "text")), utterances(streamOf(w, "said")), streamOf(w, "audio")
 	voiceFailed := sinkNamed(t, w, "voice-failed")
 	for _, block := range w.Switches[adapters.ToggleAudioOut] {
 		block.SetActive(true)

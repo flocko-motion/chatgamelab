@@ -184,7 +184,7 @@ func NewNPCRounds(cfg NPCRoundsConfig) (*Wiring, error) {
 	castFallback := blocks.NewFailureReply("cast-fallback", map[string]string{VoiceCharacter: voiced.fallback()})
 
 	outText := blocks.NewPlayerOutputStream("out-text", "text")
-	outSaid := blocks.NewPlayerOutputText("out-said", "said")
+	outSaid := blocks.NewPlayerOutputLines("out-said", "said")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 	turnFailed := blocks.NewErrorSink("turn-failed", CodeTurnFailed)

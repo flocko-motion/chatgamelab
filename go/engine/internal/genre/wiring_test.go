@@ -475,7 +475,7 @@ func TestAdventureSpeaksATurn(t *testing.T) {
 	defer cancel()
 
 	w := adventure(t, AdventureConfig{})
-	text, said, voiceFailed := utterances(streamOf(w, "text")), streamOf(w, "said"), sinkNamed(t, w, "voice-failed")
+	text, said, voiceFailed := utterances(streamOf(w, "text")), utterances(streamOf(w, "said")), sinkNamed(t, w, "voice-failed")
 	w.Graph.Start(ctx)
 	receiveLine(t, text, "the opening's prose")
 

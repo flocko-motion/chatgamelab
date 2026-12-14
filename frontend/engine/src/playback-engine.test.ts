@@ -89,6 +89,7 @@ test("a typed line is drawn when the engine sends it back on said", () => {
   assert.equal(playback.state.utterances.length, 0, "the player's line comes from the engine");
 
   transport.receive(event("said", "I cross the bridge"));
+  transport.receive(event("said", ""));
   assert.deepEqual(
     playback.state.utterances.map((u) => [u.speaker, u.text]),
     [["player", "I cross the bridge"]],
@@ -96,32 +97,36 @@ test("a typed line is drawn when the engine sends it back on said", () => {
   assert.equal(playback.state.hearing, false);
 });
 
-// In a live conversation the player's speech comes back as it is
-// transcribed: one line filling in after the character's, closed when the
-// character answers, and marked so it can be drawn quieter or hidden.
-test("a live conversation's heard words fill one player line", () => {
+// In a live conversation the player's speech comes back on said as it is
+// transcribed: one line filling in after the character's, closed by an empty
+// delta, and a typed line after it stands on its own.
+test("the player's words fill one line on said until it is closed", () => {
   const transport = new FakeTransport();
   const playback = new PlaybackEngine(transport);
   playback.connect();
 
   transport.receive(event("text", "Who goes there?"));
-  transport.receive(event("heard", "It is"));
-  transport.receive(event("heard", " me."));
+  transport.receive(event("said", "It is"));
+  transport.receive(event("said", " me."));
   assert.deepEqual(
-    playback.state.utterances.map((u) => [u.speaker, u.text, u.complete, u.heard ?? false]),
+    playback.state.utterances.map((u) => [u.speaker, u.text, u.complete]),
     [
-      ["npc", "Who goes there?", true, false],
-      ["player", "It is me.", false, true],
+      ["npc", "Who goes there?", true],
+      ["player", "It is me.", false],
     ],
   );
 
-  transport.receive(event("heard", ""));
+  transport.receive(event("said", ""));
+  playback.say("I have a pass");
+  transport.receive(event("said", "I have a pass"));
+  transport.receive(event("said", ""));
   transport.receive(event("text", "You shall not pass."));
   assert.deepEqual(
     playback.state.utterances.map((u) => [u.speaker, u.text, u.complete]),
     [
       ["npc", "Who goes there?", true],
       ["player", "It is me.", true],
+      ["player", "I have a pass", true],
       ["npc", "You shall not pass.", false],
     ],
   );
@@ -137,6 +142,7 @@ test("a spoken line waits for what was heard, which is given back if its turn fa
   assert.equal(playback.state.hearing, true);
 
   transport.receive(event("said", "ich überquere die Brücke"));
+  transport.receive(event("said", ""));
   assert.equal(playback.state.hearing, false);
   assert.deepEqual(
     playback.state.utterances.map((u) => [u.speaker, u.text, u.complete]),

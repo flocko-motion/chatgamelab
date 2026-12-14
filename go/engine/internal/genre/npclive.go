@@ -205,11 +205,9 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	})
 
 	outText := blocks.NewPlayerOutputText("out-text", "text")
-	// The player's lines: typed ones whole, as the turn-based genres show
-	// them; spoken ones as they are transcribed, so the player sees what
-	// was understood.
+	// The player's lines, spoken ones as they are transcribed and typed ones
+	// whole, so the player sees what the character took in.
 	outSaid := blocks.NewPlayerOutputText("out-said", "said")
-	outHeard := blocks.NewPlayerOutputText("out-heard", "heard")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 
@@ -325,14 +323,13 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	// Held, as the mic is, until preparation is done.
 	g.ConnectState(gate, typed)
 	g.ConnectPlayerText(typed, live)
-	g.ConnectTextOut(typed, outSaid)
 	w.Say = typed.Say
 
 	g.ConnectOpening(greeting, live)
-	g.ConnectAudioOut(live, outAudio)         // speech to the player
-	g.ConnectTextOut(live, outText)           // transcript as chat history
-	g.ConnectSecondaryTextOut(live, outHeard) // the player's words, as understood
-	g.ConnectTranscript(live, observer)       // both speakers, with their timing
+	g.ConnectAudioOut(live, outAudio)   // speech to the player
+	g.ConnectTextOut(live, outText)     // transcript as chat history
+	g.ConnectPlayerLines(live, outSaid) // the player's words, as understood
+	g.ConnectTranscript(live, observer) // both speakers, with their timing
 	// The director acts only while a conversation is open.
 	g.ConnectState(live, observer)
 	g.ConnectInjectionOut(observer, live) // the back edge

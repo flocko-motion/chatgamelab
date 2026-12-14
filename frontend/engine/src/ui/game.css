@@ -1034,18 +1034,18 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 /* A spoken line on its way: the bubble stands in its place, faint. */
 .player-action.pending .bubble { opacity: 0.6; font-style: italic; }
 
-/* What the player said in a live conversation, as it was understood: quieter
-   than the character's lines and than a typed one, so the conversation stays
-   the character's. It fills in while the player speaks. Hidden on request. */
-.player-action.heard .bubble {
+/* The player's lines in a live conversation, as they were understood: quieter
+   than the character's, so the conversation stays the character's. A spoken
+   line fills in while the player speaks. Hidden on request. */
+.player-action.live .bubble {
   opacity: 0.72;
   font-size: 0.8125rem;
   font-weight: 400;
   box-shadow: none;
   border-style: dashed;
 }
-.player-action.heard.streaming .bubble { opacity: 0.55; }
-.hide-mine .player-action.heard { display: none; }
+.player-action.live.streaming .bubble { opacity: 0.55; }
+.hide-mine .player-action.live { display: none; }
 
 /* A reason the game cannot be played is content of the bar, in the place the
    controls would be — not a second bar taking the first one's turn. The bar is

@@ -42,13 +42,25 @@ func (r *recorder) record(ctx context.Context, v string) bool {
 	}
 }
 
+// PlayerOutputText puts text on a stream that fills in: deltas, an empty
+// string closing each line.
 type PlayerOutputText struct {
 	recorder
 	in ports.TextInput
+	// lines is whether each value is a whole line, closed as it arrives.
+	lines bool
 }
 
 func NewPlayerOutputText(name, stream string) *PlayerOutputText {
 	return &PlayerOutputText{recorder: newRecorder(name, stream), in: make(ports.TextInput, 64)}
+}
+
+// NewPlayerOutputLines takes whole lines and closes each, so a source that
+// sends lines feeds a stream that fills in.
+func NewPlayerOutputLines(name, stream string) *PlayerOutputText {
+	b := NewPlayerOutputText(name, stream)
+	b.lines = true
+	return b
 }
 
 func (b *PlayerOutputText) TextInPort() chan<- string    { return b.in }
@@ -58,6 +70,9 @@ func (b *PlayerOutputText) Start(ctx context.Context) {
 	go func() {
 		for v := range b.in {
 			if !b.record(ctx, v) {
+				return
+			}
+			if b.lines && v != "" && !b.record(ctx, "") {
 				return
 			}
 		}

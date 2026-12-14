@@ -304,6 +304,14 @@ first. Without its first words the game starts on the instruction alone. The loo
 single live session, keeping the player's voice and the reply directly
 connected.
 
+The player speaks, or types a line. A typed line goes into the conversation
+as GPT-Live's typed input, a note in its thinking that the character answers
+aloud, and joins the transcript as the player's. The live session hands the
+player's words to `said`, on a port of their own: spoken ones as they are
+transcribed, a typed one whole. GPT-Live marks no end of the player's line,
+so the session closes it when the character speaks, the player types, or the
+conversation ends.
+
 Control comes from the side: an **observer**, shown as the director, reads
 the conversation and steps in only in an emergency: the conversation dies,
 leaves its track, or the character drops its role. While it runs, the
@@ -935,8 +943,11 @@ sinks define its event types. Utterance boundaries travel in-band: on the
 the one still open, and a value starting with the replace marker replaces its
 text with the rest; on the `audio` stream an empty frame drops the speech
 still playing and queued, so a reply made again speaks from its start. A
-`said` value is one whole line of the player's, typed or as heard, which the
-playback-engine draws as the player's bubble. A
+`said` stream carries the player's lines, typed or as heard, filling in like
+`text`, an empty value closing each line; the playback-engine draws each as
+the player's bubble. A typed line and one heard from a clip come whole and
+closed at once (the `out-said` sink of the turn-based genres closes each
+line it gets); NPC-Live's speech comes as it is transcribed. A
 `props` value is the status values as a JSON object, by the game's own
 names; a `labels` value names them in the player's language, a JSON object
 by the same names, which the playback-engine shows in place of each name it

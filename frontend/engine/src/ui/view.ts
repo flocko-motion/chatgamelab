@@ -151,10 +151,10 @@ export class View {
   #keyboard = false;
   /** A live conversation without a microphone: the player can only type. */
   #noMicrophone = false;
-  /** Whether the player's spoken words show in a live conversation; the page remembers it. */
+  /** Whether the player's words show in a live conversation; the page remembers it. */
   #showMine = true;
-  /** The player's spoken lines in a live conversation, which fill in as they are heard. */
-  #heardLines = new Map<number, HTMLElement>();
+  /** The player's lines in a live conversation, which fill in as they are heard. */
+  #liveLines = new Map<number, HTMLElement>();
   #flowchart: Flowchart;
 
   constructor(
@@ -353,7 +353,7 @@ export class View {
     this.#narratives.clear();
     this.#renderedUtterances = 0;
     this.#renderedNotices = 0;
-    this.#heardLines.clear();
+    this.#liveLines.clear();
     this.#shownImage = null;
     this.#pendingImage = null;
     this.#pendingLine = null;
@@ -380,21 +380,21 @@ export class View {
   }
 
   /**
-   * A line the player spoke in a live conversation, as it was understood:
-   * quieter than a typed one, filling in while they speak.
+   * A line of the player's in a live conversation, as it was understood:
+   * quieter than the character's, filling in while they speak.
    */
-  #heardLine(utterance: Utterance): HTMLElement {
-    const action = element("div", "player-action heard");
+  #liveLine(utterance: Utterance): HTMLElement {
+    const action = element("div", "player-action live");
     const bubble = part(element("div", "bubble"), "player-message");
     const words = element("span", "bubble-text");
     bubble.append(words);
     action.append(bubble);
-    this.#heardLines.set(utterance.id, words);
-    this.#fillHeard(words, utterance);
+    this.#liveLines.set(utterance.id, words);
+    this.#fillLive(words, utterance);
     return action;
   }
 
-  #fillHeard(words: HTMLElement, utterance: Utterance): void {
+  #fillLive(words: HTMLElement, utterance: Utterance): void {
     const said = utterance.text.trim() || "…";
     if (words.textContent === said) return;
     words.textContent = said;
@@ -531,13 +531,14 @@ export class View {
     // A line that came back replaces its pending bubble, so the bubble goes first.
     if (!state.hearing) this.#renderPendingLine(state);
     const before = this.#renderedUtterances;
+    const live = voiceMode(state) === "full-duplex";
     // Append-only: the feed is a timeline.
     for (let i = this.#renderedUtterances; i < state.utterances.length; i++) {
       const utterance = state.utterances[i];
       if (!utterance) continue;
       if (utterance.speaker === "player") {
-        if (utterance.heard) {
-          this.#append(this.#heardLine(utterance));
+        if (live) {
+          this.#append(this.#liveLine(utterance));
           continue;
         }
         this.#append(this.#playerLine(utterance.text));
@@ -579,9 +580,9 @@ export class View {
     // last line, so streaming also needs a working block.
     const working = Object.values(state.phases).includes("working");
     for (const utterance of state.utterances.slice(-4)) {
-      const words = this.#heardLines.get(utterance.id);
+      const words = this.#liveLines.get(utterance.id);
       if (words) {
-        this.#fillHeard(words, utterance);
+        this.#fillLive(words, utterance);
         continue;
       }
       const card = this.#cards.get(utterance.id);
@@ -613,9 +614,10 @@ export class View {
   #renderThinking(state: PlaybackEngineState, blocked: Unavailable | null): void {
     const fault = blocked === null ? (state.problem ?? state.fault) : null;
     // A reply is coming while the player's line is the last word, or on its way.
-    // Not after a spoken line in a live conversation: the character may let it pass.
+    // Not after the player's line in a live conversation: the character may let it pass.
     const last = state.utterances.at(-1);
-    const awaiting = this.#sent || state.hearing || (last?.speaker === "player" && !last.heard);
+    const live = voiceMode(state) === "full-duplex";
+    const awaiting = this.#sent || state.hearing || (last?.speaker === "player" && !live);
     this.elements.thinking.hidden = blocked !== null || !(fault || awaiting);
     this.elements.thinking.classList.toggle("fault", fault !== null);
     this.elements.thinkingText.textContent = fault

@@ -81,6 +81,9 @@ type (
 	StreamOut        interface{ StreamOutPort() <-chan Piece }
 	InjectionOut     interface{ InjectionOutPort() <-chan Injection }
 	TranscriptOut    interface{ TranscriptOutPort() <-chan Fragment }
+	// PlayerLinesOut is the player's words in a spoken conversation, as they
+	// are understood: deltas, an empty string closing each line.
+	PlayerLinesOut interface{ PlayerLinesOutPort() <-chan string }
 	// StructuredOut is a reply as JSON of a schema; a wire takes one of its
 	// fields (Graph.ConnectField), which HasField says the schema has.
 	StructuredOut interface {
