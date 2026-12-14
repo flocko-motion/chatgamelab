@@ -15,7 +15,7 @@ on the pull request as a comment, with its rating as a label.
 
 Only the **owner's session** runs the skill in full: the local user is `flo`
 (`whoami`) and the GitHub account is `flocko-motion` (`gh api user -q .login`).
-Check both before step 4. In any other session the review runs the same and
+Check both before step 2. In any other session the review runs the same and
 goes to the user in the session only: no comment, no label, no change to
 this skill.
 
@@ -52,14 +52,10 @@ A blocker stops the merge whatever the file's rating: the review leads with
 it, `file:line`, and the verdict is "fix" until it is fixed; the rating
 counts from then on.
 
-- **The pull request sits on the latest base.** A branch behind its base
-  (`behind_by` above 0, or `mergeable` is `CONFLICTING`, step 1) is a
-  blocker: the fix is merging `origin/<baseRefName>` into it. Its diff and its CI say nothing about what would
-  merge.
-- **Every check has passed.** A failing check is a blocker, whatever its
-  cause, even breakage the base brought in; a skipped check is fine. The
-  review waits for running checks (step 1) and never rates a pull request
-  whose CI has not finished.
+- **Every check has passed**, on the branch as step 2 left it. A failing
+  check is a blocker, whatever its cause, even breakage the base brought in;
+  a skipped check is fine. The review waits for running checks and never
+  rates a pull request whose CI has not finished.
 - **Every user-facing text comes from the language files**, engine player
   texts, `aria-label`s and error messages included (`docs/rules/ui-text.md`).
   A hard-coded text in any language is a blocker.
@@ -76,34 +72,48 @@ Check these wherever they apply; a hit raises the file's rating to at least
   a user flow either implements the spec or changes it in the same pull
   request (`docs/rules/spec-alignment.md`).
 - **The rules in `docs/rules/`** whose `applies_to` matches a changed file.
-- **Generated files match their inputs**: a changed endpoint struct comes
-  with the regenerated client.
 
 ## Steps
 
 1. **Read the pull request**: `gh pr view <pr> --json title,body,author,files,baseRefName,labels,statusCheckRollup`,
    the diff (`gh pr diff <pr>`), and the issue it closes with all its
-   comments (`gh issue view <n> --comments`). Check that it sits on the
-   latest base: `gh api repos/{owner}/{repo}/compare/<baseRefName>...<headRefOid> --jq .behind_by`
-   answers 0. Wait for its checks with `gh pr checks <pr> --watch`, and read
-   the log of each failing one (`gh run view --job <id> --log-failed`) to
-   name its cause in the review. Done when you know what it claims to do,
-   every changed file is listed, whether it is behind its base, and every
-   check has finished.
-2. **Rate every file** by the areas, blockers and review points. Read the
+   comments (`gh issue view <n> --comments`). Done when you know what it
+   claims to do and every changed file is listed.
+2. **Bring it up to date.** A branch behind its base
+   (`gh api repos/{owner}/{repo}/compare/<baseRefName>...<headRefOid> --jq .behind_by`
+   above 0, or `mergeable` is `CONFLICTING`) or with stale generated files
+   (`gen/inputs.sha256`, the generated clients) is routine upkeep, not a
+   finding: the reviewer does it, and the review doesn't mention it. In the
+   owner's session, in a worktree of the pull request's branch
+   (`.worktrees/pr<pr>/`, reused if it exists):
+   `git fetch origin && git rebase origin/<baseRefName>`; a conflict in a
+   generated file is resolved by `./schemaf.sh codegen`, never by hand;
+   then `./schemaf.sh codegen` once more and commit what it changes
+   (`chore: regenerate after rebase`). The owner granted this: the reviewer
+   stages and commits these files itself. Push with
+   `git push --force-with-lease`; CI checks the result, no local test run.
+   A conflict in a hand-written file is the one exception: leave the branch
+   as it was (`git rebase --abort`) and put the conflict in the review as a
+   blocker for the contributor. A fork the owner can't push to, and any
+   session but the owner's: say in the review that it needs a rebase, and
+   do nothing else. Then wait for the checks with `gh pr checks <pr> --watch`,
+   and read the log of each failing one (`gh run view --job <id> --log-failed`)
+   to name its cause in the review. Done when the branch sits on its base's
+   latest commit with fresh generated files (or the review names why it
+   doesn't), and every check has finished.
+3. **Rate every file** by the areas, blockers and review points. Read the
    diff of each file rated above **safe**, and the spec passages it
    touches. Done when every file has a rating and every rating above
    **safe** has its reason.
-3. **Write the review** for the owner:
+4. **Write the review** for the owner:
    - one line: the pull request's rating and what it does;
    - the blockers, each with `file:line` and the fix;
    - the parts that need the owner, highest risk first, each with its
      rating, `file:line` and what to look at;
    - the rest in one line per area ("frontend polish, 6 files: safe");
-   - CI: every check with its result, whether the branch is on the latest
-     base, and whether it touches the seal.
-4. **Post the review and the label**, in the owner's session only (see
-   "Who runs it"); in any other session, step 3's review is the result.
+   - CI: every check with its result, and whether it touches the seal.
+5. **Post the review and the label**, in the owner's session only (see
+   "Who runs it"); in any other session, step 4's review is the result.
    - The review goes on the pull request as one comment, written for the
      contributor and the owner alike, starting with the line
      `<!-- cglreview -->`. A new review replaces it: find its id with
@@ -126,11 +136,21 @@ Check these wherever they apply; a hit raises the file's rating to at least
      | `rv:decide` | `D93F0B` | **decide** |
      | `rv:critical` | `B60205` | **critical** |
      | `rv:fix` | `5319E7` | a blocker stands |
+     | `rv:approved` | `1D76DB` | the owner approved it (step 6) |
 
      Create a missing label with `gh label create <name> --color <color>`.
 
    Done when the pull request carries this review's comment and exactly one
    `rv:` label.
+6. **Record the owner's approval.** When the owner approves the pull request
+   in the session (the parts the review gave them are settled, no blocker
+   stands), the review says so and the label shows it: add an
+   "Owner decision" section to the review comment with what the owner
+   approved and anything checked for them, set its verdict to "ready to
+   merge", and replace the `rv:` label with `rv:approved`, as in step 5.
+   A later review (a new push) starts over from step 1 and puts its own
+   level label back. Done when the comment records the approval and
+   `rv:approved` is the pull request's one `rv:` label.
 
 ## Learning from the owner
 
