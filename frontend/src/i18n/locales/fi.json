@@ -1739,7 +1739,7 @@
           "notUrl": "Tämä ei ole verkko-osoite. Sen alussa on https:// tai http://."
         },
         "fields": {
-          "aiInsightsUrl": "Tietoa tekoälyn oivalluksista",
+          "aiInsightsUrl": "Tietoa AI-näkymästä",
           "apiKeyFaqUrl": "Kysymyksiä tekoälyavaimista",
           "contactUrl": "Yhteystiedot",
           "creditName": "Ohjelmoinut",

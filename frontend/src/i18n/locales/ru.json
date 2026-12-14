@@ -1739,7 +1739,7 @@
           "notUrl": "Это не веб-адрес. Он должен начинаться с https:// или http://."
         },
         "fields": {
-          "aiInsightsUrl": "Об аналитике ИИ",
+          "aiInsightsUrl": "О взгляде в ИИ",
           "apiKeyFaqUrl": "Вопросы о ключах ИИ",
           "contactUrl": "Контакты",
           "creditName": "Разработано",

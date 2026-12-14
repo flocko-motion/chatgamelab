@@ -1739,7 +1739,7 @@
           "notUrl": "دا وېب‌پته نه ده. له https:// یا http:// څخه پیلېږي."
         },
         "fields": {
-          "aiInsightsUrl": "د مصنوعي ځیرکتیا د موندنو په اړه",
+          "aiInsightsUrl": "د AI لید په اړه",
           "apiKeyFaqUrl": "د مصنوعي ځیرکتیا کیلي په اړه پوښتنې",
           "contactUrl": "اړیکه",
           "creditName": "پروګرام جوړوونکی",

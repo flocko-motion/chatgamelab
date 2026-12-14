@@ -1739,7 +1739,7 @@
           "notUrl": "Kjo nuk është një adresë uebi. Ajo fillon me https:// ose http://."
         },
         "fields": {
-          "aiInsightsUrl": "Rreth analizave të AI-së",
+          "aiInsightsUrl": "Rreth vështrimit në AI",
           "apiKeyFaqUrl": "Pyetje rreth çelësave të AI-së",
           "contactUrl": "Kontakt",
           "creditName": "Programuar nga",

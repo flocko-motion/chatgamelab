@@ -1739,7 +1739,7 @@
           "notUrl": "To ni spletni naslov. Začne se s https:// ali http://."
         },
         "fields": {
-          "aiInsightsUrl": "O vpogledih umetne inteligence",
+          "aiInsightsUrl": "O vpogledu v UI",
           "apiKeyFaqUrl": "Vprašanja o ključih umetne inteligence",
           "contactUrl": "Stik",
           "creditName": "Programiral_a",

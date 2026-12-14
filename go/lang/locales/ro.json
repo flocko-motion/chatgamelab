@@ -1739,7 +1739,7 @@
           "notUrl": "Aceasta nu este o adresă web. Începe cu https:// sau http://."
         },
         "fields": {
-          "aiInsightsUrl": "Despre informațiile oferite de AI",
+          "aiInsightsUrl": "Despre perspectiva AI",
           "apiKeyFaqUrl": "Întrebări despre cheile AI",
           "contactUrl": "Contact",
           "creditName": "Programat de",

@@ -1739,7 +1739,7 @@
           "notUrl": "Esto no es una dirección web. Empieza por https:// o http://."
         },
         "fields": {
-          "aiInsightsUrl": "Sobre la información de la IA",
+          "aiInsightsUrl": "Sobre la vista de la IA",
           "apiKeyFaqUrl": "Preguntas sobre las claves de IA",
           "contactUrl": "Contacto",
           "creditName": "Programado por",

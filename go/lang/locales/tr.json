@@ -1739,7 +1739,7 @@
           "notUrl": "Bu bir web adresi değil. https:// veya http:// ile başlamalıdır."
         },
         "fields": {
-          "aiInsightsUrl": "Yapay zekâ içgörüleri hakkında",
+          "aiInsightsUrl": "Yapay Zekâ İçgörüsü hakkında",
           "apiKeyFaqUrl": "Yapay zekâ anahtarları hakkında sorular",
           "contactUrl": "İletişim",
           "creditName": "Programlayan",
