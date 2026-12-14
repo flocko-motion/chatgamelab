@@ -1739,7 +1739,7 @@
           "notUrl": "यह वेब पता नहीं है। इसकी शुरुआत https:// या http:// से होती है।"
         },
         "fields": {
-          "aiInsightsUrl": "AI की जानकारी के बारे में",
+          "aiInsightsUrl": "एआई की झलक के बारे में",
           "apiKeyFaqUrl": "AI कुंजियों के बारे में प्रश्न",
           "contactUrl": "संपर्क",
           "creditName": "प्रोग्राम बनाया",

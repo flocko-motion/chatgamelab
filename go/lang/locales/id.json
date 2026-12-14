@@ -1739,7 +1739,7 @@
           "notUrl": "Ini bukan alamat web. Alamat harus diawali https:// atau http://."
         },
         "fields": {
-          "aiInsightsUrl": "Tentang wawasan AI",
+          "aiInsightsUrl": "Tentang Wawasan AI",
           "apiKeyFaqUrl": "Pertanyaan tentang kunci AI",
           "contactUrl": "Kontak",
           "creditName": "Diprogram oleh",

@@ -1739,7 +1739,7 @@
           "notUrl": "Dette er ikke en webadresse. Den begynder med https:// eller http://."
         },
         "fields": {
-          "aiInsightsUrl": "Om AI-indsigter",
+          "aiInsightsUrl": "Om AI-indblik",
           "apiKeyFaqUrl": "Spørgsmål om AI-nøgler",
           "contactUrl": "Kontakt",
           "creditName": "Programmeret af",

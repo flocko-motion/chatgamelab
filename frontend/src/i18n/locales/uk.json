@@ -1739,7 +1739,7 @@
           "notUrl": "Це не вебадреса. Вона починається з https:// або http://."
         },
         "fields": {
-          "aiInsightsUrl": "Про висновки ШІ",
+          "aiInsightsUrl": "Про погляд у ШІ",
           "apiKeyFaqUrl": "Запитання про ключі ШІ",
           "contactUrl": "Контакти",
           "creditName": "Розробник",

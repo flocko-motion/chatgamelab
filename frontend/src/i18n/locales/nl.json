@@ -1739,7 +1739,7 @@
           "notUrl": "Dit is geen webadres. Het begint met https:// of http://."
         },
         "fields": {
-          "aiInsightsUrl": "Over AI-inzichten",
+          "aiInsightsUrl": "Over AI-inzicht",
           "apiKeyFaqUrl": "Vragen over AI-sleutels",
           "contactUrl": "Contact",
           "creditName": "Geprogrammeerd door",

@@ -1739,7 +1739,7 @@
           "notUrl": "Ez nem webcím. A https:// vagy http:// előtaggal kell kezdődnie."
         },
         "fields": {
-          "aiInsightsUrl": "Az MI által nyújtott betekintésekről",
+          "aiInsightsUrl": "Az MI-betekintésről",
           "apiKeyFaqUrl": "Kérdések az MI-kulcsokról",
           "contactUrl": "Kapcsolat",
           "creditName": "Programozta",

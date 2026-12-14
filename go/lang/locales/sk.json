@@ -1739,7 +1739,7 @@
           "notUrl": "Toto nie je webová adresa. Začína sa na https:// alebo http://."
         },
         "fields": {
-          "aiInsightsUrl": "O poznatkoch umelej inteligencie",
+          "aiInsightsUrl": "O pohľade do AI",
           "apiKeyFaqUrl": "Otázky o kľúčoch AI",
           "contactUrl": "Kontakt",
           "creditName": "Programoval/a",
