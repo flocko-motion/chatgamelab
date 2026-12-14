@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Actions",
-        "empty": "Aucune invitation en attente.",
+        "empty": "Aucune invitation.",
+        "emptyPending": "Aucune invitation en attente.",
+        "filters": {
+          "all": "Toutes",
+          "closed": "Clôturées",
+          "pending": "En attente"
+        },
         "invitedEmail": "E-mail invité",
         "loadError": "Échec du chargement des invitations.",
         "modifiedAt": "Modifié",
@@ -248,7 +254,7 @@
           "pending": "En attente",
           "revoked": "Révoquée"
         },
-        "title": "Invitations en attente"
+        "title": "Invitations"
       },
       "organizations": {
         "actions": "Actions",

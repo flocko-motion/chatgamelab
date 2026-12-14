@@ -147,6 +147,7 @@ export {
   useDeclineInvite,
   fetchInvite,
   acceptInvite,
+  type InviteListFilter,
   type InviteListSort,
 } from "./useInvites";
 

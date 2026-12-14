@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Veprime",
-        "empty": "Nuk ka ftesa në pritje.",
+        "empty": "Nuk ka ftesa.",
+        "emptyPending": "Nuk ka ftesa në pritje.",
+        "filters": {
+          "all": "Të gjitha",
+          "closed": "Të mbyllura",
+          "pending": "Në pritje"
+        },
         "invitedEmail": "Emaili i ftuar",
         "loadError": "Ftesat nuk mund të ngarkoheshin.",
         "modifiedAt": "Modifikuar",
@@ -248,7 +254,7 @@
           "pending": "Në pritje",
           "revoked": "Tërhequr"
         },
-        "title": "Ftesat në pritje"
+        "title": "Ftesat"
       },
       "organizations": {
         "actions": "Veprime",

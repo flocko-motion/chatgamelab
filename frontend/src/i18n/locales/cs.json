@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Akce",
-        "empty": "Žádné čekající pozvánky.",
+        "empty": "Žádné pozvánky.",
+        "emptyPending": "Žádné čekající pozvánky.",
+        "filters": {
+          "all": "Vše",
+          "closed": "Uzavřené",
+          "pending": "Čekající"
+        },
         "invitedEmail": "Pozvaný e-mail",
         "loadError": "Pozvánky se nepodařilo načíst.",
         "modifiedAt": "Upraveno",
@@ -248,7 +254,7 @@
           "pending": "Čeká",
           "revoked": "Zrušena"
         },
-        "title": "Čekající pozvánky"
+        "title": "Pozvánky"
       },
       "organizations": {
         "actions": "Akce",

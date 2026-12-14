@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Műveletek",
-        "empty": "Nincs függőben lévő meghívó.",
+        "empty": "Nincs meghívó.",
+        "emptyPending": "Nincs függőben lévő meghívó.",
+        "filters": {
+          "all": "Összes",
+          "closed": "Lezárt",
+          "pending": "Függőben"
+        },
         "invitedEmail": "Meghívott e-mail",
         "loadError": "A meghívókat nem sikerült betölteni.",
         "modifiedAt": "Módosítva",
@@ -248,7 +254,7 @@
           "pending": "Függőben",
           "revoked": "Visszavonva"
         },
-        "title": "Függő meghívók"
+        "title": "Meghívók"
       },
       "organizations": {
         "actions": "Műveletek",

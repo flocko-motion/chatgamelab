@@ -17,9 +17,17 @@ export function useInvitesList(institutionId: string | undefined, preset: Invite
     [],
   );
 
+  /** What an empty list says: nothing matches the search, or no invites under the filter. */
+  const emptyText = list.query.search.trim()
+    ? "admin.invites.noResults"
+    : list.query.filter === "pending"
+      ? "admin.invites.emptyPending"
+      : "admin.invites.empty";
+
   return {
     config: INVITE_LIST_PRESETS[preset],
     list,
+    emptyText,
     canRevoke,
     revoke: (invite: InviteCardView) => revokeInvite.mutate(invite.id),
     revoking: revokeInvite.isPending,

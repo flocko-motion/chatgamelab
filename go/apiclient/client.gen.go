@@ -248,6 +248,24 @@ func (e InviteStatus) Valid() bool {
 	}
 }
 
+// Defines values for InviteStatusFilter.
+const (
+	InviteStatusFilterClosed  InviteStatusFilter = "closed"
+	InviteStatusFilterPending InviteStatusFilter = "pending"
+)
+
+// Valid indicates whether the value is a known member of the InviteStatusFilter enum.
+func (e InviteStatusFilter) Valid() bool {
+	switch e {
+	case InviteStatusFilterClosed:
+		return true
+	case InviteStatusFilterPending:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Level.
 const (
 	LevelError   Level = "error"
@@ -1736,6 +1754,9 @@ type InviteSort string
 
 // InviteStatus defines model for InviteStatus.
 type InviteStatus string
+
+// InviteStatusFilter defines model for InviteStatusFilter.
+type InviteStatusFilter string
 
 // InviteView defines model for InviteView.
 type InviteView struct {
@@ -3331,22 +3352,22 @@ type GetApiInstitutionsIdMembersParams struct {
 
 // GetApiInvitesAllParams defines parameters for GetApiInvitesAll.
 type GetApiInvitesAllParams struct {
-	Filter  *[]string   `form:"filter,omitempty" json:"filter,omitempty"`
-	Search  *string     `form:"search,omitempty" json:"search,omitempty"`
-	SortBy  *InviteSort `form:"sortBy,omitempty" json:"sortBy,omitempty"`
-	SortDir *SortDir    `form:"sortDir,omitempty" json:"sortDir,omitempty"`
-	Limit   *int        `form:"limit,omitempty" json:"limit,omitempty"`
-	Offset  *int        `form:"offset,omitempty" json:"offset,omitempty"`
+	Filter  *[]InviteStatusFilter `form:"filter,omitempty" json:"filter,omitempty"`
+	Search  *string               `form:"search,omitempty" json:"search,omitempty"`
+	SortBy  *InviteSort           `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+	SortDir *SortDir              `form:"sortDir,omitempty" json:"sortDir,omitempty"`
+	Limit   *int                  `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset  *int                  `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetApiInvitesInstitutionInstitutionIdParams defines parameters for GetApiInvitesInstitutionInstitutionId.
 type GetApiInvitesInstitutionInstitutionIdParams struct {
-	Filter  *[]string   `form:"filter,omitempty" json:"filter,omitempty"`
-	Search  *string     `form:"search,omitempty" json:"search,omitempty"`
-	SortBy  *InviteSort `form:"sortBy,omitempty" json:"sortBy,omitempty"`
-	SortDir *SortDir    `form:"sortDir,omitempty" json:"sortDir,omitempty"`
-	Limit   *int        `form:"limit,omitempty" json:"limit,omitempty"`
-	Offset  *int        `form:"offset,omitempty" json:"offset,omitempty"`
+	Filter  *[]InviteStatusFilter `form:"filter,omitempty" json:"filter,omitempty"`
+	Search  *string               `form:"search,omitempty" json:"search,omitempty"`
+	SortBy  *InviteSort           `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+	SortDir *SortDir              `form:"sortDir,omitempty" json:"sortDir,omitempty"`
+	Limit   *int                  `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset  *int                  `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetApiSessionsParams defines parameters for GetApiSessions.

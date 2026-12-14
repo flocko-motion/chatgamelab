@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "क्रियाएँ",
-        "empty": "कोई लंबित निमंत्रण नहीं है।",
+        "empty": "कोई निमंत्रण नहीं है।",
+        "emptyPending": "कोई लंबित निमंत्रण नहीं है।",
+        "filters": {
+          "all": "सभी",
+          "closed": "बंद",
+          "pending": "लंबित"
+        },
         "invitedEmail": "निमंत्रित ईमेल",
         "loadError": "आमंत्रण लोड नहीं किए जा सके।",
         "modifiedAt": "संशोधित",
@@ -248,7 +254,7 @@
           "pending": "लंबित",
           "revoked": "रद्द"
         },
-        "title": "लंबित निमंत्रण"
+        "title": "निमंत्रण"
       },
       "organizations": {
         "actions": "क्रियाएँ",

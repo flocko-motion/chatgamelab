@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Действия",
-        "empty": "Няма чакащи покани.",
+        "empty": "Няма покани.",
+        "emptyPending": "Няма чакащи покани.",
+        "filters": {
+          "all": "Всички",
+          "closed": "Приключени",
+          "pending": "Чакащи"
+        },
         "invitedEmail": "Поканен имейл",
         "loadError": "Поканите не можаха да бъдат заредени.",
         "modifiedAt": "Променено",
@@ -248,7 +254,7 @@
           "pending": "Чакаща",
           "revoked": "Отменена"
         },
-        "title": "Чакащи покани"
+        "title": "Покани"
       },
       "organizations": {
         "actions": "Действия",

@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Åtgärder",
-        "empty": "Inga väntande inbjudningar.",
+        "empty": "Inga inbjudningar.",
+        "emptyPending": "Inga väntande inbjudningar.",
+        "filters": {
+          "all": "Alla",
+          "closed": "Avslutade",
+          "pending": "Väntande"
+        },
         "invitedEmail": "Inbjuden e-post",
         "loadError": "Inbjudningarna kunde inte laddas.",
         "modifiedAt": "Ändrad",
@@ -248,7 +254,7 @@
           "pending": "Väntar",
           "revoked": "Återkallad"
         },
-        "title": "Väntande inbjudningar"
+        "title": "Inbjudningar"
       },
       "organizations": {
         "actions": "Åtgärder",

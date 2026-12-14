@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "الإجراءات",
-        "empty": "لا توجد دعوات معلقة.",
+        "empty": "لا توجد دعوات.",
+        "emptyPending": "لا توجد دعوات معلقة.",
+        "filters": {
+          "all": "الكل",
+          "closed": "مغلقة",
+          "pending": "قيد الانتظار"
+        },
         "invitedEmail": "البريد المدعو",
         "loadError": "تعذر تحميل الدعوات.",
         "modifiedAt": "تاريخ التعديل",
@@ -248,7 +254,7 @@
           "pending": "قيد الانتظار",
           "revoked": "ملغاة"
         },
-        "title": "الدعوات المعلقة"
+        "title": "الدعوات"
       },
       "organizations": {
         "actions": "الإجراءات",

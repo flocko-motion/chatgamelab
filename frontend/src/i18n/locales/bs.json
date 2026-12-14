@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Akcije",
-        "empty": "Nema pozivnica na čekanju.",
+        "empty": "Nema pozivnica.",
+        "emptyPending": "Nema pozivnica na čekanju.",
+        "filters": {
+          "all": "Sve",
+          "closed": "Zatvorene",
+          "pending": "Na čekanju"
+        },
         "invitedEmail": "Pozvani email",
         "loadError": "Pozivnice se nisu mogle učitati.",
         "modifiedAt": "Izmijenjeno",
@@ -248,7 +254,7 @@
           "pending": "Na čekanju",
           "revoked": "Povučeno"
         },
-        "title": "Pozivnice na čekanju"
+        "title": "Pozivnice"
       },
       "organizations": {
         "actions": "Akcije",

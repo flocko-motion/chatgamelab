@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Ficillo",
-        "empty": "Ma jiraan casuumaado sugaya.",
+        "empty": "Ma jiraan casuumaado.",
+        "emptyPending": "Ma jiraan casuumaado sugaya.",
+        "filters": {
+          "all": "Dhammaan",
+          "closed": "La xiray",
+          "pending": "Sugaya"
+        },
         "invitedEmail": "Iimaylka la casuumay",
         "loadError": "Casuumaadaha lama soo dejin karin.",
         "modifiedAt": "La beddelay",
@@ -248,7 +254,7 @@
           "pending": "Sugaya",
           "revoked": "Laga noqday"
         },
-        "title": "Casuumaadaha Sugaya"
+        "title": "Casuumaadaha"
       },
       "organizations": {
         "actions": "Ficillo",

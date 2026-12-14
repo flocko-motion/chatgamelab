@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "작업",
-        "empty": "대기 중인 초대가 없습니다.",
+        "empty": "초대가 없습니다.",
+        "emptyPending": "대기 중인 초대가 없습니다.",
+        "filters": {
+          "all": "전체",
+          "closed": "종료됨",
+          "pending": "대기 중"
+        },
         "invitedEmail": "초대한 이메일",
         "loadError": "초대를 불러오지 못했습니다.",
         "modifiedAt": "수정됨",
@@ -248,7 +254,7 @@
           "pending": "대기 중",
           "revoked": "취소됨"
         },
-        "title": "대기 중인 초대"
+        "title": "초대"
       },
       "organizations": {
         "actions": "작업",

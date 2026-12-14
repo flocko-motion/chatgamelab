@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Handlinger",
-        "empty": "Ingen afventende invitationer.",
+        "empty": "Ingen invitationer.",
+        "emptyPending": "Ingen afventende invitationer.",
+        "filters": {
+          "all": "Alle",
+          "closed": "Afsluttede",
+          "pending": "Afventende"
+        },
         "invitedEmail": "Inviteret e-mail",
         "loadError": "Invitationer kunne ikke indlæses.",
         "modifiedAt": "Ændret",
@@ -248,7 +254,7 @@
           "pending": "Afventer",
           "revoked": "Tilbagekaldt"
         },
-        "title": "Afventende invitationer"
+        "title": "Invitationer"
       },
       "organizations": {
         "actions": "Handlinger",

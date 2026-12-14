@@ -40,6 +40,16 @@ type InviteCard struct {
 
 	mayDelete bool
 	mayUse    bool
+	lapsed    bool // a link stored pending that has lapsed, handed out as expired
+}
+
+// lapse hands out a link still stored pending that expired or was followed as
+// often as it may be (usedUp) as expired: no one can act on it any more.
+// Answering it records that (checkAnswerable).
+func (c *InviteCard) lapse() {
+	if c.open() && c.Status == string(obj.InviteStatusPending) && usedUp(c.Invite) {
+		c.Status, c.lapsed = string(obj.InviteStatusExpired), true
+	}
 }
 
 // MayRevoke says whether the caller may revoke the invite: {Delete, Invite}
@@ -152,6 +162,7 @@ func loadInvites(ctx context.Context, p db.V2InvitesParams) ([]*InviteCard, erro
 		if r.MaxUses.Valid {
 			inv.MaxUses = &r.MaxUses.Int32
 		}
+		inv.lapse()
 		invites[i] = inv
 	}
 	return invites, nil
@@ -478,12 +489,12 @@ func checkAnswerable(ctx context.Context, inv *InviteCard) error {
 	if !inv.MayAnswer() {
 		return forbidden("this invite is for someone else")
 	}
-	if inv.Status != string(obj.InviteStatusPending) {
-		return conflict(obj.ErrCodeConflict, "this invite is %s, no longer pending", inv.Status)
-	}
-	if inv.open() && usedUp(inv.Invite) {
+	if inv.lapsed {
 		_ = setInviteStatus(ctx, store.Queries(), inv.ID, obj.InviteStatusExpired)
 		return conflict(obj.ErrCodeConflict, "this invite link has expired")
+	}
+	if inv.Status != string(obj.InviteStatusPending) {
+		return conflict(obj.ErrCodeConflict, "this invite is %s, no longer pending", inv.Status)
 	}
 	return nil
 }

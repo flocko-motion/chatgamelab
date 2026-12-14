@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Eylemler",
-        "empty": "Bekleyen davet yok.",
+        "empty": "Davet yok.",
+        "emptyPending": "Bekleyen davet yok.",
+        "filters": {
+          "all": "Tümü",
+          "closed": "Kapanan",
+          "pending": "Bekleyen"
+        },
         "invitedEmail": "Davet edilen e-posta",
         "loadError": "Davetler yüklenemedi.",
         "modifiedAt": "Güncellendi",
@@ -248,7 +254,7 @@
           "pending": "Beklemede",
           "revoked": "İptal edildi"
         },
-        "title": "Bekleyen Davetler"
+        "title": "Davetler"
       },
       "organizations": {
         "actions": "Eylemler",

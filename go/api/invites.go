@@ -47,6 +47,15 @@ func (ListAllInvitesEndpoint) Handle(ctx context.Context, req ListAllInvitesReq)
 // InvitePageResp is a page of invites and the total.
 type InvitePageResp = wire.Page[wire.InviteCardView]
 
+// InviteStatusFilter narrows an invite list by status: pending, the invites
+// still to act on, or closed (accepted, declined, revoked or expired).
+type InviteStatusFilter string
+
+const (
+	InviteStatusFilterPending InviteStatusFilter = "pending"
+	InviteStatusFilterClosed  InviteStatusFilter = "closed"
+)
+
 // InviteSort orders an invite list; the default is modifiedAt, newest first.
 type InviteSort string
 
@@ -57,15 +66,16 @@ const (
 	InviteSortModifiedAt   InviteSort = "modifiedAt"
 )
 
-// ListAllInvitesReq sorts and pages the invite list.
+// ListAllInvitesReq filters, sorts and pages the invite list.
 type ListAllInvitesReq struct {
-	ListParams[NoFilter, InviteSort]
+	ListParams[InviteStatusFilter, InviteSort]
 }
 
-// InstitutionInvitesReq names an organisation, and sorts and pages its invites.
+// InstitutionInvitesReq names an organisation, and filters, sorts and pages
+// its invites.
 type InstitutionInvitesReq struct {
 	InstitutionID string `path:"institutionId"`
-	ListParams[NoFilter, InviteSort]
+	ListParams[InviteStatusFilter, InviteSort]
 }
 
 // ListInvitesByInstitutionEndpoint lists a page of an organisation's invites

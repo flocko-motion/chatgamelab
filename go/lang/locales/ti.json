@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "እቶም ተግባራት",
-        "empty": "ምትሕታዊ እቶት የለን።",
+        "empty": "ዕድመ የለን።",
+        "emptyPending": "ኣብ ምጽባይ ዘሎ ዕድመ የለን።",
+        "filters": {
+          "all": "ኩሎም",
+          "closed": "ዝተዓጽዉ",
+          "pending": "ኣብ ምጽባይ"
+        },
         "invitedEmail": "ዝተዋተነ ኢ-መይል",
         "loadError": "ዕድመታት ክጽዓኑ ኣይከኣሉን።",
         "modifiedAt": "ዝተስተኻኸለ ግዜ",
@@ -243,12 +249,12 @@
         "status": "ሁነታ",
         "statuses": {
           "accepted": "ተቐቢሉ",
-          "declined": "ተናቅፉ",
-          "expired": "ግዜ ውሑስ",
-          "pending": "ተመኺሑ",
-          "revoked": "ተደምሰሰ"
+          "declined": "ተነጺጉ",
+          "expired": "ግዜኡ ሓሊፉ",
+          "pending": "ኣብ ምጽባይ",
+          "revoked": "ተሰሪዙ"
         },
-        "title": "ምትሕታዊ እቶት"
+        "title": "ዕድመታት"
       },
       "organizations": {
         "actions": "እቶም ተግባራት",

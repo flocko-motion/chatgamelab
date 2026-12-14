@@ -6,6 +6,7 @@ import type {
   AcceptInviteResp,
   CreateInstitutionInviteReq,
   InviteCardView,
+  InviteStatusFilter,
   InviteSort,
   MessageResp,
   Error as ApiError,
@@ -31,6 +32,9 @@ export function useRevokeInvite() {
     onError: handleApiError,
   });
 }
+
+/** A filter of the invite list by status (the server's enum). */
+export type InviteListFilter = InviteStatusFilter;
 
 /** An order of the invite list (the server's enum). */
 export type InviteListSort = InviteSort;
