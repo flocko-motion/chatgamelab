@@ -30,8 +30,10 @@ func TestNPCLiveTypedLineReachesTheConversation(t *testing.T) {
 
 	w.Say("let me through")
 	awaitCall(t, first, "typed: let me through")
-	if got := next(t, said); got != "let me through" {
-		t.Errorf("said %q, want the typed line", got)
+	for _, want := range []string{"let me through", ""} {
+		if got := next(t, said); got != want {
+			t.Errorf("said %q, want %q: the typed line, closed", got, want)
+		}
 	}
 
 	first.hangUp("remote_hangup")
@@ -47,16 +49,16 @@ func TestNPCLiveTypedLineReachesTheConversation(t *testing.T) {
 	}
 }
 
-// The player's spoken words reach the page as they are transcribed, on their
-// own stream, and the line closes once the character answers: the player
-// sees what was understood.
+// The player's spoken words reach the page on said as they are transcribed,
+// the line closing once the character answers or the player types: the
+// player sees what was understood, and a typed line stands on its own.
 func TestNPCLiveShowsWhatThePlayerSaid(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
 	live := newScriptedLive()
 	w := hangupWiring(t, live)
-	heard := streamOf(w, "heard")
+	said := streamOf(w, "said")
 	invites := w.Live.Invitations()
 	w.Graph.Start(ctx)
 	nextInvitation(t, invites)
@@ -68,8 +70,19 @@ func TestNPCLiveShowsWhatThePlayerSaid(t *testing.T) {
 	c.events <- adapters.LiveEvent{Kind: adapters.EventText, Speaker: adapters.SpeakerCharacter, Text: "No."}
 
 	for _, want := range []string{"Can I", " pass?", ""} {
-		if got := next(t, heard); got != want {
-			t.Errorf("heard %q, want %q", got, want)
+		if got := next(t, said); got != want {
+			t.Errorf("said %q, want %q", got, want)
+		}
+	}
+
+	c.events <- adapters.LiveEvent{Kind: adapters.EventText, Speaker: adapters.SpeakerPlayer, Text: "Please"}
+	if got := next(t, said); got != "Please" {
+		t.Fatalf("said %q, want the spoken word", got)
+	}
+	w.Say("I have a pass")
+	for _, want := range []string{"", "I have a pass", ""} {
+		if got := next(t, said); got != want {
+			t.Errorf("said %q, want %q: the spoken line closed, then the typed one", got, want)
 		}
 	}
 }

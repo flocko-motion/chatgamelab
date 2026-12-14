@@ -197,6 +197,15 @@ func (g *Graph) ConnectSecondaryTextOut(src SecondaryTextOut, dst TextIn) {
 	})
 }
 
+// ConnectPlayerLines wires the player's words, as a conversation understood
+// them, into a block's text input.
+func (g *Graph) ConnectPlayerLines(src PlayerLinesOut, dst TextIn) {
+	stream := src.PlayerLinesOutPort()
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.TextInPort(), seen)
+	})
+}
+
 // ConnectField wires one field of a structured reply into a block's text
 // input: the wire takes the field, so a reply with several feeds several
 // blocks, each the part it reads. A field the reply's schema lacks is a

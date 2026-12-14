@@ -607,7 +607,7 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	expand.Series, image.Series = scenes, scenes
 
 	outText := blocks.NewPlayerOutputStream("out-text", "text")
-	outSaid := blocks.NewPlayerOutputText("out-said", "said")
+	outSaid := blocks.NewPlayerOutputLines("out-said", "said")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 	outProps := blocks.NewPlayerOutputProps("out-props", "props")
