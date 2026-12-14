@@ -97,7 +97,7 @@
   table.sum th, table.sum td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
   table.sum th { font-size: 12px; color: var(--muted); font-weight: 600; }
   table.sum td.num, table.sum th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  table.sum td.model { font-weight: 600; }
+  table.sum td.model { font-weight: 600; white-space: nowrap; }
   .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 22px; }
   #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; z-index: 20;
     align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px; }
@@ -108,6 +108,20 @@
     color: #fff; border: 0; font-size: 28px; width: 48px; height: 64px; border-radius: 8px; cursor: pointer; }
   #lightbox .prev { left: 14px; } #lightbox .next { right: 14px; }
   #lightbox .close { position: absolute; top: 14px; right: 16px; background: none; border: 0; color: #fff; font-size: 28px; cursor: pointer; }
+  .tab { cursor: pointer; border: 0; background: none; font: inherit; }
+  .tab.disabled { cursor: default; opacity: .6; }
+  .textbox { white-space: pre-wrap; font-size: 14px; line-height: 1.55; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; padding: 12px 14px; max-height: 360px; overflow-y: auto; }
+  .texts { display: flex; gap: 10px; flex-wrap: wrap; }
+  .texts > div { width: min(420px, 100%); }
+  .texts.single > div { width: min(760px, 100%); }
+  .cutmark { color: var(--muted); font-style: italic; }
+  audio { width: 100%; max-width: 520px; display: block; margin-bottom: 6px; }
+  .heardtable { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .heardtable td, .heardtable th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .heardtable th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .wer0 { color: var(--ok); font-weight: 600; } .werbad { color: var(--err); font-weight: 600; }
+  .sectionhead { margin: 26px 0 10px; font-size: 18px; }
   .comingsoon { padding: 40px; text-align: center; color: var(--muted); }
   @media (max-width: 800px) {
     .layout { grid-template-columns: 1fr; }
@@ -123,9 +137,9 @@
 <header>
   <h1>KI-Benchmark</h1>
   <nav class="tabs">
-    <span class="tab active">Bilder</span>
-    <span class="tab" title="kommt später">Texte <small>(bald)</small></span>
-    <span class="tab" title="kommt später">Audio <small>(bald)</small></span>
+    <button class="tab active" data-kind="image">Bilder</button>
+    <button class="tab" data-kind="text">Texte</button>
+    <button class="tab" data-kind="audio">Audio</button>
   </nav>
 </header>
 <div class="layout">
@@ -148,7 +162,10 @@
 </div>
 
 <script>
-const S = { server: null, runs: [], view: { type: "new" }, extraModels: [], form: null, msg: "" };
+const S = { server: null, runs: [], kind: "image", view: { type: "new" }, extraModels: { image: [], text: [] }, forms: {}, msg: "" };
+const cfg = () => S.server?.[S.kind] || {};
+const kindOf = (r) => r.kind || "image";
+const kindRuns = () => S.runs.filter(r => kindOf(r) === S.kind);
 const QORDER = ["low", "medium", "high"];
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -157,15 +174,15 @@ const ct = (usd) => usd == null ? "–" : nf(usd * 100 < 1 ? 2 : usd * 100 < 10 
 const per1000 = (usd) => usd == null ? "–" : nf(2).format(usd * 1000) + " $";
 const sec = (s) => s == null ? "–" : nf(1).format(s) + " s";
 const secC = (s) => { if (s == null) return "–"; const c = s > 45 ? "tooslow" : s > 30 ? "slow" : ""; return c ? `<span class="${c}">${sec(s)}</span>` : sec(s); };
-const deprecated = (m) => (S.server?.image.deprecated || []).includes(m);
+const deprecated = (m) => (cfg().deprecated || []).includes(m);
 const depTag = (m) => deprecated(m) ? ' <span class="tag dep" title="Von OpenAI als „Deprecated“ markiert – wird abgeschaltet">veraltet</span>' : "";
-const provisional = (m) => (S.server?.image.provisional_prices || []).includes(m);
+const provisional = (m) => (cfg().provisional_prices || []).includes(m);
 const int = (n) => n == null ? "–" : nf(0).format(n);
 const median = (a) => { if (!a.length) return null; const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
 const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const when = (iso) => { const d = new Date(iso); return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); };
 const whenShort = (iso) => { const d = new Date(iso); return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + " · " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); };
-const modelOrder = (m) => { const i = (S.server?.image.model_order || []).indexOf(m); return i < 0 ? 99 : i; };
+const modelOrder = (m) => { const i = (cfg().model_order || []).indexOf(m); return i < 0 ? 999 : i; };
 const byModelOrder = (a, b) => modelOrder(a) - modelOrder(b) || a.localeCompare(b);
 
 async function api(path, body) {
@@ -212,14 +229,15 @@ function estimatePerImage(model, quality, size) {
 function renderSidebar() {
   document.querySelectorAll("aside .navbtn[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === S.view.type));
   const list = $("#runlist");
-  const runs = [...S.runs].reverse();
+  const runs = [...kindRuns()].reverse();
+  document.querySelectorAll(".tab[data-kind]").forEach(b => b.classList.toggle("active", b.dataset.kind === S.kind));
   if (!runs.length) { list.innerHTML = `<div class="muted small" style="padding:6px 10px">Noch keine Läufe.</div>`; return; }
   list.innerHTML = runs.map(r => {
     const t = runTotals(r);
     const status = r.status === "done" ? "" : `<span class="badge ${r.status}">${{ running: "läuft", stopped: "abgebrochen", error: "Fehler" }[r.status] || r.status}</span>`;
     return `<button class="navbtn ${S.view.type === "run" && S.view.id === r.id ? "active" : ""}" data-run="${esc(r.id)}">
       ${esc(whenShort(r.started))} ${status}
-      <span class="sub">${t.n} Bilder · ${ct(t.cost)}${r.label ? " · " + esc(r.label) : ""}</span></button>`;
+      <span class="sub">${kindOf(r) === "audio" ? (r.test === "hearing" ? "Spracheingabe" : "Vorlesen") + " · " : ""}${t.n} ${{ text: "Texte", audio: r.test === "hearing" ? "Eingaben" : "Antworten" }[kindOf(r)] || "Bilder"} · ${ct(t.cost)}${r.label ? " · " + esc(r.label) : ""}</span></button>`;
   }).join("");
 }
 
@@ -229,17 +247,31 @@ function progressHtml() {
   if (!s?.busy) return "";
   const c = s.current;
   const pct = c ? Math.round(100 * c.done / c.total) : 0;
-  const what = c ? `Lauf ${c.job_nr} von ${c.job_total} · Bild ${c.done + 1} von ${c.total}: <b>${esc(c.label)}</b>` : "Startet …";
+  const what = c ? `Lauf ${c.job_nr} von ${c.job_total} · Schritt ${c.done + 1} von ${c.total}: <b>${esc(c.label)}</b>` : "Startet …";
   const more = s.queued ? ` · danach noch ${s.queued} Lauf/Läufe` : "";
   return `<div class="progress"><span>⏳ ${what}${more}</span><div class="bar"><div style="width:${pct}%"></div></div>
     <button class="secondary" id="stopbtn" ${s.stopping ? "disabled" : ""}>${s.stopping ? "Wird gestoppt …" : "Stoppen"}</button></div>`;
 }
 
 /* ---------- Ansicht: Neuer Test ---------- */
+function keyBlockHtml() {
+  const s = S.server;
+  return s.has_key
+    ? `<div class="row"><span class="ok">✓ OpenAI-Schlüssel ist hinterlegt (${esc(s.key_hint)})</span>
+         <button class="secondary" id="forgetkey">Schlüssel entfernen</button></div>`
+    : `<div class="stack" style="gap:8px">
+         <div><b>OpenAI-API-Schlüssel</b><div class="muted small">Wird nur auf diesem Rechner benutzt und direkt an OpenAI geschickt.</div></div>
+         <div class="row"><input type="password" id="keyinput" placeholder="sk-…" style="flex:1;min-width:240px" autocomplete="off">
+           <button class="primary" id="savekey">Prüfen &amp; speichern</button></div>
+         <label class="row small" style="gap:6px"><input type="checkbox" id="remember" checked> im Mac-Schlüsselbund merken (dann muss ich ihn nicht wieder eingeben)</label>
+       </div>`;
+}
 function renderNew() {
+  if (S.kind === "text") return renderNewText();
+  if (S.kind === "audio") return renderNewAudio();
   const s = S.server, im = s.image;
-  const f = S.form ??= { models: [...im.default_models], qualities: [...im.qualities], size: im.sizes[0], prompt: im.default_prompt, count: 2, label: "", max_seconds: im.default_max_seconds };
-  const allModels = [...new Set([...im.default_models, ...S.extraModels, ...f.models])].sort(byModelOrder);
+  const f = S.forms.image ??= { models: [...im.default_models], qualities: [...im.qualities], size: im.sizes[0], prompt: im.default_prompt, count: 2, label: "", max_seconds: im.default_max_seconds };
+  const allModels = [...new Set([...im.default_models, ...S.extraModels.image, ...f.models])].sort(byModelOrder);
   const keyBlock = s.has_key
     ? `<div class="row"><span class="ok">✓ OpenAI-Schlüssel ist hinterlegt (${esc(s.key_hint)})</span>
          <button class="secondary" id="forgetkey">Schlüssel entfernen</button></div>`
@@ -322,11 +354,14 @@ const fmtRating = (v) => v == null ? "–" : `<span class="rv" style="color:${ra
 let LB = []; // Bilder für die Großansicht der aktuellen Seite
 
 function renderRun(id) {
-  const idx = S.runs.findIndex(r => r.id === id);
-  const run = S.runs[idx];
+  const runs = kindRuns();
+  const idx = runs.findIndex(r => r.id === id);
+  const run = runs[idx];
   if (!run) { S.view = { type: "new" }; return render(); }
+  if (kindOf(run) === "text") return renderRunText(run, runs[idx - 1], runs[idx + 1]);
+  if (kindOf(run) === "audio") return renderRunAudio(run, runs[idx - 1], runs[idx + 1]);
   const t = runTotals(run);
-  const older = S.runs[idx - 1], newer = S.runs[idx + 1];
+  const older = runs[idx - 1], newer = runs[idx + 1];
   LB = [];
   const pending = run.status === "running";
   const groups = groupByModel(runRecords(run));
@@ -368,9 +403,11 @@ function renderRun(id) {
 
 /* ---------- Ansicht: alle Läufe zusammen ---------- */
 function renderSummary() {
-  const prompts = [...new Set(S.runs.map(r => r.prompt))];
+  if (S.kind === "text") return renderSummaryText();
+  if (S.kind === "audio") return renderSummaryAudio();
+  const prompts = [...new Set(kindRuns().map(r => r.prompt))];
   const pf = S.view.prompt ?? (prompts.length ? prompts.length - 1 : 0);
-  const runs = S.runs.filter(r => prompts[pf] === undefined || r.prompt === prompts[pf]);
+  const runs = kindRuns().filter(r => prompts[pf] === undefined || r.prompt === prompts[pf]);
   const items = runs.flatMap(r => runRecords(r).map(x => ({ ...x, run: r })));
   const groups = groupByModel(items);
   LB = [];
@@ -403,11 +440,359 @@ function renderSummary() {
       <div class="muted small">${runs.length} Lauf/Läufe mit diesem Prompt · Zeiten als Median (mittlerer Wert), darunter schnellster – langsamster Lauf ·
         <span class="slow">gelb</span> = über 30 s, <span class="tooslow">rot</span> = über 45 s.</div></div>
       ${prompts.length > 1 ? `<label class="small">Prompt <select id="promptfilter">${prompts.map((p, i) =>
-        `<option value="${i}" ${i === pf ? "selected" : ""}>${esc(p.slice(0, 60))}… (${S.runs.filter(r => r.prompt === p).length} Läufe)</option>`).join("")}</select></label>` : ""}
+        `<option value="${i}" ${i === pf ? "selected" : ""}>${esc(p.slice(0, 60))}… (${kindRuns().filter(r => r.prompt === p).length} Läufe)</option>`).join("")}</select></label>` : ""}
     </div>
     ${rows ? `<div class="tablewrap"><table class="sum"><tr><th>Modell</th><th>Qualität</th><th class="num">Bilder</th><th class="num">Ø Eindruck</th><th class="num">Dauer</th>
       <th class="num">Ø Bild-Tokens</th><th class="num">Ø Kosten/Bild</th><th class="num">1000 Bilder</th></tr>${rows}</table></div>` : `<div class="muted">Noch keine Läufe.</div>`}
     ${sections}`;
+}
+
+/* ================= TEXTE ================= */
+const reasoningTok = (u) => u?.output_tokens_details?.reasoning_tokens || 0;
+const visibleTok = (u) => u ? (u.output_tokens || 0) - reasoningTok(u) : null;
+function tokPerSec(rec) {
+  const v = visibleTok(rec.usage);
+  if (v == null || rec.final_s == null || rec.ttft_s == null) return null;
+  const dt = rec.final_s - rec.ttft_s;
+  return dt > 0 ? v / dt : null;
+}
+const tps = (v) => v == null ? "–" : nf(0).format(v) + " Tok/s";
+function textEstimate(model, maxTokens, promptChars) {
+  const hist = kindRuns().filter(r => r.max_tokens === maxTokens).flatMap(runRecords)
+    .filter(x => x.model === model && !x.rec.error && x.rec.cost_usd != null);
+  if (hist.length) return { usd: avg(hist.map(x => x.rec.cost_usd)), secs: median(hist.map(x => x.rec.final_s)) };
+  const p = cfg().prices_per_million?.[model];
+  return { usd: p ? (promptChars / 4 * p.in + maxTokens * p.out) / 1e6 : null, secs: null };
+}
+
+function renderNewText() {
+  const s = S.server, tx = s.text;
+  const f = S.forms.text ??= { models: [...tx.default_models], prompt: tx.default_prompt, max_tokens: tx.default_max_tokens,
+    count: 2, label: "", max_seconds: tx.default_max_seconds };
+  const allModels = [...new Set([...tx.default_models, ...S.extraModels.text, ...f.models])].sort(byModelOrder);
+  let est = 0, secs = 0, unknown = false, timeKnown = true;
+  for (const m of f.models) {
+    const e = textEstimate(m, f.max_tokens, f.prompt.length);
+    if (e.usd == null) unknown = true; else est += e.usd;
+    if (e.secs != null) secs += e.secs; else timeKnown = false;
+  }
+  $("#main").innerHTML = `${progressHtml()}
+  <div class="stack" style="max-width:900px">
+    <div><h2>Neuer Text-Test</h2><div class="muted">Alle angehakten Modelle schreiben dieselbe Geschichte und werden nach genau gleich vielen Ausgabe-Tokens abgeschnitten. So sind Tempo und Kosten direkt vergleichbar.</div></div>
+    ${S.msg ? `<div class="card ${S.msg.startsWith("✓") ? "ok" : "err"}">${esc(S.msg)}</div>` : ""}
+    <div class="card">${keyBlockHtml()}</div>
+    <div class="card stack">
+      <div><b>Modelle</b>
+        <div class="row" style="margin-top:6px">${allModels.map(m => {
+          const p = tx.prices_per_million[m];
+          const tag = p ? `<span class="muted small">${nf(2).format(p.in)} / ${nf(2).format(p.out)} $</span>` : '<span class="tag">Preis unbekannt</span>';
+          return `<label class="chk"><input type="checkbox" data-model="${esc(m)}" ${f.models.includes(m) ? "checked" : ""}> ${esc(m)}${depTag(m)} ${tag}</label>`;
+        }).join("")}
+        <button class="secondary" id="findmodels" ${s.has_key ? "" : "disabled"}>Weitere Modelle bei OpenAI suchen</button></div>
+        <div class="muted small" style="margin-top:4px">Preise: Eingabe / Ausgabe in $ pro 1 Mio. Tokens (offizielle Liste, Stand 25.11.2026).</div>
+      </div>
+      <div class="row">
+        <label title="Nach so vielen Ausgabe-Tokens wird jede Antwort abgeschnitten">Abschneiden nach
+          <select id="maxtok">${[...new Set([...tx.token_choices, f.max_tokens])].sort((a, b) => a - b).map(n =>
+            `<option value="${n}" ${n === f.max_tokens ? "selected" : ""}>${nf(0).format(n)} Tokens (≈ ${nf(0).format(n * 0.7)} Wörter)</option>`).join("")}</select></label>
+        <label>Anzahl Läufe <input type="number" id="count" min="1" max="10" value="${f.count}" style="width:70px"></label>
+        <label title="Antworten, die länger brauchen, werden abgebrochen">Zeitlimit <input type="number" id="maxsec" min="5" max="600" value="${f.max_seconds}" style="width:70px"> s</label>
+        <label>Notiz (optional) <input type="text" id="label" value="${esc(f.label)}" style="width:200px"></label>
+      </div>
+      <div><div class="row" style="justify-content:space-between"><b>Prompt</b>
+          <button class="secondary small" id="resetprompt">Standard-Prompt wiederherstellen</button></div>
+        <textarea id="prompt" style="margin-top:6px;min-height:160px">${esc(f.prompt)}</textarea>
+        <div class="muted small">Tipp: Die Geschichte soll länger sein als das Limit, damit wirklich jedes Modell abgeschnitten wird.</div></div>
+      <div class="row" style="justify-content:space-between">
+        <div class="small">
+          <b>${f.models.length * f.count} Antworten</b> (${f.models.length} pro Lauf × ${f.count})
+          · geschätzt <b>${ct(est * f.count)}</b>${unknown ? " + Modelle mit unbekanntem Preis" : ""}
+          ${timeKnown && secs ? ` · Dauer ca. ${Math.round(secs * f.count / 6) / 10} min` : ""}
+          <div class="muted">Denkende Modelle laufen mit dem niedrigsten möglichen Denkaufwand. Ihre Denk-Tokens zählen zum Limit und werden mitbezahlt – die Seite zeigt sie getrennt.</div>
+        </div>
+        <button class="primary" id="start" ${s.has_key && f.models.length ? "" : "disabled"}>Test starten</button>
+      </div>
+    </div>
+  </div>`;
+}
+function readTextForm() {
+  const f = S.forms.text; if (!f) return;
+  f.models = [...document.querySelectorAll("[data-model]:checked")].map(e => e.dataset.model);
+  f.max_tokens = parseInt($("#maxtok").value) || 400;
+  f.count = Math.max(1, Math.min(10, parseInt($("#count").value) || 1));
+  f.max_seconds = Math.max(5, Math.min(600, parseInt($("#maxsec").value) || 60));
+  f.prompt = $("#prompt").value;
+  f.label = $("#label").value;
+}
+
+function textBox(rec, runId, model, wide) {
+  if (rec.error) return `<div class="placeholder err" style="aspect-ratio:auto;min-height:80px">${esc(rec.error)}</div>`;
+  if (rec.final_s == null) return `<div class="placeholder" style="aspect-ratio:auto;min-height:80px">wird geschrieben …</div>`;
+  const cut = rec.status === "incomplete" ? `<span class="cutmark"> … [abgeschnitten]</span>` : "";
+  return `<div><div class="textbox">${esc(rec.text || "")}${cut}</div>${ratingHtml(runId, model, "text", rec.run || 1, rec.rating)}</div>`;
+}
+function textStats(rec, model) {
+  const u = rec.usage;
+  if (rec.error) return `<span class="err small">${rec.timeout ? "zu langsam" : "fehlgeschlagen"}</span>`;
+  return `<dl>
+    <dt>Eindruck</dt><dd><b>${rec.rating == null ? "–" : fmtRating(rec.rating)}</b></dd>
+    <dt>Erstes Wort</dt><dd>${secC(rec.ttft_s)}</dd>
+    <dt>Gesamtzeit</dt><dd><b>${secC(rec.final_s)}</b></dd>
+    <dt>Tempo</dt><dd>${tps(tokPerSec(rec))}</dd>
+    <dt>Ausgabe</dt><dd>${int(u?.output_tokens)} Tok.</dd>
+    ${reasoningTok(u) ? `<dt>davon Denken</dt><dd>${int(reasoningTok(u))} Tok.</dd>` : ""}
+    <dt>Eingabe</dt><dd>${int(u?.input_tokens)} Tok.</dd>
+    <dt>Kosten</dt><dd><b>${ct(rec.cost_usd)}</b></dd>
+    <dt>1000 Antw.</dt><dd>${per1000(rec.cost_usd)}</dd>
+    ${rec.effort ? `<dt>Denkaufwand</dt><dd>${esc(rec.effort)}</dd>` : ""}</dl>`;
+}
+
+function renderRunText(run, older, newer) {
+  const t = runTotals(run);
+  const groups = groupByModel(runRecords(run));
+  const sections = groups.map(g => {
+    const { rec } = g.q.text[0];
+    return `<section class="model"><h3>${esc(g.model)}${depTag(g.model)}</h3>
+      <div class="qrow"><div class="qmeta">${textStats(rec, g.model)}</div>
+      <div class="texts single">${textBox(rec, run.id, g.model)}</div></div></section>`;
+  }).join("");
+  $("#main").innerHTML = `${progressHtml()}
+    <div class="runhead">
+      <div><h2>Text-Lauf vom ${esc(when(run.started))}</h2>
+        <div class="muted small">abgeschnitten nach ${int(run.max_tokens)} Ausgabe-Tokens · Zeitlimit ${run.max_seconds} s${run.label ? " · " + esc(run.label) : ""}${run.status !== "done" ? ` · <span class="badge ${run.status}">${{ running: "läuft", stopped: "abgebrochen", error: "Fehler" }[run.status]}</span>` : ""}</div>
+        <div class="kpis">
+          <div class="kpi"><b>${t.n}</b><span>Antworten${t.errors ? ` · ${t.errors} Fehler` : ""}</span></div>
+          <div class="kpi"><b>${ct(t.cost)}</b><span>Kosten gesamt (berechnet)</span></div>
+        </div></div>
+      <div class="row">
+        <button class="secondary" data-run="${older ? esc(older.id) : ""}" ${older ? "" : "disabled"} title="Taste ←">‹ älterer Lauf</button>
+        <button class="secondary" data-run="${newer ? esc(newer.id) : ""}" ${newer ? "" : "disabled"} title="Taste →">neuerer Lauf ›</button>
+      </div>
+    </div>
+    <details class="prompt"><summary>Prompt anzeigen</summary><pre>${esc(run.prompt)}</pre></details>
+    ${sections || `<div class="muted">${run.status === "running" ? "Die erste Antwort wird gerade geschrieben …" : "Keine Ergebnisse."}</div>`}
+    <p class="muted small">Erstes Wort = Wartezeit bis der erste Text ankommt (das spürt der Spieler). Tempo = sichtbare Tokens pro Sekunde ab dem ersten Wort. Kosten = gemeldete Tokens × offizielle Preisliste; Denk-Tokens werden als Ausgabe bezahlt.</p>`;
+}
+
+function renderSummaryText() {
+  const all = kindRuns();
+  const keys = [...new Set(all.map(r => r.max_tokens + "|" + r.prompt))];
+  const pf = S.view.prompt ?? (keys.length ? keys.length - 1 : 0);
+  const runs = all.filter(r => keys[pf] === undefined || r.max_tokens + "|" + r.prompt === keys[pf]);
+  const items = runs.flatMap(r => runRecords(r).map(x => ({ ...x, run: r })));
+  const groups = groupByModel(items);
+  const rows = groups.map(g => {
+    const list = g.q.text, ok = list.filter(x => !x.rec.error);
+    const rated = ok.map(x => x.rec.rating).filter(v => v != null);
+    const ttft = ok.map(x => x.rec.ttft_s).filter(v => v != null), fin = ok.map(x => x.rec.final_s).filter(v => v != null);
+    const cost = avg(ok.map(x => x.rec.cost_usd).filter(v => v != null));
+    const think = avg(ok.map(x => reasoningTok(x.rec.usage)));
+    return `<tr><td class="model">${esc(g.model)}${depTag(g.model)}</td>
+      <td class="num">${ok.length}${list.length > ok.length ? ` <span class="err">(+${list.length - ok.length} Fehler)</span>` : ""}</td>
+      <td class="num"><b>${fmtRating(avg(rated))}</b>${rated.length ? `<br><span class="muted small">${rated.length} von ${ok.length}</span>` : ""}</td>
+      <td class="num">${secC(median(ttft))}</td>
+      <td class="num"><b>${secC(median(fin))}</b>${fin.length > 1 ? `<br><span class="muted small">${sec(Math.min(...fin))} – ${sec(Math.max(...fin))}</span>` : ""}</td>
+      <td class="num">${tps(median(ok.map(x => tokPerSec(x.rec)).filter(v => v != null)))}</td>
+      <td class="num">${think ? int(think) : "–"}</td>
+      <td class="num"><b>${ct(cost)}</b></td><td class="num">${per1000(cost)}</td></tr>`;
+  }).join("");
+  const sections = groups.map(g => `<section class="model"><h3>${esc(g.model)}${depTag(g.model)}</h3>
+    <div class="texts">${g.q.text.map(x => `<div><div class="muted small" style="margin-bottom:3px">${esc(whenShort(x.run.started))} · ${sec(x.rec.final_s)} · ${ct(x.rec.cost_usd)}</div>${textBox(x.rec, x.run.id, g.model)}</div>`).join("")}</div></section>`).join("");
+  $("#main").innerHTML = `${progressHtml()}
+    <div class="runhead"><div><h2>Alle Text-Läufe zusammen</h2>
+      <div class="muted small">${runs.length} Lauf/Läufe mit diesem Prompt und Limit · Zeiten als Median, darunter schnellster – langsamster Lauf.</div></div>
+      ${keys.length > 1 ? `<label class="small">Prompt / Limit <select id="promptfilter">${keys.map((k, i) => {
+        const [mt, pr] = [k.split("|")[0], k.slice(k.indexOf("|") + 1)];
+        return `<option value="${i}" ${i === pf ? "selected" : ""}>${mt} Tok. · ${esc(pr.slice(0, 50))}… (${all.filter(r => r.max_tokens + "|" + r.prompt === k).length} Läufe)</option>`;
+      }).join("")}</select></label>` : ""}
+    </div>
+    ${rows ? `<div class="tablewrap"><table class="sum"><tr><th>Modell</th><th class="num">Antworten</th><th class="num">Ø Eindruck</th>
+      <th class="num">Erstes Wort</th><th class="num">Gesamtzeit</th><th class="num">Tempo</th><th class="num">Ø Denk-Tokens</th>
+      <th class="num">Ø Kosten/Antwort</th><th class="num">1000 Antworten</th></tr>${rows}</table></div>` : `<div class="muted">Noch keine Text-Läufe.</div>`}
+    ${sections}`;
+}
+
+/* ================= AUDIO ================= */
+const pct = (v) => v == null ? "–" : nf(0).format(v * 100) + " %";
+const perMin = (usd, secs) => usd == null || !secs ? null : usd / secs * 60;
+const minPrice = (usd) => usd == null ? "–" : nf(2).format(usd * 100) + " ct/min";
+const aPrice = (m) => cfg().prices?.[m];
+function priceTag(m) {
+  const p = aPrice(m);
+  if (!p) return '<span class="tag">Preis unbekannt</span>';
+  if (p.audio_out) return `<span class="muted small">Audio aus ${nf(0).format(p.audio_out)} $</span>`;
+  if (p.audio_in && p.text_in != null) return `<span class="muted small">Audio ein ${nf(2).format(p.audio_in)} $</span>`;
+  return `<span class="muted small">${nf(4).format(p.per_minute)} $/min</span>`;
+}
+
+function renderNewAudio() {
+  const s = S.server, au = s.audio;
+  const f = S.forms.audio ??= { nmodels: [...au.narration_models], hmodels: [...au.hearing_models], voice: au.default_voice,
+    prompt: au.default_prompt, ncount: 2, hcount: 1, label: "", live_active: 10, live_standby: 5 };
+  const narrAll = [...new Set([...au.model_order.filter(m => m.startsWith("gpt-realtime")), ...f.nmodels])].sort(byModelOrder);
+  const hearAll = [...new Set([...au.model_order.filter(m => !m.startsWith("gpt-realtime")), ...f.hmodels])].sort(byModelOrder);
+  const chk = (list, sel, attr) => list.map(m => `<label class="chk"><input type="checkbox" ${attr}="${esc(m)}" ${sel.includes(m) ? "checked" : ""}> ${esc(m)}${depTag(m)} ${priceTag(m)}</label>`).join("");
+  const lp = au.live_prices["gpt-live-1"];
+  const liveCost = f.live_active * lp.active + f.live_standby * lp.standby;
+  $("#main").innerHTML = `${progressHtml()}
+  <div class="stack" style="max-width:900px">
+    <div><h2>Neuer Audio-Test</h2><div class="muted">Drei Sprachaufgaben, wie ChatGameLab v2 sie nutzt: Vorlesen (Narration), Spracheingabe (Voice input) und Live-Gespräch (Live voice).</div></div>
+    ${S.msg ? `<div class="card ${S.msg.startsWith("✓") ? "ok" : "err"}">${esc(S.msg)}</div>` : ""}
+    <div class="card">${keyBlockHtml()}</div>
+
+    <div class="card stack">
+      <div><h3>🔊 Vorlesen (Narration)</h3><div class="muted small">Das Modell schreibt eine kurze Szene und spricht sie – über die Realtime-API, genau wie v2. Gemessen: Zeit bis zum ersten Ton, Gesamtzeit, Länge der Sprache, Kosten pro Antwort und pro Minute Sprache. Zum Anhören wird jede Antwort gespeichert.</div></div>
+      <div class="row">${chk(narrAll, f.nmodels, "data-nmodel")}</div>
+      <div class="row">
+        <label>Stimme <select id="voice">${au.voices.map(v => `<option ${v === f.voice ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+        <label>Anzahl Läufe <input type="number" id="ncount" min="1" max="10" value="${f.ncount}" style="width:70px"></label>
+        <label>Notiz <input type="text" id="label" value="${esc(f.label)}" style="width:200px"></label>
+      </div>
+      <div><div class="row" style="justify-content:space-between"><b>Auftrag an die Erzählstimme</b>
+        <button class="secondary small" id="resetprompt">Standard wiederherstellen</button></div>
+        <textarea id="prompt" style="margin-top:6px;min-height:90px">${esc(f.prompt)}</textarea></div>
+      <div class="row" style="justify-content:space-between">
+        <span class="small muted">${f.nmodels.length * f.ncount} Antworten · grob 1,5–6 ct pro Antwort</span>
+        <button class="primary" id="startNarration" ${s.has_key && f.nmodels.length ? "" : "disabled"}>Vorlese-Test starten</button></div>
+    </div>
+
+    <div class="card stack">
+      <div><h3>🎤 Spracheingabe (Voice input)</h3><div class="muted small">Drei gesprochene Spielereingaben (erzeugt mit der deutschen Mac-Stimme „Anna“, Originaltext bekannt). Gemessen: Dauer, Kosten und Genauigkeit (Anteil richtig verstandener Wörter). gpt-audio-* wird wie in v2 abgefragt, die Transkriptionsmodelle sind günstigere Alternativen.</div></div>
+      <div class="row">${chk(hearAll, f.hmodels, "data-hmodel")}</div>
+      <div class="small">${au.clips.map(c => `<div>„${esc(c.text)}“</div>`).join("")}</div>
+      <div class="row" style="justify-content:space-between">
+        <label>Anzahl Läufe <input type="number" id="hcount" min="1" max="10" value="${f.hcount}" style="width:70px"></label>
+        <span class="small muted">${f.hmodels.length * au.clips.length * f.hcount} Eingaben · zusammen meist unter 1 ct</span>
+        <button class="primary" id="startHearing" ${s.has_key && f.hmodels.length ? "" : "disabled"}>Spracheingabe-Test starten</button></div>
+    </div>
+
+    <div class="card stack">
+      <div><h3>💬 Live-Gespräch (Live voice, gpt-live-1)</h3><div class="muted small">GPT-Live wird nicht pro Token, sondern pro Minute offener Sitzung abgerechnet: ${nf(2).format(lp.active * 100)} ct/min, während gesprochen wird, ${nf(2).format(lp.standby * 100)} ct/min im Leerlauf. Tempo und Qualität lassen sich nur in einem echten Gespräch mit Mikrofon prüfen – hier deshalb nur die Kostenrechnung.</div></div>
+      <div class="row">
+        <label>aktive Minuten <input type="number" id="liveact" min="0" max="600" value="${f.live_active}" style="width:80px"></label>
+        <label>Leerlauf-Minuten <input type="number" id="livestb" min="0" max="600" value="${f.live_standby}" style="width:80px"></label>
+        <span>→ <b>${nf(1).format(liveCost * 100)} ct</b> pro Spielsitzung · ${nf(0).format(liveCost * 1000)} $ für 1000 Sitzungen</span>
+      </div>
+    </div>
+  </div>`;
+}
+function readAudioForm() {
+  const f = S.forms.audio; if (!f) return;
+  f.nmodels = [...document.querySelectorAll("[data-nmodel]:checked")].map(e => e.dataset.nmodel);
+  f.hmodels = [...document.querySelectorAll("[data-hmodel]:checked")].map(e => e.dataset.hmodel);
+  f.voice = $("#voice").value; f.prompt = $("#prompt").value; f.label = $("#label").value;
+  f.ncount = Math.max(1, Math.min(10, parseInt($("#ncount").value) || 1));
+  f.hcount = Math.max(1, Math.min(10, parseInt($("#hcount").value) || 1));
+  f.live_active = Math.max(0, parseFloat($("#liveact").value) || 0);
+  f.live_standby = Math.max(0, parseFloat($("#livestb").value) || 0);
+}
+
+function narrStats(rec) {
+  const u = rec.usage;
+  if (rec.error) return `<span class="err small">${rec.timeout ? "zu langsam" : "fehlgeschlagen"}</span>`;
+  return `<dl>
+    <dt>Eindruck</dt><dd><b>${rec.rating == null ? "–" : fmtRating(rec.rating)}</b></dd>
+    <dt>Erster Ton</dt><dd>${secC(rec.ttfa_s)}</dd>
+    <dt>Gesamtzeit</dt><dd>${secC(rec.final_s)}</dd>
+    <dt>Sprachdauer</dt><dd><b>${sec(rec.audio_s)}</b></dd>
+    <dt>Audio-Tokens</dt><dd>${int(u?.audio_out)}</dd>
+    <dt>Text-Tokens</dt><dd>${int(u?.text_out)}</dd>
+    <dt>Kosten</dt><dd><b>${ct(rec.cost_usd)}</b></dd>
+    <dt>pro Minute</dt><dd>${minPrice(perMin(rec.cost_usd, rec.audio_s))}</dd>
+    <dt>1000 Antw.</dt><dd>${per1000(rec.cost_usd)}</dd></dl>`;
+}
+function narrBox(rec, runId, model) {
+  if (rec.error) return `<div class="placeholder err" style="aspect-ratio:auto;min-height:60px">${esc(rec.error)}</div>`;
+  if (!rec.file) return `<div class="placeholder" style="aspect-ratio:auto;min-height:60px">wird gesprochen …</div>`;
+  return `<div><audio controls preload="none" src="/results/${esc(runId)}/${esc(rec.file)}"></audio>
+    <details><summary class="small muted">Mitschrift</summary><div class="textbox" style="margin-top:4px">${esc(rec.transcript || "")}</div></details>
+    ${ratingHtml(runId, model, "narration", rec.run || 1, rec.rating)}</div>`;
+}
+function hearRows(list) {
+  return list.map(x => {
+    const r = x.rec;
+    const w = r.wer == null ? "–" : `<span class="${r.wer === 0 ? "wer0" : r.wer > 0.2 ? "werbad" : ""}">${pct(1 - r.wer)}</span>`;
+    return `<tr><td><audio controls preload="none" src="/results/${esc(r.clip_file || "")}" style="width:150px"></audio></td>
+      <td>${esc(r.reference || "")}</td><td>${r.error ? `<span class="err">${esc(r.error)}</span>` : esc(r.heard || "")}</td>
+      <td class="num">${w}</td><td class="num">${sec(r.final_s)}</td><td class="num">${ct(r.cost_usd)}</td></tr>`;
+  }).join("");
+}
+const hearHead = `<tr><th>Aufnahme</th><th>Gesagt</th><th>Verstanden</th><th class="num">richtig</th><th class="num">Zeit</th><th class="num">Kosten</th></tr>`;
+
+function renderRunAudio(run, older, newer) {
+  const t = runTotals(run);
+  const groups = groupByModel(runRecords(run));
+  const isN = run.test !== "hearing";
+  const sections = groups.map(g => {
+    if (isN) {
+      const { rec } = g.q.narration[0];
+      return `<section class="model"><h3>${esc(g.model)}${depTag(g.model)}</h3>
+        <div class="qrow"><div class="qmeta">${narrStats(rec)}</div><div>${narrBox(rec, run.id, g.model)}</div></div></section>`;
+    }
+    const list = Object.values(g.q).flat();
+    return `<section class="model"><h3>${esc(g.model)}${depTag(g.model)}</h3>
+      <div class="tablewrap"><table class="heardtable">${hearHead}${hearRows(list)}</table></div></section>`;
+  }).join("");
+  $("#main").innerHTML = `${progressHtml()}
+    <div class="runhead">
+      <div><h2>${isN ? "Vorlese-Test" : "Spracheingabe-Test"} vom ${esc(when(run.started))}</h2>
+        <div class="muted small">${isN ? `Stimme ${esc(run.voice)} · ` : ""}Zeitlimit ${run.max_seconds} s${run.label ? " · " + esc(run.label) : ""}${run.status !== "done" ? ` · <span class="badge ${run.status}">${{ running: "läuft", stopped: "abgebrochen", error: "Fehler" }[run.status]}</span>` : ""}</div>
+        <div class="kpis">
+          <div class="kpi"><b>${t.n}</b><span>${isN ? "Antworten" : "Eingaben"}${t.errors ? ` · ${t.errors} Fehler` : ""}</span></div>
+          <div class="kpi"><b>${ct(t.cost)}</b><span>Kosten gesamt (berechnet)</span></div>
+        </div></div>
+      <div class="row">
+        <button class="secondary" data-run="${older ? esc(older.id) : ""}" ${older ? "" : "disabled"}>‹ älterer Lauf</button>
+        <button class="secondary" data-run="${newer ? esc(newer.id) : ""}" ${newer ? "" : "disabled"}>neuerer Lauf ›</button>
+      </div>
+    </div>
+    ${isN ? `<details class="prompt"><summary>Auftrag anzeigen</summary><pre>${esc(run.instructions || "")}\n\n${esc(run.prompt)}</pre></details>` : ""}
+    ${sections || `<div class="muted">Läuft …</div>`}
+    <p class="muted small">${isN ? "Erster Ton = Wartezeit, bis der Spieler etwas hört. Kosten pro Minute = Kosten geteilt durch die Länge der Sprachausgabe; damit lassen sich Modelle fair vergleichen, auch wenn sie unterschiedlich lang erzählen." : "richtig = Anteil der Wörter, die genau so verstanden wurden (Groß-/Kleinschreibung und Satzzeichen zählen nicht)."}</p>`;
+}
+
+function renderSummaryAudio() {
+  const runs = kindRuns();
+  const items = runs.flatMap(r => runRecords(r).map(x => ({ ...x, run: r })));
+  const narr = groupByModel(items.filter(x => x.run.test !== "hearing"));
+  const hear = groupByModel(items.filter(x => x.run.test === "hearing"));
+  const nRows = narr.map(g => {
+    const list = g.q.narration || [], ok = list.filter(x => !x.rec.error);
+    const rated = ok.map(x => x.rec.rating).filter(v => v != null);
+    const cost = avg(ok.map(x => x.rec.cost_usd).filter(v => v != null));
+    const secs = ok.reduce((a, x) => a + (x.rec.audio_s || 0), 0), costSum = ok.reduce((a, x) => a + (x.rec.cost_usd || 0), 0);
+    return `<tr><td class="model">${esc(g.model)}${depTag(g.model)}</td><td class="num">${ok.length}</td>
+      <td class="num"><b>${fmtRating(avg(rated))}</b></td>
+      <td class="num">${secC(median(ok.map(x => x.rec.ttfa_s).filter(v => v != null)))}</td>
+      <td class="num">${secC(median(ok.map(x => x.rec.final_s).filter(v => v != null)))}</td>
+      <td class="num">${sec(avg(ok.map(x => x.rec.audio_s).filter(v => v != null)))}</td>
+      <td class="num"><b>${ct(cost)}</b></td><td class="num"><b>${minPrice(perMin(costSum, secs))}</b></td><td class="num">${per1000(cost)}</td></tr>`;
+  }).join("");
+  const hRows = hear.map(g => {
+    const list = Object.values(g.q).flat(), ok = list.filter(x => !x.rec.error);
+    const wers = ok.map(x => x.rec.wer).filter(v => v != null);
+    const cost = avg(ok.map(x => x.rec.cost_usd).filter(v => v != null));
+    const perfect = wers.filter(w => w === 0).length;
+    return `<tr><td class="model">${esc(g.model)}${depTag(g.model)}</td><td class="num">${ok.length}${list.length > ok.length ? ` <span class="err">(+${list.length - ok.length} Fehler)</span>` : ""}</td>
+      <td class="num"><b>${pct(wers.length ? 1 - avg(wers) : null)}</b></td><td class="num">${perfect} von ${wers.length}</td>
+      <td class="num">${sec(median(ok.map(x => x.rec.final_s).filter(v => v != null)))}</td>
+      <td class="num"><b>${ct(cost)}</b></td><td class="num">${per1000(cost)}</td></tr>`;
+  }).join("");
+  const lp = S.server.audio.live_prices["gpt-live-1"];
+  const players = narr.map(g => `<section class="model"><h3>${esc(g.model)}</h3><div class="texts">${(g.q.narration || []).map(x =>
+    `<div><div class="muted small" style="margin-bottom:3px">${esc(whenShort(x.run.started))} · Stimme ${esc(x.run.voice || "")} · ${sec(x.rec.audio_s)} · ${ct(x.rec.cost_usd)}</div>${narrBox(x.rec, x.run.id, g.model)}</div>`).join("")}</div></section>`).join("");
+  $("#main").innerHTML = `${progressHtml()}
+    <div class="runhead"><div><h2>Alle Audio-Läufe zusammen</h2>
+      <div class="muted small">${runs.length} Lauf/Läufe · Zeiten als Median.</div></div></div>
+    <h3 class="sectionhead">🔊 Vorlesen (Narration)</h3>
+    ${nRows ? `<div class="tablewrap"><table class="sum"><tr><th>Modell</th><th class="num">Antworten</th><th class="num">Ø Eindruck</th><th class="num">Erster Ton</th>
+      <th class="num">Gesamtzeit</th><th class="num">Ø Sprachdauer</th><th class="num">Ø Kosten/Antwort</th><th class="num">Kosten/Minute Sprache</th><th class="num">1000 Antworten</th></tr>${nRows}</table></div>` : `<div class="muted">Noch keine Vorlese-Tests.</div>`}
+    <h3 class="sectionhead">🎤 Spracheingabe (Voice input)</h3>
+    ${hRows ? `<div class="tablewrap"><table class="sum"><tr><th>Modell</th><th class="num">Eingaben</th><th class="num">Genauigkeit</th><th class="num">fehlerfrei</th>
+      <th class="num">Zeit</th><th class="num">Ø Kosten/Eingabe</th><th class="num">1000 Eingaben</th></tr>${hRows}</table></div>` : `<div class="muted">Noch keine Spracheingabe-Tests.</div>`}
+    <h3 class="sectionhead">💬 Live-Gespräch (gpt-live-1)</h3>
+    <div class="muted small" style="margin-bottom:10px">Abrechnung pro Minute offener Sitzung: ${nf(2).format(lp.active * 100)} ct/min aktiv, ${nf(2).format(lp.standby * 100)} ct/min Leerlauf (offizielle Preisliste). Zum Vergleich mit „Kosten/Minute Sprache“ oben.</div>
+    <h3 class="sectionhead">Zum Anhören</h3>${players}`;
 }
 
 /* ---------- Zeichnen & Ereignisse ---------- */
@@ -420,7 +805,11 @@ function render() {
 }
 
 function readForm() {
-  if (S.view.type !== "new" || !S.form || !$("#prompt")) return;
+  if (S.view.type !== "new" || !$("#main .card")) return;
+  if (S.kind === "text") return readTextForm();
+  if (S.kind === "audio") return readAudioForm();
+  if (!S.forms.image) return;
+  S.form = S.forms.image;
   S.form.models = [...document.querySelectorAll("[data-model]:checked")].map(e => e.dataset.model);
   S.form.qualities = [...document.querySelectorAll("[data-quality]:checked")].map(e => e.dataset.quality);
   S.form.size = $("#size").value;
@@ -438,6 +827,7 @@ document.addEventListener("change", (e) => {
 document.addEventListener("click", async (e) => {
   const t = e.target.closest("button, img[data-lb]");
   if (!t) return;
+  if (t.dataset.kind) { readForm(); S.kind = t.dataset.kind; S.view = { type: "new" }; S.msg = ""; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.view) { readForm(); S.view = { type: t.dataset.view }; S.msg = ""; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.run !== undefined && t.dataset.run) { readForm(); S.view = { type: "run", id: t.dataset.run }; render(); window.scrollTo(0, 0); return; }
   if (t.dataset.lb !== undefined) return openLb(+t.dataset.lb);
@@ -446,7 +836,7 @@ document.addEventListener("click", async (e) => {
     if (t.id === "savekey") {
       t.disabled = true; t.textContent = "Prüfe …";
       const r = await api("/api/key", { key: $("#keyinput").value, remember: $("#remember").checked });
-      S.extraModels = r.models.filter(m => !S.server.image.default_models.includes(m));
+      S.extraModels.image = r.models.filter(m => !S.server.image.default_models.includes(m));
       S.msg = "✓ Schlüssel funktioniert." + (r.saved ? " Er ist im Mac-Schlüsselbund gespeichert." : "");
       await refresh();
     } else if (t.id === "forgetkey") {
@@ -454,15 +844,22 @@ document.addEventListener("click", async (e) => {
       await api("/api/key/forget", {}); S.msg = ""; await refresh();
     } else if (t.id === "findmodels") {
       readForm(); t.disabled = true; t.textContent = "Suche …";
-      const r = await api("/api/models");
-      S.extraModels = r.models.filter(m => !S.server.image.default_models.includes(m));
-      S.msg = `✓ Bildmodelle in deinem Konto: ${r.models.join(", ") || "keine"}`;
+      const r = await api(`/api/models?kind=${S.kind}`);
+      S.extraModels[S.kind] = r.models.filter(m => !cfg().default_models.includes(m));
+      S.msg = `✓ ${S.kind === "text" ? "Textmodelle" : "Bildmodelle"} in deinem Konto: ${r.models.join(", ") || "keine"}`;
       render();
     } else if (t.id === "resetprompt") {
-      readForm(); S.form.prompt = S.server.image.default_prompt; render();
+      readForm(); S.forms[S.kind].prompt = cfg().default_prompt; render();
     } else if (t.id === "start") {
       readForm(); t.disabled = true;
-      await api("/api/runs", { ...S.form });
+      await api("/api/runs", { ...S.forms[S.kind], kind: S.kind });
+      S.msg = ""; S.view = { type: "followlatest", since: S.runs.length };
+      await refresh();
+    } else if (t.id === "startNarration" || t.id === "startHearing") {
+      readForm(); t.disabled = true;
+      const f = S.forms.audio, test = t.id === "startNarration" ? "narration" : "hearing";
+      await api("/api/runs", { kind: "audio", test, models: test === "narration" ? f.nmodels : f.hmodels,
+        voice: f.voice, prompt: f.prompt, count: test === "narration" ? f.ncount : f.hcount, label: f.label });
       S.msg = ""; S.view = { type: "followlatest", since: S.runs.length };
       await refresh();
     } else if (t.id === "stopbtn") {
@@ -512,8 +909,9 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (S.view.type === "run" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-    const i = S.runs.findIndex(r => r.id === S.view.id) + (e.key === "ArrowLeft" ? -1 : 1);
-    if (S.runs[i]) { S.view = { type: "run", id: S.runs[i].id }; render(); window.scrollTo(0, 0); }
+    const kr = kindRuns();
+    const i = kr.findIndex(r => r.id === S.view.id) + (e.key === "ArrowLeft" ? -1 : 1);
+    if (kr[i]) { S.view = { type: "run", id: kr[i].id }; render(); window.scrollTo(0, 0); }
   }
 });
 
@@ -523,7 +921,7 @@ async function refresh() {
   const [server, runs] = await Promise.all([api("/api/state"), api("/api/runs")]);
   S.server = server; S.runs = runs;
   if (S.view.type === "followlatest") {
-    if (runs.length > S.view.since) S.view = { type: "run", id: runs[runs.length - 1].id };
+    if (runs.length > S.view.since) { const nr = runs[runs.length - 1]; S.kind = kindOf(nr); S.view = { type: "run", id: nr.id }; }
     else if (!server.busy) S.view = { type: "new" };
   }
   // Wenn ein neuer Lauf startet und man den vorherigen laufenden ansieht: mitgehen
