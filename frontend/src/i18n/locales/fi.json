@@ -2292,6 +2292,8 @@
       "rephrase": "Muotoile toiminta uudelleen",
       "rephrase-audio": "Ymmärrä puhe",
       "start-game": "Aloita",
+      "status-names": "Tilakentät",
+      "translate-status": "Käännä tilakentät",
       "voice": "Luo ääni",
       "voice-brief": "Kuvaile ääntä"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Ymmärrä puhe",
       "scene": "Kuvakehys",
       "summary": "Yhteenvetopyyntö",
+      "translate-status": "Käännä tilakentät",
       "voice-brief": "Kuvaile ääntä"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "vihje",
       "start-game\u003elive-session": "vihje",
       "start-game\u003eoutline": "kehote",
+      "status-names\u003etranslate-status": "nimet",
+      "translate-status\u003estart-game": "valmis",
       "voice-brief\u003evoice:description": "kuvaus",
       "voice-brief\u003evoice:voice": "varaääni",
       "voice\u003elive-session:secondary": "äänen tyyli",

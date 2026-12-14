@@ -2292,6 +2292,8 @@
       "rephrase": "Αναδιατύπωση δράσης",
       "rephrase-audio": "Κατανόηση ομιλίας",
       "start-game": "Έναρξη",
+      "status-names": "Πεδία κατάστασης",
+      "translate-status": "Μετάφραση πεδίων κατάστασης",
       "voice": "Δημιουργία φωνής",
       "voice-brief": "Περιγραφή φωνής"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Κατανόηση ομιλίας",
       "scene": "Κάδρο εικόνας",
       "summary": "Αίτημα σύνοψης",
+      "translate-status": "Μετάφραση πεδίων κατάστασης",
       "voice-brief": "Περιγραφή φωνής"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "σήμα έναρξης",
       "start-game\u003elive-session": "σήμα έναρξης",
       "start-game\u003eoutline": "προτροπή",
+      "status-names\u003etranslate-status": "ονόματα",
+      "translate-status\u003estart-game": "έτοιμο",
       "voice-brief\u003evoice:description": "περιγραφή",
       "voice-brief\u003evoice:voice": "εναλλακτική φωνή",
       "voice\u003elive-session:secondary": "ύφος φωνής",

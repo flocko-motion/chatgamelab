@@ -2292,6 +2292,8 @@
       "rephrase": "Återberätta handling",
       "rephrase-audio": "Förstå tal",
       "start-game": "Start",
+      "status-names": "Statusfält",
+      "translate-status": "Översätt statusfält",
       "voice": "Generera röst",
       "voice-brief": "Beskriv röst"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Förstå tal",
       "scene": "Bildruta",
       "summary": "Be om sammanfattning",
+      "translate-status": "Översätt statusfält",
       "voice-brief": "Beskriv röst"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "startsignal",
       "start-game\u003elive-session": "startsignal",
       "start-game\u003eoutline": "prompt",
+      "status-names\u003etranslate-status": "namn",
+      "translate-status\u003estart-game": "klart",
       "voice-brief\u003evoice:description": "beskrivning",
       "voice-brief\u003evoice:voice": "reservröst",
       "voice\u003elive-session:secondary": "röststil",

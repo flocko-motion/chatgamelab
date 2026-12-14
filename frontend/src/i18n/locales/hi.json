@@ -2292,6 +2292,8 @@
       "rephrase": "क्रिया दोबारा लिखें",
       "rephrase-audio": "भाषण समझें",
       "start-game": "शुरू करें",
+      "status-names": "स्थिति फ़ील्ड",
+      "translate-status": "स्थिति फ़ील्ड का अनुवाद करें",
       "voice": "आवाज़ बनाएँ",
       "voice-brief": "आवाज़ का वर्णन करें"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "भाषण समझें",
       "scene": "चित्र फ़्रेम",
       "summary": "सारांश का अनुरोध",
+      "translate-status": "स्थिति फ़ील्ड का अनुवाद करें",
       "voice-brief": "आवाज़ का वर्णन करें"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "संकेत",
       "start-game\u003elive-session": "संकेत",
       "start-game\u003eoutline": "प्रॉम्प्ट",
+      "status-names\u003etranslate-status": "नाम",
+      "translate-status\u003estart-game": "तैयार",
       "voice-brief\u003evoice:description": "विवरण",
       "voice-brief\u003evoice:voice": "वैकल्पिक आवाज़",
       "voice\u003elive-session:secondary": "आवाज़ की शैली",

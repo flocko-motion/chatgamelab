@@ -2548,7 +2548,8 @@
       "voice-brief": "Describe voice",
       "character": "The character (System Message)",
       "hold-the-line": "Hold the line",
-      "hear-player": "Understand speech"
+      "hear-player": "Understand speech",
+      "translate-status": "Translate status fields"
     },
     "blocks": {
       "image-style": "Adapt style",
@@ -2576,7 +2577,9 @@
       "cast": "Cast voices",
       "cast-brief": "Characters",
       "character": "Character",
-      "hearing": "Understand speech"
+      "hearing": "Understand speech",
+      "translate-status": "Translate status fields",
+      "status-names": "Status fields"
     },
     "settings": {
       "scenario": "Scenario",
@@ -2631,7 +2634,9 @@
       "live-a\u003edirector": "transcript",
       "live-b\u003edirector": "transcript",
       "director\u003elive-a": "injection",
-      "director\u003elive-b": "injection"
+      "director\u003elive-b": "injection",
+      "status-names\u003etranslate-status": "names",
+      "translate-status\u003estart-game": "ready"
     }
   },
   "mail": {

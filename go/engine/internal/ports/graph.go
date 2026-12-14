@@ -621,6 +621,9 @@ type Topology struct {
 	// Theme and Language come from the session's spec, for the playback-engine to apply.
 	Theme    string `json:"theme,omitempty"`
 	Language string `json:"language,omitempty"`
+	// StatusLabels name the status fields in the player's language, by the
+	// game's own names; a field without one shows its name.
+	StatusLabels map[string]string `json:"statusLabels,omitempty"`
 	// Dev lets a developer rearrange the drawing and copy the layout back into code.
 	Dev bool `json:"dev,omitempty"`
 	// Seats are the live conversations a browser opens, one connection each,

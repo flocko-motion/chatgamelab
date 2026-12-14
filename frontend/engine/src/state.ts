@@ -45,8 +45,14 @@ export interface PlaybackEngineState {
   connection: ConnectionState;
   /** The conversation so far, oldest first. */
   utterances: Utterance[];
-  /** Status values, for genres that track them. */
+  /** Status values, for genres that track them, by the game's own names. */
   props: Record<string, string>;
+  /**
+   * The status fields' names in the player's language, by the game's own
+   * names: from the topology, and as they arrive during play. Display only:
+   * the values and the theme go by the game's names.
+   */
+  statusLabels: Record<string, string>;
   /** The two characters' names, where a genre has two, once they are cast. */
   cast: { a: string; b: string } | null;
   /** The session's portrait, once it exists. */
@@ -114,6 +120,7 @@ export function emptyState(): PlaybackEngineState {
     connection: "idle",
     utterances: [],
     props: {},
+    statusLabels: {},
     cast: null,
     image: null,
     audioChunks: 0,
@@ -208,6 +215,11 @@ export function preparing(state: PlaybackEngineState): string[] {
 /** Whether this genre makes pictures at all, which is when a pictures switch means something. */
 export function makesPictures(state: PlaybackEngineState): boolean {
   return (state.topology?.imagery ?? "") !== "";
+}
+
+/** The name a status field shows under: its label in the player's language, else the game's own name. */
+export function statusLabel(state: PlaybackEngineState, key: string): string {
+  return state.statusLabels[key] ?? key;
 }
 
 /** Whether a toggle turns a block of this wiring off and on, so it is worth offering. */

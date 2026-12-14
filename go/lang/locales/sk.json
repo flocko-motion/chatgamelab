@@ -2292,6 +2292,8 @@
       "rephrase": "Prerozprávať akciu",
       "rephrase-audio": "Porozumieť reči",
       "start-game": "Začať",
+      "status-names": "Polia stavu",
+      "translate-status": "Preložiť polia stavu",
       "voice": "Vytvoriť hlas",
       "voice-brief": "Opísať hlas"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Porozumieť reči",
       "scene": "Obrazový rám",
       "summary": "Žiadosť o zhrnutie",
+      "translate-status": "Preložiť polia stavu",
       "voice-brief": "Opísať hlas"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "pokyn",
       "start-game\u003elive-session": "pokyn",
       "start-game\u003eoutline": "zadanie",
+      "status-names\u003etranslate-status": "názvy",
+      "translate-status\u003estart-game": "pripravené",
       "voice-brief\u003evoice:description": "popis",
       "voice-brief\u003evoice:voice": "náhradný hlas",
       "voice\u003elive-session:secondary": "štýl hlasu",

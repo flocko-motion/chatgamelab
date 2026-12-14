@@ -86,6 +86,7 @@ const (
 	PromptCondenseScenario = "condense-scenario"
 	PromptImageStyle       = "image-style"
 	PromptSummary          = "summary"
+	PromptTranslateStatus  = "translate-status"
 )
 
 // AdventureImageStyle draws an Adventure's pictures when the game names no image style.
@@ -216,6 +217,16 @@ NARRATIVE STYLE:
 		"Consider how the constraints should affect the visual style (e.g., age-appropriate style, restricting violent content).\n" +
 		"Replace names of artists, studios or brands with a neutral description of their visual style.\n" +
 		"Return ONLY the adapted image style description (max 50 words).",
+	// Preparation, for a game with status fields in a session with a
+	// language: the fields' names as the player reads them. The names are the
+	// message, under statusNamesHeading.
+	PromptTranslateStatus: "You translate the names of a game's status fields into the player's language" +
+		"{{with .Language}}, {{.}}{{end}}, as the labels the player reads beside each value.\n" +
+		"Rules:\n" +
+		"- Each label as short as its name, in the game's tone\n" +
+		"- A name already in that language stays as it is\n" +
+		"- Answer every name, under the name as given",
+
 	// The story thread's summary request, sent as the game's own message once
 	// the thread nears its model's context window. The reply goes to the
 	// engine only: a fresh provider thread starts from it.
@@ -385,6 +396,36 @@ func OutlineSchema(status map[string]string) adapters.Schema {
 	}}
 }
 
+// statusNamesHeading opens the message that asks for the status fields'
+// labels; the names follow, one per line.
+const statusNamesHeading = "Status field names:"
+
+// statusNamesRequest asks for the labels of the game's status fields, or
+// nothing when there is nothing to translate: no status fields, or no
+// language to translate them into.
+func statusNamesRequest(status map[string]string, language string) string {
+	if len(status) == 0 || language == "" {
+		return ""
+	}
+	return statusNamesHeading + "\n" + strings.Join(fieldNames(status), "\n")
+}
+
+// StatusLabelsSchema is the reply that labels the status fields: one label
+// per field, under the field's name.
+func StatusLabelsSchema(status map[string]string) adapters.Schema {
+	names := fieldNames(status)
+	properties := map[string]any{}
+	for _, name := range names {
+		properties[name] = map[string]any{"type": "string"}
+	}
+	return adapters.Schema{Name: "status_labels", Body: map[string]any{
+		"type":                 "object",
+		"properties":           properties,
+		"required":             names,
+		"additionalProperties": false,
+	}}
+}
+
 // The fields of Rephrase's reply to speech.
 const (
 	spokenHeard  = "heard"
@@ -527,6 +568,10 @@ const (
 	CodeVoiceFailed = "voice_failed"
 )
 
+// StreamLabels carries the status fields' labels in the player's language,
+// as a JSON object by the fields' names.
+const StreamLabels = "labels"
+
 // ErrVoiceOff refuses speech while voice input is off.
 var ErrVoiceOff = errors.New("voice input is off")
 
@@ -587,6 +632,7 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")
 	outImage := blocks.NewPlayerOutputImage("out-image", "image")
 	outProps := blocks.NewPlayerOutputProps("out-props", "props")
+	outLabels := blocks.NewPlayerOutputText("out-labels", StreamLabels)
 	props := blocks.NewPropsStore("props-store", cfg.Status)
 	turnFailed := blocks.NewErrorSink("turn-failed", CodeTurnFailed)
 	imageFailed := blocks.NewErrorSink("image-failed", CodeImageFailed)
@@ -603,6 +649,17 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	condensed := blocks.NewKeep("condensed-scenario", partScenario, condenseRequest)
 	adapter := blocks.NewToolCall("image-style", cfg.Tool, prompts[PromptImageStyle])
 	adapted := blocks.NewKeep("adapted-style", partStyle, styleMessage(cfg.ImageStyle, cfg.Guardrail))
+
+	// The status fields' labels, translated once into the player's language
+	// and kept across a restart. Without them, or should the call fail, the
+	// page shows the game's own names.
+	namesRequest := statusNamesRequest(cfg.Status, cfg.Language)
+	names := blocks.NewOnceText("status-names", namesRequest).SendAgain()
+	translate := blocks.NewToolCall("translate-status", cfg.Tool, prompts[PromptTranslateStatus])
+	labelsSchema := StatusLabelsSchema(cfg.Status)
+	translate.Schema = &labelsSchema
+	translate.Keep = true
+	untranslated := blocks.NewFailureReply("translate-fallback", map[string]string{})
 
 	// The narrator, cast once in a voice of the gender the game chose, kept
 	// across a restart. Until the cast comes, or without one, the first voice
@@ -649,6 +706,17 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	g.ConnectState(adapted, gate)
 	g.ConnectPropsOut(condensed, picturePrompt)
 	g.ConnectPropsOut(adapted, picturePrompt)
+
+	// The labels reach the page before the opening shows any status; with
+	// nothing to translate, nothing is asked and the opening waits for none.
+	g.ConnectTextOut(names, translate)
+	g.ConnectStructured(translate, outLabels)
+	if namesRequest != "" {
+		g.ConnectState(translate, gate)
+	}
+	g.Setting(translate, "statusFields", statusNames(cfg.Status))
+	g.ConnectFailure(translate, untranslated)
+	g.ConnectStructured(untranslated, outLabels)
 
 	// The narrator speaks in its cast voice from the opening on.
 	g.ConnectTextOut(castBrief, cast)
@@ -724,6 +792,7 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 		PromptImageStyle:       {[]string{adapter.NodeName()}, func(c Current) { adapter.SetSystem(c.Prompts[PromptImageStyle]) }},
 		PromptOpening:          {[]string{gate.NodeName()}, func(c Current) { gate.SetInitPrompt(c.Prompts[PromptOpening]) }},
 		PromptCast:             {[]string{cast.NodeName()}, func(c Current) { cast.SetSystem(c.Prompts[PromptCast] + narrator.tail()) }},
+		PromptTranslateStatus:  {[]string{translate.NodeName()}, func(c Current) { translate.SetSystem(c.Prompts[PromptTranslateStatus]) }},
 	}
 	// The story thread's System Message and calls carry the guardrail; the
 	// image style was adapted to it once, before the game, and stays.
@@ -788,10 +857,10 @@ func speak(hearing *blocks.HearingCall, speaker *blocks.PlayerInputAudio) func([
 
 // statusNames lists the status fields by name, in order, for the reader.
 func statusNames(status map[string]string) string {
-	names := make([]string, 0, len(status))
-	for name := range status {
-		names = append(names, name)
-	}
-	slices.Sort(names)
-	return strings.Join(names, ", ")
+	return strings.Join(fieldNames(status), ", ")
+}
+
+// fieldNames are the status fields' names in order.
+func fieldNames(status map[string]string) []string {
+	return slices.Sorted(maps.Keys(status))
 }

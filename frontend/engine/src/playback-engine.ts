@@ -327,6 +327,12 @@ export class PlaybackEngine {
       case "props":
         this.state.props = parseProps(event.Value) ?? this.state.props;
         break;
+      case "labels": {
+        // A failed translation sends an empty object, which takes nothing away.
+        const labels = parseProps(event.Value);
+        if (labels && Object.keys(labels).length > 0) this.state.statusLabels = labels;
+        break;
+      }
       case "error":
         this.#applyError(event.Value);
         break;
@@ -506,6 +512,8 @@ export class PlaybackEngine {
     this.state.problem = null;
     this.state.refusal = null;
     this.state.topology = topology;
+    // Labels that arrived before the wiring stand over the topology's.
+    this.state.statusLabels = { ...topology.statusLabels, ...this.state.statusLabels };
     // A gate that opened before the wiring arrived would otherwise look unstarted.
     this.#recomputeStarted();
     this.#notify();

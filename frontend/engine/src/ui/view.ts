@@ -9,6 +9,7 @@ import {
   holdsToTalk,
   overText,
   preparing,
+  statusLabel,
   voiceMode,
   type AudioState,
   type PlaybackEngineState,
@@ -120,6 +121,8 @@ export class View {
   #renderedNotices = 0;
   #shownImage: string | null = null;
   #shownProps: Record<string, string> | null = null;
+  /** The labels the shown fields are named by. */
+  #shownLabels: Record<string, string> | null = null;
   #cards = new Map<number, HTMLElement>();
   #narratives = new Map<number, Painted>();
   #painted: Painted[] = [];
@@ -349,7 +352,8 @@ export class View {
 
   #renderProps(state: PlaybackEngineState): void {
     // Rebuilt only on change: every audio chunk renders, and a rebuild restarts the pulse.
-    if (state.props === this.#shownProps) return;
+    if (state.props === this.#shownProps && state.statusLabels === this.#shownLabels) return;
+    this.#shownLabels = state.statusLabels;
     const previous = this.#shownProps ?? {};
     const first = this.#shownProps === null;
     this.#shownProps = state.props;
@@ -376,7 +380,8 @@ export class View {
         const amount = element("span", "field-value");
         name.append(label);
         field.append(name, amount);
-        this.#fields.push(this.#paint(label, "statusFields", `${key}:`));
+        // Named in the player's language; the emoji goes by the game's own name.
+        this.#fields.push(this.#paint(label, "statusFields", `${statusLabel(state, key)}:`));
         this.#fields.push(this.#paint(amount, "statusFields", value));
         return field;
       }),

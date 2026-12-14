@@ -2292,6 +2292,8 @@
       "rephrase": "بازگویی کنش",
       "rephrase-audio": "درک گفتار",
       "start-game": "شروع",
+      "status-names": "فیلدهای وضعیت",
+      "translate-status": "ترجمهٔ فیلدهای وضعیت",
       "voice": "تولید صدا",
       "voice-brief": "توصیف صدا"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "درک گفتار",
       "scene": "قاب تصویر",
       "summary": "درخواست خلاصه",
+      "translate-status": "ترجمهٔ فیلدهای وضعیت",
       "voice-brief": "توصیف صدا"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "نشانه",
       "start-game\u003elive-session": "نشانه",
       "start-game\u003eoutline": "پرامپت",
+      "status-names\u003etranslate-status": "نام‌ها",
+      "translate-status\u003estart-game": "آماده",
       "voice-brief\u003evoice:description": "توضیح",
       "voice-brief\u003evoice:voice": "صدای جایگزین",
       "voice\u003elive-session:secondary": "سبک صدا",

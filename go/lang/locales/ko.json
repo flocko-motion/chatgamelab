@@ -2292,6 +2292,8 @@
       "rephrase": "행동 다시 표현",
       "rephrase-audio": "음성 이해",
       "start-game": "시작",
+      "status-names": "상태 필드",
+      "translate-status": "상태 필드 번역",
       "voice": "음성 생성",
       "voice-brief": "음성 설명"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "음성 이해",
       "scene": "그림 프레임",
       "summary": "요약 요청",
+      "translate-status": "상태 필드 번역",
       "voice-brief": "목소리 설명"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "신호",
       "start-game\u003elive-session": "신호",
       "start-game\u003eoutline": "프롬프트",
+      "status-names\u003etranslate-status": "이름",
+      "translate-status\u003estart-game": "준비됨",
       "voice-brief\u003evoice:description": "설명",
       "voice-brief\u003evoice:voice": "대체 목소리",
       "voice\u003elive-session:secondary": "목소리 설명",

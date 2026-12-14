@@ -2292,6 +2292,8 @@
       "rephrase": "Riformulo veprimin",
       "rephrase-audio": "Kupto të folurën",
       "start-game": "Fillo",
+      "status-names": "Fushat e statusit",
+      "translate-status": "Përkthe fushat e statusit",
       "voice": "Gjenero zë",
       "voice-brief": "Përshkruaj zërin"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Kupto të folurën",
       "scene": "Korniza e figurës",
       "summary": "Kërkesë për përmbledhje",
+      "translate-status": "Përkthe fushat e statusit",
       "voice-brief": "Përshkruaj zërin"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "sinjali i fillimit",
       "start-game\u003elive-session": "sinjali i fillimit",
       "start-game\u003eoutline": "udhëzimi",
+      "status-names\u003etranslate-status": "emrat",
+      "translate-status\u003estart-game": "gati",
       "voice-brief\u003evoice:description": "përshkrimi",
       "voice-brief\u003evoice:voice": "zëri zëvendësues",
       "voice\u003elive-session:secondary": "stili i zërit",

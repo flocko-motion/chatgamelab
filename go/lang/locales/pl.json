@@ -2292,6 +2292,8 @@
       "rephrase": "Przedstaw działanie inaczej",
       "rephrase-audio": "Rozpoznaj mowę",
       "start-game": "Start",
+      "status-names": "Pola statusu",
+      "translate-status": "Przetłumacz pola statusu",
       "voice": "Generowanie głosu",
       "voice-brief": "Opis głosu"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Rozumienie mowy",
       "scene": "Kadr",
       "summary": "Prośba o podsumowanie",
+      "translate-status": "Przetłumacz pola statusu",
       "voice-brief": "Opisz głos"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "sygnał",
       "start-game\u003elive-session": "sygnał",
       "start-game\u003eoutline": "prompt",
+      "status-names\u003etranslate-status": "nazwy",
+      "translate-status\u003estart-game": "gotowe",
       "voice-brief\u003evoice:description": "opis",
       "voice-brief\u003evoice:voice": "głos zastępczy",
       "voice\u003elive-session:secondary": "opis głosu",

@@ -1665,6 +1665,7 @@ export interface Topology {
   name: string;
   nodes: TopologyNode[];
   seats?: string[];
+  statusLabels?: Record<string, string>;
   switches: string[];
   theme?: string;
   title?: string;

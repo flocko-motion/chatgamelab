@@ -2292,6 +2292,8 @@
       "rephrase": "Cselekvés újrafogalmazása",
       "rephrase-audio": "Beszéd megértése",
       "start-game": "Indítás",
+      "status-names": "Állapotmezők",
+      "translate-status": "Állapotmezők fordítása",
       "voice": "Hang generálása",
       "voice-brief": "Hang leírása"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Beszéd megértése",
       "scene": "Képkeret",
       "summary": "Összefoglalás kérése",
+      "translate-status": "Állapotmezők fordítása",
       "voice-brief": "Hang leírása"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "indítójel",
       "start-game\u003elive-session": "indítójel",
       "start-game\u003eoutline": "prompt",
+      "status-names\u003etranslate-status": "nevek",
+      "translate-status\u003estart-game": "kész",
       "voice-brief\u003evoice:description": "leírás",
       "voice-brief\u003evoice:voice": "tartalék hang",
       "voice\u003elive-session:secondary": "hangstílus",

@@ -2292,6 +2292,8 @@
       "rephrase": "Препричај радњу",
       "rephrase-audio": "Разуми говор",
       "start-game": "Почетак",
+      "status-names": "Поља статуса",
+      "translate-status": "Преведи поља статуса",
       "voice": "Генериши глас",
       "voice-brief": "Опиши глас"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Разуми говор",
       "scene": "Оквир слике",
       "summary": "Захтев за сажетак",
+      "translate-status": "Преведи поља статуса",
       "voice-brief": "Опиши глас"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "знак за почетак",
       "start-game\u003elive-session": "знак за почетак",
       "start-game\u003eoutline": "упит",
+      "status-names\u003etranslate-status": "називи",
+      "translate-status\u003estart-game": "спремно",
       "voice-brief\u003evoice:description": "опис",
       "voice-brief\u003evoice:voice": "резервни глас",
       "voice\u003elive-session:secondary": "стил гласа",

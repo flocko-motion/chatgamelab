@@ -2290,8 +2290,10 @@
       "outline": "ትዕይንቲ ውጠን",
       "props-store": "ደረጃ ጸወታ",
       "rephrase": "ተግባር ብኻልእ ኣገባብ ደግም",
-      "rephrase-audio": "ዘረባ ተረዳ",
+      "rephrase-audio": "ዘረባ ተረዳእ",
       "start-game": "ጀምር",
+      "status-names": "መስኮታት ኩነታት",
+      "translate-status": "መስኮታት ኩነታት ተርጉም",
       "voice": "ድምጺ ፍጠር",
       "voice-brief": "ድምጺ ግለጽ"
     },
@@ -2496,7 +2498,7 @@
     },
     "promptNames": {
       "character": "እቲ ባህርይ (መልእኽቲ ስርዓት)",
-      "condense-scenario": "ስነ-ምግባር ሓጽር ግበር",
+      "condense-scenario": "ስናርዮ ኣሕጽር",
       "conversation-policy": "እቲ ባህሪ ከመይ ይዛረብ",
       "director": "ዳይረክተር",
       "expand": "ተራ ተረኽ",
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "ዘረባ ተረዳእ",
       "scene": "ፍሬም ስእሊ",
       "summary": "ሓጺር ጽማቝ ሕተት",
+      "translate-status": "መስኮታት ኩነታት ተርጉም",
       "voice-brief": "ድምጺ ግለጽ"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "ምልክት ጅማሮ",
       "start-game\u003elive-session": "ምልክት ጅማሮ",
       "start-game\u003eoutline": "ትዕዛዝ",
+      "status-names\u003etranslate-status": "ኣስማት",
+      "translate-status\u003estart-game": "ድሉው",
       "voice-brief\u003evoice:description": "መግለጺ",
       "voice-brief\u003evoice:voice": "ተለዋጪ ድምጺ",
       "voice\u003elive-session:secondary": "ቅዲ ድምጺ",

@@ -2664,17 +2664,18 @@ type Toggles struct {
 
 // Topology defines model for Topology.
 type Topology struct {
-	Dev      *bool          `json:"dev,omitempty"`
-	Edges    []TopologyEdge `json:"edges"`
-	Imagery  string         `json:"imagery"`
-	Inputs   []string       `json:"inputs"`
-	Language *string        `json:"language,omitempty"`
-	Name     string         `json:"name"`
-	Nodes    []TopologyNode `json:"nodes"`
-	Seats    *[]string      `json:"seats,omitempty"`
-	Switches []string       `json:"switches"`
-	Theme    *string        `json:"theme,omitempty"`
-	Title    *string        `json:"title,omitempty"`
+	Dev          *bool              `json:"dev,omitempty"`
+	Edges        []TopologyEdge     `json:"edges"`
+	Imagery      string             `json:"imagery"`
+	Inputs       []string           `json:"inputs"`
+	Language     *string            `json:"language,omitempty"`
+	Name         string             `json:"name"`
+	Nodes        []TopologyNode     `json:"nodes"`
+	Seats        *[]string          `json:"seats,omitempty"`
+	StatusLabels *map[string]string `json:"statusLabels,omitempty"`
+	Switches     []string           `json:"switches"`
+	Theme        *string            `json:"theme,omitempty"`
+	Title        *string            `json:"title,omitempty"`
 }
 
 // TopologyEdge defines model for TopologyEdge.

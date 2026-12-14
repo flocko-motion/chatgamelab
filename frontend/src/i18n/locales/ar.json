@@ -2292,6 +2292,8 @@
       "rephrase": "إعادة صياغة الفعل",
       "rephrase-audio": "فهم الكلام",
       "start-game": "بدء",
+      "status-names": "حقول الحالة",
+      "translate-status": "ترجمة حقول الحالة",
       "voice": "إنشاء صوت",
       "voice-brief": "وصف الصوت"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "فهم الكلام",
       "scene": "إطار الصورة",
       "summary": "طلب تلخيص",
+      "translate-status": "ترجمة حقول الحالة",
       "voice-brief": "وصف الصوت"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "إشارة البدء",
       "start-game\u003elive-session": "إشارة البدء",
       "start-game\u003eoutline": "الموجِّه",
+      "status-names\u003etranslate-status": "الأسماء",
+      "translate-status\u003estart-game": "جاهز",
       "voice-brief\u003evoice:description": "الوصف",
       "voice-brief\u003evoice:voice": "صوت بديل",
       "voice\u003elive-session:secondary": "أسلوب الصوت",

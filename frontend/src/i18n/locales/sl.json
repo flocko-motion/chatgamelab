@@ -2292,6 +2292,8 @@
       "rephrase": "Preoblikuj dejanje",
       "rephrase-audio": "Razumi govor",
       "start-game": "Začni",
+      "status-names": "Polja stanja",
+      "translate-status": "Prevedi polja stanja",
       "voice": "Ustvari glas",
       "voice-brief": "Opiši glas"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Razumi govor",
       "scene": "Okvir slike",
       "summary": "Zahteva za povzetek",
+      "translate-status": "Prevedi polja stanja",
       "voice-brief": "Opiši glas"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "namig",
       "start-game\u003elive-session": "namig",
       "start-game\u003eoutline": "poziv",
+      "status-names\u003etranslate-status": "imena",
+      "translate-status\u003estart-game": "pripravljeno",
       "voice-brief\u003evoice:description": "opis",
       "voice-brief\u003evoice:voice": "nadomestni glas",
       "voice\u003elive-session:secondary": "slog glasu",

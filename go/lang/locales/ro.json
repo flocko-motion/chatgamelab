@@ -2292,6 +2292,8 @@
       "rephrase": "Reformulează acțiunea",
       "rephrase-audio": "Înțelege vorbirea",
       "start-game": "Start",
+      "status-names": "Câmpuri de stare",
+      "translate-status": "Tradu câmpurile de stare",
       "voice": "Generează voce",
       "voice-brief": "Descrie vocea"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Înțelege vorbirea",
       "scene": "Cadru de imagine",
       "summary": "Solicitare de rezumat",
+      "translate-status": "Tradu câmpurile de stare",
       "voice-brief": "Descrie vocea"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "semnal",
       "start-game\u003elive-session": "semnal",
       "start-game\u003eoutline": "prompt",
+      "status-names\u003etranslate-status": "nume",
+      "translate-status\u003estart-game": "gata",
       "voice-brief\u003evoice:description": "descriere",
       "voice-brief\u003evoice:voice": "voce de rezervă",
       "voice\u003elive-session:secondary": "stil vocal",

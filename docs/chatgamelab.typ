@@ -75,8 +75,9 @@ A game starts with the defaults (@paying). Before it begins, the player may
 adjust it within the limits: which key pays, the quality tier, pictures and
 sound. The choice holds for that session only.
 
-A session runs in the player's preferred language: the game is translated into
-it when the session is created.
+A session runs in the player's language: the AI plays the game in it, and the
+game's own words the player reads, such as its status fields, are translated
+when the session is created.
 
 Each session has its own ID. A player can leave a session at any time and
 continue it later under that ID, for as long as the session is kept: a

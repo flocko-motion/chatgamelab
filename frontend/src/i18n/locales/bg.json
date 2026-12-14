@@ -2292,6 +2292,8 @@
       "rephrase": "Преразказване на действието",
       "rephrase-audio": "Разбиране на речта",
       "start-game": "Старт",
+      "status-names": "Полета за състоянието",
+      "translate-status": "Превод на полетата за състоянието",
       "voice": "Генериране на глас",
       "voice-brief": "Описание на гласа"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "Разбиране на речта",
       "scene": "Кадър на сцената",
       "summary": "Заявка за обобщение",
+      "translate-status": "Превод на полетата за състоянието",
       "voice-brief": "Описание на гласа"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "сигнал за начало",
       "start-game\u003elive-session": "сигнал за начало",
       "start-game\u003eoutline": "промпт",
+      "status-names\u003etranslate-status": "имена",
+      "translate-status\u003estart-game": "готово",
       "voice-brief\u003evoice:description": "описание",
       "voice-brief\u003evoice:voice": "резервен глас",
       "voice\u003elive-session:secondary": "стил на гласа",

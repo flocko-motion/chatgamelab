@@ -2292,6 +2292,8 @@
       "rephrase": "重述行动",
       "rephrase-audio": "理解语音",
       "start-game": "开始",
+      "status-names": "状态字段",
+      "translate-status": "翻译状态字段",
       "voice": "生成语音",
       "voice-brief": "描述声音"
     },
@@ -2511,6 +2513,7 @@
       "rephrase-audio": "理解语音",
       "scene": "画面框",
       "summary": "请求摘要",
+      "translate-status": "翻译状态字段",
       "voice-brief": "描述声音"
     },
     "prompts": {
@@ -2665,6 +2668,8 @@
       "start-game\u003elive-b": "起始信号",
       "start-game\u003elive-session": "起始信号",
       "start-game\u003eoutline": "提示词",
+      "status-names\u003etranslate-status": "名称",
+      "translate-status\u003estart-game": "就绪",
       "voice-brief\u003evoice:description": "描述",
       "voice-brief\u003evoice:voice": "备用声音",
       "voice\u003elive-session:secondary": "声音风格",

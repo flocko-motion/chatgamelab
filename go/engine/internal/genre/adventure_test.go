@@ -9,11 +9,12 @@ import (
 	"engine/internal/adapters/mock"
 )
 
-// Adventure has its eleven prompts, each under its own name.
+// Adventure has its twelve prompts, each under its own name.
 func TestAdventureHasItsPrompts(t *testing.T) {
 	want := []string{
 		"cast", "condense-scenario", "expand", "game-master", "image-style",
 		"opening", "opening-expand", "rephrase", "rephrase-audio", "scene", "summary",
+		"translate-status",
 	}
 	if got := slices.Sorted(maps.Keys(AdventurePrompts)); !slices.Equal(got, want) {
 		t.Errorf("Adventure's prompts are %v, want %v", got, want)
