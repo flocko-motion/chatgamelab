@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Tindakan",
-        "empty": "Tidak ada undangan tertunda.",
+        "empty": "Tidak ada undangan.",
+        "emptyPending": "Tidak ada undangan tertunda.",
+        "filters": {
+          "all": "Semua",
+          "closed": "Selesai",
+          "pending": "Tertunda"
+        },
         "invitedEmail": "Email yang Diundang",
         "loadError": "Undangan gagal dimuat.",
         "modifiedAt": "Diubah",
@@ -248,7 +254,7 @@
           "pending": "Menunggu",
           "revoked": "Dicabut"
         },
-        "title": "Undangan Tertunda"
+        "title": "Undangan"
       },
       "organizations": {
         "actions": "Tindakan",

@@ -34,8 +34,9 @@ interface InvitesListProps {
 }
 
 /**
- * An invite list with search and orders, and revoking a pending invite. It
- * shares its page with other lists, so its query stays out of the URL.
+ * An invite list with a status filter, search and orders, and revoking a
+ * pending invite. It shares its page with other lists, so its query stays out
+ * of the URL.
  */
 export function InvitesList({ institutionId, showInstitutionColumn = false }: InvitesListProps) {
   const { t, i18n } = useTranslation("common");
@@ -154,7 +155,7 @@ export function InvitesList({ institutionId, showInstitutionColumn = false }: In
       getRowKey={(invite) => invite.id}
       renderCard={renderCard}
       empty={{
-        title: list.query.search ? t("admin.invites.noResults") : t("admin.invites.empty"),
+        title: t(state.emptyText),
       }}
       errorMessage={t("admin.invites.loadError")}
     />

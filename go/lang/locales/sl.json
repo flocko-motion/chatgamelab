@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Dejanja",
-        "empty": "Ni čakajočih povabil.",
+        "empty": "Ni povabil.",
+        "emptyPending": "Ni čakajočih povabil.",
+        "filters": {
+          "all": "Vsa",
+          "closed": "Zaključena",
+          "pending": "Čakajoča"
+        },
         "invitedEmail": "Povabljen e-poštni naslov",
         "loadError": "Vabil ni bilo mogoče naložiti.",
         "modifiedAt": "Spremenjeno",
@@ -248,7 +254,7 @@
           "pending": "V čakanju",
           "revoked": "Razveljavljeno"
         },
-        "title": "Čakajoča povabila"
+        "title": "Povabila"
       },
       "organizations": {
         "actions": "Dejanja",

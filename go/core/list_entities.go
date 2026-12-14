@@ -173,6 +173,7 @@ type invites struct{ filter InviteFilter }
 
 func (invites) Spec() ListSpec {
 	return ListSpec{
+		Filters:     []string{"pending", "closed"},
 		Sorts:       []string{"role", "organisation", "status", "modifiedAt"},
 		DefaultSort: "modifiedAt",
 		DefaultDir:  "desc",
@@ -184,18 +185,26 @@ func (l invites) Query(ctx context.Context, q ListQuery) (Page[*InviteCard], err
 	if err != nil {
 		return Page[*InviteCard]{}, err
 	}
-	return pageItems(all, q, itemRules[*InviteCard]{
-		search: func(i *InviteCard) []string {
-			return []string{deref(i.InvitedEmail), i.Role, i.Status, i.OrganisationName, deref(i.WorkshopName)}
-		},
-		filter: keepAll[*InviteCard],
-		sorts: map[string]func(a, b *InviteCard) int{
-			"role":         byText(func(i *InviteCard) string { return i.Role }),
-			"organisation": byText(func(i *InviteCard) string { return i.OrganisationName }),
-			"status":       byText(func(i *InviteCard) string { return i.Status }),
-			"modifiedAt":   byValue(func(i *InviteCard) int64 { return i.ModifiedAt.UnixNano() }),
-		},
-	}), nil
+	return pageItems(all, q, inviteRules), nil
+}
+
+// inviteRules search, filter and order an invite list: pending keeps the
+// invites still to act on, closed the accepted, declined, revoked and expired
+// ones.
+var inviteRules = itemRules[*InviteCard]{
+	search: func(i *InviteCard) []string {
+		return []string{deref(i.InvitedEmail), i.Role, i.Status, i.OrganisationName, deref(i.WorkshopName)}
+	},
+	filter: func(name string) func(*InviteCard) bool {
+		pending := name == "pending"
+		return func(i *InviteCard) bool { return (i.Status == string(obj.InviteStatusPending)) == pending }
+	},
+	sorts: map[string]func(a, b *InviteCard) int{
+		"role":         byText(func(i *InviteCard) string { return i.Role }),
+		"organisation": byText(func(i *InviteCard) string { return i.OrganisationName }),
+		"status":       byText(func(i *InviteCard) string { return i.Status }),
+		"modifiedAt":   byValue(func(i *InviteCard) int64 { return i.ModifiedAt.UnixNano() }),
+	},
 }
 
 // ── Workshops and their participants ───────────────────────────────────────

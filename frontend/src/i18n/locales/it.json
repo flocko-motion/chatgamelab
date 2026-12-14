@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Azioni",
-        "empty": "Nessun invito in sospeso.",
+        "empty": "Nessun invito.",
+        "emptyPending": "Nessun invito in sospeso.",
+        "filters": {
+          "all": "Tutti",
+          "closed": "Chiusi",
+          "pending": "In sospeso"
+        },
         "invitedEmail": "Email invitata",
         "loadError": "Non è stato possibile caricare gli inviti.",
         "modifiedAt": "Modificato",
@@ -248,7 +254,7 @@
           "pending": "In attesa",
           "revoked": "Revocato"
         },
-        "title": "Inviti in sospeso"
+        "title": "Inviti"
       },
       "organizations": {
         "actions": "Azioni",

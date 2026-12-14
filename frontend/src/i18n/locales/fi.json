@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Toiminnot",
-        "empty": "Ei odottavia kutsuja.",
+        "empty": "Ei kutsuja.",
+        "emptyPending": "Ei odottavia kutsuja.",
+        "filters": {
+          "all": "Kaikki",
+          "closed": "Päättyneet",
+          "pending": "Odottavat"
+        },
         "invitedEmail": "Kutsuttu sähköposti",
         "loadError": "Kutsujen lataaminen epäonnistui.",
         "modifiedAt": "Muokattu",
@@ -248,7 +254,7 @@
           "pending": "Odottaa",
           "revoked": "Peruttu"
         },
-        "title": "Odottavat kutsut"
+        "title": "Kutsut"
       },
       "organizations": {
         "actions": "Toiminnot",

@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "操作",
-        "empty": "暂无待处理邀请。",
+        "empty": "暂无邀请。",
+        "emptyPending": "暂无待处理邀请。",
+        "filters": {
+          "all": "全部",
+          "closed": "已关闭",
+          "pending": "待处理"
+        },
         "invitedEmail": "受邀邮箱",
         "loadError": "无法加载邀请。",
         "modifiedAt": "修改时间",
@@ -248,7 +254,7 @@
           "pending": "待处理",
           "revoked": "已撤销"
         },
-        "title": "待处理邀请"
+        "title": "邀请"
       },
       "organizations": {
         "actions": "操作",

@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "عملونه",
-        "empty": "هیڅ معطلې بلنې نشته.",
+        "empty": "هیڅ بلنه نشته.",
+        "emptyPending": "هیڅ معطلې بلنې نشته.",
+        "filters": {
+          "all": "ټولې",
+          "closed": "تړل شوې",
+          "pending": "معطلې"
+        },
         "invitedEmail": "بلل شوی برېښنالیک",
         "loadError": "بلنې پورته نه شوې.",
         "modifiedAt": "بدل شوی",
@@ -248,7 +254,7 @@
           "pending": "معطل",
           "revoked": "لغوه شوی"
         },
-        "title": "معطلې بلنې"
+        "title": "بلنې"
       },
       "organizations": {
         "actions": "عملونه",

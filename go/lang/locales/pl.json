@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Działania",
-        "empty": "Brak oczekujących zaproszeń.",
+        "empty": "Brak zaproszeń.",
+        "emptyPending": "Brak oczekujących zaproszeń.",
+        "filters": {
+          "all": "Wszystkie",
+          "closed": "Zamknięte",
+          "pending": "Oczekujące"
+        },
         "invitedEmail": "Zaproszony e-mail",
         "loadError": "Nie udało się wczytać zaproszeń.",
         "modifiedAt": "Zmodyfikowano",
@@ -248,7 +254,7 @@
           "pending": "Oczekujące",
           "revoked": "Wycofano"
         },
-        "title": "Oczekujące zaproszenia"
+        "title": "Zaproszenia"
       },
       "organizations": {
         "actions": "Działania",

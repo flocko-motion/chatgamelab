@@ -237,7 +237,7 @@
       },
       "invites": {
         "actions": "Actions",
-        "empty": "No pending invites.",
+        "empty": "No invites.",
         "loadError": "Failed to load invites.",
         "invitedEmail": "Invited Email",
         "modifiedAt": "Modified",
@@ -267,7 +267,13 @@
           "pending": "Pending",
           "revoked": "Revoked"
         },
-        "title": "Pending Invites"
+        "title": "Invites",
+        "emptyPending": "No pending invites.",
+        "filters": {
+          "pending": "Pending",
+          "closed": "Closed",
+          "all": "All"
+        }
       },
       "organizations": {
         "actions": "Actions",

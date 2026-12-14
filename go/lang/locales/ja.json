@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "操作",
-        "empty": "保留中の招待はありません。",
+        "empty": "招待はありません。",
+        "emptyPending": "保留中の招待はありません。",
+        "filters": {
+          "all": "すべて",
+          "closed": "終了",
+          "pending": "保留中"
+        },
         "invitedEmail": "招待メール",
         "loadError": "招待を読み込めませんでした。",
         "modifiedAt": "更新日",
@@ -248,7 +254,7 @@
           "pending": "保留中",
           "revoked": "取り消し"
         },
-        "title": "保留中の招待"
+        "title": "招待"
       },
       "organizations": {
         "actions": "操作",

@@ -104,6 +104,8 @@ export type Medium = "text" | "audio" | "image";
 
 export type Level = "info" | "warning" | "error";
 
+export type InviteStatusFilter = "pending" | "closed";
+
 export type InviteStatus =
   | "pending"
   | "accepted"
@@ -4402,7 +4404,7 @@ export class Api<
      */
     getApiInvitesAll: (
       query?: {
-        filter?: string[];
+        filter?: InviteStatusFilter[];
         search?: string;
         sortBy?: InviteSort;
         sortDir?: SortDir;
@@ -4453,7 +4455,7 @@ export class Api<
     getApiInvitesInstitutionInstitutionId: (
       institutionId: string,
       query?: {
-        filter?: string[];
+        filter?: InviteStatusFilter[];
         search?: string;
         sortBy?: InviteSort;
         sortDir?: SortDir;

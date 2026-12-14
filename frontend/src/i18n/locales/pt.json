@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Ações",
-        "empty": "Nenhum convite pendente.",
+        "empty": "Nenhum convite.",
+        "emptyPending": "Nenhum convite pendente.",
+        "filters": {
+          "all": "Todos",
+          "closed": "Encerrados",
+          "pending": "Pendentes"
+        },
         "invitedEmail": "E-mail convidado",
         "loadError": "Falha ao carregar os convites.",
         "modifiedAt": "Modificado",
@@ -248,7 +254,7 @@
           "pending": "Pendente",
           "revoked": "Revogado"
         },
-        "title": "Convites Pendentes"
+        "title": "Convites"
       },
       "organizations": {
         "actions": "Ações",

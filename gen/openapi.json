@@ -2140,6 +2140,13 @@
         ],
         "type": "string"
       },
+      "InviteStatusFilter": {
+        "enum": [
+          "pending",
+          "closed"
+        ],
+        "type": "string"
+      },
       "InviteView": {
         "properties": {
           "acceptedAt": {
@@ -11668,7 +11675,7 @@
             "required": false,
             "schema": {
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/InviteStatusFilter"
               },
               "type": "array"
             },
@@ -11815,7 +11822,7 @@
             "required": false,
             "schema": {
               "items": {
-                "type": "string"
+                "$ref": "#/components/schemas/InviteStatusFilter"
               },
               "type": "array"
             },

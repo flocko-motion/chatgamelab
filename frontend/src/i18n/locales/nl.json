@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Acties",
-        "empty": "Geen openstaande uitnodigingen.",
+        "empty": "Geen uitnodigingen.",
+        "emptyPending": "Geen openstaande uitnodigingen.",
+        "filters": {
+          "all": "Alle",
+          "closed": "Afgesloten",
+          "pending": "Openstaand"
+        },
         "invitedEmail": "Uitgenodigd e-mail",
         "loadError": "Uitnodigingen konden niet worden geladen.",
         "modifiedAt": "Gewijzigd",
@@ -248,7 +254,7 @@
           "pending": "In behandeling",
           "revoked": "Ingetrokken"
         },
-        "title": "Openstaande uitnodigingen"
+        "title": "Uitnodigingen"
       },
       "organizations": {
         "actions": "Acties",

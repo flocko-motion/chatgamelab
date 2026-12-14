@@ -237,7 +237,7 @@
       },
       "invites": {
         "actions": "Aktionen",
-        "empty": "Keine ausstehenden Einladungen.",
+        "empty": "Keine Einladungen.",
         "loadError": "Einladungen konnten nicht geladen werden.",
         "invitedEmail": "Eingeladene E-Mail",
         "modifiedAt": "Geändert",
@@ -267,7 +267,13 @@
           "pending": "Ausstehend",
           "revoked": "Widerrufen"
         },
-        "title": "Ausstehende Einladungen"
+        "title": "Einladungen",
+        "emptyPending": "Keine ausstehenden Einladungen.",
+        "filters": {
+          "pending": "Ausstehend",
+          "closed": "Abgeschlossen",
+          "all": "Alle"
+        }
       },
       "organizations": {
         "actions": "Aktionen",

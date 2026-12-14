@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Acțiuni",
-        "empty": "Nicio invitație în așteptare.",
+        "empty": "Nicio invitație.",
+        "emptyPending": "Nicio invitație în așteptare.",
+        "filters": {
+          "all": "Toate",
+          "closed": "Închise",
+          "pending": "În așteptare"
+        },
         "invitedEmail": "Email invitat",
         "loadError": "Invitațiile nu au putut fi încărcate.",
         "modifiedAt": "Modificată",
@@ -248,7 +254,7 @@
           "pending": "În așteptare",
           "revoked": "Revocată"
         },
-        "title": "Invitații în așteptare"
+        "title": "Invitații"
       },
       "organizations": {
         "actions": "Acțiuni",

@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Acciones",
-        "empty": "No hay invitaciones pendientes.",
+        "empty": "No hay invitaciones.",
+        "emptyPending": "No hay invitaciones pendientes.",
+        "filters": {
+          "all": "Todas",
+          "closed": "Cerradas",
+          "pending": "Pendientes"
+        },
         "invitedEmail": "Correo invitado",
         "loadError": "No se han podido cargar las invitaciones.",
         "modifiedAt": "Modificado",
@@ -248,7 +254,7 @@
           "pending": "Pendiente",
           "revoked": "Revocada"
         },
-        "title": "Invitaciones pendientes"
+        "title": "Invitaciones"
       },
       "organizations": {
         "actions": "Acciones",

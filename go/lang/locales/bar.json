@@ -218,7 +218,13 @@
     "admin": {
       "invites": {
         "actions": "Aktionen",
-        "empty": "Koane offenen Einladungen.",
+        "empty": "Koane Einladungen.",
+        "emptyPending": "Koane offenen Einladungen.",
+        "filters": {
+          "all": "Alle",
+          "closed": "Erledigt",
+          "pending": "Offen"
+        },
         "invitedEmail": "Eingeladene E-Mail",
         "loadError": "De Einladungen konnten ned geladen wern.",
         "modifiedAt": "Bearbeitet",
@@ -248,7 +254,7 @@
           "pending": "Offen",
           "revoked": "Zurückzogn"
         },
-        "title": "Offene Einladungen"
+        "title": "Einladungen"
       },
       "organizations": {
         "actions": "Aktionen",
