@@ -85,19 +85,18 @@ issue":
 
 ## New issues
 
-- Every issue gets a milestone. The v2 milestones are phases, in order of
-  their due date: `2.X - Fundamentals`, `2.X - Add Features`,
-  `2.X - Evaluation Demonstrator`, `2.X - Finalize Demonstrator`,
-  `2.X - Support And Fixes`; `Future` holds what is not scheduled yet.
-  `1.1` is v1 legacy and takes no new issues. Before creating an issue,
-  ask the owner which milestone it gets, unless they named it, and set it
-  with `--milestone`.
+- Every issue gets a milestone. Read the open ones live
+  (`gh api 'repos/{owner}/{repo}/milestones' --jq '.[] | [.title, .due_on, .description] | @tsv'`):
+  each milestone's description says what it is for. Before creating an
+  issue, ask the owner which milestone it gets, unless they named it, and
+  set it with `--milestone`.
 - Put the issue under its epic, as a sub-issue, where one fits.
-- The `AJ` epics (`Epic: AJ<n> …`) mirror the positions of the Aktion
-  Jugendschutz contract. Only issues that directly deliver a position go
-  under them, and they carry the label `AJ`; work they depend on stays in
-  its own epic and is linked with *blocked by*. Evidence that a position is
-  delivered goes into the AJ epic's comments.
+- Some epics mirror an outside commitment, one epic per promised position,
+  e.g. the `AJ` epics for the offer to Aktion Jugendschutz. Under such an
+  epic go only issues that directly deliver its position, with the epic's
+  label (`AJ`); work they depend on stays in its own epic, linked with
+  *blocked by*. Evidence that a position is delivered goes into the epic's
+  comments.
 - The roadmap (`roadmap/`) groups issues by milestone and epic; an issue
   without a milestone lands under "No milestone".
 
