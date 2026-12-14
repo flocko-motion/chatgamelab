@@ -60,6 +60,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.scope == 'full'
     runs-on: ubuntu-latest
+    env:
+      SCHEMAF_RUNTIME: docker
 
     steps:
       - name: Checkout code
@@ -71,8 +73,6 @@ jobs:
           go-version-file: ./go/go.mod
           cache: true
 
-      # The playback-engine's bundle is build output that Go embeds, so it is
-      # built before anything compiles.
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -80,28 +80,12 @@ jobs:
           cache: 'npm'
           cache-dependency-path: ./frontend/package-lock.json
 
-      - name: Build the playback-engine
-        run: npm ci && npm run build:go
-        working-directory: ./frontend
-
-      - name: Install dependencies
-        run: go mod download
-        working-directory: ./go
-
-      # The module's own tests, among them the core's boundary test (only the
-      # core reaches the database) and its gate coverage.
-      - name: Unit tests
-        run: go test ./...
-        working-directory: ./go
-
-      # The engine is a module of its own, which the app's ./... leaves out:
-      # its tests, among them the headless playback-engine against the bundle
-      # built above.
-      - name: Engine tests
-        run: go test ./...
-        working-directory: ./go/engine
-
-      - name: Run tests (excluding AI tests)
+      # The whole suite, as on a dev machine: ./schemaf.sh test first, whose
+      # freshness check fails within seconds on stale generated files; it
+      # builds the playback-engine's bundle and runs go test ./go/..., among
+      # them the core's boundary test and its gate coverage. Then the engine
+      # module and the integration tests (excluding AI tests).
+      - name: Run tests
         id: tests
         run: scripts/test.sh
 
