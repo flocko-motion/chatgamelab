@@ -245,9 +245,9 @@ func (t *Thread) read(body io.Reader, turn adapters.ThreadTurn) (adapters.Thread
 	case refused:
 		return adapters.ThreadReply{Usage: used}, fmt.Errorf("responses api: %w", adapters.ErrRefused)
 	case text.Len() == 0 && turn.Schema == nil:
-		// A plain turn's empty reply fails; a structured turn's is its
-		// caller's to judge, as it judges any reply against the schema.
-		return adapters.ThreadReply{}, fmt.Errorf("responses api: empty output")
+		// A plain turn's empty reply is a bad one, made again; a structured
+		// turn's is its caller's to judge against the schema.
+		return adapters.ThreadReply{Usage: used}, adapters.BadReply("responses api", "empty output")
 	}
 	return adapters.ThreadReply{
 		Text:         text.String(),

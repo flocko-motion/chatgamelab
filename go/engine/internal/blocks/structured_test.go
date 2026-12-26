@@ -383,3 +383,31 @@ func (s *scriptedStructured) continuations() []string {
 	}
 	return out
 }
+
+// A game without status fields takes a reply that adds a status all the same,
+// at the first attempt, and sends none of it on.
+func TestStructuredLeavesOutAStatusTheGameLacks(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	adapter := &scriptedStructured{replies: []string{
+		`{"outline":"You roll over.","image_prompt":"a somersault","status":{"Health":"100"}}`,
+	}}
+	schema := outlineSchema()
+	delete(schema.Body["properties"].(map[string]any), "status")
+	schema.Body["required"] = []any{"outline", "image_prompt"}
+	outline := blocks.NewStructured("outline", newThread(adapter), schema, outlineResult)
+	text, props := outline.TextOutPort(), outline.PropsOutPort()
+	outline.Start(ctx)
+
+	outline.PropsInPort() <- ports.PropMap{}
+	outline.TextInPort() <- "The player tries a somersault."
+	if got := receive(t, text, "the outline"); got != "You roll over." {
+		t.Errorf("outline %q", got)
+	}
+	select {
+	case got := <-props:
+		t.Errorf("status %v, want none", got)
+	case <-time.After(50 * time.Millisecond):
+	}
+}

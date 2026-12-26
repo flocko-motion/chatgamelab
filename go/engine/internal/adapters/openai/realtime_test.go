@@ -560,3 +560,20 @@ func TestRealtimeSpeaksInTheTurnsVoice(t *testing.T) {
 		t.Errorf("%d sessions, the last in %s: want a fresh session in ash", fake.opened(), voiceOf(fake.opened()))
 	}
 }
+
+// A plain reply with nothing in it is a bad one, billed and made again.
+func TestRealtimeEmptyReplyIsBad(t *testing.T) {
+	fake := &fakeRealtime{answer: func(_ int, _ map[string]any, send func(map[string]any)) {
+		send(map[string]any{"type": "response.done", "response": map[string]any{"status": "completed", "output": []any{}, "usage": realtimeUsage}})
+	}}
+	r := testRealtime(fake.serve(t))
+	defer r.Close()
+
+	reply, err := r.Continue(context.Background(), adapters.ThreadTurn{Input: "x", Speak: true})
+	if !errors.Is(err, adapters.ErrBadReply) {
+		t.Fatalf("got %v, want a bad reply", err)
+	}
+	if reply.Usage.AudioOutputTokens != 60 {
+		t.Errorf("usage = %+v, want the empty reply billed", reply.Usage)
+	}
+}

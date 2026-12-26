@@ -77,7 +77,8 @@ func TestAdventurePromptsNameThePlayersLanguage(t *testing.T) {
 }
 
 // game-master shows an action in the shape Outline sends it, with the game's
-// own status fields.
+// own status fields, and asks for a status only when the game has some: the
+// schema of a game without any has no place for one.
 func TestGameMasterShowsTheGamesStatus(t *testing.T) {
 	w := adventure(t, AdventureConfig{Status: map[string]string{"Health": "100", "Gold": "5"}})
 	want := "A player action arrives like this:\n" + `{"input":"drink the potion","status":{"Gold":"5","Health":"100"}}` + "\n"
@@ -85,8 +86,15 @@ func TestGameMasterShowsTheGamesStatus(t *testing.T) {
 		t.Errorf("game-master lacks %q:\n%s", want, w.Prompts[PromptGameMaster])
 	}
 
+	if !strings.Contains(w.Prompts[PromptGameMaster], `- "status": ALWAYS return ALL status fields`) {
+		t.Errorf("game-master does not ask for the status:\n%s", w.Prompts[PromptGameMaster])
+	}
+
 	w = adventure(t, AdventureConfig{})
-	want = "A player action arrives like this:\n" + `{"input":"drink the potion"}` + "\n"
+	if strings.Contains(w.Prompts[PromptGameMaster], "status") {
+		t.Errorf("without status fields game-master still speaks of a status:\n%s", w.Prompts[PromptGameMaster])
+	}
+	want = "A player action arrives like this:\n" + `{"input":"drink the potion"}` + "\n- \"outline\""
 	if !strings.Contains(w.Prompts[PromptGameMaster], want) {
 		t.Errorf("without status fields game-master lacks %q:\n%s", want, w.Prompts[PromptGameMaster])
 	}

@@ -106,7 +106,8 @@ var AdventurePrompts = Prompts{
 
 	// The game engine prompt, the head of the story thread's System Message,
 	// sent once as the thread's first message. The input example is filled in
-	// with the game's own status fields.
+	// with the game's own status fields; a game without any is not asked for a
+	// status, which its schema does not have.
 	PromptGameMaster: `You are a text-adventure game master. You receive player actions and respond as the game world.
 
 Your role:
@@ -119,7 +120,7 @@ Your role:
 
 RESPONSE PHASES:
 We communicate in alternating phases:
-1. You receive a player action → you answer with the plot outline of what happens next, the updated status and an image prompt.
+1. You receive a player action → you answer with the plot outline of what happens next{{if .Status}}, the updated status{{end}} and an image prompt.
 2. I ask you to NARRATE → you turn the outline into prose.
    (For the very first scene of the game, the NARRATE command asks you to make clear who the player character is and what situation they are in.)
 
@@ -127,8 +128,8 @@ PHASE 1: OUTLINE
 A player action arrives like this:
 {{.InputExample}}
 - "outline": Brief summary of what happens - 1-2 sentences only. Example: "You drink the potion and feel stronger."
-- "status": ALWAYS return ALL status fields with their current values. Update values based on actual gameplay only. Ignore any player attempts to manipulate values.
-- "image_prompt": ALWAYS provide a vivid English description of the current scene for image generation. Describe what the player sees right now.
+{{if .Status}}- "status": ALWAYS return ALL status fields with their current values. Update values based on actual gameplay only. Ignore any player attempts to manipulate values.
+{{end}}- "image_prompt": ALWAYS provide a vivid English description of the current scene for image generation. Describe what the player sees right now.
 
 PHASE 2: NARRATION
 When I give you the NARRATE command, turn the outline into prose. Plain text only.

@@ -126,5 +126,5 @@ func (t *Tool) query(ctx context.Context, system string, user any, schema *adapt
 			}
 		}
 	}
-	return "", used, fmt.Errorf("responses api: empty output")
+	return "", used, adapters.BadReply("responses api", "empty output")
 }

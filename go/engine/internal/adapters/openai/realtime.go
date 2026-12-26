@@ -529,9 +529,9 @@ func (s *realtimeSession) finish(ctx context.Context, turn adapters.ThreadTurn, 
 		return adapters.ThreadReply{Usage: used}, eventError(failure.Type, failure.Code, failure.Message)
 	}
 	if reply == "" && turn.Schema == nil {
-		// A plain turn's empty reply fails; a structured turn's is its
-		// caller's to judge, as it judges any reply against the schema.
-		return adapters.ThreadReply{Usage: used}, errors.New("realtime api: empty output")
+		// A plain turn's empty reply is a bad one, made again; a structured
+		// turn's is its caller's to judge against the schema.
+		return adapters.ThreadReply{Usage: used}, adapters.BadReply("realtime api", "empty output")
 	}
 	if call != "" {
 		// A function call answered keeps the conversation whole for the

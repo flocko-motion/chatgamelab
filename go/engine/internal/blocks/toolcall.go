@@ -2,6 +2,7 @@ package blocks
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"sync"
 	"time"
@@ -182,11 +183,16 @@ func (b *ToolCall) ask(ctx context.Context, text string) (string, adapters.Usage
 	if err != nil {
 		return "", used, err
 	}
-	reply = adapters.JSONObject(reply)
-	if _, err := b.Schema.Check(reply); err != nil {
+	fields, err := b.Schema.Check(adapters.JSONObject(reply))
+	if err != nil {
 		return "", used, adapters.BadReply(b.name, err.Error())
 	}
-	return reply, used, nil
+	// The fields as the schema has them, without what the reply added.
+	fitted, err := json.Marshal(fields)
+	if err != nil {
+		return "", used, err
+	}
+	return string(fitted), used, nil
 }
 
 // keptReply is the reply kept, "" when it keeps none.

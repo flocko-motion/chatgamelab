@@ -176,11 +176,6 @@ func (t *Thread) call(ctx context.Context, key, path string, request map[string]
 	if done == nil {
 		return adapters.ThreadReply{}, adapters.Transient("mistral conversations stream", io.ErrUnexpectedEOF)
 	}
-	// A plain turn's empty reply fails; a structured turn's is its caller's to
-	// judge, as it judges any reply against the schema.
-	if text.Len() == 0 && turn.Schema == nil {
-		return adapters.ThreadReply{}, fmt.Errorf("mistral conversations: empty output")
-	}
 	if id == "" {
 		// An append answers on the conversation it was sent to.
 		appended, ok := strings.CutPrefix(path, "/conversations/")
@@ -195,11 +190,18 @@ func (t *Thread) call(ctx context.Context, key, path string, request map[string]
 		used.InputTokens = done.Usage.PromptTokens
 		used.OutputTokens = done.Usage.CompletionTokens
 	}
-	return adapters.ThreadReply{
+	reply := adapters.ThreadReply{
 		Text:         text.String(),
 		Usage:        used,
 		Continuation: adapters.Continuation{ID: id, Model: t.model, Made: time.Now().UTC()},
-	}, nil
+	}
+	if reply.Text == "" && turn.Schema == nil {
+		// A plain turn's empty reply is a bad one, made again; a structured
+		// turn's is its caller's to judge against the schema. The conversation
+		// holds it, so the reply names it for the caller to leave.
+		return reply, adapters.BadReply("mistral conversations", "empty output")
+	}
+	return reply, nil
 }
 
 // pieceOf reads a delta's content, a string for text or a chunk once a tool
