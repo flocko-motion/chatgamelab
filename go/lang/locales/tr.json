@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Anlatıcının sesi",
-            "voiceStyleHint": "Hikâyenin sesli okunduğunda nasıl duyulacağı."
+            "voiceStyleHint": "Anlatıcının cinsiyetini, yaşını, tempoyu ve ruh halini tanımla. Buna uygun yerleşik bir ses seçilir ve hikâyeyi senin tarif ettiğin gibi okur."
           },
           "builtInVoice": "Yerleşik ses",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Kadın",
             "male": "Erkek"
           },
-          "choicesHint": "Erkek, kadın veya herhangi: Hikâyeye uygun yerleşik bir ses konuşur. Açıklama tempoyu ve ruh halini belirler, ama tonu pek değiştirmez.",
+          "choicesHint": "Erkek, kadın veya herhangi: Hikâyeye uygun yerleşik bir ses konuşur.",
           "customHint": "Özel: Açıklamadan yeni bir ses oluşturulur; ton ve tını metni takip eder.",
           "duo": {
             "voiceStyle": "Karakterlerin sesleri",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Karakterin sesi",
-            "voiceStyleHint": "Cinsiyet, yaş, ton, tempo ve ruh hali tanımla. Açık bıraktığın her şeyi yapay zekâ hikâyeden tamamlar."
+            "voiceStyleHint": "Cinsiyet, yaş, ton, tempo ve ruh hali tanımla. Açık bıraktığın her şeyi yapay zekâ hikâyeden tamamlar. Sesler her zaman gerçek yetişkinler gibi duyulur – çocuk veya çizgi film sesleri mümkün değildir."
           },
           "errors": {
             "failed": "Ses oynatılamadı. Lütfen tekrar dene.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Henüz açıklama yok: Sesi açıklayana kadar oyun yerleşik bir sesle konuşur.",
-            "cast": "Oyun başladığında, seçtiğin türde hikâyeye en uygun yerleşik sesi seçer. Açıklama, sesin nasıl konuşacağını yönlendirir.",
+            "cast": "Oyun başladığında, seçtiğin türe en uygun yerleşik sesi seçer. Açıklaman ardından tempoyu ve ruh halini belirler, ama tonu neredeyse hiç belirlemez.",
+            "castFromStory": "Oyun başladığında, her karakter seçtiğin türde kendisine en uygun yerleşik sesi alır. Ses, “Hikâye” bölümünde onun hakkında yazdıklarından seçilir: cinsiyet, yaş ve ruh hali. İki ses her zaman birbirinden farklı olur.",
             "ownVoice": "Bu açıklama için kendi yapay zekâ anahtarında oluşturulmuş özel bir ses."
           },
           "stop": "Örneği durdur"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "İlk karakter",
-            "firstCharacterHint": "Kim olduğu: kişiliği, ne istediği, nasıl konuştuğu. İlk o konuşur.",
+            "firstCharacterHint": "Kim olduğu: kişiliği, ne istediği, nasıl konuştuğu. Cinsiyetini ve yaşını da belirt; sesi buna göre seçilir. İlk o konuşur.",
             "firstCharacterPlaceholder": "Greta, lambasıyla baş başa bırakılmak isteyen huysuz bir deniz feneri bekçisi…",
             "gameStart": "Neredeler ve nasıl başlıyor?",
             "gameStartHint": "Başlangıçta ikisinin de bulunduğu sahne; ilk karakterin ilk sözleri buradan yazılır.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Her birinin kim olduğu ve neden konuşacak ya da tartışacak bir şeyleri olduğu.",
             "scenarioPlaceholder": "Greta, huysuz bir deniz feneri bekçisi…",
             "secondCharacter": "İkinci karakter",
-            "secondCharacterHint": "Kim olduğu ve bu ikisinin neden konuşacak ya da tartışacak bir şeyleri olduğu.",
+            "secondCharacterHint": "Kim olduğu ve bu ikisinin neden konuşacak ya da tartışacak bir şeyleri olduğu. Cinsiyetini ve yaşını da belirt; sesi buna göre seçilir.",
             "secondCharacterPlaceholder": "Her mumu saymaya gelmiş, fazlasıyla neşeli bir vergi müfettişi olan Otto…"
           },
           "encounter": {

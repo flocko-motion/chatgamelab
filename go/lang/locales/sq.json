@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Zëri i rrëfimtarit",
-            "voiceStyleHint": "Si tingëllon historia kur lexohet me zë."
+            "voiceStyleHint": "Përshkruaj gjininë, moshën, ritmin dhe gjendjen shpirtërore të zërit të rrëfimtarit. Nga kjo zgjidhet një zë i integruar i përshtatshëm, që e lexon historinë ashtu siç e përshkruan."
           },
           "builtInVoice": "Zë i integruar",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Femërore",
             "male": "Mashkullore"
           },
-          "choicesHint": "Mashkullore, femërore ose çfarëdo: flet një zë i integruar, që i përshtatet historisë. Përshkrimi përcakton pastaj ritmin dhe gjendjen shpirtërore, por pothuajse jo tonin e zërit.",
+          "choicesHint": "Mashkullore, femërore ose çfarëdo: flet një zë i integruar, që i përshtatet historisë.",
           "customHint": "E personalizuar: nga përshkrimi krijohet një zë i ri; toni dhe tingulli ndjekin tekstin.",
           "duo": {
             "voiceStyle": "Zërat e personazheve",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Zëri i personazhit",
-            "voiceStyleHint": "Përshkruaj gjininë, moshën, tonin e zërit, ritmin dhe gjendjen shpirtërore. Çfarë lë hapur, e plotëson AI-ja nga historia."
+            "voiceStyleHint": "Përshkruaj gjininë, moshën, tonin e zërit, ritmin dhe gjendjen shpirtërore. Çfarë lë hapur, e plotëson AI-ja nga historia. Zërat tingëllojnë gjithmonë si të rritur të vërtetë – zërat e fëmijëve apo zërat e personazheve vizatimorë nuk janë të mundshëm."
           },
           "errors": {
             "failed": "Zëri nuk mund të luhej. Të lutem provo përsëri.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Ende pa përshkrim: loja flet me një zë të integruar derisa të përshkruash zërin.",
-            "cast": "Kur fillon loja, ajo zgjedh zërin e integruar të llojit që zgjodhët dhe që i përshtatet më mirë historisë. Përshkrimi përcakton mënyrën si flet.",
+            "cast": "Kur fillon loja, zgjidhet zëri i integruar i llojit që zgjodhe, ai që përshtatet më mirë. Përshkrimi yt përcakton pastaj ritmin dhe gjendjen shpirtërore, por pothuajse jo tonin e zërit.",
+            "castFromStory": "Kur fillon loja, çdo personazh merr zërin e integruar të llojit që zgjodhe, atë që i përshtatet më mirë. Zgjidhet sipas asaj që shkruan për të te “Historia”: gjinia, mosha dhe gjendja shpirtërore. Të dy zërat janë gjithmonë të ndryshëm.",
             "ownVoice": "Një zë i veçantë për këtë përshkrim, i krijuar me çelësin tënd të IA-së."
           },
           "stop": "Ndal mostrën"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Personazhi i parë",
-            "firstCharacterHint": "Kush është: personaliteti, çfarë dëshiron, si flet. Ai ose ajo flet i pari.",
+            "firstCharacterHint": "Kush është: personaliteti, çfarë dëshiron, si flet. Jep edhe gjininë dhe moshën; prej tyre zgjidhet zëri i tij/saj. Ai ose ajo flet i pari.",
             "firstCharacterPlaceholder": "Greta, një rojtare e inatosur fari që dëshiron të lihet vetëm me llambën e saj…",
             "gameStart": "Ku janë dhe si fillon?",
             "gameStartHint": "Skena ku ndodhen të dy kur fillon loja; fjalët e para të personazhit të parë shkruhen duke u bazuar në të.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Kush është secili dhe pse kanë diçka për të diskutuar ose për të debatuar.",
             "scenarioPlaceholder": "Greta, një rojtare e inatosur fari…",
             "secondCharacter": "Personazhi i dytë",
-            "secondCharacterHint": "Kush është dhe pse të dy kanë diçka për të diskutuar ose për të debatuar.",
+            "secondCharacterHint": "Kush është dhe pse të dy kanë diçka për të diskutuar ose për të debatuar. Jep edhe gjininë dhe moshën; prej tyre zgjidhet zëri i tij/saj.",
             "secondCharacterPlaceholder": "Otto, një inspektor taksash tepër i gëzuar që ka ardhur të numërojë çdo qiri…"
           },
           "encounter": {

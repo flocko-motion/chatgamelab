@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Codka sheekeeyaha",
-            "voiceStyleHint": "Sida ay sheekadu u dhawaaqayso marka cod dheer loo akhriyo."
+            "voiceStyleHint": "Sharax jinsiga, da'da, xawaaraha iyo dareenka sheekeeyaha. Waxaa laga doortaa cod ku dhex jira oo ku habboon, wuxuuna sheekada u akhriyaa sida aad sharaxday."
           },
           "builtInVoice": "Cod ku dhex jira",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Dumar",
             "male": "Rag"
           },
-          "choicesHint": "Rag, dumar ama mid kasta: cod ku dhex jira oo ku habboon sheekada ayaa hadla. Sharraxaaddu markaas waxay go'aamisaa xawaaraha iyo dareenka, laakiin kaliya si yar ayay u saameysaa heerka codka.",
+          "choicesHint": "Rag, dumar ama mid kasta: cod ku dhex jira oo ku habboon sheekada ayaa hadla.",
           "customHint": "Gaar loo sameeyey: sharraxaadda waxaa laga dhisayaa cod cusub; heerka codka iyo dhawaaqiisu waxay raacaan qoraalka.",
           "duo": {
             "voiceStyle": "Codadka jilayaasha",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Codka jilaaga",
-            "voiceStyleHint": "Sharax jinsiga, da'da, heerka codka, xawaaraha iyo dareenka. Waxa aad ka tagto furan, AI-du wuxuu ka buuxinayaa sheekada."
+            "voiceStyleHint": "Sharax jinsiga, da'da, heerka codka, xawaaraha iyo dareenka. Waxa aad ka tagto furan, AI-du wuxuu ka buuxinayaa sheekada. Codadku had iyo jeer waxay u dhawaaqaan sida dadka waaweyn ee dhabta ah – codad caruureed ama kartuun ah ma suurtogelin."
           },
           "errors": {
             "failed": "Codka lama ciyaari karin. Fadlan mar kale isku day.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Weli sharaxaad ma jirto: ciyaartu waxay ku hadlaysaa cod ku dhex jira ilaa aad codka sharaxdo.",
-            "cast": "Marka ciyaartu bilaabato, waxay dooranaysaa codka ku dhex jira ee nooca aad dooratay kaas oo ugu habboon sheekada. Sharraxaaddu waxay hagtaa sida uu u hadlo.",
+            "cast": "Marka ciyaartu bilaabato, waxay dooranaysaa codka ku dhex jira ee nooca aad dooratay ee ugu habboon. Sharraxaaddaadu waxay go'aamisaa xawaaraha iyo dareenka, laakiin si yar ayay u saameysaa heerka codka.",
+            "castFromStory": "Marka ciyaartu bilaabato, jilaa kastaa wuxuu helayaa codka ku dhex jira ee nooca aad dooratay ee ugu habboon. Waxaa lagu doortaa waxa aad ka qortay \"Sheekada\": jinsiga, da'da iyo dareenka. Labada cod had iyo jeer way kala duwan yihiin.",
             "ownVoice": "Cod u gaar ah sharaxaaddan, oo lagu sameeyay furahaaga AI-ga."
           },
           "stop": "Jooji muunadda"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Jilaaga koowaad",
-            "firstCharacterHint": "Cidda uu yahay: shakhsiyaddiisa, waxa uu doonayo, iyo sida uu u hadlo. Isaga ayaa marka hore hadlaya.",
+            "firstCharacterHint": "Cidda uu yahay: shakhsiyaddiisa, waxa uu doonayo, iyo sida uu u hadlo. Sheeg sidoo kale jinsigiisa iyo da'diisa, markaas codkiisa ayaa laga doortaa. Isaga ayaa marka hore hadlaya.",
             "firstCharacterPlaceholder": "Greta, ilaaliyaha laydhka badda ee xanaaqsan oo doonaysa in iyada iyo laambaddeeda kelidood loo daayo…",
             "gameStart": "Xaggee bay joogaan, sideese ayay ku bilaabataa?",
             "gameStartHint": "Goobta ay labadooduba joogaan marka ay ciyaartu bilaabato; hadallada ugu horreeya ee jilaaga koowaad ayaa laga qorayaa.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Cidda mid kastaa yahay iyo sababta ay labadoodu wax uga wada hadlaan ama u murmaan.",
             "scenarioPlaceholder": "Greta, ilaaliyaha laydhka badda ee xanaaqsan…",
             "secondCharacter": "Jilaaga labaad",
-            "secondCharacterHint": "Cidda uu yahay iyo sababta ay labadoodu wax uga wada hadlaan ama u murmaan.",
+            "secondCharacterHint": "Cidda uu yahay iyo sababta ay labaduba wax uga wada hadlaan ama u murmaan. Sheeg sidoo kale jinsigiisa iyo da'diisa, markaas codkiisa ayaa laga doortaa.",
             "secondCharacterPlaceholder": "Otto, cashuur-baare aad u faraxsan oo u yimid inuu tiriyo shumac kasta…"
           },
           "encounter": {

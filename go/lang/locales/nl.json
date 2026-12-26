@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "De stem van de verteller",
-            "voiceStyleHint": "Hoe het verhaal klinkt wanneer het wordt voorgelezen."
+            "voiceStyleHint": "Beschrijf geslacht, leeftijd, tempo en stemming van de verteller. Hieruit wordt een passende ingebouwde stem gekozen, die het verhaal voorleest zoals jij het beschrijft."
           },
           "builtInVoice": "Ingebouwde stem",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Vrouwelijk",
             "male": "Mannelijk"
           },
-          "choicesHint": "Mannelijk, vrouwelijk of willekeurig: een ingebouwde stem spreekt, een die bij het verhaal past. De beschrijving bepaalt dan tempo en stemming, maar nauwelijks de toonhoogte.",
+          "choicesHint": "Mannelijk, vrouwelijk of willekeurig: een ingebouwde stem spreekt, een die bij het verhaal past.",
           "customHint": "Aangepast: op basis van de beschrijving wordt een nieuwe stem gemaakt; toonhoogte en klank volgen de tekst.",
           "duo": {
             "voiceStyle": "De stemmen van de personages",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "De stem van het personage",
-            "voiceStyleHint": "Beschrijf geslacht, leeftijd, toonhoogte, tempo en stemming. Wat je open laat, vult de AI aan vanuit het verhaal."
+            "voiceStyleHint": "Beschrijf geslacht, leeftijd, toonhoogte, tempo en stemming. Wat je open laat, vult de AI aan vanuit het verhaal. Stemmen klinken altijd als echte volwassenen – kinderstemmen of cartoonstemmen zijn niet mogelijk."
           },
           "errors": {
             "failed": "De stem kon niet worden afgespeeld. Probeer het opnieuw.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Nog geen beschrijving: het spel spreekt met een ingebouwde stem totdat je de stem beschrijft.",
-            "cast": "Bij de start kiest het spel de ingebouwde stem van het gekozen type die het beste bij het verhaal past. De beschrijving bepaalt hoe de stem spreekt.",
+            "cast": "Bij de start kiest het spel de ingebouwde stem van het gekozen type die het beste past. Je beschrijving bepaalt dan tempo en stemming, maar nauwelijks de toonhoogte.",
+            "castFromStory": "Bij de start krijgt elk personage de ingebouwde stem van het gekozen type die het beste bij hem of haar past. Die wordt gekozen op basis van wat je onder ‘Verhaal’ over het personage schrijft: geslacht, leeftijd en stemming. De twee stemmen verschillen altijd van elkaar.",
             "ownVoice": "Een eigen stem voor deze beschrijving, gemaakt met jouw AI-sleutel."
           },
           "stop": "Voorbeeld stoppen"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Het eerste personage",
-            "firstCharacterHint": "Wie die persoon is: persoonlijkheid, wat die wil en hoe die praat. Die persoon spreekt als eerste.",
+            "firstCharacterHint": "Wie deze persoon is: persoonlijkheid, wat die wil en hoe die praat. Geef ook geslacht en leeftijd op; daaruit wordt de stem gekozen. Deze persoon spreekt als eerste.",
             "firstCharacterPlaceholder": "Greta, een knorrige vuurtorenwachter die met rust gelaten wil worden met haar lamp…",
             "gameStart": "Waar zijn ze en hoe begint het?",
             "gameStartHint": "De scène waarin ze zich allebei bevinden wanneer het spel begint; de eerste woorden van het eerste personage worden hieruit geschreven.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Wie elk van hen is en waarom de twee iets te bespreken of te bespreken hebben.",
             "scenarioPlaceholder": "Greta, een knorrige vuurtorenwachter…",
             "secondCharacter": "Het tweede personage",
-            "secondCharacterHint": "Wie die persoon is en waarom de twee iets te bespreken of te bespreken hebben.",
+            "secondCharacterHint": "Wie deze persoon is, en waarom de twee elkaar iets te zeggen hebben of ruzie hebben. Geef ook geslacht en leeftijd op; daaruit wordt de stem gekozen.",
             "secondCharacterPlaceholder": "Otto, een veel te vrolijke belastinginspecteur die elke kaars wil tellen…"
           },
           "encounter": {

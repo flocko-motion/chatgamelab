@@ -973,10 +973,10 @@
             "scenarioHint": "Wer die beiden sind und warum sie einander etwas zu sagen oder zu streiten haben.",
             "scenarioPlaceholder": "Greta, eine grummelige Leuchtturmwärterin …",
             "firstCharacter": "Die erste Figur",
-            "firstCharacterHint": "Wer sie ist: Persönlichkeit, was sie will, wie sie spricht. Sie spricht zuerst.",
+            "firstCharacterHint": "Wer sie ist: Persönlichkeit, was sie will, wie sie redet. Nenne auch Geschlecht und Alter, danach wird ihre Stimme ausgesucht. Sie spricht zuerst.",
             "firstCharacterPlaceholder": "Greta, eine grummelige Leuchtturmwärterin, die mit ihrer Lampe in Ruhe gelassen werden will …",
             "secondCharacter": "Die zweite Figur",
-            "secondCharacterHint": "Wer sie ist und warum die beiden einander etwas zu sagen oder zu streiten haben.",
+            "secondCharacterHint": "Wer sie ist und warum die beiden einander etwas zu sagen oder zu streiten haben. Nenne auch Geschlecht und Alter, danach wird ihre Stimme ausgesucht.",
             "secondCharacterPlaceholder": "Otto, ein viel zu fröhlicher Steuerprüfer, der jede Kerze zählen will …",
             "gameStart": "Wo sind sie, und wie fängt es an?",
             "gameStartHint": "Die Szene, in der beide zu Beginn sind; daraus werden die ersten Worte der ersten Figur geschrieben.",
@@ -991,11 +991,11 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Die Stimme der Erzählerin oder des Erzählers",
-            "voiceStyleHint": "Wie die Geschichte klingt, wenn sie vorgelesen wird."
+            "voiceStyleHint": "Beschreibe Geschlecht, Alter, Tempo und Stimmung der Erzählstimme. Danach wird eine passende eingebaute Stimme ausgesucht, und sie liest so vor, wie du es beschreibst."
           },
           "encounter": {
             "voiceStyle": "Die Stimme der Figur",
-            "voiceStyleHint": "Beschreibe Geschlecht, Alter, Tonhöhe, Tempo und Stimmung. Was du offen lässt, ergänzt die KI aus der Geschichte."
+            "voiceStyleHint": "Beschreibe Geschlecht, Alter, Tonhöhe, Tempo und Stimmung. Was du offen lässt, ergänzt die KI aus der Geschichte. Stimmen klingen immer wie echte Erwachsene – Kinder- oder Comicstimmen gehen nicht."
           },
           "listen": "Anhören",
           "play": "Eine Hörprobe der Stimme abspielen",
@@ -1004,7 +1004,8 @@
           "status": {
             "builtIn": "Noch keine Beschreibung: Das Spiel spricht mit einer eingebauten Stimme, bis du die Stimme beschreibst.",
             "ownVoice": "Eine eigene Stimme für diese Beschreibung, gemacht mit deinem KI-Schlüssel.",
-            "cast": "Beim Start sucht das Spiel die eingebaute Stimme der gewählten Art aus, die am besten zur Geschichte passt. Die Beschreibung bestimmt, wie sie spricht."
+            "cast": "Beim Start sucht das Spiel die eingebaute Stimme der gewählten Art aus, die am besten passt. Deine Beschreibung bestimmt dann Tempo und Stimmung, aber kaum die Tonhöhe.",
+            "castFromStory": "Beim Start bekommt jede Figur die eingebaute Stimme der gewählten Art, die am besten zu ihr passt. Ausgesucht wird nach dem, was du unter „Geschichte“ über sie schreibst: Geschlecht, Alter und Stimmung. Die beiden Stimmen sind immer verschieden."
           },
           "newVoice": "Neue Stimme machen",
           "newVoiceConfirm": "Die jetzige Stimme wird gelöscht, und aus derselben Beschreibung wird eine neue gemacht. Spiele mit genau dieser Beschreibung auf diesem KI-Schlüssel bekommen die neue Stimme auch.",
@@ -1032,7 +1033,7 @@
             "any": "Beliebig",
             "custom": "Eigene"
           },
-          "choicesHint": "Männlich, weiblich oder beliebig: Eine eingebaute Stimme spricht, passend zur Geschichte. Die Beschreibung bestimmt dann Tempo und Stimmung, aber kaum die Tonhöhe.",
+          "choicesHint": "Männlich, weiblich oder beliebig: Eine eingebaute Stimme spricht, passend zur Geschichte.",
           "customHint": "Eigene: Aus der Beschreibung wird eine neue Stimme gebaut; Tonhöhe und Klang folgen dem Text.",
           "duo": {
             "voiceStyle": "Die Stimmen der Figuren",

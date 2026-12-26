@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Suara narator",
-            "voiceStyleHint": "Seperti apa cerita terdengar saat dibacakan."
+            "voiceStyleHint": "Jelaskan jenis kelamin, usia, tempo, dan suasana suara narator. Dari situ, suara bawaan yang paling sesuai akan dipilih, dan ia membacakan cerita sesuai dengan yang kamu jelaskan."
           },
           "builtInVoice": "Suara bawaan",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Perempuan",
             "male": "Laki-laki"
           },
-          "choicesHint": "Laki-laki, perempuan, atau apa saja: suara bawaan yang berbicara, dipilih agar sesuai dengan ceritanya. Deskripsi kemudian menentukan tempo dan suasana, tetapi hampir tidak menentukan tinggi nada.",
+          "choicesHint": "Laki-laki, perempuan, atau apa saja: suara bawaan yang berbicara, dipilih agar sesuai dengan ceritanya.",
           "customHint": "Kustom: suara baru dibuat berdasarkan deskripsi; tinggi nada dan warna suaranya mengikuti teks.",
           "duo": {
             "voiceStyle": "Suara para karakter",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Suara karakter",
-            "voiceStyleHint": "Jelaskan jenis kelamin, usia, tinggi nada, tempo, dan suasana. Apa pun yang kamu biarkan terbuka, akan dilengkapi oleh AI berdasarkan ceritanya."
+            "voiceStyleHint": "Jelaskan jenis kelamin, usia, tinggi nada, tempo, dan suasana. Apa pun yang kamu biarkan terbuka, akan dilengkapi oleh AI berdasarkan ceritanya. Suara akan selalu terdengar seperti orang dewasa sungguhan – suara anak-anak atau kartun tidak memungkinkan."
           },
           "errors": {
             "failed": "Suara tidak dapat diputar. Silakan coba lagi.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Belum ada deskripsi: game menggunakan suara bawaan sampai kamu mendeskripsikan suaranya.",
-            "cast": "Saat gim dimulai, gim akan memilih suara bawaan dari jenis yang kamu pilih dan paling sesuai dengan ceritanya. Deskripsi menentukan cara suara tersebut berbicara.",
+            "cast": "Saat gim dimulai, gim akan memilih suara bawaan dari jenis yang kamu pilih, yang paling sesuai. Deskripsimu kemudian menentukan tempo dan suasana, tetapi hampir tidak menentukan tinggi nada.",
+            "castFromStory": "Saat gim dimulai, setiap karakter mendapatkan suara bawaan dari jenis yang kamu pilih, yang paling sesuai dengannya. Suara ini dipilih berdasarkan apa yang kamu tulis tentang karakter tersebut di bagian “Cerita”: jenis kelamin, usia, dan suasana. Kedua suara akan selalu berbeda.",
             "ownVoice": "Suara khusus untuk deskripsi ini, dibuat dengan kunci AI kamu."
           },
           "stop": "Hentikan sampel"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Karakter pertama",
-            "firstCharacterHint": "Siapa dia: kepribadiannya, apa yang diinginkannya, dan cara bicaranya. Dia berbicara terlebih dahulu.",
+            "firstCharacterHint": "Siapa dia: kepribadiannya, apa yang diinginkannya, dan cara bicaranya. Sebutkan juga jenis kelamin dan usianya; suaranya akan dipilih berdasarkan itu. Dia berbicara terlebih dahulu.",
             "firstCharacterPlaceholder": "Greta, penjaga mercusuar yang pemarah dan ingin ditinggal sendirian bersama lampunya…",
             "gameStart": "Di mana mereka berada, dan bagaimana ceritanya dimulai?",
             "gameStartHint": "Adegan tempat keduanya berada saat game dimulai; kata-kata pertama karakter pertama ditulis berdasarkan adegan ini.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Siapa mereka masing-masing, dan mengapa mereka memiliki sesuatu untuk dibicarakan atau diperdebatkan.",
             "scenarioPlaceholder": "Greta, penjaga mercusuar yang pemarah…",
             "secondCharacter": "Karakter kedua",
-            "secondCharacterHint": "Siapa dia, dan mengapa keduanya memiliki sesuatu untuk dibicarakan atau diperdebatkan.",
+            "secondCharacterHint": "Siapa dia, dan mengapa keduanya memiliki sesuatu untuk dibicarakan atau diperdebatkan. Sebutkan juga jenis kelamin dan usianya; suaranya akan dipilih berdasarkan itu.",
             "secondCharacterPlaceholder": "Otto, inspektur pajak yang terlalu ceria dan datang untuk menghitung setiap lilin…"
           },
           "encounter": {

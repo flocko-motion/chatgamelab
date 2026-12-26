@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "A narrátor hangja",
-            "voiceStyleHint": "Milyen a történet hangzása, amikor felolvassák."
+            "voiceStyleHint": "Írd le a narrátor nemét, életkorát, tempóját és hangulatát. Ebből egy hozzá illő beépített hang kerül kiválasztásra, és az olvassa fel a történetet úgy, ahogyan leírtad."
           },
           "builtInVoice": "Beépített hang",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Női",
             "male": "Férfi"
           },
-          "choicesHint": "Férfi, női vagy bármilyen: egy beépített hang beszél, amely illik a történethez. A leírás ezután meghatározza a tempót és a hangulatot, de a hangmagasságot alig.",
+          "choicesHint": "Férfi, női vagy bármilyen: egy beépített hang beszél, amely illik a történethez.",
           "customHint": "Egyéni: a leírásból új hang készül; a hangmagasság és a hangzás a szöveget követi.",
           "duo": {
             "voiceStyle": "A szereplők hangjai",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "A szereplő hangja",
-            "voiceStyleHint": "Írd le a nemet, az életkort, a hangmagasságot, a tempót és a hangulatot. Amit nyitva hagysz, azt az MI a történetből egészíti ki."
+            "voiceStyleHint": "Írd le a nemet, az életkort, a hangmagasságot, a tempót és a hangulatot. Amit nyitva hagysz, azt az MI a történetből egészíti ki. A hangok mindig valódi felnőttekként szólalnak meg – gyermek- vagy rajzfilmhangok nem lehetségesek."
           },
           "errors": {
             "failed": "A hangot nem sikerült lejátszani. Kérjük, próbáld újra.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Még nincs leírás: a játék beépített hangon szólal meg, amíg le nem írod a hangot.",
-            "cast": "A játék indulásakor kiválasztja a választott típusú, a történethez legjobban illő beépített hangot. A leírás határozza meg, hogyan beszél.",
+            "cast": "A játék indulásakor kiválasztja a választott típusú, a történethez legjobban illő beépített hangot. A leírásod ezután meghatározza a tempót és a hangulatot, de a hangmagasságot alig.",
+            "castFromStory": "A játék indulásakor minden szereplő megkapja a választott típusú, hozzá leginkább illő beépített hangot. A kiválasztás azon alapul, amit a „Történet” alatt írsz róla: nem, életkor és hangulat. A két hang mindig különböző.",
             "ownVoice": "Ehhez a leíráshoz saját hang készült az MI-kulcsoddal."
           },
           "stop": "Hangminta leállítása"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Az első szereplő",
-            "firstCharacterHint": "Ki ő: a személyisége, mit akar, hogyan beszél. Ő szólal meg először.",
+            "firstCharacterHint": "Ki ő: a személyisége, mit akar, hogyan beszél. Add meg a nemét és életkorát is; ezek alapján választjuk ki a hangját. Ő szólal meg először.",
             "firstCharacterPlaceholder": "Greta, egy mogorva világítótorony-őr, aki azt szeretné, ha békén hagynák a lámpájával…",
             "gameStart": "Hol vannak, és hogyan kezdődik?",
             "gameStartHint": "A jelenet, amelyben a játék kezdetén mindketten vannak; ebből íródnak az első szereplő első szavai.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Ki-ki kicsoda, és miért van mit megbeszélniük vagy miért vitatkoznak.",
             "scenarioPlaceholder": "Greta, egy mogorva világítótorony-őr…",
             "secondCharacter": "A második szereplő",
-            "secondCharacterHint": "Ki ő, és miért van mit megbeszélniük vagy miért vitatkoznak.",
+            "secondCharacterHint": "Ki ő, és miért van mit megbeszélniük vagy miért vitatkoznak. Add meg a nemét és életkorát is; ezek alapján választjuk ki a hangját.",
             "secondCharacterPlaceholder": "Otto, egy túlságosan is vidám adóellenőr, aki meg akar számolni minden gyertyát…"
           },
           "encounter": {
