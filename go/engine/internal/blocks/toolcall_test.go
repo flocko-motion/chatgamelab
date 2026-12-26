@@ -309,3 +309,75 @@ func TestAWireToAFieldTheSchemaLacksIsRefused(t *testing.T) {
 	}()
 	ports.NewGraph("test").ConnectField(call, "voices", &textSink{name: "x", in: make(chan string, 1)})
 }
+
+// An optional call's failure costs only texture: the graph is complete
+// without a wire for it, and a failure is journalled as a warning.
+func TestAnOptionalToolCallsFailureIsAWarning(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	player := blocks.NewPlayerInputText("player")
+	call := blocks.NewToolCall("cast", &scriptedTool{errs: []error{errors.New("refused")}}, "cast it")
+	call.Optional = true
+	said := blocks.NewPlayerOutputText("out-text", "text")
+	g := ports.NewGraph("optional")
+	g.ConnectTextOut(player, call)
+	g.ConnectTextOut(call, said)
+	if err := g.Validate(); err != nil {
+		t.Fatalf("an optional call needs no failure wire: %v", err)
+	}
+	warned := make(chan ports.JournalEntry, 4)
+	journal := ports.NewJournal(10, nil)
+	journal.Listen(func(e ports.JournalEntry) { warned <- e })
+	g.UseJournal(journal)
+	g.Start(ctx)
+
+	player.Say("a troll")
+	e := receive(t, warned, "the warning")
+	if e.Source != "cast" || e.Level != ports.LevelWarning {
+		t.Errorf("journalled %+v, want a warning from cast", e)
+	}
+}
+
+// Without the setting a call's failure output must be wired.
+func TestACallsFailureMustBeWired(t *testing.T) {
+	player := blocks.NewPlayerInputText("player")
+	call := blocks.NewToolCall("condense", mock.Tool{}, "condense it")
+	said := blocks.NewPlayerOutputText("out-text", "text")
+	g := ports.NewGraph("required")
+	g.ConnectTextOut(player, call)
+	g.ConnectTextOut(call, said)
+	if err := g.Validate(); err == nil {
+		t.Error("a call whose failure leads nowhere passed the completeness check")
+	}
+}
+
+// voiceSink takes a voice, for a test to read what a voice wire brought.
+type voiceSink struct{ in chan string }
+
+func (s *voiceSink) NodeName() string           { return "speaker" }
+func (s *voiceSink) VoiceInPort() chan<- string { return s.in }
+
+// A cast's failure wired into a speaker's voice gives no voice, so the
+// speaker stops waiting and speaks in the voice it is built with.
+func TestAFailedCastGivesNoVoice(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	cast := blocks.NewToolCall("cast", &scriptedTool{}, "cast it")
+	cast.Optional = true
+	cast.Schema = &adapters.Schema{Name: "cast", Body: map[string]any{
+		"type":       "object",
+		"properties": map[string]any{"voice": map[string]any{"type": "string"}},
+	}}
+	speaker := &voiceSink{in: make(chan string, 1)}
+	g := ports.NewGraph("cast")
+	g.ConnectFieldToVoice(cast, "voice", speaker)
+	g.ConnectFailureToVoice(cast, speaker)
+	g.Start(ctx)
+	cast.TextInPort() <- "a troll"
+
+	if got := receive(t, speaker.in, "the voice"); got != "" {
+		t.Errorf("a failed cast gave the voice %q, want none", got)
+	}
+}

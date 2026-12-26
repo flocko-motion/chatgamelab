@@ -239,6 +239,28 @@ func (g *Graph) ConnectFieldToVoice(src StructuredOut, field string, dst VoiceIn
 	g.connectField(src, field, dst, dst.VoiceInPort())
 }
 
+// ConnectFailureToVoice wires a call's failure into a conversation's voice
+// as no voice (""): the speaker waits for none and speaks in the voice it is
+// built with.
+func (g *Graph) ConnectFailureToVoice(src FailureOut, dst VoiceIn) {
+	stream := src.FailureOutPort()
+	none := make(chan string)
+	g.connect(src, dst, KindFailure, func(ctx context.Context) {
+		go func() {
+			defer close(none)
+			for range stream {
+				select {
+				case none <- "":
+				case <-ctx.Done():
+					return
+				}
+			}
+		}()
+		go pumpChan(ctx, none, dst.VoiceInPort(), g.watch(src, dst, KindFailure))
+	})
+	g.edges[len(g.edges)-1].Port = "voice"
+}
+
 // ConnectStructured wires a structured reply whole, as JSON, into a block
 // that takes text, such as a sink a client reads it from.
 func (g *Graph) ConnectStructured(src StructuredOut, dst TextIn) {
@@ -289,26 +311,6 @@ func (g *Graph) ConnectFailure(src FailureOut, dst FailureIn) {
 	stream := src.FailureOutPort()
 	g.connect(src, dst, KindFailure, func(ctx context.Context) {
 		go pumpChan(ctx, stream, dst.FailureInPort(), g.watch(src, dst, KindFailure))
-	})
-}
-
-// ConnectFailureText wires a block's failure output to any block that takes
-// text, which receives the input the failed call was given.
-func (g *Graph) ConnectFailureText(src FailureOut, dst TextIn) {
-	stream := src.FailureOutPort()
-	inputs := make(chan string)
-	g.connect(src, dst, KindFailure, func(ctx context.Context) {
-		go func() {
-			defer close(inputs)
-			for f := range stream {
-				select {
-				case inputs <- f.Input:
-				case <-ctx.Done():
-					return
-				}
-			}
-		}()
-		go pumpChan(ctx, inputs, dst.TextInPort(), g.watch(src, dst, KindFailure))
 	})
 }
 

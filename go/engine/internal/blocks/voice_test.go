@@ -284,3 +284,44 @@ func (r *recordingMaker) Create(ctx context.Context, name, description string) (
 	r.description = description
 	return r.Voices.Create(ctx, name, description)
 }
+
+// A brief that failed leaves the built-in voice at once: nothing is made
+// from the author's words as written.
+func TestVoiceWithoutABriefSpeaksTheBuiltInVoice(t *testing.T) {
+	for name, failed := range map[string]bool{"failed": true, "late": false} {
+		t.Run(name, func(t *testing.T) {
+			maker := &recordingMaker{}
+			slot := &adapters.VoicesSlot{}
+			slot.Set(maker, &adapters.MemoryVoices{})
+			b := NewVoice("voice", "ein Fantasy Troll", slot)
+			b.Makes = true
+			b.Fallback = "marin"
+			b.Wait = 300 * time.Millisecond
+			if failed {
+				b.Wait = time.Minute
+				b.FailureInPort() <- ports.Failure{Node: "voice-brief", Reason: ports.ReasonFailed}
+			}
+			journal := ports.NewJournal(100, nil)
+			b.UseJournal(journal)
+			out := b.TextOutPort()
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			b.Start(ctx)
+
+			select {
+			case v := <-out:
+				if v != "marin" {
+					t.Errorf("speaks in %q, want the built-in voice marin", v)
+				}
+			case <-time.After(2 * time.Second):
+				t.Fatal("no voice came")
+			}
+			if maker.description != "" {
+				t.Errorf("a voice was made from %q", maker.description)
+			}
+			if !strings.Contains(kinds(journal.Entries()), "no-brief") {
+				t.Errorf("journalled %s, want no-brief", kinds(journal.Entries()))
+			}
+		})
+	}
+}

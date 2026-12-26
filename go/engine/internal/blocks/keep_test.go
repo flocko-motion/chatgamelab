@@ -2,7 +2,6 @@ package blocks_test
 
 import (
 	"context"
-	"errors"
 	"testing"
 	"time"
 
@@ -184,30 +183,5 @@ func TestPlayerInputReleases(t *testing.T) {
 				}
 			}
 		})
-	}
-}
-
-// A failure edge may lead into any block that takes text: it receives the
-// input the failed call was given.
-func TestFailureIntoABlockThatTakesText(t *testing.T) {
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-
-	g := ports.NewGraph("failure-to-text")
-	player := blocks.NewPlayerInputText("player")
-	rephrase := blocks.NewToolCall("rephrase", &scriptedTool{errs: []error{errors.New("refused")}}, "rephrase it")
-	said := blocks.NewPlayerOutputText("out-text", "text")
-	fallback := blocks.NewPlayerOutputText("out-fallback", "fallback")
-	g.ConnectTextOut(player, rephrase)
-	g.ConnectTextOut(rephrase, said)
-	g.ConnectFailureText(rephrase, fallback)
-	if err := g.Validate(); err != nil {
-		t.Fatal(err)
-	}
-	g.Start(ctx)
-
-	player.Say("I cross")
-	if got := receive(t, fallback.Arrivals(), "the failed line"); got != "I cross" {
-		t.Errorf("the text block received %q, want the failed call's input", got)
 	}
 }

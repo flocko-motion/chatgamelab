@@ -242,6 +242,8 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	voiceBrief := blocks.NewToolCall("voice-brief", cfg.Tool, prompts[PromptVoiceBrief]+voiceBriefTail(cast, cfg.Language, cfg.Scenario, choice))
 	voiceBrief.Schema = voiceBriefSchema(cast)
 	voiceBrief.Keep = true
+	// The brief only adds fidelity: without it the built-in voice speaks.
+	voiceBrief.Optional = true
 
 	// The gate waits on the picture and the first words, so the player sees
 	// the game before speaking and the character speaks first.
@@ -263,9 +265,9 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	// built-in voice to fall back to.
 	g.ConnectField(voiceBrief, "description", voice)
 	g.ConnectFieldToSecondary(voiceBrief, "voice", voice)
-	// Without a brief the voice block has the note as written, at once, rather
-	// than wait for a brief that will not come.
-	g.ConnectFailureText(voiceBrief, voice)
+	// Without a brief the built-in voice speaks at once, rather than wait
+	// for a brief that will not come; nothing is made from the raw style.
+	g.ConnectFailure(voiceBrief, voice)
 
 	// What the game's author set, shown where it goes: the voice is made from
 	// the voice style, which it hands on; the character is the scenario; the
@@ -275,8 +277,8 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	g.Setting(picture, "cover", coverNote(cfg.GalleryImage))
 	g.ConnectTextOut(brief, greeting)
 	g.ConnectState(greeting, gate)
-	// Without its first words the game starts all the same, on the cue alone.
-	g.ConnectFailure(greeting, blocks.NewFailureDrop("greeting-failed"))
+	// The first words are what the game opens with: without them it does not start.
+	g.ConnectFailure(greeting, blocks.NewProblemSink("problem"))
 
 	// Each prompt reaches its block again when it changes during play.
 	uses := map[string]PromptUse{

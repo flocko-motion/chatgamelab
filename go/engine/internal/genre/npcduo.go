@@ -171,7 +171,7 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 
 	// Each speaks in a voice of the gender the game chose until the cast
 	// comes, the second's another than the first's, so the two are told
-	// apart even when no cast comes.
+	// apart; should the cast fail, they keep them.
 	choiceA, choiceB := choiceOf(cfg.VoiceChoices, VoiceA), choiceOf(cfg.VoiceChoices, VoiceB)
 	voiceA := fallbackVoice(cfg.BuiltinVoices, choiceA, cfg.Language)
 	voiceB := fallbackVoice(cfg.BuiltinVoices, choiceB, cfg.Language, voiceA)
@@ -214,6 +214,8 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 	cast := blocks.NewToolCall("cast", cfg.Tool, prompts[PromptCast]+castFor.tail())
 	cast.Schema = castFor.schema()
 	cast.Keep = true
+	// The cast only adds fidelity: without it the start voices speak.
+	cast.Optional = true
 
 	// The first character's first words, from who both are and the scene.
 	openingText := openingBrief(first+"\n\nThe other character:\n"+second, cfg.GameStart)
@@ -239,15 +241,14 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 	g.Speaks(VoiceB, liveB)
 	g.ConnectStructured(cast, outCast)
 	g.ConnectState(cast, gate)
-	// Without a cast both speak in their fallback voices at once, unnamed.
-	castFallback := blocks.NewFailureReply("cast-fallback", map[string]string{"voiceA": voiceA, "voiceB": voiceB})
-	g.ConnectFailure(cast, castFallback)
-	g.ConnectFieldToVoice(castFallback, "voiceA", liveA)
-	g.ConnectFieldToVoice(castFallback, "voiceB", liveB)
+	// Without a cast both speak in their start voices at once.
+	g.ConnectFailureToVoice(cast, liveA)
+	g.ConnectFailureToVoice(cast, liveB)
 
+	// The first words are what the game opens with: without them it does not start.
 	g.ConnectTextOut(brief, greeting)
 	g.ConnectState(greeting, gate)
-	g.ConnectFailure(greeting, blocks.NewFailureDrop("greeting-failed"))
+	g.ConnectFailure(greeting, blocks.NewProblemSink("problem"))
 
 	// Each prompt reaches its blocks again when it changes during play.
 	characters := func(c Current) {
@@ -432,7 +433,6 @@ func (c castFor) schema() *adapters.Schema {
 var npcDuoLayout = ports.Layout{
 	"gallery-image":      {X: 110, Y: 40},
 	"cast":               {X: 0, Y: 60},
-	"cast-fallback":      {X: 0, Y: 151},
 	"greeting":           {X: 220, Y: 60},
 	"start-game":         {X: 110, Y: 151},
 	"player-input-audio": {X: 110, Y: 230},

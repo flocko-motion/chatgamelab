@@ -44,9 +44,11 @@ type Voice struct {
 	Makes bool
 
 	// in takes the description to make the voice from: the voice style
-	// rewritten as a voice's qualities, or, should that fail, as written.
-	// fallbackIn takes the built-in voice to speak in should none be made.
+	// rewritten as a voice's qualities. fallbackIn takes the built-in voice
+	// to speak in should none be made. failed says no description is coming:
+	// the built-in voice speaks at once.
 	in, fallbackIn ports.TextInput
+	failed         ports.FailureInput
 
 	// Wait is how long it waits for another session's voice, Poll how often
 	// it looks; set before Start.
@@ -67,6 +69,7 @@ func NewVoice(name, style string, slot *adapters.VoicesSlot) *Voice {
 		name: name, style: strings.TrimSpace(style), slot: slot,
 		Wait: 30 * time.Second, Poll: 500 * time.Millisecond, Cap: 90,
 		in: make(ports.TextInput, 4), fallbackIn: make(ports.TextInput, 4),
+		failed: make(ports.FailureInput, 4),
 	}
 }
 
@@ -79,6 +82,9 @@ func (b *Voice) MakesVoice() {}
 // SecondaryTextInPort the built-in voice to fall back to, by name.
 func (b *Voice) TextInPort() chan<- string          { return b.in }
 func (b *Voice) SecondaryTextInPort() chan<- string { return b.fallbackIn }
+
+// FailureInPort takes the brief's failure: no description is coming.
+func (b *Voice) FailureInPort() chan<- ports.Failure { return b.failed }
 
 // TextOutPort is the voice, by id; SecondaryTextOutPort the voice style.
 func (b *Voice) TextOutPort() <-chan string          { return b.out.Subscribe() }
@@ -142,7 +148,12 @@ func (b *Voice) madeBefore(ctx context.Context) string {
 // the built-in voice the brief chose, by name; "" for the conversation's own.
 // The journal says which and why.
 func (b *Voice) voice(ctx context.Context) string {
-	description, fallback := b.awaitBrief(ctx)
+	description, fallback, described := b.awaitBrief(ctx)
+	// Without a brief nothing is made: the author's words go to no provider
+	// as written.
+	if !described {
+		return fallback
+	}
 	if !b.Makes {
 		b.journal.Note(b.name, "built-in", "the game chose a built-in voice: "+b.builtinSaying(fallback))
 		return fallback
@@ -151,6 +162,10 @@ func (b *Voice) voice(ctx context.Context) string {
 	// brief proposed from the scenario speaks.
 	if b.style == "" {
 		b.journal.Note(b.name, "built-in", "the game has no voice style: "+b.builtinSaying(fallback))
+		return fallback
+	}
+	if description == "" {
+		b.journal.Note(b.name, "built-in", "the brief described no voice: "+b.builtinSaying(fallback))
 		return fallback
 	}
 	id, err := b.Make(ctx, description)
@@ -212,31 +227,31 @@ func (b *Voice) Make(ctx context.Context, description string) (string, error) {
 }
 
 // awaitBrief waits for the description to make the voice from, and takes the
-// built-in voice to fall back to when one comes with it. Without a
-// description in time the voice style itself is the description; without a
-// fitting fallback, the first built-in voice.
-func (b *Voice) awaitBrief(ctx context.Context) (description, fallback string) {
+// built-in voice to fall back to when one comes with it; without a fitting
+// fallback, Fallback. described is false when no brief came: it failed, or
+// was not there in time.
+func (b *Voice) awaitBrief(ctx context.Context) (description, fallback string, described bool) {
 	fallback = b.Fallback
 	deadline := time.After(b.Wait)
-	for description == "" {
+	for !described {
 		select {
 		case <-ctx.Done():
-			return firstNonEmpty(description, b.style), fallback
+			return "", fallback, false
 		case <-deadline:
-			b.journal.Warn(b.name, "no-brief", "the voice style was not described in time; it goes to the provider as written")
-			return b.style, fallback
+			b.journal.Warn(b.name, "no-brief", "the voice style was not described in time: "+b.builtinSaying(fallback))
+			return "", fallback, false
+		case f := <-b.failed:
+			b.journal.Warn(b.name, "no-brief", "the voice style could not be described ("+f.Reason+"): "+b.builtinSaying(fallback))
+			return "", fallback, false
 		case chosen := <-b.fallbackIn:
 			if b.builtinKnown(chosen) {
 				fallback = chosen
 			}
 		case got, open := <-b.in:
 			if !open {
-				return b.style, fallback
+				return "", fallback, false
 			}
-			description = strings.TrimSpace(got)
-			if description == "" {
-				description = b.style
-			}
+			description, described = strings.TrimSpace(got), true
 		}
 	}
 	// The fallback comes from the same reply as the description: a moment's
@@ -251,15 +266,8 @@ func (b *Voice) awaitBrief(ctx context.Context) (description, fallback string) {
 	if b.style == "" {
 		description = ""
 	}
-	b.journal.Note(b.name, "described", "the voice to make: "+firstNonEmpty(description, "(none, no voice style)")+" (built-in voice if none can be made: "+fallback+")")
-	return firstNonEmpty(description, b.style), fallback
-}
-
-func firstNonEmpty(a, b string) string {
-	if a != "" {
-		return a
-	}
-	return b
+	b.journal.Note(b.name, "described", "the voice to make: "+description+" (built-in voice if none can be made: "+fallback+")")
+	return description, fallback, true
 }
 
 func (b *Voice) builtinKnown(name string) bool {
