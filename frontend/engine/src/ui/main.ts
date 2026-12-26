@@ -23,6 +23,7 @@ import { Insights } from "./insights.js";
 import { InsightsTabs } from "./tabs.js";
 import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
+import { CopyDebug } from "./copy-debug.js";
 import { PicturesSwitch } from "./pictures.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -151,6 +152,13 @@ const problems = new Problems(
   required<HTMLElement>("#problems"),
   (source) => pick(() => details.show(source)),
   (source) => !!playback.state.topology?.nodes.some((node) => node.name === source),
+);
+
+const copyDebug = new CopyDebug(
+  required<HTMLButtonElement>("#copy-debug"),
+  required<HTMLTextAreaElement>("#debug-text"),
+  session,
+  () => playback.state,
 );
 
 const view = new View({
@@ -360,6 +368,7 @@ void playback.restore(session).then(async () => {
     liveHold.refresh();
     insights.relabel();
     tabs.relabel();
+    copyDebug.relabel();
     collapsibles.relabel();
     debugging?.relabel();
     view.render(playback.state);

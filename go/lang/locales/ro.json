@@ -570,6 +570,7 @@
     "cancel": "Anulează",
     "close": "Închide",
     "copyGame": "Copiază jocul",
+    "copyVersion": "Copiază versiunea",
     "costs": {
       "empty": "În această lună nu s-a consumat nimic aici.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Închide",
       "collapse": "Restrânge",
       "context": "context",
+      "copyDebug": "Copiază informațiile de depanare",
       "costNote": "Estimare după prețurile din {{date}}. Factura reală a furnizorului AI poate fi diferită.",
       "costNoteUndated": "Este o estimare. Factura reală a furnizorului AI poate fi diferită.",
       "costSoFar": "Cost până acum",
+      "debugCopied": "Copiat",
       "empty": "Încă nu s-a executat nimic.",
       "endOfUtterance": "(sfârșitul replicii)",
       "expand": "Extinde",

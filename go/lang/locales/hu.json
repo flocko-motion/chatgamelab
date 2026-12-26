@@ -570,6 +570,7 @@
     "cancel": "Mégse",
     "close": "Bezárás",
     "copyGame": "Játék másolása",
+    "copyVersion": "Verzió másolása",
     "costs": {
       "empty": "Ebben a hónapban itt nem volt felhasználás.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Bezárás",
       "collapse": "Összecsukás",
       "context": "kontextus",
+      "copyDebug": "Hibakeresési adatok másolása",
       "costNote": "Becslés a(z) {{date}} napján érvényes árak alapján. Az MI-szolgáltató tényleges számlája eltérhet.",
       "costNoteUndated": "Ez becslés. Az MI-szolgáltató tényleges számlája eltérhet.",
       "costSoFar": "Eddigi költség",
+      "debugCopied": "Másolva",
       "empty": "Eddig még semmi sem futott le.",
       "endOfUtterance": "(a megszólalás vége)",
       "expand": "Kibontás",

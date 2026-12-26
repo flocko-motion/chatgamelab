@@ -570,6 +570,7 @@
     "cancel": "Annuller",
     "close": "Luk",
     "copyGame": "Kopiér spil",
+    "copyVersion": "Kopiér version",
     "costs": {
       "empty": "Der blev ikke brugt noget her i denne måned.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Luk",
       "collapse": "Fold sammen",
       "context": "kontekst",
+      "copyDebug": "Kopiér fejlfindingsinfo",
       "costNote": "Anslået ud fra priserne pr. {{date}}. Den faktiske regning fra AI-udbyderen kan afvige.",
       "costNoteUndated": "Et skøn. Den faktiske regning fra AI-udbyderen kan afvige.",
       "costSoFar": "Omkostninger indtil nu",
+      "debugCopied": "Kopieret",
       "empty": "Der er ikke kørt noget endnu.",
       "endOfUtterance": "(slut på ytringen)",
       "expand": "Fold ud",

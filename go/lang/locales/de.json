@@ -569,6 +569,7 @@
     "back": "Zurück",
     "cancel": "Abbrechen",
     "close": "Schließen",
+    "copyVersion": "Version kopieren",
     "copyGame": "Spiel kopieren",
     "create": "Erstellen",
     "delete": "Löschen",
@@ -2515,6 +2516,8 @@
       "injectionFailed": "Konnte nicht gesendet werden"
     },
     "insights": {
+      "copyDebug": "Debug-Infos kopieren",
+      "debugCopied": "Kopiert",
       "label": "KI-Einblick",
       "show": "KI-Einblick zeigen",
       "hide": "KI-Einblick ausblenden",

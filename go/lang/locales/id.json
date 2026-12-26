@@ -570,6 +570,7 @@
     "cancel": "Batal",
     "close": "Tutup",
     "copyGame": "Salin Gim",
+    "copyVersion": "Salin versi",
     "costs": {
       "empty": "Tidak ada pemakaian di sini pada bulan ini.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Tutup",
       "collapse": "Ciutkan",
       "context": "konteks",
+      "copyDebug": "Salin info debug",
       "costNote": "Perkiraan berdasarkan harga per {{date}}. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
       "costNoteUndated": "Ini perkiraan. Tagihan sebenarnya dari penyedia AI bisa berbeda.",
       "costSoFar": "Biaya sejauh ini",
+      "debugCopied": "Disalin",
       "empty": "Belum ada yang berjalan.",
       "endOfUtterance": "(akhir ujaran)",
       "expand": "Perluas",
