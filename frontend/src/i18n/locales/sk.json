@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Ako predvolené sa používa pravidlo ochrany mládeže organizácie: {{constraint}}",
         "promptConstraintsFallbackSite": "Ako predvolené sa používa pravidlo ochrany mládeže webu",
         "promptConstraintsHint": "Ďalšie inštrukcie pre AI pre všetky relácie v tomto workshope.",
+        "promptConstraintsInherit": "Použiť pravidlo organizácie",
         "promptConstraintsLabel": "Pravidlo ochrany mládeže",
         "promptConstraintsPlaceholder": "napr. Udržujte príbeh primeraný veku a vyhnite sa násilnému obsahu.",
         "removeParticipant": "Odstrániť účastníka",

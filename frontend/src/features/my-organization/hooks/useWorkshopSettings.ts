@@ -6,6 +6,7 @@ import {
   useUpdateWorkshop,
   useWorkshop,
 } from "@/api/hooks";
+import { handleApiError } from "@/api/client";
 import { AI_QUALITY_TIERS, getAiQualityTierLabel, getAiQualityTierOptions } from "@/common/lib/aiQualityTier";
 import { useAuth } from "@/providers/AuthProvider";
 import { useOrgKeyChoice } from "./useOrgKeyChoice";
@@ -68,10 +69,14 @@ export function useWorkshopSettings(workshopId: string, institutionId: string) {
     retryBackendFetch();
   };
 
-  /** Saves the constraint when it changed. */
-  const savePromptConstraints = (value: string) => {
-    if ((workshop?.promptConstraints || "") === value) return;
-    update({ promptConstraints: value });
+  /** Saves the workshop's own youth-protection rule; empty for the organisation's. */
+  const savePromptConstraints = async (value: string) => {
+    try {
+      await update({ promptConstraints: value });
+    } catch (error) {
+      handleApiError(error as Error);
+      throw error;
+    }
   };
 
   return {

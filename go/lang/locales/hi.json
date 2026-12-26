@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "संगठन के बाल संरक्षण नियम को डिफ़ॉल्ट के रूप में इस्तेमाल किया जा रहा है: {{constraint}}",
         "promptConstraintsFallbackSite": "साइट के बाल संरक्षण नियम को डिफ़ॉल्ट के रूप में इस्तेमाल किया जा रहा है",
         "promptConstraintsHint": "इस कार्यशाला की सभी सत्रों के लिए अतिरिक्त AI निर्देश।",
+        "promptConstraintsInherit": "संगठन का नियम इस्तेमाल करें",
         "promptConstraintsLabel": "बाल संरक्षण नियम",
         "promptConstraintsPlaceholder": "जैसे, कहानी को आयु-उपयुक्त रखें और हिंसक सामग्री से बचें।",
         "removeParticipant": "प्रतिभागी हटाएँ",

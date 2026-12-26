@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Kuruluşun çocuk ve genç koruma kuralı varsayılan olarak kullanılıyor: {{constraint}}",
         "promptConstraintsFallbackSite": "Sitenin çocuk ve genç koruma kuralı varsayılan olarak kullanılıyor",
         "promptConstraintsHint": "Bu atölyedeki tüm oturumlar için ek yapay zekâ talimatları.",
+        "promptConstraintsInherit": "Kuruluşun kuralını kullan",
         "promptConstraintsLabel": "Çocuk ve genç koruma kuralı",
         "promptConstraintsPlaceholder": "örn. Hikayeyi yaşa uygun tutun ve şiddet içeriğinden kaçının.",
         "removeParticipant": "Katılımcıyı kaldır",

@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "د سازمان د ځوانانو د ساتنې تګلاره د اصلي تګلارې په توګه کارول کېږي: {{constraint}}",
         "promptConstraintsFallbackSite": "د وېب‌سایټ د ځوانانو د ساتنې تګلاره د اصلي تګلارې په توګه کارول کېږي",
         "promptConstraintsHint": "د دې ورکشاپ د ټولو ناستو لپاره اضافي د AI لارښوونې.",
+        "promptConstraintsInherit": "د سازمان تګلاره وکاروئ",
         "promptConstraintsLabel": "د ځوانانو د ساتنې تګلاره",
         "promptConstraintsPlaceholder": "لکه: کیسه د عمر له پلوه مناسبه وساتئ او له تاوتریخوالي لرې پاتې شئ.",
         "removeParticipant": "ګډونوال لرې کړئ",

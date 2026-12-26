@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Правило защиты детей и подростков организации используется по умолчанию: {{constraint}}",
         "promptConstraintsFallbackSite": "Правило защиты детей и подростков сайта используется по умолчанию",
         "promptConstraintsHint": "Дополнительные инструкции ИИ для всех сеансов в этой мастерской.",
+        "promptConstraintsInherit": "Использовать правило организации",
         "promptConstraintsLabel": "Правило защиты детей и подростков",
         "promptConstraintsPlaceholder": "например: история должна соответствовать возрасту и избегать насильственного контента.",
         "removeParticipant": "Удалить участника",

@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Као подразумевано се користи правило заштите деце и младих организације: {{constraint}}",
         "promptConstraintsFallbackSite": "Као подразумевано се користи правило заштите деце и младих веб-сајта",
         "promptConstraintsHint": "Додатна AI упутства за све сесије у овој радионици.",
+        "promptConstraintsInherit": "Користи правило организације",
         "promptConstraintsLabel": "Правило заштите деце и младих",
         "promptConstraintsPlaceholder": "нпр. Нека прича буде прилагођена узрасту и избегавај насилан садржај.",
         "removeParticipant": "Уклони учесника",

@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Se folosește ca implicită regula de protecție a minorilor a organizației: {{constraint}}",
         "promptConstraintsFallbackSite": "Se folosește ca implicită regula de protecție a minorilor a site-ului",
         "promptConstraintsHint": "Instrucțiuni suplimentare pentru AI pentru toate sesiunile din acest atelier.",
+        "promptConstraintsInherit": "Folosește regula organizației",
         "promptConstraintsLabel": "Regula de protecție a minorilor",
         "promptConstraintsPlaceholder": "de ex. Păstrează povestea adecvată vârstei și evită conținutul violent.",
         "removeParticipant": "Elimină participantul",

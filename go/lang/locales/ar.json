@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "استخدام قاعدة حماية اليافعين الخاصة بالمؤسسة كإعداد افتراضي: {{constraint}}",
         "promptConstraintsFallbackSite": "استخدام قاعدة حماية اليافعين الخاصة بالموقع كإعداد افتراضي",
         "promptConstraintsHint": "إرشادات إضافية للذكاء الاصطناعي لجميع الجلسات في هذه الورشة.",
+        "promptConstraintsInherit": "استخدام قاعدة المؤسسة",
         "promptConstraintsLabel": "قاعدة حماية اليافعين",
         "promptConstraintsPlaceholder": "مثال: اجعل القصة مناسبة للعمر وتجنب المحتوى العنيف.",
         "removeParticipant": "إزالة المشارك",

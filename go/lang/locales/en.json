@@ -1399,6 +1399,7 @@
         "promptConstraintsFallbackOrg": "Using the organisation's youth-protection rule as default: {{constraint}}",
         "promptConstraintsFallbackSite": "Using the site's youth-protection rule as default",
         "promptConstraintsHint": "Additional AI instructions for all sessions in this workshop.",
+        "promptConstraintsInherit": "Use the organisation's rule",
         "promptConstraintsLabel": "Youth-protection rule",
         "promptConstraintsPlaceholder": "e.g. Keep the story age-appropriate and avoid violent content.",
         "removeParticipant": "Remove participant",

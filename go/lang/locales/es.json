@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Se utiliza como configuración predeterminada la norma de protección de menores de la organización: {{constraint}}",
         "promptConstraintsFallbackSite": "Se utiliza como configuración predeterminada la norma de protección de menores del sitio",
         "promptConstraintsHint": "Instrucciones adicionales para la IA en todas las sesiones de este taller.",
+        "promptConstraintsInherit": "Usar la norma de la organización",
         "promptConstraintsLabel": "Norma de protección de menores",
         "promptConstraintsPlaceholder": "p. ej., mantén la historia adecuada para la edad y evita contenido violento.",
         "removeParticipant": "Eliminar participante",

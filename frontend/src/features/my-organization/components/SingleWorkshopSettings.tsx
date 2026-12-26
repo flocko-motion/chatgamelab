@@ -1,9 +1,10 @@
-import { Alert, Badge, Card, Center, Chip, Group, Loader, Select, Stack, Switch, Textarea, Tooltip } from "@mantine/core";
+import { Alert, Badge, Card, Center, Chip, Group, Loader, Select, Stack, Switch, Tooltip } from "@mantine/core";
 import { IconAlertCircle, IconKey, IconLink, IconMail, IconUser } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { GenericIconButton } from "@components/buttons";
 import { CardTitle, HelperText, Label } from "@components/typography";
 import { FeedbackFormSelect } from "@/features/feedback";
+import { RuleEditor } from "@components/YouthProtectionRule";
 import { normalizeAiQualityTier } from "@/common/lib/aiQualityTier";
 import { useWorkshopSettings } from "../hooks/useWorkshopSettings";
 import { AutoShareConfirmModal } from "./AutoShareConfirmModal";
@@ -155,19 +156,14 @@ export function SingleWorkshopSettings({
                 onChange={(e) => state.limits.setAudio(e.currentTarget.checked)}
               />
             </Stack>
-            <Textarea
+            <RuleEditor
+              key={workshop.id}
               label={t("myOrganization.workshops.promptConstraintsLabel")}
               placeholder={state.promptPlaceholder}
               description={t("myOrganization.workshops.promptConstraintsHint")}
-              size="sm"
-              minRows={3}
-              maxRows={4}
-              autosize
-              maxLength={200}
-              defaultValue={workshop.promptConstraints || ""}
-              key={`prompt-constraints-${workshop.id}-${workshop.promptConstraints || ""}`}
-              disabled={state.updating}
-              onBlur={(event) => state.savePromptConstraints(event.currentTarget.value)}
+              inheritLabel={t("myOrganization.workshops.promptConstraintsInherit")}
+              saved={workshop.promptConstraints || ""}
+              onSave={state.savePromptConstraints}
             />
             <Switch
               size="sm"

@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "組織の青少年保護ルールを既定値として使用：{{constraint}}",
         "promptConstraintsFallbackSite": "サイトの青少年保護ルールを既定値として使用",
         "promptConstraintsHint": "このワークショップ内のすべてのセッションに対する追加のAI指示。",
+        "promptConstraintsInherit": "組織のルールを使用",
         "promptConstraintsLabel": "青少年保護ルール",
         "promptConstraintsPlaceholder": "例: 物語を年齢に適した内容にし、暴力的なコンテンツを避けてください。",
         "removeParticipant": "参加者を削除",

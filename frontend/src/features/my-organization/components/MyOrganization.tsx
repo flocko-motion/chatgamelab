@@ -1,7 +1,6 @@
 import {
   Card,
   Container,
-  Textarea,
   Stack,
   Tabs,
   Alert,
@@ -13,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { BodyText, HelperText, Label, PageTitle, SectionTitle } from '@components/typography';
 import { TextButton } from '@components/buttons';
 import { FeedbackForms, FeedbackResponses, ORGANISATION_FORM_LIST } from '@/features/feedback';
+import { RuleEditor } from '@components/YouthProtectionRule';
 import { useOpenUsage } from '@/common/hooks/useOpenUsage';
 import { useOrganisation, useSystemConstraints, useUpdateOrganisation } from '@/api/hooks';
 import { useAuth } from '@/providers/AuthProvider';
@@ -169,23 +169,12 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
             <Tabs.Panel value="constraints" pt="md">
               <Card shadow="sm" padding="lg" radius="md" withBorder>
                 <Stack gap="md">
-                  <Textarea
+                  <RuleEditor
                     label={t('myOrganization.promptConstraintsLabel')}
                     placeholder={t('myOrganization.promptConstraintsPlaceholder')}
                     description={t('myOrganization.promptConstraintsHint')}
-                    size="sm"
-                    minRows={3}
-                    maxRows={4}
-                    autosize
-                    maxLength={200}
-                    defaultValue={institution?.promptConstraints || ''}
-                    key={`prompt-constraints-${institutionId}-${institution?.promptConstraints || ''}`}
-                    disabled={updateOrganisation.isPending}
-                    onBlur={(event) => {
-                      const nextValue = event.currentTarget.value;
-                      if ((institution?.promptConstraints || '') === nextValue) return;
-                      updateOrganisation.mutate({ id: institutionId, promptConstraints: nextValue });
-                    }}
+                    saved={institution?.promptConstraints || ''}
+                    onSave={(promptConstraints) => updateOrganisation.mutateAsync({ id: institutionId, promptConstraints })}
                   />
                   {orgConstraintEmpty && siteConstraints && (
                     <>

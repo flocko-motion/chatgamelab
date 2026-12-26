@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Kot privzeto se uporablja pravilo zaščite mladih organizacije: {{constraint}}",
         "promptConstraintsFallbackSite": "Kot privzeto se uporablja pravilo zaščite mladih spletnega mesta",
         "promptConstraintsHint": "Dodatna navodila za UI za vse seje v tej delavnici.",
+        "promptConstraintsInherit": "Uporabi pravilo organizacije",
         "promptConstraintsLabel": "Pravilo zaščite mladih",
         "promptConstraintsPlaceholder": "npr. Naj bo zgodba primerna starosti in se izogibaj nasilni vsebini.",
         "removeParticipant": "Odstrani udeleženca",

@@ -1275,6 +1275,7 @@
   "common.myOrganization.workshops.promptConstraintsFallbackOrg": "0014cc89d5164b18",
   "common.myOrganization.workshops.promptConstraintsFallbackSite": "a3d5c60d10a34261",
   "common.myOrganization.workshops.promptConstraintsHint": "fc73b1835728d247",
+  "common.myOrganization.workshops.promptConstraintsInherit": "48d9c79fd5b15c8f",
   "common.myOrganization.workshops.promptConstraintsLabel": "ff405e736b101822",
   "common.myOrganization.workshops.promptConstraintsPlaceholder": "b93d30fdd7456771",
   "common.myOrganization.workshops.removeParticipant": "c4ddbcc7c6afe7e6",

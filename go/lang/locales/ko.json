@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "기관의 청소년 보호 규칙을 기본값으로 사용 중: {{constraint}}",
         "promptConstraintsFallbackSite": "사이트의 청소년 보호 규칙을 기본값으로 사용 중",
         "promptConstraintsHint": "이 워크숍의 모든 세션을 위한 추가 AI 지침입니다.",
+        "promptConstraintsInherit": "기관의 규칙 사용",
         "promptConstraintsLabel": "청소년 보호 규칙",
         "promptConstraintsPlaceholder": "예: 이야기가 연령에 적합하도록 유지하고 폭력적인 내용을 피하세요.",
         "removeParticipant": "참가자 제거",

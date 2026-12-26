@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "ሕጊ ሓለዋ መንእሰያት ናይ ማሕበር ከም መደበኛ ይጥቀም: {{constraint}}",
         "promptConstraintsFallbackSite": "ሕጊ ሓለዋ መንእሰያት ናይ ሳይት ከም መደበኛ ይጥቀም",
         "promptConstraintsHint": "እዚ ስልጠና ኩሉ ክፍለ-ግብሪ ላዕለዋይ ተጨማሪ መምሪያታት ኤ.ኣይ።",
+        "promptConstraintsInherit": "ሕጊ ናይ ማሕበር ተጠቐም",
         "promptConstraintsLabel": "ሕጊ ሓለዋ መንእሰያት",
         "promptConstraintsPlaceholder": "ለምሳሌ፡ ታሪኹ ንዕድመ ዝተማሓየሸ ከም ዘሎ ግበሩን ንጽንፈት ጭካኔ ርቡዕዎ።",
         "removeParticipant": "ተሳታፊ ኣውጽእ",

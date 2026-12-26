@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Menggunakan aturan perlindungan anak organisasi sebagai default: {{constraint}}",
         "promptConstraintsFallbackSite": "Menggunakan aturan perlindungan anak situs sebagai default",
         "promptConstraintsHint": "Instruksi AI tambahan untuk semua sesi di lokakarya ini.",
+        "promptConstraintsInherit": "Gunakan aturan organisasi",
         "promptConstraintsLabel": "Aturan perlindungan anak",
         "promptConstraintsPlaceholder": "mis. Pastikan cerita sesuai usia dan hindari konten kekerasan.",
         "removeParticipant": "Hapus peserta",

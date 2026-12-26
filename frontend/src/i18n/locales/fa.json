@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "قانون حفاظت از کودکان و نوجوانان سازمان به‌عنوان پیش‌فرض استفاده می‌شود: {{constraint}}",
         "promptConstraintsFallbackSite": "قانون حفاظت از کودکان و نوجوانان سایت به‌عنوان پیش‌فرض استفاده می‌شود",
         "promptConstraintsHint": "دستورالعمل‌های اضافی هوش مصنوعی برای تمام نشست‌های این کارگاه.",
+        "promptConstraintsInherit": "استفاده از قانون سازمان",
         "promptConstraintsLabel": "قانون حفاظت از کودکان و نوجوانان",
         "promptConstraintsPlaceholder": "مثلاً داستان را مناسب سن نگه دارید و از محتوای خشونت‌آمیز خودداری کنید.",
         "removeParticipant": "حذف شرکت‌کننده",
