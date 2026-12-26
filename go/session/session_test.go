@@ -6,12 +6,15 @@ import (
 
 	"cgl/core"
 	"engine"
+
+	"github.com/google/uuid"
 )
 
 func TestGameSpec(t *testing.T) {
 	theme := "noir"
 	rule := "Keep it gentle."
 	game := &gameFacts{
+		ID:           uuid.MustParse("7b1f3c52-0d0e-4b0e-9a53-2f6f0f1f9d11"),
 		Genre:        "npc",
 		Name:         "Bridge",
 		Description:  "Talk your way past a troll.",
@@ -23,6 +26,9 @@ func TestGameSpec(t *testing.T) {
 		Voices:       map[string]string{"character": "female"},
 	}
 	spec := gameSpec(game, "de", Rule{Text: &rule})
+	if spec.GameID != "7b1f3c52-0d0e-4b0e-9a53-2f6f0f1f9d11" {
+		t.Errorf("the spec names game %q", spec.GameID)
+	}
 	want := engine.SessionSpec{
 		Genre: engine.GenreNPC, Title: "Bridge", Scenario: "A troll guards a bridge.",
 		InitPrompt: "Greet the traveller.", ImageStyle: "woodcut", Theme: "noir", Language: "de",
@@ -53,6 +59,13 @@ func payerOffer(id string) core.PayerOffer {
 	offer := engine.MockOffer()
 	offer.ID = id
 	return core.PayerOffer{Payer: core.Payer{KeyName: id + " key", Source: "workshop"}, Offer: offer}
+}
+
+// The offer a session runs on names the key that pays, for the session's log.
+func TestTheOfferNamesItsKey(t *testing.T) {
+	if got := offerOf(payerOffer("a")).KeyName; got != "a key" {
+		t.Errorf("the offer names the key %q", got)
+	}
 }
 
 func offerIDs(offers []core.PayerOffer) []string {

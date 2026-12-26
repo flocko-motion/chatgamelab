@@ -45,6 +45,7 @@ func (l Live) Open(ctx context.Context, cfg adapters.LiveConfig) (adapters.LiveC
 		events: make(chan adapters.LiveEvent, 64),
 		done:   make(chan struct{}),
 	}
+	cfg.Sends(cfg.ResumeFrom == "")
 	// A resume continues the script, so a test can tell it from a fresh session.
 	if cfg.ResumeFrom != "" || len(cfg.History) > 0 {
 		c.drift = min(len(cfg.History), len(driftScript))

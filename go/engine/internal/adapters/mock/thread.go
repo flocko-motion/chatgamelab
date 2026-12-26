@@ -69,6 +69,7 @@ func (t Thread) Continue(ctx context.Context, turn adapters.ThreadTurn) (adapter
 			held++
 		}
 	}
+	turn.Sends(!continued)
 	n := held + 1
 
 	text := fmt.Sprintf("[story turn %d] %s", n, echo(turn.Input))

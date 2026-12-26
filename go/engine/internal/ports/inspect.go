@@ -84,13 +84,15 @@ func appendRecent(samples []Sample, sample Sample) []Sample {
 	return samples
 }
 
-// describe renders a value for a human. Media is summarised rather than
-// carried: a reader wants to know that audio went past and how much of it, and
-// a modal is no place for a megabyte of PCM.
-func describe(value any) string {
+// describe renders a value for a human, cut to a modal's size.
+func describe(value any) string { return truncate(Describe(value)) }
+
+// Describe renders a value whole, as text. Media is summarised rather than
+// carried: a reader wants to know that audio went past and how much of it.
+func Describe(value any) string {
 	switch typed := value.(type) {
 	case string:
-		return truncate(typed)
+		return typed
 	case Piece:
 		switch typed {
 		case PieceClose:
@@ -98,23 +100,28 @@ func describe(value any) string {
 		case PieceDiscard:
 			return "(discard the open reply)"
 		}
-		return truncate(string(typed))
+		return string(typed)
 	case Injection:
-		return truncate(string(typed.Kind) + ": " + typed.Text)
+		return string(typed.Kind) + ": " + typed.Text
 	case Fragment:
-		return truncate(typed.Speaker + ": " + typed.Text)
+		return typed.Speaker + ": " + typed.Text
 	case AudioChunk:
 		return fmt.Sprintf("audio, %d bytes", len(typed))
 	case ImageData:
 		return fmt.Sprintf("image, %d bytes", len(typed))
 	case PropMap:
-		return truncate(fmt.Sprint(map[string]string(typed)))
+		return fmt.Sprint(map[string]string(typed))
 	case State:
+		if typed.Failed() {
+			return fmt.Sprintf("%s, after a failed call (%s): %s", typed.Phase, typed.Reason, typed.Message)
+		}
 		return string(typed.Phase)
+	case Failure:
+		return fmt.Sprintf("%s: %s\nthe input it was given: %s", typed.Reason, typed.Message, typed.Input)
 	case Usage:
-		return fmt.Sprintf("%s", typed.Model)
+		return typed.Model
 	default:
-		return truncate(fmt.Sprint(value))
+		return fmt.Sprint(value)
 	}
 }
 

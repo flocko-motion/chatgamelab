@@ -42,7 +42,7 @@ func TestSilenceEndsAnUtteranceOnlyAtASentence(t *testing.T) {
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := silenceAfter(tc.pending); got != tc.want {
+			if got := SilenceAfter(tc.pending); got != tc.want {
 				t.Errorf("%q waits %v, want %v", tc.pending, got, tc.want)
 			}
 		})

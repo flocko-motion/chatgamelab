@@ -168,6 +168,16 @@ one arrives as a `journal` event on a channel of its own, which drops rather
 than waits: a reloaded page and the debug relay both see what came before,
 and Insights shows the problems.
 
+Every session also runs a **recorder**, which keeps one ordered timeline of
+what crosses the wires and what passes between blocks and models: text whole,
+no audio. It listens at the graph and the adapter slots, so no block knows of
+it, and its lines are stored with the session.
+
+**`Session.Report` answers a session as two texts**: the transcript, what the
+player saw, and the log, the timeline headed by the debug details. Neither
+names the player or holds a whole key. The log holds the game's prompts, so
+the engine has no route to it: whoever embeds the engine decides who reads.
+
 ## Genres
 
 A **genre** is what a game stores: a container of two **halves**, its
@@ -753,7 +763,7 @@ resolves nothing against platform data.
 - **Genre, half and mode** — the game's genre; the half it plays, picked at
   launch where the spec names none and fixed after; and the player's wish,
   live or rounds, it was picked by.
-- **Title, image style.**
+- **Title, image style**, and the game's ID, for the session's log.
 - **Theme** — the playback-engine's look, one of its presets; empty is the
   default look. Listed by `GET themes`.
 - **Language** — the player's, fixed at creation and carried to the
@@ -797,7 +807,8 @@ key stays on the server.
 - **Storage is injected** as `engine.Persist`: save an event, save the state,
   load the state, load the history. The state is saved at launch, before it
   returns, and at checkpoints while the session runs; each history event as it
-  happens. The engine ships a memory store and one that keeps nothing.
+  happens. The engine ships a memory store, which a session launched without
+  a store gets.
 - **A block remembers what it must** through `ports.Resumable`: the graph
   collects each block's state as a string by its name at every checkpoint
   and hands it back on a resume; what the string holds is the block's. Work a
@@ -1126,6 +1137,8 @@ session end to end with the headless playback-engine.
 - The story thread compacting itself near its model's context window: a
   reseed from text after spoken input, a summary otherwise; its fill shown in
   insights, and compaction on demand from there.
+- The recorder of every wire and model call, and the report: a session's
+  transcript and log.
 - Prompts and the guardrail changed during play, from insights: each genre
   prompt by any player, the guardrail and how often it repeats by whoever the
   serving side lets, from the next call on.

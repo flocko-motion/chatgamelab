@@ -70,6 +70,10 @@ type ThreadTurn struct {
 	// used, so a session never ends because a provider forgot its thread: the
 	// exchanges after the summary, or all of them when there is none.
 	Transcript []Exchange
+	// Sending hears each request right before it is sent, a repeated one too:
+	// whole when it seeds a fresh provider thread with all of the above, else
+	// only the turn's own part of it. Nil hears nothing.
+	Sending func(whole bool)
 	// Piece hears each piece of the reply as it arrives; nil hears nothing.
 	Piece func(string)
 	// Audio hears each chunk of a spoken reply as it arrives, 24 kHz mono
@@ -104,6 +108,14 @@ type Thread interface {
 func (t ThreadTurn) HearAudio(chunk []byte) {
 	if t.Audio != nil && len(chunk) > 0 {
 		t.Audio(chunk)
+	}
+}
+
+// Sends tells the turn's listener, if it has one, that a request goes out.
+// Every adapter calls it for every request, as only it knows what it sends.
+func (t ThreadTurn) Sends(whole bool) {
+	if t.Sending != nil {
+		t.Sending(whole)
 	}
 }
 

@@ -233,3 +233,48 @@ func TestARefusedLineComesBackByCode(t *testing.T) {
 		return
 	}
 }
+
+// A page's socket tells the log where the game is played and on what, and a
+// page that comes back is marked; the player's address on the network is not kept.
+func TestAPagesSocketReachesTheLog(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	session, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "page"}, mockOffers())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer session.Close()
+	srv := newServer(t, "page", session)
+	url := "ws" + strings.TrimPrefix(srv.URL, "http") + "/api/engine/sessions/page/live"
+	browser := &websocket.DialOptions{HTTPHeader: http.Header{"Origin": {srv.URL}, "User-Agent": {"TestBrowser/1"}}}
+
+	log := func() string {
+		r, err := session.Report(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return r.Log
+	}
+	for i := 1; i <= 2; i++ {
+		conn, _, err := websocket.Dial(ctx, url, browser)
+		if err != nil {
+			t.Fatal(err)
+		}
+		conn.CloseNow()
+		for strings.Count(log(), "  detached\n") < i {
+			if ctx.Err() != nil {
+				t.Fatalf("page %d never left:\n%s", i, log())
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+	}
+	text := log()
+	for _, want := range []string{"server: " + srv.URL, "device and browser: TestBrowser/1"} {
+		if !strings.Contains(text, want) {
+			t.Errorf("the log lacks %q", want)
+		}
+	}
+	if strings.Contains(strings.ReplaceAll(text, srv.URL, ""), "127.0.0.1") {
+		t.Error("the log holds the player's network address")
+	}
+}

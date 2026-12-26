@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -136,9 +137,11 @@ func TestThreadReseedsAnUnknownConversation(t *testing.T) {
 	}}
 	th := testThread(fake.serve(t))
 
+	var sends []bool
 	reply, err := th.Continue(context.Background(), adapters.ThreadTurn{
 		System:       "rules",
 		Input:        "next",
+		Sending:      func(whole bool) { sends = append(sends, whole) },
 		Continuation: adapters.Continuation{ID: "conv_old", Model: "mistral-small-2603"},
 		Transcript:   []adapters.Exchange{{Input: "first", Constraints: "be kind", Reply: "one"}},
 	})
@@ -147,6 +150,10 @@ func TestThreadReseedsAnUnknownConversation(t *testing.T) {
 	}
 	if reply.Continuation.ID != "conv_new" || len(fake.calls) != 2 {
 		t.Fatalf("continuation = %+v after %d calls", reply.Continuation, len(fake.calls))
+	}
+	// Each request is told as it goes out: the lost thread's turn, then all of it.
+	if !slices.Equal(sends, []bool{false, true}) {
+		t.Errorf("told of requests, whole: %v", sends)
 	}
 	// The fresh conversation starts with the System Message again.
 	if fake.calls[1].body["instructions"] != "rules" {

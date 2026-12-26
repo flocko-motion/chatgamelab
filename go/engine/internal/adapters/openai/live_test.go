@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 
@@ -100,9 +101,11 @@ func TestResumeFallsBackWhenThereIsNoRecording(t *testing.T) {
 	live := NewLive(func(context.Context) (string, error) { return "sk-test", nil }, "gpt-live-1")
 	live.sessions = server.URL
 
+	var sends []bool
 	id, answer, err := live.create(context.Background(), "sk-test", adapters.LiveConfig{
 		Offer:      "v=0 offer",
 		ResumeFrom: "live_gone",
+		Sending:    func(whole bool) { sends = append(sends, whole) },
 		Scenario:   "You are the keeper of a bridge.",
 		Guardrail:  "Suitable for a 13-year-old.",
 		History: []adapters.Utterance{
@@ -112,6 +115,10 @@ func TestResumeFallsBackWhenThereIsNoRecording(t *testing.T) {
 	}, "verse")
 	if err != nil {
 		t.Fatalf("a resume with no recording failed instead of falling back: %v", err)
+	}
+	// Each request is told as it goes out: the fork, then all of it.
+	if !slices.Equal(sends, []bool{false, true}) {
+		t.Errorf("told of requests, whole: %v", sends)
 	}
 	if id != "live_new" || answer == "" {
 		t.Errorf("got id %q answer %q", id, answer)

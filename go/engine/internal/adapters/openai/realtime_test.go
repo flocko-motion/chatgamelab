@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -325,10 +326,12 @@ func TestRealtimeSeedsAFreshSession(t *testing.T) {
 	r := testRealtime(fake.serve(t))
 	defer r.Close()
 
+	var sends []bool
 	_, err := r.Continue(context.Background(), adapters.ThreadTurn{
 		System:       "rules",
 		Input:        "next",
 		Speak:        true,
+		Sending:      func(whole bool) { sends = append(sends, whole) },
 		Continuation: adapters.Continuation{ID: "sess_gone/4", Model: "gpt-realtime-2.1-mini"},
 		Transcript: []adapters.Exchange{
 			{Input: "open", Directive: true, Constraints: "be kind", Reply: "zero"},
@@ -337,6 +340,9 @@ func TestRealtimeSeedsAFreshSession(t *testing.T) {
 	})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if !slices.Equal(sends, []bool{true}) {
+		t.Errorf("told of requests, whole: %v; the lost session is seeded again", sends)
 	}
 	// The fresh session gets the System Message again, and each exchange as
 	// it was sent.

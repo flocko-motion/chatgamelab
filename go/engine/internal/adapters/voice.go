@@ -101,6 +101,8 @@ type Sayer interface {
 // key; either is nil where the platform makes no voices or keeps none.
 type VoicesSlot struct {
 	held atomic.Pointer[voicesHeld]
+	// Listen hears every prompt and reply; set before use.
+	Listen Listener
 }
 
 type voicesHeld struct {
@@ -110,6 +112,9 @@ type voicesHeld struct {
 
 // Set replaces both; the next voice is made and kept with them.
 func (s *VoicesSlot) Set(maker Voices, store VoiceStore) {
+	if maker != nil && s.Listen != nil {
+		maker = listeningVoices{Voices: maker, listen: s.Listen}
+	}
 	s.held.Store(&voicesHeld{maker: maker, store: store})
 }
 

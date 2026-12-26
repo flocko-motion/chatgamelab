@@ -170,6 +170,19 @@ func (r *recorder) trim() {
 	}
 }
 
+// unfinished is the text still streaming, which the player sees already.
+func (r *recorder) unfinished() []SessionEvent {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	var out []SessionEvent
+	for _, e := range []SessionEvent{{Stream: "text", Value: r.open.String()}, {Stream: "text-b", Value: r.openPartner.String()}} {
+		if e.Value != "" {
+			out = append(out, e)
+		}
+	}
+	return out
+}
+
 func (r *recorder) recordPhase(node, phase string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()

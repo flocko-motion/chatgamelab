@@ -106,6 +106,10 @@ type SessionSpec struct {
 
 	ID string `json:"id,omitempty"`
 
+	// GameID is the game's ID on whoever serves the engine, for a reader of
+	// the session's log.
+	GameID string `json:"gameId,omitempty"`
+
 	// StartedAt is when the session started: stamped at launch where the spec
 	// names none, and kept with it. Its month, in UTC, is the one whose
 	// exchange rate turns the session's cost into euros.
@@ -299,6 +303,9 @@ type Session struct {
 	// closes once the last is stored.
 	journalKeep chan SessionEvent
 	journalKept chan struct{}
+	// wires records every wire's traffic and every model call; see Report.
+	wires *wireRecorder
+	keys  keyring
 	// hub hands the session's events to whoever subscribes; see Subscribe.
 	hub    *hub
 	ctx    context.Context
@@ -422,6 +429,7 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 	}
 	s.usage.startedIn(spec.StartedAt)
 	s.openJournal()
+	s.wires = newWireRecorder(s.saveRecord, s.recordLost)
 
 	w, err := s.wire(spec, castingPlatform(spec, offers))
 	if err != nil {
@@ -432,7 +440,9 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 		return nil, err
 	}
 	w.Graph.UseJournal(s.journal)
+	w.Graph.Listen(s.wires.wire)
 	s.watchKeys()
+	s.listenToModels()
 
 	// Restored before anything starts, so the first turn runs on the continued thread.
 	if from != nil {
@@ -448,7 +458,8 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 	}
 
 	if spec.Persist == nil {
-		spec.Persist = NoopPersist{}
+		// Kept in memory, so its log can still be read while it runs.
+		spec.Persist = &MemoryPersist{}
 	}
 	if spec.ID == "" {
 		spec.ID = "dev-session"
@@ -469,11 +480,14 @@ func launch(ctx context.Context, spec SessionSpec, offers []Offer, from *resumpt
 	}
 	if from != nil {
 		s.journal.Note(JournalSession, "resumed", fmt.Sprintf("genre %s, %d history events", spec.Subgenre, len(s.recorder.replay())))
+		s.wires.mark(lineResumed, "the server restarted, or unloaded the session while nobody had it open")
 	} else {
 		s.journal.Note(JournalSession, "launched", "genre "+string(spec.Subgenre))
+		s.wires.mark(lineLaunched, "genre "+string(spec.Subgenre))
 	}
 	go s.keep()
 	go s.keepJournal()
+	go s.wires.keep(s.ctx)
 	go s.deliver()
 	go s.release()
 
@@ -1111,6 +1125,7 @@ func (s *Session) Close() {
 	s.once.Do(s.cancel)
 	<-s.kept
 	<-s.journalKept
+	<-s.wires.kept
 }
 
 // readProps reads a props event's value, the status values as a JSON object;

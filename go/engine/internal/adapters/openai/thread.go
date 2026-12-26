@@ -131,6 +131,7 @@ func (t *Thread) call(ctx context.Context, key string, turn adapters.ThreadTurn,
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "text/event-stream")
 
+	turn.Sends(from == "")
 	resp, err := t.client.Do(req)
 	if err != nil {
 		return adapters.ThreadReply{}, adapters.Transient("responses api", err)

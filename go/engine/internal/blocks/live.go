@@ -935,11 +935,11 @@ func (b *LiveSession) reschedule(fragment string) {
 	if b.closer != nil {
 		b.closer.Stop()
 	}
-	b.closer = time.AfterFunc(silenceAfter(b.pending), b.endUtterance)
+	b.closer = time.AfterFunc(SilenceAfter(b.pending), b.endUtterance)
 }
 
-// silenceAfter is how long the quiet after this much speech must last to end it.
-func silenceAfter(pending string) time.Duration {
+// SilenceAfter is how long the quiet after this much speech must last to end it.
+func SilenceAfter(pending string) time.Duration {
 	switch {
 	case !endsSentence(pending):
 		// Mid-sentence: the speaker has not finished.
