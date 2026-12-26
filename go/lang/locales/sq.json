@@ -2657,6 +2657,7 @@
       "connecting": "Relay: nuk po ekzekutohet"
     },
     "screen": {
+      "back": "Kthehu",
       "input": "Çfarë bën?",
       "pictures": "Figura",
       "pipeline": "rrjedha",

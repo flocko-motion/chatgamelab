@@ -2657,6 +2657,7 @@
       "connecting": "Relais : non démarré"
     },
     "screen": {
+      "back": "Retour",
       "input": "Que faites-vous ?",
       "pictures": "Images",
       "pipeline": "déroulement",

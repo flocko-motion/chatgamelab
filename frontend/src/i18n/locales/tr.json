@@ -2657,6 +2657,7 @@
       "connecting": "Relay: çalışmıyor"
     },
     "screen": {
+      "back": "Geri",
       "input": "Ne yapıyorsun?",
       "pictures": "Resimler",
       "pipeline": "akış",

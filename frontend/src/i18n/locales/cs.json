@@ -2657,6 +2657,7 @@
       "connecting": "Relay: není spuštěn"
     },
     "screen": {
+      "back": "Zpět",
       "input": "Co uděláš?",
       "pictures": "Obrázky",
       "pipeline": "průběh",

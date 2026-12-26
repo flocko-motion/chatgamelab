@@ -4,6 +4,7 @@ import { useAuth } from "@/providers/AuthProvider";
 import { useBranding } from "@/providers/branding";
 import { AdvancedLaunchPanel } from "./components/AdvancedLaunchPanel";
 import { LaunchPanel } from "./components/LaunchPanel";
+import { useLeaveGame } from "./hooks/useGameFrame";
 import { usePlaybackLaunch } from "./hooks/usePlaybackLaunch";
 import { playbackURL, type PlaybackTarget } from "./playback";
 
@@ -18,12 +19,14 @@ export function PlaybackHost({ target }: { target: PlaybackTarget }) {
   const { isLoading, isAuthenticated } = useAuth();
   const launch = usePlaybackLaunch(target, i18n.language, !isLoading);
   const { view } = launch;
+  const leave = () => navigate({ to: "/games" });
+  useLeaveGame(leave);
 
   if (view.kind === "playing") {
     return (
       <iframe
         key={view.id}
-        src={playbackURL(view.id, i18n.language)}
+        src={playbackURL(view.id, i18n.language, isAuthenticated)}
         title={branding.siteName}
         allow="microphone; autoplay; clipboard-write; fullscreen"
         style={{ flex: 1, width: "100%", border: 0, display: "block" }}
@@ -31,7 +34,7 @@ export function PlaybackHost({ target }: { target: PlaybackTarget }) {
     );
   }
 
-  const back = isAuthenticated ? () => navigate({ to: "/games" }) : undefined;
+  const back = isAuthenticated ? leave : undefined;
   if (view.kind === "advanced") {
     return <AdvancedLaunchPanel game={view.game} onStart={launch.startWithPrompts} onBack={back} />;
   }

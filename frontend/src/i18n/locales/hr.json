@@ -2657,6 +2657,7 @@
       "connecting": "Relej: nije pokrenut"
     },
     "screen": {
+      "back": "Natrag",
       "input": "Što radite?",
       "pictures": "Slike",
       "pipeline": "tijek",

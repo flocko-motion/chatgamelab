@@ -2657,6 +2657,7 @@
       "connecting": "Relay: nu rulează"
     },
     "screen": {
+      "back": "Înapoi",
       "input": "Ce faci?",
       "pictures": "Imagini",
       "pipeline": "flux",

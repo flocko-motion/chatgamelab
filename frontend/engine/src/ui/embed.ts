@@ -23,6 +23,17 @@ function embeddedElsewhere(): boolean {
   }
 }
 
+/**
+ * Tells the web app around the page what it cannot see, on its own origin
+ * only: `cgl-picture`, whether an enlarged picture wants the whole screen,
+ * and `cgl-leave`, that the player leaves the game. Its side is
+ * features/play/hooks/useGameFrame.ts.
+ */
+export function tellPlatform(message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" }): void {
+  if (window.parent === window || embeddedElsewhere()) return;
+  window.parent.postMessage(message, window.location.origin);
+}
+
 /** Sets the page up for a host website, if one frames it, and applies the host's stylesheet. */
 export function mountEmbed(params: URLSearchParams): void {
   const sheet = stylesheetURL(params);

@@ -2657,6 +2657,7 @@
       "connecting": "Relay: nem fut"
     },
     "screen": {
+      "back": "Vissza",
       "input": "Mit teszel?",
       "pictures": "Képek",
       "pipeline": "folyamat",

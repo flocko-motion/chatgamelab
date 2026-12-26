@@ -2657,6 +2657,7 @@
       "connecting": "Relé: nie je spustené"
     },
     "screen": {
+      "back": "Späť",
       "input": "Čo urobíš?",
       "pictures": "Obrázky",
       "pipeline": "priebeh",

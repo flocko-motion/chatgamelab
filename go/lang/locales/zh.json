@@ -2657,6 +2657,7 @@
       "connecting": "中继：未运行"
     },
     "screen": {
+      "back": "返回",
       "input": "你要做什么？",
       "pictures": "图片",
       "pipeline": "流程",

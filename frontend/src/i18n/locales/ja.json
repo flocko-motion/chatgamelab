@@ -2657,6 +2657,7 @@
       "connecting": "Relay: 実行されていません"
     },
     "screen": {
+      "back": "戻る",
       "input": "どうする？",
       "pictures": "画像",
       "pipeline": "処理の流れ",

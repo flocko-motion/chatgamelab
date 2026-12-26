@@ -2657,6 +2657,7 @@
       "connecting": "Relay: nije pokrenut"
     },
     "screen": {
+      "back": "Nazad",
       "input": "Šta radiš?",
       "pictures": "Slike",
       "pipeline": "tok",

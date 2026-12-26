@@ -2657,6 +2657,7 @@
       "connecting": "Relay: niet actief"
     },
     "screen": {
+      "back": "Terug",
       "input": "Wat doe je?",
       "pictures": "Afbeeldingen",
       "pipeline": "verloop",

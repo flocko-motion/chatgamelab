@@ -2657,6 +2657,7 @@
       "connecting": "Relay: não está em execução"
     },
     "screen": {
+      "back": "Voltar",
       "input": "O que você faz?",
       "pictures": "Imagens",
       "pipeline": "fluxo",
