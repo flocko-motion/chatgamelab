@@ -80,9 +80,14 @@ set, written by hand.
   call has a failure output: after its retries, a failed call sends the input
   it was given there, and nothing on its normal outputs; on a shared thread it
   hands the thread's turn on. The genre wires each failure output to an error
-  sink built with a code, which tells the player and lets the game go on; to
-  the problem sink, which ends the session; or to any block that takes text.
-  The completeness check refuses a failure output left unwired. The provider's
+  sink built with a code, which tells the player and lets the game go on, or
+  to the problem sink, which ends the session. Before the game, what a failed
+  call leads to depends on what its result is to the game: substance, which
+  the game is made of, ends the start; texture, which only adds fidelity (every
+  voice step), falls back and the game plays on. A texture call is `Optional`:
+  its failure is journalled as a warning and needs no wire, or goes straight
+  into the block that falls back, so it stops waiting. The completeness check
+  refuses any other failure output left unwired. The provider's
   reason stays on the block's state report, for the graph view, which draws
   failure edges apart as a pale red line. The tool call on a stream keeps its
   stream going instead: a span whose call fails, or does not answer in time,
@@ -207,8 +212,7 @@ it; Expand turns the outline into prose.
   as it is. The labels are for the player's eyes only; the prompts, the
   stored status and the theme's emojis keep the game's own names. The reply
   is kept, so a resumed session never asks again, and reaches the page on
-  the `labels` stream; a failed call leaves the page the game's names, and
-  the game goes on.
+  the `labels` stream; like the other two, a failed call ends the start.
 - **The world has the initiative.** The gate sends the Initialization Prompt
   straight to Outline, skipping Rephrase, and the opening runs through Outline
   and Expand into narration, a picture and the initial status. The opening's
@@ -303,7 +307,8 @@ writes the character's first words from the scenario and how the game begins;
 the gate waits for them too, and the live session says them through its speech
 input as soon as the conversation starts, after the opening instruction. An
 instruction alone waits for the model's turn, and the character is to speak
-first. Without its first words the game starts on the instruction alone. The loop is currently a
+first. A greeting that fails is a problem, here and in Discussion: the game
+does not start without its first words. The loop is currently a
 single live session, keeping the player's voice and the reply directly
 connected.
 
@@ -557,12 +562,12 @@ game start, the image style its cover is drawn in, and the voice style.
   NPC-Rounds' `cast` gives the character's voice to its thread, as
   Adventure's does, and a `custom` choice is cast as `any` there.
   The cast is kept (`Keep`), and the speaker keeps the voice in its state,
-  so a resumed session speaks in it from its first word. A failed cast
-  answers through `cast-fallback` at once: the first voice of the slot's
-  gender; for `any`, the tier's voice, but in Discussion the first voice the
-  other character does not have, so the two are told apart. A speaker wired to be given a voice waits a moment
-  for it before its first call or conversation, as the browser may outrun
-  preparation.
+  so a resumed session speaks in it from its first word. A speaker wired to
+  be given a voice waits a moment for it before its first call or
+  conversation, as the browser may outrun preparation. A cast that fails
+  leaves each speaker in the voice it is built with, the first of its gender
+  (in Discussion the second's another than the first's): the cast's failure
+  is wired into each speaker's voice as none, so the speaker stops waiting.
 - **NPC-Live speaks in a voice made from it where the game chose `custom`.**
   With any other choice the `voice` block makes nothing, and the voice the
   brief cast speaks. The author's voice style may
@@ -585,7 +590,9 @@ game start, the image style its cover is drawn in, and the voice style.
   speaks in the built-in voice. Without a
   voice style, a store or a voice it can make, the built-in voice the brief
   chose speaks, the voice style still in the instructions; the journal says
-  which.
+  which. Without a brief, failed or late, the built-in voice speaks at once
+  and nothing is made: the provider gets only the brief's description. The
+  brief's failure is wired straight into the `voice` block.
 - **Only the player's inputs are sources.** A node with no input that the
   player does not feed, such as the gallery image or the voice, is a block
   like any other, and is drawn as one.

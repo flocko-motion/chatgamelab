@@ -315,6 +315,15 @@ func (f failingTool) Query(ctx context.Context, system, user string) (string, ad
 	return f.Tool.Query(ctx, system, user)
 }
 
+// QuerySchema fails the calls whose system message starts with the one
+// given: a schema call's prompt may carry a tail.
+func (f failingTool) QuerySchema(ctx context.Context, system, user string, schema adapters.Schema) (string, adapters.Usage, error) {
+	if strings.HasPrefix(system, f.system) {
+		return "", adapters.Usage{}, errHard
+	}
+	return f.Tool.QuerySchema(ctx, system, user, schema)
+}
+
 // failingThread fails the calls whose message passes the test.
 type failingThread struct {
 	mock.Thread
@@ -386,6 +395,11 @@ func TestAdventureFailureEdges(t *testing.T) {
 			name: "image-style",
 			cfg:  AdventureConfig{Tool: failingTool{system: AdventurePrompts[PromptImageStyle]}},
 			sink: "problem", want: `{"node":"image-style","reason":"failed",`,
+		},
+		{
+			name: "translate-status",
+			cfg:  AdventureConfig{Tool: failingTool{system: "You translate the names of a game's status fields"}, Language: "de", Status: map[string]string{"Health": "100"}},
+			sink: "problem", want: `{"node":"translate-status","reason":"failed",`,
 		},
 		{
 			name: "condense-scenario",

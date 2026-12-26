@@ -103,15 +103,6 @@ func TestNothingToLabelAsksNothing(t *testing.T) {
 	}
 }
 
-// A failed translation leaves the page the game's own names, and the game
-// goes on: the opening is told.
-func TestAFailedTranslationLeavesTheNames(t *testing.T) {
-	labels, _ := labelsOf(t, AdventureConfig{Tool: refusingTool{}, Language: "de", Status: healthAndGold}, nil)
-	if len(labels) != 0 {
-		t.Errorf("a failed translation labelled %v", labels)
-	}
-}
-
 // A resumed Adventure keeps its labels and translates nothing again.
 func TestAResumedAdventureKeepsItsLabels(t *testing.T) {
 	cfg := AdventureConfig{Tool: labelTool{asked: &atomic.Int32{}}, Language: "de", Status: healthAndGold}

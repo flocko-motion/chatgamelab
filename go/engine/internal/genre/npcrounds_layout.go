@@ -9,7 +9,6 @@ import "engine/internal/ports"
 var npcRoundsLayout = ports.Layout{
 	"gallery-image":      {X: 110, Y: 40},
 	"cast":               {X: 260, Y: 40},
-	"cast-fallback":      {X: 360, Y: 40},
 	"start-game":         {X: 110, Y: 130},
 	"player-input-text":  {X: 0, Y: 220},
 	"player-input-audio": {X: 220, Y: 220},

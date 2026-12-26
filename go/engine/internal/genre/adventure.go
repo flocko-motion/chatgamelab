@@ -651,19 +651,18 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	adapted := blocks.NewKeep("adapted-style", partStyle, styleMessage(cfg.ImageStyle, cfg.Guardrail))
 
 	// The status fields' labels, translated once into the player's language
-	// and kept across a restart. Without them, or should the call fail, the
-	// page shows the game's own names.
+	// and kept across a restart. With nothing to translate, the page shows
+	// the game's own names.
 	namesRequest := statusNamesRequest(cfg.Status, cfg.Language)
 	names := blocks.NewOnceText("status-names", namesRequest).SendAgain()
 	translate := blocks.NewToolCall("translate-status", cfg.Tool, prompts[PromptTranslateStatus])
 	labelsSchema := StatusLabelsSchema(cfg.Status)
 	translate.Schema = &labelsSchema
 	translate.Keep = true
-	untranslated := blocks.NewFailureReply("translate-fallback", map[string]string{})
 
 	// The narrator, cast once in a voice of the gender the game chose, kept
-	// across a restart. Until the cast comes, or without one, the first voice
-	// of that gender speaks, and left to any, the speaking model's own.
+	// across a restart. Until the cast comes, or should it fail, the first
+	// voice of that gender speaks, and left to any, the speaking model's own.
 	narrator := speakerCast{
 		slot: VoiceNarrator, role: "narrator", voices: cfg.SpeechVoices,
 		language: cfg.Language, choice: choiceOf(cfg.VoiceChoices, VoiceNarrator),
@@ -673,6 +672,8 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	cast := blocks.NewToolCall("cast", cfg.Tool, prompts[PromptCast]+narrator.tail())
 	cast.Schema = narrator.schema()
 	cast.Keep = true
+	// The cast only adds fidelity: without it the start voice speaks.
+	cast.Optional = true
 
 	// The world has the initiative: once preparation is done, the gate sends
 	// the Initialization Prompt.
@@ -699,9 +700,10 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	g.Setting(adapted, "imageStyle", cfg.ImageStyle)
 	g.Setting(condensed, "scenario", cfg.Scenario)
 	g.Setting(picturePrompt, "description", cfg.Description)
-	// Both are tool calls before the game, so the game cannot start without them.
+	// Tool calls before the game: the game cannot start without them.
 	g.ConnectFailure(condenser, problem)
 	g.ConnectFailure(adapter, problem)
+	g.ConnectFailure(translate, problem)
 	g.ConnectState(condensed, gate)
 	g.ConnectState(adapted, gate)
 	g.ConnectPropsOut(condensed, picturePrompt)
@@ -715,8 +717,6 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 		g.ConnectState(translate, gate)
 	}
 	g.Setting(translate, "statusFields", statusNames(cfg.Status))
-	g.ConnectFailure(translate, untranslated)
-	g.ConnectStructured(untranslated, outLabels)
 
 	// The narrator speaks in its cast voice from the opening on.
 	g.ConnectTextOut(castBrief, cast)
@@ -724,10 +724,8 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	g.ConnectState(cast, gate)
 	g.Setting(cast, "scenario", cfg.Scenario)
 	g.Setting(cast, "voiceStyle", cfg.VoiceStyle)
-	// Without a cast the narrator speaks in its fallback voice, at once.
-	castFallback := blocks.NewFailureReply("cast-fallback", map[string]string{VoiceNarrator: narrator.fallback()})
-	g.ConnectFailure(cast, castFallback)
-	g.ConnectFieldToVoice(castFallback, VoiceNarrator, expand)
+	// Without a cast the narrator speaks in its start voice at once.
+	g.ConnectFailureToVoice(cast, expand)
 
 	// The opening skips Rephrase: it is the game's own message, not an action.
 	g.ConnectOpening(gate, outline)

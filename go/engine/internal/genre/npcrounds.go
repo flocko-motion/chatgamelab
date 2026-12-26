@@ -171,7 +171,8 @@ func NewNPCRounds(cfg NPCRoundsConfig) (*Wiring, error) {
 	character.Clean = cleanNarration
 
 	// The character, cast once in a voice of the gender the game chose, kept
-	// across a restart; until the cast comes, or without one, the fallback.
+	// across a restart; until the cast comes, or should it fail, the first
+	// voice of that gender.
 	voiced := speakerCast{
 		slot: VoiceCharacter, role: "character", voices: cfg.SpeechVoices,
 		language: cfg.Language, choice: choiceOf(cfg.VoiceChoices, VoiceCharacter),
@@ -181,7 +182,8 @@ func NewNPCRounds(cfg NPCRoundsConfig) (*Wiring, error) {
 	cast := blocks.NewToolCall("cast", cfg.Tool, prompts[PromptCast]+voiced.tail())
 	cast.Schema = voiced.schema()
 	cast.Keep = true
-	castFallback := blocks.NewFailureReply("cast-fallback", map[string]string{VoiceCharacter: voiced.fallback()})
+	// The cast only adds fidelity: without it the start voice speaks.
+	cast.Optional = true
 
 	outText := blocks.NewPlayerOutputStream("out-text", "text")
 	outSaid := blocks.NewPlayerOutputText("out-said", "said")
@@ -214,8 +216,8 @@ func NewNPCRounds(cfg NPCRoundsConfig) (*Wiring, error) {
 	g.ConnectState(cast, gate)
 	g.Setting(cast, "scenario", cfg.Scenario)
 	g.Setting(cast, "voiceStyle", cfg.VoiceStyle)
-	g.ConnectFailure(cast, castFallback)
-	g.ConnectFieldToVoice(castFallback, VoiceCharacter, character)
+	// Without a cast the character speaks in its start voice at once.
+	g.ConnectFailureToVoice(cast, character)
 
 	// The player's line: typed at once, spoken once heard.
 	g.ConnectTextOut(player, character)

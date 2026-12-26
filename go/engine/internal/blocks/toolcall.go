@@ -39,6 +39,13 @@ type ToolCall struct {
 	// what it is sent anew. Set before Start.
 	Keep bool
 
+	// Optional says its failure costs only texture: the game plays on
+	// without its reply. The failure output need not be wired, and a failure
+	// is journalled as a warning. Set before Start.
+	Optional bool
+
+	journal *ports.Journal
+
 	// Guarded because ExportState is called while the loop runs.
 	mu   sync.Mutex
 	kept string
@@ -66,6 +73,16 @@ func NewToolCall(name string, tool adapters.Tool, system string) *ToolCall {
 }
 
 func (b *ToolCall) NodeName() string { return b.name }
+
+func (b *ToolCall) UseJournal(j *ports.Journal) { b.journal = j }
+
+// RequiredOutputs has the failure output, unless the call is optional.
+func (b *ToolCall) RequiredOutputs() []ports.Kind {
+	if b.Optional {
+		return nil
+	}
+	return b.failing.RequiredOutputs()
+}
 
 // SetSystem changes its system message from the next call on.
 func (b *ToolCall) SetSystem(system string) { b.system.set(system) }
@@ -138,6 +155,9 @@ func (b *ToolCall) Start(ctx context.Context) {
 					return
 				}
 				if err != nil {
+					if b.Optional {
+						b.journal.Warn(b.name, "failed", err.Error()+"; the game plays on without it")
+					}
 					b.fail(&b.state, b.name, text, err)
 					continue
 				}

@@ -91,32 +91,26 @@ func TestTheCharacterSaysItsFirstWords(t *testing.T) {
 	}
 }
 
-// Without its first words, as when the call fails, the game starts all the
-// same, on the opening instruction alone, and the player hears of no error.
-func TestAGameStartsWithoutItsFirstWords(t *testing.T) {
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
-
-	live := newScriptedLive()
+// The first words are what the game opens with: a failed greeting is a
+// problem, in NPC-Live and NPC-Duo alike, and the game does not start.
+func TestAFailedGreetingIsAProblem(t *testing.T) {
 	tool := &greetingTool{asked: make(chan string, 8), err: errors.New("no answer")}
-	w := greetingWiring(t, live, tool)
-	errorsSeen := streamOf(w, "error")
-	invites := w.Live.Invitations()
-	w.Graph.Start(ctx)
-
-	nextInvitation(t, invites)
-	connect(t, ctx, w)
-	conn := nextConversation(t, live)
-	conn.events <- adapters.LiveEvent{Kind: adapters.EventStarted}
-	if got := nextCall(t, conn); got != "instruct: Begin." {
-		t.Errorf("the conversation was told %q, want the opening instruction", got)
-	}
-	select {
-	case call := <-conn.calls:
-		t.Errorf("something was said without first words: %q", call)
-	case e := <-errorsSeen:
-		t.Errorf("the player was told of the failed first words: %q", e)
-	case <-time.After(200 * time.Millisecond):
+	for name, w := range map[string]*Wiring{
+		"npc-live": greetingWiring(t, newScriptedLive(), tool),
+		"npc-duo":  duoScene(t, tool),
+	} {
+		t.Run(name, func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			if err := w.Graph.Validate(); err != nil {
+				t.Fatal(err)
+			}
+			problem := sinkNamed(t, w, "problem")
+			w.Graph.Start(ctx)
+			if got, want := receiveLine(t, problem, "the problem"), `{"node":"greeting",`; !strings.HasPrefix(got, want) {
+				t.Errorf("problem is %q, want it to start %q", got, want)
+			}
+		})
 	}
 }
 

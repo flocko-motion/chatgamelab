@@ -49,6 +49,20 @@ func (lastPickTool) QuerySchema(_ context.Context, _, _ string, schema adapters.
 	return string(out), adapters.Usage{}, err
 }
 
+// duoScene wires a scene of two characters on the tool given.
+func duoScene(t *testing.T, tool adapters.Tool) *Wiring {
+	t.Helper()
+	w, err := NewNPCDuo(NPCDuoConfig{
+		Tool: tool, Live: &recordingLive{opened: make(chan adapters.LiveConfig, 2)},
+		GalleryImage: mock.GalleryImage("lighthouse"), BuiltinVoices: castVoices,
+		Scenario: "A grumpy lighthouse keeper." + DuoSeparator + "A cheerful tax inspector.",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return w
+}
+
 // duoVoices launches a scene and answers the voice each character's
 // conversation opens with, the first's and the second's.
 func duoVoices(t *testing.T, cfg NPCDuoConfig) (first, second string) {
@@ -114,16 +128,82 @@ func TestTheDuoIsCastInTheChosenGenders(t *testing.T) {
 	}
 }
 
-// Without a cast, a character takes the first voice of its gender in the
-// game's language, and one left to any a voice the other does not have.
-func TestAFailedDuoCastFallsBackWithinTheChosenGenders(t *testing.T) {
-	first, second := duoVoices(t, NPCDuoConfig{
-		Tool:         refusingTool{},
-		Language:     "de",
-		VoiceChoices: map[string]VoiceChoice{VoiceA: VoiceFemale},
+// Until the cast comes, a character speaks in the first voice of its gender
+// in the game's language, and one left to any in a voice the other does not
+// have, so the two are told apart.
+func TestDuoStartVoicesKeepTheCharactersApart(t *testing.T) {
+	a := fallbackVoice(castVoices, VoiceFemale, "de")
+	b := fallbackVoice(castVoices, VoiceAny, "de", a)
+	if a != "uta" || b != "udo" {
+		t.Errorf("start voices %q and %q, want uta (female, German) and udo (the next German voice)", a, b)
+	}
+}
+
+// A cast that fails costs only fidelity: the game starts, each speaker in
+// its start voice, and nothing reaches the problem or an error.
+func TestAFailedCastKeepsTheStartVoices(t *testing.T) {
+	t.Run("adventure", func(t *testing.T) {
+		voice, _ := narratorVoice(t, AdventureConfig{
+			Tool: refusingTool{}, Language: "de",
+			VoiceChoices: map[string]VoiceChoice{VoiceNarrator: VoiceFemale},
+		}, nil)
+		if voice != "uta" {
+			t.Errorf("narrated in %q, want uta, the first female voice in German", voice)
+		}
+		if voice, _ = narratorVoice(t, AdventureConfig{Tool: refusingTool{}}, nil); voice != "" {
+			t.Errorf("narrated in %q, want the speaking model's own voice", voice)
+		}
 	})
-	if first != "uta" || second != "udo" {
-		t.Errorf("fell back to %q and %q, want uta (female, German) and udo (the next German voice)", first, second)
+	t.Run("npc-duo", func(t *testing.T) {
+		first, second := duoVoices(t, NPCDuoConfig{
+			Tool: refusingTool{}, Language: "de",
+			VoiceChoices: map[string]VoiceChoice{VoiceA: VoiceFemale},
+		})
+		if first != "uta" || second != "udo" {
+			t.Errorf("speak in %q and %q, want uta (female, German) and udo (the next German voice)", first, second)
+		}
+	})
+
+	for name, w := range map[string]*Wiring{
+		"adventure":  adventure(t, AdventureConfig{Tool: refusingTool{}}),
+		"npc-rounds": npcRounds(t, NPCRoundsConfig{Tool: refusingTool{}}),
+		"npc-duo":    duoScene(t, refusingTool{}),
+	} {
+		t.Run(name+" plays on", func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			if err := w.Graph.Validate(); err != nil {
+				t.Fatal(err)
+			}
+			var told []chan string
+			for _, sink := range w.Sinks() {
+				if sink.Stream() == "problem" || sink.Stream() == "error" {
+					told = append(told, sink.Arrivals())
+				}
+			}
+			w.Graph.Start(ctx)
+			select {
+			case <-w.Gate.Ready():
+			case <-time.After(3 * time.Second):
+				t.Fatal("the game never started")
+			}
+			for _, ch := range told {
+				select {
+				case got := <-ch:
+					t.Errorf("the failed cast reached %q", got)
+				case <-time.After(100 * time.Millisecond):
+				}
+			}
+		})
+	}
+}
+
+// A custom voice without a brief is not made from the author's words as
+// written: the built-in voice speaks.
+func TestAFailedCustomBriefMakesNoVoice(t *testing.T) {
+	voice, made := npcVoice(t, refusingTool{}, VoiceCustom)
+	if voice != "" || made != 0 {
+		t.Errorf("speaks in %q having made %d voices, want the tier's own and none", voice, made)
 	}
 }
 
@@ -274,23 +354,6 @@ func TestTheNarratorIsCastInTheChosenGender(t *testing.T) {
 	}, nil)
 	if voice != "udo" {
 		t.Errorf("narrated in %q, want udo, the first male voice in German", voice)
-	}
-}
-
-// Without a cast the narrator takes the first voice of its gender in the
-// game's language; left to any, the speaking model's own voice.
-func TestAFailedNarratorCastFallsBack(t *testing.T) {
-	voice, _ := narratorVoice(t, AdventureConfig{
-		Tool:         refusingTool{},
-		Language:     "de",
-		VoiceChoices: map[string]VoiceChoice{VoiceNarrator: VoiceFemale},
-	}, nil)
-	if voice != "uta" {
-		t.Errorf("narrated in %q, want uta, the first female voice in German", voice)
-	}
-	voice, _ = narratorVoice(t, AdventureConfig{Tool: refusingTool{}}, nil)
-	if voice != "" {
-		t.Errorf("narrated in %q, want the speaking model's own voice", voice)
 	}
 }
 

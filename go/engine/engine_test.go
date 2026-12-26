@@ -292,33 +292,37 @@ func TestSpecMarshalsWithoutOffers(t *testing.T) {
 	}
 }
 
-// The portrait is init work that nothing waits on, so a failure there costs the
-// picture and not the conversation. What gates is a wiring decision, and this is
-// the behaviour that decision buys.
-func TestPortraitFailureDoesNotStopTheSession(t *testing.T) {
+// Preparation that cannot complete does not fail the launch: the session
+// starts and tells its problem. Here no call gets a key, so the character's
+// first words, which the game opens with, are never written.
+func TestPreparationThatCannotCompleteIsAProblem(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
 	s, err := engine.Launch(ctx, engine.SessionSpec{
 		Subgenre: engine.SubgenreNPCLive,
-		ID:       "no-portrait",
+		ID:       "no-key",
 		Scenario: "a bridge keeper",
 	}, []engine.Offer{
-		// A key resolver that fails stands in for any init work that cannot
-		// complete: the image call never gets a key.
 		openaiOffer(func(context.Context) (string, error) {
 			return "", errors.New("no key for you")
 		}),
 	})
 	if err != nil {
-		t.Fatalf("a failed portrait must not stop the session: %v", err)
+		t.Fatalf("failed preparation must not fail the launch: %v", err)
 	}
 	defer s.Close()
 
-	select {
-	case <-s.Ready():
-	case <-time.After(2 * time.Second):
-		t.Fatal("the gate never opened, though nothing was wired to hold it")
+	deadline := time.After(2 * time.Second)
+	for {
+		select {
+		case ev := <-s.Events():
+			if ev.Stream == "problem" {
+				return
+			}
+		case <-deadline:
+			t.Fatal("no problem told for preparation that cannot complete")
+		}
 	}
 }
 

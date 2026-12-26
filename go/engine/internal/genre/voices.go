@@ -127,8 +127,8 @@ type speakerCast struct {
 	choice     VoiceChoice
 }
 
-// fallback is the voice the speaker speaks in without a cast: the first of
-// its gender; for any, "", the speaking model's own.
+// fallback is the voice the speaker speaks in until the cast comes: the
+// first of its gender; for any, "", the speaking model's own.
 func (n speakerCast) fallback() string {
 	if presentation(n.choice) == "" {
 		return ""
