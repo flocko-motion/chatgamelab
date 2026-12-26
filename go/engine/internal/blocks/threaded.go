@@ -668,8 +668,9 @@ func (b *Threaded) StreamOutPort() <-chan ports.Piece { return b.stream.Subscrib
 // TextOutPort is the whole reply, once finished.
 func (b *Threaded) TextOutPort() <-chan string { return b.whole.Subscribe() }
 
-// AudioOutPort is a spoken reply's audio as it arrives, AudioDiscard dropping
-// what was spoken of a reply made again.
+// AudioOutPort is a spoken reply's audio as it arrives. AudioDiscard comes
+// before each reply's first chunk, dropping what still plays of the one
+// before, and after a reply made again.
 func (b *Threaded) AudioOutPort() <-chan ports.AudioChunk { return b.audio.Subscribe() }
 
 // Spoken is the switch that has the block's calls spoken, off until set; a
@@ -770,6 +771,7 @@ func (b *Threaded) call(ctx context.Context, text string, cued bool) (string, er
 	}
 	speak := b.spoken.on.Load()
 	bad, retries := 0, 0
+	silenced := false
 	for {
 		streamed, spoken := false, false
 		var kept string
@@ -784,7 +786,12 @@ func (b *Threaded) call(ctx context.Context, text string, cued bool) (string, er
 				b.stream.Send(ports.Piece(piece))
 			},
 			audio: func(chunk []byte) {
-				spoken = true
+				if !silenced {
+					// The reply before may still be read aloud: it stops
+					// where the new one starts, not when the player acts.
+					b.audio.Send(ports.AudioDiscard)
+				}
+				silenced, spoken = true, true
 				b.audio.Send(ports.AudioChunk(chunk))
 			},
 			accept: func(text string) error {

@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"slices"
 	"testing"
 	"time"
 )
@@ -118,5 +119,42 @@ func TestAloneSinceTheLastPageLeft(t *testing.T) {
 	b() // a second cancel is harmless
 	if since, alone := h.aloneSince(); !alone || time.Since(since) > time.Second {
 		t.Errorf("not alone, or not since now, once the last page left: %v %t", since, alone)
+	}
+}
+
+// Speech made before any page has its socket open waits for the first one, in
+// order and ahead of what follows; a second page, as a reload is, hears none
+// of it. Other events are the history's to tell.
+func TestSpeechBeforeTheFirstPageWaitsForIt(t *testing.T) {
+	h := newHub(time.Now())
+	speech := func(v string) { h.publish(SessionEvent{Stream: "audio", Value: v}) }
+	speech("broken")
+	speech(AudioDiscard)
+	speech("one")
+	h.publish(SessionEvent{Stream: "text", Value: "prose"})
+	speech("two")
+
+	page, _ := h.subscribe()
+	speech("three")
+	if got, _ := drained(page); !slices.Equal(got, []string{"one", "two", "three"}) {
+		t.Errorf("the first page heard %q, want the opening from its start", got)
+	}
+	reloaded, _ := h.subscribe()
+	if got, _ := drained(reloaded); len(got) != 0 {
+		t.Errorf("a reloaded page heard %q again", got)
+	}
+}
+
+// A page hears every frame made before it came, however many, and keeps its
+// whole buffer to fall behind.
+func TestALongOpeningStillReachesThePage(t *testing.T) {
+	h := newHub(time.Now())
+	const frames = subscriberBuffer + 10
+	for range frames {
+		h.publish(SessionEvent{Stream: "audio", Value: "x"})
+	}
+	page, _ := h.subscribe()
+	if got, closed := drained(page); len(got) != frames || closed {
+		t.Errorf("the page heard %d frames (closed %t), want %d", len(got), closed, frames)
 	}
 }
