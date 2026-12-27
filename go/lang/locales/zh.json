@@ -570,6 +570,7 @@
     "cancel": "取消",
     "close": "关闭",
     "copyGame": "复制游戏",
+    "copyVersion": "复制版本号",
     "costs": {
       "empty": "本月此处没有任何用量。",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "关闭",
       "collapse": "收起",
       "context": "上下文",
+      "copyDebug": "复制调试信息",
       "costNote": "按 {{date}} 的价格估算。AI 服务提供商的实际账单可能有所不同。",
       "costNoteUndated": "此为估算。AI 服务提供商的实际账单可能有所不同。",
       "costSoFar": "目前费用",
+      "debugCopied": "已复制",
       "empty": "尚未运行任何内容。",
       "endOfUtterance": "（话语结束）",
       "expand": "展开",

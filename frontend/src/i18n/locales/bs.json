@@ -570,6 +570,7 @@
     "cancel": "Otkaži",
     "close": "Zatvori",
     "copyGame": "Kopiraj igru",
+    "copyVersion": "Kopiraj verziju",
     "costs": {
       "empty": "U ovom mjesecu ovdje ništa nije potrošeno.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Zatvori",
       "collapse": "Skupi",
       "context": "kontekst",
+      "copyDebug": "Kopiraj podatke za otklanjanje grešaka",
       "costNote": "Procjena prema cijenama od {{date}}. Stvarni račun AI pružaoca usluge može se razlikovati.",
       "costNoteUndated": "Ovo je procjena. Stvarni račun AI pružaoca usluge može se razlikovati.",
       "costSoFar": "Troškovi do sada",
+      "debugCopied": "Kopirano",
       "empty": "Još ništa nije pokrenuto.",
       "endOfUtterance": "(kraj izgovora)",
       "expand": "Proširi",

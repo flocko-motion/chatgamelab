@@ -570,6 +570,7 @@
     "cancel": "Peruuta",
     "close": "Sulje",
     "copyGame": "Kopioi peli",
+    "copyVersion": "Kopioi versio",
     "costs": {
       "empty": "Tässä kuussa täällä ei käytetty mitään.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Sulje",
       "collapse": "Kutista",
       "context": "konteksti",
+      "copyDebug": "Kopioi virheenkorjaustiedot",
       "costNote": "Arvio {{date}} luettujen hintojen mukaan. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
       "costNoteUndated": "Tämä on arvio. Tekoälypalveluntarjoajan todellinen lasku voi poiketa tästä.",
       "costSoFar": "Kustannukset tähän mennessä",
+      "debugCopied": "Kopioitu",
       "empty": "Mitään ei ole vielä suoritettu.",
       "endOfUtterance": "(puheenvuoro päättyi)",
       "expand": "Laajenna",

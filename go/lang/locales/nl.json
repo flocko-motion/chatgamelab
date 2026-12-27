@@ -570,6 +570,7 @@
     "cancel": "Annuleren",
     "close": "Sluiten",
     "copyGame": "Game kopiëren",
+    "copyVersion": "Versie kopiëren",
     "costs": {
       "empty": "In deze maand is hier niets verbruikt.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Sluiten",
       "collapse": "Inklappen",
       "context": "context",
+      "copyDebug": "Debuginfo kopiëren",
       "costNote": "Geschat op basis van de prijzen van {{date}}. De werkelijke rekening van de AI-aanbieder kan afwijken.",
       "costNoteUndated": "Een schatting. De werkelijke rekening van de AI-aanbieder kan afwijken.",
       "costSoFar": "Kosten tot nu toe",
+      "debugCopied": "Gekopieerd",
       "empty": "Er is nog niets uitgevoerd.",
       "endOfUtterance": "(einde van de uiting)",
       "expand": "Uitklappen",

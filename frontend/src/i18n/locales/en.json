@@ -569,6 +569,7 @@
     "back": "Back",
     "cancel": "Cancel",
     "close": "Close",
+    "copyVersion": "Copy version",
     "copyGame": "Copy Game",
     "create": "Create",
     "delete": "Delete",
@@ -2515,6 +2516,8 @@
       "injectionFailed": "Could not send it"
     },
     "insights": {
+      "copyDebug": "Copy debug info",
+      "debugCopied": "Copied",
       "label": "AI Insights",
       "show": "Show AI Insights",
       "hide": "Hide AI Insights",

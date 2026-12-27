@@ -570,6 +570,7 @@
     "cancel": "Cancelar",
     "close": "Fechar",
     "copyGame": "Copiar Jogo",
+    "copyVersion": "Copiar versão",
     "costs": {
       "empty": "Nada foi usado aqui neste mês.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Fechar",
       "collapse": "Recolher",
       "context": "contexto",
+      "copyDebug": "Copiar informações de depuração",
       "costNote": "Estimativa com base nos preços de {{date}}. A fatura real do provedor de IA pode ser diferente.",
       "costNoteUndated": "É uma estimativa. A fatura real do provedor de IA pode ser diferente.",
       "costSoFar": "Custo até agora",
+      "debugCopied": "Copiado",
       "empty": "Nada foi executado ainda.",
       "endOfUtterance": "(fim da fala)",
       "expand": "Expandir",

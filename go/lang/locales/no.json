@@ -570,6 +570,7 @@
     "cancel": "Avbryt",
     "close": "Lukk",
     "copyGame": "Kopier spill",
+    "copyVersion": "Kopier versjon",
     "costs": {
       "empty": "Ingenting ble brukt her denne måneden.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "Lukk",
       "collapse": "Skjul",
       "context": "kontekst",
+      "copyDebug": "Kopier feilsøkingsinfo",
       "costNote": "Anslått ut fra prisene per {{date}}. Den faktiske regningen fra KI-leverandøren kan avvike.",
       "costNoteUndated": "Et anslag. Den faktiske regningen fra KI-leverandøren kan avvike.",
       "costSoFar": "Kostnader så langt",
+      "debugCopied": "Kopiert",
       "empty": "Ingenting har blitt kjørt ennå.",
       "endOfUtterance": "(slutt på ytringen)",
       "expand": "Vis",

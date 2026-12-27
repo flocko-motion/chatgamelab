@@ -570,6 +570,7 @@
     "cancel": "취소",
     "close": "닫기",
     "copyGame": "게임 복사",
+    "copyVersion": "버전 복사",
     "costs": {
       "empty": "이 달에는 여기서 사용된 내역이 없습니다.",
       "errors": {
@@ -2535,9 +2536,11 @@
       "close": "닫기",
       "collapse": "접기",
       "context": "컨텍스트",
+      "copyDebug": "디버그 정보 복사",
       "costNote": "{{date}} 기준 가격으로 추정한 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
       "costNoteUndated": "추정 금액입니다. AI 제공업체의 실제 청구 금액은 다를 수 있습니다.",
       "costSoFar": "현재까지 비용",
+      "debugCopied": "복사됨",
       "empty": "아직 실행된 항목이 없습니다.",
       "endOfUtterance": "(발화 끝)",
       "expand": "펼치기",
