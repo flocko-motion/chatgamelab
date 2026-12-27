@@ -1348,10 +1348,6 @@
       "no": "아니요",
       "yes": "예"
     },
-    "languageSwitcher": {
-      "wipHint": "더 많은 언어를 준비 중입니다. 현재는 영어와 독일어만 사용할 수 있습니다.",
-      "wipLabel": "작업 중"
-    },
     "leaveConfirm": "\"{{name}}\"을(를) 정말 나가시겠습니까?",
     "leaveOrganization": "기관 나가기",
     "leaveTitle": "기관 나가기",

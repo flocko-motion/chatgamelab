@@ -1348,10 +1348,6 @@
       "no": "نه",
       "yes": "هو"
     },
-    "languageSwitcher": {
-      "wipHint": "نورې ژبې لا هم په کار دي. یوازې انګلیسي او جرمني اوس شتون لري.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "ډاډه یاست چې \"{{name}}\" پرېږدئ؟",
     "leaveOrganization": "سازمان پرېږدئ",
     "leaveTitle": "سازمان پرېږدئ",

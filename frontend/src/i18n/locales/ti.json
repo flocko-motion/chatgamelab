@@ -1348,10 +1348,6 @@
       "no": "ኣይፋል",
       "yes": "እወ"
     },
-    "languageSwitcher": {
-      "wipHint": "ተወሳኺ ቋንቋታት ብስራሕ ላዕሊ እዮም። ሕጂ እንግሊዝኛን ጀርመን ብቻ እዮም ዝገናአዩ።",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "\"{{name}}\" ክትፈትን ትደሊ ዶ?",
     "leaveOrganization": "ማሕበር ውጽእ",
     "leaveTitle": "ማሕበር ውጽእ",

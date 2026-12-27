@@ -11,6 +11,7 @@ import {
   IconRefresh,
   IconWallet,
 } from "@tabler/icons-react";
+import { FieldSize } from "@components/FieldSize";
 import {
   ActionButton,
   DangerButton,
@@ -297,17 +298,18 @@ export function ApiKeyManagement() {
         <Stack gap="sm">
           <Label uppercase>{t("aiQualityTier.label")}</Label>
           <HelperText>{t("apiKeys.aiQualityTier.description")}</HelperText>
-          <SettingChoice stored={normalizeAiQualityTier(qualityTier.value)} onSave={qualityTier.save} width={300}>
-            {(tier, pick) => (
-              <Select
-                data={getAiQualityTierOptions(t, { includeEmpty: true, platform: qualityTier.platform })}
-                aria-label={t("apiKeys.aiQualityTier.label")}
-                value={tier}
-                onChange={(value) => pick(value ?? "")}
-                size="sm"
-              />
-            )}
-          </SettingChoice>
+          <FieldSize compact>
+            <SettingChoice stored={normalizeAiQualityTier(qualityTier.value)} onSave={qualityTier.save} width={300}>
+              {(tier, pick) => (
+                <Select
+                  data={getAiQualityTierOptions(t, { includeEmpty: true, platform: qualityTier.platform })}
+                  aria-label={t("apiKeys.aiQualityTier.label")}
+                  value={tier}
+                  onChange={(value) => pick(value ?? "")}
+                />
+              )}
+            </SettingChoice>
+          </FieldSize>
           <HelperText>{t("aiQualityTier.newSessionsOnly")}</HelperText>
         </Stack>
       </Card>

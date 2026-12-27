@@ -17,7 +17,7 @@ export function SessionSharing({ writing }: { writing: FeedbackWriting }) {
   return (
     <Stack gap="md" className={classes.block} role="group" aria-labelledby={titleId}>
       <Stack gap={4}>
-        <Input.Label id={titleId} labelElement="div" size="md">
+        <Input.Label id={titleId} labelElement="div">
           {t("feedback.player.shareTitle")}
         </Input.Label>
         <HelperText c="gray.7">{t("feedback.player.shareHint")}</HelperText>

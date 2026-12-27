@@ -252,7 +252,7 @@ export function MobileNavigation({
 
         <Group px="lg" justify="space-between">
           <VersionDisplay darkMode />
-          <LanguageSwitcher size="sm" variant="compact" />
+          <LanguageSwitcher variant="compact" />
         </Group>
       </Box>
     </Box>

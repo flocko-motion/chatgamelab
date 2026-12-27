@@ -1348,10 +1348,6 @@
       "no": "Nee",
       "yes": "Ja"
     },
-    "languageSwitcher": {
-      "wipHint": "Meer talen zijn in ontwikkeling. Alleen Engels en Duits zijn nu beschikbaar.",
-      "wipLabel": "In ontwikkeling"
-    },
     "leaveConfirm": "Weet je zeker dat je \"{{name}}\" wilt verlaten?",
     "leaveOrganization": "Organisatie verlaten",
     "leaveTitle": "Organisatie verlaten",

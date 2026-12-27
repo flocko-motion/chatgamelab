@@ -27,7 +27,6 @@ export function FeedbackFormSelect({
 
   return (
     <Select
-      size="sm"
       label={label}
       description={description}
       data={(forms ?? []).map((form) => ({ value: form.id, label: form.name }))}

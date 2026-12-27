@@ -1348,10 +1348,6 @@
       "no": "Ei",
       "yes": "Kyllä"
     },
-    "languageSwitcher": {
-      "wipHint": "Lisää kieliä on tekeillä. Vain englanti ja saksa ovat toistaiseksi saatavilla.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Haluatko varmasti lähteä organisaatiosta \"{{name}}\"?",
     "leaveOrganization": "Poistu organisaatiosta",
     "leaveTitle": "Poistu organisaatiosta",

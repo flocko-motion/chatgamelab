@@ -1,6 +1,7 @@
 import { Select, Box, Menu, ActionIcon } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { IconCheck, IconArrowsSort } from '@tabler/icons-react';
+import { FieldSize } from '@components/FieldSize';
 
 /**
  * SortSelector - Configurable sort dropdown for lists and tables
@@ -66,24 +67,25 @@ export function SortSelector({
   }
 
   return (
-    <Select
-      value={value}
-      onChange={(v) => v && onChange(v)}
-      data={options}
-      size="sm"
-      w={width}
-      aria-label={label}
-      placeholder={placeholder}
-      maxDropdownHeight={400}
-      comboboxProps={{ position: 'bottom-end' }}
-      renderOption={({ option }) => (
-        <Box style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-          <span style={{ fontWeight: option.value === value ? 600 : 400 }}>{option.label}</span>
-          {option.value === value && (
-            <IconCheck size={16} color="var(--mantine-color-green-5)" />
-          )}
-        </Box>
-      )}
-    />
+    <FieldSize compact>
+      <Select
+        value={value}
+        onChange={(v) => v && onChange(v)}
+        data={options}
+        w={width}
+        aria-label={label}
+        placeholder={placeholder}
+        maxDropdownHeight={400}
+        comboboxProps={{ position: 'bottom-end' }}
+        renderOption={({ option }) => (
+          <Box style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+            <span style={{ fontWeight: option.value === value ? 600 : 400 }}>{option.label}</span>
+            {option.value === value && (
+              <IconCheck size={16} color="var(--mantine-color-green-5)" />
+            )}
+          </Box>
+        )}
+      />
+    </FieldSize>
   );
 }

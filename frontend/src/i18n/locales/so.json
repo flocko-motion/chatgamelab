@@ -1348,10 +1348,6 @@
       "no": "Maya",
       "yes": "Haa"
     },
-    "languageSwitcher": {
-      "wipHint": "Luqado dheeraad ah weli waa shaqo socota. Hadda kaliya Ingiriisi iyo Jarmal ayaa la heli karaa.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Ma hubtaa inaad ka baxayso “{{name}}”?",
     "leaveOrganization": "Ka bax Ururka",
     "leaveTitle": "Ka bax Ururka",

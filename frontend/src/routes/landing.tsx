@@ -41,7 +41,7 @@ function LandingPage() {
         <Stack gap="xl" py="md" mt="-sm">
           <Group justify="space-between" align="center">
             <Box />
-            <LanguageSwitcher size="sm" variant="subtle" />
+            <LanguageSwitcher variant="subtle" />
           </Group>
 
           <Center>

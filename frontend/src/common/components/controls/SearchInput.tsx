@@ -1,5 +1,7 @@
 import { ActionIcon, TextInput } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
+import { FieldSize } from '@components/FieldSize';
+import classes from './searchField.module.css';
 
 export interface SearchInputProps {
   value: string;
@@ -16,24 +18,24 @@ export interface SearchInputProps {
  */
 export function SearchInput({ value, onChange, placeholder, clearLabel }: SearchInputProps) {
   return (
-    <TextInput
-      value={value}
-      onChange={(e) => onChange(e.currentTarget.value)}
-      placeholder={placeholder}
-      aria-label={placeholder}
-      size="sm"
-      // 16px keeps iOS from zooming into the field
-      styles={{ input: { fontSize: 16 } }}
-      style={{ flex: 1, minWidth: 0 }}
-      leftSection={<IconSearch size={16} />}
-      leftSectionPointerEvents="none"
-      rightSection={
-        value ? (
-          <ActionIcon size="sm" variant="subtle" color="gray" onClick={() => onChange('')} aria-label={clearLabel}>
-            <IconX size={14} />
-          </ActionIcon>
-        ) : null
-      }
-    />
+    <FieldSize compact>
+      <TextInput
+        value={value}
+        onChange={(e) => onChange(e.currentTarget.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        classNames={classes}
+        style={{ flex: 1, minWidth: 0 }}
+        leftSection={<IconSearch size={16} />}
+        leftSectionPointerEvents="none"
+        rightSection={
+          value ? (
+            <ActionIcon size="sm" variant="subtle" color="gray" onClick={() => onChange('')} aria-label={clearLabel}>
+              <IconX size={14} />
+            </ActionIcon>
+          ) : null
+        }
+      />
+    </FieldSize>
   );
 }

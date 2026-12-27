@@ -17,7 +17,7 @@
  * - c="gray.9" titles, c="gray.7" body, c="gray.5" muted
  */
 
-import { createTheme } from '@mantine/core';
+import { createTheme, rem } from '@mantine/core';
 import {
   inkColors,
   accentColors,
@@ -33,6 +33,7 @@ import {
   genreColors,
   genreFallbackColor,
 } from './colors';
+import { fieldSizes } from './fieldSizes';
 import classes from './theme.module.css';
 
 // The fonts are served from assets/fonts (fonts.css).
@@ -74,9 +75,26 @@ export const mantineTheme = createTheme({
   fontFamily: SANS,
   fontFamilyMonospace: MONO,
 
+  // The one scale of font sizes. Features take a size from the components in
+  // @components/typography, from <FieldSize>, or in CSS from the variables
+  // these make (--mantine-font-size-*, --mantine-h1-font-size, ...).
+  fontSizes: {
+    xs: rem(12),
+    sm: rem(14),
+    md: rem(16),
+    lg: rem(18),
+    xl: rem(20),
+  },
+
   headings: {
     fontFamily: DISPLAY,
     fontWeight: '800',
+    sizes: {
+      h1: { fontSize: rem(34) },
+      h2: { fontSize: rem(26) },
+      h3: { fontSize: rem(22) },
+      h4: { fontSize: rem(18) },
+    },
   },
 
   // ==========================================================================
@@ -248,49 +266,9 @@ export const mantineTheme = createTheme({
       classNames: { th: classes.th },
     },
 
-    // Prevent iOS Safari auto-zoom on input focus (triggers when font-size < 16px)
-    // Setting size="md" ensures 16px font-size
-    TextInput: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
-    PasswordInput: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
-    Textarea: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
-    Select: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
-    MultiSelect: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
-    NumberInput: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
-    Autocomplete: {
-      defaultProps: {
-        size: 'md',
-      },
-    },
-    
+    // Every field of a normal form, labels included, is 16px; <FieldSize> makes
+    // those of a settings page, toolbar or row smaller. 16px also keeps iOS
+    // Safari from zooming into a focused field.
+    ...fieldSizes('md'),
   },
 });

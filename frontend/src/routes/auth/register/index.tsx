@@ -74,7 +74,7 @@ function RegisterComponent() {
   return (
     <Container size="xs" py="xl" maw={480}>
       <Group justify="flex-end" mb="md">
-        <LanguageSwitcher size="sm" variant="subtle" />
+        <LanguageSwitcher variant="subtle" />
       </Group>
 
       {/* Step 1: Choose registration type */}

@@ -91,7 +91,7 @@ export function EnterCodePage({ initialCode }: EnterCodePageProps) {
     <Container size="xs" py="xl">
       <Stack gap="xl">
         <Group justify="flex-end">
-          <LanguageSwitcher size="sm" variant="subtle" />
+          <LanguageSwitcher variant="subtle" />
         </Group>
         <Card shadow="sm" padding="xl" radius="md" withBorder>
           <form onSubmit={handleSubmit}>

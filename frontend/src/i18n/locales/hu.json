@@ -1348,10 +1348,6 @@
       "no": "Nem",
       "yes": "Igen"
     },
-    "languageSwitcher": {
-      "wipHint": "További nyelvek fejlesztés alatt. Jelenleg csak angol és német elérhető.",
-      "wipLabel": "Folyamatban"
-    },
     "leaveConfirm": "Biztosan elhagyod a(z) „{{name}}” szervezetet?",
     "leaveOrganization": "Szervezet elhagyása",
     "leaveTitle": "Szervezet elhagyása",

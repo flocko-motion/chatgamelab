@@ -1,4 +1,5 @@
 import { Select } from '@mantine/core';
+import { FieldSize } from '@components/FieldSize';
 
 export interface FilterSelectOption<T extends string = string> {
   value: T;
@@ -28,18 +29,19 @@ export function FilterSelect<T extends string = string>({
   anyLabel,
 }: FilterSelectProps<T>) {
   return (
-    <Select
-      size="sm"
-      w={{ base: '100%', sm: 200 }}
-      data={options}
-      value={value}
-      onChange={(next) => onChange(next as T | null)}
-      label={label}
-      placeholder={anyLabel}
-      searchable
-      clearable
-      clearButtonProps={{ 'aria-label': anyLabel }}
-      comboboxProps={{ position: 'bottom-start' }}
-    />
+    <FieldSize compact>
+      <Select
+        w={{ base: '100%', sm: 200 }}
+        data={options}
+        value={value}
+        onChange={(next) => onChange(next as T | null)}
+        label={label}
+        placeholder={anyLabel}
+        searchable
+        clearable
+        clearButtonProps={{ 'aria-label': anyLabel }}
+        comboboxProps={{ position: 'bottom-start' }}
+      />
+    </FieldSize>
   );
 }

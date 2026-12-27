@@ -155,7 +155,6 @@ function EntryForm({ page, draft, onClose }: { page: EngineModelsPage; draft: En
               {PRICE_FIELDS.map((field) => (
                 <ChangedField key={field} changed={!!row && priceChanged(field)}>
                   <NumberInput
-                    size="sm"
                     label={t(`serverSettings.models.entry.price.${field}`)}
                     prefix="$"
                     min={0}

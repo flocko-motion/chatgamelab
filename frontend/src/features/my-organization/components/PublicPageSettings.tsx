@@ -19,6 +19,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import type { WorkshopView } from "@/api/types";
+import { FieldSize } from "@components/FieldSize";
 import { SettingField, SettingSwitch } from "@components/SettingField";
 import { PublicPageQrOverlay } from "@components/share";
 import { buildShareUrl } from "@/common/lib/url";
@@ -81,44 +82,44 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
           onSave={(on) => onSave({ public: on })}
         />
 
-        <SettingField setting={address} onSave={confirmation.request}>
-          {(input) => (
-            <TextInput
-              {...input}
-              size="sm"
-              label={t("myOrganization.publicPage.link")}
-              description={t("myOrganization.publicPage.linkHint")}
-              inputWrapperOrder={["label", "input", "description", "error"]}
-              leftSection={
-                <Text size="xs" c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
-                  {PUBLIC_WORKSHOP_PREFIX}
-                </Text>
-              }
-              leftSectionWidth={32}
-              maxLength={PUBLIC_SLUG_MAX_LENGTH}
-              onChange={(e) => address.change(e.currentTarget.value)}
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-            />
-          )}
-        </SettingField>
+        <FieldSize compact>
+          <SettingField setting={address} onSave={confirmation.request}>
+            {(input) => (
+              <TextInput
+                {...input}
+                label={t("myOrganization.publicPage.link")}
+                description={t("myOrganization.publicPage.linkHint")}
+                inputWrapperOrder={["label", "input", "description", "error"]}
+                leftSection={
+                  <Text size="xs" c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
+                    {PUBLIC_WORKSHOP_PREFIX}
+                  </Text>
+                }
+                leftSectionWidth={32}
+                maxLength={PUBLIC_SLUG_MAX_LENGTH}
+                onChange={(e) => address.change(e.currentTarget.value)}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+              />
+            )}
+          </SettingField>
 
-        <SettingField setting={description}>
-          {(input) => (
-            <Textarea
-              {...input}
-              size="sm"
-              label={t("myOrganization.publicPage.text")}
-              description={t("myOrganization.publicPage.textHint")}
-              minRows={3}
-              maxRows={10}
-              autosize
-              maxLength={PUBLIC_DESCRIPTION_MAX_LENGTH}
-              onChange={(e) => description.change(e.currentTarget.value)}
-            />
-          )}
-        </SettingField>
+          <SettingField setting={description}>
+            {(input) => (
+              <Textarea
+                {...input}
+                label={t("myOrganization.publicPage.text")}
+                description={t("myOrganization.publicPage.textHint")}
+                minRows={3}
+                maxRows={10}
+                autosize
+                maxLength={PUBLIC_DESCRIPTION_MAX_LENGTH}
+                onChange={(e) => description.change(e.currentTarget.value)}
+              />
+            )}
+          </SettingField>
+        </FieldSize>
 
         <PublicPageLinksEditor
           links={workshop.publicLinks ?? []}

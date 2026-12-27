@@ -1348,10 +1348,6 @@
       "no": "Нет",
       "yes": "Да"
     },
-    "languageSwitcher": {
-      "wipHint": "Другие языки в разработке. Пока доступны только английский и немецкий.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Покинуть «{{name}}»?",
     "leaveOrganization": "Покинуть организацию",
     "leaveTitle": "Покинуть организацию",

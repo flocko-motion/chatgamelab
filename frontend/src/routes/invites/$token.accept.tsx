@@ -48,7 +48,7 @@ function InvitePageLayout({
       <Stack gap="xl" align="center">
         {showLanguageSwitcher && (
           <Group justify="flex-end" w="100%">
-            <LanguageSwitcher size="sm" variant="subtle" />
+            <LanguageSwitcher variant="subtle" />
           </Group>
         )}
         {children}

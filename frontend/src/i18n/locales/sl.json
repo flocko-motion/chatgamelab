@@ -1348,10 +1348,6 @@
       "no": "Ne",
       "yes": "Da"
     },
-    "languageSwitcher": {
-      "wipHint": "Več jezikov je še v izdelavi. Trenutno sta na voljo samo angleščina in nemščina.",
-      "wipLabel": "V izdelavi"
-    },
     "leaveConfirm": "Ali ste prepričani, da želite zapustiti »{{name}}«?",
     "leaveOrganization": "Zapusti organizacijo",
     "leaveTitle": "Zapusti organizacijo",

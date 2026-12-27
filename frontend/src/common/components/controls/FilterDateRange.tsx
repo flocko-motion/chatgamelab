@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Group, TextInput } from "@mantine/core";
+import { FieldSize } from "@components/FieldSize";
 import { dayOf, type DateRange } from "@/common/lib/listQuery";
 
 export interface FilterDateRangeProps extends DateRange {
@@ -48,21 +49,22 @@ function DayInput({
     setInput(value);
   }
   return (
-    <TextInput
-      type="date"
-      size="sm"
-      w={{ base: "100%", sm: 150 }}
-      label={label}
-      value={input}
-      min={min}
-      max={max ?? LAST_DAY}
-      onBlur={() => setInput(value)}
-      onChange={(e) => {
-        const next = e.currentTarget.value;
-        setInput(next);
-        const day = dayOf(next);
-        if ((day || !next) && day !== (value || undefined)) onChange(day);
-      }}
-    />
+    <FieldSize compact>
+      <TextInput
+        type="date"
+        w={{ base: "100%", sm: 150 }}
+        label={label}
+        value={input}
+        min={min}
+        max={max ?? LAST_DAY}
+        onBlur={() => setInput(value)}
+        onChange={(e) => {
+          const next = e.currentTarget.value;
+          setInput(next);
+          const day = dayOf(next);
+          if ((day || !next) && day !== (value || undefined)) onChange(day);
+        }}
+      />
+    </FieldSize>
   );
 }

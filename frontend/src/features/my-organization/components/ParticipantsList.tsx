@@ -10,6 +10,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import type { ParticipantListSort } from "@/api/hooks";
 import type { WorkshopParticipantView } from "@/api/types";
 import { ListTable, type ListColumn } from "@components/ListTable";
@@ -35,19 +36,20 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
   const unnamed = t("myOrganization.workshops.unnamedParticipant");
 
   const nameInput = (
-    <TextInput
-      size="xs"
-      value={edit.name}
-      onChange={(e) => edit.setName(e.currentTarget.value)}
-      aria-label={t("myOrganization.workshops.participantName")}
-      placeholder={t("myOrganization.workshops.participantName")}
-      style={{ flex: 1 }}
-      autoFocus
-      onKeyDown={(e) => {
-        if (e.key === "Enter") edit.save();
-        if (e.key === "Escape") edit.cancel();
-      }}
-    />
+    <FieldSize inline>
+      <TextInput
+        value={edit.name}
+        onChange={(e) => edit.setName(e.currentTarget.value)}
+        aria-label={t("myOrganization.workshops.participantName")}
+        placeholder={t("myOrganization.workshops.participantName")}
+        style={{ flex: 1 }}
+        autoFocus
+        onKeyDown={(e) => {
+          if (e.key === "Enter") edit.save();
+          if (e.key === "Escape") edit.cancel();
+        }}
+      />
+    </FieldSize>
   );
 
   const actions = (participant: WorkshopParticipantView) =>

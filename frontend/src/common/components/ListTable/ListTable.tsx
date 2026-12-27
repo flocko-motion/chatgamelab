@@ -22,6 +22,7 @@ import {
   IconMoodEmpty,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 import type { List } from "@/api/lists";
 import { PAGE_SIZES, listOffset, pageCount } from "@/common/lib/listQuery";
@@ -649,15 +650,16 @@ function ListFooter<T, F extends string, S extends string>({
       {!compact && (
         <Group gap="xs" wrap="nowrap">
           <HelperText>{t("list.perPage")}</HelperText>
-          <Select
-            aria-label={t("list.perPage")}
-            data={PAGE_SIZES.map(String)}
-            value={String(query.pageSize)}
-            onChange={(v) => v && list.setPageSize(Number(v))}
-            size="xs"
-            w={80}
-            allowDeselect={false}
-          />
+          <FieldSize inline>
+            <Select
+              aria-label={t("list.perPage")}
+              data={PAGE_SIZES.map(String)}
+              value={String(query.pageSize)}
+              onChange={(v) => v && list.setPageSize(Number(v))}
+              w={80}
+              allowDeselect={false}
+            />
+          </FieldSize>
         </Group>
       )}
     </Group>
