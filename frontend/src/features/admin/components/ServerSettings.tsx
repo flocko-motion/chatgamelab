@@ -4,6 +4,7 @@ import { IconAlertCircle, IconBrush, IconCpu, IconMail, IconMessageCircle, IconR
 import { useTranslation } from "react-i18next";
 import { PageTitle } from "@components/typography";
 import { useAuth } from "@/providers/AuthProvider";
+import { useConfirmLeave } from "@/common/hooks/useUnsavedChanges";
 import { isAdmin } from "@/common/lib/roles";
 import { useServerSettings } from "../hooks/useServerSettings";
 import { SiteUpdates } from "./SiteUpdates";
@@ -21,6 +22,10 @@ export function ServerSettings() {
   const { backendUser } = useAuth();
   const state = useServerSettings();
   const [tab, setTab] = useState<string | null>("general");
+  const confirmLeave = useConfirmLeave();
+  const changeTab = async (next: string | null) => {
+    if (await confirmLeave()) setTab(next);
+  };
 
   if (!isAdmin(backendUser)) {
     return (
@@ -37,7 +42,7 @@ export function ServerSettings() {
       <Stack gap="lg">
         <PageTitle>{t("serverSettings.title")}</PageTitle>
 
-        <Tabs value={tab} onChange={setTab} keepMounted={false}>
+        <Tabs value={tab} onChange={changeTab} keepMounted={false}>
           <Tabs.List>
             <Tabs.Tab value="general" leftSection={<IconRefresh size={16} />}>
               {t("serverSettings.tabs.general")}

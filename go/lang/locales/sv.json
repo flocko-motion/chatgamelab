@@ -839,13 +839,7 @@
         "othersGameNotice": "Det här spelet är skapat av någon annan. Du kan ändra vad som helst: när du sparar blir det ditt eget spel, och originalet förblir oförändrat.",
         "saveAsOwn": "Spara som mitt spel",
         "savedAsOwn": "Sparat som ditt spel",
-        "title": "Redigera spel",
-        "unsavedChanges": {
-          "discard": "Förkasta ändringar",
-          "keepEditing": "Fortsätt redigera",
-          "message": "Du har osparade ändringar. Är du säker på att du vill förkasta dem?",
-          "title": "Osparade ändringar"
-        }
+        "title": "Redigera spel"
       },
       "editor": {
         "allSet": "Allt klart: skapa spelet.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Ändra länken?",
         "changeLinkWarning": "Den gamla länken slutar fungera – inklusive QR-koder som redan har skrivits ut eller skickats.",
         "description": "En sida utan inloggning som visar vad workshopen handlade om och listar gruppens offentliga spel. Den anger aldrig vem som skapade ett spel.",
-        "descriptionError": "Beskrivningen kunde inte sparas.",
         "enabled": "Visa offentlig sida",
         "enabledHint": "När den är avstängd visar länken endast ett meddelande och sidans spellänkar slutar fungera.",
         "link": "Länk",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Offentlig sida",
         "showLink": "Visa länk och QR-kod",
         "slugInvalid": "Använd a–z, 0–9 och enkla bindestreck, 3 till 60 tecken.",
-        "slugTaken": "Den här länken är redan tagen.",
         "text": "Beskrivning",
         "textHint": "Vad handlade workshopen om? Högst 2000 tecken.",
         "title": "Offentlig sida"
@@ -1897,7 +1889,6 @@
         "formsHint": "Alla administratörer kan redigera de här formulären.",
         "privacyNote": "Integritetsinformation",
         "privacyNoteHint": "Visas ovanför frågorna i alla formulär. Lämna tomt för att använda standardtexten som visas, på varje spelares språk.",
-        "saveFailed": "Feedbackinställningarna kunde inte sparas. Försök igen.",
         "title": "Feedback om webbplatsen"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Namnlöst spel"
     },
+    "settingField": {
+      "saved": "Sparat",
+      "unsaved": "Inte sparat"
+    },
     "settings": "Inställningar",
     "share": {
       "copied": "Kopierad",
@@ -2112,6 +2107,12 @@
       "role-desc": "Roll (Ö-A)"
     },
     "unnamed": "Namnlös",
+    "unsavedChanges": {
+      "discard": "Förkasta ändringar",
+      "keepEditing": "Fortsätt redigera",
+      "message": "Du har osparade ändringar. Är du säker på att du vill förkasta dem?",
+      "title": "Osparade ändringar"
+    },
     "usage": {
       "activityNotYet": "Aktivitet räknas inte än.",
       "activitySince": "Aktivitet räknas sedan {{date}}.",

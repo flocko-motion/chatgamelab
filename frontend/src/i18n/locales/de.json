@@ -648,13 +648,7 @@
         "othersGameNotice": "Dieses Spiel ist von jemand anderem. Du kannst alles ändern: Beim Speichern wird daraus dein eigenes Spiel, das Original bleibt, wie es ist.",
         "saveAsOwn": "Als mein Spiel speichern",
         "savedAsOwn": "Als dein Spiel gespeichert",
-        "title": "Spiel bearbeiten",
-        "unsavedChanges": {
-          "discard": "Änderungen verwerfen",
-          "keepEditing": "Weiter bearbeiten",
-          "message": "Du hast ungespeicherte Änderungen. Möchtest du diese wirklich verwerfen?",
-          "title": "Ungespeicherte Änderungen"
-        }
+        "title": "Spiel bearbeiten"
       },
       "errors": {
         "loadFailed": "Spiele konnten nicht geladen werden. Bitte versuche es erneut.",
@@ -1465,11 +1459,9 @@
         "enabledHint": "Ausgeschaltet zeigt der Link nur einen Hinweis. Spiel-Links der Seite werden dabei ungültig.",
         "link": "Link",
         "linkHint": "Erlaubt sind a–z, 0–9 und einzelne Bindestriche, 3 bis 60 Zeichen.",
-        "slugTaken": "Dieser Link ist schon vergeben.",
         "slugInvalid": "Erlaubt sind a–z, 0–9 und einzelne Bindestriche, 3 bis 60 Zeichen.",
         "text": "Beschreibung",
         "textHint": "Worum ging es im Workshop? Höchstens 2000 Zeichen.",
-        "descriptionError": "Die Beschreibung konnte nicht gespeichert werden.",
         "showLink": "Link \u0026 QR-Code anzeigen",
         "open": "Seite öffnen",
         "offHint": "Die Seite ist ausgeschaltet. Link und QR-Code kannst du trotzdem schon vorbereiten.",
@@ -1878,7 +1870,6 @@
         "privacyNoteHint": "Steht in jedem Formular über den Fragen. Leer gilt der angezeigte Standardtext, in der Sprache der jeweiligen Person.",
         "consentText": "Einwilligung zum Teilen der Sitzung",
         "consentTextHint": "Dem stimmen Spieler*innen zu, bevor ihre Sitzung mit dem Feedback gespeichert wird. Leer gilt der angezeigte Standardtext, in der Sprache der jeweiligen Person.",
-        "saveFailed": "Die Feedback-Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
         "forms": "Formulare der Website",
         "formsHint": "Alle Admins können diese Formulare bearbeiten."
       }
@@ -2173,6 +2164,16 @@
           "game-desc": "Spiel (Z-A)"
         }
       }
+    },
+    "unsavedChanges": {
+      "discard": "Änderungen verwerfen",
+      "keepEditing": "Weiter bearbeiten",
+      "message": "Du hast ungespeicherte Änderungen. Möchtest du diese wirklich verwerfen?",
+      "title": "Ungespeicherte Änderungen"
+    },
+    "settingField": {
+      "saved": "Gespeichert",
+      "unsaved": "Nicht gespeichert"
     }
   },
   "dashboard": {

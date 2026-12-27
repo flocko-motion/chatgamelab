@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { handleApiError } from "@/config/queryClient";
 import { api } from "../client/api";
 import { queryKeys } from "../queryKeys";
 import type { Error as ApiError, GameEmbedView, SetGameEmbedReq } from "../generated/api.gen";
@@ -18,12 +17,11 @@ export function useGameEmbed(gameId: string | undefined, enabled = true) {
   });
 }
 
-/** Sets a game's embed link, making it the first time; its token never changes. */
+/** Sets a game's embed link, making it the first time; its token never changes. The caller shows a failure. */
 export function useSetGameEmbed(gameId: string) {
   const queryClient = useQueryClient();
   return useMutation<GameEmbedView | null, ApiError, SetGameEmbedReq>({
     mutationFn: (req) => api.putApiGamesIdEmbed(gameId, req).then((r) => r.data.embed ?? null),
     onSuccess: (embed) => queryClient.setQueryData(queryKeys.gameEmbed(gameId), embed),
-    onError: handleApiError,
   });
 }

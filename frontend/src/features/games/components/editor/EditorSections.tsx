@@ -1,5 +1,6 @@
 import { Select, Stack, Textarea, TextInput } from "@mantine/core";
 import { useTranslation } from "react-i18next";
+import { ChangedField } from "@components/SettingField";
 import { Label } from "@components/typography";
 import { lockedUnless } from "../../lib/locked";
 import { genreWording, joinDuo, splitDuo, STATUS_FIELDS_MAX } from "../../lib/editorPages";
@@ -21,30 +22,34 @@ export function CardSection({ editor }: SectionProps) {
   const wording = genreWording(values.genre);
   return (
     <Stack gap="lg">
-      <TextInput
-        label={t("games.editor.card.title")}
-        placeholder={t(`games.editor.card.${wording}.titlePlaceholder`)}
-        description={
-          rights.card ? t("games.editor.card.titleHint", { length: values.name.length, max: NAME_MAX }) : undefined
-        }
-        value={values.name}
-        onChange={(e) => set("name", e.target.value)}
-        error={editor.nameError ? t(editor.nameError) : undefined}
-        maxLength={NAME_MAX}
-        {...lockedUnless(rights.card)}
-        required
-        data-autofocus
-      />
-      <Textarea
-        label={t("games.editor.card.description")}
-        description={t("games.editor.card.descriptionHint")}
-        placeholder={t(`games.editor.card.${wording}.descriptionPlaceholder`)}
-        value={values.description}
-        onChange={(e) => set("description", e.target.value)}
-        minRows={2}
-        autosize
-        {...lockedUnless(rights.card)}
-      />
+      <ChangedField changed={editor.changed("name")}>
+        <TextInput
+          label={t("games.editor.card.title")}
+          placeholder={t(`games.editor.card.${wording}.titlePlaceholder`)}
+          description={
+            rights.card ? t("games.editor.card.titleHint", { length: values.name.length, max: NAME_MAX }) : undefined
+          }
+          value={values.name}
+          onChange={(e) => set("name", e.target.value)}
+          error={editor.nameError ? t(editor.nameError) : undefined}
+          maxLength={NAME_MAX}
+          {...lockedUnless(rights.card)}
+          required
+          data-autofocus
+        />
+      </ChangedField>
+      <ChangedField changed={editor.changed("description")}>
+        <Textarea
+          label={t("games.editor.card.description")}
+          description={t("games.editor.card.descriptionHint")}
+          placeholder={t(`games.editor.card.${wording}.descriptionPlaceholder`)}
+          value={values.description}
+          onChange={(e) => set("description", e.target.value)}
+          minRows={2}
+          autosize
+          {...lockedUnless(rights.card)}
+        />
+      </ChangedField>
     </Stack>
   );
 }
@@ -60,65 +65,76 @@ export function StorySection({ editor, shows }: SectionProps) {
   const { values, set, rights } = editor;
   const wording = genreWording(values.genre);
   const [first, second] = splitDuo(values.systemMessageScenario);
+  const [storedFirst, storedSecond] = splitDuo(editor.stored?.systemMessageScenario ?? values.systemMessageScenario);
   return (
     <Stack gap="lg">
       {wording === "duo" ? (
         <>
-          <Textarea
-            label={t("games.editor.story.duo.firstCharacter")}
-            description={t("games.editor.story.duo.firstCharacterHint")}
-            placeholder={t("games.editor.story.duo.firstCharacterPlaceholder")}
-            value={first}
-            onChange={(e) => set("systemMessageScenario", joinDuo(e.target.value, second))}
-            minRows={4}
-            autosize
-            {...lockedUnless(rights.content)}
-            required
-          />
-          <Textarea
-            label={t("games.editor.story.duo.secondCharacter")}
-            description={t("games.editor.story.duo.secondCharacterHint")}
-            placeholder={t("games.editor.story.duo.secondCharacterPlaceholder")}
-            value={second}
-            onChange={(e) => set("systemMessageScenario", joinDuo(first, e.target.value))}
-            minRows={4}
-            autosize
-            {...lockedUnless(rights.content)}
-            required
-          />
+          <ChangedField changed={first !== storedFirst}>
+            <Textarea
+              label={t("games.editor.story.duo.firstCharacter")}
+              description={t("games.editor.story.duo.firstCharacterHint")}
+              placeholder={t("games.editor.story.duo.firstCharacterPlaceholder")}
+              value={first}
+              onChange={(e) => set("systemMessageScenario", joinDuo(e.target.value, second))}
+              minRows={4}
+              autosize
+              {...lockedUnless(rights.content)}
+              required
+            />
+          </ChangedField>
+          <ChangedField changed={second !== storedSecond}>
+            <Textarea
+              label={t("games.editor.story.duo.secondCharacter")}
+              description={t("games.editor.story.duo.secondCharacterHint")}
+              placeholder={t("games.editor.story.duo.secondCharacterPlaceholder")}
+              value={second}
+              onChange={(e) => set("systemMessageScenario", joinDuo(first, e.target.value))}
+              minRows={4}
+              autosize
+              {...lockedUnless(rights.content)}
+              required
+            />
+          </ChangedField>
         </>
       ) : (
+        <ChangedField changed={editor.changed("systemMessageScenario")}>
+          <Textarea
+            label={t(`games.editor.story.${wording}.scenario`)}
+            description={t(`games.editor.story.${wording}.scenarioHint`)}
+            placeholder={t(`games.editor.story.${wording}.scenarioPlaceholder`)}
+            value={values.systemMessageScenario}
+            onChange={(e) => set("systemMessageScenario", e.target.value)}
+            minRows={5}
+            autosize
+            {...lockedUnless(rights.content)}
+            required
+          />
+        </ChangedField>
+      )}
+      <ChangedField changed={editor.changed("systemMessageGameStart")}>
         <Textarea
-          label={t(`games.editor.story.${wording}.scenario`)}
-          description={t(`games.editor.story.${wording}.scenarioHint`)}
-          placeholder={t(`games.editor.story.${wording}.scenarioPlaceholder`)}
-          value={values.systemMessageScenario}
-          onChange={(e) => set("systemMessageScenario", e.target.value)}
-          minRows={5}
+          label={t(`games.editor.story.${wording}.gameStart`)}
+          description={t(`games.editor.story.${wording}.gameStartHint`)}
+          placeholder={t(`games.editor.story.${wording}.gameStartPlaceholder`)}
+          value={values.systemMessageGameStart}
+          onChange={(e) => set("systemMessageGameStart", e.target.value)}
+          minRows={3}
           autosize
           {...lockedUnless(rights.content)}
           required
         />
-      )}
-      <Textarea
-        label={t(`games.editor.story.${wording}.gameStart`)}
-        description={t(`games.editor.story.${wording}.gameStartHint`)}
-        placeholder={t(`games.editor.story.${wording}.gameStartPlaceholder`)}
-        value={values.systemMessageGameStart}
-        onChange={(e) => set("systemMessageGameStart", e.target.value)}
-        minRows={3}
-        autosize
-        {...lockedUnless(rights.content)}
-        required
-      />
+      </ChangedField>
       {shows("statusFields") && (
-        <StatusFieldsEditor
-          value={values.statusFields}
-          onChange={(next) => set("statusFields", next)}
-          {...lockedUnless(rights.content)}
-          max={STATUS_FIELDS_MAX}
-          maxHint={t("games.statusFieldsEditor.maxHint")}
-        />
+        <ChangedField changed={editor.changed("statusFields")} choice>
+          <StatusFieldsEditor
+            value={values.statusFields}
+            onChange={(next) => set("statusFields", next)}
+            {...lockedUnless(rights.content)}
+            max={STATUS_FIELDS_MAX}
+            maxHint={t("games.statusFieldsEditor.maxHint")}
+          />
+        </ChangedField>
       )}
     </Stack>
   );
@@ -132,31 +148,35 @@ export function LookSection({ editor, shows }: SectionProps) {
   return (
     <Stack gap="lg">
       {shows("imageStyle") && (
-        <TextInput
-          label={t("games.editor.look.imageStyle")}
-          description={t("games.editor.look.imageStyleHint")}
-          placeholder={t("games.editor.look.imageStylePlaceholder")}
-          value={values.imageStyle}
-          onChange={(e) => set("imageStyle", e.target.value)}
-          {...lockedUnless(rights.content)}
-          required
-        />
+        <ChangedField changed={editor.changed("imageStyle")}>
+          <TextInput
+            label={t("games.editor.look.imageStyle")}
+            description={t("games.editor.look.imageStyleHint")}
+            placeholder={t("games.editor.look.imageStylePlaceholder")}
+            value={values.imageStyle}
+            onChange={(e) => set("imageStyle", e.target.value)}
+            {...lockedUnless(rights.content)}
+            required
+          />
+        </ChangedField>
       )}
       <Stack gap={4}>
         <Label>{t("games.cover.title")}</Label>
         <GameCoverSection game={editor.creating ? undefined : editor.game} mayEdit={rights.card} />
       </Stack>
-      <Select
-        label={t("games.editFields.theme")}
-        description={t("games.editFields.themeHint")}
-        placeholder={t("games.editFields.themeDefault")}
-        data={themeOptions}
-        value={values.theme || null}
-        onChange={(next) => set("theme", next ?? "")}
-        clearable
-        searchable
-        {...lockedUnless(rights.card)}
-      />
+      <ChangedField changed={editor.changed("theme")}>
+        <Select
+          label={t("games.editFields.theme")}
+          description={t("games.editFields.themeHint")}
+          placeholder={t("games.editFields.themeDefault")}
+          data={themeOptions}
+          value={values.theme || null}
+          onChange={(next) => set("theme", next ?? "")}
+          clearable
+          searchable
+          {...lockedUnless(rights.card)}
+        />
+      </ChangedField>
     </Stack>
   );
 }

@@ -1,7 +1,8 @@
-import { Alert, Badge, Card, Center, Chip, Group, Loader, Select, Stack, Switch, Tooltip } from "@mantine/core";
+import { Alert, Badge, Card, Center, Chip, Group, Loader, Select, Stack, Tooltip } from "@mantine/core";
 import { IconAlertCircle, IconKey, IconLink, IconMail, IconUser } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { GenericIconButton } from "@components/buttons";
+import { SettingChoice, SettingSwitch } from "@components/SettingField";
 import { CardTitle, HelperText, Label } from "@components/typography";
 import { FeedbackFormSelect } from "@/features/feedback";
 import { RuleEditor } from "@components/YouthProtectionRule";
@@ -55,8 +56,10 @@ export function SingleWorkshopSettings({
   return (
     <>
       <Card
-        shadow={embedded ? undefined : "sm"}
+        shadow={embedded ? "none" : "sm"}
         padding={embedded ? 0 : "md"}
+        // In a dialog nothing is cut off at an edge that does not show.
+        style={embedded ? { overflow: "visible" } : undefined}
         radius="md"
         withBorder={!embedded}
       >
@@ -103,16 +106,19 @@ export function SingleWorkshopSettings({
               <IconKey size={14} />
               <Label>{t("myOrganization.workshops.defaultApiKey")}</Label>
             </Group>
-            <Select
-              size="sm"
-              data={keyChoice.options}
-              value={workshop.defaultApiKeyShareId || ""}
-              onChange={(value) => keyChoice.choose(value || null)}
-              placeholder={t("myOrganization.workshops.selectApiKey")}
-              aria-label={t("myOrganization.workshops.defaultApiKey")}
-              clearable
-              disabled={state.settingKey}
-            />
+            <SettingChoice stored={workshop.defaultApiKeyShareId || ""} onSave={(id) => keyChoice.choose(id || null)}>
+              {(value, pick) => (
+                <Select
+                  size="sm"
+                  data={keyChoice.options}
+                  value={value}
+                  onChange={(id) => pick(id ?? "")}
+                  placeholder={t("myOrganization.workshops.selectApiKey")}
+                  aria-label={t("myOrganization.workshops.defaultApiKey")}
+                  clearable
+                />
+              )}
+            </SettingChoice>
             <HelperText>{t("myOrganization.workshops.defaultApiKeyHint")}</HelperText>
           </Stack>
 
@@ -120,95 +126,96 @@ export function SingleWorkshopSettings({
           <Stack gap="xs">
             <Label>{t("myOrganization.workshops.settings")}</Label>
             <HelperText>{t("myOrganization.workshops.aiQualityTierHint")}</HelperText>
-            <Select
-              size="sm"
-              label={t("aiQualityTier.label")}
-              data={state.aiQualityTierOptions}
-              value={normalizeAiQualityTier(workshop.aiQualityTier)}
-              onChange={(value) => state.update({ aiQualityTier: value || undefined })}
-              disabled={state.updating}
-            />
+            <SettingChoice
+              stored={normalizeAiQualityTier(workshop.aiQualityTier)}
+              onSave={(aiQualityTier) => state.update({ aiQualityTier })}
+            >
+              {(tier, pick) => (
+                <Select
+                  size="sm"
+                  label={t("aiQualityTier.label")}
+                  data={state.aiQualityTierOptions}
+                  value={tier}
+                  onChange={(value) => pick(value ?? "")}
+                />
+              )}
+            </SettingChoice>
             <HelperText>{t("aiQualityTier.newSessionsOnly")}</HelperText>
-            <Stack gap={4}>
+            <Stack gap="xs">
               <Label>{t("myOrganization.workshops.limits.title")}</Label>
               <HelperText>{t("myOrganization.workshops.limits.hint")}</HelperText>
-              <Chip.Group multiple value={state.limits.tiers} onChange={state.limits.setTiers}>
-                <Group gap="xs">
-                  {state.limits.tierOptions.map((tier) => (
-                    <Chip key={tier.value} value={tier.value} size="sm" disabled={state.updating}>
-                      {tier.label}
-                    </Chip>
-                  ))}
-                </Group>
-              </Chip.Group>
-              <Switch
-                size="sm"
+              <SettingChoice stored={state.limits.tiers} onSave={state.limits.saveTiers}>
+                {(tiers, pick) => (
+                  <Chip.Group multiple value={tiers} onChange={(next) => pick(state.limits.inOrder(next))}>
+                    <Group gap="xs">
+                      {state.limits.tierOptions.map((tier) => (
+                        <Chip key={tier.value} value={tier.value} size="sm">
+                          {tier.label}
+                        </Chip>
+                      ))}
+                    </Group>
+                  </Chip.Group>
+                )}
+              </SettingChoice>
+              <SettingSwitch
                 label={t("myOrganization.workshops.limits.images")}
-                checked={state.limits.images}
-                disabled={state.updating}
-                onChange={(e) => state.limits.setImages(e.currentTarget.checked)}
+                stored={state.limits.images}
+                onSave={(allowsImages) => state.update({ allowsImages })}
               />
-              <Switch
-                size="sm"
+              <SettingSwitch
                 label={t("myOrganization.workshops.limits.audio")}
-                checked={state.limits.audio}
-                disabled={state.updating}
-                onChange={(e) => state.limits.setAudio(e.currentTarget.checked)}
+                stored={state.limits.audio}
+                onSave={(allowsAudio) => state.update({ allowsAudio })}
               />
             </Stack>
             <RuleEditor
-              key={workshop.id}
               label={t("myOrganization.workshops.promptConstraintsLabel")}
               placeholder={state.promptPlaceholder}
               description={t("myOrganization.workshops.promptConstraintsHint")}
               inheritLabel={t("myOrganization.workshops.promptConstraintsInherit")}
               saved={workshop.promptConstraints || ""}
-              onSave={state.savePromptConstraints}
+              onSave={(promptConstraints) => state.update({ promptConstraints })}
             />
-            <Switch
-              size="sm"
+            <SettingSwitch
               label={t("myOrganization.workshops.showPublicGames")}
-              checked={workshop.showPublicGames || false}
-              onChange={(e) => state.update({ showPublicGames: e.currentTarget.checked })}
+              stored={workshop.showPublicGames || false}
+              onSave={(showPublicGames) => state.update({ showPublicGames })}
             />
-            <Switch
-              size="sm"
+            <SettingSwitch
               label={t("myOrganization.workshops.showOtherParticipantsGames")}
               description={t("myOrganization.workshops.showOtherParticipantsGamesHint")}
-              checked={workshop.showOtherParticipantsGames !== false}
-              onChange={(e) =>
-                state.update({ showOtherParticipantsGames: e.currentTarget.checked })
-              }
+              stored={workshop.showOtherParticipantsGames !== false}
+              onSave={(showOtherParticipantsGames) => state.update({ showOtherParticipantsGames })}
             />
-            <Switch
-              size="sm"
+            <SettingSwitch
               label={t("myOrganization.workshops.isPaused")}
               description={t("myOrganization.workshops.isPausedHint")}
-              checked={workshop.isPaused || false}
-              onChange={(e) => state.update({ isPaused: e.currentTarget.checked })}
+              stored={workshop.isPaused || false}
+              onSave={(isPaused) => state.update({ isPaused })}
               color="orange"
             />
-            <Switch
-              size="sm"
+            <SettingSwitch
               label={t("myOrganization.workshops.allowGameSharing")}
               description={t("myOrganization.workshops.allowGameSharingHint")}
-              checked={workshop.allowGameSharing || false}
-              onChange={(e) => state.update({ allowGameSharing: e.currentTarget.checked })}
+              stored={workshop.allowGameSharing || false}
+              onSave={(allowGameSharing) => state.update({ allowGameSharing })}
             />
-            <FeedbackFormSelect
-              label={t("myOrganization.workshops.feedbackForm")}
-              description={t("myOrganization.workshops.feedbackFormHint")}
-              value={workshop.feedbackFormId ?? null}
-              onChange={state.setFeedbackForm}
-              disabled={state.settingFeedbackForm}
-            />
+            <SettingChoice
+              stored={workshop.feedbackFormId ?? null}
+              onSave={(id) => state.update({ feedbackFormId: id ?? "" })}
+            >
+              {(formId, pick) => (
+                <FeedbackFormSelect
+                  label={t("myOrganization.workshops.feedbackForm")}
+                  description={t("myOrganization.workshops.feedbackFormHint")}
+                  value={formId}
+                  onChange={pick}
+                />
+              )}
+            </SettingChoice>
           </Stack>
 
-          <PublicPageSettings
-            key={workshop.publicSlug}
-            workshop={workshop}
-            onSaved={state.onPublicPageSaved}
-          />
+          <PublicPageSettings workshop={workshop} onSave={state.update} />
 
           <ParticipantsList workshopId={workshop.id} />
         </Stack>

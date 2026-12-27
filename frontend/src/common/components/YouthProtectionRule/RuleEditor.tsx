@@ -1,7 +1,6 @@
-import { Group, Stack, Textarea } from "@mantine/core";
-import { useTranslation } from "react-i18next";
-import { ActionButton, CancelButton } from "@components/buttons";
-import { useRuleDraft } from "@/common/hooks/useRuleDraft";
+import { Stack, Textarea } from "@mantine/core";
+import { SettingField } from "@components/SettingField";
+import { useSetting } from "@/common/hooks/useSettings";
 import { RuleSuggestions } from "./RuleSuggestions";
 
 /** The longest rule the server takes. */
@@ -20,38 +19,30 @@ interface RuleEditorProps {
 
 /**
  * A youth-protection rule in the settings of an organisation or a workshop:
- * the suggestions, the text, and Save once it changed, so a click on a
- * suggestion never replaces a rule by accident.
+ * the text with its own Save, so a click on a suggestion never replaces a
+ * rule by accident, and the suggestions.
  */
 export function RuleEditor({ saved, onSave, label, description, placeholder, inheritLabel }: RuleEditorProps) {
-  const { t } = useTranslation("common");
-  const rule = useRuleDraft(saved, onSave);
+  const rule = useSetting({ stored: saved, onSave, savesOn: "button", normalize: (text) => text.trim() });
 
   return (
     <Stack gap="sm">
-      <Textarea
-        label={label}
-        description={description}
-        placeholder={placeholder}
-        size="sm"
-        minRows={3}
-        autosize
-        maxLength={MAX_LENGTH}
-        value={rule.value}
-        onChange={(event) => rule.change(event.currentTarget.value)}
-        disabled={rule.saving}
-      />
+      <SettingField setting={rule}>
+        {(input) => (
+          <Textarea
+            {...input}
+            label={label}
+            description={description}
+            placeholder={placeholder}
+            size="sm"
+            minRows={3}
+            autosize
+            maxLength={MAX_LENGTH}
+            onChange={(event) => rule.change(event.currentTarget.value)}
+          />
+        )}
+      </SettingField>
       <RuleSuggestions value={rule.value} onPick={rule.change} inheritLabel={inheritLabel} disabled={rule.saving} />
-      {rule.changed && (
-        <Group gap="sm">
-          <ActionButton size="sm" onClick={rule.save} loading={rule.saving}>
-            {t("save")}
-          </ActionButton>
-          <CancelButton onClick={rule.discard} disabled={rule.saving}>
-            {t("cancel")}
-          </CancelButton>
-        </Group>
-      )}
     </Stack>
   );
 }

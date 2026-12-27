@@ -839,13 +839,7 @@
         "othersGameNotice": "Dit spel is van iemand anders. Je kunt alles veranderen: als je het opslaat, wordt het jouw eigen spel en blijft het origineel ongewijzigd.",
         "saveAsOwn": "Opslaan als mijn spel",
         "savedAsOwn": "Opgeslagen als jouw spel",
-        "title": "Game bewerken",
-        "unsavedChanges": {
-          "discard": "Wijzigingen verwerpen",
-          "keepEditing": "Doorgaan met bewerken",
-          "message": "Je hebt niet-opgeslagen wijzigingen. Weet je zeker dat je deze wilt verwerpen?",
-          "title": "Niet-opgeslagen wijzigingen"
-        }
+        "title": "Game bewerken"
       },
       "editor": {
         "allSet": "Alles klaar: maak het spel.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "De link wijzigen?",
         "changeLinkWarning": "De oude link werkt niet meer – ook QR-codes die al zijn afgedrukt of verstuurd niet.",
         "description": "Een pagina waarvoor je niet hoeft in te loggen, met informatie over de workshop en een lijst van de openbare spellen van de groep. Er wordt nooit vermeld wie een spel heeft gemaakt.",
-        "descriptionError": "De beschrijving kon niet worden opgeslagen.",
         "enabled": "Openbare pagina tonen",
         "enabledHint": "Als dit uitstaat, toont de link alleen een melding en werken de speellinks van de pagina niet meer.",
         "link": "Link",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Openbare pagina",
         "showLink": "Link \u0026 QR-code tonen",
         "slugInvalid": "Gebruik a–z, 0–9 en enkele streepjes, 3 tot 60 tekens.",
-        "slugTaken": "Deze link is al in gebruik.",
         "text": "Beschrijving",
         "textHint": "Waar ging de workshop over? Maximaal 2000 tekens.",
         "title": "Openbare pagina"
@@ -1897,7 +1889,6 @@
         "formsHint": "Alle beheerders kunnen deze formulieren bewerken.",
         "privacyNote": "Privacymelding",
         "privacyNoteHint": "Staat boven de vragen van elk formulier. Laat leeg om de getoonde standaardtekst te gebruiken, in de taal van elke speler.",
-        "saveFailed": "De feedbackinstellingen konden niet worden opgeslagen. Probeer het opnieuw.",
         "title": "Feedback over de site"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Naamloos spel"
     },
+    "settingField": {
+      "saved": "Opgeslagen",
+      "unsaved": "Niet opgeslagen"
+    },
     "settings": "Instellingen",
     "share": {
       "copied": "Gekopieerd",
@@ -2112,6 +2107,12 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Naamloos",
+    "unsavedChanges": {
+      "discard": "Wijzigingen verwerpen",
+      "keepEditing": "Doorgaan met bewerken",
+      "message": "Je hebt niet-opgeslagen wijzigingen. Weet je zeker dat je deze wilt verwerpen?",
+      "title": "Niet-opgeslagen wijzigingen"
+    },
     "usage": {
       "activityNotYet": "Activiteit wordt nog niet geteld.",
       "activitySince": "Activiteit wordt geteld sinds {{date}}.",

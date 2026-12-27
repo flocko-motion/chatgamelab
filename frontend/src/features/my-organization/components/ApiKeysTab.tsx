@@ -11,6 +11,7 @@ import {
   PlusIconButton,
   TextButton,
 } from "@components/buttons";
+import { SettingChoice } from "@components/SettingField";
 import { BodyText, HelperText, Label } from "@components/typography";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 import { ORG_KEY_COLUMNS, type OrgKeyColumnKey } from "../lib/orgKeyListPresets";
@@ -130,34 +131,31 @@ export function ApiKeysTab({
           </Group>
           <HelperText>{t("myOrganization.apiKeys.freeUseKey.description")}</HelperText>
 
-          {freeUse.shareId ? (
-            <Group gap="sm" wrap="wrap">
-              <Badge color="cyan" variant="light" size="lg">
-                {freeUse.share?.apiKey?.name || t("myOrganization.apiKeys.freeUseKey.unknownKey")}
-                {freeUse.share?.apiKey?.platform &&
-                  ` (${state.platformName(freeUse.share.apiKey.platform)})`}
-              </Badge>
-              <DangerButton
-                variant="outline"
-                size="xs"
-                onClick={freeUse.clear}
-                loading={freeUse.saving}
-              >
-                {t("myOrganization.apiKeys.freeUseKey.remove")}
-              </DangerButton>
-            </Group>
-          ) : (
-            <Select
-              placeholder={t("myOrganization.apiKeys.freeUseKey.selectPlaceholder")}
-              aria-label={t("myOrganization.apiKeys.freeUseKey.title")}
-              data={freeUse.options}
-              onChange={freeUse.select}
-              disabled={freeUse.saving}
-              clearable={false}
-              size="sm"
-              style={{ maxWidth: 400 }}
-            />
-          )}
+          <SettingChoice stored={freeUse.shareId ?? null} onSave={freeUse.save} width={400}>
+            {(value, pick) =>
+              freeUse.shareId ? (
+                <Group gap="sm" wrap="wrap">
+                  <Badge color="cyan" variant="light" size="lg">
+                    {freeUse.share?.apiKey?.name || t("myOrganization.apiKeys.freeUseKey.unknownKey")}
+                    {freeUse.share?.apiKey?.platform &&
+                      ` (${state.platformName(freeUse.share.apiKey.platform)})`}
+                  </Badge>
+                  <DangerButton variant="outline" size="xs" onClick={() => pick(null)}>
+                    {t("myOrganization.apiKeys.freeUseKey.remove")}
+                  </DangerButton>
+                </Group>
+              ) : (
+                <Select
+                  placeholder={t("myOrganization.apiKeys.freeUseKey.selectPlaceholder")}
+                  aria-label={t("myOrganization.apiKeys.freeUseKey.title")}
+                  data={freeUse.options}
+                  value={value}
+                  onChange={(id) => id && pick(id)}
+                  size="sm"
+                />
+              )
+            }
+          </SettingChoice>
         </Stack>
       </Card>
 

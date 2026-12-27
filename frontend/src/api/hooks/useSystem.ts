@@ -90,9 +90,8 @@ export function useUpdateSystemSettings() {
     mutationFn: (request) =>
       api.patchApiSystemSettings(request)
         .then((response) => response.data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings });
-    },
+    // Saved once the settings show it.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings }),
   });
 }
 
@@ -110,10 +109,7 @@ export function useSetSystemFreeUseKey() {
           apiKeyId: apiKeyId ?? undefined,
         })
         .then((response) => response.data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings });
-    },
-    onError: handleApiError,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings }),
   });
 }
 

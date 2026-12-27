@@ -21,6 +21,7 @@ import {
 import { InfoCard } from "@components/cards";
 import { ListTable, type ListColumn } from "@components/ListTable";
 import { BodyText, HelperText, Label, PageTitle } from "@components/typography";
+import { SettingChoice } from "@components/SettingField";
 import { HelpLink } from "@components/HelpLink";
 import type { OwnApiKey, OwnKeyListSort } from "@/api/hooks";
 import {
@@ -296,14 +297,17 @@ export function ApiKeyManagement() {
         <Stack gap="sm">
           <Label uppercase>{t("aiQualityTier.label")}</Label>
           <HelperText>{t("apiKeys.aiQualityTier.description")}</HelperText>
-          <Select
-            data={getAiQualityTierOptions(t, { includeEmpty: true, platform: qualityTier.platform })}
-            value={normalizeAiQualityTier(qualityTier.value)}
-            onChange={qualityTier.set}
-            disabled={qualityTier.saving}
-            size="sm"
-            style={{ maxWidth: 300 }}
-          />
+          <SettingChoice stored={normalizeAiQualityTier(qualityTier.value)} onSave={qualityTier.save} width={300}>
+            {(tier, pick) => (
+              <Select
+                data={getAiQualityTierOptions(t, { includeEmpty: true, platform: qualityTier.platform })}
+                aria-label={t("apiKeys.aiQualityTier.label")}
+                value={tier}
+                onChange={(value) => pick(value ?? "")}
+                size="sm"
+              />
+            )}
+          </SettingChoice>
           <HelperText>{t("aiQualityTier.newSessionsOnly")}</HelperText>
         </Stack>
       </Card>

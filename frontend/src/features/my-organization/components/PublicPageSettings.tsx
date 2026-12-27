@@ -1,17 +1,14 @@
 import { useState } from "react";
 import {
-  ActionIcon,
   Alert,
   Anchor,
   Button,
   Card,
   Group,
   Stack,
-  Switch,
   Text,
   TextInput,
   Textarea,
-  Tooltip,
 } from "@mantine/core";
 import {
   IconAlertTriangle,
@@ -21,103 +18,34 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
-import { useUpdateWorkshop } from "@/api/hooks";
-import type { PublicWorkshopLink, WorkshopView } from "@/api/types";
+import type { WorkshopView } from "@/api/types";
+import { SettingField, SettingSwitch } from "@components/SettingField";
 import { PublicPageQrOverlay } from "@components/share";
 import { buildShareUrl } from "@/common/lib/url";
-import { ErrorCodes, extractRawErrorCode } from "@/common/types/errorCodes";
 import {
   PUBLIC_DESCRIPTION_MAX_LENGTH,
   PUBLIC_SLUG_MAX_LENGTH,
   PUBLIC_WORKSHOP_PREFIX,
-  isValidPublicSlug,
-  normalizePublicSlug,
   publicWorkshopPath,
 } from "@/common/lib/publicWorkshop";
+import { usePublicPage } from "../hooks/usePublicPage";
+import type { WorkshopSettingsChange } from "../hooks/useWorkshopSettings";
 import { ConfirmationModal } from "./ConfirmationModal";
 import { PublicPageLinksEditor } from "./PublicPageLinksEditor";
 
 interface PublicPageSettingsProps {
   workshop: WorkshopView;
-  /** Called after each save, e.g. to refresh settings embedded elsewhere. */
-  onSaved?: () => void;
+  /** Saves what changed of the workshop; rejects when it fails. */
+  onSave: (change: WorkshopSettingsChange) => Promise<unknown>;
 }
 
 /** The "Öffentliche Seite" section of the workshop settings. */
-export function PublicPageSettings({ workshop, onSaved }: PublicPageSettingsProps) {
+export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps) {
   const { t } = useTranslation("common");
-  const updateWorkshop = useUpdateWorkshop();
-  const savedSlug = workshop.publicSlug ?? "";
-  const [slugInput, setSlugInput] = useState(savedSlug);
-  const [slugError, setSlugError] = useState<string | null>(null);
-  const [descriptionError, setDescriptionError] = useState<string | null>(null);
-  const [confirmSlugOpen, setConfirmSlugOpen] = useState(false);
+  const { address, description, confirmation } = usePublicPage(workshop, onSave);
   const [shareOpen, setShareOpen] = useState(false);
-
-  const slug = normalizePublicSlug(slugInput);
-  const slugChanged = slug !== savedSlug;
+  const savedSlug = workshop.publicSlug ?? "";
   const url = buildShareUrl(publicWorkshopPath(savedSlug));
-
-  const save = async (
-    changes: Partial<{
-      public: boolean;
-      publicSlug: string;
-      publicDescription: string;
-      publicLinks: PublicWorkshopLink[];
-    }>,
-  ) => {
-    if (!workshop.id) return;
-    await updateWorkshop.mutateAsync({
-      id: workshop.id,
-      name: workshop.name || "",
-      active: workshop.active || false,
-      public: changes.public ?? workshop.public ?? false,
-      showPublicGames: workshop.showPublicGames ?? false,
-      showOtherParticipantsGames: workshop.showOtherParticipantsGames ?? true,
-      aiQualityTier: workshop.aiQualityTier ?? undefined,
-      promptConstraints: workshop.promptConstraints ?? undefined,
-      isPaused: workshop.isPaused ?? false,
-      allowGameSharing: workshop.allowGameSharing ?? false,
-      publicSlug: changes.publicSlug,
-      publicDescription: changes.publicDescription,
-      publicLinks: changes.publicLinks,
-    });
-    onSaved?.();
-  };
-
-  const saveSlug = async () => {
-    setConfirmSlugOpen(false);
-    try {
-      await save({ publicSlug: slug });
-      setSlugInput(slug);
-      setSlugError(null);
-    } catch (error) {
-      setSlugError(
-        extractRawErrorCode(error) === ErrorCodes.PUBLIC_SLUG_TAKEN
-          ? t("myOrganization.publicPage.slugTaken")
-          : t("myOrganization.publicPage.slugInvalid"),
-      );
-    }
-  };
-
-  const requestSlugSave = () => {
-    if (!isValidPublicSlug(slug)) {
-      setSlugError(t("myOrganization.publicPage.slugInvalid"));
-      return;
-    }
-    setSlugError(null);
-    setConfirmSlugOpen(true);
-  };
-
-  const saveDescription = async (value: string) => {
-    if (value.trim() === (workshop.publicDescription ?? "")) return;
-    try {
-      await save({ publicDescription: value });
-      setDescriptionError(null);
-    } catch {
-      setDescriptionError(t("myOrganization.publicPage.descriptionError"));
-    }
-  };
 
   return (
     <Card
@@ -146,78 +74,55 @@ export function PublicPageSettings({ workshop, onSaved }: PublicPageSettingsProp
           <Text size="xs">{t("games.privacyHint")}</Text>
         </Alert>
 
-        <Switch
-          size="sm"
+        <SettingSwitch
           label={t("myOrganization.publicPage.enabled")}
           description={t("myOrganization.publicPage.enabledHint")}
-          checked={workshop.public || false}
-          disabled={updateWorkshop.isPending}
-          onChange={(e) => save({ public: e.currentTarget.checked })}
+          stored={workshop.public || false}
+          onSave={(on) => onSave({ public: on })}
         />
 
-        <Stack gap={4}>
-          <Text size="sm" fw={500}>
-            {t("myOrganization.publicPage.link")}
-          </Text>
-          <Group gap="xs" wrap="nowrap" align="flex-start">
+        <SettingField setting={address} onSave={confirmation.request}>
+          {(input) => (
             <TextInput
+              {...input}
               size="sm"
-              style={{ flex: 1, minWidth: 0 }}
+              label={t("myOrganization.publicPage.link")}
+              description={t("myOrganization.publicPage.linkHint")}
+              inputWrapperOrder={["label", "input", "description", "error"]}
               leftSection={
                 <Text size="xs" c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
                   {PUBLIC_WORKSHOP_PREFIX}
                 </Text>
               }
               leftSectionWidth={32}
-              value={slugInput}
               maxLength={PUBLIC_SLUG_MAX_LENGTH}
-              onChange={(e) => {
-                setSlugInput(e.currentTarget.value);
-                setSlugError(null);
-              }}
-              error={slugError}
+              onChange={(e) => address.change(e.currentTarget.value)}
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
             />
-            {slugChanged && (
-              <Tooltip label={t("save")}>
-                <ActionIcon
-                  size="lg"
-                  variant="filled"
-                  onClick={requestSlugSave}
-                  loading={updateWorkshop.isPending}
-                  aria-label={t("save")}
-                >
-                  <IconDeviceFloppy size={18} />
-                </ActionIcon>
-              </Tooltip>
-            )}
-          </Group>
-          <Text size="xs" c="dimmed">
-            {t("myOrganization.publicPage.linkHint")}
-          </Text>
-        </Stack>
+          )}
+        </SettingField>
 
-        <Textarea
-          size="sm"
-          label={t("myOrganization.publicPage.text")}
-          description={t("myOrganization.publicPage.textHint")}
-          minRows={3}
-          maxRows={10}
-          autosize
-          maxLength={PUBLIC_DESCRIPTION_MAX_LENGTH}
-          defaultValue={workshop.publicDescription || ""}
-          key={`public-description-${workshop.id}-${workshop.publicDescription || ""}`}
-          disabled={updateWorkshop.isPending}
-          error={descriptionError}
-          onBlur={(e) => saveDescription(e.currentTarget.value)}
-        />
+        <SettingField setting={description}>
+          {(input) => (
+            <Textarea
+              {...input}
+              size="sm"
+              label={t("myOrganization.publicPage.text")}
+              description={t("myOrganization.publicPage.textHint")}
+              minRows={3}
+              maxRows={10}
+              autosize
+              maxLength={PUBLIC_DESCRIPTION_MAX_LENGTH}
+              onChange={(e) => description.change(e.currentTarget.value)}
+            />
+          )}
+        </SettingField>
 
         <PublicPageLinksEditor
           links={workshop.publicLinks ?? []}
-          saving={updateWorkshop.isPending}
-          onSave={(links) => save({ publicLinks: links })}
+          onSave={(links) => onSave({ publicLinks: links })}
           key={`public-links-${workshop.id}-${JSON.stringify(workshop.publicLinks ?? [])}`}
         />
 
@@ -248,17 +153,14 @@ export function PublicPageSettings({ workshop, onSaved }: PublicPageSettingsProp
       </Stack>
 
       <ConfirmationModal
-        opened={confirmSlugOpen}
-        onClose={() => setConfirmSlugOpen(false)}
-        onConfirm={saveSlug}
+        opened={confirmation.opened}
+        onClose={confirmation.close}
+        onConfirm={confirmation.confirm}
         title={t("myOrganization.publicPage.changeLinkTitle")}
-        message={t("myOrganization.publicPage.changeLinkMessage", {
-          url: buildShareUrl(publicWorkshopPath(slug)),
-        })}
+        message={t("myOrganization.publicPage.changeLinkMessage", { url: confirmation.url })}
         warning={t("myOrganization.publicPage.changeLinkWarning")}
         confirmIcon={<IconDeviceFloppy size={16} />}
         confirmColor="blue"
-        isLoading={updateWorkshop.isPending}
       />
 
       <PublicPageQrOverlay

@@ -127,9 +127,9 @@ export function useOrgApiKeysTab({ institutionId, freeUseApiKeyShareId }: UseOrg
       shareId: freeUseApiKeyShareId,
       share: currentFreeUseShare,
       options: keyChoice.options,
-      select: (value: string | null) => value && keyChoice.choose(value),
-      clear: () => setFreeUseKey.mutate({ institutionId, shareId: null }),
-      saving: setFreeUseKey.isPending,
+      /** Uses a key, or none; false when the caller thought better of it. */
+      save: (value: string | null) =>
+        value ? keyChoice.choose(value) : setFreeUseKey.mutateAsync({ institutionId, shareId: null }),
     },
     autoShareModal: keyChoice.autoShareModal,
   };

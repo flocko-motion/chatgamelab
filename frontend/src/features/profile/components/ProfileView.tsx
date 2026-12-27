@@ -1,7 +1,6 @@
 import {
   Card,
   Group,
-  Radio,
   SimpleGrid,
   Stack,
   Text,
@@ -24,9 +23,9 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "@/providers/AuthProvider";
+import { AgeGroupSetting } from "@/common/components/AgeGroupSetting";
 import { UserAvatar } from "@/common/components/UserAvatar";
-import { useUserStats, useUpdateUser } from "@/api/hooks";
-import { AgeGroup } from "@/constants/ageGroup";
+import { useUserStats } from "@/api/hooks";
 import {
   isAdmin,
   getUserRole,
@@ -37,9 +36,8 @@ import { GuestCodeCard } from "./GuestCodeCard";
 
 export function ProfileView() {
   const { t } = useTranslation("auth");
-  const { backendUser, isGuest, retryBackendFetch } = useAuth();
+  const { backendUser, isGuest } = useAuth();
   const { data: stats, isLoading: statsLoading } = useUserStats();
-  const updateUser = useUpdateUser();
 
   const translateRole = useTranslateRole(t("profile.noRole"));
 
@@ -240,39 +238,7 @@ export function ProfileView() {
             </ThemeIcon>
             <Title order={3}>{t("profile.ageGroupSection")}</Title>
           </Group>
-          <Radio.Group
-            label={t("ageGroup.label")}
-            description={t("ageGroup.description")}
-            value={backendUser.ageGroup || AgeGroup.U13}
-            onChange={(value) => {
-              if (!value || !backendUser.id) return;
-              updateUser.mutate(
-                { id: backendUser.id, request: { ageGroup: value } },
-                { onSuccess: () => retryBackendFetch() },
-              );
-            }}
-          >
-            <Stack gap="sm" mt="xs">
-              <Radio
-                value={AgeGroup.U13}
-                label={t("ageGroup.u13")}
-                description={t("ageGroup.u13Description")}
-                disabled={updateUser.isPending}
-              />
-              <Radio
-                value={AgeGroup.U13P}
-                label={t("ageGroup.u13p")}
-                description={t("ageGroup.u13pDescription")}
-                disabled={updateUser.isPending}
-              />
-              <Radio
-                value={AgeGroup.U18}
-                label={t("ageGroup.u18")}
-                description={t("ageGroup.u18Description")}
-                disabled={updateUser.isPending}
-              />
-            </Stack>
-          </Radio.Group>
+          <AgeGroupSetting />
         </Stack>
       </Card>
 

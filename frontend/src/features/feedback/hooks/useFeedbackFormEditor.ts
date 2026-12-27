@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSaveFeedbackForm } from "@/api/hooks";
 import type { FeedbackFormView } from "@/api/types";
+import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import {
   draftOf,
   isComplete,
@@ -9,13 +10,20 @@ import {
   newQuestion,
   requestOf,
   type FormDraft,
+  type OptionDraft,
   type QuestionDraft,
 } from "../lib/formDraft";
 
 /** A feedback form being written: a new one, or a change to `form`. */
 export function useFeedbackFormEditor(form: FeedbackFormView | undefined, onSaved: () => void) {
-  const [draft, setDraft] = useState<FormDraft>(() => draftOf(form));
+  // What the form started from: the draft's changes are against it.
+  const [start] = useState<FormDraft>(() => draftOf(form));
+  const [draft, setDraft] = useState<FormDraft>(start);
   const save = useSaveFeedbackForm();
+  useUnsavedChanges(JSON.stringify(draft) !== JSON.stringify(start) && !save.isPending);
+
+  /** Whether a part of a saved form was changed; a new form has nothing to compare with. */
+  const changed = (field: "name" | "timerMinutes" | "leaveTrigger") => !!form && draft[field] !== start[field];
 
   const set = (change: Partial<FormDraft>) => setDraft((d) => ({ ...d, ...change }));
   const setQuestions = (change: (questions: QuestionDraft[]) => QuestionDraft[]) =>
@@ -26,11 +34,16 @@ export function useFeedbackFormEditor(form: FeedbackFormView | undefined, onSave
   return {
     draft,
     set,
+    changed,
     addQuestion: () => setQuestions((qs) => [...qs, newQuestion()]),
     /** What can be done with the question at `index`. */
     question: (index: number) => {
       const { key } = draft.questions[index];
+      const before = start.questions.find((q) => q.key === key);
       return {
+        changed: (field: "text" | "kind" | "remember") => !!form && draft.questions[index][field] !== before?.[field],
+        optionChanged: (option: OptionDraft) =>
+          !!form && option.text !== before?.options.find((o) => o.key === option.key)?.text,
         set: (change: Partial<QuestionDraft>) => setQuestion(key, () => change),
         remove: () => setQuestions((qs) => qs.filter((q) => q.key !== key)),
         moveUp: index > 0 ? () => setQuestions((qs) => moved(qs, index, -1)) : undefined,

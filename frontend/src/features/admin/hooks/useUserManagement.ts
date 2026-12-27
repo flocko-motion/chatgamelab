@@ -8,6 +8,7 @@ import {
 } from "@/api/hooks";
 import type { UserView } from "@/api/types";
 import { useAuth } from "@/providers/AuthProvider";
+import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { USER_LIST_PRESET } from "../lib/userListPresets";
 
 /** The confirmation or form a user's action opens. */
@@ -62,6 +63,9 @@ export function useUserManagement() {
   const promoting = userOf("promote");
   const demoting = userOf("removeAdmin");
   const editing = userOf("edit");
+  const renamed = !!editing && editName !== (editing.name || "");
+  useUnsavedChanges(renamed && !updateMutation.isPending);
+  const confirmLeave = useConfirmLeave();
 
   return {
     list,
@@ -105,10 +109,14 @@ export function useUserManagement() {
     editModal: {
       user: editing,
       opened: !!editing,
-      close,
+      /** Asks first while the name is unsaved. */
+      close: async () => {
+        if (await confirmLeave()) close();
+      },
+      cancel: close,
       name: editName,
       setName: setEditName,
-      unchanged: editName === (editing?.name || ""),
+      unchanged: !renamed,
       confirm: () =>
         editing &&
         updateMutation.mutate({ id: editing.id, request: { name: editName } }, closeOnSuccess),

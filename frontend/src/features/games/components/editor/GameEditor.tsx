@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useBranding } from "@/providers/branding";
-import { ActionIcon, Alert, Badge, Group, Modal, Skeleton, Stack, Text, ThemeIcon } from "@mantine/core";
+import { ActionIcon, Alert, Badge, Group, Modal, Skeleton, Stack, ThemeIcon } from "@mantine/core";
 import {
   IconAlertCircle,
   IconAlertTriangle,
@@ -10,10 +10,10 @@ import {
   IconInfoCircle,
   IconSparkles,
 } from "@tabler/icons-react";
-import { useModals } from "@mantine/modals";
 import { useTranslation } from "react-i18next";
 import type { CreateGameReq, GameView } from "@/api/types";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
+import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { ActionButton, CancelButton, GenericButtonWithText } from "@components/buttons";
 import { HelpLink } from "@components/HelpLink";
 import { HelperText, Label, SectionTitle } from "@components/typography";
@@ -106,7 +106,7 @@ function EditorWindow(
   const { t } = useTranslation("common");
   const branding = useBranding();
   const { phone } = props;
-  const modals = useModals();
+  const confirmLeave = useConfirmLeave();
   const editor = useGameEditor({
     gameId: props.gameId,
     opened: props.opened,
@@ -115,6 +115,7 @@ function EditorWindow(
     onDone: props.onClose,
     isOwner: props.isOwner,
   });
+  useUnsavedChanges(editor.dirty && !editor.saving);
   const nav = useEditorNavigation(editor);
   const voiceSlots = useVoiceSlots(editor.values.genre);
   const preview = useVoicePreview(
@@ -133,19 +134,9 @@ function EditorWindow(
     body.current?.scrollTo({ top: 0 });
   }, [viewKey]);
 
-  const close = () => {
+  const close = async () => {
     preview.stop();
-    if (!editor.dirty) return props.onClose();
-    modals.openConfirmModal({
-      title: t("games.editModal.unsavedChanges.title"),
-      children: <Text size="sm">{t("games.editModal.unsavedChanges.message")}</Text>,
-      labels: {
-        confirm: t("games.editModal.unsavedChanges.discard"),
-        cancel: t("games.editModal.unsavedChanges.keepEditing"),
-      },
-      confirmProps: { color: "red" },
-      onConfirm: props.onClose,
-    });
+    if (await confirmLeave()) props.onClose();
   };
 
   const { onCloseRequest } = props;

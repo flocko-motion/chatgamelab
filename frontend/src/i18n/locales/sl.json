@@ -839,13 +839,7 @@
         "othersGameNotice": "To igro je ustvaril nekdo drug. Spremenite lahko karkoli: s shranjevanjem postane vaša lastna igra, izvirnik pa ostane nespremenjen.",
         "saveAsOwn": "Shrani kot mojo igro",
         "savedAsOwn": "Shranjeno kot vaša igra",
-        "title": "Uredi igro",
-        "unsavedChanges": {
-          "discard": "Zavrzi spremembe",
-          "keepEditing": "Nadaljuj z urejanjem",
-          "message": "Imate neshranjene spremembe. Ali ste prepričani, da jih želite zavreči?",
-          "title": "Neshranjene spremembe"
-        }
+        "title": "Uredi igro"
       },
       "editor": {
         "allSet": "Vse je pripravljeno: ustvari igro.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Želite spremeniti povezavo?",
         "changeLinkWarning": "Stara povezava bo prenehala delovati – tudi kode QR, ki so bile že natisnjene ali poslane.",
         "description": "Stran brez prijave, ki prikazuje, čemu je bila delavnica namenjena, in navaja javne igre skupine. Nikoli ne razkrije, kdo je ustvaril igro.",
-        "descriptionError": "Opisa ni bilo mogoče shraniti.",
         "enabled": "Prikaži javno stran",
         "enabledHint": "Ko je možnost izklopljena, povezava prikazuje le obvestilo, povezave za igranje na strani pa prenehajo delovati.",
         "link": "Povezava",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Javna stran",
         "showLink": "Prikaži povezavo in kodo QR",
         "slugInvalid": "Uporabite a–z, 0–9 in posamezne vezaje, od 3 do 60 znakov.",
-        "slugTaken": "Ta povezava je že zasedena.",
         "text": "Opis",
         "textHint": "Čemu je bila delavnica namenjena? Največ 2000 znakov.",
         "title": "Javna stran"
@@ -1897,7 +1889,6 @@
         "formsHint": "Te obrazce lahko ureja vsak skrbnik.",
         "privacyNote": "Opomba o zasebnosti",
         "privacyNoteHint": "Prikazana je nad vprašanji vsakega obrazca. Pustite prazno za uporabo prikazanega privzetega besedila v jeziku posameznega igralca.",
-        "saveFailed": "Nastavitev povratnih informacij ni bilo mogoče shraniti. Poskusite znova.",
         "title": "Povratne informacije na spletnem mestu"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Neimenovana igra"
     },
+    "settingField": {
+      "saved": "Shranjeno",
+      "unsaved": "Ni shranjeno"
+    },
     "settings": "Nastavitve",
     "share": {
       "copied": "Kopirano",
@@ -2112,6 +2107,12 @@
       "role-desc": "Vloga (Ž-A)"
     },
     "unnamed": "Neimenovano",
+    "unsavedChanges": {
+      "discard": "Zavrzi spremembe",
+      "keepEditing": "Nadaljuj z urejanjem",
+      "message": "Imate neshranjene spremembe. Ali ste prepričani, da jih želite zavreči?",
+      "title": "Neshranjene spremembe"
+    },
     "usage": {
       "activityNotYet": "Dejavnost se še ne šteje.",
       "activitySince": "Dejavnost se šteje od {{date}}.",

@@ -55,7 +55,7 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
   });
 
   const openUsage = useOpenUsage();
-  const updateOrganisation = useUpdateOrganisation();
+  const updateOrganisation = useUpdateOrganisation({ callerShowsFailure: true });
   const orgConstraintEmpty = !institution?.promptConstraints?.trim();
   // The site's fallback, shown while the organisation sets no constraint.
   const { data: siteConstraints } = useSystemConstraints(canEditSettings && orgConstraintEmpty);

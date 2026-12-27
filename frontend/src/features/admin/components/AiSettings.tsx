@@ -2,6 +2,7 @@ import { Badge, Group, Select, Stack } from "@mantine/core";
 import { IconCircleCheck, IconCircleMinus, IconCircleX, IconKey, IconSparkles } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { DangerButton } from "@components/buttons";
+import { SettingChoice } from "@components/SettingField";
 import { HelperText } from "@components/typography";
 import { getAiQualityTierOptions, normalizeAiQualityTier } from "@/common/lib/aiQualityTier";
 import type { ServerSettingsState } from "../hooks/useServerSettings";
@@ -18,64 +19,85 @@ export function AiSettings({ state }: { state: ServerSettingsState }) {
         icon={<IconSparkles size={20} />}
         title={t("serverSettings.defaultTier.title")}
         description={t("serverSettings.defaultTier.description")}
-        busy={update.isPending}
       >
-        <Select
-          data={getAiQualityTierOptions(t)}
-          value={normalizeAiQualityTier(settings?.defaultAiQualityTier) || "medium"}
-          onChange={(value) => value && update.mutate({ defaultAiQualityTier: value })}
-          disabled={update.isPending}
-          size="sm"
-          styles={{ wrapper: { maxWidth: 320 } }}
-          description={t("aiQualityTier.newSessionsOnly")}
-          inputWrapperOrder={["label", "input", "description", "error"]}
-        />
+        <SettingChoice
+          stored={normalizeAiQualityTier(settings?.defaultAiQualityTier) || "medium"}
+          onSave={(defaultAiQualityTier) => update.mutateAsync({ defaultAiQualityTier })}
+          width={320}
+        >
+          {(tier, pick) => (
+            <Select
+              data={getAiQualityTierOptions(t)}
+              aria-label={t("serverSettings.defaultTier.title")}
+              value={tier}
+              onChange={(value) => value && pick(value)}
+              allowDeselect={false}
+              size="sm"
+              description={t("aiQualityTier.newSessionsOnly")}
+              inputWrapperOrder={["label", "input", "description", "error"]}
+            />
+          )}
+        </SettingChoice>
       </SettingsCard>
 
       <SettingsCard
         icon={<IconKey size={20} />}
         title={t("serverSettings.freeUseKey.title")}
         description={t("serverSettings.freeUseKey.description")}
-        busy={setFreeUseKey.isPending}
       >
-        {hasFreeUseKey && settings && (
-          <Group gap="sm" wrap="wrap">
-            <Badge color="cyan" variant="light" size="lg">
-              {settings.freeUseApiKeyName || "?"} ({settings.freeUseApiKeyPlatform || "?"})
-            </Badge>
-            <KeyHealth working={settings.freeUseApiKeyWorking} />
-            <DangerButton size="xs" variant="outline" onClick={() => setFreeUseKey.mutate({ apiKeyId: null })}>
-              {t("serverSettings.freeUseKey.remove")}
-            </DangerButton>
-          </Group>
-        )}
+        <SettingChoice
+          stored={settings?.freeUseApiKeyId ?? null}
+          onSave={(apiKeyId) => setFreeUseKey.mutateAsync({ apiKeyId })}
+          width={420}
+        >
+          {(_, pick) => (
+            <Stack gap="md">
+              {hasFreeUseKey && settings && (
+                <Group gap="sm" wrap="wrap">
+                  <Badge color="cyan" variant="light" size="lg">
+                    {settings.freeUseApiKeyName || "?"} ({settings.freeUseApiKeyPlatform || "?"})
+                  </Badge>
+                  <KeyHealth working={settings.freeUseApiKeyWorking} />
+                  <DangerButton size="xs" variant="outline" onClick={() => pick(null)}>
+                    {t("serverSettings.freeUseKey.remove")}
+                  </DangerButton>
+                </Group>
+              )}
+              <Select
+                aria-label={t("serverSettings.freeUseKey.title")}
+                placeholder={
+                  hasFreeUseKey
+                    ? t("serverSettings.freeUseKey.replacePlaceholder")
+                    : t("serverSettings.freeUseKey.selectPlaceholder")
+                }
+                data={keyOptions}
+                value={null}
+                onChange={(value) => value && pick(value)}
+                disabled={keyOptions.length === 0}
+                size="sm"
+                description={keyOptions.length === 0 ? t("serverSettings.freeUseKey.noKeys") : undefined}
+                inputWrapperOrder={["label", "input", "description", "error"]}
+              />
+            </Stack>
+          )}
+        </SettingChoice>
 
-        <Select
-          placeholder={
-            hasFreeUseKey
-              ? t("serverSettings.freeUseKey.replacePlaceholder")
-              : t("serverSettings.freeUseKey.selectPlaceholder")
-          }
-          data={keyOptions}
-          value={null}
-          onChange={(value) => value && setFreeUseKey.mutate({ apiKeyId: value })}
-          disabled={keyOptions.length === 0 || setFreeUseKey.isPending}
-          size="sm"
-          styles={{ wrapper: { maxWidth: 420 } }}
-          description={keyOptions.length === 0 ? t("serverSettings.freeUseKey.noKeys") : undefined}
-          inputWrapperOrder={["label", "input", "description", "error"]}
-        />
-
-        <Select
-          label={t("serverSettings.freeUseTier.title")}
-          description={t("serverSettings.freeUseTier.description")}
-          data={getAiQualityTierOptions(t, { includeEmpty: true })}
-          value={normalizeAiQualityTier(settings?.freeUseAiQualityTier)}
-          onChange={(value) => update.mutate({ freeUseAiQualityTier: value || "" })}
-          disabled={update.isPending}
-          size="sm"
-          styles={{ wrapper: { maxWidth: 320 } }}
-        />
+        <SettingChoice
+          stored={normalizeAiQualityTier(settings?.freeUseAiQualityTier)}
+          onSave={(freeUseAiQualityTier) => update.mutateAsync({ freeUseAiQualityTier })}
+          width={320}
+        >
+          {(tier, pick) => (
+            <Select
+              label={t("serverSettings.freeUseTier.title")}
+              description={t("serverSettings.freeUseTier.description")}
+              data={getAiQualityTierOptions(t, { includeEmpty: true })}
+              value={tier}
+              onChange={(value) => pick(value ?? "")}
+              size="sm"
+            />
+          )}
+        </SettingChoice>
         <HelperText size="xs">{t("aiQualityTier.newSessionsOnly")}</HelperText>
       </SettingsCard>
     </Stack>

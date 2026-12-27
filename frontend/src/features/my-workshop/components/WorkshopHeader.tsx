@@ -68,16 +68,7 @@ export function WorkshopHeader({
 
   const handleTogglePause = async () => {
     if (!workshop?.id) return;
-    await updateWorkshop.mutateAsync({
-      id: workshop.id,
-      name: workshop.name || "",
-      active: workshop.active ?? true,
-      public: workshop.public ?? false,
-      showPublicGames: workshop.showPublicGames ?? false,
-      showOtherParticipantsGames: workshop.showOtherParticipantsGames ?? true,
-      aiQualityTier: workshop.aiQualityTier ?? undefined,
-      isPaused: !isPaused,
-    });
+    await updateWorkshop.mutateAsync({ id: workshop.id, isPaused: !isPaused });
     retryBackendFetch();
   };
 

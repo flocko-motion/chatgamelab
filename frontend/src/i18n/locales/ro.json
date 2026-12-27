@@ -839,13 +839,7 @@
         "othersGameNotice": "Acest joc aparține altcuiva. Poți schimba orice: salvarea îl transformă în jocul tău, iar originalul rămâne neschimbat.",
         "saveAsOwn": "Salvează ca jocul meu",
         "savedAsOwn": "Salvat ca jocul tău",
-        "title": "Editează jocul",
-        "unsavedChanges": {
-          "discard": "Renunță la modificări",
-          "keepEditing": "Continuă editarea",
-          "message": "Ai modificări nesalvate. Sigur vrei să renunți la ele?",
-          "title": "Modificări nesalvate"
-        }
+        "title": "Editează jocul"
       },
       "editor": {
         "allSet": "Totul este gata: creează jocul.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Schimbi linkul?",
         "changeLinkWarning": "Linkul vechi nu va mai funcționa – inclusiv codurile QR deja tipărite sau trimise.",
         "description": "O pagină fără autentificare care arată despre ce a fost atelierul și enumeră jocurile publice ale grupului. Nu menționează niciodată cine a creat un joc.",
-        "descriptionError": "Descrierea nu a putut fi salvată.",
         "enabled": "Afișează pagina publică",
         "enabledHint": "Când este dezactivată, linkul afișează doar o notificare, iar linkurile de joc ale paginii nu mai funcționează.",
         "link": "Link",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Pagină publică",
         "showLink": "Afișează linkul \u0026 codul QR",
         "slugInvalid": "Folosește a–z, 0–9 și cratime simple, între 3 și 60 de caractere.",
-        "slugTaken": "Acest link este deja folosit.",
         "text": "Descriere",
         "textHint": "Despre ce a fost atelierul? Cel mult 2000 de caractere.",
         "title": "Pagină publică"
@@ -1897,7 +1889,6 @@
         "formsHint": "Toți administratorii pot edita aceste formulare.",
         "privacyNote": "Notă de confidențialitate",
         "privacyNoteHint": "Apare deasupra întrebărilor din fiecare formular. Lasă gol pentru a folosi textul implicit afișat, în limba fiecărui jucător.",
-        "saveFailed": "Setările de feedback nu au putut fi salvate. Încearcă din nou.",
         "title": "Feedback despre site"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Joc fără titlu"
     },
+    "settingField": {
+      "saved": "Salvat",
+      "unsaved": "Nesalvat"
+    },
     "settings": "Setări",
     "share": {
       "copied": "Copiat",
@@ -2112,6 +2107,12 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Fără nume",
+    "unsavedChanges": {
+      "discard": "Renunță la modificări",
+      "keepEditing": "Continuă editarea",
+      "message": "Ai modificări nesalvate. Sigur vrei să renunți la ele?",
+      "title": "Modificări nesalvate"
+    },
     "usage": {
       "activityNotYet": "Activitatea nu se numără încă.",
       "activitySince": "Activitatea se numără din {{date}}.",

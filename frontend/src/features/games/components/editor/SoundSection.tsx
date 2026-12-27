@@ -3,6 +3,7 @@ import { Alert, Group, Input, Paper, SegmentedControl, Stack, Text, Textarea } f
 import { IconAlertCircle, IconRefresh } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { DangerButton, GenericButtonWithText, TextButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { CardTitle, HelperText } from "@components/typography";
 import { lockedUnless } from "../../lib/locked";
 import { genreWording } from "../../lib/editorPages";
@@ -44,31 +45,35 @@ export function SoundSection({ editor, preview }: { editor: GameEditor; preview:
               : t("games.editor.sound.choicesHint")
           }
         >
-          <SegmentedControl
-            mt={6}
-            fullWidth
-            value={voiceChoice(values.voices, slot)}
-            onChange={(choice) => set("voices", withVoice(values.voices, slot, choice))}
-            disabled={!rights.content}
-            data={slot.choices.map((choice) => ({
-              value: choice,
-              label: t(`games.editor.sound.choices.${choice}`),
-            }))}
-          />
+          <ChangedField changed={!!editor.stored && voiceChoice(editor.stored.voices, slot) !== voiceChoice(values.voices, slot)} choice>
+            <SegmentedControl
+              mt={6}
+              fullWidth
+              value={voiceChoice(values.voices, slot)}
+              onChange={(choice) => set("voices", withVoice(values.voices, slot, choice))}
+              disabled={!rights.content}
+              data={slot.choices.map((choice) => ({
+                value: choice,
+                label: t(`games.editor.sound.choices.${choice}`),
+              }))}
+            />
+          </ChangedField>
         </Input.Wrapper>
       ))}
 
       {shows("voiceStyle") && (
-        <Textarea
-          label={t(`games.editor.sound.${wording}.voiceStyle`)}
-          description={t(`games.editor.sound.${wording}.voiceStyleHint`)}
-          placeholder={t("games.editFields.voiceStylePlaceholder")}
-          value={values.voiceStyle}
-          onChange={(e) => set("voiceStyle", e.target.value)}
-          minRows={2}
-          autosize
-          {...lockedUnless(rights.content)}
-        />
+        <ChangedField changed={editor.changed("voiceStyle")}>
+          <Textarea
+            label={t(`games.editor.sound.${wording}.voiceStyle`)}
+            description={t(`games.editor.sound.${wording}.voiceStyleHint`)}
+            placeholder={t("games.editFields.voiceStylePlaceholder")}
+            value={values.voiceStyle}
+            onChange={(e) => set("voiceStyle", e.target.value)}
+            minRows={2}
+            autosize
+            {...lockedUnless(rights.content)}
+          />
+        </ChangedField>
       )}
 
       {/* With no description to write, the voices are picked from the story. */}

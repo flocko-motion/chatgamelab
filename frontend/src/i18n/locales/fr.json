@@ -839,13 +839,7 @@
         "othersGameNotice": "Ce jeu appartient à quelqu’un d’autre. Vous pouvez tout modifier : l’enregistrer en fera votre propre jeu, tandis que l’original restera inchangé.",
         "saveAsOwn": "Enregistrer comme mon jeu",
         "savedAsOwn": "Enregistré comme votre jeu",
-        "title": "Modifier le jeu",
-        "unsavedChanges": {
-          "discard": "Annuler les modifications",
-          "keepEditing": "Continuer l’édition",
-          "message": "Vous avez des modifications non enregistrées. Voulez-vous vraiment les annuler ?",
-          "title": "Modifications non enregistrées"
-        }
+        "title": "Modifier le jeu"
       },
       "editor": {
         "allSet": "Tout est prêt : créez le jeu.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Modifier le lien ?",
         "changeLinkWarning": "L’ancien lien cessera de fonctionner, y compris les codes QR déjà imprimés ou envoyés.",
         "description": "Une page sans connexion qui présente le thème de l’atelier et répertorie les jeux publics du groupe. Elle n’indique jamais qui a créé un jeu.",
-        "descriptionError": "La description n’a pas pu être enregistrée.",
         "enabled": "Afficher la page publique",
         "enabledHint": "Lorsqu’elle est désactivée, le lien n’affiche qu’un avis et les liens de jeu de la page cessent de fonctionner.",
         "link": "Lien",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Page publique",
         "showLink": "Afficher le lien et le code QR",
         "slugInvalid": "Utilisez a–z, 0–9 et des traits d’union simples, de 3 à 60 caractères.",
-        "slugTaken": "Ce lien est déjà utilisé.",
         "text": "Description",
         "textHint": "Quel était le thème de l’atelier ? 2 000 caractères maximum.",
         "title": "Page publique"
@@ -1897,7 +1889,6 @@
         "formsHint": "Tous les administrateurs peuvent modifier ces formulaires.",
         "privacyNote": "Note de confidentialité",
         "privacyNoteHint": "Affichée au-dessus des questions de chaque formulaire. Laissez vide pour utiliser le texte par défaut affiché, dans la langue de chaque personne.",
-        "saveFailed": "Les paramètres des avis n’ont pas pu être enregistrés. Veuillez réessayer.",
         "title": "Avis sur le site"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Jeu sans titre"
     },
+    "settingField": {
+      "saved": "Enregistré",
+      "unsaved": "Non enregistré"
+    },
     "settings": "Paramètres",
     "share": {
       "copied": "Copié",
@@ -2112,6 +2107,12 @@
       "role-desc": "Rôle (Z-A)"
     },
     "unnamed": "Sans nom",
+    "unsavedChanges": {
+      "discard": "Annuler les modifications",
+      "keepEditing": "Continuer l’édition",
+      "message": "Vous avez des modifications non enregistrées. Voulez-vous vraiment les annuler ?",
+      "title": "Modifications non enregistrées"
+    },
     "usage": {
       "activityNotYet": "L’activité n’est pas encore comptée.",
       "activitySince": "L’activité est comptée depuis le {{date}}.",

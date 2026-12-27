@@ -839,13 +839,7 @@
         "othersGameNotice": "Ez a játék valaki másé. Bármit megváltoztathatsz: mentéskor a saját játékoddá válik, az eredeti pedig változatlan marad.",
         "saveAsOwn": "Mentés saját játékként",
         "savedAsOwn": "Saját játékodként mentve",
-        "title": "Játék szerkesztése",
-        "unsavedChanges": {
-          "discard": "Változtatások eldobása",
-          "keepEditing": "Szerkesztés folytatása",
-          "message": "Vannak nem mentett változtatásaid. Biztosan el akarod dobni őket?",
-          "title": "Nem mentett módosítások"
-        }
+        "title": "Játék szerkesztése"
       },
       "editor": {
         "allSet": "Minden kész: hozd létre a játékot.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Módosítod a hivatkozást?",
         "changeLinkWarning": "A régi hivatkozás nem fog többé működni – a már kinyomtatott vagy elküldött QR-kódokkal együtt.",
         "description": "Bejelentkezés nélküli oldal, amely bemutatja, miről szólt a műhely, és felsorolja a csoport nyilvános játékait. Soha nem nevezi meg, ki készített egy játékot.",
-        "descriptionError": "A leírás nem menthető.",
         "enabled": "Nyilvános oldal megjelenítése",
         "enabledHint": "Kikapcsolt állapotban a hivatkozás csak egy értesítést jelenít meg, és az oldal játékra szolgáló hivatkozásai nem működnek.",
         "link": "Hivatkozás",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Nyilvános oldal",
         "showLink": "Hivatkozás és QR-kód megjelenítése",
         "slugInvalid": "Használj a–z betűket, 0–9 számokat és önálló kötőjeleket, 3–60 karakterben.",
-        "slugTaken": "Ezt a hivatkozást már használják.",
         "text": "Leírás",
         "textHint": "Miről szólt a műhely? Legfeljebb 2000 karakter.",
         "title": "Nyilvános oldal"
@@ -1897,7 +1889,6 @@
         "formsHint": "Ezeket az űrlapokat minden adminisztrátor szerkesztheti.",
         "privacyNote": "Adatvédelmi megjegyzés",
         "privacyNoteHint": "Minden űrlapon a kérdések fölött jelenik meg. Ha üresen hagyod, a látható alapértelmezett szöveg érvényes, minden játékosnak a saját nyelvén.",
-        "saveFailed": "A visszajelzési beállításokat nem sikerült menteni. Próbáld újra.",
         "title": "Visszajelzés a webhelyen"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Névtelen játék"
     },
+    "settingField": {
+      "saved": "Mentve",
+      "unsaved": "Nincs mentve"
+    },
     "settings": "Beállítások",
     "share": {
       "copied": "Másolva",
@@ -2112,6 +2107,12 @@
       "role-desc": "Szerepkör (Z–A)"
     },
     "unnamed": "Névtelen",
+    "unsavedChanges": {
+      "discard": "Változtatások eldobása",
+      "keepEditing": "Szerkesztés folytatása",
+      "message": "Vannak nem mentett változtatásaid. Biztosan el akarod dobni őket?",
+      "title": "Nem mentett módosítások"
+    },
     "usage": {
       "activityNotYet": "Az aktivitást még nem számoljuk.",
       "activitySince": "Az aktivitást {{date}} óta számoljuk.",

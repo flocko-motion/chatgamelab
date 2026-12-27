@@ -3,6 +3,7 @@ import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { GenericButtonWithText } from "@components/buttons";
+import { SettingChoice } from "@components/SettingField";
 import { BodyText, HelperText, Label } from "@components/typography";
 import { EMBED_STYLING_DOCS_URL } from "../../lib/embedSnippet";
 import type { EmbedPanel } from "../../hooks/useEmbedPanel";
@@ -25,12 +26,16 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
       title={t("games.editor.embed.toggle")}
       description={t("games.editor.embed.toggleHint")}
       control={
-        <Switch
-          aria-label={t("games.editor.embed.toggle")}
-          checked={panel.on}
-          onChange={(e) => panel.setOn(e.currentTarget.checked)}
-          disabled={panel.loading || panel.saving || (!panel.on && panel.blocked)}
-        />
+        <SettingChoice stored={panel.on} onSave={panel.setOn}>
+          {(on, pick) => (
+            <Switch
+              aria-label={t("games.editor.embed.toggle")}
+              checked={on}
+              onChange={(e) => pick(e.currentTarget.checked)}
+              disabled={panel.loading || panel.saving || (!panel.on && panel.blocked)}
+            />
+          )}
+        </SettingChoice>
       }
     >
       {panel.noOrganisation && <HelperText c="orange.8">{t("games.editor.embed.noOrganisation")}</HelperText>}
@@ -63,15 +68,19 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
           )}
 
           {!panel.noKeys && (
-            <Select
-              label={t("games.editor.embed.paidBy")}
-              placeholder={t("games.editor.embed.paidByPlaceholder")}
-              data={panel.keyGroups}
-              value={panel.shareId}
-              onChange={panel.setShare}
-              disabled={panel.saving}
-              allowDeselect={false}
-            />
+            <SettingChoice stored={panel.shareId} onSave={panel.setShare}>
+              {(shareId, pick) => (
+                <Select
+                  label={t("games.editor.embed.paidBy")}
+                  placeholder={t("games.editor.embed.paidByPlaceholder")}
+                  data={panel.keyGroups}
+                  value={shareId}
+                  onChange={pick}
+                  disabled={panel.saving}
+                  allowDeselect={false}
+                />
+              )}
+            </SettingChoice>
           )}
 
           {panel.incomplete && <HelperText>{t("games.editor.embed.incomplete")}</HelperText>}

@@ -648,13 +648,7 @@
         "othersGameNotice": "This game is by someone else. You can change anything: saving makes it your own game, and the original stays as it is.",
         "saveAsOwn": "Save as my game",
         "savedAsOwn": "Saved as your game",
-        "title": "Edit Game",
-        "unsavedChanges": {
-          "discard": "Discard Changes",
-          "keepEditing": "Keep Editing",
-          "message": "You have unsaved changes. Are you sure you want to discard them?",
-          "title": "Unsaved Changes"
-        }
+        "title": "Edit Game"
       },
       "errors": {
         "loadFailed": "Failed to load games. Please try again.",
@@ -1465,11 +1459,9 @@
         "enabledHint": "When off, the link shows only a notice, and the page's play links stop working.",
         "link": "Link",
         "linkHint": "Use a–z, 0–9 and single hyphens, 3 to 60 characters.",
-        "slugTaken": "This link is already taken.",
         "slugInvalid": "Use a–z, 0–9 and single hyphens, 3 to 60 characters.",
         "text": "Description",
         "textHint": "What was the workshop about? At most 2000 characters.",
-        "descriptionError": "The description could not be saved.",
         "showLink": "Show link \u0026 QR code",
         "open": "Open page",
         "offHint": "The page is switched off. You can still prepare its link and QR code.",
@@ -1878,7 +1870,6 @@
         "privacyNoteHint": "Shown above the questions of every form. Leave it empty to use the default shown, in each player's language.",
         "consentText": "Consent to sharing the session",
         "consentTextHint": "Players agree to this before their session is stored with their feedback. Leave it empty to use the default shown, in each player's language.",
-        "saveFailed": "The feedback settings could not be saved. Please try again.",
         "forms": "The site's forms",
         "formsHint": "Every admin can edit these forms."
       }
@@ -2173,6 +2164,16 @@
           "game-desc": "Game (Z-A)"
         }
       }
+    },
+    "unsavedChanges": {
+      "discard": "Discard Changes",
+      "keepEditing": "Keep Editing",
+      "message": "You have unsaved changes. Are you sure you want to discard them?",
+      "title": "Unsaved Changes"
+    },
+    "settingField": {
+      "saved": "Saved",
+      "unsaved": "Unsaved"
     }
   },
   "dashboard": {

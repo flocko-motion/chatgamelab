@@ -289,6 +289,10 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     values,
     set,
     dirty,
+    /** Whether a field of a saved game differs from what is stored. */
+    changed: (field: keyof GameFormFields) => !creating && !!loaded && field in gameChanges(loaded, values),
+    /** The saved game as it was loaded; none for a new one. */
+    stored: creating ? null : loaded,
     rights,
     readOnly,
     /** Whether the public switch shows, and may be switched now. */

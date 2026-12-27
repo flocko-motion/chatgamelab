@@ -8,6 +8,7 @@ import {
   type VerifiedPageField,
 } from "@/api/hooks";
 import type { VerifiedPageView } from "@/api/types";
+import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { translateErrorCode } from "@/common/lib/errorHelpers";
 
 /** A full web address, https or http; the admin approves the page's site. */
@@ -53,6 +54,10 @@ export function useVerifiedPagesTab(institutionId: string | undefined) {
   const [refusal, setRefusal] = useState<{ field: VerifiedPageField; code: string } | null>(null);
 
   const draftValid = isWebURL(pageUrl.trim()) && isWebURL(callbackUrl.trim());
+
+  const pageUrlChanged = pageUrl !== (editing?.pageUrl ?? "");
+  const callbackUrlChanged = callbackUrl !== (editing?.callbackUrl ?? "");
+  useUnsavedChanges((pageUrlChanged || callbackUrlChanged) && !create.isPending && !update.isPending);
 
   const clearForm = () => {
     setEditing(null);
@@ -121,6 +126,8 @@ export function useVerifiedPagesTab(institutionId: string | undefined) {
       callbackUrl,
       setCallbackUrl: changeCallbackUrl,
       valid: draftValid,
+      pageUrlChanged: !!editing && pageUrlChanged,
+      callbackUrlChanged: !!editing && callbackUrlChanged,
       pageUrlError: errorAt("pageUrl"),
       callbackUrlError: errorAt("callbackUrl"),
     },

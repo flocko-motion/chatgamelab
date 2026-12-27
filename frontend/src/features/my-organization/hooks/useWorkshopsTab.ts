@@ -8,6 +8,7 @@ import {
   useWorkshopList,
 } from "@/api/hooks";
 import type { WorkshopView } from "@/api/types";
+import { useConfirmLeave } from "@/common/hooks/useUnsavedChanges";
 import { isListNarrowed } from "@/common/lib/listNarrowed";
 import { ROUTES } from "@/common/routes/routes";
 import { useWorkshopMode } from "@/providers/WorkshopModeProvider";
@@ -46,12 +47,7 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
   };
 
   const toggleActive = async (workshop: WorkshopView) => {
-    await updateWorkshop.mutateAsync({
-      id: workshop.id,
-      name: workshop.name || "",
-      active: !workshop.active,
-      public: workshop.public,
-    });
+    await updateWorkshop.mutateAsync({ id: workshop.id, active: !workshop.active });
   };
 
   // ── Creating ────────────────────────────────────────────────────────────
@@ -94,6 +90,7 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
   };
 
   // ── A workshop's settings ───────────────────────────────────────────────
+  const confirmLeave = useConfirmLeave();
   const [settingsId, setSettingsId] = useState<string | null>(null);
 
   return {
@@ -127,7 +124,10 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
     },
     settingsModal: {
       workshopId: settingsId,
-      close: () => setSettingsId(null),
+      /** Asks first while a setting in it is unsaved. */
+      close: async () => {
+        if (await confirmLeave()) setSettingsId(null);
+      },
     },
   };
 }

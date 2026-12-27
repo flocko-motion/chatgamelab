@@ -839,13 +839,7 @@
         "othersGameNotice": "Des Spui is von jemand anderem. Du konnst ois ändern: Beim Speichern wird's dei eigenes Spui, und s'Original bleibt, wia's is.",
         "saveAsOwn": "Als mei Spui speichern",
         "savedAsOwn": "Als dei Spui gspeichert",
-        "title": "Spui bearbeitn",
-        "unsavedChanges": {
-          "discard": "Änderungen verwerfn",
-          "keepEditing": "Weiter bearbeiten",
-          "message": "Du host no ned gspeichat. Bist da sicha, dassd ois verwerfn mogst?",
-          "title": "Ungspeicherte Änderungen"
-        }
+        "title": "Spui bearbeitn"
       },
       "editor": {
         "allSet": "Ois bereit: Erstell des Spui.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Link ändern?",
         "changeLinkWarning": "Der oide Link funktioniert dann nimma – aa QR-Codes, de scho ausgedruckt oder verschickt worn san.",
         "description": "A Seitn ohne Anmeldung, de zeigt, worum's im Workshop ganga is, und de öffentlichen Spiele von da Gruppe auflistet. Es wird nia dazugschriebn, wer a Spiel gmacht hod.",
-        "descriptionError": "De Beschreibung hod ned gspeichert werdn kenna.",
         "enabled": "Öffentliche Seitn anzeigen",
         "enabledHint": "Wenn's aus is, zeigt da Link nur an Hinweis und de Spiellinks auf da Seitn funktionieren nimma.",
         "link": "Link",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Öffentliche Seitn",
         "showLink": "Link \u0026 QR-Code anzeigen",
         "slugInvalid": "Nimm a–z, 0–9 und einzelne Bindestriche, 3 bis 60 Zeichen.",
-        "slugTaken": "Den Link gibt's scho.",
         "text": "Beschreibung",
         "textHint": "Worum is's im Workshop ganga? Höchstens 2000 Zeichen.",
         "title": "Öffentliche Seitn"
@@ -1897,7 +1889,6 @@
         "formsHint": "Alle Admins kennan de Formulare bearbeitn.",
         "privacyNote": "Datenschutzhinweis",
         "privacyNoteHint": "Steht in jedem Formular über de Fragen. Lass leer, wennst den ozoagten Standardtext nehma mogst, in da Sprach vo da jeweiligen Person.",
-        "saveFailed": "De Feedback-Einstellungen ham ned gspeichert werdn können. Bitte probier's no amoi.",
         "title": "Feedback zur Website"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Unbenannts Spui"
     },
+    "settingField": {
+      "saved": "Gspeichert",
+      "unsaved": "Ned gspeichert"
+    },
     "settings": "Einstellungen",
     "share": {
       "copied": "Kopiert",
@@ -2112,6 +2107,12 @@
       "role-desc": "Roll (Z-A)"
     },
     "unnamed": "Unbenannt",
+    "unsavedChanges": {
+      "discard": "Änderungen verwerfn",
+      "keepEditing": "Weiter bearbeiten",
+      "message": "Du host no ned gspeichat. Bist da sicha, dassd ois verwerfn mogst?",
+      "title": "Ungspeicherte Änderungen"
+    },
     "usage": {
       "activityNotYet": "Aktivität werd no ned zählt.",
       "activitySince": "Aktivität werd seit am {{date}} zählt.",

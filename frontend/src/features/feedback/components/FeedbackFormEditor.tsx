@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import { useFeedbackForm } from "@/api/hooks";
 import type { FeedbackFormView } from "@/api/types";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
+import { useConfirmLeave } from "@/common/hooks/useUnsavedChanges";
 import { ActionButton, CancelButton, TextButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { ErrorText, Label } from "@components/typography";
 import { useFeedbackFormEditor } from "../hooks/useFeedbackFormEditor";
 import type { EditorTarget } from "../hooks/useFeedbackFormsPage";
@@ -21,10 +23,14 @@ interface FeedbackFormEditorProps {
 export function FeedbackFormEditor({ target, onClose }: FeedbackFormEditorProps) {
   const { t } = useTranslation("common");
   const { isMobile } = useResponsiveDesign();
+  const confirmLeave = useConfirmLeave();
+  const close = async () => {
+    if (await confirmLeave()) onClose();
+  };
   return (
     <Modal
       opened={target !== null}
-      onClose={onClose}
+      onClose={close}
       title={target === "new" ? t("feedback.forms.create") : t("feedback.forms.edit")}
       size="lg"
       fullScreen={isMobile}
@@ -57,14 +63,16 @@ function EditorFields({ form, onClose }: { form?: FeedbackFormView; onClose: () 
 
   return (
     <Stack gap="md">
-      <TextInput
-        label={t("feedback.editor.name")}
-        placeholder={t("feedback.editor.namePlaceholder")}
-        value={draft.name}
-        onChange={(e) => editor.set({ name: e.currentTarget.value })}
-        maxLength={MAX_FORM_NAME}
-        required
-      />
+      <ChangedField changed={editor.changed("name")}>
+        <TextInput
+          label={t("feedback.editor.name")}
+          placeholder={t("feedback.editor.namePlaceholder")}
+          value={draft.name}
+          onChange={(e) => editor.set({ name: e.currentTarget.value })}
+          maxLength={MAX_FORM_NAME}
+          required
+        />
+      </ChangedField>
 
       <Stack gap="sm">
         <Label>{t("feedback.forms.questions")}</Label>
@@ -83,22 +91,26 @@ function EditorFields({ form, onClose }: { form?: FeedbackFormView; onClose: () 
         </Group>
       </Stack>
 
-      <NumberInput
-        label={t("feedback.editor.timer")}
-        description={t("feedback.editor.timerHint")}
-        value={draft.timerMinutes ?? ""}
-        onChange={(v) => editor.set({ timerMinutes: typeof v === "number" ? v : undefined })}
-        min={1}
-        allowDecimal={false}
-        allowNegative={false}
-        required
-      />
-      <Switch
-        label={t("feedback.editor.leaveTrigger")}
-        description={t("feedback.editor.leaveTriggerHint")}
-        checked={draft.leaveTrigger}
-        onChange={(e) => editor.set({ leaveTrigger: e.currentTarget.checked })}
-      />
+      <ChangedField changed={editor.changed("timerMinutes")}>
+        <NumberInput
+          label={t("feedback.editor.timer")}
+          description={t("feedback.editor.timerHint")}
+          value={draft.timerMinutes ?? ""}
+          onChange={(v) => editor.set({ timerMinutes: typeof v === "number" ? v : undefined })}
+          min={1}
+          allowDecimal={false}
+          allowNegative={false}
+          required
+        />
+      </ChangedField>
+      <ChangedField changed={editor.changed("leaveTrigger")} choice>
+        <Switch
+          label={t("feedback.editor.leaveTrigger")}
+          description={t("feedback.editor.leaveTriggerHint")}
+          checked={draft.leaveTrigger}
+          onChange={(e) => editor.set({ leaveTrigger: e.currentTarget.checked })}
+        />
+      </ChangedField>
 
       <Group justify="flex-end">
         <CancelButton onClick={onClose}>{t("cancel")}</CancelButton>

@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Card, Stack, TextInput, Radio, Alert, Loader } from "@mantine/core";
+import { Card, Stack, TextInput, Alert, Loader } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { ActionButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { SectionTitle } from "@components/typography";
 import { IconUser, IconCheck, IconX, IconMail } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
@@ -12,14 +13,15 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/providers/AuthProvider";
 import { uiLogger } from "@/config/logger";
 import { checkName, useUpdateUser } from "@/api/hooks";
-import { AgeGroup } from "@/constants/ageGroup";
+import { AgeGroupSetting } from "@/common/components/AgeGroupSetting";
+import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 
 export function SettingsForm() {
   const { t } = useTranslation("auth");
   const { backendUser, retryBackendFetch } = useAuth();
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const updateUser = useUpdateUser();
+  const updateUser = useUpdateUser({ callerShowsFailure: true });
 
   const schema = z.object({
     name: z
@@ -43,7 +45,7 @@ export function SettingsForm() {
     watch,
     setError,
     clearErrors,
-    formState: { errors, isDirty },
+    formState: { errors, isDirty, dirtyFields },
   } = useForm<FormData>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -113,15 +115,14 @@ export function SettingsForm() {
     return null;
   };
 
-  // Reset form when backendUser changes
+  // The stored values, once they change; what is being typed stays.
+  const storedName = backendUser?.name || "";
+  const storedEmail = backendUser?.email || "";
   useEffect(() => {
-    if (backendUser) {
-      reset({
-        name: backendUser.name || "",
-        email: backendUser.email || "",
-      });
-    }
-  }, [backendUser, reset]);
+    reset({ name: storedName, email: storedEmail }, { keepDirtyValues: true });
+  }, [storedName, storedEmail, reset]);
+
+  useUnsavedChanges(isDirty && !updateUser.isPending);
 
   const onSubmit = (data: FormData) => {
     if (!backendUser) return;
@@ -144,6 +145,7 @@ export function SettingsForm() {
       {
         onSuccess: () => {
           setSubmitSuccess(true);
+          reset({ name: data.name.trim(), email });
           // Refresh backend user data in AuthProvider
           retryBackendFetch();
           // Clear success message after 3 seconds
@@ -192,63 +194,35 @@ export function SettingsForm() {
 
           <form onSubmit={handleSubmit(onSubmit)}>
             <Stack gap="md">
-              <TextInput
-                label={t("settings.nameLabel")}
-                placeholder={t("settings.namePlaceholder")}
-                description={t("settings.nameDescription")}
-                leftSection={<IconUser size={16} />}
-                rightSection={getNameRightSection()}
-                error={errors.name?.message}
-                {...register("name")}
-                disabled={isSubmitting}
-              />
-
-              {backendUser.mayEditContact && (
+              <ChangedField changed={!!dirtyFields.name}>
                 <TextInput
-                  type="email"
-                  label={t("settings.emailLabel")}
-                  placeholder={t("settings.emailPlaceholder")}
-                  description={t("settings.emailDescription")}
-                  leftSection={<IconMail size={16} />}
-                  error={errors.email?.message}
-                  {...register("email")}
+                  label={t("settings.nameLabel")}
+                  placeholder={t("settings.namePlaceholder")}
+                  description={t("settings.nameDescription")}
+                  leftSection={<IconUser size={16} />}
+                  rightSection={getNameRightSection()}
+                  error={errors.name?.message}
+                  {...register("name")}
                   disabled={isSubmitting}
                 />
+              </ChangedField>
+
+              {backendUser.mayEditContact && (
+                <ChangedField changed={!!dirtyFields.email}>
+                  <TextInput
+                    type="email"
+                    label={t("settings.emailLabel")}
+                    placeholder={t("settings.emailPlaceholder")}
+                    description={t("settings.emailDescription")}
+                    leftSection={<IconMail size={16} />}
+                    error={errors.email?.message}
+                    {...register("email")}
+                    disabled={isSubmitting}
+                  />
+                </ChangedField>
               )}
 
-              <Radio.Group
-                label={t("ageGroup.label")}
-                description={t("ageGroup.description")}
-                value={backendUser.ageGroup || ""}
-                onChange={(value) => {
-                  if (!value || !backendUser.id) return;
-                  updateUser.mutate(
-                    { id: backendUser.id, request: { ageGroup: value } },
-                    { onSuccess: () => retryBackendFetch() },
-                  );
-                }}
-              >
-                <Stack gap="sm" mt="xs">
-                  <Radio
-                    value={AgeGroup.U13}
-                    label={t("ageGroup.u13")}
-                    description={t("ageGroup.u13Description")}
-                    disabled={isSubmitting}
-                  />
-                  <Radio
-                    value={AgeGroup.U13P}
-                    label={t("ageGroup.u13p")}
-                    description={t("ageGroup.u13pDescription")}
-                    disabled={isSubmitting}
-                  />
-                  <Radio
-                    value={AgeGroup.U18}
-                    label={t("ageGroup.u18")}
-                    description={t("ageGroup.u18Description")}
-                    disabled={isSubmitting}
-                  />
-                </Stack>
-              </Radio.Group>
+              <AgeGroupSetting />
 
               {submitError && (
                 <Alert color="red" variant="light">

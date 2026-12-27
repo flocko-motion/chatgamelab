@@ -3,10 +3,12 @@ import { Alert, Group, Modal, SegmentedControl, Select, Stack } from "@mantine/c
 import { IconCircleCheck, IconCircleX, IconPlayerPlay } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { ActionButton, CancelButton, GenericButtonWithText, TextButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { BodyText, HelperText, Label } from "@components/typography";
 import { getAiQualityTierLabel } from "@/common/lib/aiQualityTier";
 import { formatEuros } from "@/common/lib/formatters";
 import type { EngineModelsPlatform } from "@/api/types";
+import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { IMAGE_QUALITIES, type EngineModelsPage, type SlotDraft } from "../hooks/useEngineModelsPage";
 
 /**
@@ -26,8 +28,12 @@ export function AssignModelModal({
 }) {
   const { t } = useTranslation("common");
   const slot = draft?.slot;
+  const confirmLeave = useConfirmLeave();
+  const close = async () => {
+    if (await confirmLeave()) onClose();
+  };
   return (
-    <Modal opened={!!draft} onClose={onClose} title={t("serverSettings.models.assign.title")} centered>
+    <Modal opened={!!draft} onClose={close} title={t("serverSettings.models.assign.title")} centered>
       {draft && slot && platform && (
         <Stack gap="sm">
           <BodyText size="sm">
@@ -59,7 +65,10 @@ function AssignForm({
   const [model, setModel] = useState(slot.model);
   const [quality, setQuality] = useState(slot.quality ?? "");
   const picture = slot.type === "image";
-  const unchanged = model === slot.model && quality === (slot.quality ?? "");
+  const modelChanged = model !== slot.model;
+  const qualityChanged = quality !== (slot.quality ?? "");
+  const unchanged = !modelChanged && !qualityChanged;
+  useUnsavedChanges(!unchanged && !page.saving);
   const choices = page.choices(platform, slot.type);
   const result = page.probeResult(platform.id, slot.type, model);
 
@@ -82,24 +91,28 @@ function AssignForm({
 
   return (
     <Stack gap="md">
-      <Select
-        label={t("serverSettings.models.assign.model")}
-        description={t("serverSettings.models.assign.modelHint", { model: slot.default })}
-        data={choices}
-        value={model}
-        onChange={(v) => v && setModel(v)}
-        searchable
-        allowDeselect={false}
-      />
+      <ChangedField changed={modelChanged}>
+        <Select
+          label={t("serverSettings.models.assign.model")}
+          description={t("serverSettings.models.assign.modelHint", { model: slot.default })}
+          data={choices}
+          value={model}
+          onChange={(v) => v && setModel(v)}
+          searchable
+          allowDeselect={false}
+        />
+      </ChangedField>
 
       {picture && (
         <Stack gap={4}>
           <Label>{t("serverSettings.models.assign.quality")}</Label>
-          <SegmentedControl
-            value={quality}
-            onChange={setQuality}
-            data={IMAGE_QUALITIES.map((q) => ({ value: q, label: t(`serverSettings.models.quality.${q}`) }))}
-          />
+          <ChangedField changed={qualityChanged} choice>
+            <SegmentedControl
+              value={quality}
+              onChange={setQuality}
+              data={IMAGE_QUALITIES.map((q) => ({ value: q, label: t(`serverSettings.models.quality.${q}`) }))}
+            />
+          </ChangedField>
           <HelperText size="xs">
             {t("serverSettings.models.assign.qualityHint", {
               quality: t(`serverSettings.models.quality.${slot.defaultQuality ?? "low"}`),

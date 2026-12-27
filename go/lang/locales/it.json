@@ -839,13 +839,7 @@
         "othersGameNotice": "Questo gioco è di qualcun altro. Puoi modificare tutto: salvandolo diventerà un tuo gioco, mentre l'originale resterà invariato.",
         "saveAsOwn": "Salva come mio gioco",
         "savedAsOwn": "Salvato come tuo gioco",
-        "title": "Modifica gioco",
-        "unsavedChanges": {
-          "discard": "Scarta modifiche",
-          "keepEditing": "Continua a modificare",
-          "message": "Hai modifiche non salvate. Sei sicuro di volerle scartare?",
-          "title": "Modifiche non salvate"
-        }
+        "title": "Modifica gioco"
       },
       "editor": {
         "allSet": "Tutto pronto: crea il gioco.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Vuoi cambiare il link?",
         "changeLinkWarning": "Il vecchio link smetterà di funzionare, compresi i codici QR già stampati o inviati.",
         "description": "Una pagina senza accesso che mostra l'argomento del laboratorio e contiene l'elenco dei giochi pubblici del gruppo. Non indica mai chi ha creato un gioco.",
-        "descriptionError": "Non è stato possibile salvare la descrizione.",
         "enabled": "Mostra la pagina pubblica",
         "enabledHint": "Quando è disattivata, il link mostra solo un avviso e i link per giocare della pagina smettono di funzionare.",
         "link": "Link",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Pagina pubblica",
         "showLink": "Mostra link e codice QR",
         "slugInvalid": "Usa a–z, 0–9 e singoli trattini, da 3 a 60 caratteri.",
-        "slugTaken": "Questo link è già in uso.",
         "text": "Descrizione",
         "textHint": "Qual era l'argomento del laboratorio? Massimo 2000 caratteri.",
         "title": "Pagina pubblica"
@@ -1897,7 +1889,6 @@
         "formsHint": "Tutti gli amministratori possono modificare questi moduli.",
         "privacyNote": "Nota sulla privacy",
         "privacyNoteHint": "Mostrata sopra le domande di ogni modulo. Lascia vuoto per usare il testo predefinito mostrato, nella lingua di chi gioca.",
-        "saveFailed": "Non è stato possibile salvare le impostazioni del feedback. Riprova.",
         "title": "Feedback sul sito"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Partita senza titolo"
     },
+    "settingField": {
+      "saved": "Salvato",
+      "unsaved": "Non salvato"
+    },
     "settings": "Impostazioni",
     "share": {
       "copied": "Copiato",
@@ -2112,6 +2107,12 @@
       "role-desc": "Ruolo (Z-A)"
     },
     "unnamed": "Senza nome",
+    "unsavedChanges": {
+      "discard": "Scarta modifiche",
+      "keepEditing": "Continua a modificare",
+      "message": "Hai modifiche non salvate. Sei sicuro di volerle scartare?",
+      "title": "Modifiche non salvate"
+    },
     "usage": {
       "activityNotYet": "L'attività non viene ancora contata.",
       "activitySince": "L'attività viene contata dal {{date}}.",

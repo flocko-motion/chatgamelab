@@ -839,13 +839,7 @@
         "othersGameNotice": "Este jogo é de outra pessoa. Você pode mudar qualquer coisa: ao salvar, ele se torna seu jogo, e o original permanece como está.",
         "saveAsOwn": "Salvar como meu jogo",
         "savedAsOwn": "Salvo como seu jogo",
-        "title": "Editar Jogo",
-        "unsavedChanges": {
-          "discard": "Descartar Alterações",
-          "keepEditing": "Continuar editando",
-          "message": "Você tem alterações não salvas. Tem certeza de que deseja descartá-las?",
-          "title": "Alterações Não Salvas"
-        }
+        "title": "Editar Jogo"
       },
       "editor": {
         "allSet": "Tudo pronto: crie o jogo.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Alterar o link?",
         "changeLinkWarning": "O link antigo deixará de funcionar – incluindo os códigos QR já impressos ou enviados.",
         "description": "Uma página sem login que mostra o tema do workshop e lista os jogos públicos do grupo. Nunca identifica quem criou um jogo.",
-        "descriptionError": "Não foi possível salvar a descrição.",
         "enabled": "Mostrar página pública",
         "enabledHint": "Quando desativada, o link mostra apenas um aviso e os links para jogar na página deixam de funcionar.",
         "link": "Link",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Página pública",
         "showLink": "Mostrar link \u0026 código QR",
         "slugInvalid": "Use a–z, 0–9 e hifens simples, entre 3 e 60 caracteres.",
-        "slugTaken": "Este link já está em uso.",
         "text": "Descrição",
         "textHint": "Qual era o tema do workshop? No máximo, 2000 caracteres.",
         "title": "Página pública"
@@ -1897,7 +1889,6 @@
         "formsHint": "Todos os administradores podem editar estes formulários.",
         "privacyNote": "Aviso de privacidade",
         "privacyNoteHint": "Aparece acima das perguntas de todos os formulários. Deixe vazio para usar o texto padrão exibido, no idioma de cada pessoa.",
-        "saveFailed": "Não foi possível salvar as configurações de feedback. Tente novamente.",
         "title": "Feedback sobre o site"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Jogo sem título"
     },
+    "settingField": {
+      "saved": "Salvo",
+      "unsaved": "Não salvo"
+    },
     "settings": "Configurações",
     "share": {
       "copied": "Copiado",
@@ -2112,6 +2107,12 @@
       "role-desc": "Função (Z-A)"
     },
     "unnamed": "Sem nome",
+    "unsavedChanges": {
+      "discard": "Descartar Alterações",
+      "keepEditing": "Continuar editando",
+      "message": "Você tem alterações não salvas. Tem certeza de que deseja descartá-las?",
+      "title": "Alterações Não Salvas"
+    },
     "usage": {
       "activityNotYet": "A atividade ainda não é contada.",
       "activitySince": "A atividade é contada desde {{date}}.",

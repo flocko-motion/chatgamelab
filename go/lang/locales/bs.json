@@ -839,13 +839,7 @@
         "othersGameNotice": "Ovu igru je napravio neko drugi. Možeš promijeniti bilo šta: spremanjem postaje tvoja vlastita igra, a original ostaje nepromijenjen.",
         "saveAsOwn": "Spremi kao moju igru",
         "savedAsOwn": "Spremljeno kao tvoja igra",
-        "title": "Uredi igru",
-        "unsavedChanges": {
-          "discard": "Odbaci promjene",
-          "keepEditing": "Nastavi uređivanje",
-          "message": "Imate nesačuvane promjene. Jeste li sigurni da ih želite odbaciti?",
-          "title": "Nesačuvane promjene"
-        }
+        "title": "Uredi igru"
       },
       "editor": {
         "allSet": "Sve je spremno: kreiraj igru.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Promijeniti link?",
         "changeLinkWarning": "Stari link će prestati raditi – uključujući QR kodove koji su već odštampani ili poslani.",
         "description": "Stranica bez prijave koja prikazuje o čemu je radionica bila i navodi javne igre grupe. Na njoj se nikada ne navodi ko je napravio igru.",
-        "descriptionError": "Opis nije moguće sačuvati.",
         "enabled": "Prikaži javnu stranicu",
         "enabledHint": "Kada je isključeno, link prikazuje samo obavijest, a linkovi za igranje na stranici prestaju raditi.",
         "link": "Link",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Javna stranica",
         "showLink": "Prikaži link i QR kod",
         "slugInvalid": "Koristite a–z, 0–9 i pojedinačne crtice, od 3 do 60 znakova.",
-        "slugTaken": "Ovaj link je već zauzet.",
         "text": "Opis",
         "textHint": "O čemu je bila radionica? Najviše 2000 znakova.",
         "title": "Javna stranica"
@@ -1897,7 +1889,6 @@
         "formsHint": "Svaki administrator može uređivati ove obrasce.",
         "privacyNote": "Napomena o privatnosti",
         "privacyNoteHint": "Prikazuje se iznad pitanja u svakom obrascu. Ostavite prazno da se koristi prikazani podrazumijevani tekst, na jeziku svakog igrača.",
-        "saveFailed": "Postavke povratnih informacija nisu se mogle sačuvati. Pokušajte ponovo.",
         "title": "Povratne informacije na web-stranici"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Igra bez naslova"
     },
+    "settingField": {
+      "saved": "Sačuvano",
+      "unsaved": "Nije sačuvano"
+    },
     "settings": "Postavke",
     "share": {
       "copied": "Kopirano",
@@ -2112,6 +2107,12 @@
       "role-desc": "Uloga (Ž-A)"
     },
     "unnamed": "Neimenovano",
+    "unsavedChanges": {
+      "discard": "Odbaci promjene",
+      "keepEditing": "Nastavi uređivanje",
+      "message": "Imate nesačuvane promjene. Jeste li sigurni da ih želite odbaciti?",
+      "title": "Nesačuvane promjene"
+    },
     "usage": {
       "activityNotYet": "Aktivnost se još ne broji.",
       "activitySince": "Aktivnost se broji od {{date}}.",

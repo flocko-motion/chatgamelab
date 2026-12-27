@@ -22,7 +22,7 @@ import { useNewKeyForm } from "./useNewKeyForm";
  * deleting and choosing the default key. A key added is checked at once.
  */
 export function useApiKeyManagement(t: (key: string) => string) {
-  const { backendUser, retryBackendFetch } = useAuth();
+  const { backendUser, refreshCaller } = useAuth();
   const { data: platforms } = usePlatforms();
   const { data: keysData } = useApiKeys();
 
@@ -57,13 +57,11 @@ export function useApiKeyManagement(t: (key: string) => string) {
   const defaultKey = keysData?.apiKeys.find((k) => k.isDefault);
   const defaultPlatform = defaultKey ? platformOf(defaultKey.platform)?.info : undefined;
 
-  const updateUser = useUpdateUser();
-  const setQualityTier = (tier: string | null) => {
-    if (!backendUser?.id) return;
-    updateUser.mutate(
-      { id: backendUser.id, request: { aiQualityTier: tier || "" } },
-      { onSuccess: () => retryBackendFetch() },
-    );
+  const updateUser = useUpdateUser({ callerShowsFailure: true });
+  const saveQualityTier = async (aiQualityTier: string) => {
+    if (!backendUser?.id) return false;
+    await updateUser.mutateAsync({ id: backendUser.id, request: { aiQualityTier } });
+    await refreshCaller();
   };
 
   const setDefaultApiKey = useSetDefaultApiKey();
@@ -140,8 +138,7 @@ export function useApiKeyManagement(t: (key: string) => string) {
     qualityTier: {
       value: backendUser?.aiQualityTier,
       platform: defaultPlatform,
-      set: setQualityTier,
-      saving: updateUser.isPending,
+      save: saveQualityTier,
     },
     makeDefault,
     makingDefault: setDefaultApiKey.isPending,

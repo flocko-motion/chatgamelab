@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { useUpdateSystemSettings } from "@/api/hooks";
 import type { MailSettings } from "@/api/types";
+import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import type { ServerSettingsState } from "./useServerSettings";
 
 /** The mail server as the admin types it; the password only when typed. */
@@ -25,7 +27,9 @@ const formOf = (m?: MailSettings): MailForm => ({
  * The site's mail server, edited as a whole and saved at once. The password
  * is never shown: an empty field keeps it, and clearing it is its own step.
  */
-export function useMailSettingsForm({ settings, update }: ServerSettingsState) {
+export function useMailSettingsForm({ settings }: ServerSettingsState) {
+  // Its own, so another setting's failed save does not show here.
+  const update = useUpdateSystemSettings();
   const stored = settings?.mail;
   // What the admin typed; the rest is what is stored.
   const [edits, setEdits] = useState<Partial<MailForm>>({});
@@ -33,6 +37,7 @@ export function useMailSettingsForm({ settings, update }: ServerSettingsState) {
 
   const set = <K extends keyof MailForm>(key: K, value: MailForm[K]) => setEdits((e) => ({ ...e, [key]: value }));
   const dirty = JSON.stringify(form) !== JSON.stringify(formOf(stored));
+  useUnsavedChanges(dirty && !update.isPending);
   const saved = { onSuccess: () => setEdits({}) };
 
   const fields = () => ({
@@ -50,6 +55,8 @@ export function useMailSettingsForm({ settings, update }: ServerSettingsState) {
     form,
     set,
     dirty,
+    /** Whether a field differs from what is stored. */
+    changed: (key: keyof MailForm) => form[key] !== formOf(stored)[key],
     save,
     clearPassword,
     passwordSet: !!stored?.passwordSet,

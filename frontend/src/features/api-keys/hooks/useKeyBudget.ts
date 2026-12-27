@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSetApiKeyBudget, type OwnApiKey } from "@/api/hooks";
 import type { BudgetState } from "@/api/types";
+import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { formatBudgetEuros, formatDay, formatEuros } from "@/common/lib/formatters";
 
 /** A key's budget as its card shows it, every value already in words. */
@@ -108,6 +109,11 @@ export function useKeyBudget() {
     economyParsed.euros !== undefined && stopParsed.euros !== undefined && stopParsed.euros <= economyParsed.euros;
   const valid = economyParsed.valid && stopParsed.valid && !stopTooLow;
 
+  const economyChanged = !!editing && economy.trim() !== toField(editing.budget.economyEur);
+  const stopChanged = !!editing && stop.trim() !== toField(editing.budget.stopEur);
+  useUnsavedChanges((economyChanged || stopChanged) && !setBudget.isPending);
+  const confirmLeave = useConfirmLeave();
+
   const save = async () => {
     if (!editing?.selfShare || !valid) return;
     try {
@@ -128,9 +134,13 @@ export function useKeyBudget() {
       item: editing,
       opened: editing !== null,
       open,
-      close: () => setEditing(null),
-      economy: { value: economy, set: setEconomy, invalid: !economyParsed.valid },
-      stop: { value: stop, set: setStop, invalid: !stopParsed.valid, belowEconomy: stopTooLow },
+      /** Asks first while an amount is unsaved. */
+      close: async () => {
+        if (await confirmLeave()) setEditing(null);
+      },
+      cancel: () => setEditing(null),
+      economy: { value: economy, set: setEconomy, invalid: !economyParsed.valid, changed: economyChanged },
+      stop: { value: stop, set: setStop, invalid: !stopParsed.valid, changed: stopChanged, belowEconomy: stopTooLow },
       summary: editing ? summary(editing) : null,
       /** The bar for the amounts as typed, so the owner sees where they fall. */
       bar: editing

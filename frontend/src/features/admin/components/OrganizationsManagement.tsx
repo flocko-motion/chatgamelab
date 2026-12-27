@@ -31,6 +31,7 @@ import {
   TextButton,
 } from "@components/buttons";
 import { BodyText, CardTitle, HelperText, PageTitle } from "@components/typography";
+import { ChangedField } from "@components/SettingField";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 import {
   ORGANISATION_LIST_PRESET,
@@ -241,13 +242,15 @@ export function OrganizationsManagement() {
         title={t("admin.organizations.editTitle")}
       >
         <Stack gap="md">
-          <TextInput
-            label={t("admin.organizations.name")}
-            value={editModal.name}
-            onChange={(e) => editModal.setName(e.currentTarget.value)}
-          />
+          <ChangedField changed={editModal.changed}>
+            <TextInput
+              label={t("admin.organizations.name")}
+              value={editModal.name}
+              onChange={(e) => editModal.setName(e.currentTarget.value)}
+            />
+          </ChangedField>
           <Group justify="flex-end">
-            <TextButton onClick={editModal.close}>{t("cancel")}</TextButton>
+            <TextButton onClick={editModal.cancel}>{t("cancel")}</TextButton>
             <ActionButton
               onClick={editModal.confirm}
               loading={editModal.loading}

@@ -839,13 +839,7 @@
         "othersGameNotice": "Tämä peli on jonkun muun tekemä. Voit muuttaa mitä tahansa: tallentamalla siitä tulee oma pelisi, ja alkuperäinen säilyy ennallaan.",
         "saveAsOwn": "Tallenna omana pelinä",
         "savedAsOwn": "Tallennettu omana pelinäsi",
-        "title": "Muokkaa peliä",
-        "unsavedChanges": {
-          "discard": "Hylkää muutokset",
-          "keepEditing": "Jatka muokkausta",
-          "message": "Sinulla on tallentamattomia muutoksia. Haluatko varmasti hylätä ne?",
-          "title": "Tallentamattomat muutokset"
-        }
+        "title": "Muokkaa peliä"
       },
       "editor": {
         "allSet": "Kaikki valmista: luo peli.",
@@ -1489,7 +1483,6 @@
         "changeLinkTitle": "Vaihdetaanko linkki?",
         "changeLinkWarning": "Vanha linkki lakkaa toimimasta – myös jo tulostetut tai lähetetyt QR-koodit.",
         "description": "Kirjautumista edellyttämätön sivu, joka kertoo, mistä työpajassa oli kyse, ja listaa ryhmän julkiset pelit. Se ei koskaan kerro, kuka pelin loi.",
-        "descriptionError": "Kuvausta ei voitu tallentaa.",
         "enabled": "Näytä julkinen sivu",
         "enabledHint": "Kun tämä on pois käytöstä, linkki näyttää vain ilmoituksen ja sivun pelilinkit lakkaavat toimimasta.",
         "link": "Linkki",
@@ -1513,7 +1506,6 @@
         "shareTitle": "Julkinen sivu",
         "showLink": "Näytä linkki ja QR-koodi",
         "slugInvalid": "Käytä merkkejä a–z, numeroita 0–9 ja yksittäisiä yhdysmerkkejä, 3–60 merkkiä.",
-        "slugTaken": "Tämä linkki on jo käytössä.",
         "text": "Kuvaus",
         "textHint": "Mistä työpajassa oli kyse? Enintään 2000 merkkiä.",
         "title": "Julkinen sivu"
@@ -1897,7 +1889,6 @@
         "formsHint": "Kaikki ylläpitäjät voivat muokata näitä lomakkeita.",
         "privacyNote": "Tietosuojahuomautus",
         "privacyNoteHint": "Näkyy jokaisessa lomakkeessa kysymysten yläpuolella. Jos jätät kentän tyhjäksi, käytetään näkyvää oletustekstiä kunkin pelaajan kielellä.",
-        "saveFailed": "Palauteasetuksia ei voitu tallentaa. Yritä uudelleen.",
         "title": "Palaute sivustolla"
       },
       "freeUseKey": {
@@ -2097,6 +2088,10 @@
     "sessions": {
       "untitledGame": "Nimeämätön peli"
     },
+    "settingField": {
+      "saved": "Tallennettu",
+      "unsaved": "Tallentamatta"
+    },
     "settings": "Asetukset",
     "share": {
       "copied": "Kopioitu",
@@ -2112,6 +2107,12 @@
       "role-desc": "Rooli (Ö-A)"
     },
     "unnamed": "Nimetön",
+    "unsavedChanges": {
+      "discard": "Hylkää muutokset",
+      "keepEditing": "Jatka muokkausta",
+      "message": "Sinulla on tallentamattomia muutoksia. Haluatko varmasti hylätä ne?",
+      "title": "Tallentamattomat muutokset"
+    },
     "usage": {
       "activityNotYet": "Aktiivisuutta ei vielä lasketa.",
       "activitySince": "Aktiivisuutta lasketaan {{date}} alkaen.",
