@@ -1005,7 +1005,7 @@
             "builtIn": "No description yet: the game speaks in a built-in voice until you describe the voice.",
             "ownVoice": "A voice of its own for this description, made on your AI key.",
             "cast": "When the game starts, it picks the built-in voice of the kind you chose that fits best. Your description then sets pace and mood, but barely the pitch.",
-            "castFromStory": "When the game starts, each character gets the built-in voice of the kind you chose that fits them best. It is picked from what you write about them under “Story”: gender, age and mood. The two voices always differ."
+            "castFromStory": "When the game starts, each character gets the built-in voice of the kind you chose that fits them best. It is picked from what you write about them under “Characters”: gender, age and mood. The two voices differ."
           },
           "newVoice": "Make a new voice",
           "newVoiceConfirm": "The current voice is deleted, and a new one is made from the same description. Games with exactly this description on this AI key get the new voice too.",

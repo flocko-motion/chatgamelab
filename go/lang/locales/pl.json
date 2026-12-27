@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Brak opisu: gra korzysta z wbudowanego głosu, dopóki nie opiszesz głosu.",
             "cast": "Gdy gra się rozpocznie, wybierze spośród wbudowanych głosów wybranego rodzaju ten, który najlepiej pasuje. Twój opis ustala wtedy tempo i nastrój, ale prawie nie wpływa na wysokość głosu.",
-            "castFromStory": "Gdy gra się rozpocznie, każda postać otrzyma wbudowany głos wybranego rodzaju, który najlepiej do niej pasuje. Jest on dobierany na podstawie tego, co napiszesz o niej w zakładce „Historia”: płeć, wiek i nastrój. Oba głosy zawsze się różnią.",
+            "castFromStory": "Gdy gra się rozpocznie, każda postać otrzyma wbudowany głos wybranego rodzaju, który najlepiej do niej pasuje. Jest on dobierany na podstawie tego, co napiszesz o niej w zakładce „Postacie”: płeć, wiek i nastrój. Oba głosy się różnią.",
             "ownVoice": "Własny głos dla tego opisu, utworzony za pomocą twojego klucza AI."
           },
           "stop": "Zatrzymaj próbkę"

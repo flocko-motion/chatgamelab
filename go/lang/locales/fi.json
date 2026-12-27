@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Kuvausta ei vielä ole: peli puhuu sisäänrakennetulla äänellä, kunnes kuvaat äänen.",
             "cast": "Pelin alkaessa se valitsee valitsemastasi tyypistä parhaiten sopivan sisäänrakennetun äänen. Kuvauksesi määrittää sitten tahdin ja tunnelman, mutta tuskin äänenkorkeutta.",
-            "castFromStory": "Pelin alkaessa jokainen hahmo saa valitsemastasi tyypistä sille parhaiten sopivan sisäänrakennetun äänen. Se valitaan sen perusteella, mitä kirjoitat hahmosta kohdassa ”Tarina”: sukupuoli, ikä ja tunnelma. Kaksi ääntä ovat aina erilaiset.",
+            "castFromStory": "Pelin alkaessa jokainen hahmo saa valitsemastasi tyypistä sille parhaiten sopivan sisäänrakennetun äänen. Se valitaan sen perusteella, mitä kirjoitat hahmosta kohdassa ”Hahmot”: sukupuoli, ikä ja tunnelma. Äänet ovat keskenään erilaiset.",
             "ownVoice": "Tälle kuvaukselle on oma ääni, joka on luotu tekoälyavaimellasi."
           },
           "stop": "Pysäytä ääninäyte"

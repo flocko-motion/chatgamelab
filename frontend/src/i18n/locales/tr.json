@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Henüz açıklama yok: Sesi açıklayana kadar oyun yerleşik bir sesle konuşur.",
             "cast": "Oyun başladığında, seçtiğin türe en uygun yerleşik sesi seçer. Açıklaman ardından tempoyu ve ruh halini belirler, ama tonu neredeyse hiç belirlemez.",
-            "castFromStory": "Oyun başladığında, her karakter seçtiğin türde kendisine en uygun yerleşik sesi alır. Ses, “Hikâye” bölümünde onun hakkında yazdıklarından seçilir: cinsiyet, yaş ve ruh hali. İki ses her zaman birbirinden farklı olur.",
+            "castFromStory": "Oyun başladığında, her karakter seçtiğin türde kendisine en uygun yerleşik sesi alır. Ses, “Karakterler” bölümünde onun hakkında yazdıklarından seçilir: cinsiyet, yaş ve ruh hali. İki ses birbirinden farklı olur.",
             "ownVoice": "Bu açıklama için kendi yapay zekâ anahtarında oluşturulmuş özel bir ses."
           },
           "stop": "Örneği durdur"

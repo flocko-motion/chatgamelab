@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Ende pa përshkrim: loja flet me një zë të integruar derisa të përshkruash zërin.",
             "cast": "Kur fillon loja, zgjidhet zëri i integruar i llojit që zgjodhe, ai që përshtatet më mirë. Përshkrimi yt përcakton pastaj ritmin dhe gjendjen shpirtërore, por pothuajse jo tonin e zërit.",
-            "castFromStory": "Kur fillon loja, çdo personazh merr zërin e integruar të llojit që zgjodhe, atë që i përshtatet më mirë. Zgjidhet sipas asaj që shkruan për të te “Historia”: gjinia, mosha dhe gjendja shpirtërore. Të dy zërat janë gjithmonë të ndryshëm.",
+            "castFromStory": "Kur fillon loja, çdo personazh merr zërin e integruar të llojit që zgjodhe, atë që i përshtatet më mirë. Zgjidhet sipas asaj që shkruan për të te “Personazhet”: gjinia, mosha dhe gjendja shpirtërore. Të dy zërat janë të ndryshëm.",
             "ownVoice": "Një zë i veçantë për këtë përshkrim, i krijuar me çelësin tënd të IA-së."
           },
           "stop": "Ndal mostrën"

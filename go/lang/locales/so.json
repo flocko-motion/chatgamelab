@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Weli sharaxaad ma jirto: ciyaartu waxay ku hadlaysaa cod ku dhex jira ilaa aad codka sharaxdo.",
             "cast": "Marka ciyaartu bilaabato, waxay dooranaysaa codka ku dhex jira ee nooca aad dooratay ee ugu habboon. Sharraxaaddaadu waxay go'aamisaa xawaaraha iyo dareenka, laakiin si yar ayay u saameysaa heerka codka.",
-            "castFromStory": "Marka ciyaartu bilaabato, jilaa kastaa wuxuu helayaa codka ku dhex jira ee nooca aad dooratay ee ugu habboon. Waxaa lagu doortaa waxa aad ka qortay \"Sheekada\": jinsiga, da'da iyo dareenka. Labada cod had iyo jeer way kala duwan yihiin.",
+            "castFromStory": "Marka ciyaartu bilaabato, jilaa kastaa wuxuu helayaa codka ku dhex jira ee nooca aad dooratay ee ugu habboon. Waxaa lagu doortaa waxa aad ka qortay \"Jilayaasha\": jinsiga, da'da iyo dareenka. Labada cod way kala duwan yihiin.",
             "ownVoice": "Cod u gaar ah sharaxaaddan, oo lagu sameeyay furahaaga AI-ga."
           },
           "stop": "Jooji muunadda"

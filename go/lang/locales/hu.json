@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Még nincs leírás: a játék beépített hangon szólal meg, amíg le nem írod a hangot.",
             "cast": "A játék indulásakor kiválasztja a választott típusú, a történethez legjobban illő beépített hangot. A leírásod ezután meghatározza a tempót és a hangulatot, de a hangmagasságot alig.",
-            "castFromStory": "A játék indulásakor minden szereplő megkapja a választott típusú, hozzá leginkább illő beépített hangot. A kiválasztás azon alapul, amit a „Történet” alatt írsz róla: nem, életkor és hangulat. A két hang mindig különböző.",
+            "castFromStory": "A játék indulásakor minden szereplő megkapja a választott típusú, hozzá leginkább illő beépített hangot. A kiválasztás azon alapul, amit a „Szereplők” alatt írsz róla: nem, életkor és hangulat. A két hang különböző.",
             "ownVoice": "Ehhez a leíráshoz saját hang készült az MI-kulcsoddal."
           },
           "stop": "Hangminta leállítása"

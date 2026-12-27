@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Încă nu există nicio descriere: jocul vorbește cu o voce încorporată până când descrii vocea.",
             "cast": "Când jocul începe, alege vocea încorporată de tipul ales care se potrivește cel mai bine. Descrierea ta stabilește apoi ritmul și starea de spirit, dar aproape deloc tonul.",
-            "castFromStory": "Când jocul începe, fiecare personaj primește vocea încorporată de tipul ales care i se potrivește cel mai bine. Este aleasă pe baza a ceea ce scrii despre el la „Poveste”: gen, vârstă și stare de spirit. Cele două voci sunt întotdeauna diferite.",
+            "castFromStory": "Când jocul începe, fiecare personaj primește vocea încorporată de tipul ales care i se potrivește cel mai bine. Este aleasă pe baza a ceea ce scrii despre el la „Personaje”: gen, vârstă și stare de spirit. Cele două voci sunt diferite.",
             "ownVoice": "O voce proprie pentru această descriere, creată cu cheia ta AI."
           },
           "stop": "Oprește mostra"

@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Belum ada deskripsi: game menggunakan suara bawaan sampai kamu mendeskripsikan suaranya.",
             "cast": "Saat gim dimulai, gim akan memilih suara bawaan dari jenis yang kamu pilih, yang paling sesuai. Deskripsimu kemudian menentukan tempo dan suasana, tetapi hampir tidak menentukan tinggi nada.",
-            "castFromStory": "Saat gim dimulai, setiap karakter mendapatkan suara bawaan dari jenis yang kamu pilih, yang paling sesuai dengannya. Suara ini dipilih berdasarkan apa yang kamu tulis tentang karakter tersebut di bagian “Cerita”: jenis kelamin, usia, dan suasana. Kedua suara akan selalu berbeda.",
+            "castFromStory": "Saat gim dimulai, setiap karakter mendapatkan suara bawaan dari jenis yang kamu pilih, yang paling sesuai dengannya. Suara ini dipilih berdasarkan apa yang kamu tulis tentang karakter tersebut di bagian “Para karakter”: jenis kelamin, usia, dan suasana. Kedua suara berbeda.",
             "ownVoice": "Suara khusus untuk deskripsi ini, dibuat dengan kunci AI kamu."
           },
           "stop": "Hentikan sampel"

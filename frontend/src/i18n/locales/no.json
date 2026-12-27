@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Ingen beskrivelse ennå: Spillet snakker med en innebygd stemme til du beskriver stemmen.",
             "cast": "Når spillet starter, velger det den innebygde stemmen av den valgte typen som passer best. Beskrivelsen din bestemmer deretter tempo og stemning, men nesten ikke tonehøyden.",
-            "castFromStory": "Når spillet starter, får hver figur den innebygde stemmen av den valgte typen som passer best til dem. Den velges ut fra det du skriver om dem under «Historie»: kjønn, alder og stemning. De to stemmene er alltid forskjellige.",
+            "castFromStory": "Når spillet starter, får hver figur den innebygde stemmen av den valgte typen som passer best til dem. Den velges ut fra det du skriver om dem under «Figurer»: kjønn, alder og stemning. De to stemmene er forskjellige.",
             "ownVoice": "En egen stemme for denne beskrivelsen, laget med KI-nøkkelen din."
           },
           "stop": "Stopp prøven"

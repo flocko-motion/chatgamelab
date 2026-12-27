@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Opisa še ni: igra govori z vgrajenim glasom, dokler glasu ne opišete.",
             "cast": "Ob začetku igre izbere vgrajen glas izbrane vrste, ki se najbolje ujema. Vaš opis nato določa tempo in razpoloženje, komaj pa višino glasu.",
-            "castFromStory": "Ob začetku igre vsak lik dobi vgrajen glas izbrane vrste, ki se najbolje ujema z njim. Izbran je glede na to, kar o njem napišete pod »Zgodba«: spol, starost in razpoloženje. Glasova se vedno razlikujeta.",
+            "castFromStory": "Ob začetku igre vsak lik dobi vgrajen glas izbrane vrste, ki se najbolje ujema z njim. Izbran je glede na to, kar o njem napišete pod »Lika«: spol, starost in razpoloženje. Glasova se razlikujeta.",
             "ownVoice": "Lasten glas za ta opis, ustvarjen z vašim ključem umetne inteligence."
           },
           "stop": "Ustavi vzorec"

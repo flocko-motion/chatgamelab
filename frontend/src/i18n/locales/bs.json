@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Još nema opisa: igra govori ugrađenim glasom dok ne opišeš glas.",
             "cast": "Kada igra počne, bira ugrađeni glas odabrane vrste koji najbolje odgovara. Tvoj opis zatim određuje tempo i raspoloženje, ali jedva visinu glasa.",
-            "castFromStory": "Kada igra počne, svaki lik dobija ugrađeni glas odabrane vrste koji mu najbolje odgovara. Bira se prema onome što napišeš o njemu pod „Priča“: spol, dob i raspoloženje. Ta dva glasa uvijek su različita.",
+            "castFromStory": "Kada igra počne, svaki lik dobija ugrađeni glas odabrane vrste koji mu najbolje odgovara. Bira se prema onome što napišeš o njemu pod „Likovi“: spol, dob i raspoloženje. Ta dva glasa su različita.",
             "ownVoice": "Vlastiti glas za ovaj opis, napravljen na tvom AI ključu."
           },
           "stop": "Zaustavi uzorak"

@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Nessuna descrizione: il gioco parla con una voce integrata finché non descrivi la voce.",
             "cast": "Quando il gioco inizia, sceglie la voce integrata del tipo selezionato che si adatta meglio. La tua descrizione determina poi il ritmo e l'atmosfera, ma quasi mai l'intonazione.",
-            "castFromStory": "Quando il gioco inizia, ogni personaggio riceve la voce integrata del tipo selezionato che gli si adatta meglio. Viene scelta in base a ciò che scrivi a suo riguardo sotto «Storia»: genere, età e atmosfera. Le due voci sono sempre diverse.",
+            "castFromStory": "Quando il gioco inizia, ogni personaggio riceve la voce integrata del tipo selezionato che gli si adatta meglio. Viene scelta in base a ciò che scrivi a suo riguardo sotto «Personaggi»: genere, età e atmosfera. Le due voci sono diverse.",
             "ownVoice": "Una voce propria per questa descrizione, creata con la tua chiave IA."
           },
           "stop": "Interrompi l'esempio"

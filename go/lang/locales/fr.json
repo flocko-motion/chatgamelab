@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Aucune description pour le moment : le jeu utilise une voix intégrée jusqu’à ce que vous décriviez la voix.",
             "cast": "Au démarrage du jeu, celui-ci sélectionne la voix intégrée du type choisi qui correspond le mieux à l'histoire. Votre description détermine ensuite le rythme et l'ambiance, mais à peine la hauteur de la voix.",
-            "castFromStory": "Au démarrage du jeu, chaque personnage reçoit la voix intégrée du type choisi qui lui correspond le mieux. Elle est choisie en fonction de ce que vous écrivez sur lui dans « Histoire » : genre, âge et ambiance. Les deux voix sont toujours différentes.",
+            "castFromStory": "Au démarrage du jeu, chaque personnage reçoit la voix intégrée du type choisi qui lui correspond le mieux. Elle est choisie en fonction de ce que vous écrivez sur lui dans « Personnages » : genre, âge et ambiance. Les deux voix sont différentes.",
             "ownVoice": "Une voix propre à cette description, créée avec votre clé d’IA."
           },
           "stop": "Arrêter l’échantillon"

@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "No koa Beschreibung: Des Spui redt mit ana eingebauten Stimm, bisd d Stimm beschreibst.",
             "cast": "Beim Start sucht si des Spui de eingebaute Stimm von da gwählten Art aus, de am besten passt. Dei Beschreibung bestimmt dann Tempo und Stimmung, oba kaum de Tonhöhe.",
-            "castFromStory": "Beim Start kriagt jede Figur de eingebaute Stimm von da gwählten Art, de am besten zu ihr passt. Ausgsucht werd's nach dem, wos du unter „Gschicht“ über sie schreibst: Gschlecht, Alter und Stimmung. De zwoa Stimmen san imma verschieden.",
+            "castFromStory": "Beim Start kriagt jede Figur de eingebaute Stimm von da gwählten Art, de am besten zu ihr passt. Ausgsucht werd's nach dem, wos du unter „Figurn“ über sie schreibst: Gschlecht, Alter und Stimmung. De zwoa Stimmen san verschieden.",
             "ownVoice": "A eigene Stimm für die Beschreibung, gmacht mit deim KI-Schlüssel."
           },
           "stop": "Hörprob anhalten"

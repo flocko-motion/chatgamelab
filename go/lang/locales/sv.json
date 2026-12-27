@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Ingen beskrivning än: spelet talar med en inbyggd röst tills du beskriver rösten.",
             "cast": "När spelet startar väljer det den inbyggda rösten av den valda typen som passar bäst. Din beskrivning bestämmer sedan tempo och stämning, men knappast tonhöjden.",
-            "castFromStory": "När spelet startar får varje figur den inbyggda röst av den valda typen som passar hen bäst. Den väljs utifrån det du skriver om figuren under ”Berättelse”: kön, ålder och stämning. De två rösterna är alltid olika.",
+            "castFromStory": "När spelet startar får varje figur den inbyggda röst av den valda typen som passar hen bäst. Den väljs utifrån det du skriver om figuren under ”Karaktärer”: kön, ålder och stämning. De två rösterna är olika.",
             "ownVoice": "En egen röst för den här beskrivningen, skapad med din AI-nyckel."
           },
           "stop": "Stoppa provet"

@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Nog geen beschrijving: het spel spreekt met een ingebouwde stem totdat je de stem beschrijft.",
             "cast": "Bij de start kiest het spel de ingebouwde stem van het gekozen type die het beste past. Je beschrijving bepaalt dan tempo en stemming, maar nauwelijks de toonhoogte.",
-            "castFromStory": "Bij de start krijgt elk personage de ingebouwde stem van het gekozen type die het beste bij hem of haar past. Die wordt gekozen op basis van wat je onder ‘Verhaal’ over het personage schrijft: geslacht, leeftijd en stemming. De twee stemmen verschillen altijd van elkaar.",
+            "castFromStory": "Bij de start krijgt elk personage de ingebouwde stem van het gekozen type die het beste bij hem of haar past. Die wordt gekozen op basis van wat je onder ‘Personages’ over het personage schrijft: geslacht, leeftijd en stemming. De twee stemmen verschillen van elkaar.",
             "ownVoice": "Een eigen stem voor deze beschrijving, gemaakt met jouw AI-sleutel."
           },
           "stop": "Voorbeeld stoppen"

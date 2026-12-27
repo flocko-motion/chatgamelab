@@ -1005,7 +1005,7 @@
             "builtIn": "Noch keine Beschreibung: Das Spiel spricht mit einer eingebauten Stimme, bis du die Stimme beschreibst.",
             "ownVoice": "Eine eigene Stimme für diese Beschreibung, gemacht mit deinem KI-Schlüssel.",
             "cast": "Beim Start sucht das Spiel die eingebaute Stimme der gewählten Art aus, die am besten passt. Deine Beschreibung bestimmt dann Tempo und Stimmung, aber kaum die Tonhöhe.",
-            "castFromStory": "Beim Start bekommt jede Figur die eingebaute Stimme der gewählten Art, die am besten zu ihr passt. Ausgesucht wird nach dem, was du unter „Geschichte“ über sie schreibst: Geschlecht, Alter und Stimmung. Die beiden Stimmen sind immer verschieden."
+            "castFromStory": "Beim Start bekommt jede Figur die eingebaute Stimme der gewählten Art, die am besten zu ihr passt. Ausgesucht wird nach dem, was du unter „Figuren“ über sie schreibst: Geschlecht, Alter und Stimmung. Die beiden Stimmen sind verschieden."
           },
           "newVoice": "Neue Stimme machen",
           "newVoiceConfirm": "Die jetzige Stimme wird gelöscht, und aus derselben Beschreibung wird eine neue gemacht. Spiele mit genau dieser Beschreibung auf diesem KI-Schlüssel bekommen die neue Stimme auch.",

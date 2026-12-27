@@ -934,7 +934,7 @@
           "status": {
             "builtIn": "Zatím bez popisu: hra mluví vestavěným hlasem, dokud hlas nepopíšete.",
             "cast": "Při spuštění hra vybere vestavěný hlas zvoleného typu, který se hodí nejlépe. Váš popis pak určuje tempo a náladu, ale výšku hlasu téměř neovlivní.",
-            "castFromStory": "Při spuštění dostane každá postava vestavěný hlas zvoleného typu, který se k ní hodí nejlépe. Vybírá se podle toho, co o ní napíšete v části „Příběh“: pohlaví, věk a nálada. Oba hlasy se vždy liší.",
+            "castFromStory": "Při spuštění dostane každá postava vestavěný hlas zvoleného typu, který se k ní hodí nejlépe. Vybírá se podle toho, co o ní napíšete v části „Postavy“: pohlaví, věk a nálada. Oba hlasy se liší.",
             "ownVoice": "Vlastní hlas pro tento popis, vytvořený na vašem klíči AI."
           },
           "stop": "Zastavit ukázku"
