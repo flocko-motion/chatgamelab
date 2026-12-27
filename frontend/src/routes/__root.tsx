@@ -27,6 +27,7 @@ import { PUBLIC_WORKSHOP_PREFIX } from "../common/lib/publicWorkshop";
 import { CODE_LINK_PREFIX } from "../common/lib/wordToken";
 import { PlaybackHost } from "../features/play/PlaybackHost";
 import { ViewGameButton } from "../features/play/components/ViewGameButton";
+import { useGameNeedsRoom } from "../features/play/hooks/useGameFrame";
 import { playbackTarget } from "../features/play/playback";
 import {
   isAdmin,
@@ -74,6 +75,7 @@ function RootComponent() {
 
   // The play routes host the playback-engine, edge to edge
   const playback = playbackTarget(pathname);
+  const gameNeedsRoom = useGameNeedsRoom(playback?.kind === "session" ? playback.id : null);
 
   // Public routes that don't require authentication
   const isLandingPage = pathname === ROUTES.LANDING;
@@ -316,6 +318,7 @@ function RootComponent() {
         background="#e8e8ec"
         darkMode={true}
         withContainer={false}
+        hideHeader={gameNeedsRoom}
         navItems={isFullyAuthenticated ? navItems : []}
         headerProps={
           isFullyAuthenticated

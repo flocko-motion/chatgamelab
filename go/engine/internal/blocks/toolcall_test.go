@@ -79,6 +79,26 @@ func TestToolCallGivesUpAfterFiveAttempts(t *testing.T) {
 	}
 }
 
+// Five replies that cannot be used: the provider answered each time, so the
+// failure is a bad reply, not an unreachable provider.
+func TestToolCallNamesABadReplyAfterFiveAttempts(t *testing.T) {
+	bad := adapters.BadReply("responses api", "empty output")
+	tool := &scriptedTool{reply: "never", errs: []error{bad, bad, bad, bad, bad}}
+	b, _, states, _ := startToolCall(t, tool)
+	failure := b.FailureOutPort()
+
+	b.TextInPort() <- "I cross"
+
+	receive(t, failure, "the failed text")
+	failed := expectPhases(t, states, ports.PhaseReady, ports.PhaseWorking, ports.PhaseReady)
+	if failed.Reason != ports.ReasonBadReply {
+		t.Errorf("reason %q, want %q", failed.Reason, ports.ReasonBadReply)
+	}
+	if n := len(tool.seen()); n != 5 {
+		t.Errorf("the tool was asked %d times, want 5", n)
+	}
+}
+
 // A failure that will not pass is not asked again: the call fails at once,
 // naming a rejected key apart from anything else, and the block goes on with
 // the next text.

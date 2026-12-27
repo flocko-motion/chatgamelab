@@ -570,6 +570,7 @@
     "cancel": "Zrušiť",
     "close": "Zavrieť",
     "copyGame": "Kopírovať hru",
+    "copyVersion": "Kopírovať verziu",
     "costs": {
       "empty": "V tomto mesiaci sa tu nič nespotrebovalo.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Zavrieť",
       "collapse": "Zbaliť",
       "context": "kontext",
+      "copyDebug": "Kopírovať informácie na ladenie",
       "costNote": "Odhad podľa cien ku dňu {{date}}. Skutočné vyúčtovanie od poskytovateľa AI sa môže líšiť.",
       "costNoteUndated": "Ide o odhad. Skutočné vyúčtovanie od poskytovateľa AI sa môže líšiť.",
       "costSoFar": "Doterajšie náklady",
+      "debugCopied": "Skopírované",
       "empty": "Zatiaľ nič neprebehlo.",
       "endOfUtterance": "(koniec výpovede)",
       "expand": "Rozbaliť",
@@ -2658,6 +2661,7 @@
       "connecting": "Relé: nie je spustené"
     },
     "screen": {
+      "back": "Späť",
       "input": "Čo urobíš?",
       "pictures": "Obrázky",
       "pipeline": "priebeh",

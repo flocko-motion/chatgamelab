@@ -569,6 +569,7 @@
     "back": "Back",
     "cancel": "Cancel",
     "close": "Close",
+    "copyVersion": "Copy version",
     "copyGame": "Copy Game",
     "create": "Create",
     "delete": "Delete",
@@ -2434,6 +2435,7 @@
       "again": "Make pictures again"
     },
     "screen": {
+      "back": "Back",
       "pictures": "Pictures",
       "title": "Game · {{siteName}}",
       "theme": "Theme",
@@ -2515,6 +2517,8 @@
       "injectionFailed": "Could not send it"
     },
     "insights": {
+      "copyDebug": "Copy debug info",
+      "debugCopied": "Copied",
       "label": "AI Insights",
       "show": "Show AI Insights",
       "hide": "Hide AI Insights",

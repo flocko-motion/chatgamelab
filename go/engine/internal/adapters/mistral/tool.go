@@ -74,7 +74,7 @@ func (t *Tool) query(ctx context.Context, system string, user any, schema *adapt
 
 	text := out.text()
 	if text == "" {
-		return "", used, fmt.Errorf("mistral conversations: empty output")
+		return "", used, adapters.BadReply("mistral conversations", "empty output")
 	}
 	return text, used, nil
 }

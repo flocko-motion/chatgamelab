@@ -570,6 +570,7 @@
     "cancel": "İptal",
     "close": "Kapat",
     "copyGame": "Oyunu Kopyala",
+    "copyVersion": "Sürümü kopyala",
     "costs": {
       "empty": "Bu ay burada hiçbir şey kullanılmadı.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Kapat",
       "collapse": "Daralt",
       "context": "bağlam",
+      "copyDebug": "Hata ayıklama bilgilerini kopyala",
       "costNote": "{{date}} tarihli fiyatlara göre tahmindir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
       "costNoteUndated": "Bu bir tahmindir. Yapay zekâ sağlayıcısının gerçek faturası farklı olabilir.",
       "costSoFar": "Şimdiye kadarki maliyet",
+      "debugCopied": "Kopyalandı",
       "empty": "Henüz hiçbir şey çalıştırılmadı.",
       "endOfUtterance": "(ifadenin sonu)",
       "expand": "Genişlet",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: çalışmıyor"
     },
     "screen": {
+      "back": "Geri",
       "input": "Ne yapıyorsun?",
       "pictures": "Resimler",
       "pipeline": "akış",

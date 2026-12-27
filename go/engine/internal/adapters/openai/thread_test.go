@@ -359,3 +359,15 @@ func TestThreadSeedsTheSummary(t *testing.T) {
 		t.Errorf("input = %s\nwant    %s", got, want)
 	}
 }
+
+// A plain reply with nothing in it is a bad one, billed and made again.
+func TestThreadEmptyReplyIsBad(t *testing.T) {
+	fake := &fakeResponses{answer: func(_ int, w http.ResponseWriter) { streamed(w, "resp_1") }}
+	reply, err := testThread(fake.serve(t)).Continue(context.Background(), adapters.ThreadTurn{Input: "x"})
+	if !errors.Is(err, adapters.ErrBadReply) {
+		t.Fatalf("got %v, want a bad reply", err)
+	}
+	if reply.Usage.OutputTokens != 30 {
+		t.Errorf("usage = %+v, want the empty reply billed", reply.Usage)
+	}
+}

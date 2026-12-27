@@ -570,6 +570,7 @@
     "cancel": "Abbrecha",
     "close": "Zumachen",
     "copyGame": "Spui kopiern",
+    "copyVersion": "Version kopiern",
     "costs": {
       "empty": "In dem Monat is do nix verbraucht worn.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Zua",
       "collapse": "Einklappen",
       "context": "Kontext",
+      "copyDebug": "Debug-Infos kopiern",
       "costNote": "Gschätzt nach Preisstand {{date}}. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
       "costNoteUndated": "A Schätzung. De echte Rechnung vom KI-Anbieter ko anders ausfoin.",
       "costSoFar": "Kosten bis jetz",
+      "debugCopied": "Kopiert",
       "empty": "Bis jetzt is no nix glaufen.",
       "endOfUtterance": "(Ende vom Gsagtn)",
       "expand": "Aufklappen",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: lafft ned"
     },
     "screen": {
+      "back": "Zruck",
       "input": "Wos duast?",
       "pictures": "Buidl",
       "pipeline": "Oblauf",

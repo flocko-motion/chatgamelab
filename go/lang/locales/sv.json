@@ -570,6 +570,7 @@
     "cancel": "Avbryt",
     "close": "Stäng",
     "copyGame": "Kopiera spel",
+    "copyVersion": "Kopiera version",
     "costs": {
       "empty": "Inget har förbrukats här den här månaden.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Stäng",
       "collapse": "Fäll ihop",
       "context": "kontext",
+      "copyDebug": "Kopiera felsökningsinfo",
       "costNote": "Uppskattat efter priserna per {{date}}. AI-leverantörens faktiska räkning kan avvika.",
       "costNoteUndated": "En uppskattning. AI-leverantörens faktiska räkning kan avvika.",
       "costSoFar": "Kostnad hittills",
+      "debugCopied": "Kopierad",
       "empty": "Inget har körts ännu.",
       "endOfUtterance": "(slut på yttrandet)",
       "expand": "Fäll ut",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: körs inte"
     },
     "screen": {
+      "back": "Tillbaka",
       "input": "Vad gör du?",
       "pictures": "Bilder",
       "pipeline": "flöde",

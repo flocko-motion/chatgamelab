@@ -192,11 +192,11 @@ func TestThreadedRetryDiscardsSpokenAudio(t *testing.T) {
 	b.TextInPort() <- "go"
 	reply(t, b.stream)
 	var got []ports.AudioChunk
-	for range 3 {
+	for range 4 {
 		got = append(got, receive(t, audio, "a chunk"))
 	}
-	if len(got[0]) != 2 || got[0][0] != 1 || !got[1].Discard() || len(got[2]) != 2 || got[2][0] != 2 {
-		t.Errorf("audio %v, want the broken chunk, the discard, the retried chunk", got)
+	if !got[0].Discard() || len(got[1]) != 2 || got[1][0] != 1 || !got[2].Discard() || len(got[3]) != 2 || got[3][0] != 2 {
+		t.Errorf("audio %v, want the discard of the reply before, the broken chunk, the discard, the retried chunk", got)
 	}
 }
 
@@ -222,6 +222,10 @@ func TestThreadedSpeaksWhileSpokenIsOn(t *testing.T) {
 	prose := receive(t, expand.whole, "the prose")
 	if got := joined(reply(t, expand.stream)); got != prose || !strings.HasPrefix(prose, "[story turn 2]") {
 		t.Errorf("streamed %q, whole %q: the transcript is the reply", got, prose)
+	}
+	// What still plays of the reply before stops where this one starts.
+	if chunk := receive(t, audio, "the discard"); !chunk.Discard() {
+		t.Errorf("the reply began with %d bytes, want the discard first", len(chunk))
 	}
 	if chunk := receive(t, audio, "spoken audio"); len(chunk) == 0 {
 		t.Error("the first chunk was empty")

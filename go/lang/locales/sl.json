@@ -570,6 +570,7 @@
     "cancel": "Prekliči",
     "close": "Zapri",
     "copyGame": "Kopiraj igro",
+    "copyVersion": "Kopiraj različico",
     "costs": {
       "empty": "V tem mesecu tukaj ni bilo nič porabljeno.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Zapri",
       "collapse": "Strni",
       "context": "kontekst",
+      "copyDebug": "Kopiraj podatke za odpravljanje napak",
       "costNote": "Ocena po cenah z dne {{date}}. Dejanski račun ponudnika UI se lahko razlikuje.",
       "costNoteUndated": "To je ocena. Dejanski račun ponudnika UI se lahko razlikuje.",
       "costSoFar": "Dosedanji stroški",
+      "debugCopied": "Kopirano",
       "empty": "Zaenkrat se še ni nič izvedlo.",
       "endOfUtterance": "(konec izjave)",
       "expand": "Razširi",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: ne deluje"
     },
     "screen": {
+      "back": "Nazaj",
       "input": "Kaj narediš?",
       "pictures": "Slike",
       "pipeline": "potek",

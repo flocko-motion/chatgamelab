@@ -82,6 +82,8 @@ export interface ViewHandlers {
   onNodeClick(name: string): void;
   onBackgroundClick(): void;
   onEdgeClick(from: string, to: string, kind: string): void;
+  /** A picture was enlarged, or put away again. */
+  onEnlarged(open: boolean): void;
 }
 
 type Scope = keyof TextEffectScope;
@@ -149,7 +151,7 @@ export class View {
   constructor(
     private readonly elements: ViewElements,
     private readonly renderers: ThemeRenderers,
-    handlers: ViewHandlers,
+    private readonly handlers: ViewHandlers,
   ) {
     this.#flowchart = new Flowchart(
       elements.graph,
@@ -164,7 +166,7 @@ export class View {
       if (event.key === "Escape") this.#shrink();
     });
     document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement) elements.lightbox.hidden = true;
+      if (!document.fullscreenElement) this.#showLightbox(false);
     });
     this.#watchDock();
     this.setTheme(this.#theme, this.#preset);
@@ -595,7 +597,7 @@ export class View {
     const lightbox = this.elements.lightbox;
     const image = lightbox.querySelector("img");
     if (image) image.src = src;
-    lightbox.hidden = false;
+    this.#showLightbox(true);
     // A page embedding the game may not allow it, and a phone may not offer
     // it for a picture: the frame-filling view stays either way.
     if (document.fullscreenEnabled && !document.fullscreenElement) {
@@ -606,8 +608,15 @@ export class View {
   /** Closes the enlarged picture, and the whole screen it asked for. */
   #shrink(): void {
     const lightbox = this.elements.lightbox;
-    lightbox.hidden = true;
+    this.#showLightbox(false);
     if (document.fullscreenElement === lightbox) document.exitFullscreen().catch(() => {});
+  }
+
+  /** Shows or hides the enlarged picture, telling the page once per change. */
+  #showLightbox(open: boolean): void {
+    if (this.elements.lightbox.hidden === !open) return;
+    this.elements.lightbox.hidden = !open;
+    this.handlers.onEnlarged(open);
   }
 
   #append(child: HTMLElement): void {

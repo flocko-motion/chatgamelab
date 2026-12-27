@@ -252,3 +252,16 @@ func TestThreadSeedsTheSummary(t *testing.T) {
 		`{"content":"one","object":"entry","role":"assistant","type":"message.input"},`+
 		`{"content":"next","object":"entry","role":"user","type":"message.input"}]`)
 }
+
+// A plain reply with nothing in it is a bad one, billed and made again. The
+// conversation holds it, so it is named for the caller to leave.
+func TestThreadEmptyReplyIsBad(t *testing.T) {
+	fake := &fakeConversations{answer: func(_ int, _ string, w http.ResponseWriter) { streamed(w, "conv_1") }}
+	reply, err := testThread(fake.serve(t)).Continue(context.Background(), adapters.ThreadTurn{Input: "x"})
+	if !errors.Is(err, adapters.ErrBadReply) {
+		t.Fatalf("got %v, want a bad reply", err)
+	}
+	if reply.Usage.OutputTokens != 4 || reply.Continuation.ID != "conv_1" {
+		t.Errorf("reply = %+v, want it billed, on conv_1", reply)
+	}
+}

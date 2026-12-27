@@ -570,6 +570,7 @@
     "cancel": "ሰርዝ",
     "close": "ዕጽው",
     "copyGame": "ጨዋታ ኮፒ ግበር",
+    "copyVersion": "ስሪት ቅዳሕ",
     "costs": {
       "empty": "ኣብዚ ወርሒ እዚ ኣብዚ ዋላ ሓንቲ ኣይተጠቐመን።",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "ዕጸው",
       "collapse": "ኣጠቓልል",
       "context": "ኣውድ",
+      "copyDebug": "ሓበሬታ ምእራም ጌጋታት ቅዳሕ",
       "costNote": "ብመሰረት ዋጋታት ዕለት {{date}} ዝተገመተ። ናይ ኣቕራቢ AI ናይ ብሓቂ ክፍሊት ክፈላለ ይኽእል።",
       "costNoteUndated": "እዚ ግምት እዩ። ናይ ኣቕራቢ AI ናይ ብሓቂ ክፍሊት ክፈላለ ይኽእል።",
       "costSoFar": "ክሳብ ሕጂ ዘሎ ወጻኢ",
+      "debugCopied": "ተቐዲሑ",
       "empty": "ክሳብ ሕጂ ሓደ ነገር እውን ኣይተካየደን።",
       "endOfUtterance": "(መወዳእታ ዘረባ)",
       "expand": "ዘርግሕ",
@@ -2658,6 +2661,7 @@
       "connecting": "ሪሌይ፡ ኣይሰርሕን ኣሎ"
     },
     "screen": {
+      "back": "ተመለስ",
       "input": "እንታይ ትገብር?",
       "pictures": "ስእልታት",
       "pipeline": "መስርሕ",

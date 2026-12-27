@@ -570,6 +570,7 @@
     "cancel": "Zrušit",
     "close": "Zavřít",
     "copyGame": "Kopírovat hru",
+    "copyVersion": "Kopírovat verzi",
     "costs": {
       "empty": "V tomto měsíci se zde nic nespotřebovalo.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Zavřít",
       "collapse": "Sbalit",
       "context": "kontext",
+      "copyDebug": "Kopírovat informace pro ladění",
       "costNote": "Odhad podle cen ke dni {{date}}. Skutečné vyúčtování od poskytovatele AI se může lišit.",
       "costNoteUndated": "Jde o odhad. Skutečné vyúčtování od poskytovatele AI se může lišit.",
       "costSoFar": "Dosavadní náklady",
+      "debugCopied": "Zkopírováno",
       "empty": "Zatím nic neproběhlo.",
       "endOfUtterance": "(konec promluvy)",
       "expand": "Rozbalit",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: není spuštěn"
     },
     "screen": {
+      "back": "Zpět",
       "input": "Co uděláš?",
       "pictures": "Obrázky",
       "pipeline": "průběh",

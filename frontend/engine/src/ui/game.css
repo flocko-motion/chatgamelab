@@ -103,6 +103,8 @@ main {
   background: var(--game-header-font, #1a1a2e);
   border-color: var(--game-header-font, #1a1a2e);
 }
+/* Out of the game, where the web app hides its own bar (low.css). */
+.back { display: none; }
 /* The game bar stays one line: on a narrow game half the tools are icons. */
 @container (max-width: 30rem) {
   .tool-label { display: none; }
@@ -1077,7 +1079,8 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
   stroke: none;
 }
 
-.input-wrap { position: relative; flex: 1; display: flex; }
+/* May shrink below the text box's own width, or it sticks out of the bar on a phone. */
+.input-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
 
 .input-wrap input {
   flex: 1;
@@ -1138,6 +1141,8 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 .lightbox img {
   width: 100vw;
   height: 100vh;
+  /* What is seen, without the browser's own bars. */
+  height: 100dvh;
   padding: 2vmin;
   box-sizing: border-box;
   object-fit: contain;

@@ -104,7 +104,12 @@ func TestAdventureFlow(t *testing.T) {
 		t.Errorf("opening picture %q", got)
 	}
 	// The prose streams as it is spoken; the transcript is the prose.
-	if chunk := receiveLine(t, streamOf(a, "audio"), "the opening's narration"); len(chunk) == 0 || len(chunk)%2 != 0 {
+	// Its first frame is the discard of whatever a reply before still plays.
+	audio := streamOf(a, "audio")
+	if chunk := receiveLine(t, audio, "the discard before the narration"); len(chunk) != 0 {
+		t.Errorf("the narration began with %d bytes, want the discard", len(chunk))
+	}
+	if chunk := receiveLine(t, audio, "the opening's narration"); len(chunk) == 0 || len(chunk)%2 != 0 {
 		t.Errorf("audio of %d bytes, want spoken PCM16", len(chunk))
 	}
 

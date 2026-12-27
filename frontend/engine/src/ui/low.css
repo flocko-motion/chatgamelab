@@ -1,0 +1,68 @@
+/* A phone held sideways: a low, wide touch screen. The web app hides its own
+   bar there (features/play/hooks/useGameFrame.ts, the same condition), and
+   the game's bars and cards shrink, so most of the height is the story's.
+
+   The width keeps out a phone held upright with its keyboard open, and the
+   touch a low window on a computer. Structure only, so every theme keeps its
+   looks. A frame on another website lays itself out in embed.css. */
+@media (min-width: 35rem) and (max-height: 30rem) and (pointer: coarse) {
+  body:not([data-embedded]) main { --bar-height: 3.25rem !important; }
+
+  body:not([data-embedded]) main .game-header {
+    height: 2.25rem;
+    padding-block: 0;
+    padding-inline: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+  body:not([data-embedded]) main .tool-toggle { min-height: 1.625rem; }
+
+  /* As high as the bar and wider than its arrow, so a thumb finds it. */
+  .back:not([hidden]) {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .back svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  body:not([data-embedded]) main .statusbar { padding-block: 0.2rem; }
+  /* A name and its value on one line, also where a theme stacks them. */
+  body:not([data-embedded]) main .field {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 0;
+    height: auto;
+    padding-block: 0.1rem;
+  }
+  body:not([data-embedded]) main .field > * { line-height: 1.35; }
+
+  body:not([data-embedded]) main .scenes { gap: 1rem; padding-block: 0.5rem; }
+  body:not([data-embedded]) main .feed { gap: 1rem; }
+  body:not([data-embedded]) main .divider { margin-block: -0.5rem; }
+  body:not([data-embedded]) main .game-scene,
+  body:not([data-embedded]) main .game-scene.with-image { gap: 1rem; padding: 0.75rem 1rem; }
+  body:not([data-embedded]) main .scene-image { width: 11rem; height: 11rem; }
+  body:not([data-embedded]) main .bubble { padding-block: 0.4rem; }
+
+  body:not([data-embedded]) main .scene-dock { padding-bottom: 0.4rem; }
+  body:not([data-embedded]) main .inline-input { padding-inline: 0.75rem; }
+  body:not([data-embedded]) main .input-wrap input { height: 2.25rem; }
+  body:not([data-embedded]) main .audio-button,
+  body:not([data-embedded]) main .hold-button:not(.hold-live) { width: 2.5rem; height: 2.5rem; }
+  body:not([data-embedded]) main .hold-live { height: 2.5rem; }
+}

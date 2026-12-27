@@ -570,6 +570,7 @@
     "cancel": "Anuluj",
     "close": "Zamknij",
     "copyGame": "Skopiuj grę",
+    "copyVersion": "Kopiuj wersję",
     "costs": {
       "empty": "W tym miesiącu nic tu nie zużyto.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Zamknij",
       "collapse": "Zwiń",
       "context": "kontekst",
+      "copyDebug": "Kopiuj informacje debugowania",
       "costNote": "Szacunek według cen z dnia {{date}}. Rzeczywisty rachunek od dostawcy AI może się różnić.",
       "costNoteUndated": "To szacunek. Rzeczywisty rachunek od dostawcy AI może się różnić.",
       "costSoFar": "Dotychczasowy koszt",
+      "debugCopied": "Skopiowano",
       "empty": "Nic jeszcze nie zostało uruchomione.",
       "endOfUtterance": "(koniec wypowiedzi)",
       "expand": "Rozwiń",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: nie działa"
     },
     "screen": {
+      "back": "Wstecz",
       "input": "Co robisz?",
       "pictures": "Obrazy",
       "pipeline": "przebieg",

@@ -9,6 +9,9 @@
   <body>
     <main>
       <header class="game-header" data-part="header">
+        <button id="back" class="back" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
         <div class="game-title">
           <strong id="title" data-part="title">…</strong>
         </div>
@@ -120,6 +123,8 @@
             <ol id="runs" class="runs"></ol>
           </div>
           <div id="panel-problems" class="tab-panel" role="tabpanel" aria-labelledby="tab-problems">
+            <button id="copy-debug" class="copy-debug" type="button"></button>
+            <textarea id="debug-text" class="debug-text" rows="8" readonly hidden></textarea>
             <div id="problems"></div>
           </div>
         </div>

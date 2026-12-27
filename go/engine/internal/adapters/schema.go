@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -60,49 +61,73 @@ func (s Schema) Has(name string) bool {
 // says where it does not fit. It knows the strict subset of JSON Schema the
 // engine asks for: strings and objects, required properties, and none other
 // allowed.
+//
+// A provider without a strict mode, as the Realtime API is, adds a property
+// or writes a number where a string belongs, though the reply says all it
+// should. Neither costs the reply: a property the schema does not allow is
+// left out of the fields, and a number or a boolean is taken as its text.
 func (s Schema) Check(reply string) (map[string]any, error) {
+	// Checked whole first: a decoder would take a reply with more after it.
+	if !json.Valid([]byte(reply)) {
+		return nil, fmt.Errorf("not JSON: %w", json.Unmarshal([]byte(reply), new(any)))
+	}
+	decoder := json.NewDecoder(strings.NewReader(reply))
+	// A number keeps the digits it was written with.
+	decoder.UseNumber()
 	var v any
-	if err := json.Unmarshal([]byte(reply), &v); err != nil {
+	if err := decoder.Decode(&v); err != nil {
 		return nil, fmt.Errorf("not JSON: %w", err)
 	}
-	if err := conform(s.Body, v, "reply"); err != nil {
+	fitted, err := conform(s.Body, v, "reply")
+	if err != nil {
 		return nil, err
 	}
-	fields, _ := v.(map[string]any)
+	fields, _ := fitted.(map[string]any)
 	return fields, nil
 }
 
-func conform(schema map[string]any, v any, at string) error {
+// conform fits a value to its schema, and says where it cannot.
+func conform(schema map[string]any, v any, at string) (any, error) {
 	switch schema["type"] {
 	case "string":
-		if _, ok := v.(string); !ok {
-			return fmt.Errorf("%s: want a string", at)
+		switch value := v.(type) {
+		case string:
+			return value, nil
+		case json.Number:
+			return value.String(), nil
+		case bool:
+			return strconv.FormatBool(value), nil
 		}
+		return nil, fmt.Errorf("%s: want a string", at)
 	case "object":
 		object, ok := v.(map[string]any)
 		if !ok {
-			return fmt.Errorf("%s: want an object", at)
+			return nil, fmt.Errorf("%s: want an object", at)
 		}
 		properties, _ := schema["properties"].(map[string]any)
 		for _, name := range names(schema["required"]) {
 			if _, has := object[name]; !has {
-				return fmt.Errorf("%s: %s is missing", at, name)
+				return nil, fmt.Errorf("%s: %s is missing", at, name)
 			}
 		}
+		fitted := make(map[string]any, len(object))
 		for name, value := range object {
 			property, known := properties[name].(map[string]any)
 			if !known {
-				if schema["additionalProperties"] == false {
-					return fmt.Errorf("%s: %s is not in the schema", at, name)
+				if schema["additionalProperties"] != false {
+					fitted[name] = value
 				}
 				continue
 			}
-			if err := conform(property, value, at+"."+name); err != nil {
-				return err
+			field, err := conform(property, value, at+"."+name)
+			if err != nil {
+				return nil, err
 			}
+			fitted[name] = field
 		}
+		return fitted, nil
 	}
-	return nil
+	return v, nil
 }
 
 // names reads a schema's list of names, built in Go or read from JSON.

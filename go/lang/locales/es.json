@@ -570,6 +570,7 @@
     "cancel": "Cancelar",
     "close": "Cerrar",
     "copyGame": "Copiar juego",
+    "copyVersion": "Copiar versión",
     "costs": {
       "empty": "Este mes no se ha consumido nada aquí.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Cerrar",
       "collapse": "Contraer",
       "context": "contexto",
+      "copyDebug": "Copiar información de depuración",
       "costNote": "Estimación según los precios del {{date}}. La factura real del proveedor de IA puede variar.",
       "costNoteUndated": "Es una estimación. La factura real del proveedor de IA puede variar.",
       "costSoFar": "Coste hasta ahora",
+      "debugCopied": "Copiado",
       "empty": "Todavía no se ha ejecutado nada.",
       "endOfUtterance": "(fin del enunciado)",
       "expand": "Expandir",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: no está en ejecución"
     },
     "screen": {
+      "back": "Volver",
       "input": "¿Qué haces?",
       "pictures": "Imágenes",
       "pipeline": "flujo",

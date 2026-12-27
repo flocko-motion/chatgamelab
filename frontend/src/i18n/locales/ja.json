@@ -570,6 +570,7 @@
     "cancel": "キャンセル",
     "close": "閉じる",
     "copyGame": "ゲームをコピー",
+    "copyVersion": "バージョンをコピー",
     "costs": {
       "empty": "この月はここでの利用がありません。",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "閉じる",
       "collapse": "折りたたむ",
       "context": "コンテキスト",
+      "copyDebug": "デバッグ情報をコピー",
       "costNote": "{{date}}時点の価格による概算です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
       "costNoteUndated": "概算です。AIプロバイダーからの実際の請求額とは異なる場合があります。",
       "costSoFar": "これまでの費用",
+      "debugCopied": "コピーしました",
       "empty": "まだ何も実行されていません。",
       "endOfUtterance": "（発話終了）",
       "expand": "展開",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: 実行されていません"
     },
     "screen": {
+      "back": "戻る",
       "input": "どうする？",
       "pictures": "画像",
       "pipeline": "処理の流れ",

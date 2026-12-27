@@ -569,6 +569,7 @@
     "back": "Zurück",
     "cancel": "Abbrechen",
     "close": "Schließen",
+    "copyVersion": "Version kopieren",
     "copyGame": "Spiel kopieren",
     "create": "Erstellen",
     "delete": "Löschen",
@@ -2434,6 +2435,7 @@
       "again": "Wieder Bilder erstellen"
     },
     "screen": {
+      "back": "Zurück",
       "pictures": "Bilder",
       "title": "Spiel · {{siteName}}",
       "theme": "Design",
@@ -2515,6 +2517,8 @@
       "injectionFailed": "Konnte nicht gesendet werden"
     },
     "insights": {
+      "copyDebug": "Debug-Infos kopieren",
+      "debugCopied": "Kopiert",
       "label": "KI-Einblick",
       "show": "KI-Einblick zeigen",
       "hide": "KI-Einblick ausblenden",

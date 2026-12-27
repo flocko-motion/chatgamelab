@@ -570,6 +570,7 @@
     "cancel": "Anulo",
     "close": "Mbyll",
     "copyGame": "Kopjo lojën",
+    "copyVersion": "Kopjo versionin",
     "costs": {
       "empty": "Këtë muaj këtu nuk u përdor asgjë.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Mbyll",
       "collapse": "Palos",
       "context": "konteksti",
+      "copyDebug": "Kopjo informacionin e diagnostikimit",
       "costNote": "Vlerësim sipas çmimeve të datës {{date}}. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
       "costNoteUndated": "Ky është një vlerësim. Fatura reale e ofruesit të IA-së mund të ndryshojë.",
       "costSoFar": "Kostoja deri tani",
+      "debugCopied": "U kopjua",
       "empty": "Ende nuk është ekzekutuar asgjë.",
       "endOfUtterance": "(fundi i shprehjes)",
       "expand": "Zgjero",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: nuk po ekzekutohet"
     },
     "screen": {
+      "back": "Kthehu",
       "input": "Çfarë bën?",
       "pictures": "Figura",
       "pipeline": "rrjedha",

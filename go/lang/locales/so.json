@@ -570,6 +570,7 @@
     "cancel": "Jooji",
     "close": "Xir",
     "copyGame": "Nuqul Ciyaarta",
+    "copyVersion": "Koobiyee nooca",
     "costs": {
       "empty": "Bishan waxba halkan lagama isticmaalin.",
       "errors": {
@@ -2536,9 +2537,11 @@
       "close": "Xir",
       "collapse": "Laab",
       "context": "mawduuc",
+      "copyDebug": "Koobiyee macluumaadka cilad-saarista",
       "costNote": "Qiyaas ku salaysan qiimayaasha {{date}}. Biilka dhabta ah ee bixiyaha AI-gu wuu ka duwanaan karaa.",
       "costNoteUndated": "Tani waa qiyaas. Biilka dhabta ah ee bixiyaha AI-gu wuu ka duwanaan karaa.",
       "costSoFar": "Kharashka ilaa hadda",
+      "debugCopied": "La koobiyeeyay",
       "empty": "Weli waxba ma socon.",
       "endOfUtterance": "(dhammaadka hadalka)",
       "expand": "Ballaadhi",
@@ -2658,6 +2661,7 @@
       "connecting": "Relay: ma shaqaynayo"
     },
     "screen": {
+      "back": "Dib u noqo",
       "input": "Maxaad samaynaysaa?",
       "pictures": "Sawirro",
       "pipeline": "hab-socod",

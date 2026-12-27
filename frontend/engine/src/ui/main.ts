@@ -9,9 +9,9 @@ import { explain, holdsToTalk, narration } from "../state.js";
 import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
-import { mountEmbed } from "./embed.js";
+import { mountEmbed, tellPlatform } from "./embed.js";
 import { sessionAddress } from "../embed.js";
-import { AudioIO } from "./audio.js";
+import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
 import { HoldToTalk, LiveHold } from "./talk.js";
 import { Collapsibles } from "./collapse.js";
@@ -23,6 +23,7 @@ import { Insights } from "./insights.js";
 import { InsightsTabs } from "./tabs.js";
 import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
+import { CopyDebug } from "./copy-debug.js";
 import { PicturesSwitch } from "./pictures.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -84,7 +85,13 @@ let recover = (): void => {};
 
 // The speaker plays a spoken reply's audio as it arrives over the session's
 // connection, as an Adventure's narration does; it also records push-to-talk.
-const audio = new AudioIO(new URL("./mic-worklet.js", import.meta.url).href);
+const audio = new AudioIO(new URL("./mic-worklet.js", import.meta.url).href, handedContext());
+// Sound may only start with a touch, and any will do. A live conversation has
+// its own connection for sound, so there is nothing to wake.
+for (const touch of ["touchend", "click", "keydown"]) {
+  document.addEventListener(touch, () => narration(playback.state) && audio.wake(), { capture: true, passive: true });
+}
+window.addEventListener("pagehide", () => audio.release());
 // Tapped, so a dev server's debug recorder sees every frame; on any other
 // server nobody listens.
 const transport = new TappedTransport(new WebSocketTransport(liveURL(session, location.origin), () => recover()));
@@ -147,6 +154,13 @@ const problems = new Problems(
   (source) => !!playback.state.topology?.nodes.some((node) => node.name === source),
 );
 
+const copyDebug = new CopyDebug(
+  required<HTMLButtonElement>("#copy-debug"),
+  required<HTMLTextAreaElement>("#debug-text"),
+  session,
+  () => playback.state,
+);
+
 const view = new View({
   root: required<HTMLElement>("main"),
   title: required<HTMLElement>("#title"),
@@ -186,7 +200,14 @@ const view = new View({
     tabs.select("usage");
   },
   onEdgeClick: (from, to, kind) => pick(() => details.showEdge(from, to, kind)),
+  onEnlarged: (open) => tellPlatform({ type: "cgl-picture", open }),
 });
+
+// The way out of the game, for a player the web app has somewhere to take
+// (`?back`); it shows where the web app hides its own bar (low.css).
+const back = required<HTMLButtonElement>("#back");
+back.hidden = !params.has("back");
+back.addEventListener("click", () => tellPlatform({ type: "cgl-leave" }));
 
 const insights = new Insights({
   toggle: required<HTMLButtonElement>("#insights-toggle"),
@@ -347,6 +368,7 @@ void playback.restore(session).then(async () => {
     liveHold.refresh();
     insights.relabel();
     tabs.relabel();
+    copyDebug.relabel();
     collapsibles.relabel();
     debugging?.relabel();
     view.render(playback.state);
