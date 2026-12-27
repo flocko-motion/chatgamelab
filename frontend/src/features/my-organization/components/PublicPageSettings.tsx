@@ -138,12 +138,14 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
             {t("myOrganization.publicPage.showLink")}
           </Button>
           {workshop.public && savedSlug && (
-            <Anchor href={url} target="_blank" rel="noopener" size="xs">
-              <Group gap={4}>
-                <IconExternalLink size={14} />
-                {t("myOrganization.publicPage.open")}
-              </Group>
-            </Anchor>
+            <FinePrint component="span">
+              <Anchor href={url} target="_blank" rel="noopener" inherit>
+                <Group gap={4}>
+                  <IconExternalLink size={14} />
+                  {t("myOrganization.publicPage.open")}
+                </Group>
+              </Anchor>
+            </FinePrint>
           )}
         </Group>
         {!workshop.public && (

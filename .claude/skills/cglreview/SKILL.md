@@ -86,6 +86,11 @@ Check these wherever they apply; a hit raises the file's rating to at least
   (filling in, quieter, hideable) is no reason for its own stream. A port
   is named for what it carries, never reused under a name meant for
   something else. A hit is **decide**.
+- **Text and fields are chosen by intent.** The linters catch a font size set
+  in place, not a wrong choice: check that a typography component fits what
+  the text is, rather than being picked for its size, and that a new
+  `eslint-disable` or `stylelint-disable` for a font size gives a reason that
+  holds (`docs/rules/semantic-components.md`).
 - **It fits the work under way.** Search the open issues, epics, pull requests
   and worktrees for the same feature or data, and read the decisions in their
   comments and hand-offs. A second mechanism for what an epic builds, or a

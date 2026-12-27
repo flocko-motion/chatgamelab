@@ -51,7 +51,7 @@ export function AppFooter({ showVersion = true, darkMode = false }: AppFooterPro
                   <HelperText key="credit" c={textColor}>
                     {t('footer.programmedBy')}{' '}
                     {branding.creditUrl ? (
-                      <Anchor href={branding.creditUrl} target="_blank" size="sm" c={linkColor}>
+                      <Anchor href={branding.creditUrl} target="_blank" inherit c={linkColor}>
                         {branding.creditName}
                       </Anchor>
                     ) : (
@@ -62,7 +62,7 @@ export function AppFooter({ showVersion = true, darkMode = false }: AppFooterPro
                 branding.operatorName && (
                   <HelperText key="operator" c={textColor}>
                     {branding.operatorUrl ? (
-                      <Anchor href={branding.operatorUrl} target="_blank" size="sm" c={linkColor}>
+                      <Anchor href={branding.operatorUrl} target="_blank" inherit c={linkColor}>
                         {branding.operatorName}
                       </Anchor>
                     ) : (
@@ -72,7 +72,7 @@ export function AppFooter({ showVersion = true, darkMode = false }: AppFooterPro
                 ),
                 branding.contactUrl && (
                   <HelperText key="contact" c={textColor}>
-                    <Anchor href={branding.contactUrl} target="_blank" size="sm" c={linkColor}>
+                    <Anchor href={branding.contactUrl} target="_blank" inherit c={linkColor}>
                       {t('header.contact')}
                     </Anchor>
                   </HelperText>

@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { GenericButtonWithText } from "@components/buttons";
 import { SettingChoice } from "@components/SettingField";
-import { BodyText, HelperText, Label } from "@components/typography";
+import { BodyText, HelperText, ItemText, Label } from "@components/typography";
 import { EMBED_STYLING_DOCS_URL } from "../../lib/embedSnippet";
 import type { EmbedPanel } from "../../hooks/useEmbedPanel";
 import type { Mode } from "@/api/types";
@@ -42,12 +42,14 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
       {panel.noPages && (
         <Stack gap={4}>
           <HelperText c="orange.8">{t("games.editor.embed.noPages")}</HelperText>
-          <Anchor
-            size="sm"
-            renderRoot={(props) => <Link {...props} to="/my-organization/" search={{ tab: "pages" }} />}
-          >
-            {t("games.editor.embed.registerPage")}
-          </Anchor>
+          <ItemText>
+            <Anchor
+              inherit
+              renderRoot={(props) => <Link {...props} to="/my-organization/" search={{ tab: "pages" }} />}
+            >
+              {t("games.editor.embed.registerPage")}
+            </Anchor>
+          </ItemText>
         </Stack>
       )}
       {panel.waitingForApproval && (
@@ -124,9 +126,11 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
                 )}
               </CopyButton>
               <HelperText>{t("games.editor.embed.offNote")}</HelperText>
-              <Anchor href={EMBED_STYLING_DOCS_URL} target="_blank" rel="noopener noreferrer" size="sm">
-                {t("games.editor.embed.styleLink")}
-              </Anchor>
+              <ItemText>
+                <Anchor href={EMBED_STYLING_DOCS_URL} target="_blank" rel="noopener noreferrer" inherit>
+                  {t("games.editor.embed.styleLink")}
+                </Anchor>
+              </ItemText>
             </Stack>
           )}
         </Stack>

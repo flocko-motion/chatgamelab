@@ -2,7 +2,7 @@ import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Container, Group, Alert, Box } from '@mantine/core';
 import { DangerButton } from './buttons';
-import { SectionTitle, HelperText, LeadText } from './typography';
+import { SectionTitle, FinePrint, HelperText, LeadText } from './typography';
 import { uiLogger } from '../../config/logger';
 
 interface Props {
@@ -82,21 +82,16 @@ export class ErrorBoundary extends Component<Props, State> {
                   <HelperText>
                     Error Details (Development Mode):
                   </HelperText>
-                  <Box
-                    component="pre"
-                    style={{
-                      whiteSpace: 'pre-wrap',
-                      fontFamily: 'monospace',
-                      fontSize: '12px',
-                      maxHeight: '200px',
-                      overflow: 'auto',
-                      margin: 0,
-                      color: 'var(--mantine-color-red-7)',
-                    }}
+                  <FinePrint
+                    component="div"
+                    ff="monospace"
+                    c="red.7"
+                    mah={200}
+                    style={{ whiteSpace: 'pre-wrap', overflow: 'auto' }}
                   >
                     {this.state.error.toString()}
                     {this.state.errorInfo && this.state.errorInfo.componentStack}
-                  </Box>
+                  </FinePrint>
                 </Box>
               )}
 

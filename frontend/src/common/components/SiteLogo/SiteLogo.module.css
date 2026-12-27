@@ -37,6 +37,7 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- the name scales with the logo */
   font-size: calc(var(--s) * 0.48);
   white-space: nowrap;
   overflow: hidden;
@@ -45,6 +46,7 @@
 }
 
 .stacked .name {
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- the name scales with the logo */
   font-size: calc(var(--s) * 0.3);
   white-space: normal;
   text-align: center;

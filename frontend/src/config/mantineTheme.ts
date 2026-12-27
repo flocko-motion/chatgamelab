@@ -229,6 +229,14 @@ export const mantineTheme = createTheme({
       classNames: { root: classes.alert, title: classes.alertTitle, message: classes.alertMessage },
     },
 
+    List: {
+      defaultProps: { size: 'sm' },
+    },
+
+    Spoiler: {
+      styles: { control: { fontSize: 'var(--mantine-font-size-sm)' } },
+    },
+
     Tooltip: {
       defaultProps: {
         color: 'ink',

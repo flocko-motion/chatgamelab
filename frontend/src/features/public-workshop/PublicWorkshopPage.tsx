@@ -185,7 +185,6 @@ function AboutSite() {
         maxHeight={0}
         showLabel={t("publicWorkshop.about.more")}
         hideLabel={t("publicWorkshop.about.less")}
-        styles={{ control: { fontSize: "var(--mantine-font-size-sm)" } }}
       >
         <HelperText c="dimmed" mt="xs">
           {t("publicWorkshop.about.details")}{" "}
@@ -193,7 +192,7 @@ function AboutSite() {
             href={branding.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            size="sm"
+            inherit
           >
             {t("publicWorkshop.about.link")}
           </Anchor>

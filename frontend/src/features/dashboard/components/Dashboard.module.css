@@ -71,6 +71,7 @@
   min-height: 1.2em;
   font-family: var(--mantine-font-family-headings);
   font-weight: 800;
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- the greeting grows with the window */
   font-size: clamp(28px, 3.4vw, 44px);
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -158,7 +159,7 @@
 
 .sectionHead h2 {
   margin: 0;
-  font-size: 26px;
+  font-size: var(--mantine-h2-font-size);
 }
 
 @media (max-width: 48em) {
@@ -271,7 +272,7 @@
   padding: 16px 18px;
   border-bottom: 1px dashed var(--mantine-color-gray-3);
   font-family: var(--mantine-font-family-monospace);
-  font-size: 13px;
+  font-size: var(--mantine-font-size-xs);
   color: var(--mantine-color-gray-6);
 }
 
@@ -291,7 +292,7 @@
 .number b {
   font-family: var(--mantine-font-family-headings);
   font-weight: 800;
-  font-size: 34px;
+  font-size: var(--mantine-h1-font-size);
   line-height: 1;
   color: var(--mantine-color-ink-5);
 }
@@ -351,7 +352,7 @@
 .rankNo {
   font-family: var(--mantine-font-family-headings);
   font-weight: 800;
-  font-size: 28px;
+  font-size: var(--mantine-h2-font-size);
   color: var(--mantine-color-accent-8);
 }
 
@@ -378,12 +379,8 @@
 }
 
 @media (max-width: 48em) {
-  .greeting {
-    font-size: 28px;
-  }
-
   .number b {
-    font-size: 28px;
+    font-size: var(--mantine-h2-font-size);
   }
 }
 

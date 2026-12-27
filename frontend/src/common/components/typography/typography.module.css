@@ -17,7 +17,7 @@
 
 .kicker {
   font-family: var(--mantine-font-family-monospace);
-  font-size: 13px;
+  font-size: var(--mantine-font-size-xs);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--mantine-color-gray-5);
@@ -25,7 +25,7 @@
 
 .kicker[data-hand] {
   font-family: 'Caveat', cursive;
-  font-size: 24px;
+  font-size: var(--mantine-h3-font-size);
   text-transform: none;
   letter-spacing: 0;
   color: var(--mantine-color-highlight-7);
@@ -33,6 +33,6 @@
 
 @media (max-width: 48em) {
   .kicker[data-hand] {
-    font-size: 20px;
+    font-size: var(--mantine-font-size-xl);
   }
 }

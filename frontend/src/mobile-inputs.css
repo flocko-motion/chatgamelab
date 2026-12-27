@@ -1,4 +1,5 @@
-/* Prevent iOS Safari auto-zoom on input focus (triggers when font-size < 16px).
+/* Prevent iOS Safari auto-zoom on input focus (triggers when font-size < 16px,
+   so the theme's md must stay at 16px or more).
    Mantine v8 uses CSS modules (hashed classes), so we target elements via
    the data-variant attribute that Mantine's Box renders on all input elements.
 
@@ -17,6 +18,6 @@
   select,
   input[data-variant],
   textarea[data-variant] {
-    font-size: 16px !important;
+    font-size: var(--mantine-font-size-md) !important;
   }
 }

@@ -3,6 +3,7 @@ import {
   CopyButton,
   Group,
   Stack,
+  // eslint-disable-next-line no-restricted-imports -- the code grows with the screen, to be photographed
   Text,
   Tooltip,
 } from "@mantine/core";
@@ -45,6 +46,7 @@ export function GuestCodeDisplay({
             ff="monospace"
             fw={700}
             style={{
+              // eslint-disable-next-line no-restricted-syntax -- the code grows with the screen, to be photographed
               fontSize: "clamp(1.3rem, 4vw, 2rem)",
               // break-word, not break-all: a break inside a word makes the code
               // unreadable in a photo.

@@ -7,7 +7,9 @@ import {
   Group,
   Modal,
   Stack,
+  // eslint-disable-next-line no-restricted-imports -- read from across a room: the text grows with the screen
   Text,
+  // eslint-disable-next-line no-restricted-imports -- as above
   Title,
   Tooltip,
 } from "@mantine/core";
@@ -79,7 +81,12 @@ export function FullscreenQrOverlay({
         style={{ background: `var(--mantine-color-${color}-filled)` }}
       >
         {icon}
-        <Title order={2} c="white" style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.8rem)" }}>
+        <Title
+          order={2}
+          c="white"
+          // eslint-disable-next-line no-restricted-syntax -- grows with the screen
+          style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.8rem)" }}
+        >
           {title}
         </Title>
       </Group>
@@ -88,6 +95,7 @@ export function FullscreenQrOverlay({
           <Text
             c="#333333"
             ta="center"
+            // eslint-disable-next-line no-restricted-syntax -- grows with the screen
             style={{ fontSize: "clamp(1rem, 2.2vw, 1.5rem)" }}
           >
             {description}
@@ -105,6 +113,7 @@ export function FullscreenQrOverlay({
               ta="center"
               c="#000000"
               style={{
+                // eslint-disable-next-line no-restricted-syntax -- grows with the screen
                 fontSize: "clamp(1rem, 3vw, 2.2rem)",
                 wordBreak: "break-all",
               }}
@@ -118,6 +127,7 @@ export function FullscreenQrOverlay({
               ta="center"
               c="#000000"
               style={{
+                // eslint-disable-next-line no-restricted-syntax -- grows with the screen
                 fontSize: "clamp(1rem, 3vw, 2.2rem)",
                 wordBreak: "break-all",
               }}

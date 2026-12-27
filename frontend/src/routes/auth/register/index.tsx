@@ -112,7 +112,7 @@ function RegisterComponent() {
               {t("registerPage.alreadyHaveAccount", "Already have an account?")}{" "}
               <Anchor
                 component="button"
-                size="sm"
+                inherit
                 onClick={() => router.navigate({ to: ROUTES.AUTH_LOGIN })}
               >
                 {t("registerPage.loginLink", "Log in")}
@@ -153,7 +153,7 @@ function RegisterComponent() {
                     href={branding.termsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    size="sm"
+                    inherit
                   >
                     {t("registerPage.termsOfService", "Terms of Service")}
                   </Anchor>{" "}
@@ -162,7 +162,7 @@ function RegisterComponent() {
                     href={branding.privacyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    size="sm"
+                    inherit
                   >
                     {t("registerPage.privacyPolicy", "Privacy Policy")}
                   </Anchor>
@@ -211,7 +211,7 @@ function RegisterComponent() {
               <SectionTitle>{t("registerPage.organizationTitle")}</SectionTitle>
               <BodyText>{t("registerPage.organizationIntro")}</BodyText>
             </Stack>
-            <List size="sm" spacing="xs" type="ordered">
+            <List spacing="xs" type="ordered">
               <List.Item>{t("registerPage.organizationStep1")}</List.Item>
               <List.Item>{t("registerPage.organizationStep2")}</List.Item>
               <List.Item>{t("registerPage.organizationStep3")}</List.Item>
@@ -220,7 +220,7 @@ function RegisterComponent() {
               {t("registerPage.organizationExistingAccount")}{" "}
               <Anchor
                 component="button"
-                size="sm"
+                inherit
                 onClick={() => router.navigate({ to: ROUTES.AUTH_LOGIN })}
               >
                 {t("registerPage.loginLink", "Log in")}

@@ -46,6 +46,7 @@
   opacity: 0.35;
   font-family: var(--mantine-font-family-headings);
   font-weight: 800;
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- the initial is drawn in the cover's SVG units */
   font-size: 72px;
 }
 

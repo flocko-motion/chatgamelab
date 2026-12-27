@@ -129,6 +129,11 @@ jobs:
         run: npx tsc -b
         working-directory: ./frontend
 
+      - name: Lint
+        id: lint
+        run: npm run lint && npm run lint:css
+        working-directory: ./frontend
+
       - name: Playback-engine type check
         id: engine-typecheck
         run: npm run engine:typecheck
@@ -155,15 +160,18 @@ jobs:
       - name: Frontend Summary
         if: always()
         run: |
-          if [ "${{ steps.typecheck.outcome }}" == "success" ] && [ "${{ steps.engine-typecheck.outcome }}" == "success" ] && [ "${{ steps.engine-test.outcome }}" == "success" ] && [ "${{ steps.build.outcome }}" == "success" ] && [ "${{ steps.head.outcome }}" == "success" ]; then
+          if [ "${{ steps.typecheck.outcome }}" == "success" ] && [ "${{ steps.lint.outcome }}" == "success" ] && [ "${{ steps.engine-typecheck.outcome }}" == "success" ] && [ "${{ steps.engine-test.outcome }}" == "success" ] && [ "${{ steps.build.outcome }}" == "success" ] && [ "${{ steps.head.outcome }}" == "success" ]; then
             echo "✅ Frontend checks passed!"
             echo "## ✅ Frontend Check Results" >> $GITHUB_STEP_SUMMARY
-            echo "TypeScript, playback-engine, build and page head checks passed successfully." >> $GITHUB_STEP_SUMMARY
+            echo "TypeScript, lint, playback-engine, build and page head checks passed successfully." >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Frontend checks failed!"
             echo "## ❌ Frontend Check Results" >> $GITHUB_STEP_SUMMARY
             if [ "${{ steps.typecheck.outcome }}" != "success" ]; then
               echo "- TypeScript type check failed" >> $GITHUB_STEP_SUMMARY
+            fi
+            if [ "${{ steps.lint.outcome }}" != "success" ]; then
+              echo "- Lint failed" >> $GITHUB_STEP_SUMMARY
             fi
             if [ "${{ steps.engine-typecheck.outcome }}" != "success" ]; then
               echo "- Playback-engine type check failed" >> $GITHUB_STEP_SUMMARY

@@ -103,6 +103,7 @@ export function EnterCodePage({ initialCode }: EnterCodePageProps) {
                 value={input}
                 onChange={(e) => setInput(e.currentTarget.value)}
                 placeholder={t("enterCode.placeholder")}
+                // eslint-disable-next-line no-restricted-syntax -- the code is the one thing on this page
                 size="lg"
                 autoFocus
                 autoComplete="off"
