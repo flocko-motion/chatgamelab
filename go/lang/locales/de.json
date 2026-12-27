@@ -2136,6 +2136,41 @@
         "privacyNote": "Bitte gib hier nichts Privates ein, zum Beispiel deinen vollen Namen, deine Adresse oder deine Telefonnummer.",
         "consentText": "Ich bin einverstanden, dass das bisherige Gespräch, auch das, was ich geschrieben habe, und technische Details dieser Sitzung dauerhaft mit meinem Feedback gespeichert werden. Wem dieses Formular gehört und wer diese Website betreibt, kann sie lesen.",
         "privacyPolicy": "Mehr dazu in der Datenschutzerklärung: {{url}}"
+      },
+      "responses": {
+        "time": "Zeit",
+        "form": "Formular",
+        "organisation": "Organisation",
+        "workshop": "Workshop",
+        "game": "Spiel",
+        "session": "Sitzung",
+        "shared": "Geteilt",
+        "answers": "Antworten",
+        "transcript": "Transkript",
+        "log": "Protokoll",
+        "noAnswers": "Keine Frage wurde beantwortet.",
+        "empty": "Noch kein Feedback.",
+        "noResults": "Kein Feedback passt zu deinen Filtern.",
+        "loadError": "Das Feedback konnte nicht geladen werden.",
+        "download": "Herunterladen",
+        "deleteOne": {
+          "title": "Feedback löschen",
+          "message": "Das Feedback zu „{{game}}“ vom {{time}} löschen? Das kann nicht rückgängig gemacht werden."
+        },
+        "deleteAll": {
+          "title": "Gefilterte löschen",
+          "message": "Rückmeldungen, die der aktuelle Filter zeigt: {{count}}. Alle löschen? Das kann nicht rückgängig gemacht werden."
+        },
+        "sort": {
+          "createdAt-desc": "Zeit (neueste)",
+          "createdAt-asc": "Zeit (älteste)",
+          "form-asc": "Formular (A-Z)",
+          "form-desc": "Formular (Z-A)",
+          "workshop-asc": "Workshop (A-Z)",
+          "workshop-desc": "Workshop (Z-A)",
+          "game-asc": "Spiel (A-Z)",
+          "game-desc": "Spiel (Z-A)"
+        }
       }
     }
   },

@@ -726,6 +726,41 @@
           "responseCount-desc": "Más respuestas"
         },
         "summary": "Preguntas: {{questions}} · Respuestas: {{responses}}"
+      },
+      "responses": {
+        "answers": "Respuestas",
+        "deleteAll": {
+          "message": "Comentarios que muestra el filtro actual: {{count}}. ¿Eliminarlos todos? Esto no se puede deshacer.",
+          "title": "Eliminar filtrados"
+        },
+        "deleteOne": {
+          "message": "¿Eliminar los comentarios sobre «{{game}}» del {{time}}? Esto no se puede deshacer.",
+          "title": "Eliminar comentarios"
+        },
+        "download": "Descargar",
+        "empty": "Aún no hay comentarios.",
+        "form": "Formulario",
+        "game": "Juego",
+        "loadError": "No se han podido cargar los comentarios.",
+        "log": "Registro",
+        "noAnswers": "No se respondió ninguna pregunta.",
+        "noResults": "Ningún comentario coincide con tus filtros.",
+        "organisation": "Organización",
+        "session": "Sesión",
+        "shared": "Compartida",
+        "sort": {
+          "createdAt-asc": "Hora (más antiguo)",
+          "createdAt-desc": "Hora (más reciente)",
+          "form-asc": "Formulario (A-Z)",
+          "form-desc": "Formulario (Z-A)",
+          "game-asc": "Juego (A-Z)",
+          "game-desc": "Juego (Z-A)",
+          "workshop-asc": "Taller (A-Z)",
+          "workshop-desc": "Taller (Z-A)"
+        },
+        "time": "Hora",
+        "transcript": "Transcripción",
+        "workshop": "Taller"
       }
     },
     "footer": {

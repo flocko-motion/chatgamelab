@@ -10,9 +10,9 @@ import {
 } from '@mantine/core';
 import { IconAlertCircle, IconCoinEuro, IconUsers, IconSchool, IconKey, IconMessageCircle, IconShieldLock, IconWorld } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
-import { BodyText, HelperText, Label, PageTitle } from '@components/typography';
+import { BodyText, HelperText, Label, PageTitle, SectionTitle } from '@components/typography';
 import { TextButton } from '@components/buttons';
-import { FeedbackForms, ORGANISATION_FORM_LIST } from '@/features/feedback';
+import { FeedbackForms, FeedbackResponses, ORGANISATION_FORM_LIST } from '@/features/feedback';
 import { useOpenUsage } from '@/common/hooks/useOpenUsage';
 import { useOrganisation, useSystemConstraints, useUpdateOrganisation } from '@/api/hooks';
 import { useAuth } from '@/providers/AuthProvider';
@@ -144,6 +144,8 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
             <Stack gap="lg">
               <HelperText>{t('feedback.forms.organisationIntro')}</HelperText>
               <FeedbackForms preset={ORGANISATION_FORM_LIST} />
+              <SectionTitle>{t('feedback.forms.responses')}</SectionTitle>
+              <FeedbackResponses scope="organisation" />
             </Stack>
           </Tabs.Panel>
 

@@ -1,0 +1,14 @@
+.answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.session {
+  max-height: 60vh;
+  margin: 0;
+  overflow: auto;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: var(--mantine-font-size-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,5 @@
+import { downloadBlob } from "@/common/lib/download";
+
 /**
  * Get a date label for a game based on the current sort field.
  * Shows createdAt when sorting by createdAt, otherwise modifiedAt.
@@ -19,20 +21,6 @@ export function gameListDate(
   sortField: string,
 ): string | undefined {
   return sortField === "createdAt" ? game.meta?.createdAt : game.meta?.modifiedAt;
-}
-
-/**
- * Hands the browser a file to save.
- */
-export function downloadBlob(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
 }
 
 /**

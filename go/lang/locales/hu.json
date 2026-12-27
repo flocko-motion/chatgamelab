@@ -726,6 +726,41 @@
           "responseCount-desc": "Legtöbb kitöltés"
         },
         "summary": "Kérdések: {{questions}} · Kitöltések: {{responses}}"
+      },
+      "responses": {
+        "answers": "Válaszok",
+        "deleteAll": {
+          "message": "A jelenlegi szűrő által mutatott visszajelzések: {{count}}. Törlöd mindet? Ez nem vonható vissza.",
+          "title": "Szűrtek törlése"
+        },
+        "deleteOne": {
+          "message": "Törlöd a(z) „{{game}}” játékhoz tartozó visszajelzést ({{time}})? Ez nem vonható vissza.",
+          "title": "Visszajelzés törlése"
+        },
+        "download": "Letöltés",
+        "empty": "Még nincs visszajelzés.",
+        "form": "Űrlap",
+        "game": "Játék",
+        "loadError": "A visszajelzéseket nem sikerült betölteni.",
+        "log": "Napló",
+        "noAnswers": "Egyetlen kérdésre sem érkezett válasz.",
+        "noResults": "Nincs a szűrőknek megfelelő visszajelzés.",
+        "organisation": "Szervezet",
+        "session": "Munkamenet",
+        "shared": "Megosztva",
+        "sort": {
+          "createdAt-asc": "Időpont (legrégebbi)",
+          "createdAt-desc": "Időpont (legújabb)",
+          "form-asc": "Űrlap (A–Z)",
+          "form-desc": "Űrlap (Z–A)",
+          "game-asc": "Játék (A–Z)",
+          "game-desc": "Játék (Z–A)",
+          "workshop-asc": "Műhely (A–Z)",
+          "workshop-desc": "Műhely (Z–A)"
+        },
+        "time": "Időpont",
+        "transcript": "Átirat",
+        "workshop": "Műhely"
       }
     },
     "footer": {

@@ -726,6 +726,41 @@
           "responseCount-desc": "Tanggapan terbanyak"
         },
         "summary": "Pertanyaan: {{questions}} · Tanggapan: {{responses}}"
+      },
+      "responses": {
+        "answers": "Jawaban",
+        "deleteAll": {
+          "message": "Umpan balik yang ditampilkan filter saat ini: {{count}}. Hapus semuanya? Ini tidak dapat dibatalkan.",
+          "title": "Hapus yang difilter"
+        },
+        "deleteOne": {
+          "message": "Hapus umpan balik tentang \"{{game}}\" dari {{time}}? Ini tidak dapat dibatalkan.",
+          "title": "Hapus umpan balik"
+        },
+        "download": "Unduh",
+        "empty": "Belum ada umpan balik.",
+        "form": "Formulir",
+        "game": "Game",
+        "loadError": "Umpan balik gagal dimuat.",
+        "log": "Log",
+        "noAnswers": "Tidak ada pertanyaan yang dijawab.",
+        "noResults": "Tidak ada umpan balik yang cocok dengan filter Anda.",
+        "organisation": "Organisasi",
+        "session": "Sesi",
+        "shared": "Dibagikan",
+        "sort": {
+          "createdAt-asc": "Waktu (Terlama)",
+          "createdAt-desc": "Waktu (Terbaru)",
+          "form-asc": "Formulir (A-Z)",
+          "form-desc": "Formulir (Z-A)",
+          "game-asc": "Game (A-Z)",
+          "game-desc": "Game (Z-A)",
+          "workshop-asc": "Lokakarya (A-Z)",
+          "workshop-desc": "Lokakarya (Z-A)"
+        },
+        "time": "Waktu",
+        "transcript": "Transkrip",
+        "workshop": "Lokakarya"
       }
     },
     "footer": {

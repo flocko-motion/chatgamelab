@@ -726,6 +726,41 @@
           "responseCount-desc": "Più risposte"
         },
         "summary": "Domande: {{questions}} · Risposte: {{responses}}"
+      },
+      "responses": {
+        "answers": "Risposte",
+        "deleteAll": {
+          "message": "Feedback mostrati dal filtro attuale: {{count}}. Eliminarli tutti? Non può essere annullato.",
+          "title": "Elimina filtrati"
+        },
+        "deleteOne": {
+          "message": "Eliminare il feedback su \"{{game}}\" del {{time}}? Non può essere annullato.",
+          "title": "Elimina feedback"
+        },
+        "download": "Scarica",
+        "empty": "Ancora nessun feedback.",
+        "form": "Modulo",
+        "game": "Gioco",
+        "loadError": "Non è stato possibile caricare i feedback.",
+        "log": "Registro",
+        "noAnswers": "Nessuna domanda ha ricevuto risposta.",
+        "noResults": "Nessun feedback corrisponde ai tuoi filtri.",
+        "organisation": "Organizzazione",
+        "session": "Sessione",
+        "shared": "Condivisa",
+        "sort": {
+          "createdAt-asc": "Data e ora (dal più vecchio)",
+          "createdAt-desc": "Data e ora (dal più recente)",
+          "form-asc": "Modulo (A-Z)",
+          "form-desc": "Modulo (Z-A)",
+          "game-asc": "Gioco (A-Z)",
+          "game-desc": "Gioco (Z-A)",
+          "workshop-asc": "Laboratorio (A-Z)",
+          "workshop-desc": "Laboratorio (Z-A)"
+        },
+        "time": "Data e ora",
+        "transcript": "Trascrizione",
+        "workshop": "Laboratorio"
       }
     },
     "footer": {

@@ -726,6 +726,41 @@
           "responseCount-desc": "Meeste inzendingen"
         },
         "summary": "Vragen: {{questions}} · Inzendingen: {{responses}}"
+      },
+      "responses": {
+        "answers": "Antwoorden",
+        "deleteAll": {
+          "message": "Reacties die het huidige filter toont: {{count}}. Allemaal verwijderen? Dit kan niet ongedaan worden gemaakt.",
+          "title": "Gefilterde verwijderen"
+        },
+        "deleteOne": {
+          "message": "De feedback over \"{{game}}\" van {{time}} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+          "title": "Feedback verwijderen"
+        },
+        "download": "Downloaden",
+        "empty": "Nog geen feedback.",
+        "form": "Formulier",
+        "game": "Spel",
+        "loadError": "De feedback kon niet worden geladen.",
+        "log": "Logboek",
+        "noAnswers": "Er is geen vraag beantwoord.",
+        "noResults": "Geen feedback komt overeen met je filters.",
+        "organisation": "Organisatie",
+        "session": "Sessie",
+        "shared": "Gedeeld",
+        "sort": {
+          "createdAt-asc": "Tijd (oudste eerst)",
+          "createdAt-desc": "Tijd (nieuwste eerst)",
+          "form-asc": "Formulier (A-Z)",
+          "form-desc": "Formulier (Z-A)",
+          "game-asc": "Spel (A-Z)",
+          "game-desc": "Spel (Z-A)",
+          "workshop-asc": "Workshop (A-Z)",
+          "workshop-desc": "Workshop (Z-A)"
+        },
+        "time": "Tijd",
+        "transcript": "Transcript",
+        "workshop": "Workshop"
       }
     },
     "footer": {

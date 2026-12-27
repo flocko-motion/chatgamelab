@@ -726,6 +726,41 @@
           "responseCount-desc": "Največ odgovorov"
         },
         "summary": "Vprašanja: {{questions}} · Odgovori: {{responses}}"
+      },
+      "responses": {
+        "answers": "Odgovori",
+        "deleteAll": {
+          "message": "Povratne informacije, ki jih prikazuje trenutni filter: {{count}}. Želite izbrisati vse? Tega ni mogoče razveljaviti.",
+          "title": "Izbriši filtrirane"
+        },
+        "deleteOne": {
+          "message": "Želite izbrisati povratno informacijo o igri »{{game}}« z dne {{time}}? Tega ni mogoče razveljaviti.",
+          "title": "Izbriši povratno informacijo"
+        },
+        "download": "Prenesi",
+        "empty": "Povratnih informacij še ni.",
+        "form": "Obrazec",
+        "game": "Igra",
+        "loadError": "Povratnih informacij ni bilo mogoče naložiti.",
+        "log": "Dnevnik",
+        "noAnswers": "Na nobeno vprašanje ni bilo odgovorjeno.",
+        "noResults": "Nobena povratna informacija ne ustreza vašim filtrom.",
+        "organisation": "Organizacija",
+        "session": "Seja",
+        "shared": "V skupni rabi",
+        "sort": {
+          "createdAt-asc": "Čas (najstarejše)",
+          "createdAt-desc": "Čas (najnovejše)",
+          "form-asc": "Obrazec (A-Ž)",
+          "form-desc": "Obrazec (Ž-A)",
+          "game-asc": "Igra (A-Ž)",
+          "game-desc": "Igra (Ž-A)",
+          "workshop-asc": "Delavnica (A-Ž)",
+          "workshop-desc": "Delavnica (Ž-A)"
+        },
+        "time": "Čas",
+        "transcript": "Prepis",
+        "workshop": "Delavnica"
       }
     },
     "footer": {

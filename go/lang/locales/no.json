@@ -726,6 +726,41 @@
           "responseCount-desc": "Flest besvarelser"
         },
         "summary": "Spørsmål: {{questions}} · Besvarelser: {{responses}}"
+      },
+      "responses": {
+        "answers": "Svar",
+        "deleteAll": {
+          "message": "Tilbakemeldinger det gjeldende filteret viser: {{count}}. Slette alle? Dette kan ikke angres.",
+          "title": "Slett filtrerte"
+        },
+        "deleteOne": {
+          "message": "Slette tilbakemeldingen om \"{{game}}\" fra {{time}}? Dette kan ikke angres.",
+          "title": "Slett tilbakemelding"
+        },
+        "download": "Last ned",
+        "empty": "Ingen tilbakemeldinger ennå.",
+        "form": "Skjema",
+        "game": "Spill",
+        "loadError": "Tilbakemeldingene kunne ikke lastes inn.",
+        "log": "Logg",
+        "noAnswers": "Ingen spørsmål ble besvart.",
+        "noResults": "Ingen tilbakemeldinger samsvarer med filtrene dine.",
+        "organisation": "Organisasjon",
+        "session": "Sesjon",
+        "shared": "Delt",
+        "sort": {
+          "createdAt-asc": "Tid (eldst)",
+          "createdAt-desc": "Tid (nyest)",
+          "form-asc": "Skjema (A-Å)",
+          "form-desc": "Skjema (Å-A)",
+          "game-asc": "Spill (A-Å)",
+          "game-desc": "Spill (Å-A)",
+          "workshop-asc": "Workshop (A-Å)",
+          "workshop-desc": "Workshop (Å-A)"
+        },
+        "time": "Tid",
+        "transcript": "Utskrift",
+        "workshop": "Workshop"
       }
     },
     "footer": {

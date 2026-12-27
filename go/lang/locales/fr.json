@@ -726,6 +726,41 @@
           "responseCount-desc": "Le plus de réponses"
         },
         "summary": "Questions : {{questions}} · Réponses : {{responses}}"
+      },
+      "responses": {
+        "answers": "Réponses",
+        "deleteAll": {
+          "message": "Avis affichés par le filtre actuel : {{count}}. Les supprimer tous ? Ceci est irréversible.",
+          "title": "Supprimer les avis filtrés"
+        },
+        "deleteOne": {
+          "message": "Supprimer l’avis sur « {{game}} » du {{time}} ? Ceci est irréversible.",
+          "title": "Supprimer l’avis"
+        },
+        "download": "Télécharger",
+        "empty": "Aucun avis pour le moment.",
+        "form": "Formulaire",
+        "game": "Jeu",
+        "loadError": "Échec du chargement des avis.",
+        "log": "Journal",
+        "noAnswers": "Aucune question n’a reçu de réponse.",
+        "noResults": "Aucun avis ne correspond à vos filtres.",
+        "organisation": "Organisation",
+        "session": "Session",
+        "shared": "Partagée",
+        "sort": {
+          "createdAt-asc": "Date (plus ancien)",
+          "createdAt-desc": "Date (plus récent)",
+          "form-asc": "Formulaire (A-Z)",
+          "form-desc": "Formulaire (Z-A)",
+          "game-asc": "Jeu (A-Z)",
+          "game-desc": "Jeu (Z-A)",
+          "workshop-asc": "Atelier (A-Z)",
+          "workshop-desc": "Atelier (Z-A)"
+        },
+        "time": "Date",
+        "transcript": "Transcription",
+        "workshop": "Atelier"
       }
     },
     "footer": {

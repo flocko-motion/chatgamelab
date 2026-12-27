@@ -726,6 +726,41 @@
           "responseCount-desc": "응답 많은 순"
         },
         "summary": "질문: {{questions}} · 응답: {{responses}}"
+      },
+      "responses": {
+        "answers": "답변",
+        "deleteAll": {
+          "message": "현재 필터에 표시되는 피드백: {{count}}개. 모두 삭제하시겠습니까? 되돌릴 수 없습니다.",
+          "title": "필터링된 항목 삭제"
+        },
+        "deleteOne": {
+          "message": "{{time}}에 남긴 \"{{game}}\" 피드백을 삭제하시겠습니까? 되돌릴 수 없습니다.",
+          "title": "피드백 삭제"
+        },
+        "download": "다운로드",
+        "empty": "아직 피드백이 없습니다.",
+        "form": "양식",
+        "game": "게임",
+        "loadError": "피드백을 불러오지 못했습니다.",
+        "log": "로그",
+        "noAnswers": "답변한 질문이 없습니다.",
+        "noResults": "필터에 맞는 피드백이 없습니다.",
+        "organisation": "기관",
+        "session": "세션",
+        "shared": "공유됨",
+        "sort": {
+          "createdAt-asc": "시간 (오래된 순)",
+          "createdAt-desc": "시간 (최신 순)",
+          "form-asc": "양식 (A-Z)",
+          "form-desc": "양식 (Z-A)",
+          "game-asc": "게임 (A-Z)",
+          "game-desc": "게임 (Z-A)",
+          "workshop-asc": "워크숍 (A-Z)",
+          "workshop-desc": "워크숍 (Z-A)"
+        },
+        "time": "시간",
+        "transcript": "대본",
+        "workshop": "워크숍"
       }
     },
     "footer": {

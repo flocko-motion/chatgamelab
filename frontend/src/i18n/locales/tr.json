@@ -726,6 +726,41 @@
           "responseCount-desc": "En çok yanıt"
         },
         "summary": "Sorular: {{questions}} · Yanıtlar: {{responses}}"
+      },
+      "responses": {
+        "answers": "Yanıtlar",
+        "deleteAll": {
+          "message": "Geçerli filtrenin gösterdiği geri bildirimler: {{count}}. Tümü silinsin mi? Bu işlem geri alınamaz.",
+          "title": "Filtrelenenleri sil"
+        },
+        "deleteOne": {
+          "message": "\"{{game}}\" için {{time}} tarihli geri bildirim silinsin mi? Bu işlem geri alınamaz.",
+          "title": "Geri bildirimi sil"
+        },
+        "download": "İndir",
+        "empty": "Henüz geri bildirim yok.",
+        "form": "Form",
+        "game": "Oyun",
+        "loadError": "Geri bildirimler yüklenemedi.",
+        "log": "Günlük",
+        "noAnswers": "Hiçbir soru yanıtlanmadı.",
+        "noResults": "Filtrelerinizle eşleşen geri bildirim yok.",
+        "organisation": "Organizasyon",
+        "session": "Oturum",
+        "shared": "Paylaşıldı",
+        "sort": {
+          "createdAt-asc": "Zaman (En eski)",
+          "createdAt-desc": "Zaman (En yeni)",
+          "form-asc": "Form (A-Z)",
+          "form-desc": "Form (Z-A)",
+          "game-asc": "Oyun (A-Z)",
+          "game-desc": "Oyun (Z-A)",
+          "workshop-asc": "Atölye (A-Z)",
+          "workshop-desc": "Atölye (Z-A)"
+        },
+        "time": "Zaman",
+        "transcript": "Döküm",
+        "workshop": "Atölye"
       }
     },
     "footer": {

@@ -1165,6 +1165,25 @@
         ],
         "type": "object"
       },
+      "FeedbackFormChoice": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "institution": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
       "FeedbackFormFilter": {
         "enum": [
           "site"
@@ -1318,6 +1337,27 @@
           "kind",
           "options",
           "remember"
+        ],
+        "type": "object"
+      },
+      "FeedbackResponseChoicesView": {
+        "properties": {
+          "forms": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackFormChoice"
+            },
+            "type": "array"
+          },
+          "workshops": {
+            "items": {
+              "$ref": "#/components/schemas/NamedRef"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "forms",
+          "workshops"
         ],
         "type": "object"
       },
@@ -9976,7 +10016,7 @@
     },
     "/api/feedback/responses": {
       "delete": {
-        "description": "shows for the same filter and search, of those the caller may delete.\nWithout either it is refused (400).",
+        "description": "shows for the same filter and search, of those the caller may delete.\nWithout either it is refused (400). With the count the caller agreed to,\nit is refused (409, conflict) once the list shows another number: a\nresponse that came in meanwhile is not deleted unseen.",
         "operationId": "deleteApiFeedbackResponses",
         "parameters": [
           {
@@ -9998,6 +10038,14 @@
             "required": false,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "count",
+            "required": false,
+            "schema": {
+              "type": "integer"
             }
           }
         ],
@@ -10122,6 +10170,73 @@
           }
         ],
         "summary": "Lists a page of the feedback responses the"
+      }
+    },
+    "/api/feedback/responses/choices": {
+      "get": {
+        "description": "feedback responses the caller may list, by name: what the list's filters\ncan name. A workshop deleted since is among them.",
+        "operationId": "getApiFeedbackResponsesChoices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponseChoicesView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Returns the forms and workshops of the"
+      }
+    },
+    "/api/feedback/responses/zip": {
+      "get": {
+        "description": "It takes the list's filter and search as query parameters and holds every\nresponse the list shows for them: \u003cid\u003e.yaml each, \u003cid\u003e.transcript.txt and\n\u003cid\u003e.log.txt where the session was shared, responses.csv with all of them\nas one table, and README.txt, which explains the files. \u003cid\u003e is the\nresponse's id.",
+        "operationId": "getApiFeedbackResponsesZip",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Downloads feedback responses as a zip."
       }
     },
     "/api/feedback/responses/{id}": {

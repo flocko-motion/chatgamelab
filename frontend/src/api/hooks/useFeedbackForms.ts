@@ -54,7 +54,9 @@ export function useFeedbackForm(id: string | undefined) {
   });
 }
 
+/** The forms, and the responses, which name their form and are deleted with it. */
 function refreshForms(queryClient: QueryClient) {
+  queryClient.invalidateQueries({ queryKey: queryKeys.feedbackResponses });
   return queryClient.invalidateQueries({ queryKey: queryKeys.feedbackForms });
 }
 

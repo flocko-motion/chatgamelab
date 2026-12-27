@@ -13,8 +13,8 @@ const ORDERS = {
   defaultSort: { by: "name", dir: "asc" },
 } satisfies FeedbackFormListPreset;
 
-/** An organisation's feedback forms, as its head and staff see them. */
-export const ORGANISATION_FORM_LIST: FeedbackFormListPreset = ORDERS;
+/** An organisation's feedback forms, as its head and staff see them; the URL holds the responses' list below. */
+export const ORGANISATION_FORM_LIST: FeedbackFormListPreset = { ...ORDERS, inUrl: false };
 
 /** The site's own feedback forms, inside the admin's settings. */
 export const SITE_FORM_LIST: FeedbackFormListPreset = { ...ORDERS, base: ["site"], inUrl: false };

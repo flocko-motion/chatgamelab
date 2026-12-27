@@ -47,8 +47,8 @@ export function useOrganisationTabs({
     () =>
       ORGANISATION_TABS.filter(
         (t) =>
+          // Both lists are head and staff's, whom the page is for.
           t === "members" ||
-          // Its forms belong to the whole organisation.
           t === "feedback" ||
           (t === "workshops" && mayWorkshops) ||
           (t === "apikeys" && mayApiKeys) ||

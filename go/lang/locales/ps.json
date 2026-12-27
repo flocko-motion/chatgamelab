@@ -726,6 +726,41 @@
           "responseCount-desc": "تر ټولو ډېر نظرونه"
         },
         "summary": "پوښتنې: {{questions}} · رالېږل شوي نظرونه: {{responses}}"
+      },
+      "responses": {
+        "answers": "ځوابونه",
+        "deleteAll": {
+          "message": "هغه نظرونه چې اوسنی فلټر یې ښيي: {{count}}. ټول ړنګ شي؟ دا اقدام بېرته نه راګرځي.",
+          "title": "فلټر شوي ړنګول"
+        },
+        "deleteOne": {
+          "message": "د \"{{game}}\" په اړه د {{time}} نظر ړنګ شي؟ دا اقدام بېرته نه راګرځي.",
+          "title": "نظر ړنګول"
+        },
+        "download": "ښکته کول",
+        "empty": "تر اوسه هیڅ نظر نشته.",
+        "form": "فورمه",
+        "game": "لوبه",
+        "loadError": "نظرونه پورته نه شول.",
+        "log": "د پېښو ثبت",
+        "noAnswers": "هیڅ پوښتنه نه ده ځواب شوې.",
+        "noResults": "هیڅ نظر ستاسو له فلټرونو سره سمون نه لري.",
+        "organisation": "سازمان",
+        "session": "ناسته",
+        "shared": "شریکه شوې",
+        "sort": {
+          "createdAt-asc": "وخت (تر ټولو زاړه)",
+          "createdAt-desc": "وخت (تر ټولو نوي)",
+          "form-asc": "فورمه (A-Z)",
+          "form-desc": "فورمه (Z-A)",
+          "game-asc": "لوبه (A-Z)",
+          "game-desc": "لوبه (Z-A)",
+          "workshop-asc": "ورکشاپ (A-Z)",
+          "workshop-desc": "ورکشاپ (Z-A)"
+        },
+        "time": "وخت",
+        "transcript": "متن",
+        "workshop": "ورکشاپ"
       }
     },
     "footer": {

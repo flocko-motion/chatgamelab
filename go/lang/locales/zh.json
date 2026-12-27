@@ -726,6 +726,41 @@
           "responseCount-desc": "答卷最多"
         },
         "summary": "问题：{{questions}} · 答卷：{{responses}}"
+      },
+      "responses": {
+        "answers": "回答",
+        "deleteAll": {
+          "message": "当前筛选显示的反馈：{{count}} 条。全部删除吗？此操作无法撤销。",
+          "title": "删除筛选结果"
+        },
+        "deleteOne": {
+          "message": "要删除 {{time}} 关于“{{game}}”的反馈吗？此操作无法撤销。",
+          "title": "删除反馈"
+        },
+        "download": "下载",
+        "empty": "暂无反馈。",
+        "form": "表单",
+        "game": "游戏",
+        "loadError": "无法加载反馈。",
+        "log": "日志",
+        "noAnswers": "没有回答任何问题。",
+        "noResults": "没有符合筛选条件的反馈。",
+        "organisation": "组织",
+        "session": "会话",
+        "shared": "已共享",
+        "sort": {
+          "createdAt-asc": "时间（最早）",
+          "createdAt-desc": "时间（最新）",
+          "form-asc": "表单（A-Z）",
+          "form-desc": "表单（Z-A）",
+          "game-asc": "游戏（A-Z）",
+          "game-desc": "游戏（Z-A）",
+          "workshop-asc": "工作坊（A-Z）",
+          "workshop-desc": "工作坊（Z-A）"
+        },
+        "time": "时间",
+        "transcript": "文字记录",
+        "workshop": "工作坊"
       }
     },
     "footer": {

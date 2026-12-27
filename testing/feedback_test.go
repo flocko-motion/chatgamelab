@@ -372,6 +372,21 @@ func (s *FeedbackTestSuite) TestResponsesAreFilteredAndDeletedTogether() {
 	s.Empty(Must(w.head.ListFeedbackResponses()))
 }
 
+// Who confirmed deleting one response does not delete a second that came in
+// meanwhile.
+func (s *FeedbackTestSuite) TestDeletingTogetherKeepsToTheCount() {
+	w := s.world()
+	form := s.workshopForm(w)
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(w.game)))))
+	otherGame := Must(w.guest.UploadGame("alien-first-contact")).Id.String()
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(otherGame)))))
+
+	s.Conflict(w.head.DeleteCountedFeedbackResponses(1, testutil.OfForm(form)))
+	s.Len(Must(w.head.ListFeedbackResponses()), 2)
+	MustSucceed(w.head.DeleteCountedFeedbackResponses(2, testutil.OfForm(form)))
+	s.Empty(Must(w.head.ListFeedbackResponses()))
+}
+
 // A shared session is part of its response; saving again without sharing
 // takes it back.
 func (s *FeedbackTestSuite) TestASharedSessionComesWithItsResponse() {
@@ -393,6 +408,67 @@ func (s *FeedbackTestSuite) TestASharedSessionComesWithItsResponse() {
 	s.False(response.SessionShared)
 	s.Nil(response.Transcript)
 	s.Nil(response.Log)
+}
+
+// The download holds what the list shows for the same filter, and only what
+// the caller may read.
+func (s *FeedbackTestSuite) TestTheResponsesAreDownloaded() {
+	w, other := s.world(), s.world()
+	form := s.workshopForm(w)
+	otherGame := Must(w.guest.UploadGame("alien-first-contact")).Id.String()
+	shared, alone := Must(w.guest.CreateSession(testutil.ForGame(w.game))), Must(w.guest.CreateSession(testutil.ForGame(otherGame)))
+	Must(w.guest.GiveFeedback(shared, testutil.Answer(form, 0, "Gut"), testutil.Answer(form, 2, "Bilder", "Ton")))
+	Must(w.guest.GiveFeedback(alone, testutil.Answer(form, 1, "unter 14")))
+	s.SessionWasShared(shared, "Hallo", "block a: Hallo")
+	s.workshopForm(other)
+	Must(other.guest.GiveFeedback(Must(other.guest.CreateSession(testutil.ForGame(other.game)))))
+
+	files := Must(w.staff.DownloadFeedback())
+	sharedID, aloneID := testutil.PublicSessionID(shared), testutil.PublicSessionID(alone)
+	names := []string{}
+	for name, text := range files {
+		names = append(names, name)
+		s.NotContains(name+text, shared, "a session's id opens it")
+		s.NotContains(name+text, alone, "a session's id opens it")
+	}
+	s.ElementsMatch([]string{sharedID + ".yaml", sharedID + ".transcript.txt", sharedID + ".log.txt",
+		aloneID + ".yaml", "responses.csv", "README.txt"}, names)
+	s.Contains(files[sharedID+".yaml"], "Wie war es?")
+	s.Contains(files[sharedID+".transcript.txt"], "Hallo")
+	s.Contains(files[sharedID+".log.txt"], "block a: Hallo")
+	s.Contains(files["responses.csv"], "Wie war es?,Wie alt bist du?,Was mochtest du?")
+	s.Contains(files["responses.csv"], "Bilder; Ton")
+
+	s.Len(Must(w.head.DownloadFeedback(testutil.OfForm(form))), 6)
+	s.Len(Must(w.head.DownloadFeedback(testutil.OfForm(Must(w.head.CreateFeedbackForm(survey()))))), 2, "no response, only table and README")
+	s.Contains(Must(s.DevUser().DownloadFeedback(testutil.OfWorkshop(w.workshop))), sharedID+".yaml")
+	_, err := w.head.DownloadFeedback("form:nonsense")
+	s.Invalid(err)
+}
+
+// The responses can be narrowed to the forms and workshops they name, a
+// deleted workshop included; another organisation's stay unknown.
+func (s *FeedbackTestSuite) TestWhatTheResponsesCanBeNarrowedTo() {
+	w, other := s.world(), s.world()
+	form := s.workshopForm(w)
+	Must(w.head.CreateFeedbackForm(survey())) // without responses
+	name := Must(w.head.GetWorkshop(w.workshop)).Name
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(w.game)))))
+	MustSucceed(w.head.DeleteWorkshop(w.workshop))
+
+	forms, workshops, err := w.staff.FeedbackResponseChoices()
+	s.Require().NoError(err)
+	s.Equal([]string{form.Name}, forms)
+	s.Equal([]string{name}, workshops)
+
+	forms, workshops, err = other.head.FeedbackResponseChoices()
+	s.Require().NoError(err)
+	s.Empty(forms)
+	s.Empty(workshops)
+
+	forms, _, err = s.DevUser().FeedbackResponseChoices()
+	s.Require().NoError(err)
+	s.Contains(forms, form.Name)
 }
 
 // The admin sets the texts beside every form; the player gets them.

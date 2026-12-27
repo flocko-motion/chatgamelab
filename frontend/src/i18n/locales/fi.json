@@ -726,6 +726,41 @@
           "responseCount-desc": "Eniten palautteita"
         },
         "summary": "Kysymykset: {{questions}} · Palautteet: {{responses}}"
+      },
+      "responses": {
+        "answers": "Vastaukset",
+        "deleteAll": {
+          "message": "Nykyisen suodattimen näyttämät palautteet: {{count}}. Poistetaanko kaikki? Tätä ei voi perua.",
+          "title": "Poista suodatetut"
+        },
+        "deleteOne": {
+          "message": "Poistetaanko palaute pelistä \"{{game}}\" ajalta {{time}}? Tätä ei voi perua.",
+          "title": "Poista palaute"
+        },
+        "download": "Lataa",
+        "empty": "Ei vielä palautetta.",
+        "form": "Lomake",
+        "game": "Peli",
+        "loadError": "Palautteen lataaminen epäonnistui.",
+        "log": "Loki",
+        "noAnswers": "Yhteenkään kysymykseen ei vastattu.",
+        "noResults": "Mikään palaute ei vastaa suodattimia.",
+        "organisation": "Organisaatio",
+        "session": "Sessio",
+        "shared": "Jaettu",
+        "sort": {
+          "createdAt-asc": "Aika (vanhin)",
+          "createdAt-desc": "Aika (uusin)",
+          "form-asc": "Lomake (A-Ö)",
+          "form-desc": "Lomake (Ö-A)",
+          "game-asc": "Peli (A-Ö)",
+          "game-desc": "Peli (Ö-A)",
+          "workshop-asc": "Työpaja (A-Ö)",
+          "workshop-desc": "Työpaja (Ö-A)"
+        },
+        "time": "Aika",
+        "transcript": "Litterointi",
+        "workshop": "Työpaja"
       }
     },
     "footer": {
