@@ -75,11 +75,16 @@ func (UpdateSystemSettingsEndpoint) Auth() schemafapi.AuthLevel {
 	return schemafapi.AuthRequired
 }
 func (UpdateSystemSettingsEndpoint) Handle(ctx context.Context, req UpdateSystemSettingsReq) (SystemSettingsResp, error) {
+	feedback, err := feedbackChange(req.Feedback)
+	if err != nil {
+		return SystemSettingsResp{}, err
+	}
 	return siteSettingsView(core.EditSiteSettings(ctx, core.SiteSettingsChange{
 		DefaultTier: req.DefaultAiQualityTier, FreeUseTier: req.FreeUseAiQualityTier,
 		U13: req.PromptConstraintU13, U13p: req.PromptConstraintU13p, U18: req.PromptConstraintU18,
 		SessionRetentionHours: req.SessionRetentionHours,
 		Mail:                  mailChange(req.Mail),
+		Feedback:              feedback,
 	}))
 }
 
@@ -92,6 +97,15 @@ func mailChange(m *MailSettingsReq) *core.MailChange {
 		Host: m.Host, Port: m.Port, User: m.User, From: m.From,
 		ConsentCopyEmail: m.ConsentCopyEmail, Password: m.Password,
 	}
+}
+
+// feedbackChange is what the request changes of the site's feedback.
+func feedbackChange(f *FeedbackSettingsReq) (core.SiteFeedbackChange, error) {
+	if f == nil {
+		return core.SiteFeedbackChange{}, nil
+	}
+	form, err := clearableID(f.FormID, "Invalid feedback form ID")
+	return core.SiteFeedbackChange{Form: form, PrivacyNote: f.PrivacyNote, ConsentText: f.ConsentText}, err
 }
 
 // siteSettingsView is the site's settings as v1 sent them.
@@ -117,6 +131,19 @@ type UpdateSystemSettingsReq struct {
 	SessionRetentionHours *int `json:"sessionRetentionHours"`
 	// Mail is the mail server; absent: it stays.
 	Mail *MailSettingsReq `json:"mail"`
+	// Feedback is the site's feedback; absent: it stays.
+	Feedback *FeedbackSettingsReq `json:"feedback"`
+}
+
+// FeedbackSettingsReq is what changes of the site's feedback; absent fields
+// stay.
+type FeedbackSettingsReq struct {
+	// FormID is the active site form, one of the site's own; empty: none.
+	FormID *string `json:"formId"`
+	// PrivacyNote and ConsentText stand beside every form; empty: the
+	// default.
+	PrivacyNote *string `json:"privacyNote"`
+	ConsentText *string `json:"consentText"`
 }
 
 // MailSettingsReq is the mail server as it is to be.

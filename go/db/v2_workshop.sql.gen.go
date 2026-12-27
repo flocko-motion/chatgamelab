@@ -52,7 +52,7 @@ func (q *Queries) V2CreateWorkshop(ctx context.Context, arg V2CreateWorkshopPara
 
 const v2GetWorkshopByID = `-- name: V2GetWorkshopByID :one
 
-SELECT id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links, allowed_tiers, allows_images, allows_audio FROM workshop WHERE id = $1 AND deleted_at IS NULL
+SELECT id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links, allowed_tiers, allows_images, allows_audio, feedback_form_id FROM workshop WHERE id = $1 AND deleted_at IS NULL
 `
 
 // Carried over from v1 unchanged (#344); the core uses these.
@@ -83,6 +83,7 @@ func (q *Queries) V2GetWorkshopByID(ctx context.Context, id uuid.UUID) (Workshop
 		pq.Array(&i.AllowedTiers),
 		&i.AllowsImages,
 		&i.AllowsAudio,
+		&i.FeedbackFormID,
 	)
 	return i, err
 }
@@ -229,7 +230,7 @@ INSERT INTO workshop (
   $14, $15,
   $16, $17
 )
-RETURNING id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links, allowed_tiers, allows_images, allows_audio
+RETURNING id, created_by, created_at, modified_by, modified_at, name, institution_id, active, public, deleted_at, default_api_key_share_id, ai_quality_tier, prompt_constraints, show_public_games, show_other_participants_games, is_paused, allow_game_sharing, public_slug, public_description, public_links, allowed_tiers, allows_images, allows_audio, feedback_form_id
 `
 
 type V2SeedWorkshopParams struct {
@@ -298,6 +299,7 @@ func (q *Queries) V2SeedWorkshop(ctx context.Context, arg V2SeedWorkshopParams) 
 		pq.Array(&i.AllowedTiers),
 		&i.AllowsImages,
 		&i.AllowsAudio,
+		&i.FeedbackFormID,
 	)
 	return i, err
 }
@@ -340,9 +342,10 @@ UPDATE workshop SET
   prompt_constraints            = $13::text,
   public_description            = $14::text,
   public_links                  = $15::jsonb,
-  modified_by                   = $16::uuid,
+  feedback_form_id              = $16::uuid,
+  modified_by                   = $17::uuid,
   modified_at                   = now()
-WHERE id = $17::uuid AND deleted_at IS NULL
+WHERE id = $18::uuid AND deleted_at IS NULL
 `
 
 type V2UpdateWorkshopParams struct {
@@ -361,6 +364,7 @@ type V2UpdateWorkshopParams struct {
 	PromptConstraints          sql.NullString        `json:"prompt_constraints"`
 	PublicDescription          sql.NullString        `json:"public_description"`
 	PublicLinks                pqtype.NullRawMessage `json:"public_links"`
+	FeedbackFormID             uuid.NullUUID         `json:"feedback_form_id"`
 	ModifiedBy                 uuid.UUID             `json:"modified_by"`
 	ID                         uuid.UUID             `json:"id"`
 }
@@ -385,6 +389,7 @@ func (q *Queries) V2UpdateWorkshop(ctx context.Context, arg V2UpdateWorkshopPara
 		arg.PromptConstraints,
 		arg.PublicDescription,
 		arg.PublicLinks,
+		arg.FeedbackFormID,
 		arg.ModifiedBy,
 		arg.ID,
 	)
@@ -452,6 +457,7 @@ SELECT w.id, w.name, w.institution_id, o.name AS organisation_name,
   w.allowed_tiers, w.allows_images, w.allows_audio,
   -- settings
   w.prompt_constraints, w.default_api_key_share_id, w.public_description, w.public_links,
+  w.feedback_form_id,
   -- the sections: NULL (no caller, no organisation, no workshop) is false
   COALESCE(
      ($1::bool AND w.institution_id = $2::uuid)
@@ -537,6 +543,7 @@ type V2WorkshopsRow struct {
 	DefaultApiKeyShareID       uuid.NullUUID         `json:"default_api_key_share_id"`
 	PublicDescription          sql.NullString        `json:"public_description"`
 	PublicLinks                pqtype.NullRawMessage `json:"public_links"`
+	FeedbackFormID             uuid.NullUUID         `json:"feedback_form_id"`
 	MayReadSettings            bool                  `json:"may_read_settings"`
 	MayListParticipants        bool                  `json:"may_list_participants"`
 	MayEditCard                bool                  `json:"may_edit_card"`
@@ -606,6 +613,7 @@ func (q *Queries) V2Workshops(ctx context.Context, arg V2WorkshopsParams) ([]V2W
 			&i.DefaultApiKeyShareID,
 			&i.PublicDescription,
 			&i.PublicLinks,
+			&i.FeedbackFormID,
 			&i.MayReadSettings,
 			&i.MayListParticipants,
 			&i.MayEditCard,

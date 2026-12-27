@@ -34,9 +34,22 @@ SELECT
   smtp_user,
   smtp_from,
   consent_copy_email,
-  (smtp_password <> '')::bool AS smtp_password_set
+  (smtp_password <> '')::bool AS smtp_password_set,
+  feedback_form_id,
+  feedback_privacy_note,
+  feedback_consent_text
 FROM system_settings
 LIMIT 1;
+
+-- name: V2UpdateSiteFeedback :exec
+-- The active site form (NULL: none), and the texts beside every form; empty
+-- for the web app's default (#703).
+UPDATE system_settings
+SET
+  feedback_form_id = sqlc.narg(form_id)::uuid,
+  feedback_privacy_note = @privacy_note,
+  feedback_consent_text = @consent_text,
+  modified_at = now();
 
 -- name: V2MailServer :one
 -- The mail server a mail goes through, its password included: for sending

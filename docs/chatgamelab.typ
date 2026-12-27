@@ -522,6 +522,9 @@ Erasing a user removes their sessions along with their account.
 A session's usage outlives the session, its game, its key and its player's
 account.
 
+A player's feedback on a session also outlives it. It is stored without their
+account and, if they agree, with a detailed log of the session.
+
 == Open questions
 
 - *A measure of engagement* — such as turns played next to plays, so games

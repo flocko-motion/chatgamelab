@@ -140,6 +140,20 @@ export type GameField =
   | "voiceStyle"
   | "statusFields";
 
+export type FeedbackTrigger = "button" | "timer" | "leaving";
+
+export type FeedbackResponseSort = "createdAt" | "form" | "workshop" | "game";
+
+export type FeedbackQuestionKind = "text" | "single" | "multiple";
+
+export type FeedbackFormSort =
+  | "name"
+  | "createdAt"
+  | "modifiedAt"
+  | "responseCount";
+
+export type FeedbackFormFilter = "site";
+
 export type EventType =
   | "workshop_updated"
   | "game_created"
@@ -354,6 +368,13 @@ export interface CreateApiKeyReq {
   platform: string;
 }
 
+export interface CreateFeedbackFormReq {
+  leaveTrigger: boolean;
+  name: string;
+  questions: FeedbackQuestionReq[];
+  timerMinutes?: number;
+}
+
 export interface CreateGameReq {
   css?: string;
   description?: string;
@@ -500,6 +521,117 @@ export interface Error {
 
 export interface FavouriteResp {
   favourite: boolean;
+}
+
+export interface FeedbackAnswerReq {
+  /** @format uuid */
+  questionId: string;
+  values: string[];
+}
+
+export interface FeedbackAnswerView {
+  kind: FeedbackQuestionKind;
+  question: string;
+  /** @format uuid */
+  questionId: string;
+  values: string[];
+}
+
+export interface FeedbackFormView {
+  /** @format date-time */
+  createdAt: string;
+  /** @format uuid */
+  id: string;
+  institution?: NamedRef;
+  leaveTrigger: boolean;
+  mayDelete: boolean;
+  mayEdit: boolean;
+  /** @format date-time */
+  modifiedAt: string;
+  name: string;
+  questions: FeedbackQuestionView[];
+  responseCount: number;
+  timerMinutes: number;
+}
+
+export interface FeedbackFormViewPage {
+  items: FeedbackFormView[];
+  total: number;
+}
+
+export interface FeedbackQuestionReq {
+  /** @format uuid */
+  id?: string;
+  kind: FeedbackQuestionKind;
+  options?: string[];
+  remember?: boolean;
+  text: string;
+}
+
+export interface FeedbackQuestionView {
+  /** @format uuid */
+  id: string;
+  kind: FeedbackQuestionKind;
+  options: string[];
+  remember: boolean;
+  text: string;
+}
+
+export interface FeedbackResponseDetailView {
+  answers: FeedbackAnswerView[];
+  /** @format date-time */
+  createdAt: string;
+  form: NamedRef;
+  game: NamedRef;
+  /** @format uuid */
+  id: string;
+  institution?: NamedRef;
+  log?: string;
+  mayDelete: boolean;
+  /** @format date-time */
+  modifiedAt: string;
+  sessionShared: boolean;
+  transcript?: string;
+  trigger: FeedbackTrigger;
+  workshop?: NamedRef;
+}
+
+export interface FeedbackResponseView {
+  /** @format date-time */
+  createdAt: string;
+  form: NamedRef;
+  game: NamedRef;
+  /** @format uuid */
+  id: string;
+  institution?: NamedRef;
+  mayDelete: boolean;
+  /** @format date-time */
+  modifiedAt: string;
+  sessionShared: boolean;
+  trigger: FeedbackTrigger;
+  workshop?: NamedRef;
+}
+
+export interface FeedbackResponseViewPage {
+  items: FeedbackResponseView[];
+  total: number;
+}
+
+export interface FeedbackResponsesDeletedResp {
+  deleted: number;
+}
+
+export interface FeedbackSettings {
+  consentText: string;
+  /** @format uuid */
+  formId?: string;
+  privacyNote: string;
+}
+
+export interface FeedbackSettingsReq {
+  consentText?: string;
+  formId?: string;
+  privacyNote?: string;
 }
 
 export interface FlowchartResponse {
@@ -712,6 +844,17 @@ export interface GetCurrentUserResp {
 
 export interface GetVersionResp {
   version: string;
+}
+
+export interface GivenFeedbackView {
+  answers: FeedbackAnswerView[];
+  /** @format date-time */
+  createdAt: string;
+  /** @format uuid */
+  formId: string;
+  /** @format date-time */
+  modifiedAt: string;
+  sessionShared: boolean;
 }
 
 export interface GraphResponse {
@@ -1265,6 +1408,15 @@ export interface PlayOptionsResp {
   offers: PlayOffer[];
 }
 
+export interface PlayerFeedbackFormView {
+  /** @format uuid */
+  id: string;
+  leaveTrigger: boolean;
+  name: string;
+  questions: FeedbackQuestionView[];
+  timerMinutes: number;
+}
+
 export interface Preference {
   offer?: string;
   platform: Platform;
@@ -1367,6 +1519,11 @@ export interface Sample {
   value: string;
 }
 
+export interface SaveSessionFeedbackReq {
+  answers: FeedbackAnswerReq[];
+  trigger: FeedbackTrigger;
+}
+
 export interface SchemafAuth0LoginRequest {
   id_token: string;
 }
@@ -1448,6 +1605,13 @@ export interface SessionDeletedResp {
 export interface SessionEvent {
   Stream: string;
   Value: string;
+}
+
+export interface SessionFeedbackView {
+  consentText: string;
+  form?: PlayerFeedbackFormView;
+  privacyNote: string;
+  response?: GivenFeedbackView;
 }
 
 export interface SessionView {
@@ -1607,6 +1771,7 @@ export interface SystemSettings {
   /** @format date-time */
   createdAt?: string;
   defaultAiQualityTier: string;
+  feedback: FeedbackSettings;
   freeUseAiQualityTier?: string;
   /** @format uuid */
   freeUseApiKeyId?: string;
@@ -1696,6 +1861,13 @@ export interface UpdateApiKeyReq {
   name: string;
 }
 
+export interface UpdateFeedbackFormReq {
+  leaveTrigger: boolean;
+  name: string;
+  questions: FeedbackQuestionReq[];
+  timerMinutes?: number;
+}
+
 export interface UpdateGameReq {
   css?: string;
   description?: string;
@@ -1753,6 +1925,7 @@ export interface UpdateSiteBrandingReq {
 
 export interface UpdateSystemSettingsReq {
   defaultAiQualityTier?: string;
+  feedback?: FeedbackSettingsReq;
   freeUseAiQualityTier?: string;
   mail?: MailSettingsReq;
   promptConstraintU13?: string;
@@ -1783,6 +1956,7 @@ export interface UpdateWorkshopReq {
   allowedTiers?: string[];
   allowsAudio?: boolean;
   allowsImages?: boolean;
+  feedbackFormId?: string;
   isPaused?: boolean;
   name?: string;
   promptConstraints?: string;
@@ -2183,6 +2357,8 @@ export interface WorkshopView {
   allowsImages: boolean;
   /** @format uuid */
   defaultApiKeyShareId?: string;
+  /** @format uuid */
+  feedbackFormId?: string;
   hasParticipants: boolean;
   hasSettings: boolean;
   /** @format uuid */
@@ -3427,6 +3603,199 @@ export class Api<
     getApiErrorsId: (id: string, params: RequestParams = {}) =>
       this.request<SchemafErrorDetails, Error>({
         path: `/api/errors/${id}`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description may list, and the total: a head or staff their organisation's, an admin every one.
+     *
+     * @name GetApiFeedbackForms
+     * @summary Lists a page of the feedback forms the caller
+     * @request GET:/api/feedback/forms
+     * @secure
+     */
+    getApiFeedbackForms: (
+      query?: {
+        filter?: FeedbackFormFilter[];
+        search?: string;
+        sortBy?: FeedbackFormSort;
+        sortDir?: SortDir;
+        limit?: number;
+        offset?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<FeedbackFormViewPage, Error>({
+        path: `/api/feedback/forms`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description is their organisation's, an admin's the site's.
+     *
+     * @name PostApiFeedbackForms
+     * @summary Creates a feedback form: a head's or staff's
+     * @request POST:/api/feedback/forms
+     * @secure
+     */
+    postApiFeedbackForms: (
+      data: CreateFeedbackFormReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<FeedbackFormView, Error>({
+        path: `/api/feedback/forms`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description workshop or site that used it uses none.
+     *
+     * @name DeleteApiFeedbackFormsId
+     * @summary Deletes a feedback form with its responses; a
+     * @request DELETE:/api/feedback/forms/{id}
+     * @secure
+     */
+    deleteApiFeedbackFormsId: (id: string, params: RequestParams = {}) =>
+      this.request<MessageResp, Error>({
+        path: `/api/feedback/forms/${id}`,
+        method: "DELETE",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description others get 404.
+     *
+     * @name GetApiFeedbackFormsId
+     * @summary Returns a feedback form the caller may read;
+     * @request GET:/api/feedback/forms/{id}
+     * @secure
+     */
+    getApiFeedbackFormsId: (id: string, params: RequestParams = {}) =>
+      this.request<FeedbackFormView, Error>({
+        path: `/api/feedback/forms/${id}`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description question left out is gone. Responses keep the questions as they were.
+     *
+     * @name PutApiFeedbackFormsId
+     * @summary Replaces what a feedback form holds: a
+     * @request PUT:/api/feedback/forms/{id}
+     * @secure
+     */
+    putApiFeedbackFormsId: (
+      id: string,
+      data: UpdateFeedbackFormReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<FeedbackFormView, Error>({
+        path: `/api/feedback/forms/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description shows for the same filter and search, of those the caller may delete. Without either it is refused (400).
+     *
+     * @name DeleteApiFeedbackResponses
+     * @summary Deletes every feedback response the list
+     * @request DELETE:/api/feedback/responses
+     * @secure
+     */
+    deleteApiFeedbackResponses: (
+      query?: {
+        filter?: string[];
+        search?: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<FeedbackResponsesDeletedResp, Error>({
+        path: `/api/feedback/responses`,
+        method: "DELETE",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description caller may list, and the total: a head or staff those to their organisation's forms, an admin every one.
+     *
+     * @name GetApiFeedbackResponses
+     * @summary Lists a page of the feedback responses the
+     * @request GET:/api/feedback/responses
+     * @secure
+     */
+    getApiFeedbackResponses: (
+      query?: {
+        filter?: string[];
+        search?: string;
+        sortBy?: FeedbackResponseSort;
+        sortDir?: SortDir;
+        limit?: number;
+        offset?: number;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<FeedbackResponseViewPage, Error>({
+        path: `/api/feedback/responses`,
+        method: "GET",
+        query: query,
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name DeleteApiFeedbackResponsesId
+     * @summary Deletes one feedback response.
+     * @request DELETE:/api/feedback/responses/{id}
+     * @secure
+     */
+    deleteApiFeedbackResponsesId: (id: string, params: RequestParams = {}) =>
+      this.request<FeedbackResponsesDeletedResp, Error>({
+        path: `/api/feedback/responses/${id}`,
+        method: "DELETE",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description read, with its answers and the session as text where it was shared; others get 404.
+     *
+     * @name GetApiFeedbackResponsesId
+     * @summary Returns one feedback response the caller may
+     * @request GET:/api/feedback/responses/{id}
+     * @secure
+     */
+    getApiFeedbackResponsesId: (id: string, params: RequestParams = {}) =>
+      this.request<FeedbackResponseDetailView, Error>({
+        path: `/api/feedback/responses/${id}`,
         method: "GET",
         secure: true,
         format: "json",
@@ -4859,6 +5228,46 @@ export class Api<
         path: `/api/sessions/${id}`,
         method: "DELETE",
         secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description give feedback: the form that applies, if any, the texts beside it, and the response they gave already. For the account that plays the session, or, for a share link's guest, whoever has the session's id; for others the session does not exist (404).
+     *
+     * @name GetApiSessionsIdFeedback
+     * @summary Returns what the player of a session needs to
+     * @request GET:/api/sessions/{id}/feedback
+     * @secure
+     */
+    getApiSessionsIdFeedback: (id: string, params: RequestParams = {}) =>
+      this.request<SessionFeedbackView, Error>({
+        path: `/api/sessions/${id}/feedback`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description applies to their session, replacing the one they gave before. Every answer is optional. Answers to a form edited meanwhile are refused (409, feedback_form_changed): read the session's feedback again.
+     *
+     * @name PutApiSessionsIdFeedback
+     * @summary Saves the player's response to the form that
+     * @request PUT:/api/sessions/{id}/feedback
+     * @secure
+     */
+    putApiSessionsIdFeedback: (
+      id: string,
+      data: SaveSessionFeedbackReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<SessionFeedbackView, Error>({
+        path: `/api/sessions/${id}/feedback`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: "application/json",
         format: "json",
         ...params,
       }),

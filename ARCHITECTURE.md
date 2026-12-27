@@ -214,6 +214,16 @@ That floor is enforced automatically.
   restart or a second instance only writes one insert more. `play` keeps no
   account: sessions and costs stay anonymous.
 
+### Feedback outlives the session
+
+- A response belongs to its form, not to the session, game or account it came
+  from: it keeps what it needs of them as a copy, and goes only with its form
+  or by its readers' hand.
+- A session's id can open the session, so it never leaves the core with a
+  response; readers get a hash of it.
+- A shared session's transcript and log come from the server, never from a
+  client.
+
 ### Insights are part of playing (#455)
 
 - **Every player has them.** Insights (spec: Insights) show the workings of

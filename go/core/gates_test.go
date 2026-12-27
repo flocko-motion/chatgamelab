@@ -169,4 +169,7 @@ var vocabulary = map[string]string{
 	"SessionRule":                string(rules.SessionRule),
 	"ViaGuestSessionID":          string(rules.ViaGuestSessionID),
 	"SessionPrompts":             string(rules.SessionPrompts),
+	"FeedbackForm":               string(rules.FeedbackForm),
+	"FeedbackResponse":           string(rules.FeedbackResponse),
+	"OfSite":                     string(rules.OfSite),
 }

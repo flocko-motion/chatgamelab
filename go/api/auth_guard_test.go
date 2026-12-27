@@ -66,6 +66,10 @@ var openEndpoints = map[string]schemafapi.AuthLevel{
 	"GET /api/engine/playback-engine/{file}":                 schemafapi.AuthOptional,
 	"GET /api/engine/playback-engine/{dir}/{file}":           schemafapi.AuthOptional,
 
+	// feedback in a session: guests give it too
+	"GET /api/sessions/{id}/feedback": schemafapi.AuthOptional,
+	"PUT /api/sessions/{id}/feedback": schemafapi.AuthOptional,
+
 	// facts anyone may read
 	"GET /api/languages":        schemafapi.AuthNone,
 	"GET /api/languages/{code}": schemafapi.AuthNone,

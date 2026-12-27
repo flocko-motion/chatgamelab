@@ -35,6 +35,15 @@ var Rules = map[Role]Grants{
 			{List, VerifiedPage, Everywhere},   // the allow list of pages that embed games
 			{Manage, VerifiedPage, Everywhere}, // approving a page, or withdrawing the approval
 
+			{Create, FeedbackForm, OfSite}, // the site's own forms, any admin's to change
+			{List, FeedbackForm, Everywhere},
+			{Read, FeedbackForm, Everywhere},
+			{Edit, FeedbackForm, OfSite}, // an organisation's forms are its head's and staff's
+			{Delete, FeedbackForm, OfSite},
+			{List, FeedbackResponse, Everywhere},
+			{Read, FeedbackResponse, Everywhere},
+			{Delete, FeedbackResponse, Everywhere},
+
 			{Create, WorkshopCard, Everywhere}, // in any organisation
 			{Read, WorkshopCard, Everywhere},
 			{List, WorkshopCard, Everywhere},
@@ -106,6 +115,17 @@ var Rules = map[Role]Grants{
 			{List, VerifiedPage, OfOwnOrganisation},
 			{Edit, VerifiedPage, OfOwnOrganisation},
 			{Delete, VerifiedPage, OfOwnOrganisation},
+
+			// the organisation's feedback forms, shared by its head and staff,
+			// and the responses to them
+			{Create, FeedbackForm, OfOwnOrganisation},
+			{List, FeedbackForm, OfOwnOrganisation},
+			{Read, FeedbackForm, OfOwnOrganisation},
+			{Edit, FeedbackForm, OfOwnOrganisation},
+			{Delete, FeedbackForm, OfOwnOrganisation},
+			{List, FeedbackResponse, OfOwnOrganisation},
+			{Read, FeedbackResponse, OfOwnOrganisation},
+			{Delete, FeedbackResponse, OfOwnOrganisation},
 
 			// an organisation is cooperative: its head and staff run all its
 			// workshops
@@ -209,6 +229,17 @@ var Rules = map[Role]Grants{
 			{List, VerifiedPage, OfOwnOrganisation},
 			{Edit, VerifiedPage, OfOwnOrganisation},
 			{Delete, VerifiedPage, OfOwnOrganisation},
+
+			// the organisation's feedback forms, shared by its head and staff,
+			// and the responses to them
+			{Create, FeedbackForm, OfOwnOrganisation},
+			{List, FeedbackForm, OfOwnOrganisation},
+			{Read, FeedbackForm, OfOwnOrganisation},
+			{Edit, FeedbackForm, OfOwnOrganisation},
+			{Delete, FeedbackForm, OfOwnOrganisation},
+			{List, FeedbackResponse, OfOwnOrganisation},
+			{Read, FeedbackResponse, OfOwnOrganisation},
+			{Delete, FeedbackResponse, OfOwnOrganisation},
 
 			// an organisation is cooperative: its head and staff run all its
 			// workshops
@@ -330,6 +361,7 @@ var Rules = map[Role]Grants{
 			{List, Session, Own},
 			{Play, Session, Own},
 			{Delete, Session, Own},
+			{Create, FeedbackResponse, Own}, // in their session: seeing its form, answering, and changing the answers
 
 			{Create, GameCard, Own}, // in a workshop, it belongs to that workshop
 			{Play, GameCard, Public},
@@ -403,6 +435,7 @@ var Rules = map[Role]Grants{
 			{Play, GameCard, ViaShareLink},
 
 			{Play, Session, ViaGuestSessionID},
+			{Create, FeedbackResponse, ViaGuestSessionID}, // the session's id opens its response as it opens the session
 
 			{Read, Invite, ViaInviteLink}, // a link joins a workshop, without an account too
 			{Use, Invite, ViaInviteLink},

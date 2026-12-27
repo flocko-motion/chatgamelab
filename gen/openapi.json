@@ -632,6 +632,31 @@
         ],
         "type": "object"
       },
+      "CreateFeedbackFormReq": {
+        "properties": {
+          "leaveTrigger": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackQuestionReq"
+            },
+            "type": "array"
+          },
+          "timerMinutes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "questions",
+          "leaveTrigger"
+        ],
+        "type": "object"
+      },
       "CreateGameReq": {
         "properties": {
           "css": {
@@ -1093,6 +1118,396 @@
           "favourite"
         ],
         "type": "object"
+      },
+      "FeedbackAnswerReq": {
+        "properties": {
+          "questionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "questionId",
+          "values"
+        ],
+        "type": "object"
+      },
+      "FeedbackAnswerView": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/FeedbackQuestionKind"
+          },
+          "question": {
+            "type": "string"
+          },
+          "questionId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "questionId",
+          "question",
+          "kind",
+          "values"
+        ],
+        "type": "object"
+      },
+      "FeedbackFormFilter": {
+        "enum": [
+          "site"
+        ],
+        "type": "string"
+      },
+      "FeedbackFormSort": {
+        "enum": [
+          "name",
+          "createdAt",
+          "modifiedAt",
+          "responseCount"
+        ],
+        "type": "string"
+      },
+      "FeedbackFormView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "institution": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "leaveTrigger": {
+            "type": "boolean"
+          },
+          "mayDelete": {
+            "type": "boolean"
+          },
+          "mayEdit": {
+            "type": "boolean"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackQuestionView"
+            },
+            "type": "array"
+          },
+          "responseCount": {
+            "type": "integer"
+          },
+          "timerMinutes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "questions",
+          "timerMinutes",
+          "leaveTrigger",
+          "responseCount",
+          "createdAt",
+          "modifiedAt",
+          "mayEdit",
+          "mayDelete"
+        ],
+        "type": "object"
+      },
+      "FeedbackFormViewPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackFormView"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "type": "object"
+      },
+      "FeedbackQuestionKind": {
+        "enum": [
+          "text",
+          "single",
+          "multiple"
+        ],
+        "type": "string"
+      },
+      "FeedbackQuestionReq": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FeedbackQuestionKind"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remember": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "kind"
+        ],
+        "type": "object"
+      },
+      "FeedbackQuestionView": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/FeedbackQuestionKind"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "remember": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "kind",
+          "options",
+          "remember"
+        ],
+        "type": "object"
+      },
+      "FeedbackResponseDetailView": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackAnswerView"
+            },
+            "type": "array"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "form": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "game": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "institution": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "log": {
+            "type": "string"
+          },
+          "mayDelete": {
+            "type": "boolean"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sessionShared": {
+            "type": "boolean"
+          },
+          "transcript": {
+            "type": "string"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/FeedbackTrigger"
+          },
+          "workshop": {
+            "$ref": "#/components/schemas/NamedRef"
+          }
+        },
+        "required": [
+          "id",
+          "form",
+          "game",
+          "trigger",
+          "sessionShared",
+          "createdAt",
+          "modifiedAt",
+          "mayDelete",
+          "answers"
+        ],
+        "type": "object"
+      },
+      "FeedbackResponseSort": {
+        "enum": [
+          "createdAt",
+          "form",
+          "workshop",
+          "game"
+        ],
+        "type": "string"
+      },
+      "FeedbackResponseView": {
+        "properties": {
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "form": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "game": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "institution": {
+            "$ref": "#/components/schemas/NamedRef"
+          },
+          "mayDelete": {
+            "type": "boolean"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sessionShared": {
+            "type": "boolean"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/FeedbackTrigger"
+          },
+          "workshop": {
+            "$ref": "#/components/schemas/NamedRef"
+          }
+        },
+        "required": [
+          "id",
+          "form",
+          "game",
+          "trigger",
+          "sessionShared",
+          "createdAt",
+          "modifiedAt",
+          "mayDelete"
+        ],
+        "type": "object"
+      },
+      "FeedbackResponseViewPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackResponseView"
+            },
+            "type": "array"
+          },
+          "total": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "type": "object"
+      },
+      "FeedbackResponsesDeletedResp": {
+        "properties": {
+          "deleted": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "type": "object"
+      },
+      "FeedbackSettings": {
+        "properties": {
+          "consentText": {
+            "type": "string"
+          },
+          "formId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "privacyNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "privacyNote",
+          "consentText"
+        ],
+        "type": "object"
+      },
+      "FeedbackSettingsReq": {
+        "properties": {
+          "consentText": {
+            "type": "string"
+          },
+          "formId": {
+            "type": "string"
+          },
+          "privacyNote": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FeedbackTrigger": {
+        "enum": [
+          "button",
+          "timer",
+          "leaving"
+        ],
+        "type": "string"
       },
       "FlowchartResponse": {
         "properties": {
@@ -1790,6 +2205,39 @@
         },
         "required": [
           "version"
+        ],
+        "type": "object"
+      },
+      "GivenFeedbackView": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackAnswerView"
+            },
+            "type": "array"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "formId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "sessionShared": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "formId",
+          "answers",
+          "sessionShared",
+          "createdAt",
+          "modifiedAt"
         ],
         "type": "object"
       },
@@ -3672,6 +4120,37 @@
         ],
         "type": "object"
       },
+      "PlayerFeedbackFormView": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "leaveTrigger": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackQuestionView"
+            },
+            "type": "array"
+          },
+          "timerMinutes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "questions",
+          "timerMinutes",
+          "leaveTrigger"
+        ],
+        "type": "object"
+      },
       "Preference": {
         "properties": {
           "offer": {
@@ -4005,6 +4484,24 @@
         ],
         "type": "object"
       },
+      "SaveSessionFeedbackReq": {
+        "properties": {
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackAnswerReq"
+            },
+            "type": "array"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/FeedbackTrigger"
+          }
+        },
+        "required": [
+          "trigger",
+          "answers"
+        ],
+        "type": "object"
+      },
       "SchemafAuth0LoginRequest": {
         "properties": {
           "id_token": {
@@ -4279,6 +4776,27 @@
         "required": [
           "Stream",
           "Value"
+        ],
+        "type": "object"
+      },
+      "SessionFeedbackView": {
+        "properties": {
+          "consentText": {
+            "type": "string"
+          },
+          "form": {
+            "$ref": "#/components/schemas/PlayerFeedbackFormView"
+          },
+          "privacyNote": {
+            "type": "string"
+          },
+          "response": {
+            "$ref": "#/components/schemas/GivenFeedbackView"
+          }
+        },
+        "required": [
+          "privacyNote",
+          "consentText"
         ],
         "type": "object"
       },
@@ -4721,6 +5239,9 @@
           "defaultAiQualityTier": {
             "type": "string"
           },
+          "feedback": {
+            "$ref": "#/components/schemas/FeedbackSettings"
+          },
           "freeUseAiQualityTier": {
             "type": "string"
           },
@@ -4769,7 +5290,8 @@
           "defaultAiQualityTier",
           "promptConstraintDefaults",
           "sessionRetentionHours",
-          "mail"
+          "mail",
+          "feedback"
         ],
         "type": "object"
       },
@@ -5034,6 +5556,31 @@
         ],
         "type": "object"
       },
+      "UpdateFeedbackFormReq": {
+        "properties": {
+          "leaveTrigger": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackQuestionReq"
+            },
+            "type": "array"
+          },
+          "timerMinutes": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "questions",
+          "leaveTrigger"
+        ],
+        "type": "object"
+      },
       "UpdateGameReq": {
         "properties": {
           "css": {
@@ -5200,6 +5747,9 @@
           "defaultAiQualityTier": {
             "type": "string"
           },
+          "feedback": {
+            "$ref": "#/components/schemas/FeedbackSettingsReq"
+          },
           "freeUseAiQualityTier": {
             "type": "string"
           },
@@ -5282,6 +5832,9 @@
           },
           "allowsImages": {
             "type": "boolean"
+          },
+          "feedbackFormId": {
+            "type": "string"
           },
           "isPaused": {
             "type": "boolean"
@@ -6594,6 +7147,10 @@
             "type": "boolean"
           },
           "defaultApiKeyShareId": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "feedbackFormId": {
             "format": "uuid",
             "type": "string"
           },
@@ -9131,6 +9688,531 @@
           }
         ],
         "summary": "Details of a server error"
+      }
+    },
+    "/api/feedback/forms": {
+      "get": {
+        "description": "may list, and the total: a head or staff their organisation's, an admin\nevery one.",
+        "operationId": "getApiFeedbackForms",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/FeedbackFormFilter"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/FeedbackFormSort"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sortDir",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackFormViewPage"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lists a page of the feedback forms the caller"
+      },
+      "post": {
+        "description": "is their organisation's, an admin's the site's.",
+        "operationId": "postApiFeedbackForms",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateFeedbackFormReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackFormView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Creates a feedback form: a head's or staff's"
+      }
+    },
+    "/api/feedback/forms/{id}": {
+      "delete": {
+        "description": "workshop or site that used it uses none.",
+        "operationId": "deleteApiFeedbackFormsId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Deletes a feedback form with its responses; a"
+      },
+      "get": {
+        "description": "others get 404.",
+        "operationId": "getApiFeedbackFormsId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackFormView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Returns a feedback form the caller may read;"
+      },
+      "put": {
+        "description": "question left out is gone. Responses keep the questions as they were.",
+        "operationId": "putApiFeedbackFormsId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFeedbackFormReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackFormView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Replaces what a feedback form holds: a"
+      }
+    },
+    "/api/feedback/responses": {
+      "delete": {
+        "description": "shows for the same filter and search, of those the caller may delete.\nWithout either it is refused (400).",
+        "operationId": "deleteApiFeedbackResponses",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponsesDeletedResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Deletes every feedback response the list"
+      },
+      "get": {
+        "description": "caller may list, and the total: a head or staff those to their\norganisation's forms, an admin every one.",
+        "operationId": "getApiFeedbackResponses",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "query",
+            "name": "filter",
+            "required": false,
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/FeedbackResponseSort"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sortDir",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortDir"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponseViewPage"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lists a page of the feedback responses the"
+      }
+    },
+    "/api/feedback/responses/{id}": {
+      "delete": {
+        "operationId": "deleteApiFeedbackResponsesId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponsesDeletedResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Deletes one feedback response."
+      },
+      "get": {
+        "description": "read, with its answers and the session as text where it was shared; others\nget 404.",
+        "operationId": "getApiFeedbackResponsesId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponseDetailView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Returns one feedback response the caller may"
       }
     },
     "/api/games": {
@@ -12830,6 +13912,110 @@
           }
         ],
         "summary": "Deletes one of the caller's sessions; someone"
+      }
+    },
+    "/api/sessions/{id}/feedback": {
+      "get": {
+        "description": "give feedback: the form that applies, if any, the texts beside it, and\nthe response they gave already.\n\nFor the account that plays the session, or, for a share link's guest,\nwhoever has the session's id; for others the session does not exist (404).",
+        "operationId": "getApiSessionsIdFeedback",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionFeedbackView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Returns what the player of a session needs to"
+      },
+      "put": {
+        "description": "applies to their session, replacing the one they gave before.\n\nEvery answer is optional. Answers to a form edited meanwhile are refused\n(409, feedback_form_changed): read the session's feedback again.",
+        "operationId": "putApiSessionsIdFeedback",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSessionFeedbackReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionFeedbackView"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Saves the player's response to the form that"
       }
     },
     "/api/site": {

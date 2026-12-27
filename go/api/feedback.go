@@ -1,0 +1,177 @@
+// package: api / schemaf endpoints
+// type:    logic
+// job:     a session's feedback for its player, and the responses for those who read and delete them
+// limits:  decides nothing: the core does (core/feedback.go); forms are feedback_forms.go's
+package api
+
+import (
+	"context"
+
+	"cgl/api/wire"
+	"cgl/core"
+
+	schemafapi "github.com/flocko-motion/schemaf/api"
+	"github.com/google/uuid"
+)
+
+// SessionFeedbackResp is a session's feedback for its player.
+type SessionFeedbackResp = wire.SessionFeedbackView
+
+// GetSessionFeedbackEndpoint returns what the player of a session needs to
+// give feedback: the form that applies, if any, the texts beside it, and
+// the response they gave already.
+//
+// For the account that plays the session, or, for a share link's guest,
+// whoever has the session's id; for others the session does not exist (404).
+type GetSessionFeedbackEndpoint struct{}
+
+func (GetSessionFeedbackEndpoint) Method() string             { return "GET" }
+func (GetSessionFeedbackEndpoint) Path() string               { return "/api/sessions/{id}/feedback" }
+func (GetSessionFeedbackEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
+func (GetSessionFeedbackEndpoint) Handle(ctx context.Context, req SessionIDReq) (SessionFeedbackResp, error) {
+	id, err := parseID(req.ID, "Invalid session ID")
+	if err != nil {
+		return SessionFeedbackResp{}, err
+	}
+	return wire.SessionFeedbackViewOf(core.ReadSessionFeedback(ctx, id))
+}
+
+// SaveSessionFeedbackEndpoint saves the player's response to the form that
+// applies to their session, replacing the one they gave before.
+//
+// Every answer is optional. Answers to a form edited meanwhile are refused
+// (409, feedback_form_changed): read the session's feedback again.
+type SaveSessionFeedbackEndpoint struct{}
+
+func (SaveSessionFeedbackEndpoint) Method() string             { return "PUT" }
+func (SaveSessionFeedbackEndpoint) Path() string               { return "/api/sessions/{id}/feedback" }
+func (SaveSessionFeedbackEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
+func (SaveSessionFeedbackEndpoint) Handle(ctx context.Context, req SaveSessionFeedbackReq) (SessionFeedbackResp, error) {
+	id, err := parseID(req.ID, "Invalid session ID")
+	if err != nil {
+		return SessionFeedbackResp{}, err
+	}
+	d := core.FeedbackDraft{Trigger: core.FeedbackTrigger(req.Trigger)}
+	for _, a := range req.Answers {
+		d.Answers = append(d.Answers, core.FeedbackAnswerDraft{QuestionID: a.QuestionID, Values: a.Values})
+	}
+	return wire.SessionFeedbackViewOf(core.SaveFeedback(ctx, id, d))
+}
+
+// SaveSessionFeedbackReq is the session from the path and its response.
+type SaveSessionFeedbackReq struct {
+	ID      string               `path:"id"`
+	Trigger wire.FeedbackTrigger `json:"trigger"`
+	Answers []FeedbackAnswerReq  `json:"answers"`
+}
+
+// FeedbackAnswerReq answers one question: with a text, or the options
+// chosen, as the form words them.
+type FeedbackAnswerReq struct {
+	QuestionID uuid.UUID `json:"questionId"`
+	Values     []string  `json:"values"`
+}
+
+// FeedbackResponseFilter narrows the responses to one form ("form:<id>") or
+// one workshop ("workshop:<id>"); a response matches every filter given.
+type FeedbackResponseFilter string
+
+// FeedbackResponseSort orders the responses; the default is createdAt,
+// newest first.
+type FeedbackResponseSort string
+
+const (
+	FeedbackResponseSortCreatedAt FeedbackResponseSort = "createdAt"
+	FeedbackResponseSortForm      FeedbackResponseSort = "form"
+	FeedbackResponseSortWorkshop  FeedbackResponseSort = "workshop"
+	FeedbackResponseSortGame      FeedbackResponseSort = "game"
+)
+
+// FeedbackResponsePageResp is a page of feedback responses and the total.
+type FeedbackResponsePageResp = wire.Page[wire.FeedbackResponseView]
+
+// ListFeedbackResponsesEndpoint lists a page of the feedback responses the
+// caller may list, and the total: a head or staff those to their
+// organisation's forms, an admin every one.
+type ListFeedbackResponsesEndpoint struct{}
+
+func (ListFeedbackResponsesEndpoint) Method() string             { return "GET" }
+func (ListFeedbackResponsesEndpoint) Path() string               { return "/api/feedback/responses" }
+func (ListFeedbackResponsesEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (ListFeedbackResponsesEndpoint) Handle(ctx context.Context, req ListFeedbackResponsesReq) (FeedbackResponsePageResp, error) {
+	return wire.FeedbackResponseViewPageOf(core.List(ctx, core.FeedbackResponses, req.query()))
+}
+
+// ListFeedbackResponsesReq filters, sorts and pages the responses.
+type ListFeedbackResponsesReq struct {
+	ListParams[FeedbackResponseFilter, FeedbackResponseSort]
+}
+
+// FeedbackResponseIDReq names a feedback response by its id.
+type FeedbackResponseIDReq struct {
+	ID string `path:"id"`
+}
+
+// FeedbackResponseResp is one feedback response with what it says.
+type FeedbackResponseResp = wire.FeedbackResponseDetailView
+
+// GetFeedbackResponseEndpoint returns one feedback response the caller may
+// read, with its answers and the session as text where it was shared; others
+// get 404.
+type GetFeedbackResponseEndpoint struct{}
+
+func (GetFeedbackResponseEndpoint) Method() string             { return "GET" }
+func (GetFeedbackResponseEndpoint) Path() string               { return "/api/feedback/responses/{id}" }
+func (GetFeedbackResponseEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (GetFeedbackResponseEndpoint) Handle(ctx context.Context, req FeedbackResponseIDReq) (FeedbackResponseResp, error) {
+	id, err := parseID(req.ID, "Invalid response ID")
+	if err != nil {
+		return FeedbackResponseResp{}, err
+	}
+	return wire.FeedbackResponseDetailViewOf(core.ReadFeedbackResponse(ctx, id))
+}
+
+// FeedbackResponsesDeletedResp is how many responses were deleted.
+type FeedbackResponsesDeletedResp struct {
+	Deleted int `json:"deleted"`
+}
+
+// DeleteFeedbackResponseEndpoint deletes one feedback response.
+type DeleteFeedbackResponseEndpoint struct{}
+
+func (DeleteFeedbackResponseEndpoint) Method() string             { return "DELETE" }
+func (DeleteFeedbackResponseEndpoint) Path() string               { return "/api/feedback/responses/{id}" }
+func (DeleteFeedbackResponseEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (DeleteFeedbackResponseEndpoint) Handle(ctx context.Context, req FeedbackResponseIDReq) (FeedbackResponsesDeletedResp, error) {
+	id, err := parseID(req.ID, "Invalid response ID")
+	if err != nil {
+		return FeedbackResponsesDeletedResp{}, err
+	}
+	if err := core.DeleteFeedbackResponse(ctx, id); err != nil {
+		return FeedbackResponsesDeletedResp{}, err
+	}
+	return FeedbackResponsesDeletedResp{Deleted: 1}, nil
+}
+
+// DeleteFeedbackResponsesEndpoint deletes every feedback response the list
+// shows for the same filter and search, of those the caller may delete.
+// Without either it is refused (400).
+type DeleteFeedbackResponsesEndpoint struct{}
+
+func (DeleteFeedbackResponsesEndpoint) Method() string             { return "DELETE" }
+func (DeleteFeedbackResponsesEndpoint) Path() string               { return "/api/feedback/responses" }
+func (DeleteFeedbackResponsesEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (DeleteFeedbackResponsesEndpoint) Handle(ctx context.Context, req DeleteFeedbackResponsesReq) (FeedbackResponsesDeletedResp, error) {
+	filter := make([]string, len(req.Filter))
+	for i, f := range req.Filter {
+		filter[i] = string(f)
+	}
+	n, err := core.DeleteFeedbackResponses(ctx, filter, opt(req.Search))
+	return FeedbackResponsesDeletedResp{Deleted: n}, err
+}
+
+// DeleteFeedbackResponsesReq is the list's filter and search.
+type DeleteFeedbackResponsesReq struct {
+	Filter []FeedbackResponseFilter `query:"filter"`
+	Search *string                  `query:"search"`
+}
