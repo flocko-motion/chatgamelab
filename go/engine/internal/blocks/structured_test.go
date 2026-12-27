@@ -2,6 +2,7 @@ package blocks_test
 
 import (
 	"context"
+	"maps"
 	"strings"
 	"sync"
 	"testing"
@@ -114,7 +115,7 @@ func TestStructuredRetriesABadReply(t *testing.T) {
 
 	adapter := &scriptedStructured{replies: []string{
 		`{"outline":"cut sh`,
-		`{"outline":"x","image_prompt":"y","status":{}}`,
+		`{"outline":"x","status":{"Health":"fine"}}`,
 		`{"outline":"The bridge holds.","image_prompt":"a bridge","status":{"Health":"fine"}}`,
 	}}
 	thread := newThread(adapter)
@@ -409,5 +410,55 @@ func TestStructuredLeavesOutAStatusTheGameLacks(t *testing.T) {
 	case got := <-props:
 		t.Errorf("status %v, want none", got)
 	case <-time.After(50 * time.Millisecond):
+	}
+}
+
+// A reply that lacks status fields is broken, and repaired with their current
+// values at the first attempt, noted as a warning. One that lacks a text
+// cannot be repaired and is made again.
+func TestStructuredRepairsMissingStatus(t *testing.T) {
+	for name, tc := range map[string]struct {
+		status string
+		want   ports.PropMap
+		warned string // the fields named; "" is no warning
+	}{
+		"whole":        {`,"status":{"Gold":"3","Health":"90"}`, ports.PropMap{"Gold": "3", "Health": "90"}, ""},
+		"a field gone": {`,"status":{"Gold":"3"}`, ports.PropMap{"Gold": "3", "Health": "100"}, "Health"},
+		"a null field": {`,"status":{"Gold":3,"Health":null}`, ports.PropMap{"Gold": "3", "Health": "100"}, "Health"},
+		"status gone":  {``, ports.PropMap{"Gold": "5", "Health": "100"}, "Gold, Health"},
+		"status null":  {`,"status":null`, ports.PropMap{"Gold": "5", "Health": "100"}, "Gold, Health"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+
+			adapter := &scriptedStructured{replies: []string{
+				`{"image_prompt":"p","status":{}}`,
+				`{"outline":"On.","image_prompt":"p"` + tc.status + `}`,
+			}}
+			outline := newStructured(newThread(adapter), "Health", "Gold")
+			journal := ports.NewJournal(10, nil)
+			outline.UseJournal(journal)
+			outline.Start(ctx)
+
+			outline.PropsInPort() <- ports.PropMap{"Health": "100", "Gold": "5"}
+			outline.TextInPort() <- "go"
+			if got := receive(t, outline.props, "the status"); !maps.Equal(got, tc.want) {
+				t.Errorf("status %v, want %v", got, tc.want)
+			}
+			if n := adapter.calls(); n != 2 {
+				t.Errorf("%d calls, want the reply without an outline made again, and only that", n)
+			}
+			entries := journal.Entries()
+			if tc.warned == "" {
+				if len(entries) != 0 {
+					t.Errorf("journalled %+v, want nothing", entries)
+				}
+				return
+			}
+			if len(entries) != 1 || entries[0].Level != ports.LevelWarning || !strings.Contains(entries[0].Detail, "lacks "+tc.warned+";") {
+				t.Errorf("journalled %+v, want one warning naming %s", entries, tc.warned)
+			}
+		})
 	}
 }

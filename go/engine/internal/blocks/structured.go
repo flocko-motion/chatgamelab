@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"slices"
+	"strings"
 	"time"
 
 	"engine/internal/adapters"
@@ -25,8 +27,9 @@ type Result struct {
 // input goes as it is, as the game's own message, only on a thread without a
 // call of the block's, so a resumed session never opens twice.
 //
-// A reply is tidied of a fence and the text around its JSON. One that still
-// does not parse is a bad reply, never kept, made again up to Attempts times.
+// A reply is tidied of a fence and the text around its JSON, and one that
+// lacks props is repaired with their current values. One that still does not
+// parse is a bad reply, never kept, made again up to Attempts times.
 // A call that fails for good sends its text on the failure output and hands
 // the turn past the seats after this one.
 type Structured struct {
@@ -55,6 +58,8 @@ type Structured struct {
 	state     ports.StateBroadcast
 	meter     meter
 
+	journal *ports.Journal
+
 	// current is the props as last known; only the block's goroutine uses it.
 	current ports.PropMap
 }
@@ -80,6 +85,8 @@ func NewStructured(name string, thread *Thread, schema adapters.Schema, result R
 }
 
 func (b *Structured) NodeName() string { return b.name }
+
+func (b *Structured) UseJournal(j *ports.Journal) { b.journal = j }
 
 // Thread is the thread the block takes part in.
 func (b *Structured) Thread() *Thread { return b.thread }
@@ -211,6 +218,8 @@ type parsed struct {
 	text, secondary string
 	// props is nil when the schema has none.
 	props ports.PropMap
+	// repaired names the props the reply lacked, filled in for it.
+	repaired []string
 }
 
 // call continues the thread until a reply parses or the call fails for good.
@@ -247,6 +256,9 @@ func (b *Structured) call(ctx context.Context, text string, opening bool) (parse
 		}
 		switch {
 		case err == nil:
+			if len(got.repaired) > 0 {
+				b.journal.Warn(b.name, "repaired", "the reply lacks "+strings.Join(got.repaired, ", ")+"; the current values stand")
+			}
 			return got, nil
 		case errors.Is(err, adapters.ErrBadReply):
 			bad++
@@ -282,13 +294,72 @@ func (b *Structured) hasProps() bool {
 	return b.result.Props != "" && b.schema.Has(b.result.Props)
 }
 
-// parse reads a reply, tidied, against the schema, and into the outputs.
+// repair fills in the props a reply lacks, or has as null, with their current
+// values, and names them. Such a reply is broken, but the current value is the
+// best guess, and better than losing the turn. The texts have no such guess: a
+// reply without one stays as it is, for the schema to refuse, as does any
+// reply it cannot repair.
+func (b *Structured) repair(reply string) (string, []string) {
+	if !b.hasProps() {
+		return reply, nil
+	}
+	var fields map[string]json.RawMessage
+	if json.Unmarshal([]byte(reply), &fields) != nil || fields == nil {
+		return reply, nil
+	}
+	props := map[string]json.RawMessage{}
+	if raw, has := fields[b.result.Props]; has && json.Unmarshal(raw, &props) != nil {
+		return reply, nil
+	}
+	if props == nil {
+		// The props came as null.
+		props = map[string]json.RawMessage{}
+	}
+
+	var repaired []string
+	for _, name := range b.propNames() {
+		value, known := b.current[name]
+		if raw, has := props[name]; !known || has && string(raw) != "null" {
+			continue
+		}
+		blob, err := json.Marshal(value)
+		if err != nil {
+			return reply, nil
+		}
+		props[name] = blob
+		repaired = append(repaired, name)
+	}
+	if len(repaired) == 0 {
+		return reply, nil
+	}
+	blob, err := json.Marshal(props)
+	if err != nil {
+		return reply, nil
+	}
+	fields[b.result.Props] = blob
+	if blob, err = json.Marshal(fields); err != nil {
+		return reply, nil
+	}
+	return string(blob), repaired
+}
+
+// propNames are the props the schema asks for, in order.
+func (b *Structured) propNames() []string {
+	properties, _ := b.schema.Body["properties"].(map[string]any)
+	object, _ := properties[b.result.Props].(map[string]any)
+	names, _ := object["properties"].(map[string]any)
+	return slices.Sorted(maps.Keys(names))
+}
+
+// parse reads a reply, tidied and repaired, against the schema, and into the
+// outputs.
 func (b *Structured) parse(reply string) (parsed, error) {
-	fields, err := b.schema.Check(adapters.JSONObject(reply))
+	reply, repaired := b.repair(adapters.JSONObject(reply))
+	fields, err := b.schema.Check(reply)
 	if err != nil {
 		return parsed{}, err
 	}
-	got := parsed{}
+	got := parsed{repaired: repaired}
 	got.text, _ = fields[b.result.Text].(string)
 	got.secondary, _ = fields[b.result.SecondaryText].(string)
 	if b.hasProps() {

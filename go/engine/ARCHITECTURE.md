@@ -728,7 +728,10 @@ overrides. Each call sends its input with the current values of the block's
 props, so the thread's memory is not trusted for them.
 
 - **Parsing is part of the call.** A reply is tidied first: a markdown fence
-  and any text around the JSON object go. One that still does not parse
+  and any text around the JSON object go. The Realtime API has no strict mode,
+  so a slightly broken reply is repaired: a field the schema lacks is left
+  out, a number or boolean becomes text, and a missing prop gets its current
+  value, noted in the journal as a warning. One that still does not parse
   against the schema, a refusal or one cut short is a bad reply: it is never
   kept on the thread, and the call is made again from the same continuation.
 - **Three bad replies fail the call.** Nothing goes on the block's outputs;

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"sync"
 	"time"
 
@@ -239,7 +240,9 @@ func (b *ToolCall) query(ctx context.Context, text string) (string, error) {
 
 // askWithBackoff makes a call, and makes it again after each backoff while
 // its failure may pass or its reply could not be used; every attempt is
-// billed on the meter. It gives up when the backoffs or the context run out.
+// billed on the meter. It gives up when the backoffs or the context run out;
+// a last reply that could not be used stays a bad reply, as the provider did
+// answer.
 func askWithBackoff(ctx context.Context, backoff []time.Duration, m *meter, ask func(context.Context) (string, adapters.Usage, error)) (string, error) {
 	for attempt := 0; ; attempt++ {
 		reply, used, err := ask(ctx)
@@ -251,6 +254,9 @@ func askWithBackoff(ctx context.Context, backoff []time.Duration, m *meter, ask 
 			return "", err
 		}
 		if attempt == len(backoff) {
+			if errors.Is(err, adapters.ErrBadReply) {
+				return "", fmt.Errorf("%d attempts, the last: %w", attempt+1, err)
+			}
 			return "", errExhausted{err}
 		}
 		if !sleep(ctx, backoff[attempt]) {
