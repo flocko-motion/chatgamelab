@@ -1440,7 +1440,9 @@
           "hint": "Egal welcher Schlüssel zahlt: Spiele in diesem Workshop nutzen nur diese Stufen und Funktionen.",
           "images": "Bilder",
           "audio": "Ton"
-        }
+        },
+        "feedbackForm": "Feedback-Formular",
+        "feedbackFormHint": "Mit diesem Formular geben Spieler*innen in diesem Workshop Feedback. Ohne eigenes Formular gilt das der Website, falls es eines gibt."
       },
       "publicPage": {
         "links": {
@@ -1738,7 +1740,8 @@
         "ai": "KI und Schlüssel",
         "youthProtection": "Jugendschutz",
         "models": "KI-Modelle",
-        "mail": "E-Mail"
+        "mail": "E-Mail",
+        "feedback": "Feedback"
       },
       "models": {
         "fixed": "Die Modelle dieser Plattform legt die Engine fest; sie lassen sich hier nicht ändern.",
@@ -1864,6 +1867,19 @@
         "save": "Speichern",
         "clearPassword": "Passwort entfernen",
         "saveFailed": "Speichern hat nicht geklappt. Bitte prüfe die Felder."
+      },
+      "feedback": {
+        "title": "Feedback auf der Website",
+        "description": "Mit dem Formular der Website geben Spieler*innen überall dort Feedback, wo kein Workshop-Formular gilt.",
+        "activeForm": "Verwendetes Formular",
+        "activeFormHint": "Ohne Formular sehen Spieler*innen keinen Feedback-Knopf, außer in Workshops mit eigenem Formular.",
+        "privacyNote": "Datenschutzhinweis",
+        "privacyNoteHint": "Steht in jedem Formular über den Fragen. Leer gilt der angezeigte Standardtext, in der Sprache der jeweiligen Person.",
+        "consentText": "Einwilligung zum Teilen der Sitzung",
+        "consentTextHint": "Dem stimmen Spieler*innen zu, bevor ihre Sitzung mit dem Feedback gespeichert wird. Leer gilt der angezeigte Standardtext, in der Sprache der jeweiligen Person.",
+        "saveFailed": "Die Feedback-Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
+        "forms": "Formulare der Website",
+        "formsHint": "Alle Admins können diese Formulare bearbeiten."
       }
     },
     "settings": "Einstellungen",
@@ -2056,6 +2072,71 @@
         "shown": "{{shown}} von {{total}}",
         "more": "Mehr anzeigen"
       }
+    },
+    "feedback": {
+      "forms": {
+        "organisationIntro": "Formulare, mit denen eure Spieler*innen beim Spielen Feedback geben. Alle, die eure Organisation verwalten, teilen sie sich; wähle eines in den Einstellungen eines Workshops aus, um es dort zu verwenden.",
+        "name": "Formular",
+        "questions": "Fragen",
+        "responses": "Antworten",
+        "modified": "Zuletzt geändert",
+        "summary": "Fragen: {{questions}} · Antworten: {{responses}}",
+        "active": "In Verwendung",
+        "none": "Kein Formular",
+        "create": "Neues Formular",
+        "edit": "Formular bearbeiten",
+        "delete": "Formular löschen",
+        "empty": "Noch keine Feedback-Formulare.",
+        "noResults": "Keine Feedback-Formulare passen zu deiner Suche.",
+        "loadError": "Die Daten der Feedback-Formulare konnten nicht geladen werden.",
+        "deleteTitle": "Dieses Formular löschen?",
+        "deleteConfirm": "\"{{name}}\" wird gelöscht. Dies kann nicht rückgängig gemacht werden.",
+        "deleteResponses": "Abgegebene Antworten, die mitgelöscht werden: {{responses}}",
+        "sort": {
+          "name-asc": "Name (A-Z)",
+          "name-desc": "Name (Z-A)",
+          "modifiedAt-desc": "Zuletzt geändert",
+          "modifiedAt-asc": "Am längsten unverändert",
+          "responseCount-desc": "Meiste Antworten",
+          "responseCount-asc": "Wenigste Antworten"
+        }
+      },
+      "editor": {
+        "name": "Name des Formulars",
+        "namePlaceholder": "z.B. Feedback zu unserem Sommercamp",
+        "question": "Frage {{number}}",
+        "questionText": "Wortlaut",
+        "addQuestion": "Frage hinzufügen",
+        "removeQuestion": "Frage entfernen",
+        "moveUp": "Frage nach oben",
+        "moveDown": "Frage nach unten",
+        "kind": "Art der Antwort",
+        "kinds": {
+          "text": "Freitext",
+          "single": "Auswahl, eine Antwort",
+          "multiple": "Auswahl, mehrere Antworten"
+        },
+        "options": "Antworten zur Auswahl",
+        "option": "Antwort {{number}}",
+        "addOption": "Antwort hinzufügen",
+        "removeOption": "Antwort entfernen",
+        "problems": {
+          "tooFew": "Gib mindestens zwei Antworten zur Auswahl ein.",
+          "repeated": "Jede Antwort darf nur einmal vorkommen."
+        },
+        "remember": "Antwort merken",
+        "rememberHint": "Der Browser füllt sie beim nächsten Mal in diesem Formular wieder aus, z.B. das Alter.",
+        "timer": "Nachfragen nach (Minuten)",
+        "timerHint": "Das Formular öffnet sich nach dieser Spielzeit von selbst.",
+        "leaveTrigger": "Beim Verlassen des Spiels nachfragen",
+        "leaveTriggerHint": "Das Formular öffnet sich auch, wenn jemand das Spiel verlässt.",
+        "save": "Formular speichern"
+      },
+      "defaults": {
+        "privacyNote": "Bitte gib hier nichts Privates ein, zum Beispiel deinen vollen Namen, deine Adresse oder deine Telefonnummer.",
+        "consentText": "Ich bin einverstanden, dass das bisherige Gespräch, auch das, was ich geschrieben habe, und technische Details dieser Sitzung dauerhaft mit meinem Feedback gespeichert werden. Wem dieses Formular gehört und wer diese Website betreibt, kann sie lesen.",
+        "privacyPolicy": "Mehr dazu in der Datenschutzerklärung: {{url}}"
+      }
     }
   },
   "dashboard": {
@@ -2233,7 +2314,8 @@
     "workshopSettings": "Workshop-Einstellungen",
     "me": "Ich",
     "mainMenu": "Hauptmenü",
-    "usage": "Nutzung"
+    "usage": "Nutzung",
+    "orgFeedback": "Feedback"
   },
   "playbackEngine": {
     "over": {

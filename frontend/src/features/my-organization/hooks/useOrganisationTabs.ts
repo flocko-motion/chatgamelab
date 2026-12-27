@@ -1,11 +1,12 @@
 import { useCallback, useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
 
-export type OrganisationTab = "members" | "workshops" | "apikeys" | "pages" | "constraints";
+export type OrganisationTab = "members" | "workshops" | "feedback" | "apikeys" | "pages" | "constraints";
 
 export const ORGANISATION_TABS: readonly OrganisationTab[] = [
   "members",
   "workshops",
+  "feedback",
   "apikeys",
   "pages",
   "constraints",
@@ -47,6 +48,8 @@ export function useOrganisationTabs({
       ORGANISATION_TABS.filter(
         (t) =>
           t === "members" ||
+          // Its forms belong to the whole organisation.
+          t === "feedback" ||
           (t === "workshops" && mayWorkshops) ||
           (t === "apikeys" && mayApiKeys) ||
           (t === "pages" && mayVerifiedPages) ||

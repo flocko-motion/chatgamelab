@@ -663,6 +663,71 @@
       "wrongLength": "Een code bestaat uit drie of vier woorden."
     },
     "error": "Fout",
+    "feedback": {
+      "defaults": {
+        "consentText": "Ik ga ermee akkoord dat het gesprek tot nu toe, ook wat ik zelf heb geschreven, en technische details van deze sessie permanent bij mijn feedback worden opgeslagen. De eigenaar van dit formulier en de beheerder van deze site kunnen ze lezen.",
+        "privacyNote": "Vul hier niets in wat privé is, zoals je volledige naam, je adres of je telefoonnummer.",
+        "privacyPolicy": "Meer hierover in het privacybeleid: {{url}}"
+      },
+      "editor": {
+        "addOption": "Antwoord toevoegen",
+        "addQuestion": "Vraag toevoegen",
+        "kind": "Soort antwoord",
+        "kinds": {
+          "multiple": "Meerkeuze, meerdere antwoorden",
+          "single": "Meerkeuze, één antwoord",
+          "text": "Vrije tekst"
+        },
+        "leaveTrigger": "Vragen bij het verlaten van het spel",
+        "leaveTriggerHint": "Het formulier gaat ook open wanneer een speler het spel verlaat.",
+        "moveDown": "Vraag naar beneden",
+        "moveUp": "Vraag naar boven",
+        "name": "Naam van het formulier",
+        "namePlaceholder": "bijv. Feedback over ons zomerkamp",
+        "option": "Antwoord {{number}}",
+        "options": "Antwoorden om uit te kiezen",
+        "problems": {
+          "repeated": "Elk antwoord mag maar één keer voorkomen.",
+          "tooFew": "Vul minstens twee antwoorden in om uit te kiezen."
+        },
+        "question": "Vraag {{number}}",
+        "questionText": "Vraagtekst",
+        "remember": "Antwoord onthouden",
+        "rememberHint": "De browser van de speler vult het de volgende keer weer in dit formulier in, bijv. de leeftijd.",
+        "removeOption": "Antwoord verwijderen",
+        "removeQuestion": "Vraag verwijderen",
+        "save": "Formulier opslaan",
+        "timer": "Vragen na (minuten)",
+        "timerHint": "Het formulier gaat na deze speeltijd vanzelf open."
+      },
+      "forms": {
+        "active": "In gebruik",
+        "create": "Nieuw formulier",
+        "delete": "Formulier verwijderen",
+        "deleteConfirm": "\"{{name}}\" wordt verwijderd. Dit kan niet ongedaan worden gemaakt.",
+        "deleteResponses": "Inzendingen die mee worden verwijderd: {{responses}}",
+        "deleteTitle": "Dit formulier verwijderen?",
+        "edit": "Formulier bewerken",
+        "empty": "Nog geen feedbackformulieren.",
+        "loadError": "De gegevens van de feedbackformulieren konden niet worden geladen.",
+        "modified": "Laatst gewijzigd",
+        "name": "Formulier",
+        "noResults": "Geen feedbackformulieren komen overeen met je zoekopdracht.",
+        "none": "Geen formulier",
+        "organisationIntro": "Formulieren waarmee jullie spelers tijdens het spelen feedback geven. Iedereen die jullie organisatie beheert, deelt ze; kies er een in de instellingen van een workshop om het daar te gebruiken.",
+        "questions": "Vragen",
+        "responses": "Inzendingen",
+        "sort": {
+          "modifiedAt-asc": "Langst ongewijzigd",
+          "modifiedAt-desc": "Laatst gewijzigd",
+          "name-asc": "Naam (A-Z)",
+          "name-desc": "Naam (Z-A)",
+          "responseCount-asc": "Minste inzendingen",
+          "responseCount-desc": "Meeste inzendingen"
+        },
+        "summary": "Vragen: {{questions}} · Inzendingen: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Geprogrammeerd door"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Naam bewerken",
         "empty": "Nog geen workshops.",
         "enterWorkshop": "Workshopmodus ingaan",
+        "feedbackForm": "Feedbackformulier",
+        "feedbackFormHint": "Spelers in deze workshop geven feedback met dit formulier. Zonder eigen formulier geldt dat van de site, als dat er is.",
         "games": "Games",
         "guestLinkTitle": "Link om opnieuw aan te melden",
         "guestLinkTitleNamed": "Link om opnieuw aan te melden voor {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Serverbrede terugvaloptie wanneer geen specifiek niveau is ingesteld op workshop-, instituut- of gebruikersniveau. Hogere niveaus kosten meer maar kunnen betere kwaliteit hebben.",
         "title": "Standaard AI-kwaliteitsniveau"
       },
+      "feedback": {
+        "activeForm": "Formulier in gebruik",
+        "activeFormHint": "Zonder formulier zien spelers geen feedbackknop, behalve in workshops met een eigen formulier.",
+        "consentText": "Toestemming voor het delen van de sessie",
+        "consentTextHint": "Spelers gaan hiermee akkoord voordat hun sessie bij hun feedback wordt opgeslagen. Laat leeg om de getoonde standaardtekst te gebruiken, in de taal van elke speler.",
+        "description": "Spelers geven feedback met het formulier van de site overal waar geen workshopformulier geldt.",
+        "forms": "Formulieren van de site",
+        "formsHint": "Alle beheerders kunnen deze formulieren bewerken.",
+        "privacyNote": "Privacymelding",
+        "privacyNoteHint": "Staat boven de vragen van elk formulier. Laat leeg om de getoonde standaardtekst te gebruiken, in de taal van elke speler.",
+        "saveFailed": "De feedbackinstellingen konden niet worden opgeslagen. Probeer het opnieuw.",
+        "title": "Feedback over de site"
+      },
       "freeUseKey": {
         "description": "Stel een globale gratis API-sleutel in zodat alle gebruikers op deze server games kunnen spelen zonder eigen sleutel. Deze sleutel wordt gebruikt als er geen workshop- of organisatiesleutel beschikbaar is.",
         "noKeys": "Je hebt geen API-sleutels. Voeg eerst een sleutel toe in je API-sleutelinstellingen.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI en sleutels",
         "branding": "Vormgeving",
+        "feedback": "Feedback",
         "general": "Algemeen",
         "mail": "E-mail",
         "models": "AI-modellen",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Mijn workshop",
     "orgApiKeys": "API-sleutels",
     "orgConstraints": "Jeugd­beschermingsregel",
+    "orgFeedback": "Feedback",
     "orgMembers": "Leden",
     "orgVerifiedPages": "Websites",
     "orgWorkshops": "Workshops",

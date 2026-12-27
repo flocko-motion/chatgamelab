@@ -663,6 +663,71 @@
       "wrongLength": "Koodissa on kolme tai neljä sanaa."
     },
     "error": "Virhe",
+    "feedback": {
+      "defaults": {
+        "consentText": "Hyväksyn, että tähänastinen keskustelu, myös se, mitä olen itse kirjoittanut, sekä tämän istunnon tekniset tiedot tallennetaan pysyvästi palautteeni mukana. Tämän lomakkeen omistaja ja tämän sivuston ylläpitäjä voivat lukea ne.",
+        "privacyNote": "Älä kirjoita tähän mitään yksityistä, kuten koko nimeäsi, osoitettasi tai puhelinnumeroasi.",
+        "privacyPolicy": "Lisätietoja tietosuojakäytännössä: {{url}}"
+      },
+      "editor": {
+        "addOption": "Lisää vastaus",
+        "addQuestion": "Lisää kysymys",
+        "kind": "Vastaustapa",
+        "kinds": {
+          "multiple": "Monivalinta, useita vastauksia",
+          "single": "Monivalinta, yksi vastaus",
+          "text": "Vapaa teksti"
+        },
+        "leaveTrigger": "Kysy pelistä poistuttaessa",
+        "leaveTriggerHint": "Lomake avautuu myös, kun pelaaja poistuu pelistä.",
+        "moveDown": "Siirrä kysymys alas",
+        "moveUp": "Siirrä kysymys ylös",
+        "name": "Lomakkeen nimi",
+        "namePlaceholder": "esim. Palaute kesäleiristämme",
+        "option": "Vastaus {{number}}",
+        "options": "Vastausvaihtoehdot",
+        "problems": {
+          "repeated": "Sama vastaus voi esiintyä vain kerran.",
+          "tooFew": "Anna vähintään kaksi vastausvaihtoehtoa."
+        },
+        "question": "Kysymys {{number}}",
+        "questionText": "Kysymyksen teksti",
+        "remember": "Muista vastaus",
+        "rememberHint": "Pelaajan selain täyttää vastauksen valmiiksi, kun hän näkee tämän lomakkeen seuraavan kerran, esim. iän.",
+        "removeOption": "Poista vastaus",
+        "removeQuestion": "Poista kysymys",
+        "save": "Tallenna lomake",
+        "timer": "Kysy, kun on kulunut (minuuttia)",
+        "timerHint": "Lomake avautuu itsestään tämän peliajan jälkeen."
+      },
+      "forms": {
+        "active": "Käytössä",
+        "create": "Uusi lomake",
+        "delete": "Poista lomake",
+        "deleteConfirm": "\"{{name}}\" poistetaan. Tätä ei voi perua.",
+        "deleteResponses": "Samalla poistettavat palautteet: {{responses}}",
+        "deleteTitle": "Poistetaanko tämä lomake?",
+        "edit": "Muokkaa lomaketta",
+        "empty": "Ei vielä palautelomakkeita.",
+        "loadError": "Palautelomakkeiden tietojen lataaminen epäonnistui.",
+        "modified": "Viimeksi muokattu",
+        "name": "Lomake",
+        "noResults": "Yksikään palautelomake ei vastaa hakua.",
+        "none": "Ei lomaketta",
+        "organisationIntro": "Lomakkeet, joilla pelaajasi antavat palautetta pelatessaan. Ne ovat yhteisiä kaikille, jotka hallinnoivat organisaatiotasi. Ota lomake käyttöön työpajassa valitsemalla se työpajan asetuksista.",
+        "questions": "Kysymykset",
+        "responses": "Palautteet",
+        "sort": {
+          "modifiedAt-asc": "Pisimpään muuttumaton",
+          "modifiedAt-desc": "Viimeksi muokattu",
+          "name-asc": "Nimi (A-Z)",
+          "name-desc": "Nimi (Z-A)",
+          "responseCount-asc": "Vähiten palautteita",
+          "responseCount-desc": "Eniten palautteita"
+        },
+        "summary": "Kysymykset: {{questions}} · Palautteet: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Ohjelmoinut"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Muokkaa nimeä",
         "empty": "Ei vielä työpajoja.",
         "enterWorkshop": "Siirry työpajatilaan",
+        "feedbackForm": "Palautelomake",
+        "feedbackFormHint": "Tämän työpajan pelaajat antavat palautetta tällä lomakkeella. Jos lomaketta ei ole valittu, käytetään sivuston lomaketta, jos sellainen on.",
         "games": "Pelit",
         "guestLinkTitle": "Uudelleenkirjautumislinkki",
         "guestLinkTitleNamed": "Uudelleenkirjautumislinkki henkilölle {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Palvelimen laajuinen varatila, jota käytetään, kun työpajalle, organisaatiolle tai käyttäjälle ei ole määritetty tasoa. Korkeammat tasot maksavat enemmän, mutta voivat tarjota parempaa laatua.",
         "title": "AI:n oletuslaatutaso"
       },
+      "feedback": {
+        "activeForm": "Käytössä oleva lomake",
+        "activeFormHint": "Ilman lomaketta pelaajat näkevät palautepainikkeen vain työpajoissa, joilla on oma lomake.",
+        "consentText": "Suostumus istunnon jakamiseen",
+        "consentTextHint": "Pelaajat hyväksyvät tämän, ennen kuin heidän istuntonsa tallennetaan palautteen mukana. Jos jätät kentän tyhjäksi, käytetään näkyvää oletustekstiä kunkin pelaajan kielellä.",
+        "description": "Pelaajat antavat palautetta sivuston lomakkeella aina, kun työpajan omaa lomaketta ei ole käytössä.",
+        "forms": "Sivuston lomakkeet",
+        "formsHint": "Kaikki ylläpitäjät voivat muokata näitä lomakkeita.",
+        "privacyNote": "Tietosuojahuomautus",
+        "privacyNoteHint": "Näkyy jokaisessa lomakkeessa kysymysten yläpuolella. Jos jätät kentän tyhjäksi, käytetään näkyvää oletustekstiä kunkin pelaajan kielellä.",
+        "saveFailed": "Palauteasetuksia ei voitu tallentaa. Yritä uudelleen.",
+        "title": "Palaute sivustolla"
+      },
       "freeUseKey": {
         "description": "Aseta globaali vapaaseen käyttöön tarkoitettu API-avain, jotta kaikki tämän palvelimen käyttäjät voivat pelata ilman omaa avainta. Tätä avainta käytetään varatilanteissa, kun työpajalla tai organisaatiolla ei ole avainta.",
         "noKeys": "Sinulla ei ole API-avaimia. Lisää avain ensin API-avainten asetuksissa.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "Tekoäly ja avaimet",
         "branding": "Brändäys",
+        "feedback": "Palaute",
         "general": "Yleiset",
         "mail": "Sähköposti",
         "models": "Tekoälymallit",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Oma työpaja",
     "orgApiKeys": "API-avaimet",
     "orgConstraints": "Nuorisosuojasääntö",
+    "orgFeedback": "Palaute",
     "orgMembers": "Jäsenet",
     "orgVerifiedPages": "Verkkosivustot",
     "orgWorkshops": "Työpajat",

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import {
   useOrganisation,
   useSetWorkshopApiKey,
+  useSetWorkshopFeedbackForm,
   useUpdateWorkshop,
   useWorkshop,
 } from "@/api/hooks";
@@ -35,6 +36,7 @@ export function useWorkshopSettings(workshopId: string, institutionId: string) {
   const { data: institution } = useOrganisation(institutionId);
   const updateWorkshop = useUpdateWorkshop();
   const setWorkshopApiKey = useSetWorkshopApiKey();
+  const setFeedbackForm = useSetWorkshopFeedbackForm();
 
   const keyChoice = useOrgKeyChoice({
     institutionId,
@@ -104,6 +106,8 @@ export function useWorkshopSettings(workshopId: string, institutionId: string) {
     },
     keyChoice,
     settingKey: setWorkshopApiKey.isPending,
+    setFeedbackForm: (formId: string | null) => setFeedbackForm.mutate({ workshopId, formId }),
+    settingFeedbackForm: setFeedbackForm.isPending,
     invites,
     /** The public page was saved: its settings also sit in the caller's role. */
     onPublicPageSaved: retryBackendFetch,

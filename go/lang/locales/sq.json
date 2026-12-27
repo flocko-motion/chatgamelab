@@ -663,6 +663,71 @@
       "wrongLength": "Një kod ka tre ose katër fjalë."
     },
     "error": "Gabim",
+    "feedback": {
+      "defaults": {
+        "consentText": "Pajtohem që biseda deri tani, përfshirë atë që kam shkruar unë, dhe të dhënat teknike të këtij sesioni të ruhen përgjithmonë bashkë me komentet e mia. Pronari i këtij formulari dhe operatori i kësaj faqeje mund t'i lexojnë ato.",
+        "privacyNote": "Të lutemi, mos shkruaj këtu asgjë private, si emrin tënd të plotë, adresën ose numrin e telefonit.",
+        "privacyPolicy": "Më shumë për këtë te politika e privatësisë: {{url}}"
+      },
+      "editor": {
+        "addOption": "Shto përgjigje",
+        "addQuestion": "Shto pyetje",
+        "kind": "Lloji i përgjigjes",
+        "kinds": {
+          "multiple": "Me zgjedhje, disa përgjigje",
+          "single": "Me zgjedhje, një përgjigje",
+          "text": "Tekst i lirë"
+        },
+        "leaveTrigger": "Pyet kur dilet nga loja",
+        "leaveTriggerHint": "Formulari hapet edhe kur një lojtar del nga loja.",
+        "moveDown": "Zhvendos pyetjen poshtë",
+        "moveUp": "Zhvendos pyetjen lart",
+        "name": "Emri i formularit",
+        "namePlaceholder": "p.sh. Komente për kampin tonë veror",
+        "option": "Përgjigjja {{number}}",
+        "options": "Përgjigjet për të zgjedhur",
+        "problems": {
+          "repeated": "Çdo përgjigje mund të shfaqet vetëm një herë.",
+          "tooFew": "Shkruani të paktën dy përgjigje për të zgjedhur."
+        },
+        "question": "Pyetja {{number}}",
+        "questionText": "Teksti i pyetjes",
+        "remember": "Mbaj mend përgjigjen",
+        "rememberHint": "Shfletuesi i lojtarit e plotëson përsëri herën tjetër që ai e sheh këtë formular, p.sh. për moshën.",
+        "removeOption": "Hiq përgjigjen",
+        "removeQuestion": "Hiq pyetjen",
+        "save": "Ruaj formularin",
+        "timer": "Pyet pas (minuta)",
+        "timerHint": "Formulari hapet vetë pas kësaj kohe loje."
+      },
+      "forms": {
+        "active": "Në përdorim",
+        "create": "Formular i ri",
+        "delete": "Fshi formularin",
+        "deleteConfirm": "\"{{name}}\" do të fshihet. Kjo nuk mund të zhbëhet.",
+        "deleteResponses": "Përgjigje të dërguara që do të fshihen bashkë me të: {{responses}}",
+        "deleteTitle": "Të fshihet ky formular?",
+        "edit": "Përpuno formularin",
+        "empty": "Ende nuk ka formularë komentesh.",
+        "loadError": "Të dhënat e formularëve të komenteve nuk mund të ngarkoheshin.",
+        "modified": "Ndryshuar së fundi",
+        "name": "Formulari",
+        "noResults": "Asnjë formular komentesh nuk përputhet me kërkimin tuaj.",
+        "none": "Pa formular",
+        "organisationIntro": "Formularë me të cilët lojtarët tuaj japin komente gjatë lojës. I ndajnë të gjithë ata që menaxhojnë organizatën tuaj; zgjidhni një te cilësimet e një punëtorie për ta përdorur atje.",
+        "questions": "Pyetje",
+        "responses": "Përgjigje",
+        "sort": {
+          "modifiedAt-asc": "Më gjatë pa ndryshime",
+          "modifiedAt-desc": "Ndryshuar së fundi",
+          "name-asc": "Emri (A-Z)",
+          "name-desc": "Emri (Z-A)",
+          "responseCount-asc": "Më pak përgjigje",
+          "responseCount-desc": "Më shumë përgjigje"
+        },
+        "summary": "Pyetje: {{questions}} · Përgjigje: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programuar nga"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Përpuno emrin",
         "empty": "Ende nuk ka punëtori.",
         "enterWorkshop": "Hyr në modalitetin e punëtorisë",
+        "feedbackForm": "Formulari i komenteve",
+        "feedbackFormHint": "Lojtarët në këtë punëtori japin komente me këtë formular. Nëse nuk ka, vlen formulari i faqes, nëse ekziston.",
         "games": "Lojëra",
         "guestLinkTitle": "Lidhja për ri-identifikim",
         "guestLinkTitleNamed": "Lidhja për ri-identifikim për {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Niveli rezervë në shkallë serveri që përdoret kur nuk është konfiguruar një nivel specifik në punëtori, institucion ose përdorues. Nivelet më të larta kushtojnë më shumë por mund të kenë cilësi më të mirë.",
         "title": "Niveli parazgjedhje i cilësisë së AI"
       },
+      "feedback": {
+        "activeForm": "Formulari në përdorim",
+        "activeFormHint": "Pa formular, lojtarët nuk shohin buton komentesh, përveçse në punëtoritë që kanë formularin e tyre.",
+        "consentText": "Pëlqimi për ndarjen e sesionit",
+        "consentTextHint": "Lojtarët e pranojnë këtë para se sesioni i tyre të ruhet bashkë me komentet. Lëreni bosh për të përdorur tekstin e parazgjedhur që shfaqet, në gjuhën e secilit lojtar.",
+        "description": "Lojtarët japin komente me formularin e faqes kudo ku nuk vlen një formular punëtorie.",
+        "forms": "Formularët e faqes",
+        "formsHint": "Çdo administrator mund t'i përpunojë këta formularë.",
+        "privacyNote": "Shënim për privatësinë",
+        "privacyNoteHint": "Shfaqet mbi pyetjet e çdo formulari. Lëreni bosh për të përdorur tekstin e parazgjedhur që shfaqet, në gjuhën e secilit lojtar.",
+        "saveFailed": "Cilësimet e komenteve nuk mund të ruheshin. Ju lutemi provoni përsëri.",
+        "title": "Komente në faqe"
+      },
       "freeUseKey": {
         "description": "Vendosni një çelës global përdorimi falas që të gjithë përdoruesit në këtë server të luajnë lojëra pa çelësin e tyre. Ky çelës përdoret si rezervë kur nuk ka çelës punëtorie ose organizate të disponueshëm.",
         "noKeys": "Nuk keni çelësa API. Shtoni një tek cilësimet e çelësave API fillimisht.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI dhe çelësat",
         "branding": "Markimi",
+        "feedback": "Komente",
         "general": "Të përgjithshme",
         "mail": "Posta",
         "models": "Modelet e IA-së",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Punëtoria ime",
     "orgApiKeys": "Çelësat API",
     "orgConstraints": "Rregulli për mbrojtjen e të rinjve",
+    "orgFeedback": "Komente",
     "orgMembers": "Anëtarët",
     "orgVerifiedPages": "Faqet e internetit",
     "orgWorkshops": "Punëtoritë",

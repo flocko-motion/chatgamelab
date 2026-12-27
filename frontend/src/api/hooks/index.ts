@@ -173,6 +173,18 @@ export {
   type ParticipantListSort,
 } from "./useWorkshops";
 
+// Feedback forms, and the one a workshop uses
+export {
+  useFeedbackForms,
+  useFeedbackFormChoice,
+  useFeedbackForm,
+  useSaveFeedbackForm,
+  useDeleteFeedbackForm,
+  useSetWorkshopFeedbackForm,
+  type FeedbackFormListFilter,
+  type FeedbackFormListSort,
+} from "./useFeedbackForms";
+
 // Signing in and out, and who is calling (plain functions)
 export {
   fetchCaller,

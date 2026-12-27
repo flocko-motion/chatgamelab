@@ -104,6 +104,10 @@ export const queryKeys = {
   guestToken: (guestId: string) => ["guestToken", guestId] as const,
   publicWorkshop: (slug: string) => ["publicWorkshop", slug] as const,
 
+  // Feedback forms: the lists and choices of them, and a single one
+  feedbackForms: ["feedbackForms"] as const,
+  feedbackForm: (id: string) => ["feedbackForm", id] as const,
+
   // System
   version: ["version"] as const,
   serverStatus: ["serverStatus"] as const,

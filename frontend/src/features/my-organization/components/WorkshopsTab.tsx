@@ -24,6 +24,7 @@ import {
   TextButton,
 } from "@components/buttons";
 import { BodyText, HelperText } from "@components/typography";
+import { FeedbackFormSelect } from "@/features/feedback";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 import { WORKSHOP_COLUMNS, type WorkshopColumnKey } from "../lib/workshopListPresets";
 import { useWorkshopsTab, type WorkshopsTabState } from "../hooks/useWorkshopsTab";
@@ -180,6 +181,12 @@ export function WorkshopsTab({ institutionId, institutionName, autoCreate }: Wor
             description={t("myOrganization.workshops.activeDescription")}
             checked={createModal.active}
             onChange={(e) => createModal.setActive(e.currentTarget.checked)}
+          />
+          <FeedbackFormSelect
+            label={t("myOrganization.workshops.feedbackForm")}
+            description={t("myOrganization.workshops.feedbackFormHint")}
+            value={createModal.feedbackFormId}
+            onChange={createModal.setFeedbackFormId}
           />
           <Group justify="flex-end" mt="md">
             <TextButton onClick={createModal.close}>{t("cancel")}</TextButton>

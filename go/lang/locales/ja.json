@@ -663,6 +663,71 @@
       "wrongLength": "コードは3語または4語です。"
     },
     "error": "エラー",
+    "feedback": {
+      "defaults": {
+        "consentText": "これまでの会話（自分が書いた内容を含む）と、このセッションの技術的な情報が、フィードバックと一緒にずっと保存されることに同意します。このフォームの所有者とこのサイトの運営者は、それらを読むことができます。",
+        "privacyNote": "フルネーム、住所、電話番号などの個人的なことは、ここに書かないでください。",
+        "privacyPolicy": "くわしくはプライバシーポリシーをご覧ください：{{url}}"
+      },
+      "editor": {
+        "addOption": "選択肢を追加",
+        "addQuestion": "質問を追加",
+        "kind": "回答方法",
+        "kinds": {
+          "multiple": "選択式（複数選べる）",
+          "single": "選択式（1つ選ぶ）",
+          "text": "自由記述"
+        },
+        "leaveTrigger": "ゲームを終了するときに尋ねる",
+        "leaveTriggerHint": "プレイヤーがゲームを終了するときにもフォームが開きます。",
+        "moveDown": "質問を下へ移動",
+        "moveUp": "質問を上へ移動",
+        "name": "フォームの名前",
+        "namePlaceholder": "例：サマーキャンプへのフィードバック",
+        "option": "選択肢 {{number}}",
+        "options": "選択肢",
+        "problems": {
+          "repeated": "同じ選択肢は1回しか使えません。",
+          "tooFew": "選択肢を2つ以上入力してください。"
+        },
+        "question": "質問 {{number}}",
+        "questionText": "質問文",
+        "remember": "答えを記憶する",
+        "rememberHint": "次にこのフォームが表示されたとき、プレイヤーのブラウザが答えを自動で入力します（例：年齢）。",
+        "removeOption": "選択肢を削除",
+        "removeQuestion": "質問を削除",
+        "save": "フォームを保存",
+        "timer": "表示するまでの時間（分）",
+        "timerHint": "この時間プレイすると、フォームが自動で開きます。"
+      },
+      "forms": {
+        "active": "使用中",
+        "create": "新しいフォーム",
+        "delete": "フォームを削除",
+        "deleteConfirm": "「{{name}}」は削除されます。この操作は元に戻せません。",
+        "deleteResponses": "一緒に削除される回答：{{responses}}",
+        "deleteTitle": "このフォームを削除しますか？",
+        "edit": "フォームを編集",
+        "empty": "フィードバックフォームはまだありません。",
+        "loadError": "フィードバックフォームのデータを読み込めませんでした。",
+        "modified": "最終変更",
+        "name": "フォーム",
+        "noResults": "検索条件に一致するフィードバックフォームはありません。",
+        "none": "フォームなし",
+        "organisationIntro": "プレイヤーがプレイ中にフィードバックを送るためのフォームです。組織を管理する全員で共有します。ワークショップで使うには、そのワークショップの設定で選択してください。",
+        "questions": "質問",
+        "responses": "回答",
+        "sort": {
+          "modifiedAt-asc": "変更日（古い順）",
+          "modifiedAt-desc": "変更日（新しい順）",
+          "name-asc": "名前（A-Z）",
+          "name-desc": "名前（Z-A）",
+          "responseCount-asc": "回答の少ない順",
+          "responseCount-desc": "回答の多い順"
+        },
+        "summary": "質問：{{questions}} · 回答：{{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "開発"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "名前を編集",
         "empty": "ワークショップがありません。",
         "enterWorkshop": "ワークショップモードに入る",
+        "feedbackForm": "フィードバックフォーム",
+        "feedbackFormHint": "このワークショップのプレイヤーは、このフォームでフィードバックを送ります。選択しない場合は、サイトのフォームがあればそれが使われます。",
         "games": "ゲーム",
         "guestLinkTitle": "再ログインリンク",
         "guestLinkTitleNamed": "{{name}}の再ログインリンク",
@@ -1784,6 +1851,19 @@
         "description": "ワークショップ・団体・ユーザーで特定のティアが設定されていない場合に使用されるサーバー全体のフォールバックティア。ティアが高いほどコストがかかりますが、品質が向上する場合があります。",
         "title": "デフォルトAI品質ティア"
       },
+      "feedback": {
+        "activeForm": "使用中のフォーム",
+        "activeFormHint": "フォームがない場合、独自のフォームがあるワークショップ以外では、プレイヤーにフィードバックボタンが表示されません。",
+        "consentText": "セッションの共有への同意",
+        "consentTextHint": "セッションがフィードバックとともに保存される前に、プレイヤーはこの内容に同意します。空欄の場合は、表示されているデフォルトの文が各プレイヤーの言語で使われます。",
+        "description": "ワークショップのフォームが適用されない場所では、プレイヤーはサイトのフォームでフィードバックを送ります。",
+        "forms": "サイトのフォーム",
+        "formsHint": "すべての管理者がこれらのフォームを編集できます。",
+        "privacyNote": "プライバシーに関する注意",
+        "privacyNoteHint": "すべてのフォームで質問の上に表示されます。空欄の場合は、表示されているデフォルトの文が各プレイヤーの言語で使われます。",
+        "saveFailed": "フィードバックの設定を保存できませんでした。もう一度お試しください。",
+        "title": "サイトのフィードバック"
+      },
       "freeUseKey": {
         "description": "サーバー全ユーザーが自分のキーなしでゲームをプレイできるよう、グローバルなフリー利用APIキーを設定します。ワークショップや組織のキーがない場合のフォールバックとして使用されます。",
         "noKeys": "APIキーがありません。先にAPIキー設定で追加してください。",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AIとキー",
         "branding": "ブランディング",
+        "feedback": "フィードバック",
         "general": "一般",
         "mail": "メール",
         "models": "AIモデル",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "私のワークショップ",
     "orgApiKeys": "APIキー",
     "orgConstraints": "青少年保護ルール",
+    "orgFeedback": "フィードバック",
     "orgMembers": "メンバー",
     "orgVerifiedPages": "ウェブサイト",
     "orgWorkshops": "ワークショップ",

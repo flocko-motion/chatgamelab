@@ -663,6 +663,71 @@
       "wrongLength": "A kód három- vagy négyszavas."
     },
     "error": "Hiba",
+    "feedback": {
+      "defaults": {
+        "consentText": "Beleegyezem, hogy az eddigi beszélgetést, azt is, amit én írtam, valamint ennek a játékmenetnek a technikai adatait a visszajelzésemmel együtt tartósan tárolják. Ezeket az űrlap tulajdonosa és a webhely üzemeltetője elolvashatja.",
+        "privacyNote": "Kérjük, ne írj ide semmi személyeset, például a teljes nevedet, a címedet vagy a telefonszámodat.",
+        "privacyPolicy": "Erről bővebben az adatvédelmi szabályzatban: {{url}}"
+      },
+      "editor": {
+        "addOption": "Válasz hozzáadása",
+        "addQuestion": "Kérdés hozzáadása",
+        "kind": "Válasz típusa",
+        "kinds": {
+          "multiple": "Feleletválasztós, több válasz",
+          "single": "Feleletválasztós, egy válasz",
+          "text": "Szabad szöveg"
+        },
+        "leaveTrigger": "Kérdezés a játék elhagyásakor",
+        "leaveTriggerHint": "Az űrlap akkor is megnyílik, amikor egy játékos kilép a játékból.",
+        "moveDown": "Kérdés lejjebb helyezése",
+        "moveUp": "Kérdés feljebb helyezése",
+        "name": "Az űrlap neve",
+        "namePlaceholder": "pl. Visszajelzés a nyári táborunkról",
+        "option": "{{number}}. válasz",
+        "options": "Választható válaszok",
+        "problems": {
+          "repeated": "Minden válasz csak egyszer szerepelhet.",
+          "tooFew": "Adj meg legalább két választható választ."
+        },
+        "question": "{{number}}. kérdés",
+        "questionText": "A kérdés szövege",
+        "remember": "Válasz megjegyzése",
+        "rememberHint": "A játékos böngészője újra kitölti, amikor legközelebb látja ezt az űrlapot, pl. az életkorát.",
+        "removeOption": "Válasz eltávolítása",
+        "removeQuestion": "Kérdés eltávolítása",
+        "save": "Űrlap mentése",
+        "timer": "Kérdezés ennyi idő után (perc)",
+        "timerHint": "Az űrlap ennyi játékidő után magától megnyílik."
+      },
+      "forms": {
+        "active": "Használatban",
+        "create": "Új űrlap",
+        "delete": "Űrlap törlése",
+        "deleteConfirm": "A(z) „{{name}}” törlődik. Ez nem vonható vissza.",
+        "deleteResponses": "Vele együtt törlődő kitöltések: {{responses}}",
+        "deleteTitle": "Törlöd ezt az űrlapot?",
+        "edit": "Űrlap szerkesztése",
+        "empty": "Még nincs visszajelzési űrlap.",
+        "loadError": "A visszajelzési űrlapok adatait nem sikerült betölteni.",
+        "modified": "Utoljára módosítva",
+        "name": "Űrlap",
+        "noResults": "Nincs a keresésnek megfelelő visszajelzési űrlap.",
+        "none": "Nincs űrlap",
+        "organisationIntro": "Űrlapok, amelyekkel a játékosaitok játék közben visszajelzést adnak. A szervezeted minden kezelője közösen használja őket; ha egy műhelyben használni szeretnél egyet, válaszd ki a műhely beállításaiban.",
+        "questions": "Kérdések",
+        "responses": "Kitöltések",
+        "sort": {
+          "modifiedAt-asc": "Legrégebben módosított",
+          "modifiedAt-desc": "Legutóbb módosított",
+          "name-asc": "Név (A-Z)",
+          "name-desc": "Név (Z-A)",
+          "responseCount-asc": "Legkevesebb kitöltés",
+          "responseCount-desc": "Legtöbb kitöltés"
+        },
+        "summary": "Kérdések: {{questions}} · Kitöltések: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programozta"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Név szerkesztése",
         "empty": "Még nincs műhely.",
         "enterWorkshop": "Belépés műhely módba",
+        "feedbackForm": "Visszajelzési űrlap",
+        "feedbackFormHint": "A műhely játékosai ezzel az űrlappal adnak visszajelzést. Ha nincs megadva, a webhely űrlapja érvényes, amennyiben van ilyen.",
         "games": "Játékok",
         "guestLinkTitle": "Újra-bejelentkezési link",
         "guestLinkTitleNamed": "Újra-bejelentkezési link {{name}} számára",
@@ -1784,6 +1851,19 @@
         "description": "A szerver szintű tartalék minőségi szint, amely akkor használatos, ha nincs konkrét szint beállítva a műhely, intézmény vagy felhasználó szintjén. A magasabb szintek többe kerülnek, de jobb minőséget adhatnak.",
         "title": "Alapértelmezett MI minőségi szint"
       },
+      "feedback": {
+        "activeForm": "Használt űrlap",
+        "activeFormHint": "Űrlap nélkül a játékosok csak azokban a műhelyekben látnak visszajelzés gombot, amelyeknek saját űrlapjuk van.",
+        "consentText": "Hozzájárulás a játékmenet megosztásához",
+        "consentTextHint": "A játékosok ezt fogadják el, mielőtt a játékmenetüket a visszajelzésükkel együtt tároljuk. Ha üresen hagyod, a látható alapértelmezett szöveg érvényes, minden játékosnak a saját nyelvén.",
+        "description": "A játékosok a webhely űrlapjával adnak visszajelzést mindenhol, ahol nincs érvényben műhelyűrlap.",
+        "forms": "A webhely űrlapjai",
+        "formsHint": "Ezeket az űrlapokat minden adminisztrátor szerkesztheti.",
+        "privacyNote": "Adatvédelmi megjegyzés",
+        "privacyNoteHint": "Minden űrlapon a kérdések fölött jelenik meg. Ha üresen hagyod, a látható alapértelmezett szöveg érvényes, minden játékosnak a saját nyelvén.",
+        "saveFailed": "A visszajelzési beállításokat nem sikerült menteni. Próbáld újra.",
+        "title": "Visszajelzés a webhelyen"
+      },
       "freeUseKey": {
         "description": "Állíts be globális szabadon használható API-kulcsot, hogy a szerver összes felhasználója játszhasson saját kulcs nélkül. Ezt a kulcsot használjuk tartalékként, ha nincs műhely- vagy szervezeti kulcs.",
         "noKeys": "Nincsenek API-kulcsaid. Először adj hozzá egyet az API-kulcs beállításaidban.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "MI és kulcsok",
         "branding": "Megjelenés",
+        "feedback": "Visszajelzés",
         "general": "Általános",
         "mail": "E-mail",
         "models": "MI-modellek",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Saját műhelyem",
     "orgApiKeys": "API-kulcsok",
     "orgConstraints": "Gyermekvédelmi szabály",
+    "orgFeedback": "Visszajelzés",
     "orgMembers": "Tagok",
     "orgVerifiedPages": "Webhelyek",
     "orgWorkshops": "Műhelyek",

@@ -1,11 +1,11 @@
 {
   "auth": {
     "ageGroup": {
-      "description": "ይእቲ ንናብ ኣካውንትካ ትኽክለኛ ምጥቓዕን መመሪያታት ትሕዝቶ ንምምላእ ይሓግዝና።",
-      "label": "ዕድመን ምጥቓዕን ቡድን",
-      "u13": "13–17 ዓመት፣ ዘይተመዝገበ ፍቓድ ወላዶም",
+      "description": "እዚ ንኣካውንትኩም ዝሰማማዕ ሓለዋን መምርሒታት ትሕዝቶን ንምትግባር ይሕግዘና።",
+      "label": "ጉጅለ ዕድመን ሓለዋን",
+      "u13": "13–17 ዓመት፣ ብዘይ ፍቓድ ወለዲ",
       "u13Description": "{{siteName}} ክትጥቀመሉ ትኽእል ኢኻ። ኣብ ሕሳብካ ዝያዳ ጥበቃ ዘለዎም ቅንብራት ክተግበሩ እዮም።",
-      "u13p": "13–17 ዓመት፣ ብፍቓድ ወላዶም",
+      "u13p": "13–17 ዓመት፣ ብፍቓድ ወለዲ",
       "u13pDescription": "ወለድኻ እንተተሰማሚዖም ን{{siteName}} ክትጥቀመሉ ትኽእል ኢኻ።",
       "u18": "18 ዓመት ወይ ካብዚ ዕድመ ዝበለ",
       "u18Description": "{{siteName}} ክትጥቀመሉ ትኽእል ኢኻ።",
@@ -118,7 +118,7 @@
       }
     },
     "profile": {
-      "ageGroupSection": "ዕድመን ምጥቓዕን ቡድን",
+      "ageGroupSection": "ጉጅለ ዕድመን ሓለዋን",
       "gamesCreated": "ዝተፈጠሩ ጨዋታታት",
       "gamesPlayed": "ዝተጻወትካዮም ጸወታታት",
       "guestCode": {
@@ -135,7 +135,7 @@
       "organizationSection": "ማሕበር እና ሚና",
       "role": "ሚና",
       "roles": {
-        "admin": "ኣስመራን",
+        "admin": "ኣመሓዳሪ",
         "guest": "በጻሒ",
         "head": "ሓላፊ ማሕበር",
         "individual": "ውሉድ",
@@ -333,20 +333,20 @@
         },
         "joined": "ተቐማጢ",
         "loadError": "ተጠቃሚ ምምጻት ኣይተኻኣለን",
-        "makeAdmin": "ኣስመራን ኣድርግ",
+        "makeAdmin": "ኣመሓዳሪ ግበር",
         "me": "ኣነ",
         "name": "ስም",
         "noEmail": "ኢ-መይል የለን",
         "noResults": "ተጠቃሚ ኣይተረኸበን።",
         "noRole": "ሚና የለን",
         "organization": "ማሕበር",
-        "promoteConfirm": "\"{{name}}\" ({{email}}) ንኣስመራን ክትምሕሩ ትደሊ ዶ?",
-        "promoteTitle": "ናብ ኣስመራን ኣምር",
-        "promoteWarning": "እዚ ተጠቃሚ ሙሉእ ስልጣን ናይ ኣስመራን ኣምጻኡ።",
-        "removeAdmin": "ኣስመራን ኣወግድ",
-        "removeAdminConfirm": "\"{{name}}\" ({{email}}) ኣስመራን ሚና ክትወስድ ትደሊ ዶ?",
-        "removeAdminTitle": "ሚና ኣስመራን ኣወግድ",
-        "removeAdminWarning": "እዚ ተጠቃሚ ሙሉእ ስልጣን ናይ ኣስመራን ይወፍሩ።",
+        "promoteConfirm": "ን\"{{name}}\" ({{email}}) ኣመሓዳሪ ክትገብርዎ ትደልዩ ዶ?",
+        "promoteTitle": "ኣመሓዳሪ ግበር",
+        "promoteWarning": "እዚ ተጠቃሚ ምሉእ ናይ ምምሕዳር ስልጣን ክረክብ እዩ።",
+        "removeAdmin": "ካብ ኣመሓዳርነት ኣውርድ",
+        "removeAdminConfirm": "ን\"{{name}}\" ({{email}}) ካብ ተራ ኣመሓዳሪ ከተውርድዎ ትደልዩ ዶ?",
+        "removeAdminTitle": "ተራ ኣመሓዳሪ ኣወግድ",
+        "removeAdminWarning": "እዚ ተጠቃሚ ኩሉ ናይ ምምሕዳር ስልጣኑ ክስእን እዩ።",
         "role": "ሚና",
         "signUpInProgress": "ምዝገባ ኣብ ሂደት ኣሎ",
         "signingUp": "ይምዝገብ ኣሎ",
@@ -663,6 +663,71 @@
       "wrongLength": "ኮድ ሰለስተ ወይ ኣርባዕተ ቃላት ኣለዎ።"
     },
     "error": "ጌጋ",
+    "feedback": {
+      "defaults": {
+        "consentText": "እቲ ክሳብ ሕጂ ዝተገብረ ዝርርብ፣ ኣነ ዝጸሓፍክዎ እውን ሓዊሱ፣ ከምኡ'ውን ቴክኒካዊ ዝርዝራት ናይዚ ክፍለ ግዜ ምስ ርእይቶይ ንቀጻሊ ክዕቀብ እሰማማዕ። ዋና ናይዚ ቅጥዒን ኣካያዲ ናይዚ ድሕረ-ገጽን ከንብብዎ ይኽእሉ።",
+        "privacyNote": "በጃኻ ኣብዚ ውልቃዊ ሓበሬታ ኣይትጽሓፍ፣ ንኣብነት ምሉእ ስምካ፣ ኣድራሻኻ ወይ ቁጽሪ ተሌፎንካ።",
+        "privacyPolicy": "ብዛዕባ እዚ ተወሳኺ ሓበሬታ ኣብ ፖሊሲ ግላዊነት: {{url}}"
+      },
+      "editor": {
+        "addOption": "መልሲ ወስኽ",
+        "addQuestion": "ሕቶ ወስኽ",
+        "kind": "ዓይነት መልሲ",
+        "kinds": {
+          "multiple": "ምርጫ፣ ብዙሓት መልስታት",
+          "single": "ምርጫ፣ ሓደ መልሲ",
+          "text": "ነጻ ጽሑፍ"
+        },
+        "leaveTrigger": "ካብ ጸወታ ክወጽእ ከሎ ይሕተት",
+        "leaveTriggerHint": "ተጻዋታይ ካብቲ ጸወታ ክወጽእ ከሎ እውን እቲ ቅጥዒ ይኽፈት።",
+        "moveDown": "ሕቶ ናብ ታሕቲ ኣንቀሳቕስ",
+        "moveUp": "ሕቶ ናብ ላዕሊ ኣንቀሳቕስ",
+        "name": "ስም ናይቲ ቅጥዒ",
+        "namePlaceholder": "ንኣብነት ርእይቶ ብዛዕባ ናይ ክረምቲ ካምፕና",
+        "option": "መልሲ {{number}}",
+        "options": "ንምርጫ ዝቐርቡ መልስታት",
+        "problems": {
+          "repeated": "ነፍሲ ወከፍ መልሲ ሓደ ግዜ ጥራይ ክርአ ይኽእል።",
+          "tooFew": "እንተወሓደ ክልተ ንምርጫ ዝቐርቡ መልስታት ኣእቱ።"
+        },
+        "question": "ሕቶ {{number}}",
+        "questionText": "ጽሑፍ ናይቲ ሕቶ",
+        "remember": "ነቲ መልሲ ዘክሮ",
+        "rememberHint": "ተጻዋታይ ነዚ ቅጥዒ ዳግማይ ምስ ዝርእዮ፣ መርበቡ ነቲ መልሲ ባዕሉ ይመልኦ፣ ንኣብነት ዕድመ።",
+        "removeOption": "መልሲ ኣውጽእ",
+        "removeQuestion": "ሕቶ ኣውጽእ",
+        "save": "ቅጥዒ ኣቐምጥ",
+        "timer": "ድሕሪ ክንደይ ይሕተት (ደቓይቕ)",
+        "timerHint": "እቲ ቅጥዒ ድሕሪ እዚ ናይ ጸወታ ግዜ ባዕሉ ይኽፈት።"
+      },
+      "forms": {
+        "active": "ኣብ ጥቕሚ ዘሎ",
+        "create": "ሓድሽ ቅጥዒ",
+        "delete": "ቅጥዒ ደምስስ",
+        "deleteConfirm": "\"{{name}}\" ክድምሰስ እዩ። እዚ ክትመልሶ ኣይትኽእልን።",
+        "deleteResponses": "ምስኡ ዝድምሰሱ ዝተላእኩ መልስታት: {{responses}}",
+        "deleteTitle": "ነዚ ቅጥዒ ክትድምስሶ ዲኻ?",
+        "edit": "ቅጥዒ ኣስተኻኽል",
+        "empty": "ገና ቅጥዒ ርእይቶ የለን።",
+        "loadError": "ሓበሬታ ቅጥዕታት ርእይቶ ክጽዓን ኣይከኣለን።",
+        "modified": "ንመወዳእታ ግዜ ዝተቐየረ",
+        "name": "ቅጥዒ",
+        "noResults": "ምስ ምድላይካ ዝሰማማዕ ቅጥዒ ርእይቶ የለን።",
+        "none": "ቅጥዒ የለን",
+        "organisationIntro": "ተጻወትትኹም እናተጻወቱ ርእይቶ ዝህቡሎም ቅጥዕታት። ንማሕበርኩም ዘመሓድሩ ኩሎም ብሓባር ይጥቀሙሎም፤ ኣብ ሓደ ዎርክሾፕ ንምጥቃም፣ ኣብ ቅንብራት ናይቲ ዎርክሾፕ ሓደ ምረጽ።",
+        "questions": "ሕቶታት",
+        "responses": "መልስታት",
+        "sort": {
+          "modifiedAt-asc": "ንነዊሕ ግዜ ዘይተቐየረ",
+          "modifiedAt-desc": "ኣብ ቀረባ እዋን ዝተቐየረ",
+          "name-asc": "ስም (A-Z)",
+          "name-desc": "ስም (Z-A)",
+          "responseCount-asc": "ውሑድ መልስታት",
+          "responseCount-desc": "ብዙሕ መልስታት"
+        },
+        "summary": "ሕቶታት: {{questions}} · መልስታት: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "ዝፈጠረዎ"
     },
@@ -1029,7 +1094,7 @@
         "enable": "ሊንክ ፍጠር",
         "loading": "ሁነታ ኣካፍሊ እየ ምምጻት...",
         "loadingKeys": "API ቁልፊታት እየ ምምጻት...",
-        "maxSessions": "ኣብልጽግና ክፍሊታት",
+        "maxSessions": "ዝለዓለ ብዝሒ ክፍለ ግዜታት",
         "maxSessionsDescription": "ባዶ ዕውን ንዘይተወሰነ ክፍሊ ምቕጻል።",
         "noEligibleKeys": "ዝሰርሑ API ቁልፊ የለን። ቀዳማይ ኣብ API ቁልፊ ቅንብሮም ቁልፊ ወስኽ።",
         "noPersonalShare": "ውልቃዊ ወይ ተቋማዊ ማካፈሊ ሊንክ የለንን። ካብ ስልጠና ወጻኢ ፍጠሩ ትኽእሉ።",
@@ -1042,7 +1107,7 @@
         "remainingSessions": "{{count}} ክፍሊ(ታት) ዝተረፈ",
         "revoke": "ሊንክ ሰርዝ",
         "selectKey": "API ቁልፊ ምረፅ",
-        "selectKeyPlaceholder": "ንኣብልጽግና ክፍሊ ዝኽፈል ቁልፊ ምረፅ...",
+        "selectKeyPlaceholder": "ነቲ ናይ ጋሻ ክፍለ ግዜታት ዝኸፍል ቁልፊ ምረጹ...",
         "shareLink": "ሊንክ ኣካፍሊ",
         "sourceOrg": "ተቋም",
         "sourcePersonal": "ውልቃዊ",
@@ -1474,10 +1539,12 @@
         "defaultApiKeyHint": "ተሳታፊታት ጨዋታ እንተጫወቱ እዞም ቁልፊ ይጥቀሙ።",
         "deleteConfirm": "\"{{name}}\" ክትደምስስ ትደሊ ዶ?",
         "deleteTitle": "ወርክሾፕ ሰርዝ",
-        "deleteWarning": "ኩሉ ጨዋታን ክፍሊታትን ኣብዚ ወርክሾፕ ይጠፍእ። ኣይተመለሰን።",
+        "deleteWarning": "ኩሎም ጸወታታትን ክፍለ ግዜታትን ኣብዚ ወርክሾፕ ክጠፍኡ እዮም። እዚ ክምለስ ኣይክእልን።",
         "editParticipant": "ስም ኣስተኻኽል",
         "empty": "ወርክሾፕ የለን።",
         "enterWorkshop": "ናብ ሞድ ወርክሾፕ ግባ",
+        "feedbackForm": "ቅጥዒ ርእይቶ",
+        "feedbackFormHint": "ኣብዚ ዎርክሾፕ ዘለዉ ተጻወትቲ በዚ ቅጥዒ ርእይቶ ይህቡ። ቅጥዒ እንተዘይተመሪጹ፣ ናይቲ ድሕረ-ገጽ ቅጥዒ እንተሃልዩ ንሱ የገልግል።",
         "games": "ጨዋታታት",
         "guestLinkTitle": "መላግቦ እንደገና መእተዊ",
         "guestLinkTitleNamed": "መላግቦ እንደገና መእተዊ ን{{name}}",
@@ -1784,6 +1851,19 @@
         "description": "ናይ ሰርቨር ነባሪ ደረጃ ዝገብር ሓሳብ AI ኣብ ወርክሾፕ፣ ተቋማት ወይ ተጠቃሚ የተቐመጠ ደረጃ ብዙሕ እንታይን ይጠቀም። ዝልዕሉ ዋጋ ይንፍስ ግን ጥራይ ይሓብ።",
         "title": "ነባሪ AI ደረጃ ጥራይ"
       },
+      "feedback": {
+        "activeForm": "ኣብ ጥቕሚ ዘሎ ቅጥዒ",
+        "activeFormHint": "ቅጥዒ እንተዘየለ፣ ተጻወትቲ መጠወቒ ርእይቶ ዝርእዩ ኣብቶም ናይ ገዛእ ርእሶም ቅጥዒ ዘለዎም ዎርክሾፓት ጥራይ እዩ።",
+        "consentText": "ክፍለ ግዜ ንምክፋል ዝወሃብ ፍቓድ",
+        "consentTextHint": "ክፍለ ግዜ ተጻወትቲ ምስ ርእይቶኦም ቅድሚ ምዕቃቡ፣ ነዚ ይሰማምዑሉ። ባዶ እንተገዲፍካዮ፣ እቲ ዝርአ ዘሎ ነባሪ ጽሑፍ ብቋንቋ ነፍሲ ወከፍ ተጻዋታይ የገልግል።",
+        "description": "ናይ ዎርክሾፕ ቅጥዒ ኣብ ዘየገልግለሉ ኩሉ ቦታ፣ ተጻወትቲ በቲ ናይ ድሕረ-ገጽ ቅጥዒ ርእይቶ ይህቡ።",
+        "forms": "ቅጥዕታት ናይቲ ድሕረ-ገጽ",
+        "formsHint": "ኩሎም ኣመሓደርቲ ነዞም ቅጥዕታት ከስተኻኽልዎም ይኽእሉ።",
+        "privacyNote": "መዘኻኸሪ ግላዊነት",
+        "privacyNoteHint": "ኣብ ነፍሲ ወከፍ ቅጥዒ ልዕሊ ሕቶታት ይርአ። ባዶ እንተገዲፍካዮ፣ እቲ ዝርአ ዘሎ ነባሪ ጽሑፍ ብቋንቋ ነፍሲ ወከፍ ተጻዋታይ የገልግል።",
+        "saveFailed": "ቅንብራት ርእይቶ ክዕቀቡ ኣይከኣሉን። በጃኻ እንደገና ፈትን።",
+        "title": "ርእይቶ ኣብቲ ድሕረ-ገጽ"
+      },
       "freeUseKey": {
         "description": "ናይ ስርቨር ውሽጢ ነጻ ጥቕም API ቁልፊ ኣቐምጥ እቲ ኩሉ ተጠቃሚ ዘይኮነ ቁልፊ ንጨዋታ ክጨውቱ ይኽእሉ። እዚ ቁልፊ ናብ ወርክሾፕ ወይ ማሕበር ቁልፊ እንተሌለ ናብ ክፍሊ ይጥቀም።",
         "noKeys": "API ቁልፊ የልካን። ቅድሚ ኣብ API ቁልፊ ቅንብሮም ቁልፊ ወስኽ።",
@@ -1930,7 +2010,7 @@
         },
         "unpriced": "እዚ ሞዴል ኣብ ሰሌዳ ሞዴላት መዝገብ የብሉን፦ ወጻኢታቱ ኣይሕሰቡን፣ ዛንታ ኣብኡ ድማ ፈጺሙ ኣይሓጽርን።"
       },
-      "notAuthorized": "ናይ ሰርቨር ቅንብሮም ምድላይ ፍቓድ የብልካን። ፈቃድ ኣስመራን ይደሊ።",
+      "notAuthorized": "ናብ ቅንብራት ሰርቨር ንምእታው ፍቓድ የብልኩምን። ናይ ኣመሓዳሪ ፍቓድ የድሊ።",
       "sessionRetention": {
         "description": "ንኽንድዚ እዋን ዘይተጻወቱ ክፍለ ግዜታት ይድምሰሱ። 0 ኩሎም ክፍለ ግዜታት ይዕቅብ።",
         "hint": "ኣብ ውሽጢ ሓደ ሰዓት ተግባራዊ ይኸውን።",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AIን መፍትሕታትን",
         "branding": "መልክዕ",
+        "feedback": "ርእይቶ",
         "general": "ሓፈሻዊ",
         "mail": "መልእኽቲ",
         "models": "ሞዴላት AI",
@@ -2248,7 +2329,7 @@
     "title": "ወርክሾፕይ"
   },
   "navigation": {
-    "adminPanel": "ፓነል ኣስመራን",
+    "adminPanel": "ፓነል ኣመሓዳሪ",
     "allGames": "ጸወታታት",
     "create": "ብራኽትካ ጨዋታ ፍጠር",
     "createGame": "ጨዋታ ፍጠር",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "ወርክሾፕይ",
     "orgApiKeys": "API ቁልፊታት",
     "orgConstraints": "ሕጊ ሓለዋ መንእሰያት",
+    "orgFeedback": "ርእይቶ",
     "orgMembers": "ኣባላት",
     "orgVerifiedPages": "ድሕረ-ገጻት",
     "orgWorkshops": "ወርክሾፕታት",

@@ -3,6 +3,7 @@ import { IconAlertCircle, IconKey, IconLink, IconMail, IconUser } from "@tabler/
 import { useTranslation } from "react-i18next";
 import { GenericIconButton } from "@components/buttons";
 import { CardTitle, HelperText, Label } from "@components/typography";
+import { FeedbackFormSelect } from "@/features/feedback";
 import { normalizeAiQualityTier } from "@/common/lib/aiQualityTier";
 import { useWorkshopSettings } from "../hooks/useWorkshopSettings";
 import { AutoShareConfirmModal } from "./AutoShareConfirmModal";
@@ -18,7 +19,7 @@ interface SingleWorkshopSettingsProps {
   embedded?: boolean;
 }
 
-/** One workshop's settings: default key, AI tier, constraints, switches, public page, participants. */
+/** One workshop's settings: default key, AI tier, constraints, switches, feedback form, public page, participants. */
 export function SingleWorkshopSettings({
   workshopId,
   institutionId,
@@ -197,6 +198,13 @@ export function SingleWorkshopSettings({
               description={t("myOrganization.workshops.allowGameSharingHint")}
               checked={workshop.allowGameSharing || false}
               onChange={(e) => state.update({ allowGameSharing: e.currentTarget.checked })}
+            />
+            <FeedbackFormSelect
+              label={t("myOrganization.workshops.feedbackForm")}
+              description={t("myOrganization.workshops.feedbackFormHint")}
+              value={workshop.feedbackFormId ?? null}
+              onChange={state.setFeedbackForm}
+              disabled={state.settingFeedbackForm}
             />
           </Stack>
 

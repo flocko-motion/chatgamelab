@@ -89,7 +89,7 @@
       "operatorDescription": "misalnya kota, asosiasi, paroki",
       "operatorLabel": "Pengelola",
       "personFunctionLabel": "Peran di lembaga",
-      "personFunctionPlaceholder": "misalnya pimpinan, pekerja muda",
+      "personFunctionPlaceholder": "misalnya pimpinan, pekerja sosial remaja",
       "personNameLabel": "Nama depan dan belakang",
       "personSection": "Tentang Anda",
       "postalCodeLabel": "Kode pos",
@@ -663,6 +663,71 @@
       "wrongLength": "Kode terdiri dari tiga atau empat kata."
     },
     "error": "Kesalahan",
+    "feedback": {
+      "defaults": {
+        "consentText": "Saya setuju bahwa percakapan sejauh ini, termasuk yang saya tulis, dan detail teknis sesi ini disimpan secara permanen bersama masukan saya. Pemilik formulir ini dan pengelola situs ini dapat membacanya.",
+        "privacyNote": "Jangan tulis hal pribadi di sini, seperti nama lengkap, alamat, atau nomor teleponmu.",
+        "privacyPolicy": "Selengkapnya di kebijakan privasi: {{url}}"
+      },
+      "editor": {
+        "addOption": "Tambah jawaban",
+        "addQuestion": "Tambah pertanyaan",
+        "kind": "Jenis jawaban",
+        "kinds": {
+          "multiple": "Pilihan ganda, beberapa jawaban",
+          "single": "Pilihan ganda, satu jawaban",
+          "text": "Teks bebas"
+        },
+        "leaveTrigger": "Tanyakan saat keluar dari gim",
+        "leaveTriggerHint": "Formulir juga terbuka saat pemain keluar dari gim.",
+        "moveDown": "Pindahkan pertanyaan ke bawah",
+        "moveUp": "Pindahkan pertanyaan ke atas",
+        "name": "Nama formulir",
+        "namePlaceholder": "misalnya Masukan tentang perkemahan musim panas kami",
+        "option": "Jawaban {{number}}",
+        "options": "Pilihan jawaban",
+        "problems": {
+          "repeated": "Setiap jawaban hanya boleh muncul satu kali.",
+          "tooFew": "Masukkan minimal dua pilihan jawaban."
+        },
+        "question": "Pertanyaan {{number}}",
+        "questionText": "Teks pertanyaan",
+        "remember": "Ingat jawaban",
+        "rememberHint": "Browser pemain akan mengisinya lagi saat mereka melihat formulir ini berikutnya, misalnya untuk usia mereka.",
+        "removeOption": "Hapus jawaban",
+        "removeQuestion": "Hapus pertanyaan",
+        "save": "Simpan formulir",
+        "timer": "Tanyakan setelah (menit)",
+        "timerHint": "Formulir terbuka sendiri setelah waktu bermain selama ini."
+      },
+      "forms": {
+        "active": "Digunakan",
+        "create": "Formulir baru",
+        "delete": "Hapus formulir",
+        "deleteConfirm": "\"{{name}}\" akan dihapus. Tindakan ini tidak dapat dibatalkan.",
+        "deleteResponses": "Tanggapan yang ikut dihapus: {{responses}}",
+        "deleteTitle": "Hapus formulir ini?",
+        "edit": "Edit formulir",
+        "empty": "Belum ada formulir masukan.",
+        "loadError": "Data formulir masukan gagal dimuat.",
+        "modified": "Terakhir diubah",
+        "name": "Formulir",
+        "noResults": "Tidak ada formulir masukan yang cocok dengan pencarian Anda.",
+        "none": "Tanpa formulir",
+        "organisationIntro": "Formulir yang digunakan pemain Anda untuk memberikan masukan saat bermain. Formulir ini dipakai bersama oleh semua yang mengelola organisasi Anda; pilih salah satu di pengaturan lokakarya untuk menggunakannya di sana.",
+        "questions": "Pertanyaan",
+        "responses": "Tanggapan",
+        "sort": {
+          "modifiedAt-asc": "Paling lama tidak diubah",
+          "modifiedAt-desc": "Terakhir diubah",
+          "name-asc": "Nama (A-Z)",
+          "name-desc": "Nama (Z-A)",
+          "responseCount-asc": "Tanggapan paling sedikit",
+          "responseCount-desc": "Tanggapan terbanyak"
+        },
+        "summary": "Pertanyaan: {{questions}} · Tanggapan: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Diprogram oleh"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Edit nama",
         "empty": "Belum ada lokakarya.",
         "enterWorkshop": "Masuk Mode Lokakarya",
+        "feedbackForm": "Formulir masukan",
+        "feedbackFormHint": "Pemain di lokakarya ini memberikan masukan dengan formulir ini. Jika tidak ada, formulir situs yang berlaku, bila tersedia.",
         "games": "Gim",
         "guestLinkTitle": "Tautan masuk kembali",
         "guestLinkTitleNamed": "Tautan masuk kembali untuk {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Tingkat fallback seluruh server yang digunakan ketika tidak ada tingkat khusus yang dikonfigurasi di tingkat lokakarya, institusi, atau pengguna. Tingkat lebih tinggi biayanya lebih mahal tetapi mungkin berkualitas lebih baik.",
         "title": "Tingkat Kualitas AI Default"
       },
+      "feedback": {
+        "activeForm": "Formulir yang digunakan",
+        "activeFormHint": "Tanpa formulir, pemain tidak melihat tombol masukan, kecuali di lokakarya yang memiliki formulir sendiri.",
+        "consentText": "Persetujuan untuk membagikan sesi",
+        "consentTextHint": "Pemain menyetujui ini sebelum sesi mereka disimpan bersama masukannya. Biarkan kosong untuk menggunakan teks default yang ditampilkan, dalam bahasa masing-masing pemain.",
+        "description": "Pemain memberikan masukan dengan formulir situs di mana pun tidak ada formulir lokakarya yang berlaku.",
+        "forms": "Formulir situs",
+        "formsHint": "Semua admin dapat mengedit formulir ini.",
+        "privacyNote": "Catatan privasi",
+        "privacyNoteHint": "Ditampilkan di atas pertanyaan pada setiap formulir. Biarkan kosong untuk menggunakan teks default yang ditampilkan, dalam bahasa masing-masing pemain.",
+        "saveFailed": "Pengaturan masukan tidak dapat disimpan. Silakan coba lagi.",
+        "title": "Masukan di situs"
+      },
       "freeUseKey": {
         "description": "Tetapkan kunci API penggunaan gratis global sehingga semua pengguna di server ini dapat bermain gim tanpa membutuhkan kunci mereka sendiri. Kunci ini digunakan sebagai cadangan ketika tidak ada kunci lokakarya atau organisasi.",
         "noKeys": "Anda tidak memiliki kunci API. Tambahkan satu di pengaturan Kunci API Anda terlebih dahulu.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI dan kunci",
         "branding": "Tampilan",
+        "feedback": "Masukan",
         "general": "Umum",
         "mail": "Email",
         "models": "Model AI",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Lokakarya Saya",
     "orgApiKeys": "Kunci API",
     "orgConstraints": "Aturan perlindungan anak",
+    "orgFeedback": "Masukan",
     "orgMembers": "Anggota",
     "orgVerifiedPages": "Situs web",
     "orgWorkshops": "Lokakarya",

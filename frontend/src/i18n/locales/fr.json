@@ -663,6 +663,71 @@
       "wrongLength": "Un code comporte trois ou quatre mots."
     },
     "error": "Erreur",
+    "feedback": {
+      "defaults": {
+        "consentText": "J’accepte que la conversation jusqu’ici, y compris ce que j’ai écrit, et des détails techniques de cette session soient enregistrés de façon permanente avec mon avis. La personne ou l’organisme à qui appartient ce formulaire et l’opérateur de ce site peuvent les lire.",
+        "privacyNote": "N’écrivez rien de privé ici, par exemple votre nom complet, votre adresse ou votre numéro de téléphone.",
+        "privacyPolicy": "Plus d’informations dans la politique de confidentialité : {{url}}"
+      },
+      "editor": {
+        "addOption": "Ajouter une réponse",
+        "addQuestion": "Ajouter une question",
+        "kind": "Type de réponse",
+        "kinds": {
+          "multiple": "Choix multiple, plusieurs réponses",
+          "single": "Choix multiple, une seule réponse",
+          "text": "Texte libre"
+        },
+        "leaveTrigger": "Demander en quittant le jeu",
+        "leaveTriggerHint": "Le formulaire s’ouvre aussi quand quelqu’un quitte le jeu.",
+        "moveDown": "Déplacer la question vers le bas",
+        "moveUp": "Déplacer la question vers le haut",
+        "name": "Nom du formulaire",
+        "namePlaceholder": "p. ex. Avis sur notre camp d’été",
+        "option": "Réponse {{number}}",
+        "options": "Réponses au choix",
+        "problems": {
+          "repeated": "Chaque réponse ne peut apparaître qu’une seule fois.",
+          "tooFew": "Saisissez au moins deux réponses au choix."
+        },
+        "question": "Question {{number}}",
+        "questionText": "Énoncé",
+        "remember": "Mémoriser la réponse",
+        "rememberHint": "Le navigateur la remplit à nouveau la prochaine fois que ce formulaire s’affiche, p. ex. pour l’âge.",
+        "removeOption": "Retirer la réponse",
+        "removeQuestion": "Retirer la question",
+        "save": "Enregistrer le formulaire",
+        "timer": "Demander après (minutes)",
+        "timerHint": "Le formulaire s’ouvre de lui-même après ce temps de jeu."
+      },
+      "forms": {
+        "active": "Utilisé",
+        "create": "Nouveau formulaire",
+        "delete": "Supprimer le formulaire",
+        "deleteConfirm": "« {{name}} » sera supprimé. Cette action est irréversible.",
+        "deleteResponses": "Réponses envoyées qui seront supprimées avec lui : {{responses}}",
+        "deleteTitle": "Supprimer ce formulaire ?",
+        "edit": "Modifier le formulaire",
+        "empty": "Pas encore de formulaire d’avis.",
+        "loadError": "Échec du chargement des données des formulaires d’avis.",
+        "modified": "Dernière modification",
+        "name": "Formulaire",
+        "noResults": "Aucun formulaire d’avis ne correspond à votre recherche.",
+        "none": "Aucun formulaire",
+        "organisationIntro": "Formulaires avec lesquels vos joueurs donnent leur avis pendant qu’ils jouent. Toutes les personnes qui gèrent votre organisation les partagent ; choisissez-en un dans les paramètres d’un atelier pour l’y utiliser.",
+        "questions": "Questions",
+        "responses": "Réponses",
+        "sort": {
+          "modifiedAt-asc": "Inchangés depuis le plus longtemps",
+          "modifiedAt-desc": "Modifiés le plus récemment",
+          "name-asc": "Nom (A-Z)",
+          "name-desc": "Nom (Z-A)",
+          "responseCount-asc": "Le moins de réponses",
+          "responseCount-desc": "Le plus de réponses"
+        },
+        "summary": "Questions : {{questions}} · Réponses : {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Développé par"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Modifier le nom",
         "empty": "Pas encore d’ateliers.",
         "enterWorkshop": "Entrer en mode atelier",
+        "feedbackForm": "Formulaire d’avis",
+        "feedbackFormHint": "Les joueurs de cet atelier donnent leur avis avec ce formulaire. Si aucun n’est choisi, celui du site s’applique, s’il y en a un.",
         "games": "Jeux",
         "guestLinkTitle": "Lien de reconnexion",
         "guestLinkTitleNamed": "Lien de reconnexion pour {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Niveau de qualité IA par défaut du serveur, utilisé lorsqu’aucun niveau spécifique n’est configuré au niveau de l’atelier, de l’institution ou de l’utilisateur. Les niveaux supérieurs coûtent plus cher mais peuvent offrir une meilleure qualité.",
         "title": "Niveau de qualité IA par défaut"
       },
+      "feedback": {
+        "activeForm": "Formulaire utilisé",
+        "activeFormHint": "Sans formulaire, les joueurs ne voient pas de bouton pour donner leur avis, sauf dans les ateliers qui ont leur propre formulaire.",
+        "consentText": "Consentement au partage de la session",
+        "consentTextHint": "Les joueurs acceptent ce texte avant que leur session soit enregistrée avec leur avis. Laissez vide pour utiliser le texte par défaut affiché, dans la langue de chaque personne.",
+        "description": "Les joueurs donnent leur avis avec le formulaire du site partout où aucun formulaire d’atelier ne s’applique.",
+        "forms": "Formulaires du site",
+        "formsHint": "Tous les administrateurs peuvent modifier ces formulaires.",
+        "privacyNote": "Note de confidentialité",
+        "privacyNoteHint": "Affichée au-dessus des questions de chaque formulaire. Laissez vide pour utiliser le texte par défaut affiché, dans la langue de chaque personne.",
+        "saveFailed": "Les paramètres des avis n’ont pas pu être enregistrés. Veuillez réessayer.",
+        "title": "Avis sur le site"
+      },
       "freeUseKey": {
         "description": "Définissez une clé API en libre accès globale afin que tous les utilisateurs de ce serveur puissent jouer sans leur propre clé. Cette clé est utilisée en dernier recours lorsqu’aucune clé d’atelier ou d’organisation n’est disponible.",
         "noKeys": "Vous n’avez aucune clé API. Ajoutez-en une dans vos paramètres de clé API d’abord.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "IA et clés",
         "branding": "Apparence",
+        "feedback": "Avis",
         "general": "Général",
         "mail": "E-mail",
         "models": "Modèles d'IA",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Mon atelier",
     "orgApiKeys": "Clés API",
     "orgConstraints": "Règle de protection des mineurs",
+    "orgFeedback": "Avis",
     "orgMembers": "Membres",
     "orgVerifiedPages": "Sites web",
     "orgWorkshops": "Ateliers",

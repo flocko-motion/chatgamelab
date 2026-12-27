@@ -663,6 +663,71 @@
       "wrongLength": "A Code hod drei oder vier Wörter."
     },
     "error": "Fehler",
+    "feedback": {
+      "defaults": {
+        "consentText": "I bin einverstanden, dass des bisherige Gspräch, aa des, wos i gschriebn hob, und technische Details vo dera Sitzung dauerhaft mit meim Feedback gspeichert wern. Wem des Formular ghört und wer de Website betreibt, ko des lesn.",
+        "privacyNote": "Bitte gib da nix Privats ei, zum Beispui dein vollen Nam, dei Adress oder dei Telefonnummer.",
+        "privacyPolicy": "Mehr dazua in da Datenschutzerklärung: {{url}}"
+      },
+      "editor": {
+        "addOption": "Antwort dazuadoa",
+        "addQuestion": "Frag dazuadoa",
+        "kind": "Art vo da Antwort",
+        "kinds": {
+          "multiple": "Auswahl, mehrere Antwortn",
+          "single": "Auswahl, oa Antwort",
+          "text": "Freitext"
+        },
+        "leaveTrigger": "Beim Verlassn vom Spui nachfragn",
+        "leaveTriggerHint": "Des Formular geht aa auf, wenn wer des Spui verlasst.",
+        "moveDown": "Frag owi",
+        "moveUp": "Frag aufi",
+        "name": "Nam vom Formular",
+        "namePlaceholder": "z. B. Feedback zu unserm Sommercamp",
+        "option": "Antwort {{number}}",
+        "options": "Antwortn zur Auswahl",
+        "problems": {
+          "repeated": "Jede Antwort derf bloß oamoi vorkemma.",
+          "tooFew": "Gib mindestens zwoa Antwortn zur Auswahl ei."
+        },
+        "question": "Frag {{number}}",
+        "questionText": "Wortlaut",
+        "remember": "Antwort merka",
+        "rememberHint": "Da Browser fuit s' beim nächsten Moi in dem Formular wieder aus, z. B. s Alter.",
+        "removeOption": "Antwort entferna",
+        "removeQuestion": "Frag entferna",
+        "save": "Formular speichan",
+        "timer": "Nachfragn nach (Minuten)",
+        "timerHint": "Des Formular geht nach dera Spuizeit vo alloa auf."
+      },
+      "forms": {
+        "active": "In Verwendung",
+        "create": "Neis Formular",
+        "delete": "Formular löschn",
+        "deleteConfirm": "„{{name}}“ wird glöscht. Des laßt si nimma rückgängig macha.",
+        "deleteResponses": "Abgebne Antwortn, de mitglöscht wern: {{responses}}",
+        "deleteTitle": "Des Formular löschn?",
+        "edit": "Formular bearbeitn",
+        "empty": "No koane Feedback-Formulare.",
+        "loadError": "De Daten vo de Feedback-Formulare konnten ned geladen wern.",
+        "modified": "Zletzt gändert",
+        "name": "Formular",
+        "noResults": "Koane Feedback-Formulare passn zu deiner Suach.",
+        "none": "Koa Formular",
+        "organisationIntro": "Formulare, mit dene eure Spielenden beim Spuin Feedback gebn. Alle, de eure Organisation verwaltn, teiln si de Formulare; wähl oans in de Einstellungen vo am Workshop aus, damit's dort verwendet wird.",
+        "questions": "Fragen",
+        "responses": "Antwortn",
+        "sort": {
+          "modifiedAt-asc": "Am längsten unverändert",
+          "modifiedAt-desc": "Zletzt gändert",
+          "name-asc": "Nam (A-Z)",
+          "name-desc": "Nam (Z-A)",
+          "responseCount-asc": "Wenigste Antwortn",
+          "responseCount-desc": "Meiste Antwortn"
+        },
+        "summary": "Fragen: {{questions}} · Antwortn: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programmiert von"
     },
@@ -1396,7 +1461,7 @@
         "linkHint": "Nimm a–z, 0–9 und einzelne Bindestriche, 3 bis 60 Zeichen.",
         "links": {
           "add": "Link hinzufügen",
-          "down": "Nacha",
+          "down": "Owi",
           "error": "De Links ham ned gspeichert werdn können. Jeder Link braucht an Titel, und jede Adress muaß mit http:// oder https:// anfangen.",
           "hint": "Stehen auf da Seitn unter de Spiele. Höchstens zehn.",
           "linkDescription": "Beschreibung (freiwillig)",
@@ -1478,6 +1543,8 @@
         "editParticipant": "Nam bearbeitn",
         "empty": "No koane Workshops.",
         "enterWorkshop": "Workshop-Modus betretn",
+        "feedbackForm": "Feedback-Formular",
+        "feedbackFormHint": "Mit dem Formular gebn d Spielenden in dem Workshop Feedback. Ohne eigenes Formular gilt des vo da Website, wenn's oans gibt.",
         "games": "Spui",
         "guestLinkTitle": "Link zum erneuten Anmelden",
         "guestLinkTitleNamed": "Link zum erneuten Anmelden für {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Serverweite Ersatzstufn, wenn weder Workshop, Organisation noch Nutzer/in a eigene Stufn ham. Höhere Stufn kostn mehr, san aber evtl. besser.",
         "title": "Standard-KI-Qualitätsstufn"
       },
+      "feedback": {
+        "activeForm": "Verwendets Formular",
+        "activeFormHint": "Ohne Formular seng d Spielenden koan Feedback-Knopf, außer in Workshops mit am eigenen Formular.",
+        "consentText": "Einwilligung zum Teiln vo da Sitzung",
+        "consentTextHint": "Dem stimman d Spielenden zua, bevor ihre Sitzung mit'm Feedback gspeichert wird. Lass leer, wennst den ozoagten Standardtext nehma mogst, in da Sprach vo da jeweiligen Person.",
+        "description": "Mit'm Formular vo da Website gebn d Spielenden überall dort Feedback, wo koa Workshop-Formular gilt.",
+        "forms": "Formulare vo da Website",
+        "formsHint": "Alle Admins kennan de Formulare bearbeitn.",
+        "privacyNote": "Datenschutzhinweis",
+        "privacyNoteHint": "Steht in jedem Formular über de Fragen. Lass leer, wennst den ozoagten Standardtext nehma mogst, in da Sprach vo da jeweiligen Person.",
+        "saveFailed": "De Feedback-Einstellungen ham ned gspeichert werdn können. Bitte probier's no amoi.",
+        "title": "Feedback zur Website"
+      },
       "freeUseKey": {
         "description": "Setz an globalen Gratis-API-Schlüssl, damit ois Nutzer/innen auf dem Server spuin kennan, ohne eigenen Schlüssl. Wird genutzt, wenn koa Workshop- oder Organisations-Schlüssl da is.",
         "noKeys": "Du host koane API-Schlüssel. Leg zuerst oans in deine API-Schlüssel-Einstellungen o.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "KI und Schlüssel",
         "branding": "Erscheinungsbild",
+        "feedback": "Feedback",
         "general": "Allgemein",
         "mail": "E-Mail",
         "models": "KI-Modelle",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Mein Workshop",
     "orgApiKeys": "API-Schlüssel",
     "orgConstraints": "Jugendschutz-Regel",
+    "orgFeedback": "Feedback",
     "orgMembers": "Mitglida",
     "orgVerifiedPages": "Websites",
     "orgWorkshops": "Workshops",

@@ -663,6 +663,71 @@
       "wrongLength": "Kôd se sastoji od tri ili četiri riječi."
     },
     "error": "Pogreška",
+    "feedback": {
+      "defaults": {
+        "consentText": "Pristajem na to da se dosadašnji razgovor, uključujući sve moje poruke, i tehnički podaci o ovoj sesiji trajno pohrane s mojim povratnim informacijama. Vlasnik ovog obrasca i operator ove web-stranice mogu ih čitati.",
+        "privacyNote": "Molimo vas da ovdje ne upisujete ništa privatno, na primjer svoje puno ime, adresu ili broj telefona.",
+        "privacyPolicy": "Više o tome u pravilima privatnosti: {{url}}"
+      },
+      "editor": {
+        "addOption": "Dodaj odgovor",
+        "addQuestion": "Dodaj pitanje",
+        "kind": "Vrsta odgovora",
+        "kinds": {
+          "multiple": "Odabir, više odgovora",
+          "single": "Odabir, jedan odgovor",
+          "text": "Slobodan tekst"
+        },
+        "leaveTrigger": "Pitaj pri napuštanju igre",
+        "leaveTriggerHint": "Obrazac se otvara i kada igrač napušta igru.",
+        "moveDown": "Pomakni pitanje dolje",
+        "moveUp": "Pomakni pitanje gore",
+        "name": "Naziv obrasca",
+        "namePlaceholder": "npr. Povratne informacije o našem ljetnom kampu",
+        "option": "Odgovor {{number}}",
+        "options": "Ponuđeni odgovori",
+        "problems": {
+          "repeated": "Svaki se odgovor smije pojaviti samo jednom.",
+          "tooFew": "Unesite najmanje dva ponuđena odgovora."
+        },
+        "question": "Pitanje {{number}}",
+        "questionText": "Tekst pitanja",
+        "remember": "Zapamti odgovor",
+        "rememberHint": "Preglednik igrača ponovno ga ispunjava sljedeći put kada se prikaže ovaj obrazac, npr. za dob.",
+        "removeOption": "Ukloni odgovor",
+        "removeQuestion": "Ukloni pitanje",
+        "save": "Spremi obrazac",
+        "timer": "Pitaj nakon (minuta)",
+        "timerHint": "Obrazac se sam otvara nakon ovoliko vremena igranja."
+      },
+      "forms": {
+        "active": "U upotrebi",
+        "create": "Novi obrazac",
+        "delete": "Izbriši obrazac",
+        "deleteConfirm": "Obrazac „{{name}}” bit će izbrisan. Ovo se ne može poništiti.",
+        "deleteResponses": "Poslani odgovori koji će biti izbrisani zajedno s njim: {{responses}}",
+        "deleteTitle": "Izbrisati ovaj obrazac?",
+        "edit": "Uredi obrazac",
+        "empty": "Još nema obrazaca za povratne informacije.",
+        "loadError": "Podaci o obrascima za povratne informacije nisu se mogli učitati.",
+        "modified": "Zadnja izmjena",
+        "name": "Obrazac",
+        "noResults": "Nijedan obrazac za povratne informacije ne odgovara vašem pretraživanju.",
+        "none": "Bez obrasca",
+        "organisationIntro": "Obrasci putem kojih vaši igrači daju povratne informacije dok igraju. Zajednički su svima koji upravljaju vašom organizacijom; odaberite jedan u postavkama radionice kako biste ga ondje koristili.",
+        "questions": "Pitanja",
+        "responses": "Odgovori",
+        "sort": {
+          "modifiedAt-asc": "Najdulje bez izmjena",
+          "modifiedAt-desc": "Posljednje izmijenjeno",
+          "name-asc": "Naziv (A-Ž)",
+          "name-desc": "Naziv (Ž-A)",
+          "responseCount-asc": "Najmanje odgovora",
+          "responseCount-desc": "Najviše odgovora"
+        },
+        "summary": "Pitanja: {{questions}} · Odgovori: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programirao"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Uredi ime",
         "empty": "Još nema radionica.",
         "enterWorkshop": "Uđi u način rada radionice",
+        "feedbackForm": "Obrazac za povratne informacije",
+        "feedbackFormHint": "Igrači u ovoj radionici daju povratne informacije putem ovog obrasca. Bez njega vrijedi obrazac web-stranice, ako postoji.",
         "games": "Igre",
         "guestLinkTitle": "Poveznica za ponovnu prijavu",
         "guestLinkTitleNamed": "Poveznica za ponovnu prijavu za {{name}}",
@@ -1523,18 +1590,18 @@
         "promptConstraintsFallbackSite": "Kao zadano koristi se pravilo zaštite mladih web-stranice",
         "promptConstraintsHint": "Dodatne AI upute za sve sesije u ovoj radionici.",
         "promptConstraintsLabel": "Pravilo zaštite mladih",
-        "promptConstraintsPlaceholder": "npr. neka priča bude primjereno dobi i izbjegavaj nasilni sadržaj.",
+        "promptConstraintsPlaceholder": "npr. Neka priča bude primjerena dobi i izbjegavaj nasilni sadržaj.",
         "removeParticipant": "Ukloni sudionika",
         "removeParticipantConfirm": "Jeste li sigurni da želite ukloniti \"{{name}}\" iz ove radionice?",
         "removeParticipantMessage": "Želite li doista ukloniti osobu \"{{name}}\" iz ove radionice?",
         "removeParticipantTitle": "Ukloni sudionika",
         "removeParticipantWarningPermanent": "Time se trajno brišu račun te osobe i sve igre koje je izradila, zajedno sa svim sesijama igranja i svim dijeljenim poveznicama na njih. To se ne može poništiti. Ako igre trebaju ostati sačuvane, najprije ih preuzmite kao YAML.",
         "removeParticipantWarningVisiting": "Ova osoba zadržava svoj račun i svoje igre. Završava samo njezin pristup ovoj radionici.",
-        "resetAccess": "Poništi pristup",
+        "resetAccess": "Resetiraj pristup",
         "resetAccessDone": "Novi je pristup izrađen. Stara poveznica više ne radi.",
-        "resetAccessError": "Pristup nije moguće poništiti. Pokušajte ponovno.",
+        "resetAccessError": "Pristup nije moguće resetirati. Pokušajte ponovno.",
         "resetAccessMessage": "Izradit će se nova poveznica s novim kôdom.",
-        "resetAccessTitle": "Poništiti pristup?",
+        "resetAccessTitle": "Resetirati pristup?",
         "resetAccessWarning": "Prethodna poveznica i kod prestat će raditi – uključujući i na uređajima na kojima je gost trenutačno prijavljen.",
         "revokeInvite": "Poništi poveznicu s pozivnicom",
         "selectApiKey": "Odaberi API ključ",
@@ -1784,6 +1851,19 @@
         "description": "Poslužiteljski stupanj kvalitete koji se koristi kada nije konfiguriran nijedan određeni stupanj na razini radionice, ustanove ili korisnika. Više razine skuplje su, ali mogu imati bolju kvalitetu.",
         "title": "Zadana razina kvalitete AI-ja"
       },
+      "feedback": {
+        "activeForm": "Obrazac u upotrebi",
+        "activeFormHint": "Bez obrasca igrači ne vide gumb za povratne informacije izvan radionica koje imaju vlastiti obrazac.",
+        "consentText": "Suglasnost za dijeljenje sesije",
+        "consentTextHint": "Igrači pristaju na ovo prije nego što se njihova sesija spremi s povratnim informacijama. Ostavite prazno za korištenje prikazanog zadanog teksta, na jeziku svakog igrača.",
+        "description": "Igrači daju povratne informacije putem obrasca web-stranice svugdje gdje ne vrijedi obrazac radionice.",
+        "forms": "Obrasci web-stranice",
+        "formsHint": "Svaki administrator može uređivati ove obrasce.",
+        "privacyNote": "Napomena o privatnosti",
+        "privacyNoteHint": "Prikazuje se iznad pitanja u svakom obrascu. Ostavite prazno za korištenje prikazanog zadanog teksta, na jeziku svakog igrača.",
+        "saveFailed": "Postavke povratnih informacija nisu se mogle spremiti. Pokušajte ponovno.",
+        "title": "Povratne informacije na web-stranici"
+      },
       "freeUseKey": {
         "description": "Postavite globalni API ključ za besplatnu upotrebu kako bi svi korisnici na ovom poslužitelju mogli igrati igre bez vlastitog ključa. Ovaj se ključ koristi kao rezerva kada nisu dostupni ključevi radionice ili organizacije.",
         "noKeys": "Nemate API ključeve. Najprije dodajte jedan u postavkama API ključa.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "Umjetna inteligencija i ključevi",
         "branding": "Izgled",
+        "feedback": "Povratne informacije",
         "general": "Općenito",
         "mail": "E-pošta",
         "models": "Modeli umjetne inteligencije",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Moja radionica",
     "orgApiKeys": "API ključevi",
     "orgConstraints": "Pravilo zaštite mladih",
+    "orgFeedback": "Povratne informacije",
     "orgMembers": "Članovi",
     "orgVerifiedPages": "Web-mjesta",
     "orgWorkshops": "Radionice",

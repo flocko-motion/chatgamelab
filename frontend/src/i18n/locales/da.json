@@ -663,6 +663,71 @@
       "wrongLength": "En kode består af tre eller fire ord."
     },
     "error": "Fejl",
+    "feedback": {
+      "defaults": {
+        "consentText": "Jeg accepterer, at samtalen indtil nu, også det, jeg selv har skrevet, og tekniske detaljer om denne session gemmes permanent sammen med min feedback. Den, der ejer denne formular, og den, der driver dette websted, kan læse dem.",
+        "privacyNote": "Skriv ikke noget privat her, for eksempel dit fulde navn, din adresse eller dit telefonnummer.",
+        "privacyPolicy": "Læs mere i privatlivspolitikken: {{url}}"
+      },
+      "editor": {
+        "addOption": "Tilføj svar",
+        "addQuestion": "Tilføj spørgsmål",
+        "kind": "Besvares med",
+        "kinds": {
+          "multiple": "Valgmuligheder, flere svar",
+          "single": "Valgmuligheder, ét svar",
+          "text": "Fri tekst"
+        },
+        "leaveTrigger": "Spørg, når spillet forlades",
+        "leaveTriggerHint": "Formularen åbner også, når en spiller forlader spillet.",
+        "moveDown": "Flyt spørgsmålet ned",
+        "moveUp": "Flyt spørgsmålet op",
+        "name": "Formularens navn",
+        "namePlaceholder": "f.eks. Feedback på vores sommerlejr",
+        "option": "Svar {{number}}",
+        "options": "Svar at vælge imellem",
+        "problems": {
+          "repeated": "Hvert svar må kun forekomme én gang.",
+          "tooFew": "Angiv mindst to svar at vælge imellem."
+        },
+        "question": "Spørgsmål {{number}}",
+        "questionText": "Ordlyd",
+        "remember": "Husk svaret",
+        "rememberHint": "Spillerens browser udfylder det igen, næste gang formularen vises, f.eks. alderen.",
+        "removeOption": "Fjern svar",
+        "removeQuestion": "Fjern spørgsmål",
+        "save": "Gem formular",
+        "timer": "Spørg efter (minutter)",
+        "timerHint": "Formularen åbner af sig selv efter så lang spilletid."
+      },
+      "forms": {
+        "active": "I brug",
+        "create": "Ny formular",
+        "delete": "Slet formular",
+        "deleteConfirm": "\"{{name}}\" bliver slettet. Dette kan ikke fortrydes.",
+        "deleteResponses": "Besvarelser, der slettes sammen med den: {{responses}}",
+        "deleteTitle": "Slet denne formular?",
+        "edit": "Rediger formular",
+        "empty": "Ingen feedbackformularer endnu.",
+        "loadError": "Feedbackformularernes data kunne ikke indlæses.",
+        "modified": "Sidst ændret",
+        "name": "Formular",
+        "noResults": "Ingen feedbackformularer matcher din søgning.",
+        "none": "Ingen formular",
+        "organisationIntro": "Formularer, som jeres spillere giver feedback med, mens de spiller. Alle, der administrerer jeres organisation, deles om dem; vælg en i en workshops indstillinger for at bruge den der.",
+        "questions": "Spørgsmål",
+        "responses": "Besvarelser",
+        "sort": {
+          "modifiedAt-asc": "Længst uændret",
+          "modifiedAt-desc": "Senest ændret",
+          "name-asc": "Navn (A-Å)",
+          "name-desc": "Navn (Å-A)",
+          "responseCount-asc": "Færrest besvarelser",
+          "responseCount-desc": "Flest besvarelser"
+        },
+        "summary": "Spørgsmål: {{questions}} · Besvarelser: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programmeret af"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Rediger navn",
         "empty": "Ingen workshops endnu.",
         "enterWorkshop": "Gå ind i workshoptilstand",
+        "feedbackForm": "Feedbackformular",
+        "feedbackFormHint": "Spillerne i denne workshop giver feedback med denne formular. Uden en formular her gælder webstedets, hvis der er en.",
         "games": "Spil",
         "guestLinkTitle": "Link til login igen",
         "guestLinkTitleNamed": "Link til login igen for {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Serverens generelle fallback-niveau bruges, når der ikke er angivet et specifikt niveau på workshop-, institutions- eller brugerniveau. Højere niveauer koster mere, men kan have højere kvalitet.",
         "title": "Standard AI-kvalitetsniveau"
       },
+      "feedback": {
+        "activeForm": "Formular i brug",
+        "activeFormHint": "Uden en formular ser spillerne ingen feedbackknap, undtagen i workshops, der har deres egen.",
+        "consentText": "Samtykke til deling af sessionen",
+        "consentTextHint": "Spillerne giver samtykke til dette, før deres session gemmes sammen med deres feedback. Lad feltet stå tomt for at bruge den viste standardtekst på hver spillers eget sprog.",
+        "description": "Spillerne giver feedback med webstedets formular overalt, hvor der ikke gælder en workshopformular.",
+        "forms": "Webstedets formularer",
+        "formsHint": "Alle administratorer kan redigere disse formularer.",
+        "privacyNote": "Privatlivsnote",
+        "privacyNoteHint": "Vises over spørgsmålene i alle formularer. Lad feltet stå tomt for at bruge den viste standardtekst på hver spillers eget sprog.",
+        "saveFailed": "Feedbackindstillingerne kunne ikke gemmes. Prøv igen.",
+        "title": "Feedback om webstedet"
+      },
       "freeUseKey": {
         "description": "Angiv en global frit-brugs API-nøgle, så alle brugere på denne server kan spille spil uden deres egen nøgle. Denne nøgle bruges som fallback, når der ikke er en workshop- eller organisationsnøgle.",
         "noKeys": "Du har ingen API-nøgler. Tilføj en i dine API-nøgleindstillinger først.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI og nøgler",
         "branding": "Branding",
+        "feedback": "Feedback",
         "general": "Generelt",
         "mail": "E-mail",
         "models": "AI-modeller",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Min workshop",
     "orgApiKeys": "API-nøgler",
     "orgConstraints": "Ungdomsbeskyttelsesregel",
+    "orgFeedback": "Feedback",
     "orgMembers": "Medlemmer",
     "orgVerifiedPages": "Hjemmesider",
     "orgWorkshops": "Workshops",

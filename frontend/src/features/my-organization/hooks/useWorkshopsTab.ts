@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   useCreateWorkshop,
   useDeleteWorkshop,
+  useSetWorkshopFeedbackForm,
   useUpdateWorkshop,
   useWorkshopList,
 } from "@/api/hooks";
@@ -34,6 +35,7 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
   const createWorkshop = useCreateWorkshop();
   const updateWorkshop = useUpdateWorkshop();
   const deleteWorkshop = useDeleteWorkshop();
+  const setFeedbackForm = useSetWorkshopFeedbackForm();
   const invites = useWorkshopInvites();
 
   // ── Entering and (de)activating ─────────────────────────────────────────
@@ -56,6 +58,7 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
   const [createOpened, setCreateOpened] = useState(!!autoCreate);
   const [newName, setNewName] = useState("");
   const [newActive, setNewActive] = useState(true);
+  const [newFeedbackFormId, setNewFeedbackFormId] = useState<string | null>(null);
 
   // Asked for again later (a new link to the page): open it again.
   const [seenAutoCreate, setSeenAutoCreate] = useState(autoCreate);
@@ -66,14 +69,19 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
 
   const submitCreate = async () => {
     if (!newName.trim()) return;
-    await createWorkshop.mutateAsync({
+    const workshop = await createWorkshop.mutateAsync({
       name: newName.trim(),
       institutionId,
       active: newActive,
       public: false,
     });
+    // Its own call; should it fail, the mutation says so and the workshop has no form yet.
+    if (newFeedbackFormId) {
+      setFeedbackForm.mutate({ workshopId: workshop.id, formId: newFeedbackFormId });
+    }
     setNewName("");
     setNewActive(true);
+    setNewFeedbackFormId(null);
     setCreateOpened(false);
   };
 
@@ -106,6 +114,8 @@ export function useWorkshopsTab({ institutionId, autoCreate }: UseWorkshopsTabOp
       setName: setNewName,
       active: newActive,
       setActive: setNewActive,
+      feedbackFormId: newFeedbackFormId,
+      setFeedbackFormId: setNewFeedbackFormId,
       submit: submitCreate,
       loading: createWorkshop.isPending,
     },

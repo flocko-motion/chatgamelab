@@ -663,6 +663,71 @@
       "wrongLength": "En kode består av tre eller fire ord."
     },
     "error": "Feil",
+    "feedback": {
+      "defaults": {
+        "consentText": "Jeg samtykker til at samtalen så langt, også det jeg selv har skrevet, og tekniske detaljer om denne økten lagres permanent sammen med tilbakemeldingen min. Den som eier dette skjemaet, og den som driver dette nettstedet, kan lese dem.",
+        "privacyNote": "Ikke skriv noe privat her, for eksempel ditt fulle navn, adressen din eller telefonnummeret ditt.",
+        "privacyPolicy": "Mer om dette i personvernerklæringen: {{url}}"
+      },
+      "editor": {
+        "addOption": "Legg til svar",
+        "addQuestion": "Legg til spørsmål",
+        "kind": "Besvares med",
+        "kinds": {
+          "multiple": "Flervalg, flere svar",
+          "single": "Flervalg, ett svar",
+          "text": "Fritekst"
+        },
+        "leaveTrigger": "Spør når spillet forlates",
+        "leaveTriggerHint": "Skjemaet åpner seg også når en spiller forlater spillet.",
+        "moveDown": "Flytt spørsmålet ned",
+        "moveUp": "Flytt spørsmålet opp",
+        "name": "Navn på skjemaet",
+        "namePlaceholder": "f.eks. Tilbakemelding på sommerleiren vår",
+        "option": "Svar {{number}}",
+        "options": "Svar å velge mellom",
+        "problems": {
+          "repeated": "Hvert svar kan bare forekomme én gang.",
+          "tooFew": "Skriv inn minst to svar å velge mellom."
+        },
+        "question": "Spørsmål {{number}}",
+        "questionText": "Ordlyd",
+        "remember": "Husk svaret",
+        "rememberHint": "Nettleseren til spilleren fyller det inn igjen neste gang skjemaet vises, f.eks. alderen.",
+        "removeOption": "Fjern svar",
+        "removeQuestion": "Fjern spørsmål",
+        "save": "Lagre skjema",
+        "timer": "Spør etter (minutter)",
+        "timerHint": "Skjemaet åpner seg av seg selv etter så lang spilletid."
+      },
+      "forms": {
+        "active": "I bruk",
+        "create": "Nytt skjema",
+        "delete": "Slett skjema",
+        "deleteConfirm": "\"{{name}}\" blir slettet. Dette kan ikke angres.",
+        "deleteResponses": "Besvarelser som slettes sammen med det: {{responses}}",
+        "deleteTitle": "Slette dette skjemaet?",
+        "edit": "Rediger skjema",
+        "empty": "Ingen tilbakemeldingsskjemaer ennå.",
+        "loadError": "Dataene for tilbakemeldingsskjemaene kunne ikke lastes inn.",
+        "modified": "Sist endret",
+        "name": "Skjema",
+        "noResults": "Ingen tilbakemeldingsskjemaer samsvarer med søket ditt.",
+        "none": "Ikke noe skjema",
+        "organisationIntro": "Skjemaer som spillerne deres gir tilbakemelding med mens de spiller. Alle som administrerer organisasjonen deres, deler dem; velg et i innstillingene til en workshop for å bruke det der.",
+        "questions": "Spørsmål",
+        "responses": "Besvarelser",
+        "sort": {
+          "modifiedAt-asc": "Lengst uendret",
+          "modifiedAt-desc": "Sist endret",
+          "name-asc": "Navn (A-Å)",
+          "name-desc": "Navn (Å-A)",
+          "responseCount-asc": "Færrest besvarelser",
+          "responseCount-desc": "Flest besvarelser"
+        },
+        "summary": "Spørsmål: {{questions}} · Besvarelser: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programmert av"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Rediger navn",
         "empty": "Ingen workshops ennå.",
         "enterWorkshop": "Gå inn i workshop-modus",
+        "feedbackForm": "Tilbakemeldingsskjema",
+        "feedbackFormHint": "Spillerne i denne workshopen gir tilbakemelding med dette skjemaet. Uten eget skjema gjelder nettstedets, hvis det finnes.",
         "games": "Spill",
         "guestLinkTitle": "Lenke for ny innlogging",
         "guestLinkTitleNamed": "Lenke for ny innlogging for {{name}}",
@@ -1770,7 +1837,7 @@
       },
       "constraints": {
         "changed": "Endret",
-        "description": "Obligatoriske KI-regler etter spillerens aldersgruppe. De følger med hvert KI-kall fra innloggede brukere utenfor verkstedmodus. Hver regel starter som nettstedets standard; endre den, og gå tilbake til standarden når som helst.",
+        "description": "Obligatoriske KI-regler etter spillerens aldersgruppe. De følger med hvert KI-kall fra innloggede brukere utenfor workshop-modus. Hver regel starter som nettstedets standard; endre den, og gå tilbake til standarden når som helst.",
         "reset": "Tilbake til standard",
         "title": "Regler for ungdomsvern etter aldersgruppe",
         "u13Hint": "Settes inn i hver AI-forespørsel for påloggede brukere mellom 13 og 17 år uten registrert foreldresamtykke.",
@@ -1783,6 +1850,19 @@
       "defaultTier": {
         "description": "Serverens standardnivå som brukes når det ikke er konfigurert noe spesifikt nivå på workshop-, institusjons- eller brukernivå. Høyere nivåer koster mer, men kan ha høyere kvalitet.",
         "title": "Standard AI-kvalitetsnivå"
+      },
+      "feedback": {
+        "activeForm": "Skjema i bruk",
+        "activeFormHint": "Uten et skjema ser spillerne ingen knapp for tilbakemelding, unntatt i workshoper som har sitt eget.",
+        "consentText": "Samtykke til deling av økten",
+        "consentTextHint": "Spillerne samtykker til dette før økten deres lagres sammen med tilbakemeldingen. La stå tomt for å bruke standardteksten som vises, på språket til hver spiller.",
+        "description": "Spillerne gir tilbakemelding med nettstedets skjema overalt der det ikke gjelder et workshopskjema.",
+        "forms": "Nettstedets skjemaer",
+        "formsHint": "Alle administratorer kan redigere disse skjemaene.",
+        "privacyNote": "Personvernmerknad",
+        "privacyNoteHint": "Vises over spørsmålene i alle skjemaer. La stå tomt for å bruke standardteksten som vises, på språket til hver spiller.",
+        "saveFailed": "Innstillingene for tilbakemeldinger kunne ikke lagres. Prøv igjen.",
+        "title": "Tilbakemeldinger om nettstedet"
       },
       "freeUseKey": {
         "description": "Angi en global fritt-bruk API-nøkkel slik at alle brukere på denne serveren kan spille spill uten å trenge sin egen nøkkel. Denne nøkkelen brukes som reserve når verken workshop- eller organisasjonsnøkkel er tilgjengelig.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "KI og nøkler",
         "branding": "Profilering",
+        "feedback": "Tilbakemeldinger",
         "general": "Generelt",
         "mail": "E-post",
         "models": "KI-modeller",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Min workshop",
     "orgApiKeys": "API-nøkler",
     "orgConstraints": "Regel for ungdomsvern",
+    "orgFeedback": "Tilbakemeldinger",
     "orgMembers": "Medlemmer",
     "orgVerifiedPages": "Nettsteder",
     "orgWorkshops": "Workshops",
