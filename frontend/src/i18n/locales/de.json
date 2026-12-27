@@ -1179,6 +1179,8 @@
     "leaveTitle": "Organisation verlassen",
     "leaveWarning": "Du verlierst den Zugriff auf alle Organisationsressourcen und Mitglieder.",
     "list": {
+      "dateFrom": "Von",
+      "dateTo": "Bis",
       "range": "{{from}}–{{to}} von {{total}}",
       "clearSearch": "Suche leeren",
       "filter": "Filter",
@@ -1736,8 +1738,7 @@
         "ai": "KI und Schlüssel",
         "youthProtection": "Jugendschutz",
         "models": "KI-Modelle",
-        "mail": "E-Mail",
-        "feedback": "Feedback"
+        "mail": "E-Mail"
       },
       "models": {
         "fixed": "Die Modelle dieser Plattform legt die Engine fest; sie lassen sich hier nicht ändern.",

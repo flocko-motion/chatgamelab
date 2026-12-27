@@ -1370,6 +1370,8 @@
       "clearFilters": "Pastro",
       "clearPicks": "Shfaq të gjitha",
       "clearSearch": "Pastro kërkimin",
+      "dateFrom": "Nga",
+      "dateTo": "Deri më",
       "filter": "Filtro",
       "hideDetails": "Fshih hollësitë",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI dhe çelësat",
         "branding": "Markimi",
-        "feedback": "Komente",
         "general": "Të përgjithshme",
         "mail": "Posta",
         "models": "Modelet e IA-së",

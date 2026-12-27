@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"time"
 
 	"cgl/apiclient"
 
@@ -174,6 +175,10 @@ func (c caller) saveFeedback(trigger, sessionID string, share bool, answers []Fe
 // OfForm and OfWorkshop are the filters of the responses.
 func OfForm(form FeedbackForm) string     { return "form:" + form.Id.String() }
 func OfWorkshop(workshopID string) string { return "workshop:" + workshopID }
+
+// From and Before are the filters of the responses by time.
+func From(t time.Time) string   { return "from:" + t.Format(time.RFC3339Nano) }
+func Before(t time.Time) string { return "before:" + t.Format(time.RFC3339Nano) }
 
 // DebugSnapshots is the filter that keeps only the debug snapshots.
 const DebugSnapshots = "snapshots"

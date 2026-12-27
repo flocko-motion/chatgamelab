@@ -28,6 +28,7 @@ function queryOptionsOf<F extends string, S extends string, O extends string>(
       picks: [...(preset.multiFilter ? [preset.multiFilter] : []), ...(preset.selects ?? [])].flatMap(
         (group) => group.options.map((o) => o.value),
       ),
+      dateRange: preset.dateRange,
       sorts: [...new Set(preset.sorts.map((s) => s.by))],
       defaultSort: preset.defaultSort,
       defaultPageSize: preset.defaultPageSize,

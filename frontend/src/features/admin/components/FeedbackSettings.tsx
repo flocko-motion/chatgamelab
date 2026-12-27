@@ -1,16 +1,25 @@
-import { Stack, Textarea } from "@mantine/core";
+import { Group, Loader, Stack, Textarea } from "@mantine/core";
 import { IconForms, IconMessageCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { SettingChoice, SettingField } from "@components/SettingField";
 import { FeedbackForms, FeedbackFormSelect, SITE_FORM_LIST } from "@/features/feedback";
 import { FEEDBACK_TEXTS, useActiveFeedbackForm, useFeedbackText, type FeedbackText } from "../hooks/useFeedbackSettings";
-import type { ServerSettingsState } from "../hooks/useServerSettings";
+import { useServerSettings } from "../hooks/useServerSettings";
 import { SettingsCard } from "./SettingsCard";
 
 /** The site's feedback, for the admin: its forms, the active one, and the texts beside every form. */
-export function FeedbackSettings({ state }: { state: ServerSettingsState }) {
+export function FeedbackSettings() {
   const { t } = useTranslation("common");
+  const state = useServerSettings();
   const activeForm = useActiveFeedbackForm(state);
+
+  if (state.loading) {
+    return (
+      <Group justify="center" py="xl">
+        <Loader />
+      </Group>
+    );
+  }
 
   return (
     <Stack gap="lg">

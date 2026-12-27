@@ -5,7 +5,7 @@ import { ROUTES } from '@/common/routes/routes';
 import { useWorkshopMode } from '@/providers/WorkshopModeProvider';
 import { useAuth } from '@/providers/AuthProvider';
 
-export const Route = createFileRoute(ROUTES.DASHBOARD)({
+export const Route = createFileRoute("/dashboard")({
   component: DashboardPage,
 });
 

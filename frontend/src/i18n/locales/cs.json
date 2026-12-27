@@ -1370,6 +1370,8 @@
       "clearFilters": "Vymazat",
       "clearPicks": "Zobrazit vše",
       "clearSearch": "Vymazat vyhledávání",
+      "dateFrom": "Od",
+      "dateTo": "Do",
       "filter": "Filtrovat",
       "hideDetails": "Skrýt podrobnosti",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "Umělá inteligence a klíče",
         "branding": "Vzhled",
-        "feedback": "Zpětná vazba",
         "general": "Obecné",
         "mail": "E-mail",
         "models": "Modely AI",

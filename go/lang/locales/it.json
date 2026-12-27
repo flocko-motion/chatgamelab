@@ -1370,6 +1370,8 @@
       "clearFilters": "Cancella",
       "clearPicks": "Mostra tutto",
       "clearSearch": "Cancella ricerca",
+      "dateFrom": "Dal",
+      "dateTo": "Al",
       "filter": "Filtra",
       "hideDetails": "Nascondi dettagli",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "IA e chiavi",
         "branding": "Aspetto",
-        "feedback": "Feedback",
         "general": "Generale",
         "mail": "E-mail",
         "models": "Modelli IA",

@@ -1370,6 +1370,8 @@
       "clearFilters": "Zrucksetzen",
       "clearPicks": "Ois zoang",
       "clearSearch": "Suche leeren",
+      "dateFrom": "Vo",
+      "dateTo": "Bis",
       "filter": "Filter",
       "hideDetails": "Details ausblenden",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "KI und Schlüssel",
         "branding": "Erscheinungsbild",
-        "feedback": "Feedback",
         "general": "Allgemein",
         "mail": "E-Mail",
         "models": "KI-Modelle",

@@ -1370,6 +1370,8 @@
       "clearFilters": "Rensa",
       "clearPicks": "Visa alla",
       "clearSearch": "Rensa sökning",
+      "dateFrom": "Från",
+      "dateTo": "Till",
       "filter": "Filter",
       "hideDetails": "Dölj detaljer",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI och nycklar",
         "branding": "Profilering",
-        "feedback": "Feedback",
         "general": "Allmänt",
         "mail": "E-post",
         "models": "AI-modeller",

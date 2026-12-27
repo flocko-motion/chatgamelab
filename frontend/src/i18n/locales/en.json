@@ -1179,6 +1179,8 @@
     "leaveTitle": "Leave Organization",
     "leaveWarning": "You will lose access to all organization resources and members.",
     "list": {
+      "dateFrom": "From",
+      "dateTo": "To",
       "range": "{{from}}–{{to}} of {{total}}",
       "clearSearch": "Clear search",
       "filter": "Filter",
@@ -1736,8 +1738,7 @@
         "ai": "AI and keys",
         "youthProtection": "Youth protection",
         "models": "AI models",
-        "mail": "Mail",
-        "feedback": "Feedback"
+        "mail": "Mail"
       },
       "models": {
         "fixed": "This platform's models are set by the engine and cannot be changed here.",

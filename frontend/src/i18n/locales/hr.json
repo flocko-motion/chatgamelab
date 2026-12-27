@@ -1370,6 +1370,8 @@
       "clearFilters": "Očisti",
       "clearPicks": "Prikaži sve",
       "clearSearch": "Izbriši pretraživanje",
+      "dateFrom": "Od",
+      "dateTo": "Do",
       "filter": "Filtar",
       "hideDetails": "Sakrij pojedinosti",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "Umjetna inteligencija i ključevi",
         "branding": "Izgled",
-        "feedback": "Povratne informacije",
         "general": "Općenito",
         "mail": "E-pošta",
         "models": "Modeli umjetne inteligencije",

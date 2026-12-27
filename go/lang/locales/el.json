@@ -1370,6 +1370,8 @@
       "clearFilters": "Απαλοιφή",
       "clearPicks": "Εμφάνιση όλων",
       "clearSearch": "Εκκαθάριση αναζήτησης",
+      "dateFrom": "Από",
+      "dateTo": "Έως",
       "filter": "Φίλτρο",
       "hideDetails": "Απόκρυψη λεπτομερειών",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "Τεχνητή νοημοσύνη και κλειδιά",
         "branding": "Εμφάνιση",
-        "feedback": "Σχόλια",
         "general": "Γενικά",
         "mail": "Email",
         "models": "Μοντέλα ΤΝ",

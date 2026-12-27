@@ -373,6 +373,38 @@ func (s *FeedbackTestSuite) TestResponsesAreFilteredAndDeletedTogether() {
 	s.Empty(Must(w.head.ListFeedbackResponses()))
 }
 
+// The responses narrow by the time they were given, for head and admin alike;
+// the download and deleting together keep to it.
+func (s *FeedbackTestSuite) TestResponsesAreFilteredByTime() {
+	w := s.world()
+	form := s.workshopForm(w)
+	of := testutil.OfForm(form)
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(w.game)))))
+	otherGame := Must(w.guest.UploadGame("alien-first-contact")).Id.String()
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(otherGame)))))
+	page := Must(w.head.ListFeedbackResponsesPage(testutil.ListQuery{SortBy: "createdAt", SortDir: "asc"}))
+	s.Require().Len(page.Items, 2)
+	first, second := page.Items[0], page.Items[1]
+
+	onlyOne := func(want testutil.FeedbackResponse, got []testutil.FeedbackResponse) {
+		s.Require().Len(got, 1)
+		s.Equal(want.Id, got[0].Id)
+	}
+	onlyOne(first, Must(w.head.ListFeedbackResponses(testutil.Before(second.CreatedAt))))
+	onlyOne(second, Must(w.head.ListFeedbackResponses(testutil.From(second.CreatedAt))))
+	onlyOne(first, Must(s.DevUser().ListFeedbackResponses(of, testutil.From(first.CreatedAt), testutil.Before(second.CreatedAt))))
+	s.Empty(Must(w.head.ListFeedbackResponses(testutil.Before(first.CreatedAt))))
+	s.Empty(Must(w.head.ListFeedbackResponses(testutil.From(second.CreatedAt), testutil.Before(second.CreatedAt))))
+	_, err := w.head.ListFeedbackResponses("from:yesterday")
+	s.Invalid(err)
+	_, err = w.head.DeleteFeedbackResponses("before:")
+	s.Invalid(err, "an unknown filter deletes nothing")
+
+	s.Len(Must(w.head.DownloadFeedback(testutil.From(second.CreatedAt))), 3, "one response, table and README")
+	s.Equal(1, Must(w.head.DeleteFeedbackResponses(testutil.Before(second.CreatedAt))))
+	onlyOne(second, Must(w.head.ListFeedbackResponses()))
+}
+
 // Who confirmed deleting one response does not delete a second that came in
 // meanwhile.
 func (s *FeedbackTestSuite) TestDeletingTogetherKeepsToTheCount() {

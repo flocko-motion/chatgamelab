@@ -1370,6 +1370,8 @@
       "clearFilters": "Wissen",
       "clearPicks": "Alles tonen",
       "clearSearch": "Zoekopdracht wissen",
+      "dateFrom": "Van",
+      "dateTo": "Tot en met",
       "filter": "Filter",
       "hideDetails": "Details verbergen",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI en sleutels",
         "branding": "Vormgeving",
-        "feedback": "Feedback",
         "general": "Algemeen",
         "mail": "E-mail",
         "models": "AI-modellen",

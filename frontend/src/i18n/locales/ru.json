@@ -1370,6 +1370,8 @@
       "clearFilters": "Очистить",
       "clearPicks": "Показать все",
       "clearSearch": "Очистить поиск",
+      "dateFrom": "С",
+      "dateTo": "По",
       "filter": "Фильтр",
       "hideDetails": "Скрыть подробности",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "ИИ и ключи",
         "branding": "Оформление",
-        "feedback": "Обратная связь",
         "general": "Общие",
         "mail": "Почта",
         "models": "Модели ИИ",

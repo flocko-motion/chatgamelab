@@ -1370,6 +1370,8 @@
       "clearFilters": "Nadiifi",
       "clearPicks": "Dhammaan muuji",
       "clearSearch": "Nadiifi raadinta",
+      "dateFrom": "Laga bilaabo",
+      "dateTo": "Ilaa",
       "filter": "Shaandhee",
       "hideDetails": "Qari faahfaahinta",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI iyo furayaal",
         "branding": "Muuqaalka degelka",
-        "feedback": "Ra'yi-celin",
         "general": "Guud",
         "mail": "Boostada",
         "models": "Noocyada AI",

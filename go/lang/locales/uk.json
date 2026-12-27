@@ -1370,6 +1370,8 @@
       "clearFilters": "Очистити",
       "clearPicks": "Показати всі",
       "clearSearch": "Очистити пошук",
+      "dateFrom": "З",
+      "dateTo": "По",
       "filter": "Фільтр",
       "hideDetails": "Приховати деталі",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "ШІ та ключі",
         "branding": "Фірмовий стиль",
-        "feedback": "Зворотний зв’язок",
         "general": "Загальні",
         "mail": "Пошта",
         "models": "Моделі ШІ",

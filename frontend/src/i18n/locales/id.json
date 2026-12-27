@@ -1370,6 +1370,8 @@
       "clearFilters": "Hapus",
       "clearPicks": "Tampilkan semua",
       "clearSearch": "Hapus pencarian",
+      "dateFrom": "Dari",
+      "dateTo": "Sampai",
       "filter": "Filter",
       "hideDetails": "Sembunyikan detail",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI dan kunci",
         "branding": "Tampilan",
-        "feedback": "Masukan",
         "general": "Umum",
         "mail": "Email",
         "models": "Model AI",

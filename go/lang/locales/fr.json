@@ -1370,6 +1370,8 @@
       "clearFilters": "Réinitialiser",
       "clearPicks": "Tout afficher",
       "clearSearch": "Effacer la recherche",
+      "dateFrom": "Du",
+      "dateTo": "Au",
       "filter": "Filtrer",
       "hideDetails": "Masquer les détails",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "IA et clés",
         "branding": "Apparence",
-        "feedback": "Avis",
         "general": "Général",
         "mail": "E-mail",
         "models": "Modèles d'IA",

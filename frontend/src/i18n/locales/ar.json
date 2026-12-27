@@ -1370,6 +1370,8 @@
       "clearFilters": "مسح",
       "clearPicks": "عرض الكل",
       "clearSearch": "مسح البحث",
+      "dateFrom": "من",
+      "dateTo": "إلى",
       "filter": "تصفية",
       "hideDetails": "إخفاء التفاصيل",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "الذكاء الاصطناعي والمفاتيح",
         "branding": "الهوية البصرية",
-        "feedback": "الملاحظات",
         "general": "عام",
         "mail": "البريد",
         "models": "نماذج الذكاء الاصطناعي",

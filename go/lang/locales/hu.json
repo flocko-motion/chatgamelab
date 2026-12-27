@@ -1370,6 +1370,8 @@
       "clearFilters": "Törlés",
       "clearPicks": "Összes megjelenítése",
       "clearSearch": "Keresés törlése",
+      "dateFrom": "Ettől",
+      "dateTo": "Eddig",
       "filter": "Szűrő",
       "hideDetails": "Részletek elrejtése",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "MI és kulcsok",
         "branding": "Megjelenés",
-        "feedback": "Visszajelzés",
         "general": "Általános",
         "mail": "E-mail",
         "models": "MI-modellek",

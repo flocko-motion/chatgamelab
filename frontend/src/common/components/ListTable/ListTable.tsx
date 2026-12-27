@@ -30,6 +30,7 @@ import { HelperText } from "@components/typography";
 import { TextButton, ToggleIconButton } from "@components/buttons";
 import {
   FilterBar,
+  FilterDateRange,
   FilterMultiSelect,
   FilterSegmentedControl,
   FilterSelect,
@@ -166,6 +167,22 @@ export function ListTable<T, F extends string, S extends string>({
       />
     );
   });
+  // Fields with a label above them: the dropdowns, then the date range.
+  const fields = [
+    ...selects,
+    ...(preset.dateRange
+      ? [
+          <FilterDateRange
+            key="dateRange"
+            from={query.from}
+            to={query.to}
+            onChange={list.setDateRange}
+            fromLabel={t("list.dateFrom")}
+            toLabel={t("list.dateTo")}
+          />,
+        ]
+      : []),
+  ];
   const sorts = preset.sorts
     .filter((s) => s.label)
     .map((s) => ({ by: s.by, dir: s.dir, label: label(s) }));
@@ -278,10 +295,10 @@ export function ListTable<T, F extends string, S extends string>({
 
   return (
     <div className={classes.root}>
-      {/* Dropdowns beside the search have their label above, so the rest lines up with their fields. */}
+      {/* Fields beside the search have their label above, so the rest lines up with their fields. */}
       <Group
         justify="space-between"
-        align={selects.length > 0 && !isMobile ? "flex-end" : "center"}
+        align={fields.length > 0 && !isMobile ? "flex-end" : "center"}
         wrap={isMobile ? "nowrap" : "wrap"}
         gap="sm"
       >
@@ -289,7 +306,12 @@ export function ListTable<T, F extends string, S extends string>({
             headers) also the header shortcuts, the order and the search, each
             an icon: star, filter, sort, search. There the group takes the
             free space, so an opened search grows only up to the actions. */}
-        <Group gap="sm" wrap="nowrap" style={{ minWidth: 0, flex: isMobile ? 1 : undefined }}>
+        <Group
+          gap="sm"
+          align={fields.length > 0 && !isMobile ? "flex-end" : "center"}
+          wrap={fields.length > 0 && !isMobile ? "wrap" : "nowrap"}
+          style={{ minWidth: 0, flex: isMobile ? 1 : undefined }}
+        >
           {cards &&
             columns.map(
               (column) =>
@@ -315,7 +337,7 @@ export function ListTable<T, F extends string, S extends string>({
               clearLabel={t("list.clearPicks")}
             />
           )}
-          {!isMobile && selects}
+          {!isMobile && fields}
           {filters.length > 1 && (
             <FilterSegmentedControl<F>
               value={query.filter}
@@ -332,15 +354,22 @@ export function ListTable<T, F extends string, S extends string>({
           gap="sm"
           wrap="nowrap"
           style={
-            isMobile ? { flexShrink: 0 } : { flex: 1, justifyContent: "flex-end", minWidth: 0 }
+            isMobile
+              ? { flexShrink: 0 }
+              : {
+                  // Beside fields it keeps room for search and actions, or takes the next line.
+                  flex: fields.length > 0 ? "1 1 30rem" : 1,
+                  justifyContent: "flex-end",
+                  minWidth: 0,
+                }
           }
         >
           {!isMobile && search}
           {actions}
         </Group>
       </Group>
-      {/* On a phone the dropdowns take a line each: they show a name. */}
-      {isMobile && selects.length > 0 && <Stack gap="xs">{selects}</Stack>}
+      {/* On a phone the dropdowns take a line each (they show a name), the two days share one. */}
+      {isMobile && fields.length > 0 && <Stack gap="xs">{fields}</Stack>}
 
       <div>{body}</div>
 

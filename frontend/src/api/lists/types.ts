@@ -66,7 +66,7 @@ export interface ListSortOption<S extends string> {
  * What a list offers, in one place: its filters (one at a time, the first is
  * the default), its toggles (each on or off, combined), its multi-filter
  * (options picked together, met by any) or its dropdowns (one option each),
- * its orders and where its query lives. A preset is declared once (module
+ * its date range, its orders and where its query lives. A preset is declared once (module
  * level, or memoized when built from data), so it stays the same between
  * renders.
  */
@@ -78,6 +78,8 @@ export interface ListPreset<F extends string, S extends string, O extends string
   multiFilter?: ListMultiFilter<O>;
   /** Dropdowns of one option each (e.g. a form, a workshop); a list has these or a multi-filter. */
   selects?: readonly ListSelect<O>[];
+  /** A first and a last day, on the time the endpoint's `from:` and `before:` filters mean. */
+  dateRange?: boolean;
   sorts: readonly ListSortOption<S>[];
   defaultSort: { by: S; dir: SortDir };
   /** Server filters always asked for, whatever the user picks. */

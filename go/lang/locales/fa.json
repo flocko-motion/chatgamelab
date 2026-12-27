@@ -1370,6 +1370,8 @@
       "clearFilters": "پاک کردن",
       "clearPicks": "نمایش همه",
       "clearSearch": "پاک کردن جست‌وجو",
+      "dateFrom": "از",
+      "dateTo": "تا",
       "filter": "فیلتر",
       "hideDetails": "پنهان کردن جزئیات",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "هوش مصنوعی و کلیدها",
         "branding": "برندسازی",
-        "feedback": "بازخورد",
         "general": "عمومی",
         "mail": "ایمیل",
         "models": "مدل‌های هوش مصنوعی",

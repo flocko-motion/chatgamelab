@@ -1370,6 +1370,8 @@
       "clearFilters": "クリア",
       "clearPicks": "すべて表示",
       "clearSearch": "検索をクリア",
+      "dateFrom": "開始日",
+      "dateTo": "終了日",
       "filter": "フィルター",
       "hideDetails": "詳細を隠す",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AIとキー",
         "branding": "ブランディング",
-        "feedback": "フィードバック",
         "general": "一般",
         "mail": "メール",
         "models": "AIモデル",

@@ -1370,6 +1370,8 @@
       "clearFilters": "지우기",
       "clearPicks": "모두 표시",
       "clearSearch": "검색 지우기",
+      "dateFrom": "시작일",
+      "dateTo": "종료일",
       "filter": "필터",
       "hideDetails": "세부 정보 숨기기",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI 및 키",
         "branding": "브랜딩",
-        "feedback": "피드백",
         "general": "일반",
         "mail": "메일",
         "models": "AI 모델",
