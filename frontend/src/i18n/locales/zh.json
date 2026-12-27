@@ -2511,6 +2511,11 @@
       "thinking": "思考中 · {{s}}",
       "waiting": "等待其响应"
     },
+    "display": {
+      "conversation": "显示方式",
+      "dialogue": "对话",
+      "subtitles": "字幕"
+    },
     "errors": {
       "connectionLost": "与游戏的连接已丢失。重新加载页面后再试。",
       "equipFailed": "准备 AI 时出了点问题: {{detail}}",

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import type { Topology } from "./client.js";
 import { PlaybackEngine } from "./playback-engine.js";
 import type { Speaker } from "./speaker.js";
 import { said } from "./texts.js";
@@ -134,6 +135,44 @@ test("the player's words fill one line on said until it is closed", () => {
 
 // A session stored before the player's lines were closed replays them without
 // a close; the reply between two of them keeps them apart.
+test("in a live conversation the end of a sentence cut off goes back to it", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.state.topology = { inputs: ["audio-full-duplex"], nodes: [], edges: [] } as unknown as Topology;
+  playback.connect();
+
+  for (const [stream, value] of [
+    ["text", " Kreuzer, mind"],
+    ["said", " take"],
+    ["said", ""],
+    ["text", "."],
+    ["text", ""],
+    ["said", " 250 candles"],
+    ["text", " One moment"],
+    ["said", "?"],
+    ["said", ""],
+    ["text", ". Let me see."],
+    ["text", ""],
+    ["said", "Well"],
+    ["said", ""],
+    // No sentence was cut off here: a silence is a reply of its own.
+    ["text", "…"],
+  ] as const) {
+    transport.receive(event(stream, value));
+  }
+  assert.deepEqual(
+    playback.state.utterances.map((u) => [u.speaker, u.text.trim()]),
+    [
+      ["npc", "Kreuzer, mind."],
+      ["player", "take"],
+      ["player", "250 candles?"],
+      ["npc", "One moment. Let me see."],
+      ["player", "Well"],
+      ["npc", "…"],
+    ],
+  );
+});
+
 test("a reply ends a player's line that was never closed", () => {
   const transport = new FakeTransport();
   const playback = new PlaybackEngine(transport);

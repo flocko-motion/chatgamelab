@@ -2511,6 +2511,11 @@
       "thinking": "pensando · {{s}}",
       "waiting": "esperando que continúe"
     },
+    "display": {
+      "conversation": "Visualización",
+      "dialogue": "Diálogo",
+      "subtitles": "Subtítulos"
+    },
     "errors": {
       "connectionLost": "Se perdió la conexión con el juego. Recarga la página para intentarlo de nuevo.",
       "equipFailed": "Algo ha salido mal al preparar la IA: {{detail}}",

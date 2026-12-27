@@ -2511,6 +2511,11 @@
       "thinking": "tenker · {{s}}",
       "waiting": "venter på det"
     },
+    "display": {
+      "conversation": "Visning",
+      "dialogue": "Dialog",
+      "subtitles": "Undertekster"
+    },
     "errors": {
       "connectionLost": "Forbindelsen til spillet gikk tapt. Last inn siden på nytt for å prøve igjen.",
       "equipFailed": "Noe gikk galt under klargjøringen av AI-en: {{detail}}",

@@ -2511,6 +2511,11 @@
       "thinking": "فکر کوي · {{s}}",
       "waiting": "د هغې په تمه دی"
     },
+    "display": {
+      "conversation": "ښودنه",
+      "dialogue": "خبرې اترې",
+      "subtitles": "لاندلیکونه"
+    },
     "errors": {
       "connectionLost": "له لوبې سره اړیکه پرې شوه. پاڼه بیا پورته کړه او بیا هڅه وکړه.",
       "equipFailed": "د AI د چمتو کولو پر مهال یوه ستونزه پېښه شوه: {{detail}}",

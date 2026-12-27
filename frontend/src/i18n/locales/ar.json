@@ -2511,6 +2511,11 @@
       "thinking": "يفكر · {{s}}",
       "waiting": "ينتظرها"
     },
+    "display": {
+      "conversation": "العرض",
+      "dialogue": "حوار",
+      "subtitles": "ترجمة نصية"
+    },
     "errors": {
       "connectionLost": "انقطع الاتصال باللعبة. أعد تحميل الصفحة للمحاولة مجددًا.",
       "equipFailed": "حدث خطأ أثناء تجهيز الذكاء الاصطناعي: {{detail}}",

@@ -2511,6 +2511,11 @@
       "thinking": "생각 중 · {{s}}",
       "waiting": "응답을 기다리는 중"
     },
+    "display": {
+      "conversation": "표시",
+      "dialogue": "대화",
+      "subtitles": "자막"
+    },
     "errors": {
       "connectionLost": "게임 연결이 끊어졌습니다. 다시 시도하려면 새로고침하세요.",
       "equipFailed": "AI를 준비하는 중에 문제가 발생했습니다: {{detail}}",

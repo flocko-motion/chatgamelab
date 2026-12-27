@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -616,6 +617,26 @@ func TestTheTopologyNamesTheTogglesItSwitches(t *testing.T) {
 		}
 		if got := s.Topology().Switches; !slices.Equal(got, want) {
 			t.Errorf("%s switches %v, want %v", genre, got, want)
+		}
+		s.Close()
+	}
+}
+
+// A genre's display options reach the client in order, since the first value is
+// the default; a genre without any names none.
+func TestTheTopologyNamesTheGenresDisplayOptions(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	for genre, want := range map[engine.Subgenre]string{
+		engine.SubgenreAdventureRounds: "[]",
+		engine.SubgenreNPCLive:         "[{conversation [subtitles dialogue]}]",
+	} {
+		s, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: genre, Scenario: "A bridge."}, mockOffers())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := fmt.Sprint(s.Topology().Display); got != want {
+			t.Errorf("%s offers %s, want %s", genre, got, want)
 		}
 		s.Close()
 	}

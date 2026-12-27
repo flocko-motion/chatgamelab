@@ -2511,6 +2511,11 @@
       "thinking": "réfléchit · {{s}}",
       "waiting": "attend la mise en scène"
     },
+    "display": {
+      "conversation": "Affichage",
+      "dialogue": "Dialogue",
+      "subtitles": "Sous-titres"
+    },
     "errors": {
       "connectionLost": "La connexion au jeu a été perdue. Recharge la page pour réessayer.",
       "equipFailed": "Un problème est survenu lors de la préparation de l’IA : {{detail}}",

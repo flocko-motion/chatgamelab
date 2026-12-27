@@ -2511,6 +2511,11 @@
       "thinking": "razmišlja · {{s}}",
       "waiting": "čeka na njega"
     },
+    "display": {
+      "conversation": "Prikaz",
+      "dialogue": "Dijalog",
+      "subtitles": "Titlovi"
+    },
     "errors": {
       "connectionLost": "Veza s igrom je prekinuta. Ponovno učitaj stranicu i pokušaj opet.",
       "equipFailed": "Nešto je pošlo po zlu pri pripremi AI-ja: {{detail}}",

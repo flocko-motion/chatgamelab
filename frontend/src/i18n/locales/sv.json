@@ -2511,6 +2511,11 @@
       "thinking": "tänker · {{s}}",
       "waiting": "väntar på det"
     },
+    "display": {
+      "conversation": "Visning",
+      "dialogue": "Dialog",
+      "subtitles": "Undertexter"
+    },
     "errors": {
       "connectionLost": "Anslutningen till spelet förlorades. Ladda om sidan för att försöka igen.",
       "equipFailed": "Något gick fel när AI:n förbereddes: {{detail}}",

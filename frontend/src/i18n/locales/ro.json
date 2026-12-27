@@ -2511,6 +2511,11 @@
       "thinking": "se gândește · {{s}}",
       "waiting": "așteaptă răspunsul"
     },
+    "display": {
+      "conversation": "Afișare",
+      "dialogue": "Dialog",
+      "subtitles": "Subtitrări"
+    },
     "errors": {
       "connectionLost": "Conexiunea cu jocul s-a pierdut. Reîncarcă pagina pentru a încerca din nou.",
       "equipFailed": "Ceva n-a mers bine la pregătirea AI-ului: {{detail}}",

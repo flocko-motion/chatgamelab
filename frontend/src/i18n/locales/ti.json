@@ -2511,6 +2511,11 @@
       "thinking": "ይሓስብ ኣሎ · {{s}}",
       "waiting": "ንዕኡ ይጽበ ኣሎ"
     },
+    "display": {
+      "conversation": "ኣቀራርባ",
+      "dialogue": "ዝርርብ",
+      "subtitles": "ትሕተ-ጽሑፍ"
+    },
     "errors": {
       "connectionLost": "ርክብ ናብ ጸወታ ተቋሪጹ። እንደገና ንምፍታን ነዛ ገጽ እንደገና ጽዓና።",
       "equipFailed": "AI ኣብ ምድላው ገለ ጌጋ ኣጋጢሙ: {{detail}}",

@@ -2511,6 +2511,11 @@
       "thinking": "denkt na · {{s}}",
       "waiting": "wacht erop"
     },
+    "display": {
+      "conversation": "Weergave",
+      "dialogue": "Dialoog",
+      "subtitles": "Ondertitels"
+    },
     "errors": {
       "connectionLost": "De verbinding met het spel is verbroken. Laad de pagina opnieuw om het nog eens te proberen.",
       "equipFailed": "Er ging iets mis bij het voorbereiden van de AI: {{detail}}",

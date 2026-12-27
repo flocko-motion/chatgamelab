@@ -2511,6 +2511,11 @@
       "thinking": "denkt nach · {{s}}",
       "waiting": "wartet drauf"
     },
+    "display": {
+      "conversation": "Ozeig",
+      "dialogue": "Dialog",
+      "subtitles": "Untatitl"
+    },
     "errors": {
       "connectionLost": "Die Verbindung zum Spui is abbrocha. Lad d Seitn neu, dass'd es no amoi probiern kannst.",
       "equipFailed": "Beim Herrichtn vo da KI is wos schiafganga: {{detail}}",

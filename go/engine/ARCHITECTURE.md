@@ -1095,6 +1095,13 @@ wants to own when things render.
   A theme preset's waiting line is a text by the preset's name; a line the
   game's designer wrote is said as written. Anything the page does not
   recognise is kept in its state for debugging.
+- **A genre declares its display options** in its wiring (`Wiring.Display`): a
+  name and its values, the first being the default. They reach the page on the
+  topology, and it builds a row of its Settings for each. They change how the
+  game is shown, never the game, so the choice stays in the browser, kept for
+  each genre. Their words are texts under `display`, by name. NPC-Live's
+  `conversation` is shown as `subtitles` or as `dialogue`; embedded on another
+  website, where there are no Settings, it is always the dialogue.
 - **The playback-engine starts and resumes sessions itself.** Opened with a
   session ID it resumes that one; opened with `new` and a game or a share token
   it creates one, passing on a host page's `player` and `request` IDs with a

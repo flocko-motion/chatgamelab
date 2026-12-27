@@ -2511,6 +2511,11 @@
       "thinking": "ajattelee · {{s}}",
       "waiting": "odottaa ohjausta"
     },
+    "display": {
+      "conversation": "Näyttötapa",
+      "dialogue": "Keskustelu",
+      "subtitles": "Tekstitys"
+    },
     "errors": {
       "connectionLost": "Yhteys peliin katkesi. Lataa sivu uudelleen yrittääksesi uudelleen.",
       "equipFailed": "Tekoälyn valmistelussa meni jotain pieleen: {{detail}}",

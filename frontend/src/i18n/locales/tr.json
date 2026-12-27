@@ -2511,6 +2511,11 @@
       "thinking": "düşünüyor · {{s}}",
       "waiting": "onu bekliyor"
     },
+    "display": {
+      "conversation": "Görünüm",
+      "dialogue": "Diyalog",
+      "subtitles": "Altyazı"
+    },
     "errors": {
       "connectionLost": "Oyunla bağlantı kesildi. Tekrar denemek için sayfayı yeniden yükle.",
       "equipFailed": "Yapay zekâ hazırlanırken bir şeyler ters gitti: {{detail}}",

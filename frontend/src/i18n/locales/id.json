@@ -2511,6 +2511,11 @@
       "thinking": "berpikir · {{s}}",
       "waiting": "menunggu"
     },
+    "display": {
+      "conversation": "Tampilan",
+      "dialogue": "Dialog",
+      "subtitles": "Subtitel"
+    },
     "errors": {
       "connectionLost": "Koneksi ke permainan terputus. Muat ulang untuk mencoba lagi.",
       "equipFailed": "Terjadi kesalahan saat menyiapkan AI: {{detail}}",

@@ -2511,6 +2511,11 @@
       "thinking": "myśli · {{s}}",
       "waiting": "czeka na reżyserię"
     },
+    "display": {
+      "conversation": "Wyświetlanie",
+      "dialogue": "Dialog",
+      "subtitles": "Napisy"
+    },
     "errors": {
       "connectionLost": "Utracono połączenie z grą. Odśwież stronę, aby spróbować ponownie.",
       "equipFailed": "Coś poszło nie tak podczas przygotowywania AI: {{detail}}",

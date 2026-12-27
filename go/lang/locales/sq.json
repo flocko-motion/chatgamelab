@@ -2511,6 +2511,11 @@
       "thinking": "po mendon · {{s}}",
       "waiting": "po pret për të"
     },
+    "display": {
+      "conversation": "Shfaqja",
+      "dialogue": "Dialog",
+      "subtitles": "Titra"
+    },
     "errors": {
       "connectionLost": "Lidhja me lojën u ndërpre. Ringarko faqen për të provuar sërish.",
       "equipFailed": "Diçka shkoi keq gjatë përgatitjes së AI: {{detail}}",

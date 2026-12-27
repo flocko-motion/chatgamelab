@@ -2511,6 +2511,11 @@
       "thinking": "wuu fikirayaa · {{s}}",
       "waiting": "wuu sugayaa"
     },
+    "display": {
+      "conversation": "Muujinta",
+      "dialogue": "Wada-hadal",
+      "subtitles": "Qoraal-hoosaad"
+    },
     "errors": {
       "connectionLost": "Xidhiidhkii ciyaarta wuu lumay. Dib u cusboonaysii bogga si aad mar kale isugu daydo.",
       "equipFailed": "Wax baa khaldamay markii AI-ga la diyaarinayay: {{detail}}",

@@ -2511,6 +2511,11 @@
       "thinking": "razmišlja · {{s}}",
       "waiting": "čaka na odziv"
     },
+    "display": {
+      "conversation": "Prikaz",
+      "dialogue": "Dialog",
+      "subtitles": "Podnapisi"
+    },
     "errors": {
       "connectionLost": "Povezava z igro je bila prekinjena. Znova naloži stran in poskusi še enkrat.",
       "equipFailed": "Pri pripravi UI je šlo nekaj narobe: {{detail}}",

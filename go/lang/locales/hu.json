@@ -2511,6 +2511,11 @@
       "thinking": "gondolkodik · {{s}}",
       "waiting": "válaszra vár"
     },
+    "display": {
+      "conversation": "Megjelenítés",
+      "dialogue": "Párbeszéd",
+      "subtitles": "Feliratok"
+    },
     "errors": {
       "connectionLost": "Megszakadt a kapcsolat a játékkal. Töltsd újra az oldalt, és próbáld meg újra.",
       "equipFailed": "Hiba történt az MI előkészítése közben: {{detail}}",

@@ -2511,6 +2511,11 @@
       "thinking": "přemýšlí · {{s}}",
       "waiting": "čeká na režii"
     },
+    "display": {
+      "conversation": "Zobrazení",
+      "dialogue": "Dialog",
+      "subtitles": "Titulky"
+    },
     "errors": {
       "connectionLost": "Spojení se hrou bylo přerušeno. Načti stránku znovu a zkus to znovu.",
       "equipFailed": "Při přípravě AI se něco pokazilo: {{detail}}",

@@ -655,6 +655,9 @@ type Topology struct {
 	// Inputs and Imagery are stated by the genre; a client picks its controls and layout from them.
 	Inputs  []string `json:"inputs"`
 	Imagery string   `json:"imagery"`
+	// Display are the genre's own choices in how the game is shown, for the
+	// client's settings; most genres have none.
+	Display []DisplayOption `json:"display,omitempty"`
 	// Switches are the toggles that turn a block of this wiring off and on
 	// during play, such as images where a block makes pictures; a client
 	// offers only these.

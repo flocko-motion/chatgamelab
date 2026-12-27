@@ -54,6 +54,9 @@ type Wiring struct {
 	// Imagery is one picture per session or per turn, which decides client placement.
 	Imagery ports.Imagery
 
+	// Display are the choices the genre offers in how a client shows it.
+	Display []ports.DisplayOption
+
 	// Injectable are the blocks that take an injection during play, by name.
 	Injectable map[string]blocks.Injectable
 

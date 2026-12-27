@@ -329,6 +329,8 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 		Inputs: []ports.InputMode{ports.InputAudioFullDuplex, ports.InputText},
 		// One picture, kept in view for the whole conversation.
 		Imagery: ports.ImageryStanding,
+		// Hardly anyone reads a chat along while talking.
+		Display: []ports.DisplayOption{{Name: "conversation", Values: []string{"subtitles", "dialogue"}}},
 	}
 	sounds.settlePrompt(w)
 

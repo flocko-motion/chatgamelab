@@ -30,6 +30,8 @@ import { Problems } from "./problems.js";
 import { DebugSnapshot } from "./debug-snapshot.js";
 import { PicturesSwitch } from "./pictures.js";
 import { TellingLists } from "./telling.js";
+import { DisplayRows } from "./display.js";
+import { Subtitles } from "./subtitles.js";
 import { mountSettings } from "./settings.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -293,6 +295,16 @@ const telling = new TellingLists(
   (choice) => playback.setText(session, choice),
 );
 
+// How the genre's game is shown, kept by this browser for each genre. A game
+// on another website has no Settings to switch it back, and the host styles
+// the dialogue's parts, so it stays with the dialogue.
+const embedded = document.body.hasAttribute("data-embedded");
+const display = new DisplayRows(required<HTMLElement>("#display-options"), preferences, () => {
+  subtitles.render(playback.state, showsSubtitles());
+});
+const subtitles = new Subtitles(required<HTMLElement>("main"), required<HTMLElement>("#subtitles"));
+const showsSubtitles = (): boolean => !embedded && display.value("conversation") === "subtitles";
+
 /** A remembered yes or no, or nothing for a choice never made in this browser. */
 function remembered(key: string): boolean | undefined {
   const kept = preferences.get(key);
@@ -382,6 +394,8 @@ required<HTMLButtonElement>("#mine").addEventListener("click", () => {
 playback.subscribe((state) => {
   document.title = pageTitle(state.topology?.title, siteName);
   view.render(state);
+  display.render(state);
+  subtitles.render(state, showsSubtitles());
   const now = narration(state);
   if (now !== narrating) {
     narrating = now;

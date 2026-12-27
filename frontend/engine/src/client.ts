@@ -34,6 +34,7 @@ export type {
   TierOption,
   TranscriptLine,
   Toggles,
+  DisplayOption,
   Topology,
   TopologyEdge,
   TopologyNode,

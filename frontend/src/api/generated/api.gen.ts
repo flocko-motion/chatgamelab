@@ -502,6 +502,11 @@ export interface DevLoginResp {
   userId: string;
 }
 
+export interface DisplayOption {
+  name: string;
+  values: string[];
+}
+
 export interface EdgeDetail {
   from: string;
   kind: string;
@@ -1905,6 +1910,7 @@ export interface Toggles {
 
 export interface Topology {
   dev?: boolean;
+  display?: DisplayOption[];
   edges: TopologyEdge[];
   imagery: string;
   inputs: string[];

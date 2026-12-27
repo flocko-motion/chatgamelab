@@ -2811,6 +2811,11 @@
       "status-names\u003etranslate-status": "names",
       "translate-status\u003estart-game": "ready"
     },
+    "display": {
+      "conversation": "Display",
+      "dialogue": "Dialogue",
+      "subtitles": "Subtitles"
+    },
     "telling": {
       "length": "Text length",
       "style": "Language style",

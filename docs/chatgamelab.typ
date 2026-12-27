@@ -176,8 +176,8 @@ The player talks by voice with one character.
 - *The character holds its line.* It stays in character through a long
   conversation and keeps to what the scenario says it must not concede. When it
   starts to drift or give way, it is pulled back.
-- *The conversation is a transcript* of both sides; the player can hide their
-  own words.
+- *The conversation is a transcript* of both sides, shown as subtitles over the
+  picture or as a dialogue; the player can hide their own words.
 - *An idle conversation pauses* once the player has said nothing for a while.
   The player resumes it
   with one press, and the character carries on where it left off. Reloading the
