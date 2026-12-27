@@ -393,6 +393,15 @@ func (g *Graph) ConnectInjectionOut(src InjectionOut, dst InjectionIn) {
 	})
 }
 
+// ConnectRequest wires the requests of a live conversation's character to
+// the block that answers them.
+func (g *Graph) ConnectRequest(src RequestOut, dst RequestIn) {
+	stream := src.RequestOutPort()
+	g.connect(src, dst, KindRequest, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.RequestInPort(), seen)
+	})
+}
+
 // ConnectState wires a block's report on itself, which is how the init stem reaches the gate.
 func (g *Graph) ConnectState(src StateOut, dst StateIn) {
 	stream := src.StateOutPort()

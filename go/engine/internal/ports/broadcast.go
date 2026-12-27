@@ -63,6 +63,7 @@ type (
 	FailureInput   = chan Failure
 	InjectionInput = chan Injection
 	FragmentInput  = chan Fragment
+	RequestInput   = chan Request
 )
 
 type (
@@ -76,4 +77,5 @@ type (
 	FailureBroadcast   = Broadcast[Failure]
 	InjectionBroadcast = Broadcast[Injection]
 	FragmentBroadcast  = Broadcast[Fragment]
+	RequestBroadcast   = Broadcast[Request]
 )

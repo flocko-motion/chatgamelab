@@ -24,6 +24,15 @@ type LiveSession struct {
 	steer ports.TextInput
 	// injected is what an observer puts into the conversation from the side.
 	injected ports.InjectionInput
+	// asked is the character's requests on their way to the forwarding, which
+	// has them answered; requests hands them to whoever answers.
+	asked    chan ports.Request
+	requests ports.RequestBroadcast
+	// requestsWired is whether requests goes anywhere; guarded by mu.
+	requestsWired bool
+	// AssistWait is how long a request waits for its answer before the block
+	// gives one itself, so the character never hangs. Set before Start.
+	AssistWait time.Duration
 	// typed is what the player typed rather than said, answered as speech.
 	typed ports.TextInput
 	// opening takes words for the character to say once the first
@@ -204,23 +213,25 @@ const (
 // NewLiveSession builds the conversation; it opens nothing until a player connects.
 func NewLiveSession(name string, live adapters.Live, cfg adapters.LiveConfig, idleAfter time.Duration) *LiveSession {
 	return &LiveSession{
-		name:      name,
-		live:      live,
-		cfg:       cfg,
-		idleAfter: idleAfter,
-		mic:       make(ports.AudioInput, 32),
-		steer:     make(ports.TextInput, 16),
-		injected:  make(ports.InjectionInput, 16),
-		typed:     make(ports.TextInput, 4),
-		opening:   make(ports.TextInput, 1),
-		voiceIn:   make(ports.TextInput, 1),
-		voiced:    make(chan struct{}),
-		VoiceWait: 3 * time.Second,
-		styleIn:   make(ports.TextInput, 1),
-		offers:    make(chan offer, 4),
-		active:    make(chan struct{}, 1),
-		pauseNow:  make(chan struct{}, 1),
-		directed:  make(chan struct{}, 1),
+		name:       name,
+		live:       live,
+		cfg:        cfg,
+		idleAfter:  idleAfter,
+		mic:        make(ports.AudioInput, 32),
+		steer:      make(ports.TextInput, 16),
+		injected:   make(ports.InjectionInput, 16),
+		typed:      make(ports.TextInput, 4),
+		asked:      make(chan ports.Request, 8),
+		AssistWait: DefaultAssistWait,
+		opening:    make(ports.TextInput, 1),
+		voiceIn:    make(ports.TextInput, 1),
+		voiced:     make(chan struct{}),
+		VoiceWait:  3 * time.Second,
+		styleIn:    make(ports.TextInput, 1),
+		offers:     make(chan offer, 4),
+		active:     make(chan struct{}, 1),
+		pauseNow:   make(chan struct{}, 1),
+		directed:   make(chan struct{}, 1),
 	}
 }
 
@@ -344,6 +355,15 @@ func (b *LiveSession) RequiredInputs() []ports.Kind {
 // RequiredOutputs stops a genre wiring a character nobody can hear.
 func (b *LiveSession) RequiredOutputs() []ports.Kind {
 	return []ports.Kind{ports.KindAudio, ports.KindStream}
+}
+
+// RequestOutPort carries the character's requests for help. Each is answered
+// by an injection quoting its id; wired nowhere, the block answers at once.
+func (b *LiveSession) RequestOutPort() <-chan ports.Request {
+	b.mu.Lock()
+	b.requestsWired = true
+	b.mu.Unlock()
+	return b.requests.Subscribe()
 }
 
 func (b *LiveSession) UsageOutPort() <-chan ports.Usage { return b.usage.Subscribe() }
@@ -810,28 +830,55 @@ func (b *LiveSession) awaitCue(ctx context.Context) (string, bool) {
 // instruct forwards instructions and injections to the conversation.
 func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
 	b.tellDirections(ctx, conn)
+	// The requests still open, by id, with when they came.
+	open := map[string]time.Time{}
+	overdue := make(chan string)
 	for {
 		select {
 		case <-ctx.Done():
 			return
 		case <-b.directed:
 			b.tellDirections(ctx, conn)
-		case text, open := <-b.steer:
-			if !open {
+		case text, alive := <-b.steer:
+			if !alive {
 				return
 			}
 			// Refused, it is the journal's: the transcript stays the conversation.
 			if err := conn.Instruct(ctx, text); err != nil {
 				b.journal.Warn(b.name, "instruction-rejected", err.Error())
 			}
-		case line, open := <-b.typed:
-			if !open {
+		case line, alive := <-b.typed:
+			if !alive {
 				return
 			}
 			b.typedLine(ctx, conn, line)
-		case in, open := <-b.injected:
-			if !open {
+		case r := <-b.asked:
+			open[r.ID] = r.At
+			b.mu.Lock()
+			wired := b.requestsWired
+			b.mu.Unlock()
+			if !wired {
+				b.assist(ctx, conn, open, r.ID, "the fallback, as nobody is there to ask", assistFallback)
+				continue
+			}
+			b.requests.Send(r)
+			time.AfterFunc(b.AssistWait, func() {
+				select {
+				case overdue <- r.ID:
+				case <-ctx.Done():
+				}
+			})
+		case id := <-overdue:
+			if _, waiting := open[id]; waiting {
+				b.assist(ctx, conn, open, id, "the fallback, as no answer came in time", assistFallback)
+			}
+		case in, alive := <-b.injected:
+			if !alive {
 				return
+			}
+			if in.Request != "" {
+				b.assist(ctx, conn, open, in.Request, "the observer", in.Text)
+				continue
 			}
 			if in.To != "" && b.Seat != "" && in.To != b.Seat {
 				continue
@@ -841,6 +888,30 @@ func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
 			}
 		}
 	}
+}
+
+// DefaultAssistWait leaves an observer time to hear the player out and think.
+const DefaultAssistWait = 7 * time.Second
+
+// assistFallback answers a request nobody else did. The character says it in
+// its own words, so it is a thought to voice, not a line.
+const assistFallback = "I cannot find that out for certain just now, so I give my best answer from what I know, or say so, and carry on."
+
+// assist answers an open request and closes it; one answered already keeps
+// its first answer.
+func (b *LiveSession) assist(ctx context.Context, conn adapters.LiveConn, open map[string]time.Time, id, by, text string) {
+	since, waiting := open[id]
+	if !waiting {
+		b.journal.Note(b.name, "answer-late", fmt.Sprintf("%s: %s: %s", id, by, text))
+		return
+	}
+	delete(open, id)
+	if err := conn.Assist(ctx, id, text); err != nil {
+		b.journal.Warn(b.name, "answer-rejected", id+": "+err.Error())
+		return
+	}
+	b.stir()
+	b.journal.Note(b.name, "request-answered", fmt.Sprintf("%s after %.1f s by %s: %s", id, time.Since(since).Seconds(), by, text))
 }
 
 // typedLine hands the conversation a line the player typed. It joins the
@@ -1080,6 +1151,18 @@ func (b *LiveSession) handle(e adapters.LiveEvent) {
 		// key refused or no credit left, the session tells in its own words,
 		// and a lost connection is carried on from by itself.
 		b.journal.Warn(b.name, "live-error", e.Err.Error())
+
+	case adapters.EventRequest:
+		b.stir()
+		b.journal.Note(b.name, "request", "the character asks for help: "+e.RequestID)
+		select {
+		case b.asked <- ports.Request{ID: e.RequestID, At: time.Now()}:
+		default:
+			b.journal.Warn(b.name, "request-dropped", e.RequestID+": too many are waiting")
+		}
+
+	case adapters.EventUnhandled:
+		b.journal.Note(b.name, "unhandled-event", e.Name+": "+e.Text)
 	}
 }
 
@@ -1201,6 +1284,7 @@ func (b *LiveSession) closeAll() {
 	b.text.Close()
 	b.lines.Close()
 	b.heard.Close()
+	b.requests.Close()
 	b.state.Close()
 	b.usage.Close()
 	b.invite.Close()
@@ -1257,6 +1341,8 @@ func (b *LiveSession) dropQueued() {
 		case <-b.steer:
 			dropped++
 		case <-b.injected:
+			dropped++
+		case <-b.asked:
 			dropped++
 		case <-b.typed:
 			dropped++

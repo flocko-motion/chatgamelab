@@ -348,17 +348,23 @@ func (c *liveConn) write(ctx context.Context, msg map[string]any) error {
 
 // Instruct appends, so re-injecting the guardrail keeps the character.
 func (c *liveConn) Instruct(ctx context.Context, text string) error {
-	return c.append(ctx, "session.instructions.append", text)
+	return c.append(ctx, "session.instructions.append", "", text)
 }
 
 // Inform appends as thinking: context the model uses without saying it now.
 func (c *liveConn) Inform(ctx context.Context, text string) error {
-	return c.append(ctx, "session.thinking.append", text)
+	return c.append(ctx, "session.thinking.append", "", text)
 }
 
 // SayAloud appends as commentary, which the model says, paraphrased.
 func (c *liveConn) SayAloud(ctx context.Context, text string) error {
-	return c.append(ctx, "session.commentary.append", text)
+	return c.append(ctx, "session.commentary.append", "", text)
+}
+
+// Assist answers a delegation: commentary, as thinking would not be said
+// when it arrives, and the character is waiting to speak.
+func (c *liveConn) Assist(ctx context.Context, requestID, text string) error {
+	return c.append(ctx, "session.commentary.append", requestID, text)
 }
 
 // Typed goes in as thinking, GPT-Live's way to take typed input: a note of
@@ -369,7 +375,7 @@ func (c *liveConn) SayAloud(ctx context.Context, text string) error {
 // line typed while the model speaks is followed by one, which holds none of
 // the player's words: instructions are the engine's alone.
 func (c *liveConn) Typed(ctx context.Context, text string, speaking bool) error {
-	if err := c.append(ctx, "session.thinking.append", typedNote(text)); err != nil || !speaking {
+	if err := c.append(ctx, "session.thinking.append", "", typedNote(text)); err != nil || !speaking {
 		return err
 	}
 	return c.Instruct(ctx, typedCutsIn)
@@ -398,19 +404,23 @@ func typedNote(text string) string {
 const typedBytes = 1200
 
 // append puts text into the running session; each kind has its own event,
-// and each is acknowledged by its own "…appended".
-func (c *liveConn) append(ctx context.Context, kind, text string) error {
+// and each is acknowledged by its own "…appended". A delegation addresses the
+// task it answers; empty, the session as a whole.
+func (c *liveConn) append(ctx context.Context, kind, delegation, text string) error {
 	c.mu.Lock()
 	id := fmt.Sprintf("steer-%d", c.nextID)
 	c.nextID++
 	c.pending[id] = struct{}{}
 	c.mu.Unlock()
 
+	var delegationID any
+	if delegation != "" {
+		delegationID = delegation
+	}
 	return c.write(ctx, map[string]any{
-		"type":     kind,
-		"event_id": id,
-		// Null addresses the session as a whole rather than one delegated task.
-		"delegation_id": nil,
+		"type":          kind,
+		"event_id":      id,
+		"delegation_id": delegationID,
 		"content":       text,
 	})
 }
@@ -454,7 +464,10 @@ type serverEvent struct {
 	EndMs         int64  `json:"end_ms"`
 	ClientEventID string `json:"client_event_id"`
 	Reason        string `json:"reason"`
-	Usage         struct {
+	Delegation    struct {
+		ID string `json:"id"`
+	} `json:"delegation"`
+	Usage struct {
 		Seconds float64 `json:"seconds"`
 	} `json:"usage"`
 	Error struct {
@@ -463,6 +476,10 @@ type serverEvent struct {
 	} `json:"error"`
 }
 
+// unhandledPerType is how many events of one unhandled type a conversation
+// passes on, so a type that streams does not crowd out the journal.
+const unhandledPerType = 50
+
 func (c *liveConn) read(ctx context.Context) {
 	defer func() {
 		// Whatever ends the read, release a Close waiting for finalisation.
@@ -470,6 +487,7 @@ func (c *liveConn) read(ctx context.Context) {
 		close(c.events)
 	}()
 
+	unhandled := map[string]int{}
 	for {
 		_, data, err := c.ws.Read(ctx)
 		if err != nil {
@@ -541,6 +559,10 @@ func (c *liveConn) read(ctx context.Context) {
 		case "session.instructions.appended", "session.thinking.appended", "session.commentary.appended":
 			c.settle(ev.ClientEventID)
 
+		case "session.delegation.created":
+			// The model hands us a task and waits; the event names no question.
+			c.emit(adapters.LiveEvent{Kind: adapters.EventRequest, RequestID: ev.Delegation.ID})
+
 		case "session.closed":
 			c.settleAll()
 			// Released before emitting, so a waiting Close is not stuck behind a stopped reader.
@@ -554,6 +576,12 @@ func (c *liveConn) read(ctx context.Context) {
 				Kind: adapters.EventError,
 				Err:  conversationError(ev.Error.Code, ev.Error.Message),
 			})
+
+		default:
+			unhandled[ev.Type]++
+			if unhandled[ev.Type] <= unhandledPerType {
+				c.emit(adapters.LiveEvent{Kind: adapters.EventUnhandled, Name: ev.Type, Text: string(data)})
+			}
 		}
 	}
 }

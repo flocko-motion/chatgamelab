@@ -56,6 +56,10 @@ func (c *scriptedConn) SayAloud(_ context.Context, text string) error {
 	c.calls <- "say: " + text
 	return nil
 }
+func (c *scriptedConn) Assist(_ context.Context, requestID, text string) error {
+	c.calls <- "assist " + requestID + ": " + text
+	return nil
+}
 func (c *scriptedConn) Typed(_ context.Context, text string, speaking bool) error {
 	if speaking {
 		text += " (cutting in)"
@@ -72,10 +76,15 @@ func (c *scriptedConn) hangUp(reason string) {
 
 func hangupWiring(t *testing.T, live *scriptedLive) *Wiring {
 	t.Helper()
+	return npcLiveWith(t, live, mock.Tool{})
+}
+
+func npcLiveWith(t *testing.T, live *scriptedLive, tool adapters.Tool) *Wiring {
+	t.Helper()
 	w, err := NewNPCLive(NPCLiveConfig{
 		Live:         live,
 		GalleryImage: mock.GalleryImage("bridge"),
-		Tool:         mock.Tool{},
+		Tool:         tool,
 		Scenario:     "You are the keeper of a bridge.",
 		InitPrompt:   "Begin.",
 		IdleAfter:    time.Hour,

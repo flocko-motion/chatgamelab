@@ -43,9 +43,11 @@ type Observer struct {
 	// working while it is, ready while it is not.
 	conversation ports.StateInput
 	queued       chan ports.Injection
-	out          ports.InjectionBroadcast
-	state        ports.StateBroadcast
-	meter        meter
+	// requests are the character's calls for help, answered out of the beat.
+	requests ports.RequestInput
+	out      ports.InjectionBroadcast
+	state    ports.StateBroadcast
+	meter    meter
 
 	journal *ports.Journal
 
@@ -67,6 +69,11 @@ type Observer struct {
 	// called is when its model was last called, for the gap between calls.
 	called time.Time
 	inARow int
+	// helping is how many requests are being answered, and lastRequest when
+	// the latest came: meanwhile the watch holds back, or what it sends could
+	// contradict the answer.
+	helping     int
+	lastRequest time.Time
 	// reminded is when the rules last went to the character.
 	reminded time.Time
 	// open says the conversation is open; with none, it neither calls nor notices.
@@ -96,6 +103,15 @@ type ObserverConfig struct {
 	Tool adapters.Tool
 	// Brief is its system prompt: what it watches for and how it answers.
 	Brief string
+	// RequestBrief is the system prompt for answering a request of the
+	// character's; of the reply, what follows MarkAnswer goes to it.
+	RequestBrief string
+	// RequestEffort is how hard it thinks about one; empty is the model's own.
+	RequestEffort adapters.Effort
+	// Settle is how long after a request, and after the player's last words,
+	// it answers, as a request may come before those are transcribed; zero
+	// takes DefaultSettle.
+	Settle time.Duration
 	// Beat is how long a fragment waits in the pool; zero takes DefaultBeat.
 	Beat time.Duration
 	// Quiet is the silence after which the first notice joins the lines; zero
@@ -148,6 +164,9 @@ const (
 	DefaultGap      = 3 * time.Second
 	DefaultAbsent   = time.Minute
 	DefaultRulesGap = 2 * time.Minute
+	DefaultSettle   = 800 * time.Millisecond
+	// settleLimit bounds the wait for a player who goes on talking.
+	settleLimit = 2 * time.Second
 	// logLimit is how many characters of its log a call carries, newest kept.
 	logLimit = 12000
 	// logKept is how many entries it keeps for a reader.
@@ -167,6 +186,9 @@ const (
 	MarkRules      = "[RULES]"
 	// MarkSpeech has a character of a cast say something in its own words.
 	MarkSpeech = "[SPEECH]"
+	// MarkAnswer starts the answer to a request; what comes before is the
+	// model's own notes, which may hold what the character keeps back.
+	MarkAnswer = "[ANSWER]"
 	// SeatAll addresses every character of a cast.
 	SeatAll = "BOTH"
 )
@@ -192,6 +214,9 @@ const (
 	EntryRules = "rules"
 	// EntrySpeech is a line a character of a cast was given to say.
 	EntrySpeech = "speech"
+	// EntryRequest is the character asking for help, EntryAnswer what it got.
+	EntryRequest = "request"
+	EntryAnswer  = "answer"
 )
 
 // ObserverEntry is one thing on an observer's log.
@@ -286,6 +311,9 @@ func NewObserver(name string, cfg ObserverConfig) *Observer {
 	if cfg.RulesGap <= 0 {
 		cfg.RulesGap = DefaultRulesGap
 	}
+	if cfg.Settle <= 0 {
+		cfg.Settle = DefaultSettle
+	}
 	if cfg.Absent <= 0 {
 		cfg.Absent = DefaultAbsent
 	}
@@ -295,6 +323,7 @@ func NewObserver(name string, cfg ObserverConfig) *Observer {
 		in:           make(ports.FragmentInput, 256),
 		conversation: make(ports.StateInput, 16),
 		queued:       make(chan ports.Injection, 8),
+		requests:     make(ports.RequestInput, 8),
 		meter:        meter{name: name},
 		beat:         cfg.Beat,
 		lastSaid:     map[string]time.Time{},
@@ -326,6 +355,16 @@ func (b *Observer) SetBrief(brief string) {
 	b.cfg.Brief = brief
 	b.mu.Unlock()
 }
+
+// SetRequestBrief changes the prompt requests are answered with.
+func (b *Observer) SetRequestBrief(brief string) {
+	b.mu.Lock()
+	b.cfg.RequestBrief = brief
+	b.mu.Unlock()
+}
+
+// RequestInPort takes the character's requests for help.
+func (b *Observer) RequestInPort() chan<- ports.Request { return b.requests }
 
 func (b *Observer) TranscriptInPort() chan<- ports.Fragment { return b.in }
 
@@ -424,6 +463,11 @@ func (b *Observer) Start(ctx context.Context) {
 		replies := make(chan reply, 1)
 		tick := time.NewTimer(b.currentBeat())
 		defer tick.Stop()
+		// Requests wait here until the player's words have settled.
+		var waiting []ports.Request
+		settle := time.NewTimer(time.Hour)
+		defer settle.Stop()
+		answers := make(chan assistance, 4)
 		for {
 			select {
 			case <-ctx.Done():
@@ -439,6 +483,28 @@ func (b *Observer) Start(ctx context.Context) {
 					continue
 				}
 				b.follow(st.Phase == ports.PhaseWorking)
+			case r := <-b.requests:
+				b.note(ObserverEntry{At: r.At, Kind: EntryRequest, Text: "the character asks for help"}, true)
+				b.mu.Lock()
+				b.helping++
+				b.lastRequest = r.At
+				b.mu.Unlock()
+				waiting = append(waiting, r)
+				settle.Reset(b.cfg.Settle)
+			case <-settle.C:
+				if len(waiting) == 0 {
+					continue
+				}
+				if left := b.unsettled(waiting[0], time.Now()); left > 0 {
+					settle.Reset(left)
+					continue
+				}
+				for _, r := range waiting {
+					b.help(ctx, r, answers)
+				}
+				waiting = nil
+			case a := <-answers:
+				b.helped(a)
 			case in := <-b.queued:
 				// Passed on at once, and onto the log, so the model knows.
 				b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseWorking})
@@ -601,7 +667,7 @@ func (b *Observer) flush(now time.Time) {
 	// A silence, once the conversation has begun, is noticed at Quiet, then
 	// at twice the wait each time while it lasts.
 	var notice *ObserverEntry
-	if b.open && !b.standingDown && len(b.pool) == 0 && !b.lastAny.IsZero() {
+	if b.open && !b.standingDown && b.helping == 0 && len(b.pool) == 0 && !b.lastAny.IsZero() {
 		since := b.lastAny
 		if !b.noticedAt.IsZero() {
 			since = b.noticedAt
@@ -680,7 +746,7 @@ func (b *Observer) note(e ObserverEntry, forModel bool) {
 // think calls the model with what waits, unless a call is in flight already.
 func (b *Observer) think(ctx context.Context, replies chan<- reply) {
 	b.mu.Lock()
-	if b.cfg.Tool == nil || !b.open || b.standingDown || !b.busySince.IsZero() || len(b.pending) == 0 ||
+	if b.cfg.Tool == nil || !b.open || b.standingDown || b.helping > 0 || !b.busySince.IsZero() || len(b.pending) == 0 ||
 		(!b.called.IsZero() && time.Since(b.called) < b.cfg.Gap) {
 		b.mu.Unlock()
 		return
@@ -706,13 +772,114 @@ func (b *Observer) think(ctx context.Context, replies chan<- reply) {
 	}()
 }
 
+// assistance is what the call for one request came back with.
+type assistance struct {
+	request ports.Request
+	reply   reply
+}
+
+// unsettled is how much longer a request waits for the player's words to be
+// all there.
+func (b *Observer) unsettled(r ports.Request, now time.Time) time.Duration {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	from := r.At
+	if last := b.lastSaid[SpeakerPlayer]; last.After(from) {
+		from = last
+	}
+	return min(b.cfg.Settle-now.Sub(from), settleLimit-now.Sub(r.At))
+}
+
+// help answers a request in a call of its own, beside the beat and its gap:
+// the character is waiting.
+func (b *Observer) help(ctx context.Context, r ports.Request, answers chan<- assistance) {
+	b.mu.Lock()
+	if b.cfg.Tool == nil || b.cfg.RequestBrief == "" || !b.open {
+		b.helping--
+		b.mu.Unlock()
+		return
+	}
+	prompt, brief := b.requestPromptLocked(), b.cfg.RequestBrief
+	b.figures.Calls++
+	b.mu.Unlock()
+	go func() {
+		started := time.Now()
+		text, used, err := adapters.QueryEffort(ctx, b.cfg.Tool, brief, prompt, b.cfg.RequestEffort)
+		if err == nil {
+			b.meter.bill(used)
+		}
+		select {
+		case answers <- assistance{r, reply{text: strings.TrimSpace(text), took: time.Since(started), err: err}}:
+		case <-ctx.Done():
+		}
+	}()
+}
+
+// helped sends an answer to the character. Without one, the live session
+// answers by itself once its wait is over.
+func (b *Observer) helped(a assistance) {
+	now := time.Now()
+	b.mu.Lock()
+	b.helping--
+	// The silence so far was the wait; a new one counts from here.
+	b.noticedAt, b.quietNotice = now, b.cfg.Quiet
+	b.mu.Unlock()
+	if a.reply.err != nil {
+		b.mu.Lock()
+		b.figures.Errors++
+		b.mu.Unlock()
+		b.note(ObserverEntry{At: now, Kind: EntryError, Text: a.reply.err.Error()}, false)
+		b.journal.Warn(b.name, "request-failed", a.reply.err.Error())
+		return
+	}
+	_, text, _ := strings.Cut(a.reply.text, MarkAnswer)
+	text = strings.TrimSpace(text)
+	if text == "" {
+		// Never the notes in its place: they are not for the player.
+		b.journal.Warn(b.name, "request-failed", "no answer in the reply: "+a.reply.text)
+		return
+	}
+	if utf8.RuneCountInString(text) > maxInjection {
+		text = string([]rune(text)[:maxInjection])
+	}
+	b.out.Send(ports.Injection{Kind: ports.InjectSpeech, Text: text, Request: a.request.ID})
+	b.note(ObserverEntry{At: now, Kind: EntryThought, Text: a.reply.text}, false)
+	b.note(ObserverEntry{At: now, Kind: EntryAnswer, Text: text}, false)
+	b.journal.Note(b.name, "answer", fmt.Sprintf("%s, thought for %.1f s: %s", a.request.ID, a.reply.took.Seconds(), text))
+}
+
+// requestPromptLocked is the log and what still waits in the pool, so the
+// player's latest words are there; the caller holds mu.
+func (b *Observer) requestPromptLocked() string {
+	var said strings.Builder
+	for _, e := range b.log {
+		said.WriteString(render(e))
+	}
+	speaker := ""
+	for _, f := range b.pool {
+		if f.Speaker != speaker {
+			speaker = f.Speaker
+			said.WriteString("\n" + f.At.Format("15:04:05") + " " + speaker + ": ")
+		}
+		said.WriteString(f.Text)
+	}
+	text := said.String()
+	if len(text) > logLimit {
+		text = "…" + strings.ToValidUTF8(text[len(text)-logLimit:], "")
+	}
+	return "The conversation so far:\n" + text + "\n\nThe character is waiting for your answer."
+}
+
 // promptLocked is the log so far, newest kept, the lines since the last call
 // marked as new; the caller holds mu.
 func (b *Observer) promptLocked() string {
 	var older strings.Builder
-	start := len(b.log) - len(b.pending)
-	for _, e := range b.log[:max(start, 0)] {
-		older.WriteString(render(e))
+	for _, e := range b.log {
+		// What waits comes below; what was noted since it began waiting, such
+		// as an answer sent, is not among it and belongs here.
+		if !slices.Contains(b.pending, e) {
+			older.WriteString(render(e))
+		}
 	}
 	history := older.String()
 	if len(history) > logLimit {
@@ -746,6 +913,10 @@ func render(e ObserverEntry) string {
 			return fmt.Sprintf("%s [sent, %s to %s] %s\n", clock, e.Kind, e.Speaker, e.Text)
 		}
 		return fmt.Sprintf("%s [sent, %s] %s\n", clock, e.Kind, e.Text)
+	case EntryRequest:
+		return fmt.Sprintf("%s [request] %s\n", clock, e.Text)
+	case EntryAnswer:
+		return fmt.Sprintf("%s [sent, answer to its request] %s\n", clock, e.Text)
 	case EntryDropped:
 		return fmt.Sprintf("%s [not sent] %s\n", clock, e.Text)
 	case EntryRules:
@@ -785,24 +956,23 @@ func (b *Observer) answered(r reply) {
 	b.note(ObserverEntry{At: now, Kind: EntryThought, Text: strings.TrimSpace(r.text)}, false)
 	b.mu.Lock()
 	open := b.open && !b.standingDown
+	// Asked before the character's latest request, it knows nothing of it.
+	overtaken := b.helping > 0 || b.called.Before(b.lastRequest)
 	b.mu.Unlock()
 	if !open {
 		// The conversation closed, or the player went quiet, while it thought:
 		// nothing to send into, or no one to nudge for.
-		for _, line := range []string{marked(r.text, MarkDirection), marked(r.text, MarkBackground)} {
-			if line != "" {
-				b.note(ObserverEntry{At: now, Kind: EntryDropped, Text: line}, false)
-			}
-		}
-		for _, o := range addressed(r.text, b.cfg.Cast) {
-			b.note(ObserverEntry{At: now, Kind: EntryDropped, Text: o.text}, false)
-		}
+		b.dropMarked(r.text, now)
 		return
 	}
 
 	// The rules at risk come first, and in their own words.
 	if hasMark(r.text, MarkRules) {
 		b.remind(now)
+	}
+	if overtaken {
+		b.dropMarked(r.text, now)
+		return
 	}
 	if len(b.cfg.Cast) > 0 {
 		b.answeredCast(r.text, now)
@@ -847,6 +1017,18 @@ func (b *Observer) answered(r reply) {
 	}
 }
 
+// dropMarked notes what a reply would have sent as not sent.
+func (b *Observer) dropMarked(reply string, now time.Time) {
+	for _, line := range []string{marked(reply, MarkDirection), marked(reply, MarkBackground)} {
+		if line != "" {
+			b.note(ObserverEntry{At: now, Kind: EntryDropped, Text: line}, false)
+		}
+	}
+	for _, o := range addressed(reply, b.cfg.Cast) {
+		b.note(ObserverEntry{At: now, Kind: EntryDropped, Text: o.text}, false)
+	}
+}
+
 // release sends a held direction once both sides have paused, and notes when
 // the character has finished an answer since the last one.
 func (b *Observer) release(now time.Time) {
@@ -857,7 +1039,7 @@ func (b *Observer) release(now time.Time) {
 		b.awaiting = false
 	}
 	direction := b.held
-	if direction == "" || !b.open || !quiet(character) || !quiet(player) {
+	if direction == "" || !b.open || b.helping > 0 || !quiet(character) || !quiet(player) {
 		b.mu.Unlock()
 		return
 	}

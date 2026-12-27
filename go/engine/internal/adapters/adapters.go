@@ -17,6 +17,12 @@ const (
 	EventUsage
 	EventClosed
 	EventError
+	// EventUnhandled is a provider event the adapter has no use for: Name is
+	// its type, Text its payload, so an unwired one shows instead of vanishing.
+	EventUnhandled
+	// EventRequest is the character asking for help: it waits for an Assist
+	// that quotes RequestID. What it needs is in the transcript.
+	EventRequest
 )
 
 func (k EventKind) String() string {
@@ -35,6 +41,10 @@ func (k EventKind) String() string {
 		return "closed"
 	case EventError:
 		return "error"
+	case EventUnhandled:
+		return "unhandled"
+	case EventRequest:
+		return "request"
 	}
 	return "unknown"
 }
@@ -52,11 +62,15 @@ const (
 type LiveEvent struct {
 	Kind    EventKind
 	Speaker Speaker
-	Audio   []byte
-	Text    string
-	StartMs int64
-	EndMs   int64
-	Usage   Usage
+	// Name is the provider's own name for an unhandled event.
+	Name string
+	// RequestID is what the answer to a request quotes.
+	RequestID string
+	Audio     []byte
+	Text      string
+	StartMs   int64
+	EndMs     int64
+	Usage     Usage
 	// CloseReason "content" is the provider's safety filter, distinct from a disconnect.
 	CloseReason string
 	Err         error
@@ -112,6 +126,9 @@ type LiveConn interface {
 	Inform(ctx context.Context, text string) error
 	// SayAloud appends something for the model to say, in its own words.
 	SayAloud(ctx context.Context, text string) error
+	// Assist answers a request of the model's, by its id, with something for
+	// it to say in its own words.
+	Assist(ctx context.Context, requestID, text string) error
 	// Typed hands the model a line the player typed rather than said, for
 	// the character to answer aloud as it would a spoken one. Speaking says
 	// the character is talking just now, and is to stop for the line.
@@ -212,6 +229,27 @@ type KeyFunc func(ctx context.Context) (string, error)
 // Tool is a single-shot text transformation; the role is config.
 type Tool interface {
 	Query(ctx context.Context, system, user string) (string, Usage, error)
+}
+
+// Effort is how hard a model thinks before it answers; empty leaves it to
+// the model.
+type Effort string
+
+// EffortLow thinks briefly: enough for a sum, soon enough for someone waiting.
+const EffortLow Effort = "low"
+
+// EffortTool is a Tool whose calls can each say how hard to think.
+type EffortTool interface {
+	QueryEffort(ctx context.Context, system, user string, effort Effort) (string, Usage, error)
+}
+
+// QueryEffort asks with an effort where the tool takes one, and plainly
+// where it does not: effort is a wish, not a condition.
+func QueryEffort(ctx context.Context, tool Tool, system, user string, effort Effort) (string, Usage, error) {
+	if t, ok := tool.(EffortTool); ok && effort != "" {
+		return t.QueryEffort(ctx, system, user, effort)
+	}
+	return tool.Query(ctx, system, user)
 }
 
 // SchemaTool is a Tool that also answers in JSON of a schema, which the

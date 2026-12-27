@@ -371,14 +371,15 @@ func (r *recordingLive) Open(ctx context.Context, cfg adapters.LiveConfig) (adap
 
 type silentConn struct{ events chan adapters.LiveEvent }
 
-func (c *silentConn) ID() string                                { return "live_silent" }
-func (c *silentConn) Answer() string                            { return "mock-sdp-answer" }
-func (c *silentConn) Instruct(context.Context, string) error    { return nil }
-func (c *silentConn) Inform(context.Context, string) error      { return nil }
-func (c *silentConn) SayAloud(context.Context, string) error    { return nil }
-func (c *silentConn) Typed(context.Context, string, bool) error { return nil }
-func (c *silentConn) Events() <-chan adapters.LiveEvent         { return c.events }
-func (c *silentConn) Close() error                              { return nil }
+func (c *silentConn) ID() string                                   { return "live_silent" }
+func (c *silentConn) Answer() string                               { return "mock-sdp-answer" }
+func (c *silentConn) Instruct(context.Context, string) error       { return nil }
+func (c *silentConn) Inform(context.Context, string) error         { return nil }
+func (c *silentConn) SayAloud(context.Context, string) error       { return nil }
+func (c *silentConn) Assist(context.Context, string, string) error { return nil }
+func (c *silentConn) Typed(context.Context, string, bool) error    { return nil }
+func (c *silentConn) Events() <-chan adapters.LiveEvent            { return c.events }
+func (c *silentConn) Close() error                                 { return nil }
 
 // Adventure's wiring keeps its story thread under its own name, and a wiring
 // restored from it goes on with the same thread rather than starting one.
