@@ -9,6 +9,7 @@ import (
 
 	"cgl/api/wire"
 	"cgl/core"
+	engineapi "engine/api"
 
 	schemafapi "github.com/flocko-motion/schemaf/api"
 	"github.com/google/uuid"
@@ -107,6 +108,39 @@ func (SaveDebugSnapshotEndpoint) Handle(ctx context.Context, req SessionIDReq) (
 	}
 	snapshot, err := core.SaveDebugSnapshot(ctx, id, *texts)
 	return DebugSnapshotResp{ID: snapshot}, err
+}
+
+// GetSessionLogEndpoint answers a session as two texts, for a developer
+// looking into it: its transcript, and its log with every wire and model
+// call, each prompt as it was sent. On a dev server only; elsewhere there is
+// no such route, as the log is not for the player.
+type GetSessionLogEndpoint struct{}
+
+func (GetSessionLogEndpoint) Method() string             { return "GET" }
+func (GetSessionLogEndpoint) Path() string               { return "/api/sessions/{id}/log" }
+func (GetSessionLogEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
+func (GetSessionLogEndpoint) Handle(ctx context.Context, req SessionIDReq) (SessionLogResp, error) {
+	if !schemafapi.DevMode() {
+		return SessionLogResp{}, errNotFound("Not found")
+	}
+	id, err := parseID(req.ID, "Invalid session ID")
+	if err != nil {
+		return SessionLogResp{}, err
+	}
+	if err := core.OpenSession(ctx, id, core.InspectSession); err != nil {
+		return SessionLogResp{}, engineapi.Refusal(err)
+	}
+	texts, err := sessionTexts(ctx, id)
+	if err != nil {
+		return SessionLogResp{}, err
+	}
+	return SessionLogResp{Transcript: texts.Transcript, Log: texts.Log}, nil
+}
+
+// SessionLogResp is a session as text, as it stands now.
+type SessionLogResp struct {
+	Transcript string `json:"transcript"`
+	Log        string `json:"log"`
 }
 
 // DebugSnapshotResp names a debug snapshot. Its id is no session's: it opens

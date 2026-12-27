@@ -113,3 +113,28 @@ test("creating sends the wishes along", async () => {
 
   assert.deepEqual(bodies, [{ share: "t1", language: "en", once: "k1", mode: "live", wish: { tier: "low", images: false } }]);
 });
+
+test("an embed may set the text length and style, each on its own", () => {
+  const selector = (query: string) => {
+    const opened = opening(new URLSearchParams(`new&share=t1&${query}`));
+    return opened.kind === "new" ? opened.selector.text : null;
+  };
+  assert.deepEqual(selector("text-length=short&text-style=simple"), { length: "short", style: "simple" });
+  assert.deepEqual(selector("text-style=literary"), { style: "literary" });
+  assert.deepEqual(selector("text-length=auto&text-style=simple"), { style: "simple" }, "auto leaves it to the workshop");
+  assert.equal(selector("text-length=huge&text-style=loud"), undefined, "one there is none of is left out");
+});
+
+test("what a page sets goes along as what holds without a choice of the player's", async () => {
+  const bodies: unknown[] = [];
+  const client = {
+    postApiEngineSessions: async (body: unknown) => {
+      bodies.push(body);
+      return { data: { id: "s1" } };
+    },
+  } as unknown as EngineClient;
+
+  await create(client, { kind: "share", id: "t1", text: { length: "short" } }, "en", transientMemory(), "k1");
+
+  assert.deepEqual(bodies, [{ share: "t1", language: "en", once: "k1", textDefault: { length: "short" } }]);
+});

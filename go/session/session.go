@@ -31,7 +31,8 @@ type Created struct {
 // Start is what the player asks for as a new session starts, each part
 // optional: the language, the half (live or rounds, where the game's genre
 // plays both, engine.PickSubgenre), the key share to pay by its offer's ID,
-// the tier, images and sound, and prompts adapting the chosen half's by name
+// the tier, images and sound, a text length and style of the player's own and
+// those of the page it plays on, and prompts adapting the chosen half's by name
 // (for a caller who may, core.MayPresetPrompts). A wish is never refused:
 // a key that cannot pay gives way to the next, and what the limits do not
 // allow is fitted to the closest allowed.
@@ -40,6 +41,10 @@ type Start struct {
 	Mode     engine.Mode
 	Offer    string
 	Wish     *engine.Wish
+	// Text goes before the player's preference, PageText after it; what a page
+	// misspells is left out, as it is not the player's to fix.
+	Text     engine.TextChange
+	PageText engine.Text
 	Prompts  map[string]string
 }
 
@@ -171,6 +176,12 @@ func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, link *
 		return nil, core.PlayRefusal(err)
 	}
 	spec := gameSpec(game, playerLanguage(core.PlayerLanguage(ctx), start.Language), resolveRule(facts))
+	text, err := core.ReadPlayText(ctx, link)
+	if err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	spec.Text = text.Own.With(start.Text)
+	spec.TextDefault = start.PageText.Known().Or(text.Workshop)
 	spec.GalleryImage = galleryImage(ctx, game.card)
 	spec.PromptOverride = start.Prompts
 	// Which half plays is settled before anything is stored: a game no half

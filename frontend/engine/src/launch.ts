@@ -6,7 +6,7 @@
  * of sessions. Headless, so the node harness starts sessions the way the
  * page does.
  */
-import { refusalOf, type CreateRequest, type EngineClient, type Mode, type Tier, type Wish } from "./client.js";
+import { refusalOf, type CreateRequest, type EngineClient, type Mode, type Text, type TextLength, type TextStyle, type Tier, type Wish } from "./client.js";
 import { explain } from "./state.js";
 import { notice, type Notice } from "./texts.js";
 
@@ -16,7 +16,8 @@ import { notice, type Notice } from "./texts.js";
  * the host is asked about before the game starts. The rest are wishes, as an
  * embed names them: a mode, live or rounds, for a game that plays both, and
  * a tier, images and sound. A missing one means the default; the engine fits
- * every wish to what the key allows.
+ * every wish to what the key allows. The text length and style the page sets
+ * hold for a player who chose none.
  */
 export interface Selector {
   readonly kind: "game" | "share";
@@ -25,14 +26,17 @@ export interface Selector {
   readonly request?: string;
   readonly mode?: Mode;
   readonly wish?: Wish;
+  readonly text?: Text;
 }
 
 const MODES: readonly Mode[] = ["live", "rounds"];
 const TIERS: readonly Tier[] = ["low", "medium", "high"];
+const LENGTHS: readonly TextLength[] = ["short", "normal", "long"];
+const STYLES: readonly TextStyle[] = ["simple", "normal", "literary"];
 const SWITCH: Readonly<Record<string, boolean>> = { on: true, off: false };
 
 /** The wishes a page names: each only where it names one there is. */
-function wishesOf(params: URLSearchParams): { mode?: Mode; wish?: Wish } {
+function wishesOf(params: URLSearchParams): { mode?: Mode; wish?: Wish; text?: Text } {
   const mode = MODES.find((known) => known === params.get("mode"));
   const tier = TIERS.find((known) => known === params.get("tier"));
   const images = SWITCH[params.get("images") ?? ""];
@@ -42,7 +46,14 @@ function wishesOf(params: URLSearchParams): { mode?: Mode; wish?: Wish } {
     ...(images === undefined ? {} : { images }),
     ...(sound === undefined ? {} : { sound }),
   };
-  return { ...(mode ? { mode } : {}), ...(Object.keys(wish).length > 0 ? { wish } : {}) };
+  const length = LENGTHS.find((known) => known === params.get("text-length"));
+  const style = STYLES.find((known) => known === params.get("text-style"));
+  const text: Text = { ...(length ? { length } : {}), ...(style ? { style } : {}) };
+  return {
+    ...(mode ? { mode } : {}),
+    ...(Object.keys(wish).length > 0 ? { wish } : {}),
+    ...(Object.keys(text).length > 0 ? { text } : {}),
+  };
 }
 
 /** The little the playback-engine keeps, such as browser storage; never throws. */
@@ -98,7 +109,11 @@ export async function create(
   const once = key ?? pending.get(onceKey) ?? randomKey();
   pending.set(onceKey, once);
 
-  const wishes = { ...(selector.mode ? { mode: selector.mode } : {}), ...(selector.wish ? { wish: selector.wish } : {}) };
+  const wishes = {
+    ...(selector.mode ? { mode: selector.mode } : {}),
+    ...(selector.wish ? { wish: selector.wish } : {}),
+    ...(selector.text ? { textDefault: selector.text } : {}),
+  };
   const body: CreateRequest =
     selector.kind === "game"
       ? { game: selector.id, language, once, ...wishes }

@@ -43,6 +43,8 @@ type Thread struct {
 	// system is the System Message; constraints the youth-protection rule,
 	// worded for a call to carry, empty when there is none.
 	system, constraints string
+	// renewed says the constraints changed since a call last carried them.
+	renewed bool
 
 	// Voice is the voice its spoken turns speak in until it is given one
 	// (SetVoice); empty speaks in the adapter's own. Set before Start.
@@ -177,10 +179,11 @@ func (t *Thread) voice() string {
 }
 
 // SetConstraints changes what a call carries of the youth-protection rule,
-// from the next call on.
+// from the next call on, which carries it whatever its block's frequency.
 func (t *Thread) SetConstraints(constraints string) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	t.renewed = t.renewed || constraints != t.constraints
 	t.constraints = constraints
 }
 
@@ -242,18 +245,21 @@ func (t *Thread) cued() bool {
 	return n > 0 && t.state.Transcript[n-1].Directive
 }
 
-// calls counts the calls the block has kept on the thread.
-func (t *Thread) calls(block string) int {
+// replies are the replies to the block's calls kept on the thread, in order.
+func (t *Thread) replies(block string) []string {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	n := 0
+	var replies []string
 	for _, e := range t.state.Transcript {
 		if e.Block == block {
-			n++
+			replies = append(replies, e.Reply)
 		}
 	}
-	return n
+	return replies
 }
+
+// calls counts the calls the block has kept on the thread.
+func (t *Thread) calls(block string) int { return len(t.replies(block)) }
 
 // threadCall is one block's call on the thread.
 type threadCall struct {
@@ -295,7 +301,7 @@ func (t *Thread) call(ctx context.Context, c threadCall) (adapters.ThreadReply, 
 		Piece:        c.piece,
 		Audio:        c.audio,
 	}
-	if c.constrain {
+	if c.constrain || t.renewed {
 		turn.Constraints = t.constraints
 	}
 	t.mu.Unlock()
@@ -313,6 +319,9 @@ func (t *Thread) call(ctx context.Context, c threadCall) (adapters.ThreadReply, 
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	if turn.Constraints == t.constraints {
+		t.renewed = false
+	}
 	t.state.Continuation = reply.Continuation
 	t.state.Transcript = append(t.state.Transcript, turn.Exchange(c.block, reply.Text))
 	t.last, t.fill = reply.Usage, reply.Usage
@@ -502,12 +511,22 @@ func (c *constraining) due(calls int) bool {
 // game's own cue, such as the opening's, Then after a player's action.
 type Prompt struct {
 	First, Then string
+	// Review reads the block's last reply, the first of all or a later one,
+	// and answers what Then ends with because of it, "" for nothing. Nil adds
+	// nothing.
+	Review func(last string, first bool) string
 }
 
-// message is the prompt for a call that follows the cue or an action.
-func (p Prompt) message(cued bool) string {
+// message is the prompt for a call that follows the cue or an action, after
+// the replies the block has given so far.
+func (p Prompt) message(cued bool, replies []string) string {
 	if cued {
 		return p.First
+	}
+	if n := len(replies); n > 0 && p.Review != nil {
+		if review := p.Review(replies[n-1], n == 1); review != "" {
+			return p.Then + "\n" + review
+		}
 	}
 	return p.Then
 }
@@ -771,7 +790,7 @@ func (b *Threaded) respond(ctx context.Context, text string, cued bool) bool {
 // retrying a failure that may pass after each backoff and a bad reply at once.
 // A cue's call always carries the constraints.
 func (b *Threaded) call(ctx context.Context, text string, cued bool) (string, error) {
-	message, directive, constrain := b.prompt.get().message(b.thread.cued()), true, b.due(b.thread.calls(b.name))
+	message, directive, constrain := b.prompt.get().message(b.thread.cued(), b.thread.replies(b.name)), true, b.due(b.thread.calls(b.name))
 	switch {
 	case cued:
 		message, constrain = text, true

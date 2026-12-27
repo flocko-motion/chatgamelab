@@ -105,6 +105,10 @@ func ReadPlayText(ctx context.Context, link *LinkPlay) (PlayText, error) {
 	workshop := from(ctx).CurrentWorkshop()
 	if link != nil {
 		workshop = link.WorkshopID
+		// An embed link names no workshop: its game's sets the default.
+		if link.OutsideID != "" && workshop == nil {
+			workshop = link.Game.row.workshopID
+		}
 	}
 	if workshop != nil {
 		rows, err := q.V2WorkshopText(ctx, *workshop)

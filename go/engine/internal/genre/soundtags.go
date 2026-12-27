@@ -125,8 +125,7 @@ func (s characterSounds) connect(g *ports.Graph, i int, live ports.StreamOut, ou
 // takes it out of the game, so every prompt the game shows has its block.
 func (s characterSounds) settlePrompt(w *Wiring) {
 	if len(s.blocks) == 0 {
-		delete(w.Prompts, PromptTranslateSounds)
-		delete(w.Defaults, PromptTranslateSounds)
+		w.dropPrompt(PromptTranslateSounds)
 		return
 	}
 	var names []string

@@ -8,6 +8,8 @@ import {
   type JournalEntry,
   type SessionRef,
   type Settled,
+  type TextLength,
+  type TextStyle,
   type UsageReport,
 } from "./client.js";
 
@@ -38,6 +40,12 @@ import type { Transport, TransportMessage } from "./transport.js";
 import type { Speaker } from "./speaker.js";
 import type { Voice } from "./voice.js";
 
+/** A change of text length or style: "" ends the player's choice, a missing one leaves it. */
+export interface TextChoice {
+  readonly length?: TextLength | "";
+  readonly style?: TextStyle | "";
+}
+
 export type Listener = (state: PlaybackEngineState) => void;
 
 /** How many runs the Insights feed keeps; older ones fall off its top. */
@@ -47,6 +55,8 @@ const MAX_RUNS = 200;
 const CONVERSATION: ReadonlySet<string> = new Set(["text", "text-b", "said", "image"]);
 
 export class PlaybackEngine {
+  /** The last change of the text length or style asked for. */
+  #lastText: Promise<boolean> = Promise.resolve(true);
   readonly state: PlaybackEngineState = emptyState();
 
   #listeners = new Set<Listener>();
@@ -242,6 +252,18 @@ export class PlaybackEngine {
   /** Switches a feature during play; off is always allowed, on within the offer. */
   async setToggle(session: SessionRef, toggle: ToggleName, on: boolean): Promise<boolean> {
     return this.#post(() => session.client.postApiEngineSessionsIdToggles(session.id, { toggle, on }), "errors.switchFailed");
+  }
+
+  /** Changes the text length or style from the game's next reply on; the server keeps it for later games. */
+  setText(session: SessionRef, choice: TextChoice): Promise<boolean> {
+    // One after the other, so the last pick is the one that stays.
+    this.#lastText = this.#lastText.then(() =>
+      this.#post(async () => {
+        const change = choice as { length?: TextLength; style?: TextStyle };
+        this.state.text = (await session.client.putApiEngineSessionsIdText(session.id, change)).data;
+      }, "errors.switchFailed"),
+    );
+    return this.#lastText;
   }
 
   async #post(call: () => Promise<unknown>, failure: TextKey): Promise<boolean> {
@@ -551,6 +573,7 @@ export class PlaybackEngine {
     this.state.usage = snapshot.usage;
     this.state.started = snapshot.started;
     this.state.settled = snapshot.settled ?? null;
+    this.state.text = snapshot.text ?? null;
     if (snapshot.over) this.state.over = overReason(snapshot.over.reason);
     // The invitation predates a reloaded page, so it asks where the conversation stands.
     // "open" is a conversation this page lost, so it offers again.

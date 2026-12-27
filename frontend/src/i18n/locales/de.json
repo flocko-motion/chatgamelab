@@ -1419,7 +1419,8 @@
           "audio": "Ton"
         },
         "feedbackForm": "Feedback-Formular",
-        "feedbackFormHint": "Mit diesem Formular geben Spieler*innen in diesem Workshop Feedback. Ohne eigenes Formular gilt das der Website, falls es eines gibt."
+        "feedbackFormHint": "Mit diesem Formular geben Spieler*innen in diesem Workshop Feedback. Ohne eigenes Formular gilt das der Website, falls es eines gibt.",
+        "tellingHint": "Wer spielt, kann Länge und Stil selbst wählen. Eine Änderung gilt für neue Spiele."
       },
       "publicPage": {
         "links": {
@@ -1581,7 +1582,8 @@
           "personal": "Dein eigener Schlüssel",
           "system_free_use": "Freie Nutzung",
           "private_share": "Mit dir geteilt"
-        }
+        },
+        "whatIsKeptWithText": "Textlänge und Sprachstil gelten auch für deine nächsten Spiele. Ton und Sprechtaste merkt sich dieser Browser; die übrigen Einstellungen gelten nur für dieses Spiel."
       },
       "intro": {
         "madeInWorkshop": "Entstanden in einem Workshop von {{organisation}}",
@@ -2803,6 +2805,17 @@
       "director\u003elive-b": "Einwurf",
       "status-names\u003etranslate-status": "Namen",
       "translate-status\u003estart-game": "bereit"
+    },
+    "telling": {
+      "length": "Textlänge",
+      "style": "Sprachstil",
+      "automatic": "Automatisch ({{value}})",
+      "lengthShort": "Kurz",
+      "lengthNormal": "Normal",
+      "lengthLong": "Lang",
+      "styleSimple": "Einfach",
+      "styleNormal": "Normal",
+      "styleLiterary": "Literarisch"
     }
   },
   "mail": {

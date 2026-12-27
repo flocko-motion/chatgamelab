@@ -92,6 +92,14 @@ export class AudioIO implements Speaker {
    */
   muted = false;
 
+  /** Hears that speech may have started or ended; `sounding` says which. */
+  onSounding: () => void = () => {};
+
+  /** Whether speech can be heard now; what waits on a sleeping context cannot. */
+  get sounding(): boolean {
+    return this.#sources.size > 0 && this.#output().state === "running";
+  }
+
   play(pcm: ArrayBuffer): void {
     if (this.muted) return;
     const samples = new Int16Array(pcm);
@@ -108,11 +116,15 @@ export class AudioIO implements Speaker {
     source.buffer = frame;
     source.connect(context.destination);
     this.#sources.add(source);
-    source.onended = () => this.#sources.delete(source);
+    source.onended = () => {
+      this.#sources.delete(source);
+      this.onSounding();
+    };
 
     this.#playAt = Math.max(this.#playAt, context.currentTime);
     source.start(this.#playAt);
     this.#playAt += frame.duration;
+    this.onSounding();
   }
 
   /** Stops what is playing and drops what is queued, for a reply made again. */
@@ -120,6 +132,7 @@ export class AudioIO implements Speaker {
     for (const source of this.#sources) source.stop();
     this.#sources.clear();
     this.#playAt = 0;
+    this.onSounding();
   }
 }
 

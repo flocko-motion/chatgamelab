@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Verwalt Workshops und lad Teilnehmer/innen zum Mitmachn ei.",
+        "tellingHint": "Wer spuit, ko Läng und Stil söiba wähln. A Änderung gilt fia neie Spui.",
         "title": "Workshops",
         "unnamedParticipant": "Teilnehmer ohne Namen",
         "unpause": "Workshop fortsetzn",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Qualität",
         "title": "Bereit zum Spuin?",
-        "whatIsKept": "Ton und Sprechtastn merkt si der Browser; de andern Eistellunga gein bloß fia des Spui."
+        "whatIsKept": "Ton und Sprechtastn merkt si der Browser; de andern Eistellunga gein bloß fia des Spui.",
+        "whatIsKeptWithText": "Textläng und Sprachstil gein aa fia deine nextn Spui. Ton und Sprechtastn merkt si der Browser; de andern Eistellunga gein bloß fia des Spui."
       },
       "title": "Spui auswähln",
       "unfavorite": "Aus Favoriten entferna",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Gspräch geht weida",
       "soundOff": "Ton is aus: D' Antwortn kemman grod ois Text. Klick, damit er wieder o is.",
       "soundOn": "Ton is o: D' Antwortn wern vorglesn. Klick, damit er aus is."
+    },
+    "telling": {
+      "automatic": "Automatisch ({{value}})",
+      "length": "Textläng",
+      "lengthLong": "Lang",
+      "lengthNormal": "Normal",
+      "lengthShort": "Kurz",
+      "style": "Sprachstil",
+      "styleLiterary": "Literarisch",
+      "styleNormal": "Normal",
+      "styleSimple": "Oafach"
     },
     "thinking": {
       "abstract": "Wird erschaffa…",

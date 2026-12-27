@@ -50,6 +50,8 @@ type Snapshot struct {
 
 	// Settled is what the session runs on.
 	Settled *Settled `json:"settled,omitempty"`
+	// Text is the text length and style the game tells in.
+	Text SessionText `json:"text"`
 	// Over is the game's end, so a reloading page shows it instead of the controls.
 	Over *Over `json:"over,omitempty"`
 }

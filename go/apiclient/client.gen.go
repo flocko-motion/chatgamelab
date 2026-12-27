@@ -866,6 +866,48 @@ func (e Subgenre) Valid() bool {
 	}
 }
 
+// Defines values for TextLength.
+const (
+	TextLengthLong   TextLength = "long"
+	TextLengthNormal TextLength = "normal"
+	TextLengthShort  TextLength = "short"
+)
+
+// Valid indicates whether the value is a known member of the TextLength enum.
+func (e TextLength) Valid() bool {
+	switch e {
+	case TextLengthLong:
+		return true
+	case TextLengthNormal:
+		return true
+	case TextLengthShort:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TextStyle.
+const (
+	TextStyleLiterary TextStyle = "literary"
+	TextStyleNormal   TextStyle = "normal"
+	TextStyleSimple   TextStyle = "simple"
+)
+
+// Valid indicates whether the value is a known member of the TextStyle enum.
+func (e TextStyle) Valid() bool {
+	switch e {
+	case TextStyleLiterary:
+		return true
+	case TextStyleNormal:
+		return true
+	case TextStyleSimple:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for Tier.
 const (
 	TierHigh   Tier = "high"
@@ -1425,6 +1467,8 @@ type CreateRequest struct {
 	PromptOverride *map[string]string `json:"promptOverride,omitempty"`
 	Request        *string            `json:"request,omitempty"`
 	Share          *string            `json:"share,omitempty"`
+	Text           *TextChange        `json:"text,omitempty"`
+	TextDefault    *Text              `json:"textDefault,omitempty"`
 	Wish           *Wish              `json:"wish,omitempty"`
 }
 
@@ -2519,7 +2563,14 @@ type PlayOffer struct {
 
 // PlayOptionsResp defines model for PlayOptionsResp.
 type PlayOptionsResp struct {
-	Offers []PlayOffer `json:"offers"`
+	Offers []PlayOffer  `json:"offers"`
+	Text   PlayTextView `json:"text"`
+}
+
+// PlayTextView defines model for PlayTextView.
+type PlayTextView struct {
+	Default Text `json:"default"`
+	Own     Text `json:"own"`
 }
 
 // PlayerFeedbackFormView defines model for PlayerFeedbackFormView.
@@ -2779,6 +2830,18 @@ type SessionFeedbackView struct {
 	Response    *GivenFeedbackView      `json:"response,omitempty"`
 }
 
+// SessionLogResp defines model for SessionLogResp.
+type SessionLogResp struct {
+	Log        string `json:"log"`
+	Transcript string `json:"transcript"`
+}
+
+// SessionText defines model for SessionText.
+type SessionText struct {
+	Default Text `json:"default"`
+	Own     Text `json:"own"`
+}
+
 // SessionView defines model for SessionView.
 type SessionView struct {
 	ApiKeyShareId *openapi_types.UUID `json:"apiKeyShareId,omitempty"`
@@ -2901,6 +2964,7 @@ type Snapshot struct {
 	Props        map[string]string `json:"props"`
 	Settled      *Settled          `json:"settled,omitempty"`
 	Started      bool              `json:"started"`
+	Text         SessionText       `json:"text"`
 	Usage        UsageReport       `json:"usage"`
 }
 
@@ -2956,6 +3020,30 @@ type TestMailFailure struct {
 	Reason string `json:"reason"`
 	Step   string `json:"step"`
 }
+
+// Text defines model for Text.
+type Text struct {
+	Length *TextLength `json:"length,omitempty"`
+	Style  *TextStyle  `json:"style,omitempty"`
+}
+
+// TextChange defines model for TextChange.
+type TextChange struct {
+	Length *TextLength `json:"length,omitempty"`
+	Style  *TextStyle  `json:"style,omitempty"`
+}
+
+// TextLength defines model for TextLength.
+type TextLength string
+
+// TextRequest defines model for TextRequest.
+type TextRequest struct {
+	Length *TextLength `json:"length,omitempty"`
+	Style  *TextStyle  `json:"style,omitempty"`
+}
+
+// TextStyle defines model for TextStyle.
+type TextStyle string
 
 // ThemeInfo defines model for ThemeInfo.
 type ThemeInfo struct {
@@ -3106,6 +3194,12 @@ type UpdateMyLanguageReq struct {
 	Language string `json:"language"`
 }
 
+// UpdateMyTextReq defines model for UpdateMyTextReq.
+type UpdateMyTextReq struct {
+	Length *TextLength `json:"length,omitempty"`
+	Style  *TextStyle  `json:"style,omitempty"`
+}
+
 // UpdateSiteBrandingReq defines model for UpdateSiteBrandingReq.
 type UpdateSiteBrandingReq struct {
 	Branding map[string]string `json:"branding"`
@@ -3157,6 +3251,8 @@ type UpdateWorkshopReq struct {
 	PublicSlug                 *string               `json:"publicSlug,omitempty"`
 	ShowOtherParticipantsGames *bool                 `json:"showOtherParticipantsGames,omitempty"`
 	ShowPublicGames            *bool                 `json:"showPublicGames,omitempty"`
+	TextLength                 *TextLength           `json:"textLength,omitempty"`
+	TextStyle                  *TextStyle            `json:"textStyle,omitempty"`
 }
 
 // UsageActiveDaysCount defines model for UsageActiveDaysCount.
@@ -3598,6 +3694,8 @@ type WorkshopView struct {
 	PublicSlug                 *string                   `json:"publicSlug,omitempty"`
 	ShowOtherParticipantsGames bool                      `json:"showOtherParticipantsGames"`
 	ShowPublicGames            bool                      `json:"showPublicGames"`
+	TextLength                 *TextLength               `json:"textLength,omitempty"`
+	TextStyle                  *TextStyle                `json:"textStyle,omitempty"`
 }
 
 // WorkshopViewPage defines model for WorkshopViewPage.
@@ -3862,6 +3960,9 @@ type PostApiEngineSessionsIdNodesNodeInjectJSONRequestBody = InjectionRequest
 // PutApiEngineSessionsIdPromptsNameJSONRequestBody defines body for PutApiEngineSessionsIdPromptsName for application/json ContentType.
 type PutApiEngineSessionsIdPromptsNameJSONRequestBody = PromptEditRequest
 
+// PutApiEngineSessionsIdTextJSONRequestBody defines body for PutApiEngineSessionsIdText for application/json ContentType.
+type PutApiEngineSessionsIdTextJSONRequestBody = TextRequest
+
 // PostApiEngineSessionsIdTogglesJSONRequestBody defines body for PostApiEngineSessionsIdToggles for application/json ContentType.
 type PostApiEngineSessionsIdTogglesJSONRequestBody = ToggleRequest
 
@@ -3966,6 +4067,9 @@ type PutApiUsersMeActiveWorkshopJSONRequestBody = SetActiveWorkshopReq
 
 // PatchApiUsersMeLanguageJSONRequestBody defines body for PatchApiUsersMeLanguage for application/json ContentType.
 type PatchApiUsersMeLanguageJSONRequestBody = UpdateMyLanguageReq
+
+// PatchApiUsersMeTextJSONRequestBody defines body for PatchApiUsersMeText for application/json ContentType.
+type PatchApiUsersMeTextJSONRequestBody = UpdateMyTextReq
 
 // PostApiUsersNewJSONRequestBody defines body for PostApiUsersNew for application/json ContentType.
 type PostApiUsersNewJSONRequestBody = CreateUserReq
@@ -4685,6 +4789,32 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/engine/sessions/{id}/stream (the `GetApiEngineSessionsIdStream` operationId).
 	GetApiEngineSessionsIdStream(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiEngineSessionsIdTextWithBody Changes how long and in which style a session tells,
+	//
+	// during play, and keeps it as its player's preference for later games.
+	//
+	// Each part left out stays as it is; an empty one ends the player's choice
+	// for it, and what the embedding page or the workshop sets holds again. The
+	// session takes the change from its next call.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+	PutApiEngineSessionsIdTextWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiEngineSessionsIdText Changes how long and in which style a session tells,
+	//
+	// during play, and keeps it as its player's preference for later games.
+	//
+	// Each part left out stays as it is; an empty one ends the player's choice
+	// for it, and what the embedding page or the workshop sets holds again. The
+	// session takes the change from its next call.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+	PutApiEngineSessionsIdText(ctx context.Context, id string, body PutApiEngineSessionsIdTextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiEngineSessionsIdTogglesWithBody Switches a feature of a session during play.
 	//
@@ -5791,6 +5921,15 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
 	PutApiSessionsIdFeedback(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiSessionsIdLog Answers a session as two texts, for a developer
+	//
+	// looking into it: its transcript, and its log with every wire and model
+	// call, each prompt as it was sent. On a dev server only; elsewhere there is
+	// no such route, as the log is not for the player.
+	//
+	// Corresponds with GET /api/sessions/{id}/log (the `GetApiSessionsIdLog` operationId).
+	GetApiSessionsIdLog(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PutApiSessionsIdSnapshot Stores the session as it is now, its transcript
 	//
 	// and log, as a debug snapshot for the site's admin, and returns the
@@ -6276,6 +6415,30 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/users/me/stats (the `GetApiUsersMeStats` operationId).
 	GetApiUsersMeStats(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiUsersMeTextWithBody Sets how long and in which style games tell the
+	//
+	// caller, in every game begun from now on, and answers with it as stored.
+	//
+	// Left out: unchanged. Empty: no preference, so the workshop's default
+	// applies, else normal. Sessions already begun keep their own.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+	PatchApiUsersMeTextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiUsersMeText Sets how long and in which style games tell the
+	//
+	// caller, in every game begun from now on, and answers with it as stored.
+	//
+	// Left out: unchanged. Empty: no preference, so the workshop's default
+	// applies, else normal. Sessions already begun keep their own.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+	PatchApiUsersMeText(ctx context.Context, body PatchApiUsersMeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostApiUsersNewWithBody Creates a user without Auth0; in dev mode only.
 	//
@@ -7893,6 +8056,52 @@ func (c *Client) GetApiEngineSessionsIdState(ctx context.Context, id string, req
 // Corresponds with GET /api/engine/sessions/{id}/stream (the `GetApiEngineSessionsIdStream` operationId).
 func (c *Client) GetApiEngineSessionsIdStream(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiEngineSessionsIdStreamRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiEngineSessionsIdTextWithBody Changes how long and in which style a session tells,
+//
+// during play, and keeps it as its player's preference for later games.
+//
+// Each part left out stays as it is; an empty one ends the player's choice
+// for it, and what the embedding page or the workshop sets holds again. The
+// session takes the change from its next call.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+func (c *Client) PutApiEngineSessionsIdTextWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiEngineSessionsIdTextRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiEngineSessionsIdText Changes how long and in which style a session tells,
+//
+// during play, and keeps it as its player's preference for later games.
+//
+// Each part left out stays as it is; an empty one ends the player's choice
+// for it, and what the embedding page or the workshop sets holds again. The
+// session takes the change from its next call.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+func (c *Client) PutApiEngineSessionsIdText(ctx context.Context, id string, body PutApiEngineSessionsIdTextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiEngineSessionsIdTextRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10148,6 +10357,25 @@ func (c *Client) PutApiSessionsIdFeedback(ctx context.Context, id string, body P
 	return c.Client.Do(req)
 }
 
+// GetApiSessionsIdLog Answers a session as two texts, for a developer
+//
+// looking into it: its transcript, and its log with every wire and model
+// call, each prompt as it was sent. On a dev server only; elsewhere there is
+// no such route, as the log is not for the player.
+//
+// Corresponds with GET /api/sessions/{id}/log (the `GetApiSessionsIdLog` operationId).
+func (c *Client) GetApiSessionsIdLog(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiSessionsIdLogRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // PutApiSessionsIdSnapshot Stores the session as it is now, its transcript
 //
 // and log, as a debug snapshot for the site's admin, and returns the
@@ -11014,6 +11242,50 @@ func (c *Client) GetApiUsersMeSecrets(ctx context.Context, reqEditors ...Request
 // Corresponds with GET /api/users/me/stats (the `GetApiUsersMeStats` operationId).
 func (c *Client) GetApiUsersMeStats(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiUsersMeStatsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiUsersMeTextWithBody Sets how long and in which style games tell the
+//
+// caller, in every game begun from now on, and answers with it as stored.
+//
+// Left out: unchanged. Empty: no preference, so the workshop's default
+// applies, else normal. Sessions already begun keep their own.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+func (c *Client) PatchApiUsersMeTextWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiUsersMeTextRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiUsersMeText Sets how long and in which style games tell the
+//
+// caller, in every game begun from now on, and answers with it as stored.
+//
+// Left out: unchanged. Empty: no preference, so the workshop's default
+// applies, else normal. Sessions already begun keep their own.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+func (c *Client) PatchApiUsersMeText(ctx context.Context, body PatchApiUsersMeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiUsersMeTextRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13684,6 +13956,53 @@ func NewGetApiEngineSessionsIdStreamRequest(server string, id string) (*http.Req
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewPutApiEngineSessionsIdTextRequest calls the generic PutApiEngineSessionsIdText builder with application/json body
+func NewPutApiEngineSessionsIdTextRequest(server string, id string, body PutApiEngineSessionsIdTextJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiEngineSessionsIdTextRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPutApiEngineSessionsIdTextRequestWithBody constructs an http.Request for the PutApiEngineSessionsIdText method, with any body, and a specified content type
+func NewPutApiEngineSessionsIdTextRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/engine/sessions/%s/text", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -17678,6 +17997,40 @@ func NewPutApiSessionsIdFeedbackRequestWithBody(server string, id string, conten
 	return req, nil
 }
 
+// NewGetApiSessionsIdLogRequest constructs an http.Request for the GetApiSessionsIdLog method
+func NewGetApiSessionsIdLogRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/sessions/%s/log", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewPutApiSessionsIdSnapshotRequest constructs an http.Request for the PutApiSessionsIdSnapshot method
 func NewPutApiSessionsIdSnapshotRequest(server string, id string) (*http.Request, error) {
 	var err error
@@ -18976,6 +19329,46 @@ func NewGetApiUsersMeStatsRequest(server string) (*http.Request, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewPatchApiUsersMeTextRequest calls the generic PatchApiUsersMeText builder with application/json body
+func NewPatchApiUsersMeTextRequest(server string, body PatchApiUsersMeTextJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchApiUsersMeTextRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPatchApiUsersMeTextRequestWithBody constructs an http.Request for the PatchApiUsersMeText method, with any body, and a specified content type
+func NewPatchApiUsersMeTextRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/users/me/text")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -20940,6 +21333,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/engine/sessions/{id}/stream (the `GetApiEngineSessionsIdStream` operationId).
 	GetApiEngineSessionsIdStreamWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiEngineSessionsIdStreamResponse, error)
 
+	// PutApiEngineSessionsIdTextWithBodyWithResponse Changes how long and in which style a session tells,
+	//
+	// during play, and keeps it as its player's preference for later games.
+	//
+	// Each part left out stays as it is; an empty one ends the player's choice
+	// for it, and what the embedding page or the workshop sets holds again. The
+	// session takes the change from its next call.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+	PutApiEngineSessionsIdTextWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiEngineSessionsIdTextResponse, error)
+
+	// PutApiEngineSessionsIdTextWithResponse Changes how long and in which style a session tells,
+	//
+	// during play, and keeps it as its player's preference for later games.
+	//
+	// Each part left out stays as it is; an empty one ends the player's choice
+	// for it, and what the embedding page or the workshop sets holds again. The
+	// session takes the change from its next call.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+	PutApiEngineSessionsIdTextWithResponse(ctx context.Context, id string, body PutApiEngineSessionsIdTextJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiEngineSessionsIdTextResponse, error)
+
 	// PostApiEngineSessionsIdTogglesWithBodyWithResponse Switches a feature of a session during play.
 	//
 	// Such as pictures off; on only as far as the session's offer allows.
@@ -22177,6 +22596,17 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
 	PutApiSessionsIdFeedbackWithResponse(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSessionsIdFeedbackResponse, error)
 
+	// GetApiSessionsIdLogWithResponse Answers a session as two texts, for a developer
+	//
+	// looking into it: its transcript, and its log with every wire and model
+	// call, each prompt as it was sent. On a dev server only; elsewhere there is
+	// no such route, as the log is not for the player.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/sessions/{id}/log (the `GetApiSessionsIdLog` operationId).
+	GetApiSessionsIdLogWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiSessionsIdLogResponse, error)
+
 	// PutApiSessionsIdSnapshotWithResponse Stores the session as it is now, its transcript
 	//
 	// and log, as a debug snapshot for the site's admin, and returns the
@@ -22696,6 +23126,30 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/users/me/stats (the `GetApiUsersMeStats` operationId).
 	GetApiUsersMeStatsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiUsersMeStatsResponse, error)
+
+	// PatchApiUsersMeTextWithBodyWithResponse Sets how long and in which style games tell the
+	//
+	// caller, in every game begun from now on, and answers with it as stored.
+	//
+	// Left out: unchanged. Empty: no preference, so the workshop's default
+	// applies, else normal. Sessions already begun keep their own.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+	PatchApiUsersMeTextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiUsersMeTextResponse, error)
+
+	// PatchApiUsersMeTextWithResponse Sets how long and in which style games tell the
+	//
+	// caller, in every game begun from now on, and answers with it as stored.
+	//
+	// Left out: unchanged. Empty: no preference, so the workshop's default
+	// applies, else normal. Sessions already begun keep their own.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+	PatchApiUsersMeTextWithResponse(ctx context.Context, body PatchApiUsersMeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiUsersMeTextResponse, error)
 
 	// PostApiUsersNewWithBodyWithResponse Creates a user without Auth0; in dev mode only.
 	//
@@ -25204,6 +25658,54 @@ func (r GetApiEngineSessionsIdStreamResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiEngineSessionsIdStreamResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiEngineSessionsIdTextResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SessionText
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiEngineSessionsIdTextResponse) GetJSON200() *SessionText {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiEngineSessionsIdTextResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiEngineSessionsIdTextResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiEngineSessionsIdTextResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiEngineSessionsIdTextResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiEngineSessionsIdTextResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29502,6 +30004,54 @@ func (r PutApiSessionsIdFeedbackResponse) ContentType() string {
 	return ""
 }
 
+type GetApiSessionsIdLogResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SessionLogResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiSessionsIdLogResponse) GetJSON200() *SessionLogResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiSessionsIdLogResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiSessionsIdLogResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiSessionsIdLogResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiSessionsIdLogResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiSessionsIdLogResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type PutApiSessionsIdSnapshotResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30833,6 +31383,54 @@ func (r GetApiUsersMeStatsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiUsersMeStatsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchApiUsersMeTextResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Text
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchApiUsersMeTextResponse) GetJSON200() *Text {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PatchApiUsersMeTextResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchApiUsersMeTextResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchApiUsersMeTextResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchApiUsersMeTextResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchApiUsersMeTextResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -33128,6 +33726,44 @@ func (c *ClientWithResponses) GetApiEngineSessionsIdStreamWithResponse(ctx conte
 	return ParseGetApiEngineSessionsIdStreamResponse(rsp)
 }
 
+// PutApiEngineSessionsIdTextWithBodyWithResponse Changes how long and in which style a session tells,
+//
+// during play, and keeps it as its player's preference for later games.
+//
+// Each part left out stays as it is; an empty one ends the player's choice
+// for it, and what the embedding page or the workshop sets holds again. The
+// session takes the change from its next call.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+func (c *ClientWithResponses) PutApiEngineSessionsIdTextWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiEngineSessionsIdTextResponse, error) {
+	rsp, err := c.PutApiEngineSessionsIdTextWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiEngineSessionsIdTextResponse(rsp)
+}
+
+// PutApiEngineSessionsIdTextWithResponse Changes how long and in which style a session tells,
+//
+// during play, and keeps it as its player's preference for later games.
+//
+// Each part left out stays as it is; an empty one ends the player's choice
+// for it, and what the embedding page or the workshop sets holds again. The
+// session takes the change from its next call.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/engine/sessions/{id}/text (the `PutApiEngineSessionsIdText` operationId).
+func (c *ClientWithResponses) PutApiEngineSessionsIdTextWithResponse(ctx context.Context, id string, body PutApiEngineSessionsIdTextJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiEngineSessionsIdTextResponse, error) {
+	rsp, err := c.PutApiEngineSessionsIdText(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiEngineSessionsIdTextResponse(rsp)
+}
+
 // PostApiEngineSessionsIdTogglesWithBodyWithResponse Switches a feature of a session during play.
 //
 // Such as pictures off; on only as far as the session's offer allows.
@@ -35049,6 +35685,23 @@ func (c *ClientWithResponses) PutApiSessionsIdFeedbackWithResponse(ctx context.C
 	return ParsePutApiSessionsIdFeedbackResponse(rsp)
 }
 
+// GetApiSessionsIdLogWithResponse Answers a session as two texts, for a developer
+//
+// looking into it: its transcript, and its log with every wire and model
+// call, each prompt as it was sent. On a dev server only; elsewhere there is
+// no such route, as the log is not for the player.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/sessions/{id}/log (the `GetApiSessionsIdLog` operationId).
+func (c *ClientWithResponses) GetApiSessionsIdLogWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiSessionsIdLogResponse, error) {
+	rsp, err := c.GetApiSessionsIdLog(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiSessionsIdLogResponse(rsp)
+}
+
 // PutApiSessionsIdSnapshotWithResponse Stores the session as it is now, its transcript
 //
 // and log, as a debug snapshot for the site's admin, and returns the
@@ -35801,6 +36454,42 @@ func (c *ClientWithResponses) GetApiUsersMeStatsWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseGetApiUsersMeStatsResponse(rsp)
+}
+
+// PatchApiUsersMeTextWithBodyWithResponse Sets how long and in which style games tell the
+//
+// caller, in every game begun from now on, and answers with it as stored.
+//
+// Left out: unchanged. Empty: no preference, so the workshop's default
+// applies, else normal. Sessions already begun keep their own.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+func (c *ClientWithResponses) PatchApiUsersMeTextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiUsersMeTextResponse, error) {
+	rsp, err := c.PatchApiUsersMeTextWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiUsersMeTextResponse(rsp)
+}
+
+// PatchApiUsersMeTextWithResponse Sets how long and in which style games tell the
+//
+// caller, in every game begun from now on, and answers with it as stored.
+//
+// Left out: unchanged. Empty: no preference, so the workshop's default
+// applies, else normal. Sessions already begun keep their own.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/users/me/text (the `PatchApiUsersMeText` operationId).
+func (c *ClientWithResponses) PatchApiUsersMeTextWithResponse(ctx context.Context, body PatchApiUsersMeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiUsersMeTextResponse, error) {
+	rsp, err := c.PatchApiUsersMeText(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiUsersMeTextResponse(rsp)
 }
 
 // PostApiUsersNewWithBodyWithResponse Creates a user without Auth0; in dev mode only.
@@ -37868,6 +38557,39 @@ func ParseGetApiEngineSessionsIdStreamResponse(rsp *http.Response) (*GetApiEngin
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiEngineSessionsIdTextResponse parses an HTTP response from a PutApiEngineSessionsIdTextWithResponse call
+func ParsePutApiEngineSessionsIdTextResponse(rsp *http.Response) (*PutApiEngineSessionsIdTextResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiEngineSessionsIdTextResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SessionText
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -40843,6 +41565,39 @@ func ParsePutApiSessionsIdFeedbackResponse(rsp *http.Response) (*PutApiSessionsI
 	return response, nil
 }
 
+// ParseGetApiSessionsIdLogResponse parses an HTTP response from a GetApiSessionsIdLogWithResponse call
+func ParseGetApiSessionsIdLogResponse(rsp *http.Response) (*GetApiSessionsIdLogResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiSessionsIdLogResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SessionLogResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParsePutApiSessionsIdSnapshotResponse parses an HTTP response from a PutApiSessionsIdSnapshotWithResponse call
 func ParsePutApiSessionsIdSnapshotResponse(rsp *http.Response) (*PutApiSessionsIdSnapshotResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -41746,6 +42501,39 @@ func ParseGetApiUsersMeStatsResponse(rsp *http.Response) (*GetApiUsersMeStatsRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UserStatsView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchApiUsersMeTextResponse parses an HTTP response from a PatchApiUsersMeTextWithResponse call
+func ParsePatchApiUsersMeTextResponse(rsp *http.Response) (*PatchApiUsersMeTextResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchApiUsersMeTextResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Text
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -14,6 +14,8 @@ const LABELS: readonly (readonly [selector: string, place: Place, key: TextKey])
   ["#settings", "ariaAndTitle", "screen.settings"],
   ["#settings .tool-label", "text", "screen.settings"],
   ["#pictures .menu-label", "text", "screen.pictures"],
+  ["#text-length-row .menu-label", "text", "telling.length"],
+  ["#text-style-row .menu-label", "text", "telling.style"],
   ["#theme-row .menu-label", "text", "screen.theme"],
   ["#edit-game", "ariaAndTitle", "screen.editGame"],
   ["#edit-game .tool-label", "text", "screen.editGame"],

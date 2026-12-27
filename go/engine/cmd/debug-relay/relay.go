@@ -87,6 +87,12 @@ func (r *Relay) Handler() http.Handler {
 	mux.HandleFunc("GET /snapshot", func(w http.ResponseWriter, req *http.Request) {
 		r.answer(w, req.Context(), "snapshot()")
 	})
+	mux.HandleFunc("GET /log", func(w http.ResponseWriter, req *http.Request) {
+		r.answerText(w, req.Context(), sessionText("log"))
+	})
+	mux.HandleFunc("GET /transcript", func(w http.ResponseWriter, req *http.Request) {
+		r.answerText(w, req.Context(), sessionText("transcript"))
+	})
 	return local(mux)
 }
 
@@ -211,12 +217,47 @@ func (r *Relay) describeTab(w http.ResponseWriter, _ *http.Request) {
 	_, _ = w.Write(label)
 }
 
-// answer runs an expression in the tab and writes its result.
+// sessionText is the expression that fetches one text of the tab's session
+// from the dev server that serves it.
+func sessionText(field string) string {
+	return `const id = new URLSearchParams(location.search).get("session");
+const answer = await fetch("/api/sessions/" + encodeURIComponent(id) + "/log");
+if (!answer.ok) throw new Error("the server answered " + answer.status + ": " + await answer.text());
+return (await answer.json()).` + field + `;`
+}
+
+// answer runs an expression in the tab and writes its result as JSON.
 func (r *Relay) answer(w http.ResponseWriter, ctx context.Context, expr string) {
+	value, ok := r.ask(w, ctx, expr)
+	if !ok {
+		return
+	}
+	w.Header().Set("Content-Type", "application/json")
+	_, _ = w.Write(append(value, '\n'))
+}
+
+// answerText runs an expression whose result is a text, and writes it as it
+// reads.
+func (r *Relay) answerText(w http.ResponseWriter, ctx context.Context, expr string) {
+	value, ok := r.ask(w, ctx, expr)
+	if !ok {
+		return
+	}
+	var text string
+	if err := json.Unmarshal(value, &text); err != nil {
+		fail(w, http.StatusBadGateway, fmt.Errorf("the tab answered no text: %w", err))
+		return
+	}
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	_, _ = io.WriteString(w, text)
+}
+
+// ask runs an expression in the tab. Without a result it has written why.
+func (r *Relay) ask(w http.ResponseWriter, ctx context.Context, expr string) (json.RawMessage, bool) {
 	t := r.current()
 	if t == nil {
 		fail(w, http.StatusServiceUnavailable, errNoTab)
-		return
+		return nil, false
 	}
 	ctx, cancel := context.WithTimeout(ctx, r.timeout)
 	defer cancel()
@@ -229,13 +270,12 @@ func (r *Relay) answer(w http.ResponseWriter, ctx context.Context, expr string) 
 	case res.Error != "":
 		fail(w, http.StatusUnprocessableEntity, errors.New(res.Error))
 	default:
-		value := res.Value
-		if value == nil {
-			value = json.RawMessage("null")
+		if res.Value == nil {
+			return json.RawMessage("null"), true
 		}
-		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write(append(value, '\n'))
+		return res.Value, true
 	}
+	return nil, false
 }
 
 // current is the tab that holds the relay, or nil.

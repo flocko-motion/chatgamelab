@@ -87,6 +87,7 @@ export {
   useOwnGuestCode,
   useUpdateUser,
   useSetLanguage,
+  useSetTextPreference,
   useUsers,
   useDeleteUser,
   useSetUserRole,
@@ -255,11 +256,12 @@ export {
   useFetchShareInfo,
   useShareInfo,
   shareCoverUrl,
-  useFetchPlayOffers,
-  useGamePlayOffers,
+  useFetchPlayOptions,
+  useGamePlayOptions,
   type NewSession,
   type PlayTarget,
   type StartWishes,
+  type TextChoice,
 } from "./usePlay";
 
 // Feedback a player gives in their session

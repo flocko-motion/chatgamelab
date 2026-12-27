@@ -5,6 +5,7 @@ import (
 	"maps"
 	"sort"
 	"strings"
+	"text/template"
 )
 
 // Prompts are the prompts a genre's mechanics need, keyed by name.
@@ -73,3 +74,88 @@ func voiceClause(style, lead string) string {
 // authorLead introduces what the game's author wrote, labelled as theirs, so
 // the model keeps it apart from the platform's rules.
 func authorLead(lead string) string { return lead + " (set by the game author): " }
+
+// promptData fills the templates of a genre's prompts; what a genre has no
+// use for stays empty.
+type promptData struct {
+	// Text is the length and style the game tells in, for ByLength and ByStyle.
+	Text Text
+	// Language names the player's language in itself, such as "Deutsch";
+	// empty leaves the language to the model.
+	Language string
+	// InputExample is an action as Adventure's Outline receives it, with the
+	// game's status fields.
+	InputExample string
+	// Status says whether the game has status fields.
+	Status bool
+	// Dice are the opening's random values, comma separated; empty leaves
+	// them out.
+	Dice string
+}
+
+// Simple is whether the session's language style is the simple one.
+func (d promptData) Simple() bool { return d.Text.Style == StyleSimple }
+
+// ByLength is the wording for the session's text length.
+func (d promptData) ByLength(short, normal, long string) string {
+	switch d.Text.Length {
+	case LengthShort:
+		return short
+	case LengthLong:
+		return long
+	}
+	return normal
+}
+
+// ByStyle is the wording for the session's language style; the normal style
+// has none.
+func (d promptData) ByStyle(simple, literary string) string {
+	switch d.Text.Style {
+	case StyleSimple:
+		return simple
+	case StyleLiterary:
+		return literary
+	}
+	return ""
+}
+
+// renderPrompts fills each prompt's template. A template that does not parse
+// or does not run is an error naming the prompt, as an override may carry it.
+func renderPrompts(prompts Prompts, data promptData) (Prompts, error) {
+	rendered := Prompts{}
+	for name, text := range prompts {
+		tmpl, err := template.New(name).Option("missingkey=error").Parse(text)
+		if err != nil {
+			return nil, fmt.Errorf("prompt %s: %w", name, err)
+		}
+		var b strings.Builder
+		if err := tmpl.Execute(&b, data); err != nil {
+			return nil, fmt.Errorf("prompt %s: %w", name, err)
+		}
+		rendered[name] = b.String()
+	}
+	return rendered, nil
+}
+
+// promptSource is what a session's prompts are filled from, again whenever
+// the text length or style changes: the genre's templates, the same with the
+// spec's overrides and the edits during play, and the data.
+type promptSource struct {
+	genre   Prompts
+	session Prompts
+	data    promptData
+}
+
+func newPromptSource(genre Prompts, overrides map[string]string, data promptData) (promptSource, error) {
+	session, err := Resolve(genre, overrides)
+	return promptSource{genre: maps.Clone(genre), session: session, data: data}, err
+}
+
+// fill is the prompts the session runs on, and the genre's own as they would run.
+func (s promptSource) fill() (prompts, defaults Prompts, err error) {
+	if prompts, err = renderPrompts(s.session, s.data); err != nil {
+		return nil, nil, err
+	}
+	defaults, err = renderPrompts(s.genre, s.data)
+	return prompts, defaults, err
+}

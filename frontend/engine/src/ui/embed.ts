@@ -25,11 +25,15 @@ export function framing(): Framing {
  * only: `cgl-picture`, whether an enlarged picture wants the whole screen,
  * `cgl-leave`, that the player leaves the game, `cgl-feedback`, that the
  * player asks for the feedback form, `cgl-game`, for the game in the editor,
- * and `cgl-ready`, that the page hears it (./hold.ts). Its side is
+ * `cgl-speaking`, whether the narrator is speaking (../speaking.ts), and
+ * `cgl-ready`, that the page hears it (./hold.ts). Its side is
  * features/play/hooks: useGameFrame.ts and useTellGame.ts.
  */
 export function tellPlatform(
-  message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" | "cgl-ready" },
+  message:
+    | { type: "cgl-picture"; open: boolean }
+    | { type: "cgl-speaking"; speaking: boolean }
+    | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" | "cgl-ready" },
 ): void {
   if (framing() !== "platform") return;
   window.parent.postMessage(message, window.location.origin);

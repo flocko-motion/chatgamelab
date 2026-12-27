@@ -9,6 +9,8 @@
 //
 //	curl localhost:7199/tab                        the tab's game, session and start
 //	curl localhost:7199/snapshot                   its state and recent history
+//	curl localhost:7199/log                        every wire and model call, prompts in full
+//	curl localhost:7199/transcript                 what the player saw
 //	curl --data-binary 'playback.state.phases' localhost:7199/eval
 //
 // An expression runs in the tab, `await` included, with `playback`,

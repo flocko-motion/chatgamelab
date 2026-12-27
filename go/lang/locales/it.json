@@ -1650,6 +1650,7 @@
         },
         "status": "Stato",
         "subtitle": "Gestisci workshop e invita i partecipanti a collaborare sui giochi.",
+        "tellingHint": "Chi gioca può scegliere da sé lunghezza e stile. Una modifica vale per i nuovi giochi.",
         "title": "Workshop",
         "unnamedParticipant": "Partecipante senza nome",
         "unpause": "Riattiva workshop",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Qualità",
         "title": "Pronto a giocare?",
-        "whatIsKept": "Questo browser ricorda l'audio e «Premi per parlare»; le altre impostazioni valgono solo per questo gioco."
+        "whatIsKept": "Questo browser ricorda l'audio e «Premi per parlare»; le altre impostazioni valgono solo per questo gioco.",
+        "whatIsKeptWithText": "La lunghezza del testo e lo stile linguistico restano validi anche per i tuoi prossimi giochi. Questo browser ricorda l'audio e «Premi per parlare»; le altre impostazioni valgono solo per questo gioco."
       },
       "title": "Seleziona un gioco",
       "unfavorite": "Rimuovi dai preferiti",
@@ -2745,6 +2747,17 @@
       "resumingAction": "La conversazione riprende",
       "soundOff": "L'audio è disattivato: le risposte arrivano solo come testo. Fai clic per attivarlo.",
       "soundOn": "L'audio è attivo: le risposte vengono lette ad alta voce. Fai clic per disattivarlo."
+    },
+    "telling": {
+      "automatic": "Automatico ({{value}})",
+      "length": "Lunghezza del testo",
+      "lengthLong": "Lunga",
+      "lengthNormal": "Normale",
+      "lengthShort": "Breve",
+      "style": "Stile linguistico",
+      "styleLiterary": "Letterario",
+      "styleNormal": "Normale",
+      "styleSimple": "Semplice"
     },
     "thinking": {
       "abstract": "Creazione in corso…",

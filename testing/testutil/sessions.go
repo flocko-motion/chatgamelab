@@ -20,6 +20,8 @@ type NewSession struct {
 	mode                        string
 	offer                       string
 	wish                        *apiclient.Wish
+	text                        *apiclient.TextChange
+	pageText                    *apiclient.Text
 }
 
 // ForGame creates a session of a game.
@@ -67,6 +69,19 @@ func (n NewSession) WithSound(on bool) NewSession {
 	return n
 }
 
+// Telling chooses a text length and style with the start, as the start panel
+// does; nil leaves one as it is.
+func (n NewSession) Telling(length, style *string) NewSession {
+	n.text = &apiclient.TextChange{Length: (*apiclient.TextLength)(length), Style: (*apiclient.TextStyle)(style)}
+	return n
+}
+
+// OnAPageTelling starts on a page whose snippet sets a text length and style.
+func (n NewSession) OnAPageTelling(length, style string) NewSession {
+	n.pageText = &apiclient.Text{Length: (*apiclient.TextLength)(&length), Style: (*apiclient.TextStyle)(&style)}
+	return n
+}
+
 func withWish(w *apiclient.Wish) *apiclient.Wish {
 	if w == nil {
 		return &apiclient.Wish{}
@@ -106,6 +121,7 @@ func (n NewSession) request() apiclient.CreateRequest {
 		req.Offer = &n.offer
 	}
 	req.Wish = n.wish
+	req.Text, req.TextDefault = n.text, n.pageText
 	return req
 }
 
@@ -149,6 +165,12 @@ func (c caller) SettledState(sessionID string) (Snapshot, error) {
 	}
 }
 
+// SessionLog is a session's transcript and log, as a dev server hands them to
+// a developer.
+func (c caller) SessionLog(sessionID string) (SessionTexts, error) {
+	return decode[SessionTexts](c.api.GetApiSessionsIdLogWithResponse(ctx(), sessionID))
+}
+
 // SessionTopology is the shape of a session's game.
 func (c caller) SessionTopology(sessionID string) (Topology, error) {
 	return decode[Topology](c.api.GetApiEngineSessionsIdTopologyWithResponse(ctx(), sessionID))
@@ -184,18 +206,15 @@ func (c caller) DeleteSession(sessionID string) error {
 	return done(c.api.DeleteApiSessionsIdWithResponse(ctx(), sessionID))
 }
 
-// PreferText keeps how long and in which style games tell the caller; nil
-// leaves one as it is, "" ends the preference.
-func (c caller) PreferText(length, style *string) (TextSettings, error) {
-	return decode[TextSettings](c.api.PatchApiUsersMeTextWithResponse(ctx(), apiclient.UpdateMyTextReq{
+// ChangeText changes how long and in which style a session tells, during
+// play; nil leaves one as it is, "" ends the player's choice.
+func (c caller) ChangeText(sessionID string, length, style *string) (SessionText, error) {
+	return decode[SessionText](c.api.PutApiEngineSessionsIdTextWithResponse(ctx(), sessionID, apiclient.TextRequest{
 		Length: (*apiclient.TextLength)(length), Style: (*apiclient.TextStyle)(style),
 	}))
 }
 
-// SetWorkshopText sets how long and in which style a workshop's games tell;
-// nil leaves one as it is.
-func (c caller) SetWorkshopText(workshopID string, length, style *string) (Workshop, error) {
-	return decode[Workshop](c.api.PatchApiWorkshopsIdWithResponse(ctx(), workshopID, apiclient.UpdateWorkshopReq{
-		TextLength: (*apiclient.TextLength)(length), TextStyle: (*apiclient.TextStyle)(style),
-	}))
+// SessionPrompts are the prompts a session runs on, by name.
+func (c caller) SessionPrompts(sessionID string) (map[string]string, error) {
+	return decode[map[string]string](c.api.GetApiEngineSessionsIdPromptsWithResponse(ctx(), sessionID))
 }

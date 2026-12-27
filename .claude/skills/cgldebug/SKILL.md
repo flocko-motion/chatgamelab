@@ -1,6 +1,6 @@
 ---
 name: cgldebug
-description: Look into a live, stuck playback-engine session in the developer's browser through the debug relay, without reloading it. Use when the user says a game or engine session is stuck, hangs, shows nothing, or behaves oddly in the browser, or runs /cgldebug.
+description: Look into a live playback-engine session in the developer's browser through the debug relay, without reloading it - what it is stuck on, and which prompts each turn ran on. Use when the user says a game or engine session is stuck, hangs, shows nothing, or behaves oddly in the browser, asks why a turn reads as it does or what the model was told, or runs /cgldebug.
 ---
 
 # Debug a live engine session
@@ -74,7 +74,47 @@ Read it with `jq`. Useful first questions:
 - Does the state contradict itself (`pausing` stuck true, `hearing` with no
   clip pending, `started` false after the gate ran)?
 
-## 3. Dig with eval
+## 3. Read what the models were told
+
+The snapshot shows blocks and phases, not prompts. **What a model was sent and
+what it answered is in the recorder's log**: every session keeps one timeline
+of every wire and every model call, each prompt whole, no audio. It is stored
+with the session, so it reaches back before a reload or a server restart.
+
+```sh
+curl -s localhost:7199/log > "$SCRATCH/session.log"          # every wire and model call
+curl -s localhost:7199/transcript                            # what the player saw
+```
+
+Go here first for any question about the game's content: why a turn reads as
+it does, which length, style, guardrail or edited prompt a past turn ran on.
+The `/prompts` endpoint answers only what the *next* call will use; for a past
+turn, only the log knows. Never infer a setting from the text it produced.
+
+- The log starts with the debug details (version, models, tier, settings as
+  they are *now*, the game as played), then the timeline, one entry per wire or
+  call, with time, from and to.
+- A call's parts are labelled: `system`, `transcript` (what a fresh provider
+  thread is seeded with, the earlier prompts included), `constraints`,
+  `input`, `reply schema`. A call that goes on on the provider's thread lists
+  only what was new; the rest is on the provider's side.
+- Adventure narrates in the `expand` calls: their `input` holds that turn's
+  length and style.
+- It names the session by a hash, not by its ID, and shortens the API key.
+
+`/log` fetches `GET /api/sessions/<id>/log` in the tab. That route
+exists on the dev server only (404 elsewhere, and on the standalone engine
+server, which has none). A 404 on the dev stack means that it, or the relay,
+still runs an older build: ask the user to restart the dev stack, and restart
+a relay you started yourself. Until then, read the same records from the dev
+database, one JSON object per line, read-only:
+
+```sh
+podman exec chatgamelab-postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -c "select value from game_session_event where session_id='"'<id>'"' and stream='"'record'"' order by seq"' > "$SCRATCH/record.jsonl"
+jq -r 'select(.kind=="prompt" and .from=="expand") | [.at, (.parts[] | select(.label=="input") | .text)] | @tsv' "$SCRATCH/record.jsonl"
+```
+
+## 4. Dig with eval
 
 ```sh
 curl -s --data-binary 'playback.state.phases' localhost:7199/eval
@@ -90,7 +130,7 @@ In scope: `playback` (the `PlaybackEngine`), `recorder` (the
 Read, don't act: an expression that sends input, pauses or reconnects
 changes the session under investigation. Ask the user before doing that.
 
-## 4. Check the server's side
+## 5. Check the server's side
 
 Compare with the engine's view of the same session and the same minutes:
 
@@ -104,7 +144,7 @@ Compare with the engine's view of the same session and the same minutes:
   buffer's first suspicious entry. The standalone engine server (`make dev`)
   logs to the terminal it runs in; ask the user for that output.
 
-## 5. Report
+## 6. Report
 
 Say what is stuck, which side it is stuck on (page, connection, engine
 block), the evidence from the snapshot and the logs with times, and the cause

@@ -349,6 +349,7 @@ func (a *API) SchemafRoutes() []schemafapi.Route {
 		schemafapi.NewRoute(EdgeEndpoint{a}, "", ""),
 		schemafapi.NewRoute(PromptsEndpoint{a}, "", ""),
 		schemafapi.NewRoute(PromptEditEndpoint{a}, "", ""),
+		schemafapi.NewRoute(TextEndpoint{a}, "", ""),
 		schemafapi.NewRoute(GuardrailEndpoint{a}, "", ""),
 		schemafapi.NewRoute(GuardrailEditEndpoint{a}, "", ""),
 		schemafapi.NewRoute(GraphEndpoint{a}, "", ""),

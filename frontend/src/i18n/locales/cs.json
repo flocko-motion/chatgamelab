@@ -1650,6 +1650,7 @@
         },
         "status": "Stav",
         "subtitle": "Spravujte workshopy a zvěte účastníky ke spolupráci na hrách.",
+        "tellingHint": "Hráči si mohou délku a styl zvolit sami. Změna platí pro nové hry.",
         "title": "Workshopy",
         "unnamedParticipant": "Účastník bez jména",
         "unpause": "Zrušit pozastavení",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kvalita",
         "title": "Připraven/a hrát?",
-        "whatIsKept": "Zvuk a mluvení tlačítkem si tento prohlížeč pamatuje; ostatní nastavení platí jen pro tuto hru."
+        "whatIsKept": "Zvuk a mluvení tlačítkem si tento prohlížeč pamatuje; ostatní nastavení platí jen pro tuto hru.",
+        "whatIsKeptWithText": "Délka textu a jazykový styl se zachovají i pro tvé další hry. Zvuk a mluvení tlačítkem si tento prohlížeč pamatuje; ostatní nastavení platí jen pro tuto hru."
       },
       "title": "Vyberte hru",
       "unfavorite": "Odebrat z oblíbených",
@@ -2745,6 +2747,17 @@
       "resumingAction": "V rozhovoru se pokračuje",
       "soundOff": "Zvuk je vypnutý: odpovědi přicházejí jen jako text. Klikněte pro zapnutí.",
       "soundOn": "Zvuk je zapnutý: odpovědi se čtou nahlas. Klikněte pro vypnutí."
+    },
+    "telling": {
+      "automatic": "Automaticky ({{value}})",
+      "length": "Délka textu",
+      "lengthLong": "Dlouhá",
+      "lengthNormal": "Normální",
+      "lengthShort": "Krátká",
+      "style": "Jazykový styl",
+      "styleLiterary": "Literární",
+      "styleNormal": "Normální",
+      "styleSimple": "Jednoduchý"
     },
     "thinking": {
       "abstract": "Tvoří se…",

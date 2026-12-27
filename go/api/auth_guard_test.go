@@ -58,6 +58,7 @@ var openEndpoints = map[string]schemafapi.AuthLevel{
 	"GET /api/engine/sessions/{id}/options":                  schemafapi.AuthOptional,
 	"GET /api/engine/sessions/{id}/prompts":                  schemafapi.AuthOptional,
 	"PUT /api/engine/sessions/{id}/prompts/{name}":           schemafapi.AuthOptional,
+	"PUT /api/engine/sessions/{id}/text":                     schemafapi.AuthOptional,
 	"GET /api/engine/sessions/{id}/guardrail":                schemafapi.AuthOptional,
 	"PUT /api/engine/sessions/{id}/guardrail":                schemafapi.AuthOptional,
 	"GET /api/engine/sessions/{id}/state":                    schemafapi.AuthOptional,
@@ -71,6 +72,7 @@ var openEndpoints = map[string]schemafapi.AuthLevel{
 	"GET /api/sessions/{id}/feedback": schemafapi.AuthOptional,
 	"PUT /api/sessions/{id}/feedback": schemafapi.AuthOptional,
 	"PUT /api/sessions/{id}/snapshot": schemafapi.AuthOptional,
+	"GET /api/sessions/{id}/log":      schemafapi.AuthOptional,
 
 	// facts anyone may read
 	"GET /api/languages":        schemafapi.AuthNone,

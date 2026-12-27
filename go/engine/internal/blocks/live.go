@@ -79,6 +79,14 @@ type LiveSession struct {
 	said []adapters.Utterance
 	// resumeFrom names the closed conversation a resume continues.
 	resumeFrom string
+	// begun is whether a conversation was ever asked for: before that the
+	// first one opens on the current instructions; guarded by mu.
+	begun bool
+	// directions wait to be told to the conversation: while it is let go or
+	// connecting, they stay for the one that carries it on; guarded by mu.
+	directions []string
+	// directed wakes the forwarding when a direction was added.
+	directed chan struct{}
 	// restored is a conversation taken back from a stored session: it waits
 	// paused for the player, and the character does not greet again.
 	restored bool
@@ -197,6 +205,7 @@ func NewLiveSession(name string, live adapters.Live, cfg adapters.LiveConfig, id
 		offers:    make(chan offer, 4),
 		active:    make(chan struct{}, 1),
 		pauseNow:  make(chan struct{}, 1),
+		directed:  make(chan struct{}, 1),
 	}
 }
 
@@ -216,6 +225,50 @@ func (b *LiveSession) SetScenario(scenario string) {
 	b.mu.Lock()
 	b.cfg.Scenario = scenario
 	b.mu.Unlock()
+}
+
+// Direct gives the conversation an instruction it follows from now on. One
+// let go or still connecting is told once it stands, as a conversation that
+// carries on another may keep the instructions that one began with. Before
+// the first it is let go. It never waits.
+func (b *LiveSession) Direct(text string) {
+	b.mu.Lock()
+	begun := b.begun
+	if begun {
+		b.directions = append(b.directions, text)
+	}
+	b.mu.Unlock()
+	if !begun {
+		return
+	}
+	select {
+	case b.directed <- struct{}{}:
+	default:
+	}
+}
+
+// tellDirections tells the conversation the directions that wait, in order;
+// one it did not take, or took as it ended, stays for the next conversation.
+func (b *LiveSession) tellDirections(ctx context.Context, conn adapters.LiveConn) {
+	for {
+		b.mu.Lock()
+		if len(b.directions) == 0 || ctx.Err() != nil {
+			b.mu.Unlock()
+			return
+		}
+		next := b.directions[0]
+		b.mu.Unlock()
+		if err := conn.Instruct(ctx, next); err != nil {
+			b.journal.Warn(b.name, "direction-rejected", err.Error())
+			return
+		}
+		if ctx.Err() != nil {
+			return
+		}
+		b.mu.Lock()
+		b.directions = b.directions[1:]
+		b.mu.Unlock()
+	}
 }
 
 func (b *LiveSession) UseJournal(j *ports.Journal)          { b.journal = j }
@@ -509,6 +562,7 @@ func (b *LiveSession) run(ctx context.Context) {
 func (b *LiveSession) open(ctx context.Context, waiting offer) (adapters.LiveConn, error) {
 	b.awaitVoice(ctx)
 	b.mu.Lock()
+	b.begun = true
 	cfg := b.cfg
 	cfg.Offer = waiting.sdp
 	cfg.ResumeFrom = b.resumeFrom
@@ -560,6 +614,8 @@ type liveState struct {
 	// Voice is the voice it was given, so a restored conversation speaks
 	// in it from its first word, before the voice is given again.
 	Voice string `json:"voice,omitempty"`
+	// Directions are those it has not been told yet.
+	Directions []string `json:"directions,omitempty"`
 }
 
 // ExportState keeps the transcript, the last conversation's ID and the voice
@@ -567,7 +623,8 @@ type liveState struct {
 // idle one does, in the same voice. Live audio is never kept.
 func (b *LiveSession) ExportState() string {
 	b.mu.Lock()
-	state := liveState{From: b.resumeFrom, Said: append([]adapters.Utterance(nil), b.said...), Voice: b.voice}
+	state := liveState{From: b.resumeFrom, Said: append([]adapters.Utterance(nil), b.said...), Voice: b.voice,
+		Directions: append([]string(nil), b.directions...)}
 	b.mu.Unlock()
 	if state.From == "" && len(state.Said) == 0 && state.Voice == "" {
 		return ""
@@ -591,6 +648,8 @@ func (b *LiveSession) RestoreState(s string) {
 	b.resumeFrom = state.From
 	b.said = state.Said
 	b.voice = state.Voice
+	b.directions = state.Directions
+	b.begun = state.From != "" || len(state.Said) > 0
 	// What was said before is in the stored journal already.
 	b.notedPlayer = len(state.Said)
 	b.restored = true
@@ -712,10 +771,13 @@ func (b *LiveSession) awaitCue(ctx context.Context) (string, bool) {
 
 // instruct forwards instructions and injections to the conversation.
 func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
+	b.tellDirections(ctx, conn)
 	for {
 		select {
 		case <-ctx.Done():
 			return
+		case <-b.directed:
+			b.tellDirections(ctx, conn)
 		case text, open := <-b.steer:
 			if !open {
 				return

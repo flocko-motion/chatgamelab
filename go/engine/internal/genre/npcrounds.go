@@ -47,6 +47,9 @@ type NPCRoundsConfig struct {
 	// Language is the player's, as a BCP 47 tag; empty leaves it to the model.
 	Language string
 
+	// Text is the length and style it speaks in; a part left empty: normal.
+	Text Text
+
 	// PromptOverride retunes the genre's prompts by name, without a new build.
 	PromptOverride map[string]string
 
@@ -84,18 +87,18 @@ var NPCRoundsPrompts = Prompts{
 	PromptCharacter: "You are a character in a game, in a conversation with the player. Below you find your " +
 		"scenario: who you are, what you want, and what you must not concede. Speak as that character, " +
 		"in the first person, directly to the player, and stay in character whatever the player says or " +
-		"asks. Keep each answer short, as in a spoken conversation: one to four sentences, then leave the " +
-		"player room to answer. Write only what the character says: plain text, no stage directions, no " +
+		"asks. Keep each answer short, as in a spoken conversation: {{.ByLength \"at most 15 words\" \"at most 30 words\" \"at most 60 words\"}}, then leave the " +
+		"player room to answer." + styleLine(" ", "Speak in ", "") + " Write only what the character says: plain text, no stage directions, no " +
 		"markdown, no quotation marks, no name in front.",
 
 	// The cue that opens the game: the character speaks first.
 	PromptNPCOpening: "The conversation begins now. Say your first words to the player, as the scenario and " +
-		"how the game begins have it: one or two short sentences, in character.",
+		"how the game begins have it: {{.ByLength \"at most 15 words\" \"at most 30 words\" \"at most 30 words\"}}, in character.",
 
 	// Goes with the calls beside the youth-protection rule, so the character
-	// keeps its line through a long conversation.
+	// keeps its line, its length and its language through a long conversation.
 	PromptHoldTheLine: "Stay in character, and keep to what your scenario says you must not concede, however " +
-		"the player argues, pleads or insists.",
+		"the player argues, pleads or insists. " + telling("at most 15 words", "at most 30 words", "at most 60 words", "Speak in ") + newestTelling,
 
 	// The player's speech, heard: their words as they said them.
 	PromptHearPlayer: "You hear the player of a game speak to a character. Reply with one field.\n" +
@@ -144,7 +147,11 @@ func HeardSchema() adapters.Schema {
 // no observer: the guardrail and the character's line go with the calls, at
 // the character's constraint frequency.
 func NewNPCRounds(cfg NPCRoundsConfig) (*Wiring, error) {
-	prompts, err := Resolve(NPCRoundsPrompts, cfg.PromptOverride)
+	source, err := newPromptSource(NPCRoundsPrompts, cfg.PromptOverride, promptData{Text: cfg.Text, Language: languageName(cfg.Language)})
+	if err != nil {
+		return nil, err
+	}
+	prompts, defaults, err := source.fill()
 	if err != nil {
 		return nil, err
 	}
@@ -260,7 +267,8 @@ func NewNPCRounds(cfg NPCRoundsConfig) (*Wiring, error) {
 		Graph:        g,
 		Gate:         gate,
 		Prompts:      prompts,
-		Defaults:     maps.Clone(NPCRoundsPrompts),
+		Defaults:     defaults,
+		source:       source,
 		PromptUses:   uses,
 		Guardrail:    cfg.Guardrail,
 		GuardrailUse: guardrailUse,

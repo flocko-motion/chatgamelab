@@ -248,6 +248,13 @@ That floor is enforced automatically.
   guardrail only staff and heads edit, in their own session
   (`core.MayEditGuardrail`); the guardrail's route hands the page that right
   as `mayEdit`, and the edit route checks it again.
+- **Text length and style belong to the player.** They are stored on the
+  account, a guest's too, and only the player changes them
+  (`TextPreference` in the grant table): on the start panel, or during
+  play, where the engine's change is kept as the preference. A new session
+  takes, for each of the two, the player's own, then the embedding page's,
+  then the workshop's default (for an embed, the game's workshop), then
+  Normal.
 - **Adapting the prompts before a session starts** is for admins, heads and
   staff (`core.MayPresetPrompts`): a game's view says so as
   `mayPresetPrompts`, the portal's play page then offers its advanced

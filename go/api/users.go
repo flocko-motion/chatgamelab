@@ -251,7 +251,7 @@ type UpdateMyLanguageReq struct {
 }
 
 // UpdateMyTextEndpoint sets how long and in which style games tell the
-// caller, for this game and all later ones, and answers with it as stored.
+// caller, in every game begun from now on, and answers with it as stored.
 //
 // Left out: unchanged. Empty: no preference, so the workshop's default
 // applies, else normal. Sessions already begun keep their own.

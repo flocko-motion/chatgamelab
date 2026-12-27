@@ -263,7 +263,7 @@ func (g *Graph) ConnectFieldToVoice(src StructuredOut, field string, dst VoiceIn
 // as no voice (""): the speaker waits for none and speaks in the voice it is
 // built with.
 func (g *Graph) ConnectFailureToVoice(src FailureOut, dst VoiceIn) {
-	stream := src.FailureOutPort()
+	stream, voice := src.FailureOutPort(), dst.VoiceInPort()
 	none := make(chan string)
 	g.connect(src, dst, KindFailure, func(ctx context.Context, seen func(any)) {
 		go func() {
@@ -278,7 +278,7 @@ func (g *Graph) ConnectFailureToVoice(src FailureOut, dst VoiceIn) {
 			}
 		}()
 		// The failure is what crossed, not the empty name made of it.
-		go pumpChan(ctx, none, dst.VoiceInPort(), func(any) {})
+		go pumpChan(ctx, none, voice, func(any) {})
 	})
 	g.edges[len(g.edges)-1].Port = "voice"
 }
@@ -294,9 +294,9 @@ func (g *Graph) ConnectStructured(src StructuredOut, dst TextIn) {
 
 // ConnectVoiceOut wires a voice, by id, into the conversation that speaks in it.
 func (g *Graph) ConnectVoiceOut(src TextOut, dst VoiceIn) {
-	stream := src.TextOutPort()
+	stream, voice := src.TextOutPort(), dst.VoiceInPort()
 	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
-		go pumpChan(ctx, stream, dst.VoiceInPort(), seen)
+		go pumpChan(ctx, stream, voice, seen)
 	})
 	g.edges[len(g.edges)-1].Port = "voice"
 }

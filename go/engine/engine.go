@@ -152,6 +152,12 @@ type SessionSpec struct {
 	// Language is the player's, fixed at creation, as a BCP 47 tag such as "de".
 	Language string `json:"language,omitempty"`
 
+	// Text is the player's choice of text length and style, TextDefault what
+	// holds where they chose nothing, as of the session's creation; a part
+	// neither sets is normal. The player's choice may change during play.
+	Text        Text `json:"text,omitzero"`
+	TextDefault Text `json:"textDefault,omitzero"`
+
 	// StatusLabels are the status fields' names as the player reads them, in
 	// the player's language, by the game's own names: translated once, when
 	// the session is created, for display only. The model, the stored status
@@ -273,6 +279,8 @@ type Session struct {
 	mu sync.Mutex
 	// settled is what the session runs on, set at launch.
 	settled *settlement
+	// textMu lets one change of the text length and style through at a time.
+	textMu sync.Mutex
 	// over is the game's end, nil while it goes on; guarded by mu.
 	over *Over
 	// offers are the live offers, never stored: passed at launch, replaced by Adapt.
@@ -764,6 +772,7 @@ func (s *Session) Snapshot() Snapshot {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	snapshot.Settled = s.settledView()
+	snapshot.Text = s.textView()
 	return snapshot
 }
 
@@ -861,11 +870,11 @@ func (s *Session) Inspect(name string) (NodeDetail, bool) {
 		detail.Observer = &state
 	}
 	if names := s.wiring.PromptsOf(name); len(names) > 0 {
-		current := s.wiring.CurrentPrompts()
+		current, defaults := s.wiring.CurrentPrompts(), s.wiring.DefaultPrompts()
 		for _, prompt := range names {
 			detail.Prompts = append(detail.Prompts, BlockPrompt{
-				Name: prompt, Text: current[prompt], Default: s.wiring.Defaults[prompt],
-				Edited: current[prompt] != s.wiring.Defaults[prompt],
+				Name: prompt, Text: current[prompt], Default: defaults[prompt],
+				Edited: current[prompt] != defaults[prompt],
 			})
 		}
 	}
@@ -1286,6 +1295,7 @@ func (s *Session) wire(spec SessionSpec, platform Platform) (*genre.Wiring, erro
 			StartingMessage:     spec.InitPrompt,
 			Status:              spec.Status,
 			Language:            spec.Language,
+			Text:                spec.text(),
 			Dice:                spec.Dice,
 			PromptOverride:      spec.PromptOverride,
 			ConstraintFrequency: spec.ConstraintFrequency,
@@ -1297,6 +1307,7 @@ func (s *Session) wire(spec SessionSpec, platform Platform) (*genre.Wiring, erro
 			Tool:           &s.slots.tool,
 			GameStart:      spec.InitPrompt,
 			Language:       spec.Language,
+			Text:           spec.text(),
 			VoiceStyle:     spec.VoiceStyle,
 			VoiceChoices:   spec.Voices,
 			Voices:         &s.slots.voices,
@@ -1321,6 +1332,7 @@ func (s *Session) wire(spec SessionSpec, platform Platform) (*genre.Wiring, erro
 			SpeechVoices:        builtinVoices(platform, adapters.ModelSpeech),
 			VoiceChoices:        spec.Voices,
 			Language:            spec.Language,
+			Text:                spec.text(),
 			PromptOverride:      spec.PromptOverride,
 			ConstraintFrequency: spec.ConstraintFrequency,
 		})
@@ -1330,11 +1342,12 @@ func (s *Session) wire(spec SessionSpec, platform Platform) (*genre.Wiring, erro
 			Tool:           &s.slots.tool,
 			GalleryImage:   spec.GalleryImage,
 			Scenario:       spec.Scenario,
-			Guardrail:      spec.Guardrail,
+			Guardrail:      spec.guardrail(),
 			GameStart:      spec.InitPrompt,
 			BuiltinVoices:  live,
 			VoiceChoices:   spec.Voices,
 			Language:       spec.Language,
+			Text:           spec.text(),
 			IdleAfter:      spec.idleAfter(),
 			PromptOverride: spec.PromptOverride,
 		})

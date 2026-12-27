@@ -1650,6 +1650,7 @@
         },
         "status": "Xaalad",
         "subtitle": "Maaree workshops-ka oo ku casuum kaqaybgalayaasha si ay uga wada shaqeeyaan ciyaaro.",
+        "tellingHint": "Ciyaartoydu waxay iyagu dooran karaan dhererka iyo qaabka. Isbeddelku wuxuu khuseeyaa ciyaaraha cusub.",
         "title": "Workshops",
         "unnamedParticipant": "Ka qaybgalaha aan magaca lahayn",
         "unpause": "Ka qaad hakinta aqoon-is-weydaarsiga",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Tayada",
         "title": "Diyaar ma u tahay inaad ciyaarto?",
-        "whatIsKept": "Biraawsarkani wuxuu xusuustaa codka iyo riix si aad u hadasho; dejimaha kale waxay khuseeyaan ciyaartan oo keliya."
+        "whatIsKept": "Biraawsarkani wuxuu xusuustaa codka iyo riix si aad u hadasho; dejimaha kale waxay khuseeyaan ciyaartan oo keliya.",
+        "whatIsKeptWithText": "Dhererka qoraalka iyo qaabka luqadda waxaa sidoo kale loo kaydiyaa ciyaarahaaga xiga. Biraawsarkani wuxuu xusuustaa codka iyo riix si aad u hadasho; dejimaha kale waxay khuseeyaan ciyaartan oo keliya."
       },
       "title": "Dooro Ciyaar",
       "unfavorite": "Ka saar kuwa la jecel yahay",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Wada-hadalka waa la sii wadayaa",
       "soundOff": "Codku wuu dansan yahay: jawaabuhu waxay u yimaadaan qoraal oo keliya. Guji si aad u shido.",
       "soundOn": "Codku wuu shidan yahay: jawaabaha kor ayaa loo akhriyaa. Guji si aad u damiso."
+    },
+    "telling": {
+      "automatic": "Toos ah ({{value}})",
+      "length": "Dhererka qoraalka",
+      "lengthLong": "Dheer",
+      "lengthNormal": "Caadi",
+      "lengthShort": "Gaaban",
+      "style": "Qaabka luqadda",
+      "styleLiterary": "Suugaaneed",
+      "styleNormal": "Caadi",
+      "styleSimple": "Fudud"
     },
     "thinking": {
       "abstract": "Waa la abuurayaa…",

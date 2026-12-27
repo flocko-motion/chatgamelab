@@ -2,7 +2,16 @@ import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../client/api";
 import { queryKeys } from "../queryKeys";
-import type { CreateRequest, GuestGameInfoResp, Mode, PlayOffer, Wish } from "../generated/api.gen";
+import type {
+  CreateRequest,
+  GuestGameInfoResp,
+  Mode,
+  PlayOptionsResp,
+  TextChange,
+  TextLength,
+  TextStyle,
+  Wish,
+} from "../generated/api.gen";
 
 /** What the player wishes for a new session, each part optional: the server fits it to the limits. */
 export interface StartWishes {
@@ -12,6 +21,14 @@ export interface StartWishes {
   readonly offer?: string;
   /** The tier, images and sound. */
   readonly wish?: Wish;
+  /** The text length and style the player changed; kept for their next games. */
+  readonly text?: TextChoice;
+}
+
+/** A change of text length and style: "" ends the player's choice, a missing one leaves it as it is. */
+export interface TextChoice {
+  readonly length?: TextLength | "";
+  readonly style?: TextStyle | "";
 }
 
 /** What a new session plays: a game, or a share link by its token. */
@@ -22,12 +39,12 @@ export type NewSession = StartWishes &
   ({ readonly game: string; readonly prompts?: Record<string, string> } | { readonly share: string });
 
 /** The query for what may be picked before a new session of a target starts, fresh each time. */
-function playOffersQuery(target: PlayTarget) {
+function playOptionsQuery(target: PlayTarget) {
   return {
-    queryKey: queryKeys.playOffers(target),
+    queryKey: queryKeys.playOptions(target),
     queryFn: () =>
       ("game" in target ? api.getApiGamesIdPlayOptions(target.game) : api.getApiPlayTokenOptions(target.share)).then(
-        (r) => r.data.offers,
+        (r) => r.data,
       ),
     staleTime: 0,
   };
@@ -60,7 +77,7 @@ export function useCreateSession() {
       const once = tabStorage.get(slot) ?? randomKey();
       tabStorage.set(slot, once);
       try {
-        const wishes = { mode: what.mode, offer: what.offer, wish: what.wish };
+        const wishes = { mode: what.mode, offer: what.offer, wish: what.wish, text: what.text as TextChange };
         const request: CreateRequest =
           "game" in what
             ? { game: what.game, promptOverride: what.prompts, language, once, ...wishes }
@@ -125,18 +142,19 @@ export function shareCoverUrl(token: string, info: Pick<GuestGameInfoResp, "cove
 
 /**
  * Reads what the player may pick before a new session of a game or a share
- * link starts: the keys that can pay, the default first. Fresh on every
+ * link starts: the keys that can pay, the default first, and the text length
+ * and style, their own and what holds without. Fresh on every
  * call, as keys and limits change. Throws as the generated client does,
  * with the refusal a start would answer.
  */
-export function useFetchPlayOffers() {
+export function useFetchPlayOptions() {
   const queryClient = useQueryClient();
-  return useCallback((target: PlayTarget) => queryClient.fetchQuery<PlayOffer[]>(playOffersQuery(target)), [queryClient]);
+  return useCallback((target: PlayTarget) => queryClient.fetchQuery<PlayOptionsResp>(playOptionsQuery(target)), [queryClient]);
 }
 
 /** What the caller may pick before starting a game, as a query, for the advanced settings. */
-export function useGamePlayOffers(game: string) {
-  return useQuery<PlayOffer[]>(playOffersQuery({ game }));
+export function useGamePlayOptions(game: string) {
+  return useQuery<PlayOptionsResp>(playOptionsQuery({ game }));
 }
 
 function randomKey(): string {

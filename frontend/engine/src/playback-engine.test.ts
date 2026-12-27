@@ -710,3 +710,50 @@ test("what the history holds already is not told again by the events that came m
   // The page came in its middle.
   assert.deepEqual(scenes(await reloaded(history, [event("text", "side."), event("text", ""), picture("a-2", TWO)])), want);
 });
+
+test("a change of the text's length shows what the session then has; refused, it stays as it was", async () => {
+  const playback = new PlaybackEngine(new FakeTransport());
+  const changed = { own: { length: "short" }, default: { length: "normal", style: "simple" } };
+  let refuses = false;
+  const asked: unknown[] = [];
+  const client = {
+    putApiEngineSessionsIdText: async (_id: string, change: unknown) => {
+      asked.push(change);
+      if (refuses) throw new Error("away");
+      return { data: changed };
+    },
+  };
+  const session = { client, id: "s1" } as unknown as Parameters<typeof playback.setText>[0];
+
+  assert.equal(await playback.setText(session, { length: "short" }), true);
+  assert.deepEqual(playback.state.text, changed);
+
+  refuses = true;
+  assert.equal(await playback.setText(session, { length: "" }), false);
+  assert.deepEqual(playback.state.text, changed);
+  assert.deepEqual(asked, [{ length: "short" }, { length: "" }]);
+});
+
+test("two quick picks reach the engine one after the other", async () => {
+  const playback = new PlaybackEngine(new FakeTransport());
+  const asked: unknown[] = [];
+  let answerFirst = () => {};
+  const client = {
+    putApiEngineSessionsIdText: async (_id: string, change: { length?: string; style?: string }) => {
+      asked.push(change);
+      if (asked.length === 1) await new Promise<void>((resolve) => (answerFirst = resolve));
+      return { data: { own: change, default: {} } };
+    },
+  };
+  const session = { client, id: "s1" } as unknown as Parameters<typeof playback.setText>[0];
+
+  const first = playback.setText(session, { length: "short" });
+  const second = playback.setText(session, { length: "long" });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.deepEqual(asked, [{ length: "short" }]);
+
+  answerFirst();
+  await Promise.all([first, second]);
+  assert.deepEqual(asked, [{ length: "short" }, { length: "long" }]);
+  assert.deepEqual(playback.state.text?.own, { length: "long" });
+});

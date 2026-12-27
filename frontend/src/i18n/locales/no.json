@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Administrer workshops og inviter deltakere til å samarbeide om spill.",
+        "tellingHint": "Spillerne kan selv velge lengde og stil. En endring gjelder for nye spill.",
         "title": "Workshops",
         "unnamedParticipant": "Deltaker uten navn",
         "unpause": "Ta workshopen av pause",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kvalitet",
         "title": "Klar til å spille?",
-        "whatIsKept": "Denne nettleseren husker lyd og trykk for å snakke; de andre innstillingene gjelder bare for dette spillet."
+        "whatIsKept": "Denne nettleseren husker lyd og trykk for å snakke; de andre innstillingene gjelder bare for dette spillet.",
+        "whatIsKeptWithText": "Tekstlengde og språkstil beholdes også for de neste spillene dine. Denne nettleseren husker lyd og trykk for å snakke; de andre innstillingene gjelder bare for dette spillet."
       },
       "title": "Velg et spill",
       "unfavorite": "Fjern fra favoritter",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Samtalen fortsetter",
       "soundOff": "Lyden er av: svarene kommer bare som tekst. Klikk for å slå den på.",
       "soundOn": "Lyden er på: svarene leses høyt. Klikk for å slå den av."
+    },
+    "telling": {
+      "automatic": "Automatisk ({{value}})",
+      "length": "Tekstlengde",
+      "lengthLong": "Lang",
+      "lengthNormal": "Normal",
+      "lengthShort": "Kort",
+      "style": "Språkstil",
+      "styleLiterary": "Litterær",
+      "styleNormal": "Normal",
+      "styleSimple": "Enkel"
     },
     "thinking": {
       "abstract": "Skaper…",

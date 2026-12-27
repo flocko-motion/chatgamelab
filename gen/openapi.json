@@ -810,6 +810,12 @@
           "share": {
             "type": "string"
           },
+          "text": {
+            "$ref": "#/components/schemas/TextChange"
+          },
+          "textDefault": {
+            "$ref": "#/components/schemas/Text"
+          },
           "wish": {
             "$ref": "#/components/schemas/Wish"
           }
@@ -4197,10 +4203,29 @@
               "$ref": "#/components/schemas/PlayOffer"
             },
             "type": "array"
+          },
+          "text": {
+            "$ref": "#/components/schemas/PlayTextView"
           }
         },
         "required": [
-          "offers"
+          "offers",
+          "text"
+        ],
+        "type": "object"
+      },
+      "PlayTextView": {
+        "properties": {
+          "default": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "own": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "required": [
+          "own",
+          "default"
         ],
         "type": "object"
       },
@@ -4907,6 +4932,36 @@
         ],
         "type": "object"
       },
+      "SessionLogResp": {
+        "properties": {
+          "log": {
+            "type": "string"
+          },
+          "transcript": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "transcript",
+          "log"
+        ],
+        "type": "object"
+      },
+      "SessionText": {
+        "properties": {
+          "default": {
+            "$ref": "#/components/schemas/Text"
+          },
+          "own": {
+            "$ref": "#/components/schemas/Text"
+          }
+        },
+        "required": [
+          "own",
+          "default"
+        ],
+        "type": "object"
+      },
       "SessionView": {
         "properties": {
           "apiKeyShareId": {
@@ -5251,6 +5306,9 @@
           "started": {
             "type": "boolean"
           },
+          "text": {
+            "$ref": "#/components/schemas/SessionText"
+          },
           "usage": {
             "$ref": "#/components/schemas/UsageReport"
           }
@@ -5259,7 +5317,8 @@
           "started",
           "phases",
           "props",
-          "usage"
+          "usage",
+          "text"
         ],
         "type": "object"
       },
@@ -5416,6 +5475,55 @@
           "reason"
         ],
         "type": "object"
+      },
+      "Text": {
+        "properties": {
+          "length": {
+            "$ref": "#/components/schemas/TextLength"
+          },
+          "style": {
+            "$ref": "#/components/schemas/TextStyle"
+          }
+        },
+        "type": "object"
+      },
+      "TextChange": {
+        "properties": {
+          "length": {
+            "$ref": "#/components/schemas/TextLength"
+          },
+          "style": {
+            "$ref": "#/components/schemas/TextStyle"
+          }
+        },
+        "type": "object"
+      },
+      "TextLength": {
+        "enum": [
+          "short",
+          "normal",
+          "long"
+        ],
+        "type": "string"
+      },
+      "TextRequest": {
+        "properties": {
+          "length": {
+            "$ref": "#/components/schemas/TextLength"
+          },
+          "style": {
+            "$ref": "#/components/schemas/TextStyle"
+          }
+        },
+        "type": "object"
+      },
+      "TextStyle": {
+        "enum": [
+          "simple",
+          "normal",
+          "literary"
+        ],
+        "type": "string"
       },
       "ThemeInfo": {
         "properties": {
@@ -5850,6 +5958,17 @@
         ],
         "type": "object"
       },
+      "UpdateMyTextReq": {
+        "properties": {
+          "length": {
+            "$ref": "#/components/schemas/TextLength"
+          },
+          "style": {
+            "$ref": "#/components/schemas/TextStyle"
+          }
+        },
+        "type": "object"
+      },
       "UpdateSiteBrandingReq": {
         "properties": {
           "branding": {
@@ -5987,6 +6106,12 @@
           },
           "showPublicGames": {
             "type": "boolean"
+          },
+          "textLength": {
+            "$ref": "#/components/schemas/TextLength"
+          },
+          "textStyle": {
+            "$ref": "#/components/schemas/TextStyle"
           }
         },
         "type": "object"
@@ -7348,6 +7473,12 @@
           },
           "showPublicGames": {
             "type": "boolean"
+          },
+          "textLength": {
+            "$ref": "#/components/schemas/TextLength"
+          },
+          "textStyle": {
+            "$ref": "#/components/schemas/TextStyle"
           }
         },
         "required": [
@@ -9664,6 +9795,64 @@
           }
         ],
         "summary": "Streams a session's events as server-sent events."
+      }
+    },
+    "/api/engine/sessions/{id}/text": {
+      "put": {
+        "description": "during play, and keeps it as its player's preference for later games.\n\nEach part left out stays as it is; an empty one ends the player's choice\nfor it, and what the embedding page or the workshop sets holds again. The\nsession takes the change from its next call.",
+        "operationId": "putApiEngineSessionsIdText",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionText"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Changes how long and in which style a session tells,"
       }
     },
     "/api/engine/sessions/{id}/toggles": {
@@ -14247,6 +14436,54 @@
         "summary": "Saves the player's response to the form that"
       }
     },
+    "/api/sessions/{id}/log": {
+      "get": {
+        "description": "looking into it: its transcript, and its log with every wire and model\ncall, each prompt as it was sent. On a dev server only; elsewhere there is\nno such route, as the log is not for the player.",
+        "operationId": "getApiSessionsIdLog",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionLogResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Answers a session as two texts, for a developer"
+      }
+    },
     "/api/sessions/{id}/snapshot": {
       "put": {
         "description": "and log, as a debug snapshot for the site's admin, and returns the\nsnapshot's id. The player's page asks for their consent first.\n\nA session has one snapshot: storing it again refreshes it under the same\nid. It takes no feedback form and leaves the session's feedback as it is.\nOpen to whom GetSessionFeedback is; where the session cannot be loaded now,\nnothing is stored (409, session_not_shareable).",
@@ -15623,6 +15860,53 @@
           }
         ],
         "summary": "Is the caller's own statistics: GetUserStatsEndpoint"
+      }
+    },
+    "/api/users/me/text": {
+      "patch": {
+        "description": "caller, in every game begun from now on, and answers with it as stored.\n\nLeft out: unchanged. Empty: no preference, so the workshop's default\napplies, else normal. Sessions already begun keep their own.",
+        "operationId": "patchApiUsersMeText",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMyTextReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Text"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Sets how long and in which style games tell the"
       }
     },
     "/api/users/new": {

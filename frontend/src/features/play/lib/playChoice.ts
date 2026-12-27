@@ -1,5 +1,5 @@
-import type { StartWishes } from "@/api/hooks";
-import type { HalfOption, Mode, PlayOffer, Tier, TierOption, Wish } from "@/api/types";
+import type { StartWishes, TextChoice } from "@/api/hooks";
+import type { HalfOption, Mode, PlayOffer, PlayOptionsResp, TextLength, TextStyle, Tier, TierOption, Wish } from "@/api/types";
 
 /**
  * What the player picked in the start panel's details: the key that pays,
@@ -59,21 +59,23 @@ export function panelView(offer: PlayOffer, wish: Wish): PanelView {
   };
 }
 
-/**
- * Whether the details have anything to offer: more than one key, more than
- * one tier, or pictures, sound or push-to-talk to switch. Without, only Play
- * remains.
- */
-export function hasDetails(offers: readonly PlayOffer[], choice: PlayChoice): boolean {
-  const offer = pickedOffer(offers, choice);
-  if (!offer) return false;
-  if (offers.length > 1 || offer.option.tiers.length > 1) return true;
-  const view = panelView(offer, choice.wish);
-  return view.imagesAllowed || view.soundAllowed || view.pushToTalkAllowed;
+/** The text length and style the panel shows: the player's choice, "" for none, and what holds then. */
+export interface TextView {
+  readonly length: TextLength | "";
+  readonly style: TextStyle | "";
+  readonly fallback: { readonly length: TextLength; readonly style: TextStyle };
 }
 
-/** What a start sends for the choice, in a half where the genre has one; nothing to pick sends only the half. */
-export function wishesFor(offers: readonly PlayOffer[], choice: PlayChoice, mode?: Mode): StartWishes {
-  const half = mode ? { mode } : {};
+export function textView(text: PlayOptionsResp["text"], changed: TextChoice): TextView {
+  return {
+    length: changed.length ?? text.own.length ?? "",
+    style: changed.style ?? text.own.style ?? "",
+    fallback: { length: text.default.length ?? "normal", style: text.default.style ?? "normal" },
+  };
+}
+
+/** What a start sends for the choice, in a half where the genre has one; with the text as changed; nothing to pick sends only those. */
+export function wishesFor(offers: readonly PlayOffer[], choice: PlayChoice, text: TextChoice, mode?: Mode): StartWishes {
+  const half = { ...(mode ? { mode } : {}), ...(Object.keys(text).length > 0 ? { text } : {}) };
   return offers.length > 0 ? { ...half, offer: choice.offer, wish: choice.wish } : half;
 }

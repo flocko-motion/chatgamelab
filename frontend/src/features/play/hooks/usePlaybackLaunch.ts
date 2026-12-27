@@ -4,14 +4,14 @@ import {
   useCreateSession,
   useFetchGame,
   useFetchGameSession,
-  useFetchPlayOffers,
+  useFetchPlayOptions,
   useFetchShareInfo,
   useOpenSession,
   type NewSession,
   type PlayTarget,
   type StartWishes,
 } from "@/api/hooks";
-import type { PlayOffer } from "@/api/types";
+import type { PlayOptionsResp } from "@/api/types";
 import {
   blocksContinue,
   problemFromError,
@@ -36,7 +36,7 @@ export type LaunchView =
   | {
       readonly kind: "ready";
       readonly what: PlayTarget;
-      readonly offers: readonly PlayOffer[];
+      readonly options: PlayOptionsResp;
     }
   | {
       readonly kind: "refused";
@@ -85,7 +85,7 @@ export function usePlaybackLaunch(
   const { mutateAsync: create } = useCreateSession();
   const { mutateAsync: open } = useOpenSession();
   const fetchShareInfo = useFetchShareInfo();
-  const fetchPlayOffers = useFetchPlayOffers();
+  const fetchPlayOptions = useFetchPlayOptions();
   const fetchGameSession = useFetchGameSession();
   const fetchGame = useFetchGame();
   // Bumped to run the launch again, as Try again does.
@@ -153,12 +153,12 @@ export function usePlaybackLaunch(
   const toStart = useCallback(
     async (what: PlayTarget): Promise<LaunchView> => {
       try {
-        return { kind: "ready", what, offers: await fetchPlayOffers(what) };
+        return { kind: "ready", what, options: await fetchPlayOptions(what) };
       } catch (thrown) {
         return { kind: "refused", problem: await problemFromError(thrown), when: "start" };
       }
     },
-    [fetchPlayOffers],
+    [fetchPlayOptions],
   );
 
   useEffect(() => {

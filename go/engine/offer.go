@@ -164,6 +164,12 @@ func Validate(spec SessionSpec, offers []Offer) []Issue {
 		}
 	}
 
+	for field, text := range map[string]Text{"text": spec.Text, "textDefault": spec.TextDefault} {
+		if err := text.Check(); err != nil {
+			report(SeverityError, field, "%v", err)
+		}
+	}
+
 	for i, value := range spec.Dice {
 		if value < 1 || value > 100 {
 			report(SeverityError, fmt.Sprintf("dice[%d]", i), "value %d: want 1 to 100", value)

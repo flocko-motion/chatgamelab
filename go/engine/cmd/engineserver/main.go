@@ -106,6 +106,8 @@ func main() {
 			spec.ID = newID()
 			spec.Language = req.Language
 			spec.Mode = req.Mode
+			spec.Text = spec.Text.With(req.Text)
+			spec.TextDefault = req.TextDefault.Or(spec.TextDefault)
 			if req.Wish != nil {
 				// The wish goes on the offer it names, or the first.
 				offer := usable[0]

@@ -3,7 +3,7 @@ import { useMantineTheme } from "@mantine/core";
 import { AppLayout, type AppLayoutProps } from "@/common/components/Layout";
 import { PlayerFeedback, type FeedbackDoor } from "@/features/feedback";
 import { RunningGame, type GameDoor } from "./components/RunningGame";
-import { useGameAsksForFeedback, useGameAsksForItself, useGameNeedsRoom } from "./hooks/useGameFrame";
+import { useGameAsksForFeedback, useGameAsksForItself, useGameNeedsRoom, useGameSpeaks } from "./hooks/useGameFrame";
 import { PlaybackHost } from "./PlaybackHost";
 import type { PlaybackTarget } from "./playback";
 
@@ -24,6 +24,7 @@ export function PlayPage({ target, navItems, headerProps, signedIn }: PlayPagePr
   const theme = useMantineTheme();
   const sessionId = target.kind === "session" ? target.id : null;
   const gameNeedsRoom = useGameNeedsRoom(sessionId);
+  const speaking = useGameSpeaks(sessionId);
   const [feedback, setFeedback] = useState<FeedbackDoor | null>(null);
   const [game, setGame] = useState<GameDoor | null>(null);
 
@@ -41,9 +42,16 @@ export function PlayPage({ target, navItems, headerProps, signedIn }: PlayPagePr
       headerProps={signedIn ? { ...headerProps, withoutTabBar: true } : { isSignedOut: true }}
     >
       <PlaybackHost target={target} held={!!feedback?.opened || !!game?.opened} entry={game?.entry ?? null} />
-      {sessionId && <PlayerFeedback key={sessionId} sessionId={sessionId} onChange={setFeedback} />}
+      {sessionId && (
+        <PlayerFeedback
+          key={`feedback-${sessionId}`}
+          sessionId={sessionId}
+          speaking={speaking}
+          onChange={setFeedback}
+        />
+      )}
       {/* Not for players who are not signed in. */}
-      {sessionId && signedIn && <RunningGame key={sessionId} sessionId={sessionId} onChange={setGame} />}
+      {sessionId && signedIn && <RunningGame key={`game-${sessionId}`} sessionId={sessionId} onChange={setGame} />}
     </AppLayout>
   );
 }

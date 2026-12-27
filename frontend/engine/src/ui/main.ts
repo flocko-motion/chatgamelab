@@ -15,6 +15,7 @@ import { gameEntry } from "../game-entry.js";
 import { feedbackLayer, mountFeedback } from "./feedback.js";
 import { mountHold } from "./hold.js";
 import { AudioIO, handedContext } from "./audio.js";
+import { Speaking, speaks } from "../speaking.js";
 import { SeatedVoice } from "./voice.js";
 import { HoldToTalk, keepSpace, LiveHold } from "./talk.js";
 import { Collapsibles } from "./collapse.js";
@@ -28,6 +29,7 @@ import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
 import { DebugSnapshot } from "./debug-snapshot.js";
 import { PicturesSwitch } from "./pictures.js";
+import { TellingLists } from "./telling.js";
 import { mountSettings } from "./settings.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -277,6 +279,12 @@ const pictures = new PicturesSwitch(required<HTMLButtonElement>("#pictures"), (o
   void playback.setToggle(session, "images", on),
 );
 
+const telling = new TellingLists(
+  required<HTMLSelectElement>("#text-length"),
+  required<HTMLSelectElement>("#text-style"),
+  (choice) => playback.setText(session, choice),
+);
+
 /** A remembered yes or no, or nothing for a choice never made in this browser. */
 function remembered(key: string): boolean | undefined {
   const kept = preferences.get(key);
@@ -334,6 +342,10 @@ required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
   view.setPushToTalk(pushToTalk);
 });
 
+// The web app keeps its feedback form back while the narrator speaks.
+const speaking = new Speaking((now) => tellPlatform({ type: "cgl-speaking", speaking: now }));
+audio.onSounding = () => speaking.set(speaks(playback.state, audio.sounding));
+
 playback.subscribe((state) => {
   document.title = pageTitle(state.topology?.title, siteName);
   view.render(state);
@@ -342,11 +354,13 @@ playback.subscribe((state) => {
     narrating = now;
     if (now !== null) audio.muted = !now;
   }
+  speaking.set(speaks(state, audio.sounding));
   // Paused, ended or switched off: whatever was held is let go.
   if (!view.holdsLive) liveHold.cancel();
   // Voice input went off, or the game cannot be played: a recording goes.
   if (!holdsToTalk(state) || hold.disabled) talk.cancel();
   pictures.render(state);
+  telling.render(state);
   details.refresh(state);
   insights.render(state);
   problems.render(state.journal);

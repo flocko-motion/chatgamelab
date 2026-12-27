@@ -3,6 +3,7 @@ package blocks_test
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -358,6 +359,33 @@ func TestConstraintFrequency(t *testing.T) {
 	}
 	if fmt.Sprint(carried) != "[true false false true]" {
 		t.Errorf("constraints carried %v, want on the first call and every third", carried)
+	}
+}
+
+// Changed constraints go with the very next call, whatever the frequency.
+func TestChangedConstraintsGoWithTheNextCall(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	adapter := &scriptedThread{}
+	thread := newThread(adapter)
+	b := startThreaded(t, thread, "expand")
+	b.SetConstraintFrequency(9)
+	b.Start(ctx)
+	for i := range 4 {
+		if i == 2 {
+			thread.SetConstraints("be brief")
+		}
+		b.TextInPort() <- "go"
+		receive(t, b.whole, fmt.Sprintf("reply %d", i))
+	}
+
+	var carried []string
+	for _, turn := range adapter.turns() {
+		carried = append(carried, turn.Constraints)
+	}
+	if want := []string{"NARRATION RULES must be respected: be kind", "", "be brief", ""}; !slices.Equal(carried, want) {
+		t.Errorf("constraints carried %q, want %q", carried, want)
 	}
 }
 

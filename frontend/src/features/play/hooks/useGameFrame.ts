@@ -8,9 +8,12 @@ import { useMediaQuery } from "@mantine/hooks";
 const LOW_SCREEN = "(min-width: 35rem) and (max-height: 30rem) and (pointer: coarse)";
 
 /** What a game's page says to the web app around it (its ui/embed.ts). */
-type GameMessage = { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" };
+type GameMessage =
+  | { type: "cgl-picture"; open: boolean }
+  | { type: "cgl-speaking"; speaking: boolean }
+  | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" };
 
-const HEARD: readonly GameMessage["type"][] = ["cgl-picture", "cgl-leave", "cgl-feedback", "cgl-game"];
+const HEARD: readonly GameMessage["type"][] = ["cgl-picture", "cgl-speaking", "cgl-leave", "cgl-feedback", "cgl-game"];
 
 /** Hears the game's page, on this origin and in a frame of this window. */
 function useGameMessages(onMessage: (message: GameMessage) => void): void {
@@ -42,6 +45,17 @@ export function useGameNeedsRoom(sessionId: string | null): boolean {
   // every session, the same one opened again too, starts with the bar.
   useEffect(() => () => setEnlarged(false), [sessionId]);
   return sessionId !== null && (low || enlarged);
+}
+
+/** Whether the game's narrator is speaking; never in a live conversation. */
+export function useGameSpeaks(sessionId: string | null): boolean {
+  const [speaking, setSpeaking] = useState(false);
+  useGameMessages((message) => {
+    if (message.type === "cgl-speaking") setSpeaking(message.speaking);
+  });
+  // A game's page that goes away falls silent without a word.
+  useEffect(() => () => setSpeaking(false), [sessionId]);
+  return speaking;
 }
 
 /** Leaves the game when its own back arrow is pressed. */

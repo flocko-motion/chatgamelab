@@ -562,6 +562,21 @@ func (s *FeedbackTestSuite) TestWhatTheResponsesCanBeNarrowedTo() {
 	s.Contains(forms, form.Name)
 }
 
+// A dev server hands a developer the session's log, each prompt as it was
+// sent; whoever may not play the session gets none.
+func (s *FeedbackTestSuite) TestADevServerHandsOutTheLog() {
+	w := s.world()
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	MustSucceed(w.guest.Say(session, "I wave at the ship"))
+	s.Eventually(func() bool {
+		return strings.Contains(Must(w.guest.SessionLog(session)).Transcript, "I wave at the ship")
+	}, 10*time.Second, 100*time.Millisecond)
+	s.Contains(Must(w.guest.SessionLog(session)).Log, "STRICT RULES: ")
+
+	_, err := s.CreateUser(testutil.Unique("log-stranger")).SessionLog(session)
+	s.Refused(err, testutil.CodeDenied)
+}
+
 // A debug snapshot is the session as text for the admin alone. It takes no
 // form, and creating it again refreshes it under the same id.
 func (s *FeedbackTestSuite) TestAPlayerCreatesADebugSnapshot() {

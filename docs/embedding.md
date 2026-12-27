@@ -87,8 +87,9 @@ others you add yourself.
 
 `data-mode`, `data-tier`, `data-images` and `data-sound` are wishes: a
 missing one means the game's default, and what the paying key does not
-allow gives way to the closest it does, without an error. The game starts
-straight away.
+allow gives way to the closest it does, without an error. `data-text-length`
+and `data-text-style` hold for every visitor who has not chosen their own.
+The game starts straight away.
 
 | Attribute on `[data-cgl-embed]` | Required | Meaning |
 |---|---|---|
@@ -100,6 +101,8 @@ straight away.
 | `data-tier` | no | `low`, `medium` or `high`: the quality the game plays at. |
 | `data-images` | no | `on` or `off`: whether the game draws pictures. |
 | `data-sound` | no | `on` or `off`: whether replies in a game played in turns are read aloud. Without it, the player's last choice in this browser holds. A live conversation always speaks. |
+| `data-text-length` | no | `auto`, `short`, `normal` or `long`: how much the game tells at a time. `auto`, or without it: the default of the game's workshop. |
+| `data-text-style` | no | `auto`, `simple`, `normal` or `literary`: the language style the game tells in, on top of its scenario's own; `simple` suits young players and learners. `auto`, or without it: the default of the game's workshop. |
 | `data-feedback` | no | `on`: a button opens a feedback form in the frame, where the game's workshop or the ChatGameLab site has set one. Without it, or in a small frame (part 5), there is no button. |
 | `data-css` | no | An `https` address of a stylesheet, loaded as well as the `<style data-cgl>` blocks. |
 | `data-title` | no | The frame's title for screen readers; otherwise the game's own page names it, in the player's language. |
