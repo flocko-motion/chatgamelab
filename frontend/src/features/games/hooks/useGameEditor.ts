@@ -3,14 +3,13 @@ import { useDeleteGame, useGame, useGameTemplate, usePickTheme, useUpdateGame } 
 import { useAdmin } from "@/common/hooks/useAdmin";
 import type { CreateGameReq, GameTemplate, GameView } from "@/api/types";
 import { AUTO_THEME, gameChanges, gameCreate, type GameFormFields } from "../lib/gameUpdate";
+import { fieldProblems, type RequiredField } from "../lib/editorPages";
 import type { CreateGameFormData } from "../types";
 import { useDrawCoverOnSave } from "./useGameCover";
+import { useGenreFields } from "./useGenreFields";
 
 /** Games without a genre are adventures. */
 export const DEFAULT_GENRE = "adventure";
-
-/** The longest game name. */
-export const NAME_MAX = 70;
 
 /** The sections of a game the caller may change; the server decides. */
 export interface GameEditRights {
@@ -115,7 +114,9 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
   const drawCoverOnSave = useDrawCoverOnSave();
 
   const [values, setValues] = useState<GameFormFields>(EMPTY);
-  const [nameError, setNameError] = useState<string | null>(null);
+  const shows = useGenreFields(values.genre);
+  // Set once the editor named a field that will not do yet.
+  const [showProblems, setShowProblems] = useState(false);
   // What the form started from: dirty checks and updates compare with it.
   const [loaded, setLoaded] = useState<GameFormFields | null>(null);
   // A new game sends what differs from the template.
@@ -148,7 +149,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
       templateValues.current = null;
       touched.current = {};
       setValues(EMPTY);
-      setNameError(null);
+      setShowProblems(false);
       return;
     }
     if (loaded) return;
@@ -172,7 +173,6 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     <K extends keyof GameFormFields>(field: K, value: GameFormFields[K]) => {
       if (!loaded) touched.current = { ...touched.current, [field]: value };
       setValues((v) => ({ ...v, [field]: value }));
-      if (field === "name") setNameError(null);
     },
     [loaded],
   );
@@ -193,14 +193,9 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     enabled: values.public ? rights.card || !wasPublic : !!game?.mayPublish,
   };
 
-  /** Whether the name will do; says why not, as a translation key. */
-  const checkName = useCallback((): boolean => {
-    const name = values.name.trim();
-    if (!name) setNameError("games.errors.nameRequired");
-    else if (name.length > NAME_MAX) setNameError("games.errors.nameTooLong");
-    else return true;
-    return false;
-  }, [values.name]);
+  // A new game needs every required field; a saved one only its name.
+  const problems = fieldProblems(values, shows);
+  const blocking = creating ? problems : problems.filter((p) => p.field === "name");
 
   const deleteGame = useDeleteGame();
   /** Deletes the game for good; the editor is done. */
@@ -241,7 +236,7 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
    */
   const save = async () => {
     if (saveLock.current) return;
-    if (!checkName()) return;
+    if (blocking.length > 0) return;
     if (creating ? !templateValues.current : !game?.id || !loaded) return;
     lockSave(true);
     const edited = await withTheme(trimmed(values));
@@ -299,9 +294,15 @@ export function useGameEditor({ gameId, opened, initialData, onCreate, onDone, i
     publicSwitch,
     /** An admin opened a game that is not theirs (a fact, for the warning). */
     adminAction: isAdmin && !creating && !isOwner,
-    /** A translation key when the name will not do. */
-    nameError,
-    checkName,
+    /** The required fields that will not do yet. */
+    problems,
+    /** Those of them that keep the game from being saved. */
+    blocking,
+    /** From now on, the fields that will not do yet say so themselves. */
+    markProblems: () => setShowProblems(true),
+    /** What a field that will not do yet says, as a translation key; none until they are marked. */
+    fieldError: (field: RequiredField) =>
+      showProblems ? problems.find((p) => p.field === field)?.textKey : undefined,
     save,
     /** A save is under way (picking the theme included), or done and the editor closing. */
     saving: locked,

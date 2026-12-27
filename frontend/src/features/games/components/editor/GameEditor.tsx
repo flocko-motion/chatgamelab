@@ -124,14 +124,17 @@ function EditorWindow(
     editor.values.systemMessageScenario,
     hasCustomVoice(editor.values.voices, voiceSlots),
   );
-  const review = useGameReview(editor.values);
+  const review = useGameReview(editor);
   const { adminAction } = editor;
 
-  // Every page opens at its top.
+  // Every page opens at its top, or at the first field that will not do yet.
   const body = useRef<HTMLDivElement>(null);
   const viewKey = nav.view.kind === "page" ? nav.view.page : nav.view.kind;
   useEffect(() => {
     body.current?.scrollTo({ top: 0 });
+    // Later than the coach's dialog, which gives the focus back as it closes.
+    const focus = setTimeout(() => body.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus(), 50);
+    return () => clearTimeout(focus);
   }, [viewKey]);
 
   const close = async () => {
@@ -176,6 +179,7 @@ function EditorWindow(
             phone={phone}
             saveAsOwn={!!props.saveAsOwn}
             saving={editor.saving || (editor.creating && !!props.createLoading)}
+            onSave={review.save}
             reviewing={review.asking}
             onReview={review.ask}
             onCancel={close}
@@ -344,6 +348,7 @@ interface FooterProps {
   phone: boolean;
   saveAsOwn: boolean;
   saving: boolean;
+  onSave: () => void;
   reviewing: boolean;
   onReview: () => void;
   onCancel: () => void;
@@ -356,7 +361,7 @@ interface FooterProps {
  * Save (on a phone the × cancels); someone else's game: Close and Make my
  * copy.
  */
-function Footer({ view, editor, nav, phone, saveAsOwn, saving, reviewing, onReview, onCancel, onCopy }: FooterProps) {
+function Footer({ view, editor, nav, phone, saveAsOwn, saving, onSave, reviewing, onReview, onCancel, onCopy }: FooterProps) {
   const { t } = useTranslation("common");
   let buttons: ReactNode;
   if (view.kind === "page") {
@@ -394,7 +399,7 @@ function Footer({ view, editor, nav, phone, saveAsOwn, saving, reviewing, onRevi
         >
           {t("games.editor.review.button")}
         </GenericButtonWithText>
-        <ActionButton onClick={editor.save} loading={saving} disabled={editor.creating && !nav.allDone}>
+        <ActionButton onClick={onSave} loading={saving}>
           {save}
         </ActionButton>
       </>

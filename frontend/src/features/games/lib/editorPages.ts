@@ -30,29 +30,51 @@ export function editorPages(saved: boolean, shows: (field: GameField) => boolean
 
 const filled = (s: string) => s.trim() !== "";
 
+/** The longest game name. */
+export const NAME_MAX = 70;
+
+/** A field a section requires; a Duo's two characters count one by one. */
+export type RequiredField =
+  | "name"
+  | "systemMessageScenario"
+  | "secondCharacter"
+  | "systemMessageGameStart"
+  | "imageStyle";
+
+/** A required field that will not do yet: its section, and what to do, as a translation key. */
+export interface FieldProblem {
+  page: EditorPage;
+  field: RequiredField;
+  textKey: string;
+}
+
 /**
- * Whether a section is done (its green check): every field it requires is
- * filled in. A section that requires nothing (Sound, Sharing) is done once
- * it has been opened, or when the game is saved already.
+ * What keeps the sections from being done, in the order of the editor. A
+ * section without required fields (Sound, Sharing) never has a problem.
  */
-export function pageDone(
-  page: EditorPage,
-  values: GameFormFields,
-  shows: (field: GameField) => boolean,
-  opened: boolean,
-  saved: boolean,
-): boolean {
-  switch (page) {
-    case "card":
-      return filled(values.name);
-    case "story":
-      return filled(values.systemMessageScenario) && filled(values.systemMessageGameStart);
-    case "look":
-      return !shows("imageStyle") || filled(values.imageStyle);
-    case "sound":
-    case "sharing":
-      return opened || saved;
+export function fieldProblems(values: GameFormFields, shows: (field: GameField) => boolean): FieldProblem[] {
+  const problems: FieldProblem[] = [];
+  const wording = genreWording(values.genre);
+  const require = (page: EditorPage, field: RequiredField, text: string) => {
+    if (filled(text)) return;
+    // A Duo's sentence on its characters names both.
+    const said = field === "secondCharacter" ? "systemMessageScenario" : field;
+    problems.push({ page, field, textKey: `games.editor.review.missing.${wording}.${said}` });
+  };
+  require("card", "name", values.name);
+  if (values.name.trim().length > NAME_MAX) {
+    problems.push({ page: "card", field: "name", textKey: "games.errors.nameTooLong" });
   }
+  if (wording === "duo") {
+    const [first, second] = splitDuo(values.systemMessageScenario);
+    require("story", "systemMessageScenario", first);
+    require("story", "secondCharacter", second);
+  } else {
+    require("story", "systemMessageScenario", values.systemMessageScenario);
+  }
+  require("story", "systemMessageGameStart", values.systemMessageGameStart);
+  if (shows("imageStyle")) require("look", "imageStyle", values.imageStyle);
+  return problems;
 }
 
 /** The section that holds a field of the game, as the review names it. */

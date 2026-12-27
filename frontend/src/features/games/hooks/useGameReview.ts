@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReviewGame } from "@/api/hooks";
-import { genreWording, pageOfField, type EditorPage } from "../lib/editorPages";
-import type { GameFormFields } from "../lib/gameUpdate";
+import { genreWording, pageOfField, type EditorPage, type FieldProblem } from "../lib/editorPages";
+import type { GameEditor } from "./useGameEditor";
 
 /** The coach's answer: one point, the section it is about (none: nothing to fix). */
 export interface ReviewNote {
@@ -13,17 +13,34 @@ export interface ReviewNote {
 }
 
 /**
- * The editor's coach: a fast model looks at the form as it is and answers
- * with the one point most worth fixing, in the caller's language. An empty
- * required field is said in the editor's own words. A review that cannot
- * be made says so quietly; it never stands in the way of saving.
+ * The editor's coach. A required field that will not do yet is named at
+ * once, in the editor's own words, by a review and by a save it stands in
+ * the way of. Past that, a review has a fast model look at the form as it is
+ * and answer with the one point most worth fixing, in the caller's language;
+ * one that cannot be made says so quietly and never stands in the way of
+ * saving.
  */
-export function useGameReview(values: GameFormFields) {
+export function useGameReview(editor: GameEditor) {
+  const { values } = editor;
   const { t } = useTranslation("common");
   const review = useReviewGame();
   const [note, setNote] = useState<ReviewNote | null>(null);
 
+  /** Names the first of the problems; false when there is none. */
+  const name = (problems: FieldProblem[]): boolean => {
+    if (problems.length === 0) return false;
+    editor.markProblems();
+    setNote({ page: problems[0].page, text: t(problems[0].textKey) });
+    return true;
+  };
+
+  /** Saves the game, unless a field stands in the way. */
+  const save = () => {
+    if (!name(editor.blocking)) void editor.save();
+  };
+
   const ask = async () => {
+    if (name(editor.problems)) return;
     setNote(null);
     try {
       const point = await review.mutateAsync({
@@ -49,6 +66,7 @@ export function useGameReview(values: GameFormFields) {
   };
 
   return {
+    save,
     ask,
     asking: review.isPending,
     note,
