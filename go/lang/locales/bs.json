@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Povratne informacije",
-        "consentNeeded": "Sesija se šalje samo ako pristanete.",
+        "consentNeeded": "Da sačuvate povratne informacije, pristanite ili uklonite kvačicu kod „{{option}}“.",
         "decline": "Ne želim",
         "includeSession": "Uključi moju sesiju",
         "later": "Pitaj me kasnije:",
@@ -725,7 +725,7 @@
         "save": "Sačuvaj povratne informacije",
         "saveFailed": "Povratne informacije nisu sačuvane. Pokušajte ponovo.",
         "shareHint": "Pošaljite dosadašnji razgovor uz svoje povratne informacije: pomaže nam da otkrijemo šta je pošlo po zlu.",
-        "shareTitle": "Podijelite svoju igru s nama",
+        "shareTitle": "Podijelite svoju sesiju s nama",
         "thanks": "Hvala na povratnim informacijama!",
         "title": "Vaše povratne informacije"
       },

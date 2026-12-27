@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Feedback",
-        "consentNeeded": "De sessie wordt alleen meegestuurd als je akkoord gaat.",
+        "consentNeeded": "Ga akkoord of vink ‘{{option}}’ uit om je feedback op te slaan.",
         "decline": "Ik wil niet",
         "includeSession": "Mijn sessie meesturen",
         "later": "Vraag het me later:",
@@ -725,7 +725,7 @@
         "save": "Feedback opslaan",
         "saveFailed": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
         "shareHint": "Stuur het gesprek tot nu toe mee met je feedback: het helpt ons te ontdekken wat er misging.",
-        "shareTitle": "Deel je spel met ons",
+        "shareTitle": "Deel je sessie met ons",
         "thanks": "Bedankt voor je feedback!",
         "title": "Jouw feedback"
       },

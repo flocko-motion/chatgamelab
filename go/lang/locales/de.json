@@ -2128,10 +2128,10 @@
       "player": {
         "button": "Feedback",
         "title": "Dein Feedback",
-        "shareTitle": "Teile dein Spiel mit uns",
+        "shareTitle": "Teile deine Sitzung mit uns",
         "shareHint": "Schick das bisherige Gespräch mit deinem Feedback mit: Es hilft uns herauszufinden, was schiefgelaufen ist.",
         "includeSession": "Meine Sitzung mitschicken",
-        "consentNeeded": "Die Sitzung wird nur mitgeschickt, wenn du zustimmst.",
+        "consentNeeded": "Um dein Feedback zu speichern, stimme zu oder entferne das Häkchen bei „{{option}}“.",
         "save": "Feedback speichern",
         "thanks": "Danke für dein Feedback!",
         "saveFailed": "Dein Feedback konnte nicht gespeichert werden. Bitte versuche es noch einmal.",

@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Tilbakemelding",
-        "consentNeeded": "Økten sendes bare med hvis du samtykker.",
+        "consentNeeded": "For å lagre tilbakemeldingen må du samtykke eller fjerne haken ved «{{option}}».",
         "decline": "Jeg vil ikke",
         "includeSession": "Legg ved økten min",
         "later": "Spør meg senere:",
@@ -725,7 +725,7 @@
         "save": "Lagre tilbakemelding",
         "saveFailed": "Tilbakemeldingen kunne ikke lagres. Prøv igjen.",
         "shareHint": "Send samtalen så langt sammen med tilbakemeldingen din: Den hjelper oss å finne ut hva som gikk galt.",
-        "shareTitle": "Del spillet ditt med oss",
+        "shareTitle": "Del økten din med oss",
         "thanks": "Takk for tilbakemeldingen!",
         "title": "Din tilbakemelding"
       },

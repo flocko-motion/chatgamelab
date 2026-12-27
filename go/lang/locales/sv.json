@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Feedback",
-        "consentNeeded": "Sessionen skickas bara med om du godkänner det.",
+        "consentNeeded": "För att spara din feedback behöver du godkänna detta eller avmarkera ”{{option}}”.",
         "decline": "Jag vill inte",
         "includeSession": "Skicka med min session",
         "later": "Fråga mig senare:",
@@ -725,7 +725,7 @@
         "save": "Spara feedback",
         "saveFailed": "Din feedback kunde inte sparas. Försök igen.",
         "shareHint": "Skicka samtalet hittills tillsammans med din feedback: det hjälper oss att ta reda på vad som gick fel.",
-        "shareTitle": "Dela ditt spel med oss",
+        "shareTitle": "Dela din session med oss",
         "thanks": "Tack för din feedback!",
         "title": "Din feedback"
       },

@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Opiniones",
-        "consentNeeded": "La sesión solo se envía si das tu consentimiento.",
+        "consentNeeded": "Para guardar tu opinión, da tu consentimiento o desmarca «{{option}}».",
         "decline": "No quiero",
         "includeSession": "Incluir mi sesión",
         "later": "Preguntarme más tarde:",
@@ -725,7 +725,7 @@
         "save": "Guardar opinión",
         "saveFailed": "No se ha podido guardar tu opinión. Inténtalo de nuevo.",
         "shareHint": "Envía la conversación hasta ahora junto con tu opinión: nos ayuda a descubrir qué ha fallado.",
-        "shareTitle": "Comparte tu partida con nosotros",
+        "shareTitle": "Comparte tu sesión con nosotros",
         "thanks": "¡Gracias por tu opinión!",
         "title": "Tu opinión"
       },

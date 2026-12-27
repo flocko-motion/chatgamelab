@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Masukan",
-        "consentNeeded": "Sesi hanya dikirim jika Anda setuju.",
+        "consentNeeded": "Untuk menyimpan masukan Anda, setujui ini atau hapus centang “{{option}}”.",
         "decline": "Saya tidak mau",
         "includeSession": "Sertakan sesi saya",
         "later": "Tanyakan nanti:",
@@ -725,7 +725,7 @@
         "save": "Simpan masukan",
         "saveFailed": "Masukan Anda tidak dapat disimpan. Silakan coba lagi.",
         "shareHint": "Kirim percakapan sejauh ini bersama masukan Anda: ini membantu kami menemukan apa yang salah.",
-        "shareTitle": "Bagikan permainan Anda dengan kami",
+        "shareTitle": "Bagikan sesi Anda dengan kami",
         "thanks": "Terima kasih atas masukan Anda!",
         "title": "Masukan Anda"
       },

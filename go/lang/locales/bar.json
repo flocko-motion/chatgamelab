@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Feedback",
-        "consentNeeded": "De Session werd bloß mitgschickt, wennst zuastimmst.",
+        "consentNeeded": "Zum Feedback speichan stimm zua oda duas Hackal bei „{{option}}“ weg.",
         "decline": "I mog ned",
         "includeSession": "Mei Session mitschicka",
         "later": "Später frogn:",
@@ -725,7 +725,7 @@
         "save": "Feedback speichan",
         "saveFailed": "Dei Feedback hod ned gspeichat wern kenna. Probier's bittschee no amoi.",
         "shareHint": "Schick des bisherige Gspräch mit deim Feedback mit: Des huift uns rauszfindn, wos schiafganga is.",
-        "shareTitle": "Teil dei Spui mit uns",
+        "shareTitle": "Teil dei Session mit uns",
         "thanks": "Dank da schee fia dei Feedback!",
         "title": "Dei Feedback"
       },

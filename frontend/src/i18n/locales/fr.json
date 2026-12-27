@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Avis",
-        "consentNeeded": "La session n’est envoyée que si vous êtes d’accord.",
+        "consentNeeded": "Pour enregistrer votre avis, donnez votre accord ou décochez « {{option}} ».",
         "decline": "Je ne veux pas",
         "includeSession": "Joindre ma session",
         "later": "Me demander plus tard :",
@@ -725,7 +725,7 @@
         "save": "Enregistrer mon avis",
         "saveFailed": "Votre avis n’a pas pu être enregistré. Réessayez.",
         "shareHint": "Envoyez la conversation jusqu’ici avec votre avis : elle nous aide à trouver ce qui n’a pas marché.",
-        "shareTitle": "Partagez votre partie avec nous",
+        "shareTitle": "Partagez votre session avec nous",
         "thanks": "Merci pour votre avis !",
         "title": "Votre avis"
       },

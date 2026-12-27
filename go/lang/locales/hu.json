@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Visszajelzés",
-        "consentNeeded": "A munkamenetet csak akkor küldjük el, ha beleegyezel.",
+        "consentNeeded": "A visszajelzésed mentéséhez egyezz bele, vagy vedd ki a pipát innen: „{{option}}”.",
         "decline": "Nem szeretnék",
         "includeSession": "A munkamenetem csatolása",
         "later": "Kérdezz később:",
@@ -725,7 +725,7 @@
         "save": "Visszajelzés mentése",
         "saveFailed": "A visszajelzésedet nem sikerült menteni. Próbáld meg újra.",
         "shareHint": "Küldd el a visszajelzéseddel együtt az eddigi beszélgetést: segít kideríteni, mi ment félre.",
-        "shareTitle": "Oszd meg velünk a játékodat",
+        "shareTitle": "Oszd meg velünk a munkamenetedet",
         "thanks": "Köszönjük a visszajelzésed!",
         "title": "A visszajelzésed"
       },

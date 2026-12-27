@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Palaute",
-        "consentNeeded": "Sessio lähetetään mukana vain, jos hyväksyt sen.",
+        "consentNeeded": "Tallenna palautteesi hyväksymällä tämä tai poistamalla valinta kohdasta ”{{option}}”.",
         "decline": "En halua",
         "includeSession": "Liitä mukaan sessioni",
         "later": "Kysy myöhemmin:",
@@ -725,7 +725,7 @@
         "save": "Tallenna palaute",
         "saveFailed": "Palautetta ei voitu tallentaa. Yritä uudelleen.",
         "shareHint": "Lähetä tähänastinen keskustelu palautteesi mukana: se auttaa meitä selvittämään, mikä meni vikaan.",
-        "shareTitle": "Jaa pelisi kanssamme",
+        "shareTitle": "Jaa sessiosi kanssamme",
         "thanks": "Kiitos palautteestasi!",
         "title": "Palautteesi"
       },
