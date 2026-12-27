@@ -274,6 +274,7 @@ export {
   useDeleteFeedbackResponse,
   useDeleteFeedbackResponses,
   useExportFeedback,
+  FEEDBACK_SNAPSHOTS_FILTER,
   feedbackFormFilter,
   feedbackWorkshopFilter,
   type FeedbackResponseListSort,

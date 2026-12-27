@@ -29,6 +29,11 @@ import (
 // engine.PublicSessionID, as the session's transcript and log are: the
 // session's own id never leaves the core with a response, since a share-link
 // guest's session is open to whoever holds it.
+//
+// A debug snapshot (#714) is a response without a form: the session as text,
+// for the admin to look into a problem. A session has one beside its
+// response, known by an id of its own. Without a form it is no
+// organisation's, so only who may read every response sees it.
 
 // maxFeedbackAnswer is the longest a text answer may be, in characters.
 const maxFeedbackAnswer = 10000
@@ -44,6 +49,8 @@ const (
 	FeedbackByButton  FeedbackTrigger = "button"
 	FeedbackByTimer   FeedbackTrigger = "timer"
 	FeedbackByLeaving FeedbackTrigger = "leaving"
+	// FeedbackSnapshot marks a debug snapshot, which no form opened.
+	FeedbackSnapshot FeedbackTrigger = "snapshot"
 )
 
 // FeedbackTexts are the site's texts beside every form; empty: the web
@@ -217,6 +224,28 @@ func SaveFeedback(ctx context.Context, session uuid.UUID, d FeedbackDraft) (*Ses
 	return ReadSessionFeedback(ctx, session)
 }
 
+// SaveDebugSnapshot stores a session as text, from the engine, for the admin,
+// and answers the snapshot's id: {Create, FeedbackResponse}. Saving it again
+// refreshes it under the same id. It takes no form and leaves the session's
+// response as it is.
+func SaveDebugSnapshot(ctx context.Context, session uuid.UUID, texts SharedSession) (uuid.UUID, error) {
+	s, err := openFeedbackSession(ctx, session)
+	if err != nil {
+		return uuid.Nil, err
+	}
+	id, err := store.Queries().V2SaveDebugSnapshot(ctx, db.V2SaveDebugSnapshotParams{
+		SessionID: session, GameID: s.row.GameID, GameName: s.row.GameName,
+		WorkshopID: s.row.WorkshopID, WorkshopName: s.row.WorkshopName,
+		Transcript: texts.Transcript, Log: texts.Log,
+	})
+	if err != nil {
+		return uuid.Nil, err
+	}
+	// neither who nor which session, as with a response
+	log.Info("debug snapshot saved", "snapshot_id", id)
+	return id, nil
+}
+
 // answersTo are the answers as stored: in the form's order, each with its
 // question's wording, the unanswered left out. Answers that do not fit the
 // questions are to a form edited meanwhile, and refused as such.
@@ -268,8 +297,8 @@ func feedbackAnswersOf(raw json.RawMessage) ([]FeedbackAnswer, error) {
 // lists it: where, when and how it was given.
 type FeedbackResponse struct {
 	ID               uuid.UUID
-	FormID           uuid.UUID
-	FormName         string
+	FormID           *uuid.UUID // nil: a debug snapshot
+	FormName         *string
 	OrganisationID   *uuid.UUID // the form's; nil: the site's
 	OrganisationName *string
 	GameID           uuid.UUID
@@ -287,6 +316,9 @@ type FeedbackResponse struct {
 // MayDelete says whether the caller may delete it: {Delete,
 // FeedbackResponse}.
 func (r *FeedbackResponse) MayDelete() bool { return r.mayDelete }
+
+// IsSnapshot says whether it is a debug snapshot, which answers no form.
+func (r *FeedbackResponse) IsSnapshot() bool { return r.FormID == nil }
 
 // FeedbackResponseTexts is one response with what it says.
 type FeedbackResponseTexts struct {
@@ -331,7 +363,7 @@ func loadFeedbackResponses(ctx context.Context, p db.V2FeedbackResponsesParams) 
 	responses := make([]*FeedbackResponse, len(rows))
 	for i, r := range rows {
 		responses[i] = &FeedbackResponse{
-			ID: r.ID, FormID: r.FormID, FormName: r.FormName,
+			ID: r.ID, FormID: ptrUUID(r.FormID), FormName: nullString(r.FormName),
 			OrganisationID: ptrUUID(r.InstitutionID), OrganisationName: nullString(r.OrganisationName),
 			GameID: r.GameID, GameName: r.GameName, WorkshopID: ptrUUID(r.WorkshopID), WorkshopName: nullString(r.WorkshopName),
 			Trigger: FeedbackTrigger(r.Trigger), SessionShared: r.SessionShared,
@@ -344,16 +376,19 @@ func loadFeedbackResponses(ctx context.Context, p db.V2FeedbackResponsesParams) 
 const (
 	feedbackByForm     = "form:"
 	feedbackByWorkshop = "workshop:"
+	feedbackSnapshots  = "snapshots"
 )
 
 // FeedbackResponses is the list of the responses the caller may list:
-// {List, FeedbackResponse}. "form:<id>" and "workshop:<id>" narrow it.
+// {List, FeedbackResponse}. "form:<id>", "workshop:<id>" and "snapshots", the
+// debug snapshots, narrow it.
 var FeedbackResponses Lister[*FeedbackResponse] = feedbackResponses{}
 
 type feedbackResponses struct{}
 
 func (feedbackResponses) Spec() ListSpec {
 	return ListSpec{
+		Filters:        []string{feedbackSnapshots},
 		FilterFamilies: []string{feedbackByForm, feedbackByWorkshop},
 		Sorts:          []string{"createdAt", "form", "workshop", "game"},
 		DefaultSort:    "createdAt",
@@ -364,6 +399,10 @@ func (feedbackResponses) Spec() ListSpec {
 func (feedbackResponses) Query(ctx context.Context, q ListQuery) (Page[*FeedbackResponse], error) {
 	p := listFeedbackResponsesGates(ctx)
 	for _, f := range q.Filter {
+		if f == feedbackSnapshots {
+			p.OnlySnapshots = true
+			continue
+		}
 		family, raw, _ := strings.Cut(f, ":")
 		id, err := uuid.Parse(raw)
 		if err != nil {
@@ -379,14 +418,21 @@ func (feedbackResponses) Query(ctx context.Context, q ListQuery) (Page[*Feedback
 	if err != nil {
 		return Page[*FeedbackResponse]{}, err
 	}
+	// Only a whole id finds a response by it: a short word is in many ids by
+	// chance, and what a search shows is deleted together.
+	_, notID := uuid.Parse(strings.TrimSpace(q.Search))
 	return pageItems(all, q, itemRules[*FeedbackResponse]{
 		search: func(r *FeedbackResponse) []string {
-			return []string{r.FormName, r.GameName, deref(r.WorkshopName), deref(r.OrganisationName)}
+			texts := []string{deref(r.FormName), r.GameName, deref(r.WorkshopName), deref(r.OrganisationName)}
+			if notID == nil {
+				texts = append(texts, r.ID.String())
+			}
+			return texts
 		},
 		filter: keepAll[*FeedbackResponse],
 		sorts: map[string]func(a, b *FeedbackResponse) int{
 			"createdAt": byValue(func(r *FeedbackResponse) int64 { return r.CreatedAt.UnixNano() }),
-			"form":      byText(func(r *FeedbackResponse) string { return r.FormName }),
+			"form":      byText(func(r *FeedbackResponse) string { return deref(r.FormName) }),
 			"workshop":  byText(func(r *FeedbackResponse) string { return deref(r.WorkshopName) }),
 			"game":      byText(func(r *FeedbackResponse) string { return r.GameName }),
 		},

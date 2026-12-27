@@ -23,9 +23,10 @@ export interface FeedbackSelection {
   search?: string;
 }
 
-/** The server filters that narrow the responses to a form, or to a workshop. */
+/** The server filters that narrow the responses to a form, to a workshop, or to the debug snapshots. */
 export const feedbackFormFilter = (formId: string) => `form:${formId}`;
 export const feedbackWorkshopFilter = (workshopId: string) => `workshop:${workshopId}`;
+export const FEEDBACK_SNAPSHOTS_FILTER = "snapshots";
 
 // A list's parameters come from presets typed by the server's enums; the
 // server refuses what it does not know.

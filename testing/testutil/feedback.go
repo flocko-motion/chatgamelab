@@ -155,6 +155,13 @@ func (c caller) GiveFeedbackSharingSession(sessionID string, answers ...Feedback
 	return c.saveFeedback("button", sessionID, true, answers)
 }
 
+// CreateDebugSnapshot stores a session as a debug snapshot, with consent, and
+// answers the snapshot's id.
+func (c caller) CreateDebugSnapshot(sessionID string) (string, error) {
+	snapshot, err := decode[apiclient.DebugSnapshotResp](c.api.PutApiSessionsIdSnapshotWithResponse(ctx(), sessionID))
+	return snapshot.Id.String(), err
+}
+
 func (c caller) saveFeedback(trigger, sessionID string, share bool, answers []FeedbackAnswer) (SessionFeedback, error) {
 	if answers == nil {
 		answers = []FeedbackAnswer{}
@@ -167,6 +174,9 @@ func (c caller) saveFeedback(trigger, sessionID string, share bool, answers []Fe
 // OfForm and OfWorkshop are the filters of the responses.
 func OfForm(form FeedbackForm) string     { return "form:" + form.Id.String() }
 func OfWorkshop(workshopID string) string { return "workshop:" + workshopID }
+
+// DebugSnapshots is the filter that keeps only the debug snapshots.
+const DebugSnapshots = "snapshots"
 
 // ListFeedbackResponses is the responses the caller may see, narrowed by
 // filters.
@@ -198,6 +208,13 @@ func (c caller) FeedbackResponseChoices() (forms, workshops []string, err error)
 		workshops = append(workshops, w.Name)
 	}
 	return forms, workshops, err
+}
+
+// OffersDebugSnapshots says whether the responses can be narrowed to debug
+// snapshots.
+func (c caller) OffersDebugSnapshots() (bool, error) {
+	v, err := decode[apiclient.FeedbackResponseChoicesView](c.api.GetApiFeedbackResponsesChoicesWithResponse(ctx()))
+	return v.Snapshots, err
 }
 
 // DownloadFeedback is the zip of the responses the filters keep: its files'

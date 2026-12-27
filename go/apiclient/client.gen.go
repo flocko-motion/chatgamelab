@@ -175,9 +175,10 @@ func (e FeedbackResponseSort) Valid() bool {
 
 // Defines values for FeedbackTrigger.
 const (
-	FeedbackTriggerButton  FeedbackTrigger = "button"
-	FeedbackTriggerLeaving FeedbackTrigger = "leaving"
-	FeedbackTriggerTimer   FeedbackTrigger = "timer"
+	FeedbackTriggerButton   FeedbackTrigger = "button"
+	FeedbackTriggerLeaving  FeedbackTrigger = "leaving"
+	FeedbackTriggerSnapshot FeedbackTrigger = "snapshot"
+	FeedbackTriggerTimer    FeedbackTrigger = "timer"
 )
 
 // Valid indicates whether the value is a known member of the FeedbackTrigger enum.
@@ -186,6 +187,8 @@ func (e FeedbackTrigger) Valid() bool {
 	case FeedbackTriggerButton:
 		return true
 	case FeedbackTriggerLeaving:
+		return true
+	case FeedbackTriggerSnapshot:
 		return true
 	case FeedbackTriggerTimer:
 		return true
@@ -1463,6 +1466,11 @@ type CreateWorkshopReq struct {
 	Public        bool    `json:"public"`
 }
 
+// DebugSnapshotResp defines model for DebugSnapshotResp.
+type DebugSnapshotResp struct {
+	Id openapi_types.UUID `json:"id"`
+}
+
 // DeclarationResp defines model for DeclarationResp.
 type DeclarationResp struct {
 	BindingLanguage            string                      `json:"bindingLanguage"`
@@ -1609,6 +1617,7 @@ type FeedbackQuestionView struct {
 // FeedbackResponseChoicesView defines model for FeedbackResponseChoicesView.
 type FeedbackResponseChoicesView struct {
 	Forms     []FeedbackFormChoice `json:"forms"`
+	Snapshots bool                 `json:"snapshots"`
 	Workshops []NamedRef           `json:"workshops"`
 }
 
@@ -1616,7 +1625,7 @@ type FeedbackResponseChoicesView struct {
 type FeedbackResponseDetailView struct {
 	Answers       []FeedbackAnswerView `json:"answers"`
 	CreatedAt     time.Time            `json:"createdAt"`
-	Form          NamedRef             `json:"form"`
+	Form          *NamedRef            `json:"form,omitempty"`
 	Game          NamedRef             `json:"game"`
 	Id            openapi_types.UUID   `json:"id"`
 	Institution   *NamedRef            `json:"institution,omitempty"`
@@ -1635,7 +1644,7 @@ type FeedbackResponseSort string
 // FeedbackResponseView defines model for FeedbackResponseView.
 type FeedbackResponseView struct {
 	CreatedAt     time.Time          `json:"createdAt"`
-	Form          NamedRef           `json:"form"`
+	Form          *NamedRef          `json:"form,omitempty"`
 	Game          NamedRef           `json:"game"`
 	Id            openapi_types.UUID `json:"id"`
 	Institution   *NamedRef          `json:"institution,omitempty"`
@@ -4749,7 +4758,7 @@ type ClientInterface interface {
 	// GetApiFeedbackResponses Lists a page of the feedback responses the
 	//
 	// caller may list, and the total: a head or staff those to their
-	// organisation's forms, an admin every one.
+	// organisation's forms, an admin every one, debug snapshots included.
 	//
 	// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
 	GetApiFeedbackResponses(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -4762,7 +4771,9 @@ type ClientInterface interface {
 	// Corresponds with GET /api/feedback/responses/choices (the `GetApiFeedbackResponsesChoices` operationId).
 	GetApiFeedbackResponsesChoices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApiFeedbackResponsesZip Downloads feedback responses as a zip.
+	// GetApiFeedbackResponsesZip Downloads feedback responses as a zip, debug
+	//
+	// snapshots among them.
 	//
 	// It takes the list's filter and search as query parameters and holds every
 	// response the list shows for them: <id>.yaml each, <id>.transcript.txt and
@@ -5741,6 +5752,19 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
 	PutApiSessionsIdFeedback(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSessionsIdSnapshot Stores the session as it is now, its transcript
+	//
+	// and log, as a debug snapshot for the site's admin, and returns the
+	// snapshot's id. The player's page asks for their consent first.
+	//
+	// A session has one snapshot: storing it again refreshes it under the same
+	// id. It takes no feedback form and leaves the session's feedback as it is.
+	// Open to whom GetSessionFeedback is; where the session cannot be loaded now,
+	// nothing is stored (409, session_not_shareable).
+	//
+	// Corresponds with PUT /api/sessions/{id}/snapshot (the `PutApiSessionsIdSnapshot` operationId).
+	PutApiSessionsIdSnapshot(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiSite Returns how the site presents itself.
 	//
@@ -8036,7 +8060,7 @@ func (c *Client) DeleteApiFeedbackResponses(ctx context.Context, params *DeleteA
 // GetApiFeedbackResponses Lists a page of the feedback responses the
 //
 // caller may list, and the total: a head or staff those to their
-// organisation's forms, an admin every one.
+// organisation's forms, an admin every one, debug snapshots included.
 //
 // Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
 func (c *Client) GetApiFeedbackResponses(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8069,7 +8093,9 @@ func (c *Client) GetApiFeedbackResponsesChoices(ctx context.Context, reqEditors 
 	return c.Client.Do(req)
 }
 
-// GetApiFeedbackResponsesZip Downloads feedback responses as a zip.
+// GetApiFeedbackResponsesZip Downloads feedback responses as a zip, debug
+//
+// snapshots among them.
 //
 // It takes the list's filter and search as query parameters and holds every
 // response the list shows for them: <id>.yaml each, <id>.transcript.txt and
@@ -10029,6 +10055,29 @@ func (c *Client) PutApiSessionsIdFeedbackWithBody(ctx context.Context, id string
 // Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
 func (c *Client) PutApiSessionsIdFeedback(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutApiSessionsIdFeedbackRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSessionsIdSnapshot Stores the session as it is now, its transcript
+//
+// and log, as a debug snapshot for the site's admin, and returns the
+// snapshot's id. The player's page asks for their consent first.
+//
+// A session has one snapshot: storing it again refreshes it under the same
+// id. It takes no feedback form and leaves the session's feedback as it is.
+// Open to whom GetSessionFeedback is; where the session cannot be loaded now,
+// nothing is stored (409, session_not_shareable).
+//
+// Corresponds with PUT /api/sessions/{id}/snapshot (the `PutApiSessionsIdSnapshot` operationId).
+func (c *Client) PutApiSessionsIdSnapshot(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSessionsIdSnapshotRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -17466,6 +17515,40 @@ func NewPutApiSessionsIdFeedbackRequestWithBody(server string, id string, conten
 	return req, nil
 }
 
+// NewPutApiSessionsIdSnapshotRequest constructs an http.Request for the PutApiSessionsIdSnapshot method
+func NewPutApiSessionsIdSnapshotRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/sessions/%s/snapshot", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiSiteRequest constructs an http.Request for the GetApiSite method
 func NewGetApiSiteRequest(server string) (*http.Request, error) {
 	var err error
@@ -20767,7 +20850,7 @@ type ClientWithResponsesInterface interface {
 	// GetApiFeedbackResponsesWithResponse Lists a page of the feedback responses the
 	//
 	// caller may list, and the total: a head or staff those to their
-	// organisation's forms, an admin every one.
+	// organisation's forms, an admin every one, debug snapshots included.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -20784,7 +20867,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/feedback/responses/choices (the `GetApiFeedbackResponsesChoices` operationId).
 	GetApiFeedbackResponsesChoicesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesChoicesResponse, error)
 
-	// GetApiFeedbackResponsesZipWithResponse Downloads feedback responses as a zip.
+	// GetApiFeedbackResponsesZipWithResponse Downloads feedback responses as a zip, debug
+	//
+	// snapshots among them.
 	//
 	// It takes the list's filter and search as query parameters and holds every
 	// response the list shows for them: <id>.yaml each, <id>.transcript.txt and
@@ -21877,6 +21962,21 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
 	PutApiSessionsIdFeedbackWithResponse(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSessionsIdFeedbackResponse, error)
+
+	// PutApiSessionsIdSnapshotWithResponse Stores the session as it is now, its transcript
+	//
+	// and log, as a debug snapshot for the site's admin, and returns the
+	// snapshot's id. The player's page asks for their consent first.
+	//
+	// A session has one snapshot: storing it again refreshes it under the same
+	// id. It takes no feedback form and leaves the session's feedback as it is.
+	// Open to whom GetSessionFeedback is; where the session cannot be loaded now,
+	// nothing is stored (409, session_not_shareable).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/sessions/{id}/snapshot (the `PutApiSessionsIdSnapshot` operationId).
+	PutApiSessionsIdSnapshotWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*PutApiSessionsIdSnapshotResponse, error)
 
 	// GetApiSiteWithResponse Returns how the site presents itself.
 	//
@@ -29121,6 +29221,54 @@ func (r PutApiSessionsIdFeedbackResponse) ContentType() string {
 	return ""
 }
 
+type PutApiSessionsIdSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DebugSnapshotResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiSessionsIdSnapshotResponse) GetJSON200() *DebugSnapshotResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiSessionsIdSnapshotResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiSessionsIdSnapshotResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiSessionsIdSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiSessionsIdSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiSessionsIdSnapshotResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiSiteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -32836,7 +32984,7 @@ func (c *ClientWithResponses) DeleteApiFeedbackResponsesWithResponse(ctx context
 // GetApiFeedbackResponsesWithResponse Lists a page of the feedback responses the
 //
 // caller may list, and the total: a head or staff those to their
-// organisation's forms, an admin every one.
+// organisation's forms, an admin every one, debug snapshots included.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32865,7 +33013,9 @@ func (c *ClientWithResponses) GetApiFeedbackResponsesChoicesWithResponse(ctx con
 	return ParseGetApiFeedbackResponsesChoicesResponse(rsp)
 }
 
-// GetApiFeedbackResponsesZipWithResponse Downloads feedback responses as a zip.
+// GetApiFeedbackResponsesZipWithResponse Downloads feedback responses as a zip, debug
+//
+// snapshots among them.
 //
 // It takes the list's filter and search as query parameters and holds every
 // response the list shows for them: <id>.yaml each, <id>.transcript.txt and
@@ -34551,6 +34701,27 @@ func (c *ClientWithResponses) PutApiSessionsIdFeedbackWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParsePutApiSessionsIdFeedbackResponse(rsp)
+}
+
+// PutApiSessionsIdSnapshotWithResponse Stores the session as it is now, its transcript
+//
+// and log, as a debug snapshot for the site's admin, and returns the
+// snapshot's id. The player's page asks for their consent first.
+//
+// A session has one snapshot: storing it again refreshes it under the same
+// id. It takes no feedback form and leaves the session's feedback as it is.
+// Open to whom GetSessionFeedback is; where the session cannot be loaded now,
+// nothing is stored (409, session_not_shareable).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/sessions/{id}/snapshot (the `PutApiSessionsIdSnapshot` operationId).
+func (c *ClientWithResponses) PutApiSessionsIdSnapshotWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*PutApiSessionsIdSnapshotResponse, error) {
+	rsp, err := c.PutApiSessionsIdSnapshot(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSessionsIdSnapshotResponse(rsp)
 }
 
 // GetApiSiteWithResponse Returns how the site presents itself.
@@ -40242,6 +40413,39 @@ func ParsePutApiSessionsIdFeedbackResponse(rsp *http.Response) (*PutApiSessionsI
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SessionFeedbackView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiSessionsIdSnapshotResponse parses an HTTP response from a PutApiSessionsIdSnapshotWithResponse call
+func ParsePutApiSessionsIdSnapshotResponse(rsp *http.Response) (*PutApiSessionsIdSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiSessionsIdSnapshotResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DebugSnapshotResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -14,9 +14,10 @@ import (
 )
 
 func answered(form uuid.UUID, answers ...core.FeedbackAnswer) *core.FeedbackResponseTexts {
+	name := "Umfrage"
 	at := time.Date(2026, 12, 27, 10, 0, 0, 0, time.UTC)
 	return &core.FeedbackResponseTexts{
-		FeedbackResponse: core.FeedbackResponse{ID: uuid.New(), FormID: form, FormName: "Umfrage", GameID: uuid.New(),
+		FeedbackResponse: core.FeedbackResponse{ID: uuid.New(), FormID: &form, FormName: &name, GameID: uuid.New(),
 			GameName: "Lighthouse", Trigger: core.FeedbackByTimer, CreatedAt: at, ModifiedAt: at},
 		Answers: answers,
 	}
@@ -82,6 +83,37 @@ func TestFeedbackZipFiles(t *testing.T) {
 		if name != feedbackTable && name != feedbackReadme && !strings.Contains(head, feedbackReadme) {
 			t.Errorf("%s does not point to the README: %q", name, head)
 		}
+	}
+}
+
+// A debug snapshot has a response's files, without a form and answers.
+func TestFeedbackZipHoldsADebugSnapshot(t *testing.T) {
+	snapshot := answered(uuid.New())
+	snapshot.FormID, snapshot.FormName, snapshot.Trigger = nil, nil, core.FeedbackSnapshot
+	snapshot.Shared = &core.SharedSession{Transcript: "ChatGameLab transcript\n", Log: "ChatGameLab log\n"}
+	form, why := uuid.New(), uuid.New()
+	files := zipped(t, nil, snapshot, answered(form, answer(why, "Warum?", "so")))
+
+	id := snapshot.ID.String()
+	text := string(files[id+".yaml"])
+	if !strings.HasPrefix(text, "# ChatGameLab debug snapshot\n# Snapshot: "+id+"\n") {
+		t.Errorf("header: %s", text)
+	}
+	if strings.Contains(text, "form:") || !strings.Contains(text, "trigger: snapshot") {
+		t.Errorf("a snapshot has no form: %s", text)
+	}
+	for _, name := range []string{id + ".transcript.txt", id + ".log.txt"} {
+		if len(files[name]) == 0 {
+			t.Errorf("no %s", name)
+		}
+	}
+	rows := table(t, files)
+	row := map[string]string{}
+	for i, head := range rows[0] {
+		row[head] = rows[1][i]
+	}
+	if row["session"] != id || row["trigger"] != "snapshot" || row["form id"] != "" || row["form"] != "" || row["Warum?"] != "" {
+		t.Errorf("row %v", row)
 	}
 }
 

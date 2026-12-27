@@ -25,13 +25,15 @@ const (
 )
 
 // FeedbackTrigger is what opened the form: the feedback button, the form's
-// timer, or the player leaving the game.
+// timer, or the player leaving the game; or snapshot, for a debug snapshot,
+// which no form is given with.
 type FeedbackTrigger string
 
 const (
-	FeedbackTriggerButton  FeedbackTrigger = "button"
-	FeedbackTriggerTimer   FeedbackTrigger = "timer"
-	FeedbackTriggerLeaving FeedbackTrigger = "leaving"
+	FeedbackTriggerButton   FeedbackTrigger = "button"
+	FeedbackTriggerTimer    FeedbackTrigger = "timer"
+	FeedbackTriggerLeaving  FeedbackTrigger = "leaving"
+	FeedbackTriggerSnapshot FeedbackTrigger = "snapshot"
 )
 
 // FeedbackQuestionView is one question of a form.
@@ -77,10 +79,11 @@ type FeedbackAnswerView struct {
 
 // FeedbackResponseView is a response in a list.
 type FeedbackResponseView struct {
-	// ID is a hash of the session's id: it names the session, and does not
-	// open it.
-	ID   uuid.UUID `json:"id"`
-	Form NamedRef  `json:"form"`
+	// ID names the response and does not open its session: a hash of the
+	// session's id, or a debug snapshot's own.
+	ID uuid.UUID `json:"id"`
+	// Form is what it answers; absent: it is a debug snapshot.
+	Form *NamedRef `json:"form,omitempty"`
 	// Institution is whose form it answers; absent: the site's.
 	Institution *NamedRef `json:"institution,omitempty"`
 	// Game and Workshop are named as they were; either may be gone.
@@ -107,6 +110,8 @@ type FeedbackResponseDetailView struct {
 type FeedbackResponseChoicesView struct {
 	Forms     []FeedbackFormChoice `json:"forms"`
 	Workshops []NamedRef           `json:"workshops"`
+	// Snapshots: there are debug snapshots among them.
+	Snapshots bool `json:"snapshots"`
 }
 
 // FeedbackFormChoice is a form with responses.
@@ -174,11 +179,11 @@ func FeedbackResponseChoicesViewOf(p core.Page[*core.FeedbackResponse], err erro
 	v := FeedbackResponseChoicesView{Forms: []FeedbackFormChoice{}, Workshops: []NamedRef{}}
 	seen := map[uuid.UUID]bool{}
 	for _, r := range p.Items {
-		if !seen[r.FormID] {
-			seen[r.FormID] = true
-			v.Forms = append(v.Forms, FeedbackFormChoice{
-				NamedRef: NamedRef{ID: r.FormID, Name: r.FormName}, Institution: namedRef(r.OrganisationID, r.OrganisationName),
-			})
+		if r.IsSnapshot() {
+			v.Snapshots = true
+		} else if f := namedRef(r.FormID, r.FormName); !seen[f.ID] {
+			seen[f.ID] = true
+			v.Forms = append(v.Forms, FeedbackFormChoice{NamedRef: *f, Institution: namedRef(r.OrganisationID, r.OrganisationName)})
 		}
 		if w := namedRef(r.WorkshopID, r.WorkshopName); w != nil && !seen[w.ID] {
 			seen[w.ID] = true
@@ -238,7 +243,7 @@ func feedbackFormView(f *core.FeedbackForm) FeedbackFormView {
 
 func feedbackResponseView(r *core.FeedbackResponse) FeedbackResponseView {
 	return FeedbackResponseView{
-		ID: r.ID, Form: NamedRef{ID: r.FormID, Name: r.FormName},
+		ID: r.ID, Form: namedRef(r.FormID, r.FormName),
 		Institution: namedRef(r.OrganisationID, r.OrganisationName),
 		Game:        NamedRef{ID: r.GameID, Name: r.GameName}, Workshop: namedRef(r.WorkshopID, r.WorkshopName),
 		Trigger: FeedbackTrigger(r.Trigger), SessionShared: r.SessionShared,

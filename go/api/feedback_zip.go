@@ -25,7 +25,8 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// GetFeedbackResponsesZipEndpoint downloads feedback responses as a zip.
+// GetFeedbackResponsesZipEndpoint downloads feedback responses as a zip, debug
+// snapshots among them.
 //
 // It takes the list's filter and search as query parameters and holds every
 // response the list shows for them: <id>.yaml each, <id>.transcript.txt and
@@ -90,7 +91,8 @@ const seeReadme = "See " + feedbackReadme + " for what this file is and which ot
 const feedbackReadmeText = `ChatGameLab feedback
 
 This archive holds the feedback players gave in their game sessions, one
-response per session.
+response per session, and the debug snapshots they created of a session to
+report a problem, one per session as well.
 
 FILES
 
@@ -103,7 +105,8 @@ FILES
 responses.csv        All the YAML files as one table.
 
 The transcript and the log exist only where the player agreed to share the
-session.
+session. A debug snapshot always has both; it answers no form, so it has no
+form and no answers.
 
 FILE NAMES
 
@@ -111,16 +114,21 @@ FILE NAMES
 The id is a hash of the session's id: it tells sessions apart, but it is not
 the session's id and does not open the session.
 
+A debug snapshot's id is its own, the one the player sent with their report.
+Its transcript and log name the hash of the session's id, which is the id of
+the session's feedback, if there is any.
+
 FIELDS
 
 The YAML files and the table name the same things:
 
   session         the id in the file names
-  form            the feedback form (id and name)
+  form            the feedback form (id and name); none for a debug snapshot
   game            the game played (id and title)
   workshop        the workshop it was played in (id and name), if any
   trigger         what opened the form: button (the player), timer, or
-                  leaving (the player left the game)
+                  leaving (the player left the game); or snapshot, for a
+                  debug snapshot
   given           when the response was first saved (UTC)
   changed         when it was last saved (UTC)
   session shared  whether the player shared the session
@@ -214,7 +222,7 @@ func (z *feedbackZip) write(name string, at time.Time, text string) error {
 // feedbackFile is a response's YAML file.
 type feedbackFile struct {
 	Session       string               `yaml:"session"`
-	Form          feedbackFileRef      `yaml:"form"`
+	Form          *feedbackFileRef     `yaml:"form,omitempty"`
 	Game          feedbackFileGame     `yaml:"game"`
 	Workshop      *feedbackFileRef     `yaml:"workshop,omitempty"`
 	Trigger       string               `yaml:"trigger"`
@@ -244,13 +252,10 @@ type feedbackFileAnswer struct {
 func feedbackYAML(r *core.FeedbackResponseTexts) (string, error) {
 	file := feedbackFile{
 		Session: r.ID.String(),
-		Form:    feedbackFileRef{ID: r.FormID.String(), Name: r.FormName},
+		Form:    feedbackFileRefOf(r.FormID, r.FormName), Workshop: feedbackFileRefOf(r.WorkshopID, r.WorkshopName),
 		Game:    feedbackFileGame{ID: r.GameID.String(), Title: r.GameName},
 		Trigger: string(r.Trigger), Given: feedbackTime(r.CreatedAt), Changed: feedbackTime(r.ModifiedAt),
 		SessionShared: r.SessionShared, Answers: []feedbackFileAnswer{},
-	}
-	if r.WorkshopID != nil {
-		file.Workshop = &feedbackFileRef{ID: r.WorkshopID.String(), Name: opt(r.WorkshopName)}
 	}
 	for _, a := range r.Answers {
 		answer := feedbackFileAnswer{Question: a.Question, Answer: a.Values}
@@ -263,7 +268,19 @@ func feedbackYAML(r *core.FeedbackResponseTexts) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("# ChatGameLab feedback response\n# Session: %s\n# %s\n\n%s", r.ID, seeReadme, text), nil
+	head := "feedback response\n# Session"
+	if r.IsSnapshot() {
+		head = "debug snapshot\n# Snapshot"
+	}
+	return fmt.Sprintf("# ChatGameLab %s: %s\n# %s\n\n%s", head, r.ID, seeReadme, text), nil
+}
+
+// feedbackFileRefOf names a form or workshop; nil: there is none.
+func feedbackFileRefOf(id *uuid.UUID, name *string) *feedbackFileRef {
+	if id == nil {
+		return nil
+	}
+	return &feedbackFileRef{ID: id.String(), Name: opt(name)}
 }
 
 func feedbackTime(t time.Time) string { return t.UTC().Format(time.RFC3339) }
@@ -290,13 +307,9 @@ func feedbackCSV(responses []*core.FeedbackResponseTexts, place map[uuid.UUID]in
 		return "", err
 	}
 	for _, r := range responses {
-		var workshopID string
-		if r.WorkshopID != nil {
-			workshopID = r.WorkshopID.String()
-		}
 		row := []string{
-			r.ID.String(), r.FormID.String(), plainCell(r.FormName), r.GameID.String(), plainCell(r.GameName),
-			workshopID, plainCell(opt(r.WorkshopName)), string(r.Trigger),
+			r.ID.String(), idCell(r.FormID), plainCell(opt(r.FormName)), r.GameID.String(), plainCell(r.GameName),
+			idCell(r.WorkshopID), plainCell(opt(r.WorkshopName)), string(r.Trigger),
 			feedbackTime(r.CreatedAt), feedbackTime(r.ModifiedAt), strconv.FormatBool(r.SessionShared),
 		}
 		answers := map[askedQuestion]string{}
@@ -327,8 +340,12 @@ func askedQuestions(responses []*core.FeedbackResponseTexts, place map[uuid.UUID
 	seen := map[askedQuestion]bool{}
 	var all []found
 	for _, r := range responses {
-		if _, known := forms[r.FormID]; !known {
-			forms[r.FormID] = len(forms)
+		if r.IsSnapshot() {
+			continue // a debug snapshot answers nothing
+		}
+		form := *r.FormID
+		if _, known := forms[form]; !known {
+			forms[form] = len(forms)
 		}
 		for _, a := range r.Answers {
 			q := askedQuestion{a.QuestionID, a.Question}
@@ -343,7 +360,7 @@ func askedQuestions(responses []*core.FeedbackResponseTexts, place map[uuid.UUID
 			if !asked {
 				at = len(place)
 			}
-			all = append(all, found{q, forms[r.FormID], at, firsts[q.id]})
+			all = append(all, found{q, forms[form], at, firsts[q.id]})
 		}
 	}
 	slices.SortStableFunc(all, func(a, b found) int {
@@ -373,6 +390,14 @@ func questionHeads(questions []askedQuestion) []string {
 		heads[i] = head
 	}
 	return heads
+}
+
+// idCell is an id in the table; empty: there is none.
+func idCell(id *uuid.UUID) string {
+	if id == nil {
+		return ""
+	}
+	return id.String()
 }
 
 // plainCell keeps a spreadsheet from running a text as a formula: anyone who

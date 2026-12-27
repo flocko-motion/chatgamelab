@@ -5,6 +5,7 @@ import { debugInfo } from "./debug-info.js";
 import { emptyState } from "./state.js";
 
 const context = {
+  snapshot: null,
   version: "2.0.0-dev.26",
   browser: "Test/1.0",
   view: "844×339",
@@ -31,6 +32,15 @@ test("the debug info names the version, the game, the choices and the problems",
   assert.match(info, /^On: images, audio-out$/m);
   assert.match(info, /outline call-failed: bad_reply: status is not in the schema$/m);
   assert.doesNotMatch(info, /phase/);
+});
+
+test("a stored snapshot is named beside the problems", () => {
+  const state = emptyState();
+  state.journal = [entry("outline", "error", "call-failed", "timeout")];
+  const info = debugInfo(state, { ...context, snapshot: "0b7c" });
+  assert.match(info, /^Debug snapshot: 0b7c$/m);
+  assert.match(info, /outline call-failed: timeout$/m);
+  assert.doesNotMatch(debugInfo(state, context), /snapshot/i);
 });
 
 test("what the player said stays out of the debug info", () => {

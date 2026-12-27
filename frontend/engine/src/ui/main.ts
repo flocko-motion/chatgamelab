@@ -25,7 +25,7 @@ import { Insights } from "./insights.js";
 import { InsightsTabs } from "./tabs.js";
 import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
-import { CopyDebug } from "./copy-debug.js";
+import { DebugSnapshot } from "./debug-snapshot.js";
 import { PicturesSwitch } from "./pictures.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -68,10 +68,12 @@ labelPage();
 // The site's name titles the tab until the game's is known; a server that
 // does not say it (the engine's own dev server) leaves the tab to the game.
 let siteName: string | undefined;
+let privacyURL: string | undefined;
 void client
   .getApiSite()
   .then((site) => {
     siteName = site.data.branding.siteName;
+    privacyURL = site.data.branding.privacyUrl;
     if (!document.title) document.title = pageTitle(undefined, siteName);
   })
   .catch(() => {});
@@ -157,11 +159,11 @@ const problems = new Problems(
   (source) => !!playback.state.topology?.nodes.some((node) => node.name === source),
 );
 
-const copyDebug = new CopyDebug(
-  required<HTMLButtonElement>("#copy-debug"),
-  required<HTMLTextAreaElement>("#debug-text"),
+const debugSnapshot = new DebugSnapshot(
+  required<HTMLElement>("#snapshot"),
   session,
   () => playback.state,
+  () => privacyURL,
 );
 
 const view = new View({
@@ -371,7 +373,7 @@ void playback.restore(session).then(async () => {
     liveHold.refresh();
     insights.relabel();
     tabs.relabel();
-    copyDebug.relabel();
+    debugSnapshot.relabel();
     collapsibles.relabel();
     debugging?.relabel();
     view.render(playback.state);

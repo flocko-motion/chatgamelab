@@ -737,7 +737,7 @@ func sessionTexts(ctx context.Context, id uuid.UUID) (*core.SharedSession, error
 		log.Warn("a session cannot be loaded to share it", "error", err)
 		return nil, coded(http.StatusConflict, obj.ErrCodeSessionNotShareable, "the session cannot be loaded now")
 	}
-	report, err := live.Report(ctx)
+	report, err := live.Report(ctx, RunningVersion())
 	if err != nil {
 		return nil, err
 	}
