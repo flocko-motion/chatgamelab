@@ -1,0 +1,6 @@
+.block {
+  padding: var(--mantine-spacing-md);
+  background: var(--mantine-color-accent-0);
+  border: 1px solid var(--mantine-color-accent-2);
+  border-radius: var(--mantine-radius-md);
+}

@@ -666,7 +666,7 @@
     "error": "Virhe",
     "feedback": {
       "defaults": {
-        "consentText": "Hyväksyn, että tähänastinen keskustelu, myös se, mitä olen itse kirjoittanut, sekä tämän istunnon tekniset tiedot tallennetaan pysyvästi palautteeni mukana. Tämän lomakkeen omistaja ja tämän sivuston ylläpitäjä voivat lukea ne.",
+        "consentText": "Hyväksyn, että tähänastinen keskustelu, myös se, mitä olen itse kirjoittanut, sekä tämän session tekniset tiedot tallennetaan pysyvästi palautteeni mukana. Tämän lomakkeen omistaja ja tämän sivuston ylläpitäjä voivat lukea ne.",
         "privacyNote": "Älä kirjoita tähän mitään yksityistä, kuten koko nimeäsi, osoitettasi tai puhelinnumeroasi.",
         "privacyPolicy": "Lisätietoja tietosuojakäytännössä: {{url}}"
       },
@@ -738,6 +738,8 @@
         "minutes": "{{minutes}} min kuluttua",
         "save": "Tallenna palaute",
         "saveFailed": "Palautetta ei voitu tallentaa. Yritä uudelleen.",
+        "shareHint": "Lähetä tähänastinen keskustelu palautteesi mukana: se auttaa meitä selvittämään, mikä meni vikaan.",
+        "shareTitle": "Jaa pelisi kanssamme",
         "thanks": "Kiitos palautteestasi!",
         "title": "Palautteesi"
       },

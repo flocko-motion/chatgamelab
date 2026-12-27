@@ -738,6 +738,8 @@
         "minutes": "{{minutes}} 分钟后",
         "save": "保存反馈",
         "saveFailed": "无法保存你的反馈，请重试。",
+        "shareHint": "将目前为止的对话随反馈一起发送：这有助于我们找出问题所在。",
+        "shareTitle": "与我们分享你的游戏",
         "thanks": "感谢你的反馈！",
         "title": "你的反馈"
       },

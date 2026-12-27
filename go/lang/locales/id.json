@@ -667,7 +667,7 @@
     "feedback": {
       "defaults": {
         "consentText": "Saya setuju bahwa percakapan sejauh ini, termasuk yang saya tulis, dan detail teknis sesi ini disimpan secara permanen bersama masukan saya. Pemilik formulir ini dan pengelola situs ini dapat membacanya.",
-        "privacyNote": "Jangan tulis hal pribadi di sini, seperti nama lengkap, alamat, atau nomor teleponmu.",
+        "privacyNote": "Jangan tulis hal pribadi di sini, seperti nama lengkap, alamat, atau nomor telepon Anda.",
         "privacyPolicy": "Selengkapnya di kebijakan privasi: {{url}}"
       },
       "editor": {
@@ -738,6 +738,8 @@
         "minutes": "dalam {{minutes}} mnt",
         "save": "Simpan masukan",
         "saveFailed": "Masukan Anda tidak dapat disimpan. Silakan coba lagi.",
+        "shareHint": "Kirim percakapan sejauh ini bersama masukan Anda: ini membantu kami menemukan apa yang salah.",
+        "shareTitle": "Bagikan permainan Anda dengan kami",
         "thanks": "Terima kasih atas masukan Anda!",
         "title": "Masukan Anda"
       },

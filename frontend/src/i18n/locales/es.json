@@ -738,6 +738,8 @@
         "minutes": "en {{minutes}} min",
         "save": "Guardar opinión",
         "saveFailed": "No se ha podido guardar tu opinión. Inténtalo de nuevo.",
+        "shareHint": "Envía la conversación hasta ahora junto con tu opinión: nos ayuda a descubrir qué ha fallado.",
+        "shareTitle": "Comparte tu partida con nosotros",
         "thanks": "¡Gracias por tu opinión!",
         "title": "Tu opinión"
       },

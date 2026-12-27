@@ -738,6 +738,8 @@
         "minutes": "peste {{minutes}} min",
         "save": "Salvează feedbackul",
         "saveFailed": "Feedbackul tău nu a putut fi salvat. Încearcă din nou.",
+        "shareHint": "Trimite conversația de până acum împreună cu feedbackul tău: ne ajută să aflăm ce nu a mers bine.",
+        "shareTitle": "Împărtășește jocul tău cu noi",
         "thanks": "Mulțumim pentru feedback!",
         "title": "Feedbackul tău"
       },

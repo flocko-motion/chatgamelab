@@ -738,6 +738,8 @@
         "minutes": "dans {{minutes}} min",
         "save": "Enregistrer mon avis",
         "saveFailed": "Votre avis n’a pas pu être enregistré. Réessayez.",
+        "shareHint": "Envoyez la conversation jusqu’ici avec votre avis : elle nous aide à trouver ce qui n’a pas marché.",
+        "shareTitle": "Partagez votre partie avec nous",
         "thanks": "Merci pour votre avis !",
         "title": "Votre avis"
       },

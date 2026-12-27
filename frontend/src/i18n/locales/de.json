@@ -2136,6 +2136,8 @@
       "player": {
         "button": "Feedback",
         "title": "Dein Feedback",
+        "shareTitle": "Teile dein Spiel mit uns",
+        "shareHint": "Schick das bisherige Gespräch mit deinem Feedback mit: Es hilft uns herauszufinden, was schiefgelaufen ist.",
         "includeSession": "Meine Sitzung mitschicken",
         "consentNeeded": "Die Sitzung wird nur mitgeschickt, wenn du zustimmst.",
         "save": "Feedback speichern",

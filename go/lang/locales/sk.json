@@ -667,7 +667,7 @@
     "feedback": {
       "defaults": {
         "consentText": "Súhlasím s tým, že sa doterajší rozhovor vrátane všetkého, čo v ňom píšem, a technické údaje o tejto relácii natrvalo uložia spolu s mojou spätnou väzbou. Vlastník tohto formulára a prevádzkovateľ tohto webu si ich môžu prečítať.",
-        "privacyNote": "Nepíš sem, prosím, nič súkromné, napríklad svoje celé meno, adresu alebo telefónne číslo.",
+        "privacyNote": "Nepíšte sem, prosím, nič súkromné, napríklad svoje celé meno, adresu alebo telefónne číslo.",
         "privacyPolicy": "Viac o tom v zásadách ochrany osobných údajov: {{url}}"
       },
       "editor": {
@@ -738,6 +738,8 @@
         "minutes": "o {{minutes}} min",
         "save": "Uložiť spätnú väzbu",
         "saveFailed": "Spätnú väzbu sa nepodarilo uložiť. Skúste to znova.",
+        "shareHint": "Pošlite spolu so spätnou väzbou aj doterajší rozhovor: pomôže nám zistiť, čo sa pokazilo.",
+        "shareTitle": "Zdieľajte s nami svoju hru",
         "thanks": "Ďakujeme za spätnú väzbu!",
         "title": "Vaša spätná väzba"
       },

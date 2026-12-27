@@ -666,7 +666,7 @@
     "error": "Khalad",
     "feedback": {
       "defaults": {
-        "consentText": "Waan oggolahay in wada hadalka ilaa hadda, oo ay ku jiraan waxaan qoray, iyo faahfaahinta farsamo ee fadhigan si joogto ah loola kaydiyo ra'yi-celintayda. Milkiilaha foomkan iyo maamulaha degelkan way akhrin karaan.",
+        "consentText": "Waan oggolahay in wada hadalka ilaa hadda, oo ay ku jiraan waxaan qoray, iyo faahfaahinta farsamo ee kalfadhigan si joogto ah loola kaydiyo ra'yi-celintayda. Milkiilaha foomkan iyo maamulaha degelkan way akhrin karaan.",
         "privacyNote": "Fadlan halkan ha ku qorin wax gaar kuu ah, sida magacaaga oo buuxa, cinwaankaaga ama lambarka taleefankaaga.",
         "privacyPolicy": "Wax dheeraad ah ka akhri siyaasadda asturnaanta: {{url}}"
       },
@@ -738,6 +738,8 @@
         "minutes": "{{minutes}} daqiiqo kadib",
         "save": "Kaydi ra'yi-celinta",
         "saveFailed": "Ra'yi-celintaada lama kaydin karin. Fadlan isku day mar kale.",
+        "shareHint": "Wada hadalka ilaa hadda la dir ra'yi-celintaada: wuxuu naga caawinayaa inaan ogaanno waxa qaldamay.",
+        "shareTitle": "Nala wadaag ciyaartaada",
         "thanks": "Waad ku mahadsan tahay ra'yi-celintaada!",
         "title": "Ra'yi-celintaada"
       },

@@ -738,6 +738,8 @@
         "minutes": "om {{minutes}} min",
         "save": "Spara feedback",
         "saveFailed": "Din feedback kunde inte sparas. Försök igen.",
+        "shareHint": "Skicka samtalet hittills tillsammans med din feedback: det hjälper oss att ta reda på vad som gick fel.",
+        "shareTitle": "Dela ditt spel med oss",
         "thanks": "Tack för din feedback!",
         "title": "Din feedback"
       },

@@ -666,7 +666,7 @@
     "error": "Hiba",
     "feedback": {
       "defaults": {
-        "consentText": "Beleegyezem, hogy az eddigi beszélgetést, azt is, amit én írtam, valamint ennek a játékmenetnek a technikai adatait a visszajelzésemmel együtt tartósan tárolják. Ezeket az űrlap tulajdonosa és a webhely üzemeltetője elolvashatja.",
+        "consentText": "Beleegyezem, hogy az eddigi beszélgetést, azt is, amit én írtam, valamint ennek a munkamenetnek a technikai adatait a visszajelzésemmel együtt tartósan tárolják. Ezeket az űrlap tulajdonosa és a webhely üzemeltetője elolvashatja.",
         "privacyNote": "Kérjük, ne írj ide semmi személyeset, például a teljes nevedet, a címedet vagy a telefonszámodat.",
         "privacyPolicy": "Erről bővebben az adatvédelmi szabályzatban: {{url}}"
       },
@@ -738,6 +738,8 @@
         "minutes": "{{minutes}} perc múlva",
         "save": "Visszajelzés mentése",
         "saveFailed": "A visszajelzésedet nem sikerült menteni. Próbáld meg újra.",
+        "shareHint": "Küldd el a visszajelzéseddel együtt az eddigi beszélgetést: segít kideríteni, mi ment félre.",
+        "shareTitle": "Oszd meg velünk a játékodat",
         "thanks": "Köszönjük a visszajelzésed!",
         "title": "A visszajelzésed"
       },

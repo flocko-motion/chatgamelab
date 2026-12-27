@@ -738,6 +738,8 @@
         "minutes": "{{minutes}} dk sonra",
         "save": "Geri bildirimi kaydet",
         "saveFailed": "Geri bildirimin kaydedilemedi. Lütfen tekrar dene.",
+        "shareHint": "Şu ana kadarki konuşmayı geri bildiriminle birlikte gönder: neyin ters gittiğini bulmamıza yardımcı olur.",
+        "shareTitle": "Oyununu bizimle paylaş",
         "thanks": "Geri bildirimin için teşekkürler!",
         "title": "Geri bildirimin"
       },
