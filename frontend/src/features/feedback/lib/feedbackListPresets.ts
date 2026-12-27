@@ -1,4 +1,5 @@
 import {
+  FEEDBACK_SNAPSHOTS_FILTER,
   feedbackFormFilter,
   feedbackWorkshopFilter,
   type FeedbackResponseListSort,
@@ -34,7 +35,8 @@ const SORTS = [
 
 /**
  * The response list: by form and by workshop, those there are responses for.
- * Everyone's forms are told apart by their organisation.
+ * Everyone's forms are told apart by their organisation. Debug snapshots have
+ * no form and stand first among the forms.
  */
 export function feedbackListPreset(
   choices: FeedbackResponseChoicesView,
@@ -44,13 +46,18 @@ export function feedbackListPreset(
     selects: [
       {
         label: "feedback.responses.form",
-        options: choices.forms.map((form) => ({
-          value: feedbackFormFilter(form.id),
-          text:
-            scope === "all" && form.institution
-              ? `${form.name} (${form.institution.name})`
-              : form.name,
-        })),
+        options: [
+          ...(choices.snapshots
+            ? [{ value: FEEDBACK_SNAPSHOTS_FILTER, label: "feedback.responses.snapshots" }]
+            : []),
+          ...choices.forms.map((form) => ({
+            value: feedbackFormFilter(form.id),
+            text:
+              scope === "all" && form.institution
+                ? `${form.name} (${form.institution.name})`
+                : form.name,
+          })),
+        ],
       },
       {
         label: "feedback.responses.workshop",

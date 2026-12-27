@@ -187,15 +187,16 @@ SELECT r.id, r.form_id, f.name AS form_name, f.institution_id, o.name AS organis
      ($1::bool AND f.institution_id = $2::uuid)
   OR  $3::bool, false)::bool AS may_delete
 FROM feedback_response r
-JOIN feedback_form f    ON f.id = r.form_id
-LEFT JOIN institution o ON o.id = f.institution_id
+LEFT JOIN feedback_form f ON f.id = r.form_id
+LEFT JOIN institution o   ON o.id = f.institution_id
 WHERE ($4::uuid IS NULL OR r.id = $4::uuid)
   -- wishes
-  AND r.form_id = ALL($5::uuid[])
-  AND (cardinality($6::uuid[]) = 0 OR (r.workshop_id IS NOT NULL AND r.workshop_id = ALL($6::uuid[])))
+  AND (cardinality($5::uuid[]) = 0 OR (r.form_id IS NOT NULL AND r.form_id = ALL($5::uuid[])))
+  AND (NOT $6::bool OR r.form_id IS NULL)
+  AND (cardinality($7::uuid[]) = 0 OR (r.workshop_id IS NOT NULL AND r.workshop_id = ALL($7::uuid[])))
   -- gate
-  AND (  ($7::bool AND f.institution_id = $2::uuid)
-      OR  $8::bool )
+  AND (  ($8::bool AND f.institution_id = $2::uuid)
+      OR  $9::bool )
 ORDER BY r.created_at DESC, r.id
 `
 
@@ -205,6 +206,7 @@ type V2FeedbackResponsesParams struct {
 	DeleteEverywhere   bool          `json:"delete_everywhere"`
 	ID                 uuid.NullUUID `json:"id"`
 	Forms              []uuid.UUID   `json:"forms"`
+	OnlySnapshots      bool          `json:"only_snapshots"`
 	Workshops          []uuid.UUID   `json:"workshops"`
 	CardOrganisation   bool          `json:"card_organisation"`
 	CardEverywhere     bool          `json:"card_everywhere"`
@@ -212,8 +214,8 @@ type V2FeedbackResponsesParams struct {
 
 type V2FeedbackResponsesRow struct {
 	ID               uuid.UUID      `json:"id"`
-	FormID           uuid.UUID      `json:"form_id"`
-	FormName         string         `json:"form_name"`
+	FormID           uuid.NullUUID  `json:"form_id"`
+	FormName         sql.NullString `json:"form_name"`
 	InstitutionID    uuid.NullUUID  `json:"institution_id"`
 	OrganisationName sql.NullString `json:"organisation_name"`
 	GameID           uuid.UUID      `json:"game_id"`
@@ -228,9 +230,10 @@ type V2FeedbackResponsesRow struct {
 }
 
 // The responses the caller may see, newest first: those to their
-// organisation's forms, or every one. Wishes narrow it: forms, workshops
-// (a response matches every one named). Without answers and shared texts:
-// those come with one response (V2FeedbackResponseTexts).
+// organisation's forms, or every one. A debug snapshot has no form, so only
+// who may see every one sees it. Wishes narrow it: forms, workshops (a
+// response matches every one named), debug snapshots. Without answers and
+// shared texts: those come with one response (V2FeedbackResponseTexts).
 func (q *Queries) V2FeedbackResponses(ctx context.Context, arg V2FeedbackResponsesParams) ([]V2FeedbackResponsesRow, error) {
 	rows, err := q.db.QueryContext(ctx, v2FeedbackResponses,
 		arg.DeleteOrganisation,
@@ -238,6 +241,7 @@ func (q *Queries) V2FeedbackResponses(ctx context.Context, arg V2FeedbackRespons
 		arg.DeleteEverywhere,
 		arg.ID,
 		pq.Array(arg.Forms),
+		arg.OnlySnapshots,
 		pq.Array(arg.Workshops),
 		arg.CardOrganisation,
 		arg.CardEverywhere,
@@ -295,7 +299,7 @@ LEFT JOIN workshop w     ON w.deleted_at IS NULL AND w.id = CASE
   WHEN s.game_share_id IS NOT NULL THEN COALESCE(gs.workshop_id, g.workshop_id)
   ELSE s.workshop_id END
 LEFT JOIN workshop sw    ON sw.id = s.workshop_id
-LEFT JOIN feedback_response r ON r.session_id = s.id
+LEFT JOIN feedback_response r ON r.session_id = s.id AND r.form_id IS NOT NULL
 LEFT JOIN feedback_form f ON f.id = COALESCE(r.form_id, w.feedback_form_id, st.feedback_form_id)
 WHERE s.id = $1
 `
@@ -344,12 +348,49 @@ func (q *Queries) V2FeedbackSession(ctx context.Context, id uuid.UUID) (V2Feedba
 	return i, err
 }
 
+const v2SaveDebugSnapshot = `-- name: V2SaveDebugSnapshot :one
+INSERT INTO feedback_response (session_id, game_id, game_name, workshop_id, workshop_name,
+  trigger, transcript, log)
+VALUES ($1, $2, $3, $4::uuid, $5::text,
+  'snapshot', $6::text, $7::text)
+ON CONFLICT (session_id) WHERE form_id IS NULL DO UPDATE SET
+  transcript = EXCLUDED.transcript, log = EXCLUDED.log, modified_at = now()
+RETURNING id
+`
+
+type V2SaveDebugSnapshotParams struct {
+	SessionID    uuid.UUID      `json:"session_id"`
+	GameID       uuid.UUID      `json:"game_id"`
+	GameName     string         `json:"game_name"`
+	WorkshopID   uuid.NullUUID  `json:"workshop_id"`
+	WorkshopName sql.NullString `json:"workshop_name"`
+	Transcript   string         `json:"transcript"`
+	Log          string         `json:"log"`
+}
+
+// One debug snapshot per session, beside its response: saving again replaces
+// the texts and keeps the id.
+func (q *Queries) V2SaveDebugSnapshot(ctx context.Context, arg V2SaveDebugSnapshotParams) (uuid.UUID, error) {
+	row := q.db.QueryRowContext(ctx, v2SaveDebugSnapshot,
+		arg.SessionID,
+		arg.GameID,
+		arg.GameName,
+		arg.WorkshopID,
+		arg.WorkshopName,
+		arg.Transcript,
+		arg.Log,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
 const v2SaveFeedback = `-- name: V2SaveFeedback :exec
 INSERT INTO feedback_response (session_id, id, form_id, game_id, game_name, workshop_id, workshop_name,
   trigger, answers, transcript, log)
-VALUES ($1, $2, $3, $4, $5, $6::uuid, $7::text,
+VALUES ($1, $2, $3::uuid, $4, $5, $6::uuid, $7::text,
   $8, $9, $10::text, $11::text)
-ON CONFLICT (session_id) DO UPDATE SET
+ON CONFLICT (session_id) WHERE form_id IS NOT NULL DO UPDATE SET
   trigger = EXCLUDED.trigger, answers = EXCLUDED.answers,
   transcript = EXCLUDED.transcript, log = EXCLUDED.log, modified_at = now()
 `
@@ -388,8 +429,8 @@ func (q *Queries) V2SaveFeedback(ctx context.Context, arg V2SaveFeedbackParams) 
 }
 
 const v2SessionFeedback = `-- name: V2SessionFeedback :one
-SELECT answers, form_id, (transcript IS NOT NULL)::bool AS session_shared, created_at, modified_at
-FROM feedback_response WHERE session_id = $1
+SELECT answers, form_id::uuid AS form_id, (transcript IS NOT NULL)::bool AS session_shared, created_at, modified_at
+FROM feedback_response WHERE session_id = $1 AND form_id IS NOT NULL
 `
 
 type V2SessionFeedbackRow struct {
@@ -400,7 +441,7 @@ type V2SessionFeedbackRow struct {
 	ModifiedAt    time.Time       `json:"modified_at"`
 }
 
-// The response given in a session, for its player.
+// The response given in a session, for its player; a debug snapshot is none.
 func (q *Queries) V2SessionFeedback(ctx context.Context, sessionID uuid.UUID) (V2SessionFeedbackRow, error) {
 	row := q.db.QueryRowContext(ctx, v2SessionFeedback, sessionID)
 	var i V2SessionFeedbackRow

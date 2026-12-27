@@ -140,7 +140,7 @@ export type GameField =
   | "voiceStyle"
   | "statusFields";
 
-export type FeedbackTrigger = "button" | "timer" | "leaving";
+export type FeedbackTrigger = "button" | "timer" | "leaving" | "snapshot";
 
 export type FeedbackResponseSort = "createdAt" | "form" | "workshop" | "game";
 
@@ -465,6 +465,11 @@ export interface CreateWorkshopReq {
   public: boolean;
 }
 
+export interface DebugSnapshotResp {
+  /** @format uuid */
+  id: string;
+}
+
 export interface DeclarationResp {
   bindingLanguage: string;
   declaration: DeclarationView;
@@ -586,6 +591,7 @@ export interface FeedbackQuestionView {
 
 export interface FeedbackResponseChoicesView {
   forms: FeedbackFormChoice[];
+  snapshots: boolean;
   workshops: NamedRef[];
 }
 
@@ -593,7 +599,7 @@ export interface FeedbackResponseDetailView {
   answers: FeedbackAnswerView[];
   /** @format date-time */
   createdAt: string;
-  form: NamedRef;
+  form?: NamedRef;
   game: NamedRef;
   /** @format uuid */
   id: string;
@@ -611,7 +617,7 @@ export interface FeedbackResponseDetailView {
 export interface FeedbackResponseView {
   /** @format date-time */
   createdAt: string;
-  form: NamedRef;
+  form?: NamedRef;
   game: NamedRef;
   /** @format uuid */
   id: string;
@@ -3755,7 +3761,7 @@ export class Api<
       }),
 
     /**
-     * @description caller may list, and the total: a head or staff those to their organisation's forms, an admin every one.
+     * @description caller may list, and the total: a head or staff those to their organisation's forms, an admin every one, debug snapshots included.
      *
      * @name GetApiFeedbackResponses
      * @summary Lists a page of the feedback responses the
@@ -3800,10 +3806,10 @@ export class Api<
       }),
 
     /**
-     * @description It takes the list's filter and search as query parameters and holds every response the list shows for them: <id>.yaml each, <id>.transcript.txt and <id>.log.txt where the session was shared, responses.csv with all of them as one table, and README.txt, which explains the files. <id> is the response's id.
+     * @description snapshots among them. It takes the list's filter and search as query parameters and holds every response the list shows for them: <id>.yaml each, <id>.transcript.txt and <id>.log.txt where the session was shared, responses.csv with all of them as one table, and README.txt, which explains the files. <id> is the response's id.
      *
      * @name GetApiFeedbackResponsesZip
-     * @summary Downloads feedback responses as a zip.
+     * @summary Downloads feedback responses as a zip, debug
      * @request GET:/api/feedback/responses/zip
      * @secure
      */
@@ -5315,6 +5321,23 @@ export class Api<
         body: data,
         secure: true,
         type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description and log, as a debug snapshot for the site's admin, and returns the snapshot's id. The player's page asks for their consent first. A session has one snapshot: storing it again refreshes it under the same id. It takes no feedback form and leaves the session's feedback as it is. Open to whom GetSessionFeedback is; where the session cannot be loaded now, nothing is stored (409, session_not_shareable).
+     *
+     * @name PutApiSessionsIdSnapshot
+     * @summary Stores the session as it is now, its transcript
+     * @request PUT:/api/sessions/{id}/snapshot
+     * @secure
+     */
+    putApiSessionsIdSnapshot: (id: string, params: RequestParams = {}) =>
+      this.request<DebugSnapshotResp, Error>({
+        path: `/api/sessions/${id}/snapshot`,
+        method: "PUT",
+        secure: true,
         format: "json",
         ...params,
       }),

@@ -530,6 +530,128 @@ func (s *FeedbackTestSuite) TestWhatTheResponsesCanBeNarrowedTo() {
 	s.Contains(forms, form.Name)
 }
 
+// A debug snapshot is the session as text for the admin alone. It takes no
+// form, and creating it again refreshes it under the same id.
+func (s *FeedbackTestSuite) TestAPlayerCreatesADebugSnapshot() {
+	admin, w := s.DevUser(), s.world()
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.SettledState(session))
+	s.Nil(Must(w.guest.SessionFeedback(session)).Form)
+
+	id := Must(w.guest.CreateDebugSnapshot(session))
+	s.NotEqual(session, id, "a session's id opens it")
+	s.NotEqual(testutil.PublicSessionID(session), id, "that is its feedback's id")
+	snapshot := Must(admin.GetFeedbackResponse(id))
+	s.Nil(snapshot.Form)
+	s.Empty(snapshot.Answers)
+	s.EqualValues("snapshot", snapshot.Trigger)
+	s.Equal(w.game, snapshot.Game.Id.String())
+	s.Contains(*snapshot.Log, "version: ")
+	s.NotContains(*snapshot.Transcript+*snapshot.Log, session, "a session's id opens it")
+
+	MustSucceed(w.guest.Say(session, "I wave at the ship"))
+	s.Eventually(func() bool {
+		s.Equal(id, Must(w.guest.CreateDebugSnapshot(session)))
+		return strings.Contains(*Must(admin.GetFeedbackResponse(id)).Transcript, "I wave at the ship")
+	}, 10*time.Second, 200*time.Millisecond, "a fresh copy holds the turn played since")
+	s.Len(Must(admin.ListFeedbackResponses(testutil.DebugSnapshots, testutil.OfWorkshop(w.workshop))), 1)
+}
+
+// A snapshot and the session's feedback stand beside each other: neither
+// changes the other, whichever comes first.
+func (s *FeedbackTestSuite) TestADebugSnapshotLeavesTheFeedbackAlone() {
+	admin, w := s.DevUser(), s.world()
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	id := Must(w.guest.CreateDebugSnapshot(session))
+	form := s.workshopForm(w)
+	feedback := Must(w.guest.SessionFeedback(session))
+	s.Equal(form.Id, feedback.Form.Id, "the form that applies still applies")
+	s.Nil(feedback.Response, "a snapshot is no response")
+
+	Must(w.guest.GiveFeedback(session, testutil.Answer(form, 0, "Gut")))
+	s.Equal(id, Must(w.guest.CreateDebugSnapshot(session)))
+	given := Must(w.guest.SessionFeedback(session)).Response
+	s.Equal([]string{"Gut"}, given.Answers[0].Values)
+	s.False(given.SessionShared, "only the snapshot holds the session")
+	Must(w.guest.GiveFeedback(session, testutil.Answer(form, 0, "Besser")))
+	s.NotEmpty(*Must(admin.GetFeedbackResponse(id)).Transcript)
+
+	MustSucceed(w.head.DeleteFeedbackForm(form.Id.String()))
+	Must(admin.GetFeedbackResponse(id))
+}
+
+// Only the admin finds, reads, downloads and deletes a snapshot, by its id or
+// among all of them; the organisation's head and staff don't see it.
+func (s *FeedbackTestSuite) TestOnlyTheAdminReadsDebugSnapshots() {
+	admin, w := s.DevUser(), s.world()
+	form := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedback(session))
+	id := Must(w.guest.CreateDebugSnapshot(session))
+
+	for _, reader := range []*testutil.UserClient{w.head, w.staff} {
+		listed := Must(reader.ListFeedbackResponses())
+		s.Require().Len(listed, 1)
+		s.Equal(form.Id, listed[0].Form.Id)
+		s.Empty(Must(reader.ListFeedbackResponses(testutil.DebugSnapshots)))
+		s.False(Must(reader.OffersDebugSnapshots()))
+		_, err := reader.GetFeedbackResponse(id)
+		s.NotFound(err)
+		s.NotFound(reader.DeleteFeedbackResponse(id))
+		s.NotContains(Must(reader.DownloadFeedback()), id+".yaml")
+	}
+
+	s.True(Must(admin.OffersDebugSnapshots()))
+	found := Must(admin.ListFeedbackResponsesPage(testutil.ListQuery{Search: id})).Items
+	s.Require().Len(found, 1, "the player's message names its id")
+	s.Equal(id, found[0].Id.String())
+	s.Len(Must(admin.ListFeedbackResponsesPage(testutil.ListQuery{Search: testutil.PublicSessionID(session)})).Items, 1, "feedback is found by its id too")
+	s.Empty(Must(admin.ListFeedbackResponsesPage(testutil.ListQuery{Search: id[:8]})).Items, "a part of an id finds nothing, as many ids hold a short word by chance")
+	s.Empty(Must(admin.ListFeedbackResponses(testutil.DebugSnapshots, testutil.OfForm(form))))
+
+	files := Must(admin.DownloadFeedback(testutil.DebugSnapshots, testutil.OfWorkshop(w.workshop)))
+	s.Len(files, 5, "the snapshot's three, the table and the README")
+	for _, file := range []string{id + ".yaml", id + ".transcript.txt", id + ".log.txt"} {
+		s.NotEmpty(files[file], file)
+	}
+	for name, text := range files {
+		s.NotContains(name+text, session, "a session's id opens it")
+	}
+
+	s.Equal(1, Must(admin.DeleteFeedbackResponses(testutil.DebugSnapshots, testutil.OfWorkshop(w.workshop))))
+	_, err := admin.GetFeedbackResponse(id)
+	s.NotFound(err)
+	s.Len(Must(w.head.ListFeedbackResponses()), 1, "the feedback stays")
+}
+
+// A share link's guest creates a snapshot as well; nobody creates one of
+// someone else's session, and a session that cannot be loaded gives none.
+func (s *FeedbackTestSuite) TestWhoCreatesADebugSnapshot() {
+	admin, w := s.DevUser(), s.world()
+	link := Must(w.head.CreateGameShare(w.game, w.share, nil))
+	shared := Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+	Must(admin.GetFeedbackResponse(Must(s.Public().CreateDebugSnapshot(shared))))
+
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	_, err := w.staff.CreateDebugSnapshot(session)
+	s.NotFound(err, "someone else's session")
+	_, err = w.guest.GiveFeedbackBy("snapshot", session)
+	s.NotFound(err, "no form applies")
+	s.workshopForm(w)
+	_, err = w.guest.GiveFeedbackBy("snapshot", session)
+	s.Invalid(err, "no trigger of a form")
+
+	Must(w.head.EditWorkshop(w.workshop, func(u *testutil.WorkshopUpdate) { u.IsPaused = true }))
+	s.RestartBackend()
+	_, err = w.guest.CreateDebugSnapshot(session)
+	s.Refused(err, testutil.CodeSessionNotShareable)
+	s.Len(Must(admin.ListFeedbackResponses(testutil.DebugSnapshots, testutil.OfWorkshop(w.workshop))), 1, "only the link guest's")
+
+	Must(admin.SuspendInstitution(w.org, "Test"))
+	_, err = s.Public().CreateDebugSnapshot(shared)
+	s.Forbidden(err, "a suspended organisation's session")
+}
+
 // The admin sets the texts beside every form; the player gets them.
 func (s *FeedbackTestSuite) TestTheSitesTextsStandBesideEveryForm() {
 	admin, w := s.DevUser(), s.world()

@@ -249,7 +249,7 @@ func TestAPagesSocketReachesTheLog(t *testing.T) {
 	browser := &websocket.DialOptions{HTTPHeader: http.Header{"Origin": {srv.URL}, "User-Agent": {"TestBrowser/1"}}}
 
 	log := func() string {
-		r, err := session.Report(ctx)
+		r, err := session.Report(ctx, "")
 		if err != nil {
 			t.Fatal(err)
 		}

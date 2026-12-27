@@ -1,7 +1,8 @@
 /**
- * What a player hands on when something went wrong: which version, game
- * and device, and the latest problems, as plain text to paste into a report.
- * It is written in English for whoever reads the report, and holds nothing of
+ * What a player hands on when something went wrong: the debug snapshot's id
+ * where one was stored, which version, game and device, and the latest
+ * problems, as plain text to paste into a message. It is written in English for
+ * whoever reads the message, and holds nothing of
  * the story or what the player said: an entry of the journal that repeats
  * those is reduced to its code. The session's address stays out too: whoever
  * holds a share-link guest's can play on as them.
@@ -16,6 +17,8 @@ const DETAIL = 300;
 
 /** What the page knows beside the session's state. */
 export interface DebugContext {
+  /** The id of the debug snapshot stored with it; null: none was. */
+  readonly snapshot: string | null;
   /** The release the server runs, if it said. */
   readonly version: string | undefined;
   readonly browser: string;
@@ -27,6 +30,7 @@ export interface DebugContext {
 export function debugInfo(state: PlaybackEngineState, context: DebugContext): string {
   const { topology, settled } = state;
   const lines = [
+    ...(context.snapshot ? [`Debug snapshot: ${context.snapshot}`] : []),
     `Version: ${context.version ?? "unknown"}`,
     `Time: ${context.now.toISOString()}`,
     `Game: ${topology?.title ?? "unknown"}`,

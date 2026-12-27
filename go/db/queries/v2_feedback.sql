@@ -59,31 +59,43 @@ LEFT JOIN workshop w     ON w.deleted_at IS NULL AND w.id = CASE
   WHEN s.game_share_id IS NOT NULL THEN COALESCE(gs.workshop_id, g.workshop_id)
   ELSE s.workshop_id END
 LEFT JOIN workshop sw    ON sw.id = s.workshop_id
-LEFT JOIN feedback_response r ON r.session_id = s.id
+LEFT JOIN feedback_response r ON r.session_id = s.id AND r.form_id IS NOT NULL
 LEFT JOIN feedback_form f ON f.id = COALESCE(r.form_id, w.feedback_form_id, st.feedback_form_id)
 WHERE s.id = @id;
 
 -- name: V2SessionFeedback :one
--- The response given in a session, for its player.
-SELECT answers, form_id, (transcript IS NOT NULL)::bool AS session_shared, created_at, modified_at
-FROM feedback_response WHERE session_id = @session_id;
+-- The response given in a session, for its player; a debug snapshot is none.
+SELECT answers, form_id::uuid AS form_id, (transcript IS NOT NULL)::bool AS session_shared, created_at, modified_at
+FROM feedback_response WHERE session_id = @session_id AND form_id IS NOT NULL;
 
 -- name: V2SaveFeedback :exec
 -- One response per session: saving again replaces what it says, a session no
 -- longer shared included. The form, game and workshop it was given with stay.
 INSERT INTO feedback_response (session_id, id, form_id, game_id, game_name, workshop_id, workshop_name,
   trigger, answers, transcript, log)
-VALUES (@session_id, @id, @form_id, @game_id, @game_name, sqlc.narg(workshop_id)::uuid, sqlc.narg(workshop_name)::text,
+VALUES (@session_id, @id, @form_id::uuid, @game_id, @game_name, sqlc.narg(workshop_id)::uuid, sqlc.narg(workshop_name)::text,
   @trigger, @answers, sqlc.narg(transcript)::text, sqlc.narg(log)::text)
-ON CONFLICT (session_id) DO UPDATE SET
+ON CONFLICT (session_id) WHERE form_id IS NOT NULL DO UPDATE SET
   trigger = EXCLUDED.trigger, answers = EXCLUDED.answers,
   transcript = EXCLUDED.transcript, log = EXCLUDED.log, modified_at = now();
 
+-- name: V2SaveDebugSnapshot :one
+-- One debug snapshot per session, beside its response: saving again replaces
+-- the texts and keeps the id.
+INSERT INTO feedback_response (session_id, game_id, game_name, workshop_id, workshop_name,
+  trigger, transcript, log)
+VALUES (@session_id, @game_id, @game_name, sqlc.narg(workshop_id)::uuid, sqlc.narg(workshop_name)::text,
+  'snapshot', @transcript::text, @log::text)
+ON CONFLICT (session_id) WHERE form_id IS NULL DO UPDATE SET
+  transcript = EXCLUDED.transcript, log = EXCLUDED.log, modified_at = now()
+RETURNING id;
+
 -- name: V2FeedbackResponses :many
 -- The responses the caller may see, newest first: those to their
--- organisation's forms, or every one. Wishes narrow it: forms, workshops
--- (a response matches every one named). Without answers and shared texts:
--- those come with one response (V2FeedbackResponseTexts).
+-- organisation's forms, or every one. A debug snapshot has no form, so only
+-- who may see every one sees it. Wishes narrow it: forms, workshops (a
+-- response matches every one named), debug snapshots. Without answers and
+-- shared texts: those come with one response (V2FeedbackResponseTexts).
 SELECT r.id, r.form_id, f.name AS form_name, f.institution_id, o.name AS organisation_name,
   r.game_id, r.game_name, r.workshop_id, r.workshop_name, r.trigger,
   (r.transcript IS NOT NULL)::bool AS session_shared, r.created_at, r.modified_at,
@@ -91,11 +103,12 @@ SELECT r.id, r.form_id, f.name AS form_name, f.institution_id, o.name AS organis
      (@delete_organisation::bool AND f.institution_id = sqlc.narg(own_organisation)::uuid)
   OR  @delete_everywhere::bool, false)::bool AS may_delete
 FROM feedback_response r
-JOIN feedback_form f    ON f.id = r.form_id
-LEFT JOIN institution o ON o.id = f.institution_id
+LEFT JOIN feedback_form f ON f.id = r.form_id
+LEFT JOIN institution o   ON o.id = f.institution_id
 WHERE (sqlc.narg(id)::uuid IS NULL OR r.id = sqlc.narg(id)::uuid)
   -- wishes
-  AND r.form_id = ALL(@forms::uuid[])
+  AND (cardinality(@forms::uuid[]) = 0 OR (r.form_id IS NOT NULL AND r.form_id = ALL(@forms::uuid[])))
+  AND (NOT @only_snapshots::bool OR r.form_id IS NULL)
   AND (cardinality(@workshops::uuid[]) = 0 OR (r.workshop_id IS NOT NULL AND r.workshop_id = ALL(@workshops::uuid[])))
   -- gate
   AND (  (@card_organisation::bool AND f.institution_id = sqlc.narg(own_organisation)::uuid)

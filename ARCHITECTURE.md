@@ -216,7 +216,7 @@ That floor is enforced automatically.
 
 ### Feedback outlives the session
 
-- A response belongs to its form, not to the session, game or account it came
+- A response to a form belongs to that form, not to the session, game or account it came
   from: it keeps what it needs of them as a copy, and goes only with its form
   or by its readers' hand.
 - A session's id can open the session, so it never leaves the core with a
@@ -224,6 +224,10 @@ That floor is enforced automatically.
 - A shared session's transcript and log come from the server, never from a
   client. A session that cannot be loaded is not shared, and the player is
   told: consent given is never dropped silently.
+- A debug snapshot is a response without a form: one per session, beside the
+  response to its form, in the same table. It always holds transcript and log,
+  and goes only by an admin's hand: without a form it is no organisation's. Its
+  id is its own, since the player pastes it into messages.
 - The form is the web app's. On the play page it lies over the
   playback-engine's frame; an embedded game loads it into its own frame, as a
   page of its own. Either holds the game meanwhile

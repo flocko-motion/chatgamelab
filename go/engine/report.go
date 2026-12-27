@@ -28,8 +28,9 @@ type Report struct {
 }
 
 // Report answers the session's transcript and log as they stand now, read
-// from the store, so they reach back before a restart.
-func (s *Session) Report(ctx context.Context) (Report, error) {
+// from the store, so they reach back before a restart. The log names version,
+// the release of the app that embeds the engine.
+func (s *Session) Report(ctx context.Context, version string) (Report, error) {
 	// The history stands still meanwhile, so a reply closing now is read either
 	// as stored or as still open.
 	var events []SessionEvent
@@ -68,7 +69,7 @@ func (s *Session) Report(ctx context.Context) (Report, error) {
 	public := func(text string) string { return ids.Replace(s.keys.blot(text)) }
 	return Report{
 		Transcript: public(transcriptText(spec, events, streaming)),
-		Log:        public(logText(spec, settlement, short, pushToTalk, lines)),
+		Log:        public(logText(spec, settlement, version, short, pushToTalk, lines)),
 	}, nil
 }
 
@@ -113,6 +114,7 @@ func shortKey(key string) string {
 
 // debugDetails is the log's header, written as YAML.
 type debugDetails struct {
+	Version    string            `yaml:"version"`
 	GameID     string            `yaml:"game id"`
 	Started    string            `yaml:"started"`
 	Server     string            `yaml:"server"`
@@ -150,9 +152,9 @@ type youthDetails struct {
 
 const unknown = "unknown"
 
-func detailsOf(spec SessionSpec, settled settlement, shortKey string, pushToTalk bool, lines []recordLine) debugDetails {
+func detailsOf(spec SessionSpec, settled settlement, version, shortKey string, pushToTalk bool, lines []recordLine) debugDetails {
 	d := debugDetails{
-		GameID: orUnknown(spec.GameID), Started: spec.StartedAt.UTC().Format(time.RFC3339),
+		Version: orUnknown(version), GameID: orUnknown(spec.GameID), Started: spec.StartedAt.UTC().Format(time.RFC3339),
 		Server: unknown, Device: unknown,
 		Platform: settled.offer.Platform, Tier: settled.Tier.Normal(), Models: map[string]string{},
 		Key: keyDetails{Name: orUnknown(settled.offer.KeyName), Key: shortKey},
@@ -257,12 +259,12 @@ func explain(b *strings.Builder, title string, words []explained) {
 
 const lineTime = "2006-01-02 15:04:05.000"
 
-func logText(spec SessionSpec, settled settlement, shortKey string, pushToTalk bool, lines []recordLine) string {
+func logText(spec SessionSpec, settled settlement, version, shortKey string, pushToTalk bool, lines []recordLine) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "ChatGameLab log\nSession: %s\n\n", PublicSessionID(spec.ID))
 	b.WriteString("Everything that happened in one game session, block by block, for debugging.\n")
 	b.WriteString("What the player saw is in the transcript of the same session.\n\n== Details ==\n")
-	details, err := yaml.Marshal(detailsOf(spec, settled, shortKey, pushToTalk, lines))
+	details, err := yaml.Marshal(detailsOf(spec, settled, version, shortKey, pushToTalk, lines))
 	if err != nil {
 		details = []byte("unreadable: " + err.Error() + "\n")
 	}

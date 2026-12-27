@@ -5,7 +5,7 @@ import type { FeedbackResponseDetailView } from "@/api/types";
 import { BodyText, ErrorText, HelperText, Label } from "@components/typography";
 import classes from "./FeedbackResponseText.module.css";
 
-/** One response as text: its answers, and transcript and log where the session was shared. */
+/** One response as text: its answers, and transcript and log where the session was shared; a debug snapshot has only those two. */
 export function FeedbackResponseText({ id }: { id: string }) {
   const { t } = useTranslation("common");
   const { data: response, isLoading } = useFeedbackResponse(id);
@@ -14,9 +14,11 @@ export function FeedbackResponseText({ id }: { id: string }) {
   if (!response) return <ErrorText>{t("feedback.responses.loadError")}</ErrorText>;
   if (!response.sessionShared) return <Answers answers={response.answers} />;
   return (
-    <Tabs defaultValue="answers" keepMounted={false}>
+    <Tabs defaultValue={response.form ? "answers" : "transcript"} keepMounted={false}>
       <Tabs.List>
-        <Tabs.Tab value="answers">{t("feedback.responses.answers")}</Tabs.Tab>
+        {response.form && (
+          <Tabs.Tab value="answers">{t("feedback.responses.answers")}</Tabs.Tab>
+        )}
         <Tabs.Tab value="transcript">{t("feedback.responses.transcript")}</Tabs.Tab>
         <Tabs.Tab value="log">{t("feedback.responses.log")}</Tabs.Tab>
       </Tabs.List>

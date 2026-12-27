@@ -1,6 +1,6 @@
 // package: api / schemaf endpoints
 // type:    logic
-// job:     a session's feedback for its player, and the responses for those who read and delete them
+// job:     a session's feedback and debug snapshot for its player, and the responses for those who read and delete them
 // limits:  decides nothing: the core does (core/feedback.go); a shared session's texts are the engine's (Session.Report); forms are feedback_forms.go's
 package api
 
@@ -79,6 +79,42 @@ func sharedSession(ctx context.Context, id uuid.UUID) (*core.SharedSession, erro
 	return sessionTexts(ctx, id)
 }
 
+// SaveDebugSnapshotEndpoint stores the session as it is now, its transcript
+// and log, as a debug snapshot for the site's admin, and returns the
+// snapshot's id. The player's page asks for their consent first.
+//
+// A session has one snapshot: storing it again refreshes it under the same
+// id. It takes no feedback form and leaves the session's feedback as it is.
+// Open to whom GetSessionFeedback is; where the session cannot be loaded now,
+// nothing is stored (409, session_not_shareable).
+type SaveDebugSnapshotEndpoint struct{}
+
+func (SaveDebugSnapshotEndpoint) Method() string             { return "PUT" }
+func (SaveDebugSnapshotEndpoint) Path() string               { return "/api/sessions/{id}/snapshot" }
+func (SaveDebugSnapshotEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
+func (SaveDebugSnapshotEndpoint) Handle(ctx context.Context, req SessionIDReq) (DebugSnapshotResp, error) {
+	id, err := parseID(req.ID, "Invalid session ID")
+	if err != nil {
+		return DebugSnapshotResp{}, err
+	}
+	// Reading its feedback asks the core whether the caller plays the session.
+	if _, err := core.ReadSessionFeedback(ctx, id); err != nil {
+		return DebugSnapshotResp{}, err
+	}
+	texts, err := sessionTexts(ctx, id)
+	if err != nil {
+		return DebugSnapshotResp{}, err
+	}
+	snapshot, err := core.SaveDebugSnapshot(ctx, id, *texts)
+	return DebugSnapshotResp{ID: snapshot}, err
+}
+
+// DebugSnapshotResp names a debug snapshot. Its id is no session's: it opens
+// none, and tells which it is of to nobody but the admin.
+type DebugSnapshotResp struct {
+	ID uuid.UUID `json:"id"`
+}
+
 // SaveSessionFeedbackReq is the session from the path and its response.
 type SaveSessionFeedbackReq struct {
 	ID      string               `path:"id"`
@@ -95,8 +131,9 @@ type FeedbackAnswerReq struct {
 	Values     []string  `json:"values"`
 }
 
-// FeedbackResponseFilter narrows the responses to one form ("form:<id>") or
-// one workshop ("workshop:<id>"); a response matches every filter given.
+// FeedbackResponseFilter narrows the responses to one form ("form:<id>"), one
+// workshop ("workshop:<id>") or the debug snapshots ("snapshots"); a response
+// matches every filter given.
 type FeedbackResponseFilter string
 
 // FeedbackResponseSort orders the responses; the default is createdAt,
@@ -115,7 +152,7 @@ type FeedbackResponsePageResp = wire.Page[wire.FeedbackResponseView]
 
 // ListFeedbackResponsesEndpoint lists a page of the feedback responses the
 // caller may list, and the total: a head or staff those to their
-// organisation's forms, an admin every one.
+// organisation's forms, an admin every one, debug snapshots included.
 type ListFeedbackResponsesEndpoint struct{}
 
 func (ListFeedbackResponsesEndpoint) Method() string             { return "GET" }

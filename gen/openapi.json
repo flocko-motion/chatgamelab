@@ -913,6 +913,18 @@
         ],
         "type": "object"
       },
+      "DebugSnapshotResp": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
       "DeclarationResp": {
         "properties": {
           "bindingLanguage": {
@@ -1348,6 +1360,9 @@
             },
             "type": "array"
           },
+          "snapshots": {
+            "type": "boolean"
+          },
           "workshops": {
             "items": {
               "$ref": "#/components/schemas/NamedRef"
@@ -1357,7 +1372,8 @@
         },
         "required": [
           "forms",
-          "workshops"
+          "workshops",
+          "snapshots"
         ],
         "type": "object"
       },
@@ -1411,7 +1427,6 @@
         },
         "required": [
           "id",
-          "form",
           "game",
           "trigger",
           "sessionShared",
@@ -1469,7 +1484,6 @@
         },
         "required": [
           "id",
-          "form",
           "game",
           "trigger",
           "sessionShared",
@@ -1545,7 +1559,8 @@
         "enum": [
           "button",
           "timer",
-          "leaving"
+          "leaving",
+          "snapshot"
         ],
         "type": "string"
       },
@@ -10086,7 +10101,7 @@
         "summary": "Deletes every feedback response the list"
       },
       "get": {
-        "description": "caller may list, and the total: a head or staff those to their\norganisation's forms, an admin every one.",
+        "description": "caller may list, and the total: a head or staff those to their\norganisation's forms, an admin every one, debug snapshots included.",
         "operationId": "getApiFeedbackResponses",
         "parameters": [
           {
@@ -10215,7 +10230,7 @@
     },
     "/api/feedback/responses/zip": {
       "get": {
-        "description": "It takes the list's filter and search as query parameters and holds every\nresponse the list shows for them: \u003cid\u003e.yaml each, \u003cid\u003e.transcript.txt and\n\u003cid\u003e.log.txt where the session was shared, responses.csv with all of them\nas one table, and README.txt, which explains the files. \u003cid\u003e is the\nresponse's id.",
+        "description": "snapshots among them.\n\nIt takes the list's filter and search as query parameters and holds every\nresponse the list shows for them: \u003cid\u003e.yaml each, \u003cid\u003e.transcript.txt and\n\u003cid\u003e.log.txt where the session was shared, responses.csv with all of them\nas one table, and README.txt, which explains the files. \u003cid\u003e is the\nresponse's id.",
         "operationId": "getApiFeedbackResponsesZip",
         "responses": {
           "200": {
@@ -10240,7 +10255,7 @@
             "cookieAuth": []
           }
         ],
-        "summary": "Downloads feedback responses as a zip."
+        "summary": "Downloads feedback responses as a zip, debug"
       }
     },
     "/api/feedback/responses/{id}": {
@@ -14135,6 +14150,54 @@
           }
         ],
         "summary": "Saves the player's response to the form that"
+      }
+    },
+    "/api/sessions/{id}/snapshot": {
+      "put": {
+        "description": "and log, as a debug snapshot for the site's admin, and returns the\nsnapshot's id. The player's page asks for their consent first.\n\nA session has one snapshot: storing it again refreshes it under the same\nid. It takes no feedback form and leaves the session's feedback as it is.\nOpen to whom GetSessionFeedback is; where the session cannot be loaded now,\nnothing is stored (409, session_not_shareable).",
+        "operationId": "putApiSessionsIdSnapshot",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebugSnapshotResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Stores the session as it is now, its transcript"
       }
     },
     "/api/site": {

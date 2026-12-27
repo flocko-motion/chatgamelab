@@ -118,7 +118,7 @@ type FeedbackForm struct {
 type FeedbackResponse struct {
 	SessionID    uuid.UUID       `json:"session_id"`
 	ID           uuid.UUID       `json:"id"`
-	FormID       uuid.UUID       `json:"form_id"`
+	FormID       uuid.NullUUID   `json:"form_id"`
 	GameID       uuid.UUID       `json:"game_id"`
 	GameName     string          `json:"game_name"`
 	WorkshopID   uuid.NullUUID   `json:"workshop_id"`

@@ -15,7 +15,7 @@ const testKey = "sk-proj-averylongsecretvalue-a1b2"
 // report is the session's two texts.
 func report(t *testing.T, s *engine.Session) engine.Report {
 	t.Helper()
-	r, err := s.Report(context.Background())
+	r, err := s.Report(context.Background(), "2.7.1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -181,7 +181,7 @@ func TestTheLogsHeaderHoldsTheDebugDetails(t *testing.T) {
 	header, _, _ := strings.Cut(r.Log, "== Timeline ==")
 	for _, want := range []string{
 		engine.PublicSessionID("session-header"), "game-17", "The Bridge", "A troll guards a bridge.", "grumpy", "adventure-rounds",
-		"platform: mock", "tier: medium", "story: ", "tooling: ", "language: de",
+		"version: 2.7.1", "platform: mock", "tier: medium", "story: ", "tooling: ", "language: de",
 		"Keep it gentle.", "level: workshop", "name: Workshop key", "sk-…a1b2",
 	} {
 		if !strings.Contains(header, want) {

@@ -529,6 +529,11 @@ A player's feedback on a session also outlives it. It is stored without their
 account and, if they agree, with a detailed log of the session. Head and staff
 read, download and delete the feedback on their organisation's forms, admins all.
 
+A *debug snapshot* is a copy of a session, with a detailed log, that its player
+creates to report a problem. It is stored only if the player agrees, without
+their account, and outlives the session too. The player gets its ID to send
+along with their report. Only admins read, download and delete debug snapshots.
+
 == Open questions
 
 - *A measure of engagement* — such as turns played next to plays, so games

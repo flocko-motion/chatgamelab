@@ -25,8 +25,9 @@ import { FeedbackResponseText } from "./FeedbackResponseText";
 type FeedbackColumn = ListColumn<FeedbackResponseView, FeedbackResponseListSort>;
 
 /**
- * The feedback responses the caller may read: filtered by form and workshop,
- * each opening as text, deleted singly or as filtered, and downloaded.
+ * The feedback responses the caller may read, an admin's with the debug
+ * snapshots: filtered by form and workshop, each opening as text, deleted
+ * singly or as filtered, and downloaded.
  */
 export function FeedbackResponses({ scope }: { scope: FeedbackListScope }) {
   const { t } = useTranslation("common");
@@ -50,6 +51,7 @@ function FeedbackList({
   const state = useFeedbackList(choices, scope);
   const { list } = state;
 
+  const formName = (r: FeedbackResponseView) => r.form?.name ?? t("feedback.responses.snapshot");
   const time = (r: FeedbackResponseView) => formatDateTime(r.createdAt, i18n.language);
   const labels = { confirm: t("delete"), cancel: t("cancel") };
 
@@ -109,7 +111,7 @@ function FeedbackList({
       key: "form",
       header: t("feedback.responses.form"),
       sortBy: "form",
-      render: (r) => text(r.form.name),
+      render: (r) => text(formName(r)),
     },
     organisation: {
       key: "organisation",
@@ -153,7 +155,7 @@ function FeedbackList({
           {sharedBadge(r)}
         </Group>
         <HelperText>
-          {[r.form.name, scope === "all" ? r.institution?.name : undefined, r.workshop?.name]
+          {[formName(r), scope === "all" ? r.institution?.name : undefined, r.workshop?.name]
             .filter(Boolean)
             .join(" · ")}
         </HelperText>
