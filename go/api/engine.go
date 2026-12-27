@@ -692,7 +692,8 @@ func (ListPlatformsEndpoint) Handle(ctx context.Context, _ EngineListReq) (Platf
 
 // ListGenresEndpoint lists every genre the engine runs.
 //
-// With the toggles each needs, for the game editor.
+// With the toggles each needs and whether the site offers each half, for the
+// game editor.
 type ListGenresEndpoint struct{}
 
 func (ListGenresEndpoint) Method() string             { return "GET" }
@@ -702,7 +703,11 @@ func (ListGenresEndpoint) Handle(ctx context.Context, _ EngineListReq) (GenresRe
 	if err := core.RequireSignedIn(ctx); err != nil {
 		return nil, err
 	}
-	return engine.GenreList(), nil
+	off, err := core.SwitchedOffHalves(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return engine.GenreList(off...), nil
 }
 
 // ListThemesEndpoint lists every look the playback-engine can wear.

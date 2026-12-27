@@ -26,13 +26,13 @@ export function usePlatforms() {
 }
 
 
-// The engine's genres, each with the features it needs, for the game editor
+// The engine's genres, each with the features it needs and which of its
+// halves the site offers
 export function useGenres() {
 
   return useQuery<GenreInfo[], ApiError>({
     queryKey: queryKeys.genres,
     queryFn: () => api.getApiGenres().then((response) => response.data),
-    staleTime: Infinity,
   });
 }
 
@@ -91,8 +91,15 @@ export function useUpdateSystemSettings() {
     mutationFn: (request) =>
       api.patchApiSystemSettings(request)
         .then((response) => response.data),
-    // Saved once the settings show it.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings }),
+    // Saved once the settings show it. The halves switched on or off change
+    // what the genres offer and which games can start.
+    onSuccess: (_, request) => {
+      if (request.halves) {
+        queryClient.invalidateQueries({ queryKey: queryKeys.genres });
+        queryClient.invalidateQueries({ queryKey: queryKeys.games });
+      }
+      return queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings });
+    },
   });
 }
 

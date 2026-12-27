@@ -4,6 +4,7 @@ import { handleApiError } from "@/api/client";
 import { useGameEmbed, useGenres, useSetGameEmbed, useVerifiedPages } from "@/api/hooks";
 import type { GameView, Mode } from "@/api/types";
 import { engineRoot } from "@/features/play/playback";
+import { offeredHalves } from "@/common/lib/genres";
 import { embedSnippet } from "../lib/embedSnippet";
 import { usePayingKeys } from "./usePayingKeys";
 
@@ -33,10 +34,10 @@ export function useEmbedPanel(game: GameView) {
   const { data: embed, isLoading } = useGameEmbed(game.id, shown);
   const save = useSetGameEmbed(game.id);
   const { keys, loading: keysLoading } = usePayingKeys();
-  // Live or rounds, for a game whose genre plays both: a part of the snippet
+  // Live or rounds, for a game whose genre offers both: a part of the snippet
   // only, so the host decides, and none leaves the choice to the player.
   const { data: genres } = useGenres();
-  const modes = genres?.find((g) => g.id === game.genre)?.subgenres.map((s) => s.mode) ?? [];
+  const modes = offeredHalves(genres?.find((g) => g.id === game.genre)).map((s) => s.mode);
   const [mode, setMode] = useState<Mode | null>(null);
   // A part of the snippet too: the host decides.
   const [feedback, setFeedback] = useState(false);

@@ -1791,6 +1791,7 @@
         "no_plays": "Nema preostalih igranja",
         "paused": "Radionica je pauzirana",
         "stale": "Više se ne može igrati",
+        "switched_off": "Ova stranica je isključila ovu vrstu igre",
         "unknown": "Nije dostupno",
         "unreachable": "AI pružalac usluge ne odgovara"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Nivo kvaliteta koji se koristi kada je aktivan API ključ za besplatno korištenje. Viši nivoi koštaju više, ali mogu imati bolji kvalitet. Ostavite prazno za podrazumijevani nivo.",
         "title": "AI nivo kvaliteta za besplatno korištenje"
+      },
+      "genres": {
+        "description": "Koje načine igranja nudi ova stranica. Ono što je isključeno ne pokreće novu igru; već napravljene igre ostaju, a započete sesije mogu se nastaviti.",
+        "title": "Žanrovi"
       },
       "mail": {
         "clearPassword": "Ukloni lozinku",
@@ -2671,6 +2676,7 @@
       "over": "Ova igra je završena i ne može se nastaviti.",
       "paused": "Radionica je pauzirana. Igra se nastavlja kada se radionica nastavi.",
       "stale": "Ova igra se više ne može nastaviti.",
+      "switchedOff": "Ova stranica je isključila ovu vrstu igre, pa se ne može pokrenuti.",
       "unknown": "Ova sesija igre ne postoji.",
       "unreachable": "AI provajder trenutno ne odgovara, pa igra ne može nastaviti. Pokušaj ponovo za nekoliko minuta."
     },

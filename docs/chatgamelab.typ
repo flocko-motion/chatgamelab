@@ -139,7 +139,7 @@ engine.
 A genre comes as a pair of *halves*: *live*, a conversation by voice as it
 happens, and *rounds*, played in turns. Both halves play the same game and only
 read it differently, so a game is made once, for its genre. A genre may have a
-single half.
+single half. The admin chooses which halves the site offers.
 
 - *Each half needs certain features*, and a game plays when the key share used
   for the session provides them for one of its halves.

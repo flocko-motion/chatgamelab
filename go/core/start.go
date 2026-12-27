@@ -26,6 +26,9 @@ type GameStart struct {
 	Refused error
 	Payers  []Payer
 	Steps   []PayerStep // why each source of payers did or did not count, for telemetry
+	// SwitchedOff are the halves the site offers no new session of; the
+	// session plays another one.
+	SwitchedOff []engine.Subgenre
 }
 
 // Playable is whether the start would go ahead, by the keys' last recorded
@@ -37,8 +40,9 @@ func (s *GameStart) Playable() error {
 
 // StartGame is how the caller would start a new session of game: refused
 // (denied) when they may not play it ({Play, GameCard}), or the workshop
-// they are in is paused (paused), otherwise with the payers' offers that
-// run its genre.
+// they are in is paused (paused), or the site switched off every half of its
+// genre (switched_off), otherwise with the payers' offers that run a half
+// that is on.
 func StartGame(ctx context.Context, game uuid.UUID) (*GameStart, error) {
 	card, err := ReadGameCard(ctx, game)
 	if err != nil {
@@ -49,9 +53,10 @@ func StartGame(ctx context.Context, game uuid.UUID) (*GameStart, error) {
 }
 
 // StartShare is how the caller would start a new session through a share
-// link: refused when the link has no plays left (no_plays) or its workshop
-// is paused (paused), otherwise with the link's key as the one offer, if it
-// runs the game's genre.
+// link: refused when the link has no plays left (no_plays), its workshop is
+// paused (paused) or the site switched off every half of the game's genre
+// (switched_off), otherwise with the link's key as the one offer, if it runs
+// a half that is on.
 func StartShare(ctx context.Context, link *LinkPlay) (*GameStart, error) {
 	if link.Remaining != nil && *link.Remaining <= 0 {
 		return nil, engine.Refuse(engine.ProblemNoPlays, "this share link has reached its play limit")
@@ -59,8 +64,26 @@ func StartShare(ctx context.Context, link *LinkPlay) (*GameStart, error) {
 	if err := MayStartPlayingByLink(ctx, link.WorkshopID); err != nil {
 		return nil, err
 	}
-	offers, refused := Offers([]Payer{link.Payer}, RunsGenre(engine.Genre(link.Game.Genre())))
-	return &GameStart{Game: link.Game, Offers: offers, Refused: refused, Payers: []Payer{link.Payer}}, nil
+	off, err := switchedOffHalves(ctx)
+	if err != nil {
+		return nil, err
+	}
+	genre := engine.Genre(link.Game.Genre())
+	if err := checkOffered(genre, off); err != nil {
+		return nil, err
+	}
+	offers, refused := Offers([]Payer{link.Payer}, RunsGenre(genre, off...))
+	return &GameStart{Game: link.Game, Offers: offers, Refused: refused, Payers: []Payer{link.Payer}, SwitchedOff: off}, nil
+}
+
+// checkOffered refuses (switched_off) a genre the site switched off every
+// half of. It comes before the payers, so a player without a key hears the
+// reason too.
+func checkOffered(genre engine.Genre, off []engine.Subgenre) error {
+	if len(genre.Subgenres()) > 0 && len(genre.Offered(off...)) == 0 {
+		return engine.Refuse(engine.ProblemSwitchedOff, "the site has switched off this kind of game")
+	}
+	return nil
 }
 
 // Playability is, for each game card, whether the caller can start it now:
@@ -96,15 +119,20 @@ func SharePlayability(ctx context.Context, link *LinkPlay) error {
 }
 
 // starter holds what every start of the caller shares: whether the workshop
-// they are in is paused, and their side of the payers. Each is read once.
+// they are in is paused, the halves the site switched off, and their side of
+// the payers. Each is read once.
 type starter struct {
 	paused  error
+	off     []engine.Subgenre
 	cascade *cascade
 	err     error
 }
 
 func newStarter(ctx context.Context) *starter {
 	s := &starter{paused: checkNotPaused(ctx, from(ctx).CurrentWorkshop())}
+	if s.off, s.err = switchedOffHalves(ctx); s.err != nil {
+		return s
+	}
 	s.cascade, s.err = loadCascade(ctx)
 	return s
 }
@@ -119,10 +147,14 @@ func (s *starter) start(ctx context.Context, card *GameCard) (*GameStart, error)
 	if s.err != nil {
 		return nil, s.err
 	}
+	genre := engine.Genre(card.Genre())
+	if err := checkOffered(genre, s.off); err != nil {
+		return nil, err
+	}
 	payers, steps, err := s.cascade.payers(ctx, card.ID(), "")
 	if err != nil {
 		return nil, err
 	}
-	offers, refused := Offers(payers, RunsGenre(engine.Genre(card.Genre())))
-	return &GameStart{Game: card, Offers: offers, Refused: refused, Payers: payers, Steps: steps}, nil
+	offers, refused := Offers(payers, RunsGenre(genre, s.off...))
+	return &GameStart{Game: card, Offers: offers, Refused: refused, Payers: payers, Steps: steps, SwitchedOff: s.off}, nil
 }

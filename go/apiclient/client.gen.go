@@ -2995,6 +2995,7 @@ type Subgenre string
 
 // SubgenreInfo defines model for SubgenreInfo.
 type SubgenreInfo struct {
+	Available  bool          `json:"available"`
 	Id         Subgenre      `json:"id"`
 	Mode       Mode          `json:"mode"`
 	Needs      []Toggle      `json:"needs"`
@@ -3032,6 +3033,7 @@ type SystemSettings struct {
 	PromptConstraintU13p     *string             `json:"promptConstraintU13p,omitempty"`
 	PromptConstraintU18      *string             `json:"promptConstraintU18,omitempty"`
 	SessionRetentionHours    int                 `json:"sessionRetentionHours"`
+	SwitchedOffHalves        []string            `json:"switchedOffHalves"`
 }
 
 // TestMailFailure defines model for TestMailFailure.
@@ -3230,6 +3232,7 @@ type UpdateSystemSettingsReq struct {
 	DefaultAiQualityTier  *string              `json:"defaultAiQualityTier,omitempty"`
 	Feedback              *FeedbackSettingsReq `json:"feedback,omitempty"`
 	FreeUseAiQualityTier  *string              `json:"freeUseAiQualityTier,omitempty"`
+	Halves                *map[string]bool     `json:"halves,omitempty"`
 	Mail                  *MailSettingsReq     `json:"mail,omitempty"`
 	PromptConstraintU13   *string              `json:"promptConstraintU13,omitempty"`
 	PromptConstraintU13p  *string              `json:"promptConstraintU13p,omitempty"`
@@ -5396,7 +5399,8 @@ type ClientInterface interface {
 
 	// GetApiGenres Lists every genre the engine runs.
 	//
-	// With the toggles each needs, for the game editor.
+	// With the toggles each needs and whether the site offers each half, for the
+	// game editor.
 	//
 	// Corresponds with GET /api/genres (the `GetApiGenres` operationId).
 	GetApiGenres(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9252,7 +9256,8 @@ func (c *Client) PutApiGamesIdYaml(ctx context.Context, id string, body PutApiGa
 
 // GetApiGenres Lists every genre the engine runs.
 //
-// With the toggles each needs, for the game editor.
+// With the toggles each needs and whether the site offers each half, for the
+// game editor.
 //
 // Corresponds with GET /api/genres (the `GetApiGenres` operationId).
 func (c *Client) GetApiGenres(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -21999,7 +22004,8 @@ type ClientWithResponsesInterface interface {
 
 	// GetApiGenresWithResponse Lists every genre the engine runs.
 	//
-	// With the toggles each needs, for the game editor.
+	// With the toggles each needs and whether the site offers each half, for the
+	// game editor.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -34740,7 +34746,8 @@ func (c *ClientWithResponses) PutApiGamesIdYamlWithResponse(ctx context.Context,
 
 // GetApiGenresWithResponse Lists every genre the engine runs.
 //
-// With the toggles each needs, for the game editor.
+// With the toggles each needs and whether the site offers each half, for the
+// game editor.
 //
 // Returns a wrapper object for the known response body format(s).
 //

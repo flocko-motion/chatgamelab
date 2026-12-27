@@ -9,6 +9,7 @@ import { isAdmin } from "@/common/lib/roles";
 import { useServerSettings } from "../hooks/useServerSettings";
 import { SiteUpdates } from "./SiteUpdates";
 import { SessionRetentionSettings } from "./SessionRetentionSettings";
+import { GenreSettings } from "./GenreSettings";
 import { SiteBranding } from "./SiteBranding";
 import { MailSettings } from "./MailSettings";
 import { AiSettings } from "./AiSettings";
@@ -66,7 +67,14 @@ export function ServerSettings() {
           <Tabs.Panel value="general" pt="lg">
             <Stack gap="lg">
               <SiteUpdates />
-              {state.loading ? <Centered /> : <SessionRetentionSettings state={state} />}
+              {state.loading ? (
+                <Centered />
+              ) : (
+                <>
+                  <GenreSettings state={state} />
+                  <SessionRetentionSettings state={state} />
+                </>
+              )}
             </Stack>
           </Tabs.Panel>
           <Tabs.Panel value="branding" pt="lg">

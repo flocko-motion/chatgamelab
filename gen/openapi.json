@@ -5400,6 +5400,9 @@
       },
       "SubgenreInfo": {
         "properties": {
+          "available": {
+            "type": "boolean"
+          },
           "id": {
             "$ref": "#/components/schemas/Subgenre"
           },
@@ -5428,6 +5431,7 @@
         "required": [
           "id",
           "mode",
+          "available",
           "needs",
           "voiceSlots",
           "prompts"
@@ -5509,6 +5513,12 @@
           },
           "sessionRetentionHours": {
             "type": "integer"
+          },
+          "switchedOffHalves": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           }
         },
         "required": [
@@ -5516,6 +5526,7 @@
           "defaultAiQualityTier",
           "promptConstraintDefaults",
           "sessionRetentionHours",
+          "switchedOffHalves",
           "mail",
           "feedback"
         ],
@@ -6059,6 +6070,12 @@
           },
           "freeUseAiQualityTier": {
             "type": "string"
+          },
+          "halves": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
           },
           "mail": {
             "$ref": "#/components/schemas/MailSettingsReq"
@@ -12127,7 +12144,7 @@
     },
     "/api/genres": {
       "get": {
-        "description": "With the toggles each needs, for the game editor.",
+        "description": "With the toggles each needs and whether the site offers each half, for the\ngame editor.",
         "operationId": "getApiGenres",
         "responses": {
           "200": {

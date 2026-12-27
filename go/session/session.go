@@ -66,7 +66,7 @@ func CreateGameSession(ctx context.Context, gameID uuid.UUID, start Start) (*Cre
 	if err != nil {
 		return nil, err
 	}
-	return launch(ctx, game, chosen, nil, start, true)
+	return launch(ctx, game, chosen, starting.SwitchedOff, nil, start, true)
 }
 
 // CreateShareSession launches a session from a share link, for a guest or a
@@ -92,7 +92,7 @@ func CreateShareSession(ctx context.Context, token string, host core.HostIDs, st
 	if err != nil {
 		return nil, err
 	}
-	return launch(ctx, game, chosen, link, start, false)
+	return launch(ctx, game, chosen, starting.SwitchedOff, link, start, false)
 }
 
 // wishedFirst is the offers with the one the player wishes to pay, by its ID,
@@ -147,18 +147,18 @@ func startOffers(ctx context.Context, starting *core.GameStart, link *core.LinkP
 	if err != nil {
 		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers), text, nil
+	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers, starting.SwitchedOff), text, nil
 }
 
 // playOffers describes the offers whose key worked at its last check, in
-// the payer order.
-func playOffers(g engine.Genre, offers []core.PayerOffer) []PlayOffer {
+// the payer order, without the halves the site switched off.
+func playOffers(g engine.Genre, offers []core.PayerOffer, off []engine.Subgenre) []PlayOffer {
 	out := []PlayOffer{}
 	for _, o := range offers {
 		if o.Payer.LastCheck() != nil {
 			continue
 		}
-		out = append(out, PlayOffer{KeyName: o.Payer.KeyName, Source: o.Payer.Source, Option: engine.DescribeOffer(g, o.Offer)})
+		out = append(out, PlayOffer{KeyName: o.Payer.KeyName, Source: o.Payer.Source, Option: engine.DescribeOffer(g, o.Offer, off...)})
 	}
 	return out
 }
@@ -166,7 +166,8 @@ func playOffers(g engine.Genre, offers []core.PayerOffer) []PlayOffer {
 // launch starts the session under a fresh id, in the store the core hands
 // out for it: its first save creates the session and does what the start
 // takes, all in one transaction, so a refused launch leaves nothing behind.
-func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, link *core.LinkPlay, start Start, replace bool) (*Created, error) {
+// It plays none of the halves in off, those the site switched off.
+func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, off []engine.Subgenre, link *core.LinkPlay, start Start, replace bool) (*Created, error) {
 	offer, payer := offerOf(chosen), chosen.Payer
 	if len(start.Prompts) > 0 && !core.MayPresetPrompts(ctx) {
 		return nil, engine.Refuse(engine.ProblemDenied, "only admins, heads and staff adapt a session's prompts")
@@ -187,7 +188,7 @@ func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, link *
 	// Which half plays is settled before anything is stored: a game no half
 	// of which fits is refused and leaves nothing behind.
 	spec.Mode = start.Mode
-	if spec.Subgenre, err = engine.PickSubgenre(spec.Genre, start.Mode, []engine.Offer{offer}); err != nil {
+	if spec.Subgenre, err = engine.PickSubgenre(spec.Genre, start.Mode, []engine.Offer{offer}, off...); err != nil {
 		return nil, err
 	}
 	// The wish holds for this session only, stored with it; the engine fits

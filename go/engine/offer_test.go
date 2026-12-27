@@ -753,6 +753,9 @@ func TestDescribeOfferListsTheHalvesItRuns(t *testing.T) {
 	if len(both.Halves) != 2 || both.Halves[0].Mode != ModeLive || !slices.Contains(both.Halves[0].Needs, ToggleAudioLive) {
 		t.Errorf("halves %+v, want live (needing audio-live), then rounds", both.Halves)
 	}
+	if off := DescribeOffer(GenreNPC, MockOffer(), SubgenreNPCLive).Halves; len(off) != 1 || off[0].Mode != ModeRounds {
+		t.Errorf("halves %+v with live switched off, want rounds only", off)
+	}
 	if both.Offer != "mock" || both.Name != "Mock" || len(both.Tiers) != 3 || both.Default.Tier != TierMedium {
 		t.Errorf("offer %+v", both)
 	}

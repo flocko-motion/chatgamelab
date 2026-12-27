@@ -1,9 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { useGenres, useThemes } from "@/api/hooks";
+import { offeredHalves } from "@/common/lib/genres";
 import { AUTO_THEME } from "../lib/gameUpdate";
 
 /**
- * The genres a new game can be, as the editor offers them: each with its
+ * The genres a new game can be, as the editor offers them: those the site
+ * offers a half of, each with its
  * name and, when it needs features of a key, which ones, in a sentence.
  */
 export function useGenreChoices() {
@@ -12,7 +14,7 @@ export function useGenreChoices() {
   const list = new Intl.ListFormat(i18n.language, { type: "conjunction" });
   return {
     loading: isLoading || !genres,
-    choices: (genres ?? []).map((genre) => {
+    choices: (genres ?? []).filter((genre) => offeredHalves(genre).length > 0).map((genre) => {
       const needs = genre.needs ?? [];
       return {
         id: genre.id,

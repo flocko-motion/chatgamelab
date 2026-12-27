@@ -58,6 +58,8 @@ const (
 	CodeStale       = "stale"
 	CodeKeyRejected = "key_rejected"
 	CodeGenre       = "genre"
+	// CodeSwitchedOff: the site offers no half of the game's genre.
+	CodeSwitchedOff = "switched_off"
 	// CodeHostRefused: the page a game is embedded in did not let it start.
 	CodeHostRefused = "host_refused"
 	// CodeVerifiedPageExists: the organisation has its one verified page already.

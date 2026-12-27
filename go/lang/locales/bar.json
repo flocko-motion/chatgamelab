@@ -1791,6 +1791,7 @@
         "no_plays": "Koa Spui mehr übrig",
         "paused": "Die Werkstatt is pausiert",
         "stale": "Ko nimmer gspuit werdn",
+        "switched_off": "De Art Spui is auf dera Seitn ausgschoit",
         "unknown": "Ned verfügbar",
         "unreachable": "Der KI-Anbieter antwortet ned"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Qualitätsstufn, wenn da Gratis-API-Schlüssl aktiv is. Höhere Stufn kostn mehr. Leer = Standardstufn.",
         "title": "Gratis-KI-Qualitätsstufn"
+      },
+      "genres": {
+        "description": "Wöiche Spuiweisn de Seitn obiat. Wos ausgschoit is, fangt koa neis Spui o; Spuie, de's scho gibt, bleibn, und laffade Sessions kenna weidagspuit wern.",
+        "title": "Genres"
       },
       "mail": {
         "clearPassword": "Passwort entfernen",
@@ -2671,6 +2676,7 @@
       "over": "Des Spui is aus und kann ned weitergehen.",
       "paused": "Da Workshop is pausiert. Des Spiel geht weiter, sobald er fortgesetzt wird.",
       "stale": "Des Spui kann nimmer fortgsetzt wern.",
+      "switchedOff": "De Art Spui is auf dera Seitn ausgschoit und ko ned gstart wern.",
       "unknown": "De Spuisitzung gibt's ned.",
       "unreachable": "Da KI-Anbieter antwortet grad ned, drum geht's ned weida. Probier's in a paar Minuten no amoi."
     },

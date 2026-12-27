@@ -1791,6 +1791,7 @@
         "no_plays": "Ingen spil tilbage",
         "paused": "Værkstedet er sat på pause",
         "stale": "Kan ikke længere spilles",
+        "switched_off": "Dette websted har slået denne type spil fra",
         "unknown": "Ikke tilgængelig",
         "unreachable": "AI-udbyderen svarer ikke"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Kvalitetsniveau brugt, når frit-brugs API-nøglen er aktiv. Højere niveauer koster mere, men kan have højere kvalitet. Lad stå tomt for at bruge standardniveauet.",
         "title": "Frit-brugs AI-kvalitetsniveau"
+      },
+      "genres": {
+        "description": "Hvilke måder at spille på dette websted tilbyder. Det, der er slået fra, starter ingen nye spil; spil, der allerede er lavet, bliver, og igangværende sessioner kan fortsættes.",
+        "title": "Genrer"
       },
       "mail": {
         "clearPassword": "Fjern adgangskode",
@@ -2671,6 +2676,7 @@
       "over": "Dette spil er slut, så det kan ikke fortsætte.",
       "paused": "Workshoppen er sat på pause. Spillet fortsætter, når den genoptages.",
       "stale": "Dette spil kan ikke længere fortsættes.",
+      "switchedOff": "Dette websted har slået denne type spil fra, så det kan ikke startes.",
       "unknown": "Denne spilsession findes ikke.",
       "unreachable": "AI-udbyderen svarer ikke lige nu, så spillet kan ikke fortsætte. Prøv igen om et par minutter."
     },

@@ -85,6 +85,7 @@ export interface BlockState {
 export type Problem =
   | "no_key"
   | "genre"
+  | "switched_off"
   | "no_plays"
   | "key_rejected"
   | "unreachable"
@@ -102,6 +103,7 @@ export type Problem =
 export const PROBLEMS: readonly Problem[] = [
   "no_key",
   "genre",
+  "switched_off",
   "no_plays",
   "key_rejected",
   "unreachable",

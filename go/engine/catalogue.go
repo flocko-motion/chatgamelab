@@ -153,6 +153,12 @@ func (g Genre) Subgenres() []Subgenre {
 	return out
 }
 
+// Offered are the genre's halves without those a platform switched off, live
+// first.
+func (g Genre) Offered(off ...Subgenre) []Subgenre {
+	return slices.DeleteFunc(g.Subgenres(), func(s Subgenre) bool { return slices.Contains(off, s) })
+}
+
 // Subgenre is the genre's half of a mode, if the engine runs it.
 func (g Genre) Subgenre(mode Mode) (Subgenre, bool) {
 	s := Subgenre(string(g) + "-" + string(mode))
@@ -190,9 +196,11 @@ func (s Subgenre) Needs() []Toggle {
 
 // Needs is the toggles a genre cannot run without at all: those every one
 // of its halves needs.
-func (g Genre) Needs() []Toggle {
+func (g Genre) Needs() []Toggle { return needsOfAll(g.Subgenres()) }
+
+// needsOfAll is the toggles every one of the halves needs.
+func needsOfAll(halves []Subgenre) []Toggle {
 	var out []Toggle
-	halves := g.Subgenres()
 	for _, toggle := range adapters.AllToggles() {
 		all := len(halves) > 0
 		for _, s := range halves {
@@ -360,11 +368,16 @@ func PlayableGenres(toggles Toggles) []Genre {
 // that fits, where only one does; the mode asked for, where both do. A mode
 // is a wish, never a lock, so a mode that does not fit gives way to the half
 // that does. Both fitting and no mode asked plays the genre's first half,
-// live; none fitting is refused with ProblemGenre.
-func PickSubgenre(g Genre, mode Mode, offers []Offer) (Subgenre, error) {
-	halves := g.Subgenres()
-	if len(halves) == 0 {
+// live; none fitting is refused with ProblemGenre. The halves a platform
+// switched off do not count; with every one off the genre is refused with
+// ProblemSwitchedOff.
+func PickSubgenre(g Genre, mode Mode, offers []Offer, off ...Subgenre) (Subgenre, error) {
+	if len(g.Subgenres()) == 0 {
 		return "", fmt.Errorf("unknown genre %q", g)
+	}
+	halves := g.Offered(off...)
+	if len(halves) == 0 {
+		return "", Refuse(ProblemSwitchedOff, fmt.Sprintf("%s is switched off", g))
 	}
 	sound := soundOffers(offers)
 	var fitting []Subgenre

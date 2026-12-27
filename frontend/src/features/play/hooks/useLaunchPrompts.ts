@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useGame, useGenres } from "@/api/hooks";
 import type { Mode } from "@/api/types";
+import { offeredHalves } from "@/common/lib/genres";
 
 /** One of a genre's prompts as the advanced settings show it. */
 export interface LaunchPrompt {
@@ -25,7 +26,7 @@ export function useLaunchPrompts(gameId: string) {
   const [texts, setTexts] = useState<Record<string, string>>({});
 
   const halves = useMemo(
-    () => genres.data?.find((g) => g.id === game.data?.genre)?.subgenres ?? [],
+    () => offeredHalves(genres.data?.find((g) => g.id === game.data?.genre)),
     [genres.data, game.data?.genre],
   );
   const half = halves.find((h) => h.mode === chosen) ?? halves[0];
@@ -42,10 +43,10 @@ export function useLaunchPrompts(gameId: string) {
 
   return {
     prompts,
-    /** The halves the genre has, live first: a choice only where there are two. */
+    /** The halves the site offers of the genre, live first: a choice only where there are two. */
     modes: halves.map((h) => h.mode),
     mode,
-    /** The mode to start in: the half chosen, where the genre has two. */
+    /** The mode to start in: the half chosen, where there are two. */
     startMode: halves.length > 1 ? mode : undefined,
     setMode: setChosen,
     loading: game.isLoading || genres.isLoading,

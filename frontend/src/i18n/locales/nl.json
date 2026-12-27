@@ -1791,6 +1791,7 @@
         "no_plays": "Geen speelbeurten meer over",
         "paused": "De workshop is gepauzeerd",
         "stale": "Kan niet meer worden gespeeld",
+        "switched_off": "Deze site heeft dit soort spel uitgeschakeld",
         "unknown": "Niet beschikbaar",
         "unreachable": "De AI-aanbieder antwoordt niet"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Kwaliteitsniveau wanneer de gratis API-sleutel actief is. Hogere niveaus kosten meer maar kunnen betere kwaliteit hebben. Laat leeg om het standaardniveau te gebruiken.",
         "title": "Gratis AI-kwaliteitsniveau"
+      },
+      "genres": {
+        "description": "Welke speelwijzen deze site aanbiedt. Wat is uitgeschakeld, start geen nieuw spel; al gemaakte spellen blijven, en lopende sessies kunnen worden voortgezet.",
+        "title": "Genres"
       },
       "mail": {
         "clearPassword": "Wachtwoord verwijderen",
@@ -2671,6 +2676,7 @@
       "over": "Dit spel is afgelopen en kan niet doorgaan.",
       "paused": "De workshop is gepauzeerd. Het spel gaat verder zodra de workshop wordt hervat.",
       "stale": "Dit spel kan niet meer worden voortgezet.",
+      "switchedOff": "Deze site heeft dit soort spel uitgeschakeld, dus het kan niet worden gestart.",
       "unknown": "Deze spelsessie bestaat niet.",
       "unreachable": "De AI-aanbieder antwoordt momenteel niet, dus het spel kan niet verdergaan. Probeer het over een paar minuten opnieuw."
     },

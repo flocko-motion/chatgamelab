@@ -1791,6 +1791,7 @@
         "no_plays": "Nincs több játékalkalom",
         "paused": "A műhely szünetel",
         "stale": "Már nem játszható",
+        "switched_off": "Ez az oldal kikapcsolta ezt a játéktípust",
         "unknown": "Nem érhető el",
         "unreachable": "Az MI-szolgáltató nem válaszol"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Az a minőségi szint, amely a szabadon használható API-kulcsnál érvényes. A magasabb szintek többe kerülnek, de jobb minőséget adhatnak. Hagyd üresen az alapértelmezett szint használatához.",
         "title": "Szabadon használható MI minőségi szint"
+      },
+      "genres": {
+        "description": "Milyen játékmódokat kínál ez az oldal. Ami ki van kapcsolva, abban nem indul új játék; a már elkészült játékok megmaradnak, a folyamatban lévő munkamenetek pedig folytathatók.",
+        "title": "Műfajok"
       },
       "mail": {
         "clearPassword": "Jelszó törlése",
@@ -2671,6 +2676,7 @@
       "over": "Ez a játék véget ért, ezért nem folytatható.",
       "paused": "A műhely szünetel. A játék a folytatásakor megy tovább.",
       "stale": "Ez a játék már nem folytatható.",
+      "switchedOff": "Ez az oldal kikapcsolta ezt a játéktípust, ezért a játék nem indítható el.",
       "unknown": "Ez a játékmenet nem létezik.",
       "unreachable": "A mesterségesintelligencia-szolgáltató jelenleg nem válaszol, ezért a játék nem folytatódhat. Próbáld meg újra néhány perc múlva."
     },

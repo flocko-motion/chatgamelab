@@ -6,6 +6,7 @@ import (
 	"errors"
 	"math"
 	netmail "net/mail"
+	"slices"
 	"strings"
 	"time"
 
@@ -16,6 +17,7 @@ import (
 	"cgl/log"
 	"cgl/mail"
 	"cgl/obj"
+	"engine"
 
 	"github.com/google/uuid"
 )
@@ -86,8 +88,32 @@ type SiteSettings struct {
 	// SessionRetentionHours is how long a session not played is kept; 0
 	// keeps every session.
 	SessionRetentionHours int
-	Mail                  MailSettings
-	Feedback              SiteFeedback
+	// SwitchedOffHalves are the halves of the genres the site offers no new
+	// session of, by ID; every other half is on.
+	SwitchedOffHalves []string
+	Mail              MailSettings
+	Feedback          SiteFeedback
+}
+
+// SwitchedOffHalves are the halves of the genres the site offers no new
+// session of: for everyone signed in, as the genres they choose from.
+func SwitchedOffHalves(ctx context.Context) ([]engine.Subgenre, error) {
+	if err := RequireSignedIn(ctx); err != nil {
+		return nil, err
+	}
+	return switchedOffHalves(ctx)
+}
+
+func switchedOffHalves(ctx context.Context) ([]engine.Subgenre, error) {
+	ids, err := store.Queries().V2SwitchedOffHalves(ctx)
+	if err != nil {
+		return nil, err
+	}
+	off := make([]engine.Subgenre, 0, len(ids))
+	for _, id := range ids {
+		off = append(off, engine.Subgenre(id))
+	}
+	return off, nil
 }
 
 // SiteFeedback is the active site form, which applies wherever a session's
@@ -140,6 +166,7 @@ func siteSettings(ctx context.Context) (*SiteSettings, error) {
 		DefaultTier: s.DefaultAiQualityTier, FreeUseTier: nullString(s.FreeUseAiQualityTier),
 		Rules:                 siteRulesOf(s),
 		SessionRetentionHours: int(s.SessionRetentionHours),
+		SwitchedOffHalves:     s.SwitchedOffHalves,
 		Mail: MailSettings{
 			Host: s.SmtpHost, Port: int(s.SmtpPort), User: s.SmtpUser, From: s.SmtpFrom,
 			PasswordSet: s.SmtpPasswordSet, ConsentCopyEmail: s.ConsentCopyEmail,
@@ -171,6 +198,10 @@ type SiteSettingsChange struct {
 	U18         *string
 
 	SessionRetentionHours *int
+
+	// Halves switches halves of the genres on or off, by ID; one not named
+	// stays.
+	Halves map[string]bool
 
 	Mail *MailChange
 
@@ -260,6 +291,11 @@ func EditSiteSettings(ctx context.Context, c SiteSettingsChange) (*SiteSettings,
 	if h := c.SessionRetentionHours; h != nil && (*h < 0 || *h > math.MaxInt32) {
 		return nil, refuse("the session retention is whole hours, 0 or more")
 	}
+	for id := range c.Halves {
+		if !slices.Contains(engine.Subgenres(), engine.Subgenre(id)) {
+			return nil, refuse("a half switched on or off is one the engine runs")
+		}
+	}
 	if c.Mail != nil {
 		m, err := c.Mail.validate()
 		if err != nil {
@@ -283,6 +319,11 @@ func EditSiteSettings(ctx context.Context, c SiteSettingsChange) (*SiteSettings,
 		}
 		if c.SessionRetentionHours != nil {
 			if err := q.V2UpdateSessionRetentionHours(ctx, int32(*c.SessionRetentionHours)); err != nil {
+				return err
+			}
+		}
+		for id, on := range c.Halves {
+			if err := q.V2SwitchHalf(ctx, db.V2SwitchHalfParams{Half: id, IsOn: on}); err != nil {
 				return err
 			}
 		}

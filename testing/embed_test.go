@@ -62,6 +62,18 @@ func (s *EmbedTestSuite) approvedPage(w world, h *testutil.Host) testutil.Verifi
 	return Must(s.DevUser().ApproveVerifiedPage(page.Id.String(), true))
 }
 
+// An embedded game whose genre the site switched off says so (#738).
+func (s *EmbedTestSuite) TestAnEmbeddedGameOfAGenreSwitchedOffDoesNotStart() {
+	w := s.world()
+	page := s.approvedPage(w, s.StartHost())
+	embed := Must(w.head.SetGameEmbed(w.game, testutil.Embedding{Enabled: true, PaidBy: w.share, VerifiedPage: page.Id.String()}))
+	Must(s.DevUser().SwitchHalves(false, "adventure-rounds"))
+	defer func() { Must(s.DevUser().SwitchHalves(true, "adventure-rounds")) }()
+
+	_, err := s.Public().CreateSession(testutil.ForShare(embed.Token).FromHost("visitor-1", "request-1"))
+	s.Refused(err, testutil.CodeSwitchedOff)
+}
+
 // A verified page starts nothing until an admin approves it, and a change
 // of its site (scheme and host) withdraws the approval; port and path are free.
 func (s *EmbedTestSuite) TestAVerifiedPagePlaysOnlyOnceApproved() {

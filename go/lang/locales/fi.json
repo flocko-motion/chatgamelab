@@ -1791,6 +1791,7 @@
         "no_plays": "Pelikerroja ei ole jäljellä",
         "paused": "Työpaja on keskeytetty",
         "stale": "Peliä ei voi enää pelata",
+        "switched_off": "Tämä sivusto on poistanut tämän pelityypin käytöstä",
         "unknown": "Ei saatavilla",
         "unreachable": "Tekoälypalveluntarjoaja ei vastaa"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Laatutaso, jota käytetään, kun vapaaseen käyttöön tarkoitettu API-avain on aktiivinen. Korkeammat tasot maksavat enemmän, mutta voivat tarjota parempaa laatua. Jätä tyhjäksi käyttääksesi oletustasoa.",
         "title": "Vapaaseen käyttöön tarkoitettu AI-laatutaso"
+      },
+      "genres": {
+        "description": "Mitä pelitapoja tämä sivusto tarjoaa. Pois päältä olevalla ei voi aloittaa uutta peliä; jo luodut pelit säilyvät, ja käynnissä olevia istuntoja voi jatkaa.",
+        "title": "Pelityypit"
       },
       "mail": {
         "clearPassword": "Poista salasana",
@@ -2671,6 +2676,7 @@
       "over": "Peli on päättynyt, joten se ei voi jatkua.",
       "paused": "Työpaja on tauolla. Peli jatkuu, kun työpajaa jatketaan.",
       "stale": "Tätä peliä ei voi enää jatkaa.",
+      "switchedOff": "Tämä sivusto on poistanut tämän pelityypin käytöstä, joten peliä ei voi aloittaa.",
       "unknown": "Tätä pelisessiota ei ole olemassa.",
       "unreachable": "Tekoälypalveluntarjoaja ei vastaa juuri nyt, joten peli ei voi jatkua. Yritä uudelleen muutaman minuutin kuluttua."
     },

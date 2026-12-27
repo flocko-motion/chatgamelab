@@ -37,9 +37,24 @@ SELECT
   (smtp_password <> '')::bool AS smtp_password_set,
   feedback_form_id,
   feedback_privacy_note,
-  feedback_consent_text
+  feedback_consent_text,
+  switched_off_halves
 FROM system_settings
 LIMIT 1;
+
+-- name: V2SwitchedOffHalves :one
+-- The halves of the genres no new session plays, read on every start (#738).
+SELECT switched_off_halves FROM system_settings LIMIT 1;
+
+-- name: V2SwitchHalf :exec
+-- Switches one half on or off, leaving the others as they are (#738).
+UPDATE system_settings
+SET
+  switched_off_halves = CASE WHEN @is_on::bool
+    THEN array_remove(switched_off_halves, @half::text)
+    ELSE array_append(array_remove(switched_off_halves, @half::text), @half::text)
+  END,
+  modified_at = now();
 
 -- name: V2UpdateSiteFeedback :exec
 -- The active site form (NULL: none), and the texts beside every form; empty

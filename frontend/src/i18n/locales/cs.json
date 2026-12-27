@@ -1791,6 +1791,7 @@
         "no_plays": "Žádná hraní nezbývají",
         "paused": "Dílna je pozastavena",
         "stale": "Tuto hru už nelze hrát",
+        "switched_off": "Tento web tento typ hry vypnul",
         "unknown": "Není k dispozici",
         "unreachable": "Poskytovatel AI neodpovídá"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Úroveň kvality používaná, když je aktivní API klíč pro volné používání. Vyšší úrovně jsou dražší, ale mohou mít vyšší kvalitu. Nechte prázdné pro výchozí úroveň.",
         "title": "Úroveň kvality AI pro volné používání"
+      },
+      "genres": {
+        "description": "Které způsoby hraní tento web nabízí. Co je vypnuté, v tom nezačne žádná nová hra; již vytvořené hry zůstanou a v rozehraných relacích lze pokračovat.",
+        "title": "Žánry"
       },
       "mail": {
         "clearPassword": "Odebrat heslo",
@@ -2671,6 +2676,7 @@
       "over": "Tato hra skončila, takže nemůže pokračovat.",
       "paused": "Workshop je pozastaven. Hra bude pokračovat, jakmile bude obnoven.",
       "stale": "V této hře už nelze pokračovat.",
+      "switchedOff": "Tento web tento typ hry vypnul, proto ji nelze spustit.",
       "unknown": "Tato herní relace neexistuje.",
       "unreachable": "Poskytovatel AI právě neodpovídá, takže hra nemůže pokračovat. Zkus to znovu za několik minut."
     },

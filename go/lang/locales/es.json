@@ -1791,6 +1791,7 @@
         "no_plays": "No quedan partidas",
         "paused": "El taller está en pausa",
         "stale": "Ya no se puede jugar",
+        "switched_off": "Este sitio ha desactivado este tipo de juego",
         "unknown": "No disponible",
         "unreachable": "El proveedor de IA no responde"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Nivel de calidad usado cuando está activa la clave API de uso gratuito. Los niveles más altos cuestan más pero pueden ofrecer mejor calidad. Déjalo vacío para usar el nivel predeterminado.",
         "title": "Nivel de calidad de IA para clave de uso gratuito"
+      },
+      "genres": {
+        "description": "Qué formas de jugar ofrece este sitio. Lo que está desactivado no inicia ningún juego nuevo; los juegos ya creados se conservan y las sesiones en curso se pueden continuar.",
+        "title": "Géneros"
       },
       "mail": {
         "clearPassword": "Quitar contraseña",
@@ -2671,6 +2676,7 @@
       "over": "Este juego ha terminado, así que no puede continuar.",
       "paused": "El taller está en pausa. El juego continuará cuando se reanude.",
       "stale": "Este juego ya no se puede continuar.",
+      "switchedOff": "Este sitio ha desactivado este tipo de juego, por lo que no se puede iniciar.",
       "unknown": "Esta sesión de juego no existe.",
       "unreachable": "El proveedor de IA no responde en este momento, por lo que el juego no puede continuar. Inténtalo de nuevo en unos minutos."
     },
