@@ -302,19 +302,12 @@ func (t *Thread) call(ctx context.Context, c threadCall) (adapters.ThreadReply, 
 
 	reply, err := t.adapter.Continue(ctx, turn)
 	if err != nil {
+		t.leave(reply)
 		return reply, err
 	}
 	if c.accept != nil {
 		if err := c.accept(reply.Text); err != nil {
-			t.mu.Lock()
-			if id := reply.Continuation.ID; id != "" && id == t.state.Continuation.ID {
-				// The provider continued in place, as Mistral appends to its
-				// stored conversation, so it holds the reply the call refuses:
-				// the next call goes to a fresh thread seeded with the
-				// transcript, which holds only kept replies.
-				t.state.Continuation = adapters.Continuation{}
-			}
-			t.mu.Unlock()
+			t.leave(reply)
 			return reply, adapters.BadReply(t.name, err.Error())
 		}
 	}
@@ -324,6 +317,18 @@ func (t *Thread) call(ctx context.Context, c threadCall) (adapters.ThreadReply, 
 	t.state.Transcript = append(t.state.Transcript, turn.Exchange(c.block, reply.Text))
 	t.last, t.fill = reply.Usage, reply.Usage
 	return reply, nil
+}
+
+// leave drops the continuation when a reply not kept was made in place, as
+// Mistral appends to its stored conversation: the provider holds that reply,
+// so the next call goes to a fresh thread seeded with the transcript, which
+// holds only kept replies.
+func (t *Thread) leave(reply adapters.ThreadReply) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if id := reply.Continuation.ID; id != "" && id == t.state.Continuation.ID {
+		t.state.Continuation = adapters.Continuation{}
+	}
 }
 
 // takeLast hands over the usage of the last call kept, and whether it took
