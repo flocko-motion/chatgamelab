@@ -1936,6 +1936,21 @@
         "portHint": "587 sa STARTTLS-om, 465 s TLS-om.",
         "save": "Spremi",
         "saveFailed": "Spremanje nije uspjelo. Provjerite polja.",
+        "test": {
+          "hint": "Koriste se spremljene postavke, zato najprije spremite promjene.",
+          "notSent": "Probnu poruku nije bilo moguće poslati.",
+          "send": "Pošalji probnu poruku",
+          "sent": "Poslužitelj e-pošte prihvatio je probnu poruku za {{address}}. Provjerite je li stigla.",
+          "step": {
+            "connect": "Poslužitelj e-pošte nije dostupan.",
+            "encrypt": "Šifrirana veza s poslužiteljem e-pošte nije uspjela.",
+            "login": "Prijava na poslužitelj e-pošte nije uspjela.",
+            "message": "Poslužitelj e-pošte nije prihvatio poruku.",
+            "recipient": "Poslužitelj e-pošte odbio je primatelja.",
+            "sender": "Poslužitelj e-pošte odbio je pošiljatelja."
+          },
+          "to": "Pošalji probnu poruku na"
+        },
         "title": "Poslužitelj e-pošte",
         "user": "Korisničko ime"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}. {{month}}. {{year}}.",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Ovo je probna poruka s {{siteName}}. Postavke e-pošte rade.",
+      "subject": "{{siteName}}: probna poruka"
     }
   },
   "myWorkshop": {

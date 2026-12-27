@@ -61,6 +61,7 @@ type (
 	UserUpdate        = apiclient.UpdateUserReq
 	SettingsUpdate    = apiclient.UpdateSystemSettingsReq
 	MailSettingsReq   = apiclient.MailSettingsReq
+	TestMailResult    = apiclient.SendTestMailResp
 	MailSettings      = apiclient.MailSettings
 	WorkshopInvite    = apiclient.CreateWorkshopInviteReq
 	InstitutionCreate = apiclient.CreateInstitutionReq

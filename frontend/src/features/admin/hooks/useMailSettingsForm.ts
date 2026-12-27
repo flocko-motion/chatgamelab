@@ -3,6 +3,7 @@ import { useUpdateSystemSettings } from "@/api/hooks";
 import type { MailSettings } from "@/api/types";
 import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import type { ServerSettingsState } from "./useServerSettings";
+import { useTestMail } from "./useTestMail";
 
 /** The mail server as the admin types it; the password only when typed. */
 export interface MailForm {
@@ -30,6 +31,7 @@ const formOf = (m?: MailSettings): MailForm => ({
 export function useMailSettingsForm({ settings }: ServerSettingsState) {
   // Its own, so another setting's failed save does not show here.
   const update = useUpdateSystemSettings();
+  const test = useTestMail();
   const stored = settings?.mail;
   // What the admin typed; the rest is what is stored.
   const [edits, setEdits] = useState<Partial<MailForm>>({});
@@ -38,7 +40,12 @@ export function useMailSettingsForm({ settings }: ServerSettingsState) {
   const set = <K extends keyof MailForm>(key: K, value: MailForm[K]) => setEdits((e) => ({ ...e, [key]: value }));
   const dirty = JSON.stringify(form) !== JSON.stringify(formOf(stored));
   useUnsavedChanges(dirty && !update.isPending);
-  const saved = { onSuccess: () => setEdits({}) };
+  const saved = {
+    onSuccess: () => {
+      setEdits({});
+      test.reset();
+    },
+  };
 
   const fields = () => ({
     host: form.host.trim(),
@@ -59,6 +66,9 @@ export function useMailSettingsForm({ settings }: ServerSettingsState) {
     changed: (key: keyof MailForm) => form[key] !== formOf(stored)[key],
     save,
     clearPassword,
+    test,
+    /** Whether a test mail tests what the form shows: a server, all saved. */
+    testable: !!stored?.host && !dirty && !update.isPending,
     passwordSet: !!stored?.passwordSet,
     saving: update.isPending,
     failed: update.isError,

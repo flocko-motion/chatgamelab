@@ -1936,6 +1936,21 @@
         "portHint": "587 STARTTLS-sel, 465 TLS-sel.",
         "save": "Mentés",
         "saveFailed": "A mentés nem sikerült. Kérjük, ellenőrizd a mezőket.",
+        "test": {
+          "hint": "A mentett beállításokat használja, ezért előbb mentsd a módosításokat.",
+          "notSent": "A tesztlevelet nem sikerült elküldeni.",
+          "send": "Tesztlevél küldése",
+          "sent": "A levelezőszerver elfogadta a tesztlevelet a következő címre: {{address}}. Ellenőrizd, hogy megérkezik-e.",
+          "step": {
+            "connect": "A levelezőszerver nem érhető el.",
+            "encrypt": "A titkosított kapcsolat a levelezőszerverrel nem sikerült.",
+            "login": "A bejelentkezés a levelezőszerverre nem sikerült.",
+            "message": "A levelezőszerver nem fogadta el a levelet.",
+            "recipient": "A levelezőszerver elutasította a címzettet.",
+            "sender": "A levelezőszerver elutasította a feladót."
+          },
+          "to": "Tesztlevél küldése ide"
+        },
         "title": "Levelezőszerver",
         "user": "Felhasználónév"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{year}}. {{month}}. {{day}}.",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Ez egy tesztlevél, feladója: {{siteName}}. A levelezési beállítások működnek.",
+      "subject": "{{siteName}}: tesztlevél"
     }
   },
   "myWorkshop": {

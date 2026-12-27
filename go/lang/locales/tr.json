@@ -1936,6 +1936,21 @@
         "portHint": "STARTTLS ile 587, TLS ile 465.",
         "save": "Kaydet",
         "saveFailed": "Kaydedilemedi. Lütfen alanları kontrol edin.",
+        "test": {
+          "hint": "Kayıtlı ayarlar kullanılır; bu yüzden önce değişikliklerinizi kaydedin.",
+          "notSent": "Test e-postası gönderilemedi.",
+          "send": "Test e-postası gönder",
+          "sent": "E-posta sunucusu {{address}} adresine giden test e-postasını kabul etti. Ulaşıp ulaşmadığını kontrol edin.",
+          "step": {
+            "connect": "E-posta sunucusuna ulaşılamıyor.",
+            "encrypt": "E-posta sunucusuyla şifreli bağlantı kurulamadı.",
+            "login": "E-posta sunucusunda oturum açılamadı.",
+            "message": "E-posta sunucusu e-postayı kabul etmedi.",
+            "recipient": "E-posta sunucusu alıcıyı reddetti.",
+            "sender": "E-posta sunucusu göndereni reddetti."
+          },
+          "to": "Test e-postasının gönderileceği adres"
+        },
         "title": "E-posta sunucusu",
         "user": "Kullanıcı adı"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "€{{amount}}"
+    },
+    "test": {
+      "body": "Bu, {{siteName}} tarafından gönderilen bir test e-postasıdır. E-posta ayarları çalışıyor.",
+      "subject": "{{siteName}}: test e-postası"
     }
   },
   "myWorkshop": {

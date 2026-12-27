@@ -12,6 +12,7 @@ import (
 	"cgl/core/internal/rules"
 	"cgl/core/internal/store"
 	"cgl/db"
+	"cgl/lang"
 	"cgl/log"
 	"cgl/mail"
 	"cgl/obj"
@@ -424,4 +425,39 @@ func mailServer(ctx context.Context) (mail.Server, string, error) {
 	return mail.Server{
 		Host: m.SmtpHost, Port: int(m.SmtpPort), User: m.SmtpUser, Password: m.SmtpPassword, From: m.SmtpFrom,
 	}, m.ConsentCopyEmail, nil
+}
+
+// SendTestMail sends a test mail to an address through the stored mail
+// settings, in the caller's language: {Edit, SiteSettings, Everywhere}, the
+// admin, who sets them. A mail not delivered is a mail.StepError; without a
+// mail server there is nothing to test, so it is refused.
+func SendTestMail(ctx context.Context, to string) error {
+	if !granted(ctx, rules.Edit, rules.SiteSettings, rules.Everywhere) {
+		return forbidden("only the admin sends a test mail")
+	}
+	to = strings.TrimSpace(to)
+	if a, err := netmail.ParseAddress(to); err != nil || a.Address != to {
+		return refuse("a test mail goes to an email address")
+	}
+	server, _, err := mailServer(ctx)
+	if err != nil {
+		return err
+	}
+	if server.Host == "" {
+		return refuse("no mail server is set")
+	}
+	language, err := myLanguage(ctx)
+	if err != nil {
+		return err
+	}
+	stored, err := storedBranding(ctx, store.Queries())
+	if err != nil {
+		return err
+	}
+	vars := map[string]string{"siteName": applyBranding(stored).SiteName}
+	return mail.Send(server, mail.Message{
+		To:      to,
+		Subject: lang.Text(language, "mail.test.subject", vars),
+		Body:    lang.Text(language, "mail.test.body", vars) + "\n",
+	})
 }

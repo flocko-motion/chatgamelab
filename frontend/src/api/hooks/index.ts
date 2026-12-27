@@ -102,6 +102,7 @@ export {
   useThemes,
   useSystemSettings,
   useUpdateSystemSettings,
+  useSendTestMail,
   useSetSystemFreeUseKey,
   useVersion,
   useServerMode,

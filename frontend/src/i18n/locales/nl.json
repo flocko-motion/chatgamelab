@@ -1936,6 +1936,21 @@
         "portHint": "587 met STARTTLS, 465 met TLS.",
         "save": "Opslaan",
         "saveFailed": "Opslaan is niet gelukt. Controleer de velden.",
+        "test": {
+          "hint": "Gebruikt de opgeslagen instellingen, dus sla je wijzigingen eerst op.",
+          "notSent": "De testmail kon niet worden verstuurd.",
+          "send": "Testmail sturen",
+          "sent": "De mailserver heeft de testmail aan {{address}} geaccepteerd. Controleer of die aankomt.",
+          "step": {
+            "connect": "De mailserver is niet bereikbaar.",
+            "encrypt": "De versleutelde verbinding met de mailserver is mislukt.",
+            "login": "Het inloggen op de mailserver is mislukt.",
+            "message": "De mailserver heeft de e-mail niet geaccepteerd.",
+            "recipient": "De mailserver heeft de ontvanger geweigerd.",
+            "sender": "De mailserver heeft de afzender geweigerd."
+          },
+          "to": "Testmail sturen naar"
+        },
         "title": "Mailserver",
         "user": "Gebruikersnaam"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}-{{month}}-{{year}}",
       "euros": "€ {{amount}}"
+    },
+    "test": {
+      "body": "Dit is een testmail van {{siteName}}. De mailinstellingen werken.",
+      "subject": "{{siteName}}: testmail"
     }
   },
   "myWorkshop": {

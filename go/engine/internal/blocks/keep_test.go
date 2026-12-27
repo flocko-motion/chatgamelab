@@ -117,6 +117,32 @@ func TestComposePairsInOrder(t *testing.T) {
 	}
 }
 
+// Compose holds its texts until the props it awaits are known, even when the
+// texts came first.
+func TestComposeAwaitsItsProps(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	compose := blocks.NewCompose("image-prompt", func(p blocks.Parts) string {
+		return p.Text + "|" + p.Secondary + "|" + p.Props["style"]
+	})
+	compose.Await("style")
+	out := compose.TextOutPort()
+	compose.Start(ctx)
+
+	compose.TextInPort() <- "prompt 1"
+	compose.SecondaryTextInPort() <- "outline 1"
+	select {
+	case got := <-out:
+		t.Fatalf("built %q without the style", got)
+	case <-time.After(50 * time.Millisecond):
+	}
+	compose.PropsInPort() <- ports.PropMap{"style": "woodcut"}
+	if got := receive(t, out, "the prompt"); got != "prompt 1|outline 1|woodcut" {
+		t.Errorf("built %q", got)
+	}
+}
+
 // An error sink puts each text on the `error` stream with its code.
 func TestErrorSinkReportsItsCode(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())

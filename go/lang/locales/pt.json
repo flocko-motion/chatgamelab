@@ -1936,6 +1936,21 @@
         "portHint": "587 com STARTTLS, 465 com TLS.",
         "save": "Salvar",
         "saveFailed": "Não foi possível salvar. Verifique os campos.",
+        "test": {
+          "hint": "Usa as configurações salvas; portanto, salve suas alterações primeiro.",
+          "notSent": "Não foi possível enviar o e-mail de teste.",
+          "send": "Enviar e-mail de teste",
+          "sent": "O servidor de e-mail aceitou o e-mail de teste para {{address}}. Verifique se ele chega.",
+          "step": {
+            "connect": "Não foi possível conectar ao servidor de e-mail.",
+            "encrypt": "A conexão criptografada com o servidor de e-mail falhou.",
+            "login": "O login no servidor de e-mail falhou.",
+            "message": "O servidor de e-mail não aceitou o e-mail.",
+            "recipient": "O servidor de e-mail recusou o destinatário.",
+            "sender": "O servidor de e-mail recusou o remetente."
+          },
+          "to": "Enviar um e-mail de teste para"
+        },
         "title": "Servidor de e-mail",
         "user": "Login"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}/{{month}}/{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Este é um e-mail de teste de {{siteName}}. As configurações de e-mail funcionam.",
+      "subject": "{{siteName}}: e-mail de teste"
     }
   },
   "myWorkshop": {

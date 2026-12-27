@@ -656,6 +656,12 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	adapter := blocks.NewToolCall("image-style", cfg.Tool, prompts[PromptImageStyle])
 	adapted := blocks.NewKeep("adapted-style", partStyle, styleMessage(cfg.ImageStyle, cfg.Guardrail))
 
+	// No picture is asked for without what preparation makes for it.
+	picturePrompt.Await(partStyle)
+	if condenseRequest != "" {
+		picturePrompt.Await(partScenario)
+	}
+
 	// The status fields' labels, translated once into the player's language
 	// and kept across a restart. With nothing to translate, the page shows
 	// the game's own names.

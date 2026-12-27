@@ -1936,6 +1936,21 @@
         "portHint": "587 se STARTTLS, 465 s TLS.",
         "save": "Uložit",
         "saveFailed": "Uložení se nezdařilo. Zkontrolujte prosím pole.",
+        "test": {
+          "hint": "Použije se uložené nastavení, proto nejprve uložte změny.",
+          "notSent": "Zkušební e-mail se nepodařilo odeslat.",
+          "send": "Odeslat zkušební e-mail",
+          "sent": "Poštovní server přijal zkušební e-mail pro {{address}}. Zkontrolujte, zda dorazil.",
+          "step": {
+            "connect": "Poštovní server není dostupný.",
+            "encrypt": "Šifrované připojení k poštovnímu serveru se nezdařilo.",
+            "login": "Přihlášení k poštovnímu serveru se nezdařilo.",
+            "message": "Poštovní server e-mail nepřijal.",
+            "recipient": "Poštovní server odmítl příjemce.",
+            "sender": "Poštovní server odmítl odesílatele."
+          },
+          "to": "Odeslat zkušební e-mail na"
+        },
         "title": "Poštovní server",
         "user": "Uživatelské jméno"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}. {{month}}. {{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Toto je zkušební e-mail od {{siteName}}. Nastavení pošty funguje.",
+      "subject": "{{siteName}}: zkušební e-mail"
     }
   },
   "myWorkshop": {

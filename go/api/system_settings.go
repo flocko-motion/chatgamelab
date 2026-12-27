@@ -1,15 +1,17 @@
 // package: api / schemaf endpoints
 // type:    logic
-// job:     reads and updates site-wide settings, constraints and the free-use API key, and restarts the server
+// job:     reads and updates site-wide settings, constraints and the free-use API key, sends a test mail, and restarts the server
 // limits:  the secure core decides and stores (core/site.go)
 package api
 
 import (
 	"context"
+	"errors"
 
 	"cgl/api/wire"
 	"cgl/core"
 	"cgl/log"
+	"cgl/mail"
 	"cgl/obj"
 
 	schemafapi "github.com/flocko-motion/schemaf/api"
@@ -158,6 +160,47 @@ type MailSettingsReq struct {
 	// Password is the login's password: absent, it stays; empty, it is
 	// cleared.
 	Password *string `json:"password"`
+}
+
+// SendTestMailEndpoint sends a test mail through the stored mail settings;
+// admins only.
+//
+// It answers once the mail server accepted the mail or a step failed. A mail
+// not delivered is an answer, not an error; without a mail server, or
+// without a valid address, the request is refused.
+type SendTestMailEndpoint struct{}
+
+func (SendTestMailEndpoint) Method() string             { return "POST" }
+func (SendTestMailEndpoint) Path() string               { return "/api/system/settings/test-mail" }
+func (SendTestMailEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (SendTestMailEndpoint) Handle(ctx context.Context, req SendTestMailReq) (SendTestMailResp, error) {
+	err := core.SendTestMail(ctx, req.To)
+	var failure *mail.StepError
+	if errors.As(err, &failure) {
+		return SendTestMailResp{Failure: &TestMailFailure{Step: string(failure.Step), Reason: failure.Error()}}, nil
+	}
+	return SendTestMailResp{}, err
+}
+
+// SendTestMailReq is where the test mail goes.
+type SendTestMailReq struct {
+	To string `json:"to"`
+}
+
+// SendTestMailResp is how the test mail went.
+type SendTestMailResp struct {
+	// Failure is why the mail was not delivered; absent: the mail server
+	// accepted it.
+	Failure *TestMailFailure `json:"failure,omitempty"`
+}
+
+// TestMailFailure is the step a mail failed at, and why.
+type TestMailFailure struct {
+	// Step is connect, encrypt, login, sender, recipient or message.
+	Step string `json:"step"`
+	// Reason is the technical reason, in the mail server's words where it
+	// answered.
+	Reason string `json:"reason"`
 }
 
 // SetSystemFreeUseApiKeyEndpoint sets or clears the site-wide free-use API

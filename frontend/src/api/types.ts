@@ -18,6 +18,7 @@ export type {
   Tier,
   Branding,
   MailSettings,
+  SendTestMailResp,
   SiteResp,
   ConsentStatusView,
   CreateGameReq,

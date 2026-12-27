@@ -1936,6 +1936,21 @@
         "portHint": "587 STARTTLS, 465 TLS.",
         "save": "Kaydi",
         "saveFailed": "Lama kaydin karin. Fadlan hubi goobaha.",
+        "test": {
+          "hint": "Waxay isticmaashaa dejinta la kaydiyay, markaa marka hore kaydi isbeddelladaada.",
+          "notSent": "Boostada tijaabada lama diri karin.",
+          "send": "Dir boostada tijaabada",
+          "sent": "Server-ka boostada wuu aqbalay boostada tijaabada ee {{address}}. Hubi inay timaaddo.",
+          "step": {
+            "connect": "Server-ka boostada lama gaari karo.",
+            "encrypt": "Xiriirka sirta ah ee server-ka boostada wuu fashilmay.",
+            "login": "Gelitaanka server-ka boostada wuu fashilmay.",
+            "message": "Server-ka boostada ma aqbalin boostada.",
+            "recipient": "Server-ka boostada wuu diiday qaataha.",
+            "sender": "Server-ka boostada wuu diiday diraha."
+          },
+          "to": "U dir boostada tijaabada"
+        },
         "title": "Server-ka boostada",
         "user": "Magaca isticmaalaha"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}/{{month}}/{{year}}",
       "euros": "€{{amount}}"
+    },
+    "test": {
+      "body": "Tani waa boosto tijaabo ah oo ka timid {{siteName}}. Dejinta boostadu way shaqaynaysaa.",
+      "subject": "{{siteName}}: boostada tijaabada"
     }
   },
   "myWorkshop": {
