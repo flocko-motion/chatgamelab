@@ -663,6 +663,71 @@
       "wrongLength": "Koda ima tri ali štiri besede."
     },
     "error": "Napaka",
+    "feedback": {
+      "defaults": {
+        "consentText": "Strinjam se, da se dosedanji pogovor, vključno z vsemi mojimi sporočili, in tehnični podatki o tej seji trajno shranijo skupaj z mojimi povratnimi informacijami. Lastnik tega obrazca in upravitelj tega spletnega mesta jih lahko prebereta.",
+        "privacyNote": "Prosimo, da sem ne vpisujete ničesar zasebnega, na primer svojega polnega imena, naslova ali telefonske številke.",
+        "privacyPolicy": "Več o tem v politiki zasebnosti: {{url}}"
+      },
+      "editor": {
+        "addOption": "Dodaj odgovor",
+        "addQuestion": "Dodaj vprašanje",
+        "kind": "Vrsta odgovora",
+        "kinds": {
+          "multiple": "Izbira, več odgovorov",
+          "single": "Izbira, en odgovor",
+          "text": "Prosto besedilo"
+        },
+        "leaveTrigger": "Vprašaj ob izhodu iz igre",
+        "leaveTriggerHint": "Obrazec se odpre tudi, ko igralec zapusti igro.",
+        "moveDown": "Premakni vprašanje navzdol",
+        "moveUp": "Premakni vprašanje navzgor",
+        "name": "Ime obrazca",
+        "namePlaceholder": "npr. Povratne informacije o našem poletnem taboru",
+        "option": "Odgovor {{number}}",
+        "options": "Odgovori na izbiro",
+        "problems": {
+          "repeated": "Vsak odgovor se lahko pojavi samo enkrat.",
+          "tooFew": "Vnesite vsaj dva odgovora na izbiro."
+        },
+        "question": "Vprašanje {{number}}",
+        "questionText": "Besedilo vprašanja",
+        "remember": "Zapomni si odgovor",
+        "rememberHint": "Igralčev brskalnik ga ob naslednjem prikazu tega obrazca znova izpolni, npr. starost.",
+        "removeOption": "Odstrani odgovor",
+        "removeQuestion": "Odstrani vprašanje",
+        "save": "Shrani obrazec",
+        "timer": "Vprašaj po (minutah)",
+        "timerHint": "Obrazec se po tem času igranja odpre sam."
+      },
+      "forms": {
+        "active": "V uporabi",
+        "create": "Nov obrazec",
+        "delete": "Izbriši obrazec",
+        "deleteConfirm": "Obrazec »{{name}}« bo izbrisan. Tega ni mogoče razveljaviti.",
+        "deleteResponses": "Oddani odgovori, ki bodo izbrisani skupaj z njim: {{responses}}",
+        "deleteTitle": "Želite izbrisati ta obrazec?",
+        "edit": "Uredi obrazec",
+        "empty": "Ni še obrazcev za povratne informacije.",
+        "loadError": "Podatkov obrazcev za povratne informacije ni bilo mogoče naložiti.",
+        "modified": "Zadnja sprememba",
+        "name": "Obrazec",
+        "noResults": "Noben obrazec za povratne informacije ne ustreza vašemu iskanju.",
+        "none": "Brez obrazca",
+        "organisationIntro": "Obrazci, s katerimi vaši igralci med igranjem podajo povratne informacije. Skupni so vsem, ki upravljajo vašo organizacijo; izberite enega v nastavitvah delavnice, da ga uporabite tam.",
+        "questions": "Vprašanja",
+        "responses": "Odgovori",
+        "sort": {
+          "modifiedAt-asc": "Najdlje nespremenjeno",
+          "modifiedAt-desc": "Nazadnje spremenjeno",
+          "name-asc": "Ime (A-Ž)",
+          "name-desc": "Ime (Ž-A)",
+          "responseCount-asc": "Najmanj odgovorov",
+          "responseCount-desc": "Največ odgovorov"
+        },
+        "summary": "Vprašanja: {{questions}} · Odgovori: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programiral"
     },
@@ -964,7 +1029,7 @@
           },
           "encounter": {
             "gameStart": "Kako pozdravi igralca?",
-            "gameStartHint": "Situacija, ko se pogovor začne; iz nje so zapisana tudi prva beseda.",
+            "gameStartHint": "Situacija, ko se pogovor začne; na njeni podlagi se napišejo prve besede.",
             "gameStartPlaceholder": "Sredi nevihte neznanec potrka na vrata svetilnika …",
             "scenario": "Kdo je lik?",
             "scenarioHint": "Njegova osebnost, kaj ve, kako govori (besede, ton) in pri čem nikoli ne popusti. Kako zveni njegov glas, nastavite v razdelku »Zvok«.",
@@ -1478,6 +1543,8 @@
         "editParticipant": "Uredi ime",
         "empty": "Še ni delavnic.",
         "enterWorkshop": "Vstopi v način delavnice",
+        "feedbackForm": "Obrazec za povratne informacije",
+        "feedbackFormHint": "Igralci v tej delavnici s tem obrazcem podajo povratne informacije. Brez njega velja obrazec spletnega mesta, če obstaja.",
         "games": "Igre",
         "guestLinkTitle": "Povezava za ponovno prijavo",
         "guestLinkTitleNamed": "Povezava za ponovno prijavo za {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Strežniški rezervni razred, uporabljen, ko ni določen poseben razred na ravni delavnice, institucije ali uporabnika. Višji razredi so dražji, a lahko bolj kakovostni.",
         "title": "Privzeti kakovostni razred AI"
       },
+      "feedback": {
+        "activeForm": "Obrazec v uporabi",
+        "activeFormHint": "Brez obrazca igralci ne vidijo gumba za povratne informacije zunaj delavnic, ki imajo svojega.",
+        "consentText": "Soglasje za deljenje seje",
+        "consentTextHint": "Igralci se s tem strinjajo, preden se njihova seja shrani s povratnimi informacijami. Pustite prazno za uporabo prikazanega privzetega besedila v jeziku posameznega igralca.",
+        "description": "Igralci podajo povratne informacije z obrazcem spletnega mesta povsod, kjer ne velja obrazec delavnice.",
+        "forms": "Obrazci spletnega mesta",
+        "formsHint": "Te obrazce lahko ureja vsak skrbnik.",
+        "privacyNote": "Opomba o zasebnosti",
+        "privacyNoteHint": "Prikazana je nad vprašanji vsakega obrazca. Pustite prazno za uporabo prikazanega privzetega besedila v jeziku posameznega igralca.",
+        "saveFailed": "Nastavitev povratnih informacij ni bilo mogoče shraniti. Poskusite znova.",
+        "title": "Povratne informacije na spletnem mestu"
+      },
       "freeUseKey": {
         "description": "Nastavite globalni ključ API za brezplačno uporabo, da lahko vsi uporabniki na tem strežniku igrajo igre brez lastnega ključa. Ta ključ se uporablja kot rezerva, ko ni na voljo ključa delavnice ali organizacije.",
         "noKeys": "Nimate ključev API. Najprej dodajte enega v nastavitvah ključev API.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "Umetna inteligenca in ključi",
         "branding": "Podoba",
+        "feedback": "Povratne informacije",
         "general": "Splošno",
         "mail": "E-pošta",
         "models": "Modeli UI",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Moja delavnica",
     "orgApiKeys": "Ključi API",
     "orgConstraints": "Pravilo zaščite mladih",
+    "orgFeedback": "Povratne informacije",
     "orgMembers": "Člani",
     "orgVerifiedPages": "Spletna mesta",
     "orgWorkshops": "Delavnice",

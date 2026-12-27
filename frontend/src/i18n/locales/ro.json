@@ -183,7 +183,7 @@
       "organizationExistingAccount": "Organizațiile se înregistrează cu o autentificare nouă. Ai deja un cont?",
       "organizationIntro": "Pentru centre de tineret, școli și alte instituții care doresc să folosească {{siteName}} în ateliere.",
       "organizationStep1": "Îți creezi autentificarea prin Auth0 (e-mail și parolă).",
-      "organizationStep2": "Introduceți datele despre dumneavoastră și instituția dumneavoastră, stabiliți regula de protecție a minorilor și acceptați declarația.",
+      "organizationStep2": "Introduci datele despre tine și instituția ta, stabilești regula de protecție a minorilor și accepți declarația.",
       "organizationStep3": "După trimiterea formularului, organizația este activată imediat și poți crea ateliere.",
       "organizationTitle": "Înregistrează-te ca organizație",
       "privacyPolicy": "Politica de confidențialitate",
@@ -663,6 +663,71 @@
       "wrongLength": "Un cod are trei sau patru cuvinte."
     },
     "error": "Eroare",
+    "feedback": {
+      "defaults": {
+        "consentText": "Sunt de acord ca conversația de până acum, inclusiv ce am scris eu, și detaliile tehnice ale acestei sesiuni să fie stocate permanent împreună cu feedbackul meu. Persoana sau organizația care deține acest formular și cea care operează acest site le pot citi.",
+        "privacyNote": "Te rugăm să nu scrii aici nimic privat, de exemplu numele tău complet, adresa sau numărul tău de telefon.",
+        "privacyPolicy": "Mai multe despre asta în politica de confidențialitate: {{url}}"
+      },
+      "editor": {
+        "addOption": "Adaugă un răspuns",
+        "addQuestion": "Adaugă o întrebare",
+        "kind": "Tip de răspuns",
+        "kinds": {
+          "multiple": "Alegere multiplă, mai multe răspunsuri",
+          "single": "Alegere multiplă, un singur răspuns",
+          "text": "Text liber"
+        },
+        "leaveTrigger": "Întreabă la ieșirea din joc",
+        "leaveTriggerHint": "Formularul se deschide și când un jucător iese din joc.",
+        "moveDown": "Mută întrebarea în jos",
+        "moveUp": "Mută întrebarea în sus",
+        "name": "Numele formularului",
+        "namePlaceholder": "de ex. Feedback despre tabăra noastră de vară",
+        "option": "Răspunsul {{number}}",
+        "options": "Răspunsuri din care se alege",
+        "problems": {
+          "repeated": "Fiecare răspuns poate apărea o singură dată.",
+          "tooFew": "Introdu cel puțin două răspunsuri din care se poate alege."
+        },
+        "question": "Întrebarea {{number}}",
+        "questionText": "Textul întrebării",
+        "remember": "Ține minte răspunsul",
+        "rememberHint": "Browserul jucătorului îl completează din nou data viitoare când apare acest formular, de ex. vârsta.",
+        "removeOption": "Elimină răspunsul",
+        "removeQuestion": "Elimină întrebarea",
+        "save": "Salvează formularul",
+        "timer": "Întreabă după (minute)",
+        "timerHint": "Formularul se deschide singur după acest timp de joc."
+      },
+      "forms": {
+        "active": "În uz",
+        "create": "Formular nou",
+        "delete": "Șterge formularul",
+        "deleteConfirm": "„{{name}}” va fi șters. Această acțiune nu poate fi anulată.",
+        "deleteResponses": "Răspunsuri trimise care vor fi șterse odată cu el: {{responses}}",
+        "deleteTitle": "Ștergi acest formular?",
+        "edit": "Editează formularul",
+        "empty": "Încă nu există formulare de feedback.",
+        "loadError": "Datele formularelor de feedback nu au putut fi încărcate.",
+        "modified": "Ultima modificare",
+        "name": "Formular",
+        "noResults": "Niciun formular de feedback nu corespunde căutării.",
+        "none": "Niciun formular",
+        "organisationIntro": "Formulare cu care jucătorii voștri oferă feedback în timp ce joacă. Toți cei care gestionează organizația voastră le au în comun; alege unul în setările unui atelier pentru a-l folosi acolo.",
+        "questions": "Întrebări",
+        "responses": "Răspunsuri",
+        "sort": {
+          "modifiedAt-asc": "Nemodificate de cel mai mult timp",
+          "modifiedAt-desc": "Modificate cel mai recent",
+          "name-asc": "Nume (A-Z)",
+          "name-desc": "Nume (Z-A)",
+          "responseCount-asc": "Cele mai puține răspunsuri",
+          "responseCount-desc": "Cele mai multe răspunsuri"
+        },
+        "summary": "Întrebări: {{questions}} · Răspunsuri: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programat de"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Editează numele",
         "empty": "Încă nu există ateliere.",
         "enterWorkshop": "Intră în modul atelier",
+        "feedbackForm": "Formular de feedback",
+        "feedbackFormHint": "Jucătorii din acest atelier oferă feedback cu acest formular. Dacă nu este ales niciunul, se aplică cel al site-ului, dacă există.",
         "games": "Jocuri",
         "guestLinkTitle": "Link de reconectare",
         "guestLinkTitleNamed": "Link de reconectare pentru {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Nivelul implicit la nivel de server folosit când nu este configurat un nivel specific la nivelul atelierului, instituției sau utilizatorului. Nivelurile mai mari costă mai mult, dar pot avea calitate mai bună.",
         "title": "Nivel implicit de calitate IA"
       },
+      "feedback": {
+        "activeForm": "Formular în uz",
+        "activeFormHint": "Fără un formular, jucătorii nu văd niciun buton de feedback, cu excepția atelierelor care au propriul formular.",
+        "consentText": "Consimțământ pentru partajarea sesiunii",
+        "consentTextHint": "Jucătorii își dau acordul înainte ca sesiunea lor să fie stocată împreună cu feedbackul. Lasă gol pentru a folosi textul implicit afișat, în limba fiecărui jucător.",
+        "description": "Jucătorii oferă feedback cu formularul site-ului oriunde nu se aplică un formular de atelier.",
+        "forms": "Formularele site-ului",
+        "formsHint": "Toți administratorii pot edita aceste formulare.",
+        "privacyNote": "Notă de confidențialitate",
+        "privacyNoteHint": "Apare deasupra întrebărilor din fiecare formular. Lasă gol pentru a folosi textul implicit afișat, în limba fiecărui jucător.",
+        "saveFailed": "Setările de feedback nu au putut fi salvate. Încearcă din nou.",
+        "title": "Feedback despre site"
+      },
       "freeUseKey": {
         "description": "Setează o cheie globală pentru utilizare gratuită astfel încât toți utilizatorii de pe acest server să poată juca fără o cheie proprie. Această cheie este folosită ca rezervă atunci când nu există o cheie de atelier sau organizație.",
         "noKeys": "Nu ai chei API. Adaugă una în setările tale de chei API.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI și chei",
         "branding": "Aspect",
+        "feedback": "Feedback",
         "general": "General",
         "mail": "E-mail",
         "models": "Modele IA",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Atelierul meu",
     "orgApiKeys": "Chei API",
     "orgConstraints": "Regula de protecție a minorilor",
+    "orgFeedback": "Feedback",
     "orgMembers": "Membri",
     "orgVerifiedPages": "Site-uri",
     "orgWorkshops": "Ateliere",

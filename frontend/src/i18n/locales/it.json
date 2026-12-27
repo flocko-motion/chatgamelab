@@ -663,6 +663,71 @@
       "wrongLength": "Un codice è composto da tre o quattro parole."
     },
     "error": "Errore",
+    "feedback": {
+      "defaults": {
+        "consentText": "Accetto che la conversazione fino a questo momento, compreso ciò che ho scritto, e i dettagli tecnici di questa sessione vengano salvati in modo permanente insieme al mio feedback. Chi possiede questo modulo e chi gestisce questo sito può leggerli.",
+        "privacyNote": "Non scrivere qui nulla di privato, ad esempio il tuo nome completo, il tuo indirizzo o il tuo numero di telefono.",
+        "privacyPolicy": "Maggiori informazioni nell'informativa sulla privacy: {{url}}"
+      },
+      "editor": {
+        "addOption": "Aggiungi risposta",
+        "addQuestion": "Aggiungi domanda",
+        "kind": "Tipo di risposta",
+        "kinds": {
+          "multiple": "Scelta multipla, più risposte",
+          "single": "Scelta multipla, una risposta",
+          "text": "Testo libero"
+        },
+        "leaveTrigger": "Chiedi all'uscita dal gioco",
+        "leaveTriggerHint": "Il modulo si apre anche quando qualcuno esce dal gioco.",
+        "moveDown": "Sposta la domanda in basso",
+        "moveUp": "Sposta la domanda in alto",
+        "name": "Nome del modulo",
+        "namePlaceholder": "ad es. Feedback sul nostro campo estivo",
+        "option": "Risposta {{number}}",
+        "options": "Risposte tra cui scegliere",
+        "problems": {
+          "repeated": "Ogni risposta può comparire una sola volta.",
+          "tooFew": "Inserisci almeno due risposte tra cui scegliere."
+        },
+        "question": "Domanda {{number}}",
+        "questionText": "Testo della domanda",
+        "remember": "Ricorda la risposta",
+        "rememberHint": "Il browser di chi gioca la compila di nuovo la prossima volta che appare questo modulo, ad es. per l'età.",
+        "removeOption": "Rimuovi risposta",
+        "removeQuestion": "Rimuovi domanda",
+        "save": "Salva modulo",
+        "timer": "Chiedi dopo (minuti)",
+        "timerHint": "Il modulo si apre da solo dopo questo tempo di gioco."
+      },
+      "forms": {
+        "active": "In uso",
+        "create": "Nuovo modulo",
+        "delete": "Elimina modulo",
+        "deleteConfirm": "\"{{name}}\" verrà eliminato. L'azione non può essere annullata.",
+        "deleteResponses": "Risposte inviate che verranno eliminate con il modulo: {{responses}}",
+        "deleteTitle": "Eliminare questo modulo?",
+        "edit": "Modifica modulo",
+        "empty": "Ancora nessun modulo di feedback.",
+        "loadError": "Non è stato possibile caricare i dati dei moduli di feedback.",
+        "modified": "Ultima modifica",
+        "name": "Modulo",
+        "noResults": "Nessun modulo di feedback corrisponde alla tua ricerca.",
+        "none": "Nessun modulo",
+        "organisationIntro": "Moduli con cui chi gioca dà il proprio feedback durante il gioco. Sono condivisi da tutte le persone che gestiscono la vostra organizzazione; scegline uno nelle impostazioni di un workshop per usarlo lì.",
+        "questions": "Domande",
+        "responses": "Risposte",
+        "sort": {
+          "modifiedAt-asc": "Non modificati da più tempo",
+          "modifiedAt-desc": "Modificati più di recente",
+          "name-asc": "Nome (A-Z)",
+          "name-desc": "Nome (Z-A)",
+          "responseCount-asc": "Meno risposte",
+          "responseCount-desc": "Più risposte"
+        },
+        "summary": "Domande: {{questions}} · Risposte: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programmato da"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Modifica nome",
         "empty": "Ancora nessun workshop.",
         "enterWorkshop": "Entra in modalità workshop",
+        "feedbackForm": "Modulo di feedback",
+        "feedbackFormHint": "Chi gioca in questo workshop dà il proprio feedback con questo modulo. Se non ne scegli uno, vale quello del sito, se presente.",
         "games": "Giochi",
         "guestLinkTitle": "Link per accedere nuovamente",
         "guestLinkTitleNamed": "Link per accedere nuovamente per {{name}}",
@@ -1770,7 +1837,7 @@
       },
       "constraints": {
         "changed": "Modificato",
-        "description": "Regole IA obbligatorie in base alla fascia d'età del giocatore. Vengono applicate a ogni chiamata IA degli utenti connessi al di fuori della modalità laboratorio. Ogni regola inizia con il valore predefinito del sito; puoi modificarla e tornare al valore predefinito in qualsiasi momento.",
+        "description": "Regole IA obbligatorie in base alla fascia d'età del giocatore. Vengono applicate a ogni chiamata IA degli utenti connessi al di fuori della modalità workshop. Ogni regola inizia con il valore predefinito del sito; puoi modificarla e tornare al valore predefinito in qualsiasi momento.",
         "reset": "Torna al valore predefinito",
         "title": "Regole di tutela dei minori per fascia d'età",
         "u13Hint": "Inserito in ogni prompt AI per gli utenti autenticati di età 13-17 anni senza consenso dei genitori registrato.",
@@ -1783,6 +1850,19 @@
       "defaultTier": {
         "description": "Il livello di fallback a livello di server utilizzato quando non è configurato un livello specifico per workshop, istituzione o utente. I livelli più alti costano di più ma possono avere qualità maggiore.",
         "title": "Livello qualità IA predefinito"
+      },
+      "feedback": {
+        "activeForm": "Modulo in uso",
+        "activeFormHint": "Senza un modulo, chi gioca non vede alcun pulsante per il feedback, tranne nei workshop che ne hanno uno proprio.",
+        "consentText": "Consenso alla condivisione della sessione",
+        "consentTextHint": "Chi gioca accetta questo testo prima che la sessione venga salvata insieme al feedback. Lascia vuoto per usare il testo predefinito mostrato, nella lingua di chi gioca.",
+        "description": "Chi gioca dà il proprio feedback con il modulo del sito ovunque non valga il modulo di un workshop.",
+        "forms": "Moduli del sito",
+        "formsHint": "Tutti gli amministratori possono modificare questi moduli.",
+        "privacyNote": "Nota sulla privacy",
+        "privacyNoteHint": "Mostrata sopra le domande di ogni modulo. Lascia vuoto per usare il testo predefinito mostrato, nella lingua di chi gioca.",
+        "saveFailed": "Non è stato possibile salvare le impostazioni del feedback. Riprova.",
+        "title": "Feedback sul sito"
       },
       "freeUseKey": {
         "description": "Imposta una chiave API ad uso gratuito globale così che tutti gli utenti del server possano giocare senza la propria chiave. Questa chiave viene usata come fallback quando non è disponibile una chiave del workshop o dell'organizzazione.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "IA e chiavi",
         "branding": "Aspetto",
+        "feedback": "Feedback",
         "general": "Generale",
         "mail": "E-mail",
         "models": "Modelli IA",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Il mio workshop",
     "orgApiKeys": "Chiavi API",
     "orgConstraints": "Regola di tutela dei minori",
+    "orgFeedback": "Feedback",
     "orgMembers": "Membri",
     "orgVerifiedPages": "Siti web",
     "orgWorkshops": "Workshop",

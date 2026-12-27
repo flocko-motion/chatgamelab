@@ -663,6 +663,71 @@
       "wrongLength": "Kod składa się z trzech lub czterech słów."
     },
     "error": "Błąd",
+    "feedback": {
+      "defaults": {
+        "consentText": "Zgadzam się, aby dotychczasowa rozmowa, w tym wszystkie moje wypowiedzi, oraz dane techniczne tej sesji zostały na stałe zapisane razem z moją opinią. Właściciel tego formularza i operator tej strony mogą je przeczytać.",
+        "privacyNote": "Nie wpisuj tu niczego prywatnego, na przykład swojego imienia i nazwiska, adresu ani numeru telefonu.",
+        "privacyPolicy": "Więcej na ten temat w polityce prywatności: {{url}}"
+      },
+      "editor": {
+        "addOption": "Dodaj odpowiedź",
+        "addQuestion": "Dodaj pytanie",
+        "kind": "Rodzaj odpowiedzi",
+        "kinds": {
+          "multiple": "Wybór, kilka odpowiedzi",
+          "single": "Wybór, jedna odpowiedź",
+          "text": "Dowolny tekst"
+        },
+        "leaveTrigger": "Zapytaj przy wychodzeniu z gry",
+        "leaveTriggerHint": "Formularz otwiera się także wtedy, gdy gracz wychodzi z gry.",
+        "moveDown": "Przenieś pytanie w dół",
+        "moveUp": "Przenieś pytanie w górę",
+        "name": "Nazwa formularza",
+        "namePlaceholder": "np. Opinie o naszym letnim obozie",
+        "option": "Odpowiedź {{number}}",
+        "options": "Odpowiedzi do wyboru",
+        "problems": {
+          "repeated": "Każda odpowiedź może wystąpić tylko raz.",
+          "tooFew": "Wpisz co najmniej dwie odpowiedzi do wyboru."
+        },
+        "question": "Pytanie {{number}}",
+        "questionText": "Treść pytania",
+        "remember": "Zapamiętaj odpowiedź",
+        "rememberHint": "Przeglądarka gracza wypełni ją ponownie, gdy ten formularz pojawi się następnym razem, np. wiek.",
+        "removeOption": "Usuń odpowiedź",
+        "removeQuestion": "Usuń pytanie",
+        "save": "Zapisz formularz",
+        "timer": "Zapytaj po (minuty)",
+        "timerHint": "Formularz otworzy się sam po takim czasie gry."
+      },
+      "forms": {
+        "active": "W użyciu",
+        "create": "Nowy formularz",
+        "delete": "Usuń formularz",
+        "deleteConfirm": "Formularz „{{name}}” zostanie usunięty. Tej czynności nie można cofnąć.",
+        "deleteResponses": "Przesłane odpowiedzi, które zostaną usunięte razem z nim: {{responses}}",
+        "deleteTitle": "Usunąć ten formularz?",
+        "edit": "Edytuj formularz",
+        "empty": "Nie ma jeszcze formularzy opinii.",
+        "loadError": "Nie udało się wczytać danych formularzy opinii.",
+        "modified": "Ostatnia zmiana",
+        "name": "Formularz",
+        "noResults": "Żaden formularz opinii nie pasuje do wyszukiwania.",
+        "none": "Brak formularza",
+        "organisationIntro": "Formularze, za pomocą których wasi gracze przekazują opinie podczas gry. Są wspólne dla wszystkich, którzy zarządzają waszą organizacją; wybierz jeden w ustawieniach warsztatu, aby go tam używać.",
+        "questions": "Pytania",
+        "responses": "Odpowiedzi",
+        "sort": {
+          "modifiedAt-asc": "Najdłużej niezmieniane",
+          "modifiedAt-desc": "Ostatnio zmienione",
+          "name-asc": "Nazwa (A-Z)",
+          "name-desc": "Nazwa (Z-A)",
+          "responseCount-asc": "Najmniej odpowiedzi",
+          "responseCount-desc": "Najwięcej odpowiedzi"
+        },
+        "summary": "Pytania: {{questions}} · Odpowiedzi: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Zaprogramowane przez"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Edytuj nazwę",
         "empty": "Brak warsztatów.",
         "enterWorkshop": "Wejdź w tryb warsztatu",
+        "feedbackForm": "Formularz opinii",
+        "feedbackFormHint": "Za pomocą tego formularza gracze w tym warsztacie przekazują opinie. Bez niego obowiązuje formularz witryny, jeśli taki istnieje.",
         "games": "Gry",
         "guestLinkTitle": "Link do ponownego logowania",
         "guestLinkTitleNamed": "Link do ponownego logowania dla {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Serwerowy poziom zapasowy używany, gdy nie skonfigurowano konkretnego poziomu na warsztacie, w instytucji ani u użytkownika. Wyższe poziomy kosztują więcej, ale mogą dawać lepszą jakość.",
         "title": "Domyślny poziom jakości AI"
       },
+      "feedback": {
+        "activeForm": "Używany formularz",
+        "activeFormHint": "Bez formularza gracze nie widzą przycisku opinii poza warsztatami, które mają własny.",
+        "consentText": "Zgoda na udostępnienie sesji",
+        "consentTextHint": "Gracze wyrażają tę zgodę, zanim ich sesja zostanie zapisana razem z opinią. Pozostaw puste, aby użyć pokazanego tekstu domyślnego w języku danego gracza.",
+        "description": "Gracze przekazują opinie za pomocą formularza witryny wszędzie tam, gdzie nie obowiązuje formularz warsztatu.",
+        "forms": "Formularze witryny",
+        "formsHint": "Każdy administrator może edytować te formularze.",
+        "privacyNote": "Informacja o prywatności",
+        "privacyNoteHint": "Wyświetlana nad pytaniami w każdym formularzu. Pozostaw puste, aby użyć pokazanego tekstu domyślnego w języku danego gracza.",
+        "saveFailed": "Nie udało się zapisać ustawień opinii. Spróbuj ponownie.",
+        "title": "Opinie w witrynie"
+      },
       "freeUseKey": {
         "description": "Ustaw globalny klucz API do darmowego użycia, aby wszyscy użytkownicy na serwerze mogli grać bez własnego klucza. Ten klucz jest używany, gdy brak klucza warsztatu lub organizacji.",
         "noKeys": "Nie masz kluczy API. Najpierw dodaj klucz w ustawieniach kluczy API.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI i klucze",
         "branding": "Wygląd",
+        "feedback": "Opinie",
         "general": "Ogólne",
         "mail": "E-mail",
         "models": "Modele AI",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Mój warsztat",
     "orgApiKeys": "Klucze API",
     "orgConstraints": "Zasady ochrony młodzieży",
+    "orgFeedback": "Opinie",
     "orgMembers": "Członkowie",
     "orgVerifiedPages": "Witryny",
     "orgWorkshops": "Warsztaty",

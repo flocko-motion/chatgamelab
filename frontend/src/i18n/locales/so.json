@@ -663,6 +663,71 @@
       "wrongLength": "Koodhku wuxuu ka kooban yahay saddex ama afar eray."
     },
     "error": "Khalad",
+    "feedback": {
+      "defaults": {
+        "consentText": "Waan oggolahay in wada hadalka ilaa hadda, oo ay ku jiraan waxaan qoray, iyo faahfaahinta farsamo ee fadhigan si joogto ah loola kaydiyo ra'yi-celintayda. Milkiilaha foomkan iyo maamulaha degelkan way akhrin karaan.",
+        "privacyNote": "Fadlan halkan ha ku qorin wax gaar kuu ah, sida magacaaga oo buuxa, cinwaankaaga ama lambarka taleefankaaga.",
+        "privacyPolicy": "Wax dheeraad ah ka akhri siyaasadda asturnaanta: {{url}}"
+      },
+      "editor": {
+        "addOption": "Ku dar jawaab",
+        "addQuestion": "Ku dar su'aal",
+        "kind": "Nooca jawaabta",
+        "kinds": {
+          "multiple": "Doorasho, dhowr jawaabood",
+          "single": "Doorasho, hal jawaab",
+          "text": "Qoraal xor ah"
+        },
+        "leaveTrigger": "Weydii marka ciyaarta laga baxayo",
+        "leaveTriggerHint": "Foomku wuxuu sidoo kale furmaa marka ciyaaryahan ka baxo ciyaarta.",
+        "moveDown": "Su'aasha hoos u dhaqaaji",
+        "moveUp": "Su'aasha kor u dhaqaaji",
+        "name": "Magaca foomka",
+        "namePlaceholder": "tusaale ahaan: Ra'yi ku saabsan xeradeenna xagaaga",
+        "option": "Jawaab {{number}}",
+        "options": "Jawaabaha la kala dooranayo",
+        "problems": {
+          "repeated": "Jawaab kasta hal mar oo keliya ayay soo bixi kartaa.",
+          "tooFew": "Geli ugu yaraan laba jawaabood oo la kala doorto."
+        },
+        "question": "Su'aal {{number}}",
+        "questionText": "Qoraalka su'aasha",
+        "remember": "Xusuuso jawaabta",
+        "rememberHint": "Biraawsarka ciyaaryahanka ayaa mar kale buuxinaya marka xigta ee uu foomkan arko, tusaale ahaan da'diisa.",
+        "removeOption": "Ka saar jawaabta",
+        "removeQuestion": "Ka saar su'aasha",
+        "save": "Kaydi foomka",
+        "timer": "Weydii ka dib (daqiiqo)",
+        "timerHint": "Foomku iskiis ayuu u furmaa marka la ciyaaro muddadan."
+      },
+      "forms": {
+        "active": "La isticmaalayo",
+        "create": "Foom cusub",
+        "delete": "Tirtir foomka",
+        "deleteConfirm": "\"{{name}}\" waa la tirtiri doonaa. Tan lama celin karo.",
+        "deleteResponses": "Jawaabaha la soo diray ee lala tirtiri doono: {{responses}}",
+        "deleteTitle": "Ma tirtiraysaa foomkan?",
+        "edit": "Beddel foomka",
+        "empty": "Weli ma jiraan foomam ra'yi-celin.",
+        "loadError": "Xogta foomamka ra'yi-celinta lama soo dejin karin.",
+        "modified": "Beddelkii u dambeeyay",
+        "name": "Foom",
+        "noResults": "Ma jiro foom ra'yi-celin oo ku habboon raadintaada.",
+        "none": "Foom ma jiro",
+        "organisationIntro": "Foomam ay ciyaartoydaadu ra'yigooda ku bixiyaan marka ay ciyaarayaan. Waxaa wadaaga dhammaan dadka maamula ururkaaga; mid ka dooro dejimaha aqoon-is-weydaarsiga si halkaas loogu isticmaalo.",
+        "questions": "Su'aalo",
+        "responses": "Jawaabo",
+        "sort": {
+          "modifiedAt-asc": "Ugu dheer beddel la'aan",
+          "modifiedAt-desc": "Ugu dambayn la beddelay",
+          "name-asc": "Magac (A-Z)",
+          "name-desc": "Magac (Z-A)",
+          "responseCount-asc": "Jawaabaha ugu yar",
+          "responseCount-desc": "Jawaabaha ugu badan"
+        },
+        "summary": "Su'aalo: {{questions}} · Jawaabo: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Waxa barnaamijiyay"
     },
@@ -1463,7 +1528,7 @@
         "activeLabel": "Firfircoon",
         "addIndividualError": "Ku dari waaye xubin aqoon-is-weydaarsiga.",
         "addToWorkshop": "Ku dar aqoon-is-weydaarsi",
-        "aiQualityTierHint": "Quality level for AI responses. Empty uses server default.",
+        "aiQualityTierHint": "Heerka tayada jawaabaha AI. Heerarka sare waa ka qaalisan yihiin laakiin tayadoodu way fiicnaan kartaa. Madhan waxay isticmaashaa dejinta server-ka.",
         "allowGameSharing": "U ogolow wadaagista ciyaarta",
         "allowGameSharingHint": "Marka la hawlgeliyo, ka-qaybgalayaashu waxay abuuri karaan isku-xirro wadaag oo ciyaarahooda ah iyagoo isticmaalaya furaha API ee aqoon-is-weydaarsiga",
         "create": "Abuur Workshop",
@@ -1478,6 +1543,8 @@
         "editParticipant": "Tafatir magaca",
         "empty": "Weli ma jiraan workshops.",
         "enterWorkshop": "Gali Habka Workshop",
+        "feedbackForm": "Foomka ra'yi-celinta",
+        "feedbackFormHint": "Ciyaartoyda aqoon-is-weydaarsigan waxay ra'yigooda ku bixiyaan foomkan. Haddii uusan jirin, waxaa la adeegsadaa foomka degelka, haddii uu jiro.",
         "games": "Ciyaaro",
         "guestLinkTitle": "Xiriirka dib loogu galo",
         "guestLinkTitleNamed": "Xiriirka dib loogu galo ee {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Heerka server-ka oo dhan ee kaalmada ah, marka heer gaar ah aan lagu dejin aqoon-is-weydaarsiga, hay'ada ama isticmaalaha. Heerarka sare waxay ku kacaan lacag badan laakiin waxay yeelan karaan tayo sare.",
         "title": "Heerka Tayada AI ee Caadiga ah"
       },
+      "feedback": {
+        "activeForm": "Foomka la isticmaalayo",
+        "activeFormHint": "Foom la'aan, ciyaartoydu ma arkaan badhanka ra'yi-celinta, marka laga reebo aqoon-is-weydaarsiyada foomkooda leh.",
+        "consentText": "Oggolaanshaha wadaagista fadhiga",
+        "consentTextHint": "Ciyaartoydu tan ayay oggolaadaan ka hor inta aan fadhigooda lala kaydin ra'yigooda. Madhan ka tag si loo isticmaalo qoraalka caadiga ah ee muuqda, luqadda ciyaaryahan kasta.",
+        "description": "Ciyaartoydu waxay ra'yigooda ku bixiyaan foomka degelka meel kasta oo aan lahayn foom aqoon-is-weydaarsi.",
+        "forms": "Foomamka degelka",
+        "formsHint": "Maamule kasta wuu wax ka beddeli karaa foomamkan.",
+        "privacyNote": "Ogeysiiska asturnaanta",
+        "privacyNoteHint": "Wuxuu ka muuqdaa su'aalaha dushooda foom kasta. Madhan ka tag si loo isticmaalo qoraalka caadiga ah ee muuqda, luqadda ciyaaryahan kasta.",
+        "saveFailed": "Dejimaha ra'yi-celinta lama kaydin karin. Fadlan isku day mar kale.",
+        "title": "Ra'yi-celinta degelka"
+      },
       "freeUseKey": {
         "description": "Deji fure API oo caalami ah si dhammaan isticmaalayaasha server-kan ay ugu ciyaari karaan ciyaaraha iyagoo aan u baahnayn furahooda. Furahan waxaa loo isticmaalaa kaalmo marka aysan jirin fure aqoon-is-weydaarsi ama urur.",
         "noKeys": "Ma haysatid furayaal API ah. Marka hore mid ku dar dejimaha Furayaasha API.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI iyo furayaal",
         "branding": "Muuqaalka degelka",
+        "feedback": "Ra'yi-celin",
         "general": "Guud",
         "mail": "Boostada",
         "models": "Noocyada AI",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Workshop-kayga",
     "orgApiKeys": "Furayaasha API",
     "orgConstraints": "Xeerka ilaalinta carruurta",
+    "orgFeedback": "Ra'yi-celin",
     "orgMembers": "Xubnaha",
     "orgVerifiedPages": "Websites",
     "orgWorkshops": "Workshops",

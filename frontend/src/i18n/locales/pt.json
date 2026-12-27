@@ -663,6 +663,71 @@
       "wrongLength": "Um código tem três ou quatro palavras."
     },
     "error": "Erro",
+    "feedback": {
+      "defaults": {
+        "consentText": "Concordo que a conversa até agora, incluindo o que eu escrevi, e detalhes técnicos desta sessão sejam armazenados permanentemente com o meu feedback. A pessoa ou entidade dona deste formulário e a que opera este site podem lê-los.",
+        "privacyNote": "Não escreva nada privado aqui, como seu nome completo, seu endereço ou seu número de telefone.",
+        "privacyPolicy": "Mais sobre isso na política de privacidade: {{url}}"
+      },
+      "editor": {
+        "addOption": "Adicionar resposta",
+        "addQuestion": "Adicionar pergunta",
+        "kind": "Tipo de resposta",
+        "kinds": {
+          "multiple": "Múltipla escolha, várias respostas",
+          "single": "Múltipla escolha, uma resposta",
+          "text": "Texto livre"
+        },
+        "leaveTrigger": "Perguntar ao sair do jogo",
+        "leaveTriggerHint": "O formulário também abre quando alguém sai do jogo.",
+        "moveDown": "Mover pergunta para baixo",
+        "moveUp": "Mover pergunta para cima",
+        "name": "Nome do formulário",
+        "namePlaceholder": "por exemplo, Feedback sobre nosso acampamento de verão",
+        "option": "Resposta {{number}}",
+        "options": "Respostas para escolher",
+        "problems": {
+          "repeated": "Cada resposta só pode aparecer uma vez.",
+          "tooFew": "Insira pelo menos duas respostas para escolher."
+        },
+        "question": "Pergunta {{number}}",
+        "questionText": "Texto da pergunta",
+        "remember": "Lembrar a resposta",
+        "rememberHint": "O navegador de quem joga a preenche de novo na próxima vez que este formulário aparecer, por exemplo, a idade.",
+        "removeOption": "Remover resposta",
+        "removeQuestion": "Remover pergunta",
+        "save": "Salvar formulário",
+        "timer": "Perguntar após (minutos)",
+        "timerHint": "O formulário abre sozinho depois desse tempo de jogo."
+      },
+      "forms": {
+        "active": "Em uso",
+        "create": "Novo formulário",
+        "delete": "Excluir formulário",
+        "deleteConfirm": "\"{{name}}\" será excluído. Esta ação não pode ser desfeita.",
+        "deleteResponses": "Respostas enviadas que serão excluídas com ele: {{responses}}",
+        "deleteTitle": "Excluir este formulário?",
+        "edit": "Editar formulário",
+        "empty": "Ainda não há formulários de feedback.",
+        "loadError": "Falha ao carregar os dados dos formulários de feedback.",
+        "modified": "Última alteração",
+        "name": "Formulário",
+        "noResults": "Nenhum formulário de feedback corresponde à sua busca.",
+        "none": "Nenhum formulário",
+        "organisationIntro": "Formulários com os quais as pessoas dão feedback enquanto jogam. Todos que gerenciam sua organização os compartilham; escolha um nas configurações de um workshop para usá-lo ali.",
+        "questions": "Perguntas",
+        "responses": "Respostas",
+        "sort": {
+          "modifiedAt-asc": "Há mais tempo sem alterações",
+          "modifiedAt-desc": "Alterados mais recentemente",
+          "name-asc": "Nome (A-Z)",
+          "name-desc": "Nome (Z-A)",
+          "responseCount-asc": "Menos respostas",
+          "responseCount-desc": "Mais respostas"
+        },
+        "summary": "Perguntas: {{questions}} · Respostas: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programado por"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Editar nome",
         "empty": "Ainda não há workshops.",
         "enterWorkshop": "Entrar no Modo Workshop",
+        "feedbackForm": "Formulário de feedback",
+        "feedbackFormHint": "Quem joga neste workshop dá feedback com este formulário. Sem um formulário próprio, vale o do site, se houver.",
         "games": "Jogos",
         "guestLinkTitle": "Link para entrar novamente",
         "guestLinkTitleNamed": "Link para {{name}} entrar novamente",
@@ -1770,7 +1837,7 @@
       },
       "constraints": {
         "changed": "Alterado",
-        "description": "Regras de IA obrigatórias de acordo com a faixa etária do jogador. Elas acompanham cada chamada de IA de usuários conectados fora do modo oficina. Cada uma começa com o padrão do site; altere-a e volte ao padrão a qualquer momento.",
+        "description": "Regras de IA obrigatórias de acordo com a faixa etária do jogador. Elas acompanham cada chamada de IA de usuários conectados fora do modo Workshop. Cada uma começa com o padrão do site; altere-a e volte ao padrão a qualquer momento.",
         "reset": "Voltar ao padrão",
         "title": "Regras de proteção de menores por faixa etária",
         "u13Hint": "Inserido em cada prompt de IA para usuários conectados de 13 a 17 anos sem consentimento dos pais registrado.",
@@ -1783,6 +1850,19 @@
       "defaultTier": {
         "description": "O nível padrão em todo o servidor usado quando nenhum nível específico é configurado no workshop, instituição ou usuário. Níveis mais altos custam mais, mas podem ter qualidade superior.",
         "title": "Nível de Qualidade da IA Padrão"
+      },
+      "feedback": {
+        "activeForm": "Formulário em uso",
+        "activeFormHint": "Sem um formulário, quem joga não vê o botão de feedback, exceto em workshops que têm o seu próprio.",
+        "consentText": "Consentimento para compartilhar a sessão",
+        "consentTextHint": "Quem joga concorda com isto antes que sua sessão seja salva com o feedback. Deixe vazio para usar o texto padrão exibido, no idioma de cada pessoa.",
+        "description": "Quem joga dá feedback com o formulário do site sempre que nenhum formulário de workshop se aplica.",
+        "forms": "Formulários do site",
+        "formsHint": "Todos os administradores podem editar estes formulários.",
+        "privacyNote": "Aviso de privacidade",
+        "privacyNoteHint": "Aparece acima das perguntas de todos os formulários. Deixe vazio para usar o texto padrão exibido, no idioma de cada pessoa.",
+        "saveFailed": "Não foi possível salvar as configurações de feedback. Tente novamente.",
+        "title": "Feedback sobre o site"
       },
       "freeUseKey": {
         "description": "Defina uma chave de API de uso livre global para que todos os usuários neste servidor possam jogar sem precisar da própria chave. Esta chave é usada como fallback quando nenhuma chave de workshop ou organização está disponível.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "IA e chaves",
         "branding": "Identidade visual",
+        "feedback": "Feedback",
         "general": "Geral",
         "mail": "E-mail",
         "models": "Modelos de IA",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Meu Workshop",
     "orgApiKeys": "Chaves de API",
     "orgConstraints": "Regra de proteção de menores",
+    "orgFeedback": "Feedback",
     "orgMembers": "Membros",
     "orgVerifiedPages": "Sites",
     "orgWorkshops": "Workshops",

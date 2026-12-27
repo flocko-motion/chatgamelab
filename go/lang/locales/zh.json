@@ -663,6 +663,71 @@
       "wrongLength": "代码由三个或四个单词组成。"
     },
     "error": "错误",
+    "feedback": {
+      "defaults": {
+        "consentText": "我同意将到目前为止的对话（包括我写的内容）以及本次会话的技术细节随我的反馈一起永久保存。此表单的所有者和本网站的运营方可以阅读这些内容。",
+        "privacyNote": "请不要在这里填写任何私人信息，例如你的全名、地址或电话号码。",
+        "privacyPolicy": "更多信息请参阅隐私政策：{{url}}"
+      },
+      "editor": {
+        "addOption": "添加答案",
+        "addQuestion": "添加问题",
+        "kind": "回答方式",
+        "kinds": {
+          "multiple": "选择题，多选",
+          "single": "选择题，单选",
+          "text": "自由填写"
+        },
+        "leaveTrigger": "离开游戏时询问",
+        "leaveTriggerHint": "玩家离开游戏时，表单也会打开。",
+        "moveDown": "下移问题",
+        "moveUp": "上移问题",
+        "name": "表单名称",
+        "namePlaceholder": "例如：对我们夏令营的反馈",
+        "option": "答案 {{number}}",
+        "options": "可选答案",
+        "problems": {
+          "repeated": "每个答案只能出现一次。",
+          "tooFew": "请至少输入两个可选答案。"
+        },
+        "question": "问题 {{number}}",
+        "questionText": "问题内容",
+        "remember": "记住答案",
+        "rememberHint": "玩家下次看到此表单时，浏览器会自动重新填入答案，例如年龄。",
+        "removeOption": "移除答案",
+        "removeQuestion": "移除问题",
+        "save": "保存表单",
+        "timer": "多久后询问（分钟）",
+        "timerHint": "游戏进行这么长时间后，表单会自动打开。"
+      },
+      "forms": {
+        "active": "使用中",
+        "create": "新建表单",
+        "delete": "删除表单",
+        "deleteConfirm": "“{{name}}”将被删除。此操作无法撤销。",
+        "deleteResponses": "将一并删除的答卷：{{responses}}",
+        "deleteTitle": "删除此表单？",
+        "edit": "编辑表单",
+        "empty": "还没有反馈表单。",
+        "loadError": "无法加载反馈表单的数据。",
+        "modified": "最后更改",
+        "name": "表单",
+        "noResults": "没有符合搜索条件的反馈表单。",
+        "none": "无表单",
+        "organisationIntro": "玩家在游戏过程中用来提供反馈的表单。所有管理你们组织的人共用这些表单；在工作坊的设置中选择一份，即可在该工作坊使用。",
+        "questions": "问题",
+        "responses": "答卷",
+        "sort": {
+          "modifiedAt-asc": "更改时间（最早）",
+          "modifiedAt-desc": "更改时间（最新）",
+          "name-asc": "名称（A-Z）",
+          "name-desc": "名称（Z-A）",
+          "responseCount-asc": "答卷最少",
+          "responseCount-desc": "答卷最多"
+        },
+        "summary": "问题：{{questions}} · 答卷：{{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "程序开发"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "编辑姓名",
         "empty": "暂时没有工作坊。",
         "enterWorkshop": "进入工作坊模式",
+        "feedbackForm": "反馈表单",
+        "feedbackFormHint": "此工作坊的玩家通过这份表单提供反馈。如果未选择表单，则使用网站的表单（如果有）。",
         "games": "游戏",
         "guestLinkTitle": "重新登录链接",
         "guestLinkTitleNamed": "{{name}} 的重新登录链接",
@@ -1770,7 +1837,7 @@
       },
       "constraints": {
         "changed": "已更改",
-        "description": "根据玩家年龄组设定的强制性 AI 规则。登录用户在创作工坊模式之外进行的每次 AI 调用都会应用这些规则。每项规则初始均为网站默认值；你可以更改它们，也可以随时恢复默认值。",
+        "description": "根据玩家年龄组设定的强制性 AI 规则。登录用户在工作坊模式之外进行的每次 AI 调用都会应用这些规则。每项规则初始均为网站默认值；你可以更改它们，也可以随时恢复默认值。",
         "reset": "恢复默认值",
         "title": "按年龄组设置的青少年保护规则",
         "u13Hint": "会注入到所有登录且未有家长同意记录的 13–17 岁用户的 AI 提示中。",
@@ -1783,6 +1850,19 @@
       "defaultTier": {
         "description": "当工作坊、机构或用户未设置 AI 质量等级时，服务器使用的全局默认等级。等级越高成本越高，但质量可能更好。",
         "title": "默认 AI 质量等级"
+      },
+      "feedback": {
+        "activeForm": "使用中的表单",
+        "activeFormHint": "如果没有表单，除了有自己表单的工作坊以外，玩家看不到反馈按钮。",
+        "consentText": "同意分享会话",
+        "consentTextHint": "在会话随反馈一起保存之前，玩家需要同意此内容。留空则使用所示的默认文本，并以每位玩家的语言显示。",
+        "description": "在没有工作坊表单适用的地方，玩家通过网站的表单提供反馈。",
+        "forms": "网站的表单",
+        "formsHint": "所有管理员都可以编辑这些表单。",
+        "privacyNote": "隐私提示",
+        "privacyNoteHint": "显示在每份表单的问题上方。留空则使用所示的默认文本，并以每位玩家的语言显示。",
+        "saveFailed": "无法保存反馈设置，请重试。",
+        "title": "网站反馈"
       },
       "freeUseKey": {
         "description": "设置一个全局免费使用的 API 密钥，供服务器上所有用户在没有可用工作坊或组织密钥时游玩使用。",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI 和密钥",
         "branding": "品牌设置",
+        "feedback": "反馈",
         "general": "常规",
         "mail": "邮件",
         "models": "AI 模型",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "我的工作坊",
     "orgApiKeys": "API 密钥",
     "orgConstraints": "青少年保护规则",
+    "orgFeedback": "反馈",
     "orgMembers": "成员",
     "orgVerifiedPages": "网站",
     "orgWorkshops": "工作坊",

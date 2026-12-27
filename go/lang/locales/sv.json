@@ -663,6 +663,71 @@
       "wrongLength": "En kod består av tre eller fyra ord."
     },
     "error": "Fel",
+    "feedback": {
+      "defaults": {
+        "consentText": "Jag godkänner att samtalet hittills, även det jag själv har skrivit, och tekniska detaljer om den här sessionen sparas permanent tillsammans med min feedback. Den som äger det här formuläret och den som driver den här webbplatsen kan läsa dem.",
+        "privacyNote": "Skriv inget privat här, till exempel ditt fullständiga namn, din adress eller ditt telefonnummer.",
+        "privacyPolicy": "Mer om detta i integritetspolicyn: {{url}}"
+      },
+      "editor": {
+        "addOption": "Lägg till svar",
+        "addQuestion": "Lägg till fråga",
+        "kind": "Besvaras med",
+        "kinds": {
+          "multiple": "Flerval, flera svar",
+          "single": "Flerval, ett svar",
+          "text": "Fritext"
+        },
+        "leaveTrigger": "Fråga när spelet lämnas",
+        "leaveTriggerHint": "Formuläret öppnas också när en spelare lämnar spelet.",
+        "moveDown": "Flytta ned frågan",
+        "moveUp": "Flytta upp frågan",
+        "name": "Formulärets namn",
+        "namePlaceholder": "t.ex. Feedback på vårt sommarläger",
+        "option": "Svar {{number}}",
+        "options": "Svar att välja mellan",
+        "problems": {
+          "repeated": "Varje svar får bara förekomma en gång.",
+          "tooFew": "Ange minst två svar att välja mellan."
+        },
+        "question": "Fråga {{number}}",
+        "questionText": "Formulering",
+        "remember": "Kom ihåg svaret",
+        "rememberHint": "Spelarens webbläsare fyller i det igen nästa gång formuläret visas, t.ex. åldern.",
+        "removeOption": "Ta bort svar",
+        "removeQuestion": "Ta bort fråga",
+        "save": "Spara formulär",
+        "timer": "Fråga efter (minuter)",
+        "timerHint": "Formuläret öppnas av sig självt efter så här lång speltid."
+      },
+      "forms": {
+        "active": "Används",
+        "create": "Nytt formulär",
+        "delete": "Ta bort formulär",
+        "deleteConfirm": "\"{{name}}\" tas bort. Detta kan inte ångras.",
+        "deleteResponses": "Inskickade svar som tas bort samtidigt: {{responses}}",
+        "deleteTitle": "Ta bort det här formuläret?",
+        "edit": "Redigera formulär",
+        "empty": "Inga feedbackformulär ännu.",
+        "loadError": "Feedbackformulärens data kunde inte laddas.",
+        "modified": "Senast ändrat",
+        "name": "Formulär",
+        "noResults": "Inga feedbackformulär matchar din sökning.",
+        "none": "Inget formulär",
+        "organisationIntro": "Formulär som era spelare ger feedback med medan de spelar. Alla som hanterar er organisation delar på dem; välj ett i en workshops inställningar för att använda det där.",
+        "questions": "Frågor",
+        "responses": "Inskickade svar",
+        "sort": {
+          "modifiedAt-asc": "Oförändrade längst",
+          "modifiedAt-desc": "Senast ändrade",
+          "name-asc": "Namn (A-Ö)",
+          "name-desc": "Namn (Ö-A)",
+          "responseCount-asc": "Färst inskickade svar",
+          "responseCount-desc": "Flest inskickade svar"
+        },
+        "summary": "Frågor: {{questions}} · Inskickade svar: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programmerad av"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Redigera namn",
         "empty": "Inga workshops ännu.",
         "enterWorkshop": "Gå in i workshop-läge",
+        "feedbackForm": "Feedbackformulär",
+        "feedbackFormHint": "Spelarna i den här workshopen ger feedback med det här formuläret. Utan eget formulär gäller webbplatsens, om det finns ett.",
         "games": "Spel",
         "guestLinkTitle": "Länk för att logga in igen",
         "guestLinkTitleNamed": "Länk för att logga in igen för {{name}}",
@@ -1770,7 +1837,7 @@
       },
       "constraints": {
         "changed": "Ändrad",
-        "description": "Obligatoriska AI-regler utifrån spelarens åldersgrupp. De gäller vid varje AI-anrop från inloggade användare utanför verkstadsläget. Alla börjar med webbplatsens standardvärde; ändra dem och återgå till standardvärdet när som helst.",
+        "description": "Obligatoriska AI-regler utifrån spelarens åldersgrupp. De gäller vid varje AI-anrop från inloggade användare utanför workshop-läget. Alla börjar med webbplatsens standardvärde; ändra dem och återgå till standardvärdet när som helst.",
         "reset": "Tillbaka till standardvärdet",
         "title": "Ungdomsskyddsregler efter åldersgrupp",
         "u13Hint": "Infogas i varje AI-prompt för inloggade användare i åldern 13–17 utan registrerat föräldrasamtycke.",
@@ -1783,6 +1850,19 @@
       "defaultTier": {
         "description": "Serverns fallback-nivå som används när ingen specifik nivå är konfigurerad på workshop-, institutions- eller användarnivå. Högre nivåer kostar mer men kan ge bättre kvalitet.",
         "title": "Standard-AI-kvalitetsnivå"
+      },
+      "feedback": {
+        "activeForm": "Formulär som används",
+        "activeFormHint": "Utan ett formulär ser spelarna ingen feedbackknapp, utom i workshops som har ett eget.",
+        "consentText": "Samtycke till att dela sessionen",
+        "consentTextHint": "Spelarna godkänner detta innan deras session sparas tillsammans med deras feedback. Lämna tomt för att använda standardtexten som visas, på varje spelares språk.",
+        "description": "Spelarna ger feedback med webbplatsens formulär överallt där inget workshopformulär gäller.",
+        "forms": "Webbplatsens formulär",
+        "formsHint": "Alla administratörer kan redigera de här formulären.",
+        "privacyNote": "Integritetsinformation",
+        "privacyNoteHint": "Visas ovanför frågorna i alla formulär. Lämna tomt för att använda standardtexten som visas, på varje spelares språk.",
+        "saveFailed": "Feedbackinställningarna kunde inte sparas. Försök igen.",
+        "title": "Feedback om webbplatsen"
       },
       "freeUseKey": {
         "description": "Ange en global fri API-nyckel så att alla användare på denna server kan spela utan egen nyckel. Denna nyckel används som fallback när ingen workshop- eller organisationsnyckel finns.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI och nycklar",
         "branding": "Profilering",
+        "feedback": "Feedback",
         "general": "Allmänt",
         "mail": "E-post",
         "models": "AI-modeller",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Min workshop",
     "orgApiKeys": "API-nycklar",
     "orgConstraints": "Ungdomsskyddsregel",
+    "orgFeedback": "Feedback",
     "orgMembers": "Medlemmar",
     "orgVerifiedPages": "Webbplatser",
     "orgWorkshops": "Workshops",

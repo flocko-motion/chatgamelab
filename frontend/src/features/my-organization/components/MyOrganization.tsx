@@ -8,10 +8,11 @@ import {
   Divider,
   Group,
 } from '@mantine/core';
-import { IconAlertCircle, IconCoinEuro, IconUsers, IconSchool, IconKey, IconShieldLock, IconWorld } from '@tabler/icons-react';
+import { IconAlertCircle, IconCoinEuro, IconUsers, IconSchool, IconKey, IconMessageCircle, IconShieldLock, IconWorld } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { BodyText, HelperText, Label, PageTitle } from '@components/typography';
 import { TextButton } from '@components/buttons';
+import { FeedbackForms, ORGANISATION_FORM_LIST } from '@/features/feedback';
 import { useOpenUsage } from '@/common/hooks/useOpenUsage';
 import { useOrganisation, useSystemConstraints, useUpdateOrganisation } from '@/api/hooks';
 import { useAuth } from '@/providers/AuthProvider';
@@ -105,6 +106,9 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
                 {t('navigation:orgWorkshops')}
               </Tabs.Tab>
             )}
+            <Tabs.Tab value="feedback" leftSection={<IconMessageCircle size={16} />}>
+              {t('navigation:orgFeedback')}
+            </Tabs.Tab>
             {mayApiKeys && (
               <Tabs.Tab value="apikeys" leftSection={<IconKey size={16} />}>
                 {t('navigation:orgApiKeys')}
@@ -135,6 +139,13 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
               />
             </Tabs.Panel>
           )}
+
+          <Tabs.Panel value="feedback" pt="md">
+            <Stack gap="lg">
+              <HelperText>{t('feedback.forms.organisationIntro')}</HelperText>
+              <FeedbackForms preset={ORGANISATION_FORM_LIST} />
+            </Stack>
+          </Tabs.Panel>
 
           {mayApiKeys && (
             <Tabs.Panel value="apikeys" pt="md">

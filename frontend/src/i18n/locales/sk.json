@@ -663,6 +663,71 @@
       "wrongLength": "Kód má tri alebo štyri slová."
     },
     "error": "Chyba",
+    "feedback": {
+      "defaults": {
+        "consentText": "Súhlasím s tým, že sa doterajší rozhovor vrátane všetkého, čo v ňom píšem, a technické údaje o tejto relácii natrvalo uložia spolu s mojou spätnou väzbou. Vlastník tohto formulára a prevádzkovateľ tohto webu si ich môžu prečítať.",
+        "privacyNote": "Nepíš sem, prosím, nič súkromné, napríklad svoje celé meno, adresu alebo telefónne číslo.",
+        "privacyPolicy": "Viac o tom v zásadách ochrany osobných údajov: {{url}}"
+      },
+      "editor": {
+        "addOption": "Pridať odpoveď",
+        "addQuestion": "Pridať otázku",
+        "kind": "Typ odpovede",
+        "kinds": {
+          "multiple": "Výber, viac odpovedí",
+          "single": "Výber, jedna odpoveď",
+          "text": "Voľný text"
+        },
+        "leaveTrigger": "Opýtať sa pri odchode z hry",
+        "leaveTriggerHint": "Formulár sa otvorí aj vtedy, keď hráč opúšťa hru.",
+        "moveDown": "Posunúť otázku nadol",
+        "moveUp": "Posunúť otázku nahor",
+        "name": "Názov formulára",
+        "namePlaceholder": "napr. Spätná väzba k nášmu letnému táboru",
+        "option": "Odpoveď {{number}}",
+        "options": "Odpovede na výber",
+        "problems": {
+          "repeated": "Každá odpoveď sa smie objaviť iba raz.",
+          "tooFew": "Zadajte aspoň dve odpovede na výber."
+        },
+        "question": "Otázka {{number}}",
+        "questionText": "Znenie otázky",
+        "remember": "Zapamätať odpoveď",
+        "rememberHint": "Prehliadač hráča ju pri ďalšom zobrazení tohto formulára znova vyplní, napr. vek.",
+        "removeOption": "Odstrániť odpoveď",
+        "removeQuestion": "Odstrániť otázku",
+        "save": "Uložiť formulár",
+        "timer": "Opýtať sa po (minútach)",
+        "timerHint": "Formulár sa po tomto čase hrania sám otvorí."
+      },
+      "forms": {
+        "active": "Používa sa",
+        "create": "Nový formulár",
+        "delete": "Vymazať formulár",
+        "deleteConfirm": "Formulár „{{name}}“ bude vymazaný. Túto akciu nemožno vrátiť späť.",
+        "deleteResponses": "Odoslané odpovede, ktoré sa vymažú spolu s ním: {{responses}}",
+        "deleteTitle": "Vymazať tento formulár?",
+        "edit": "Upraviť formulár",
+        "empty": "Zatiaľ žiadne formuláre spätnej väzby.",
+        "loadError": "Údaje formulárov spätnej väzby sa nepodarilo načítať.",
+        "modified": "Naposledy zmenené",
+        "name": "Formulár",
+        "noResults": "Žiadne formuláre spätnej väzby nezodpovedajú vášmu hľadaniu.",
+        "none": "Žiadny formulár",
+        "organisationIntro": "Formuláre, ktorými vaši hráči dávajú spätnú väzbu počas hrania. Sú spoločné pre všetkých, ktorí spravujú vašu organizáciu; vyberte niektorý v nastaveniach workshopu, aby sa tam používal.",
+        "questions": "Otázky",
+        "responses": "Odpovede",
+        "sort": {
+          "modifiedAt-asc": "Najdlhšie bez zmeny",
+          "modifiedAt-desc": "Naposledy zmenené",
+          "name-asc": "Názov (A-Z)",
+          "name-desc": "Názov (Z-A)",
+          "responseCount-asc": "Najmenej odpovedí",
+          "responseCount-desc": "Najviac odpovedí"
+        },
+        "summary": "Otázky: {{questions}} · Odpovede: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Napísané"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Upraviť meno",
         "empty": "Zatiaľ žiadne workshopy.",
         "enterWorkshop": "Vstúpiť do workshop režimu",
+        "feedbackForm": "Formulár spätnej väzby",
+        "feedbackFormHint": "Hráči v tomto workshope dávajú spätnú väzbu týmto formulárom. Bez neho platí formulár webu, ak nejaký existuje.",
         "games": "Hry",
         "guestLinkTitle": "Odkaz na opätovné prihlásenie",
         "guestLinkTitleNamed": "Odkaz na opätovné prihlásenie pre {{name}}",
@@ -1634,7 +1701,7 @@
         "chooseMode": "Ako chceš hrať?",
         "chooseModeHint": "Rozprávaj sa s postavou naživo alebo sa striedajte pri písaní či rozprávaní.",
         "continue": "Pokračovať",
-        "inProgress": "Máš rozrozohranú hru",
+        "inProgress": "Máš rozohranú hru",
         "inProgressHint": "Pokračuj tam, kde si skončil, alebo začni od začiatku.",
         "live": "Rozprávať sa naživo",
         "noPlaysLeft": "Tento odkaz už nemá žiadne zostávajúce hrania, takže hru nemožno začať odznova.",
@@ -1783,6 +1850,19 @@
       "defaultTier": {
         "description": "Celoserverová záložná úroveň, ktorá sa použije, keď nie je špecifická úroveň nastavená na úrovni workshopu, inštitúcie alebo používateľa. Vyššie úrovne stoja viac, ale môžu mať vyššiu kvalitu.",
         "title": "Predvolená úroveň kvality AI"
+      },
+      "feedback": {
+        "activeForm": "Používaný formulár",
+        "activeFormHint": "Bez formulára hráči neuvidia tlačidlo spätnej väzby mimo workshopov, ktoré majú vlastný.",
+        "consentText": "Súhlas so zdieľaním relácie",
+        "consentTextHint": "Hráči s tým súhlasia skôr, než sa ich relácia uloží spolu so spätnou väzbou. Ponechajte prázdne pre použitie zobrazeného predvoleného textu v jazyku daného hráča.",
+        "description": "Hráči dávajú spätnú väzbu formulárom webu všade tam, kde neplatí formulár workshopu.",
+        "forms": "Formuláre webu",
+        "formsHint": "Tieto formuláre môže upravovať každý administrátor.",
+        "privacyNote": "Poznámka k ochrane súkromia",
+        "privacyNoteHint": "Zobrazuje sa nad otázkami každého formulára. Ponechajte prázdne pre použitie zobrazeného predvoleného textu v jazyku daného hráča.",
+        "saveFailed": "Nastavenia spätnej väzby sa nepodarilo uložiť. Skúste to znova.",
+        "title": "Spätná väzba na webe"
       },
       "freeUseKey": {
         "description": "Nastavte globálny API kľúč na voľné používanie, aby všetci používatelia na tomto serveri mohli hrať hry bez vlastného kľúča. Tento kľúč sa použije ako záloha, keď nie je dostupný žiadny workshopový alebo organizačný kľúč.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "AI a kľúče",
         "branding": "Vzhľad",
+        "feedback": "Spätná väzba",
         "general": "Všeobecné",
         "mail": "E-mail",
         "models": "Modely AI",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Môj workshop",
     "orgApiKeys": "API kľúče",
     "orgConstraints": "Pravidlo ochrany mládeže",
+    "orgFeedback": "Spätná väzba",
     "orgMembers": "Členovia",
     "orgVerifiedPages": "Webové stránky",
     "orgWorkshops": "Workshopy",

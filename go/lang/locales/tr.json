@@ -663,6 +663,71 @@
       "wrongLength": "Kodlar üç veya dört kelimeden oluşur."
     },
     "error": "Hata",
+    "feedback": {
+      "defaults": {
+        "consentText": "Yazdıklarım dahil şimdiye kadarki konuşmanın ve bu oturumun teknik ayrıntılarının geri bildirimimle birlikte kalıcı olarak saklanmasını kabul ediyorum. Bu formun sahibi ve bu siteyi işletenler bunları okuyabilir.",
+        "privacyNote": "Lütfen buraya tam adın, adresin veya telefon numaran gibi özel bilgiler yazma.",
+        "privacyPolicy": "Bu konuda daha fazla bilgi gizlilik politikasında: {{url}}"
+      },
+      "editor": {
+        "addOption": "Cevap ekle",
+        "addQuestion": "Soru ekle",
+        "kind": "Cevap türü",
+        "kinds": {
+          "multiple": "Çoktan seçmeli, birden fazla cevap",
+          "single": "Çoktan seçmeli, tek cevap",
+          "text": "Serbest metin"
+        },
+        "leaveTrigger": "Oyundan çıkarken sor",
+        "leaveTriggerHint": "Form, bir oyuncu oyundan çıktığında da açılır.",
+        "moveDown": "Soruyu aşağı taşı",
+        "moveUp": "Soruyu yukarı taşı",
+        "name": "Formun adı",
+        "namePlaceholder": "örn. Yaz kampımız hakkında geri bildirim",
+        "option": "Cevap {{number}}",
+        "options": "Seçilebilecek cevaplar",
+        "problems": {
+          "repeated": "Her cevap yalnızca bir kez yer alabilir.",
+          "tooFew": "Seçilebilecek en az iki cevap girin."
+        },
+        "question": "Soru {{number}}",
+        "questionText": "Soru metni",
+        "remember": "Cevabı hatırla",
+        "rememberHint": "Oyuncu bu formu bir daha gördüğünde tarayıcısı cevabı yeniden doldurur, örn. yaşını.",
+        "removeOption": "Cevabı kaldır",
+        "removeQuestion": "Soruyu kaldır",
+        "save": "Formu kaydet",
+        "timer": "Şu süreden sonra sor (dakika)",
+        "timerHint": "Form, bu kadar oyun süresinden sonra kendiliğinden açılır."
+      },
+      "forms": {
+        "active": "Kullanımda",
+        "create": "Yeni form",
+        "delete": "Formu sil",
+        "deleteConfirm": "\"{{name}}\" silinecek. Bu işlem geri alınamaz.",
+        "deleteResponses": "Formla birlikte silinecek yanıtlar: {{responses}}",
+        "deleteTitle": "Bu form silinsin mi?",
+        "edit": "Formu düzenle",
+        "empty": "Henüz geri bildirim formu yok.",
+        "loadError": "Geri bildirim formu verileri yüklenemedi.",
+        "modified": "Son değişiklik",
+        "name": "Form",
+        "noResults": "Aramanızla eşleşen geri bildirim formu yok.",
+        "none": "Form yok",
+        "organisationIntro": "Oyuncularınızın oynarken geri bildirim verdiği formlar. Kuruluşunuzu yöneten herkes bunları ortak kullanır; bir formu bir atölyede kullanmak için onu atölyenin ayarlarından seçin.",
+        "questions": "Sorular",
+        "responses": "Yanıtlar",
+        "sort": {
+          "modifiedAt-asc": "En uzun süredir değişmeyen",
+          "modifiedAt-desc": "En son değiştirilen",
+          "name-asc": "Ad (A-Z)",
+          "name-desc": "Ad (Z-A)",
+          "responseCount-asc": "En az yanıt",
+          "responseCount-desc": "En çok yanıt"
+        },
+        "summary": "Sorular: {{questions}} · Yanıtlar: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programlayan"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "İsmi düzenle",
         "empty": "Henüz atölye yok.",
         "enterWorkshop": "Atölye Moduna Gir",
+        "feedbackForm": "Geri bildirim formu",
+        "feedbackFormHint": "Bu atölyedeki oyuncular bu formla geri bildirim verir. Form seçilmezse, varsa sitenin formu geçerli olur.",
         "games": "Oyunlar",
         "guestLinkTitle": "Yeniden giriş bağlantısı",
         "guestLinkTitleNamed": "{{name}} için yeniden giriş bağlantısı",
@@ -1784,6 +1851,19 @@
         "description": "Atölye, kurum veya kullanıcı seviyesinde belirli bir seviye ayarlanmadığında kullanılan sunucu genelindeki yedek seviye. Daha yüksek seviyeler daha pahalıdır ancak kaliteyi artırabilir.",
         "title": "Varsayılan Yapay Zekâ Kalite Seviyesi"
       },
+      "feedback": {
+        "activeForm": "Kullanılan form",
+        "activeFormHint": "Form yoksa oyuncular, kendi formu olan atölyeler dışında geri bildirim düğmesi görmez.",
+        "consentText": "Oturumu paylaşma onayı",
+        "consentTextHint": "Oyuncular, oturumları geri bildirimleriyle birlikte saklanmadan önce bunu kabul eder. Görünen varsayılan metni her oyuncunun kendi dilinde kullanmak için boş bırakın.",
+        "description": "Oyuncular, atölye formunun geçerli olmadığı her yerde sitenin formuyla geri bildirim verir.",
+        "forms": "Sitenin formları",
+        "formsHint": "Bu formları tüm yöneticiler düzenleyebilir.",
+        "privacyNote": "Gizlilik notu",
+        "privacyNoteHint": "Her formda soruların üstünde gösterilir. Görünen varsayılan metni her oyuncunun kendi dilinde kullanmak için boş bırakın.",
+        "saveFailed": "Geri bildirim ayarları kaydedilemedi. Lütfen tekrar deneyin.",
+        "title": "Sitede geri bildirim"
+      },
       "freeUseKey": {
         "description": "Bu sunucudaki tüm kullanıcıların kendi anahtarlarına ihtiyaç duymadan oyun oynayabilmesi için küresel bir ücretsiz kullanım API anahtarı ayarlayın. Atölye veya organizasyon anahtarı olmadığında geri dönüş olarak kullanılır.",
         "noKeys": "API anahtarınız yok. Önce API Anahtarı ayarlarından bir anahtar ekleyin.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "Yapay zekâ ve anahtarlar",
         "branding": "Marka görünümü",
+        "feedback": "Geri bildirim",
         "general": "Genel",
         "mail": "E-posta",
         "models": "Yapay zekâ modelleri",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Atölyem",
     "orgApiKeys": "API Anahtarları",
     "orgConstraints": "Çocuk ve genç koruma kuralı",
+    "orgFeedback": "Geri bildirim",
     "orgMembers": "Üyeler",
     "orgVerifiedPages": "Web siteleri",
     "orgWorkshops": "Atölyeler",

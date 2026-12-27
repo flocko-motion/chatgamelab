@@ -663,6 +663,71 @@
       "wrongLength": "Kód se skládá ze tří nebo čtyř slov."
     },
     "error": "Chyba",
+    "feedback": {
+      "defaults": {
+        "consentText": "Souhlasím s tím, že se dosavadní rozhovor, včetně všeho, co v něm píšu, a technické údaje o této relaci trvale uloží spolu s mou zpětnou vazbou. Vlastník tohoto formuláře a provozovatel tohoto webu si je mohou přečíst.",
+        "privacyNote": "Nepiš sem prosím nic soukromého, třeba svoje celé jméno, adresu nebo telefonní číslo.",
+        "privacyPolicy": "Více o tom v zásadách ochrany osobních údajů: {{url}}"
+      },
+      "editor": {
+        "addOption": "Přidat odpověď",
+        "addQuestion": "Přidat otázku",
+        "kind": "Typ odpovědi",
+        "kinds": {
+          "multiple": "Výběr, více odpovědí",
+          "single": "Výběr, jedna odpověď",
+          "text": "Volný text"
+        },
+        "leaveTrigger": "Zeptat se při odchodu ze hry",
+        "leaveTriggerHint": "Formulář se otevře i tehdy, když hráč opouští hru.",
+        "moveDown": "Posunout otázku dolů",
+        "moveUp": "Posunout otázku nahoru",
+        "name": "Název formuláře",
+        "namePlaceholder": "např. Zpětná vazba k našemu letnímu táboru",
+        "option": "Odpověď {{number}}",
+        "options": "Odpovědi na výběr",
+        "problems": {
+          "repeated": "Každá odpověď se smí objevit jen jednou.",
+          "tooFew": "Zadejte alespoň dvě odpovědi na výběr."
+        },
+        "question": "Otázka {{number}}",
+        "questionText": "Znění otázky",
+        "remember": "Zapamatovat odpověď",
+        "rememberHint": "Prohlížeč hráče ji při příštím zobrazení tohoto formuláře znovu vyplní, např. věk.",
+        "removeOption": "Odebrat odpověď",
+        "removeQuestion": "Odebrat otázku",
+        "save": "Uložit formulář",
+        "timer": "Zeptat se po (minutách)",
+        "timerHint": "Formulář se po této době hraní sám otevře."
+      },
+      "forms": {
+        "active": "Používá se",
+        "create": "Nový formulář",
+        "delete": "Smazat formulář",
+        "deleteConfirm": "Formulář „{{name}}“ bude smazán. Tuto akci nelze vrátit zpět.",
+        "deleteResponses": "Odeslané odpovědi, které se smažou spolu s ním: {{responses}}",
+        "deleteTitle": "Smazat tento formulář?",
+        "edit": "Upravit formulář",
+        "empty": "Zatím žádné formuláře zpětné vazby.",
+        "loadError": "Data formulářů zpětné vazby se nepodařilo načíst.",
+        "modified": "Naposledy změněno",
+        "name": "Formulář",
+        "noResults": "Žádné formuláře zpětné vazby neodpovídají vašemu hledání.",
+        "none": "Žádný formulář",
+        "organisationIntro": "Formuláře, kterými vaši hráči dávají zpětnou vazbu při hraní. Jsou společné pro všechny, kdo spravují vaši organizaci; vyberte některý v nastavení workshopu, aby se tam používal.",
+        "questions": "Otázky",
+        "responses": "Odpovědi",
+        "sort": {
+          "modifiedAt-asc": "Nejdéle beze změny",
+          "modifiedAt-desc": "Naposledy změněné",
+          "name-asc": "Název (A–Z)",
+          "name-desc": "Název (Z–A)",
+          "responseCount-asc": "Nejméně odpovědí",
+          "responseCount-desc": "Nejvíce odpovědí"
+        },
+        "summary": "Otázky: {{questions}} · Odpovědi: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programoval"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Upravit jméno",
         "empty": "Zatím žádné workshopy.",
         "enterWorkshop": "Vstoupit do režimu workshopu",
+        "feedbackForm": "Formulář zpětné vazby",
+        "feedbackFormHint": "Hráči v tomto workshopu dávají zpětnou vazbu tímto formulářem. Bez něj platí formulář webu, pokud nějaký existuje.",
         "games": "Hry",
         "guestLinkTitle": "Odkaz pro opětovné přihlášení",
         "guestLinkTitleNamed": "Odkaz pro opětovné přihlášení pro {{name}}",
@@ -1784,6 +1851,19 @@
         "description": "Celoserverová záložní úroveň používaná, když není konkrétní úroveň nastavena na úrovni workshopu, instituce nebo uživatele. Vyšší úrovně jsou dražší, ale mohou mít vyšší kvalitu.",
         "title": "Výchozí úroveň kvality AI"
       },
+      "feedback": {
+        "activeForm": "Používaný formulář",
+        "activeFormHint": "Bez formuláře hráči neuvidí tlačítko zpětné vazby mimo workshopy, které mají vlastní.",
+        "consentText": "Souhlas se sdílením relace",
+        "consentTextHint": "Hráči s tím souhlasí, než se jejich relace uloží spolu se zpětnou vazbou. Nechte prázdné pro použití zobrazeného výchozího textu v jazyce daného hráče.",
+        "description": "Hráči dávají zpětnou vazbu formulářem webu všude tam, kde neplatí formulář workshopu.",
+        "forms": "Formuláře webu",
+        "formsHint": "Tyto formuláře může upravovat každý administrátor.",
+        "privacyNote": "Poznámka k ochraně soukromí",
+        "privacyNoteHint": "Zobrazuje se nad otázkami každého formuláře. Nechte prázdné pro použití zobrazeného výchozího textu v jazyce daného hráče.",
+        "saveFailed": "Nastavení zpětné vazby se nepodařilo uložit. Zkuste to prosím znovu.",
+        "title": "Zpětná vazba na webu"
+      },
       "freeUseKey": {
         "description": "Nastavte globální API klíč pro volné používání, aby všichni uživatelé na tomto serveru mohli hrát hry bez vlastního klíče. Tento klíč se použije jako záloha, když není k dispozici klíč workshopu nebo organizace.",
         "noKeys": "Nemáte žádné API klíče. Nejprve přidejte klíč v nastavení API klíčů.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "Umělá inteligence a klíče",
         "branding": "Vzhled",
+        "feedback": "Zpětná vazba",
         "general": "Obecné",
         "mail": "E-mail",
         "models": "Modely AI",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Můj workshop",
     "orgApiKeys": "API klíče",
     "orgConstraints": "Pravidlo ochrany dětí a mládeže",
+    "orgFeedback": "Zpětná vazba",
     "orgMembers": "Členové",
     "orgVerifiedPages": "Weby",
     "orgWorkshops": "Workshopy",

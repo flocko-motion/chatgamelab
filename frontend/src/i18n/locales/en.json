@@ -1440,7 +1440,9 @@
           "hint": "Whichever key pays, games in this workshop use only these tiers and features.",
           "images": "Images",
           "audio": "Audio"
-        }
+        },
+        "feedbackForm": "Feedback form",
+        "feedbackFormHint": "Players in this workshop give feedback with this form. Without one, the site's form applies if there is one."
       },
       "publicPage": {
         "links": {
@@ -1738,7 +1740,8 @@
         "ai": "AI and keys",
         "youthProtection": "Youth protection",
         "models": "AI models",
-        "mail": "Mail"
+        "mail": "Mail",
+        "feedback": "Feedback"
       },
       "models": {
         "fixed": "This platform's models are set by the engine and cannot be changed here.",
@@ -1864,6 +1867,19 @@
         "save": "Save",
         "clearPassword": "Remove password",
         "saveFailed": "Could not save. Please check the fields."
+      },
+      "feedback": {
+        "title": "Feedback on the site",
+        "description": "Players give feedback with the site's form wherever no workshop form applies.",
+        "activeForm": "Form in use",
+        "activeFormHint": "Without a form, players see no feedback button outside workshops that have their own.",
+        "privacyNote": "Privacy note",
+        "privacyNoteHint": "Shown above the questions of every form. Leave it empty to use the default shown, in each player's language.",
+        "consentText": "Consent to sharing the session",
+        "consentTextHint": "Players agree to this before their session is stored with their feedback. Leave it empty to use the default shown, in each player's language.",
+        "saveFailed": "The feedback settings could not be saved. Please try again.",
+        "forms": "The site's forms",
+        "formsHint": "Every admin can edit these forms."
       }
     },
     "settings": "Settings",
@@ -2056,6 +2072,71 @@
         "shown": "{{shown}} of {{total}}",
         "more": "Show more"
       }
+    },
+    "feedback": {
+      "forms": {
+        "organisationIntro": "Forms your players give feedback with while they play. Everyone who manages your organization shares them; pick one in a workshop's settings to use it there.",
+        "name": "Form",
+        "questions": "Questions",
+        "responses": "Responses",
+        "modified": "Last changed",
+        "summary": "Questions: {{questions}} · Responses: {{responses}}",
+        "active": "In use",
+        "none": "No form",
+        "create": "New form",
+        "edit": "Edit form",
+        "delete": "Delete form",
+        "empty": "No feedback forms yet.",
+        "noResults": "No feedback forms match your search.",
+        "loadError": "Failed to load the feedback form data.",
+        "deleteTitle": "Delete this form?",
+        "deleteConfirm": "\"{{name}}\" will be deleted. This cannot be undone.",
+        "deleteResponses": "Responses that will be deleted with it: {{responses}}",
+        "sort": {
+          "name-asc": "Name (A-Z)",
+          "name-desc": "Name (Z-A)",
+          "modifiedAt-desc": "Changed most recently",
+          "modifiedAt-asc": "Unchanged the longest",
+          "responseCount-desc": "Most responses",
+          "responseCount-asc": "Fewest responses"
+        }
+      },
+      "editor": {
+        "name": "Name of the form",
+        "namePlaceholder": "e.g., Feedback on our summer camp",
+        "question": "Question {{number}}",
+        "questionText": "Wording",
+        "addQuestion": "Add question",
+        "removeQuestion": "Remove question",
+        "moveUp": "Move question up",
+        "moveDown": "Move question down",
+        "kind": "Answered with",
+        "kinds": {
+          "text": "Free text",
+          "single": "Multiple choice, one answer",
+          "multiple": "Multiple choice, several answers"
+        },
+        "options": "Answers to choose from",
+        "option": "Answer {{number}}",
+        "addOption": "Add answer",
+        "removeOption": "Remove answer",
+        "problems": {
+          "tooFew": "Enter at least two answers to choose from.",
+          "repeated": "Each answer may appear only once."
+        },
+        "remember": "Remember the answer",
+        "rememberHint": "The player's browser fills it in again the next time they see this form, e.g. for their age.",
+        "timer": "Ask after (minutes)",
+        "timerHint": "The form opens by itself after this much playing time.",
+        "leaveTrigger": "Ask when leaving the game",
+        "leaveTriggerHint": "The form also opens when a player leaves the game.",
+        "save": "Save form"
+      },
+      "defaults": {
+        "privacyNote": "Please don't enter anything private here, such as your full name, address or phone number.",
+        "consentText": "I agree that the conversation so far, including what I wrote, and technical details of this session are stored permanently with my feedback. The owner of this form and the operator of this site can read them.",
+        "privacyPolicy": "More on this in the privacy policy: {{url}}"
+      }
     }
   },
   "dashboard": {
@@ -2233,7 +2314,8 @@
     "workshopSettings": "Workshop Settings",
     "me": "Me",
     "mainMenu": "Main menu",
-    "usage": "Usage"
+    "usage": "Usage",
+    "orgFeedback": "Feedback"
   },
   "playbackEngine": {
     "over": {

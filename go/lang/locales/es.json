@@ -663,6 +663,71 @@
       "wrongLength": "Un código tiene tres o cuatro palabras."
     },
     "error": "Error",
+    "feedback": {
+      "defaults": {
+        "consentText": "Acepto que la conversación hasta ahora, incluido lo que he escrito, y los detalles técnicos de esta sesión se guarden de forma permanente junto con mi opinión. La persona o entidad propietaria de este formulario y la que opera este sitio web pueden leerlos.",
+        "privacyNote": "No escribas aquí nada privado, como tu nombre completo, tu dirección o tu número de teléfono.",
+        "privacyPolicy": "Más información en la política de privacidad: {{url}}"
+      },
+      "editor": {
+        "addOption": "Añadir respuesta",
+        "addQuestion": "Añadir pregunta",
+        "kind": "Se responde con",
+        "kinds": {
+          "multiple": "Opción múltiple, varias respuestas",
+          "single": "Opción múltiple, una respuesta",
+          "text": "Texto libre"
+        },
+        "leaveTrigger": "Preguntar al salir del juego",
+        "leaveTriggerHint": "El formulario también se abre cuando alguien sale del juego.",
+        "moveDown": "Mover la pregunta hacia abajo",
+        "moveUp": "Mover la pregunta hacia arriba",
+        "name": "Nombre del formulario",
+        "namePlaceholder": "p. ej., Opiniones sobre nuestro campamento de verano",
+        "option": "Respuesta {{number}}",
+        "options": "Respuestas para elegir",
+        "problems": {
+          "repeated": "Cada respuesta solo puede aparecer una vez.",
+          "tooFew": "Introduce al menos dos respuestas para elegir."
+        },
+        "question": "Pregunta {{number}}",
+        "questionText": "Texto de la pregunta",
+        "remember": "Recordar la respuesta",
+        "rememberHint": "El navegador de quien juega la rellena de nuevo la próxima vez que aparezca este formulario, p. ej., la edad.",
+        "removeOption": "Eliminar respuesta",
+        "removeQuestion": "Eliminar pregunta",
+        "save": "Guardar formulario",
+        "timer": "Preguntar después de (minutos)",
+        "timerHint": "El formulario se abre solo tras este tiempo de juego."
+      },
+      "forms": {
+        "active": "En uso",
+        "create": "Nuevo formulario",
+        "delete": "Eliminar formulario",
+        "deleteConfirm": "Se eliminará «{{name}}». Esta acción no se puede deshacer.",
+        "deleteResponses": "Respuestas enviadas que se eliminarán con él: {{responses}}",
+        "deleteTitle": "¿Eliminar este formulario?",
+        "edit": "Editar formulario",
+        "empty": "Aún no hay formularios de opinión.",
+        "loadError": "No se han podido cargar los datos de los formularios de opinión.",
+        "modified": "Último cambio",
+        "name": "Formulario",
+        "noResults": "Ningún formulario de opinión coincide con tu búsqueda.",
+        "none": "Sin formulario",
+        "organisationIntro": "Formularios con los que quienes juegan dan su opinión durante el juego. Los comparten todas las personas que gestionan vuestra organización; elige uno en la configuración de un taller para usarlo allí.",
+        "questions": "Preguntas",
+        "responses": "Respuestas",
+        "sort": {
+          "modifiedAt-asc": "Más tiempo sin cambios",
+          "modifiedAt-desc": "Cambiados más recientemente",
+          "name-asc": "Nombre (A-Z)",
+          "name-desc": "Nombre (Z-A)",
+          "responseCount-asc": "Menos respuestas",
+          "responseCount-desc": "Más respuestas"
+        },
+        "summary": "Preguntas: {{questions}} · Respuestas: {{responses}}"
+      }
+    },
     "footer": {
       "programmedBy": "Programado por"
     },
@@ -1478,6 +1543,8 @@
         "editParticipant": "Editar nombre",
         "empty": "Aún no hay talleres.",
         "enterWorkshop": "Entrar en modo taller",
+        "feedbackForm": "Formulario de opinión",
+        "feedbackFormHint": "Quienes juegan en este taller dan su opinión con este formulario. Si no se elige ninguno, se aplica el del sitio, si lo hay.",
         "games": "Juegos",
         "guestLinkTitle": "Enlace para volver a iniciar sesión",
         "guestLinkTitleNamed": "Enlace para que {{name}} vuelva a iniciar sesión",
@@ -1784,6 +1851,19 @@
         "description": "Nivel de calidad predeterminado del servidor cuando no se configura uno específico en el taller, institución o usuario. Los niveles más altos cuestan más pero pueden tener mejor calidad.",
         "title": "Nivel de calidad de IA predeterminado"
       },
+      "feedback": {
+        "activeForm": "Formulario en uso",
+        "activeFormHint": "Sin formulario, quienes juegan no ven ningún botón para opinar, salvo en los talleres que tienen el suyo propio.",
+        "consentText": "Consentimiento para compartir la sesión",
+        "consentTextHint": "Quienes juegan aceptan esto antes de que su sesión se guarde junto con su opinión. Déjalo vacío para usar el texto predeterminado que se muestra, en el idioma de cada persona.",
+        "description": "Quienes juegan dan su opinión con el formulario del sitio siempre que no se aplique el de un taller.",
+        "forms": "Formularios del sitio",
+        "formsHint": "Todos los administradores pueden editar estos formularios.",
+        "privacyNote": "Aviso de privacidad",
+        "privacyNoteHint": "Aparece encima de las preguntas de todos los formularios. Déjalo vacío para usar el texto predeterminado que se muestra, en el idioma de cada persona.",
+        "saveFailed": "No se ha podido guardar la configuración de las opiniones. Inténtalo de nuevo.",
+        "title": "Opiniones sobre el sitio"
+      },
       "freeUseKey": {
         "description": "Configura una clave API de uso gratuito global para que todos los usuarios del servidor puedan jugar sin su propia clave. Esta clave se usa como respaldo cuando no hay clave disponible del taller u organización.",
         "noKeys": "No tienes claves API. Añade una primero en tu configuración de claves API.",
@@ -1940,6 +2020,7 @@
       "tabs": {
         "ai": "IA y claves",
         "branding": "Identidad visual",
+        "feedback": "Opiniones",
         "general": "General",
         "mail": "Correo",
         "models": "Modelos de IA",
@@ -2264,6 +2345,7 @@
     "myWorkshop": "Mi taller",
     "orgApiKeys": "Claves API",
     "orgConstraints": "Norma de protección de menores",
+    "orgFeedback": "Opiniones",
     "orgMembers": "Miembros",
     "orgVerifiedPages": "Sitios web",
     "orgWorkshops": "Talleres",
