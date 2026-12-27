@@ -71,9 +71,10 @@ function invalidateOrganisations(
   institutionId?: string,
 ) {
   queryClient.invalidateQueries({ queryKey: queryKeys.institutions });
-  if (institutionId) {
-    queryClient.invalidateQueries({ queryKey: queryKeys.institution(institutionId) });
-  }
+  // Done once the organisation shows its new state.
+  return institutionId
+    ? queryClient.invalidateQueries({ queryKey: queryKeys.institution(institutionId) })
+    : undefined;
 }
 
 export function useCreateOrganisation() {
@@ -85,13 +86,16 @@ export function useCreateOrganisation() {
   });
 }
 
-/** Changes an organisation's name or prompt constraints; a field left out stays. */
-export function useUpdateOrganisation() {
+/**
+ * Changes an organisation's name or prompt constraints; a field left out
+ * stays. A failure opens the error dialog, unless the caller shows it itself.
+ */
+export function useUpdateOrganisation({ callerShowsFailure = false }: { callerShowsFailure?: boolean } = {}) {
   const queryClient = useQueryClient();
   return useMutation<OrganisationView, ApiError, { id: string } & UpdateInstitutionReq>({
     mutationFn: ({ id, ...changes }) => api.patchApiInstitutionsId(id, changes).then((r) => r.data),
     onSuccess: (_, { id }) => invalidateOrganisations(queryClient, id),
-    onError: handleApiError,
+    onError: callerShowsFailure ? undefined : handleApiError,
   });
 }
 

@@ -1,0 +1,110 @@
+/* What a setting shows of its saving (docs/rules/settings-save.md). */
+
+.frame,
+.choice {
+  position: relative;
+}
+
+.frame[data-state='unsaved'] :is([class*='Input-input'], [class*='Textarea-input'], [class*='Select-input']),
+.frame[data-state='saving'] :is([class*='Input-input'], [class*='Textarea-input'], [class*='Select-input']) {
+  border-color: var(--mantine-color-orange-6);
+}
+
+.frame[data-state='failed'] :is([class*='Input-input'], [class*='Textarea-input'], [class*='Select-input']) {
+  border-color: var(--mantine-color-red-6);
+}
+
+.choice:is([data-state='failed'], [data-state='unsaved']) {
+  border-radius: var(--mantine-radius-sm);
+  outline: 1.5px solid var(--mantine-color-red-6);
+  outline-offset: 4px;
+}
+
+/* Room for the frame, which the error text moves things for anyway. */
+.choice[data-state='failed'] {
+  margin: 6px 5px;
+}
+
+.choice[data-state='unsaved'] {
+  outline-color: var(--mantine-color-orange-6);
+}
+
+/* On the frame's top right corner, above the text inside it. */
+.mark {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% - 4px);
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+}
+
+/* Comes out of the switch, radio or chip that was clicked. */
+.markAtControl {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+  transform: translateY(calc(-100% + 4px));
+}
+
+.markAtControl .saved {
+  transform-origin: bottom left;
+}
+
+/* The field's frame starts at the input; the save row below it is no part. */
+.input {
+  position: relative;
+}
+
+.saved {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--mantine-radius-xl);
+  background: var(--mantine-color-green-1);
+  border: 1px solid var(--mantine-color-green-6);
+  color: var(--mantine-color-green-9);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.spinner {
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--mantine-color-white);
+}
+
+/* Pops up and fades right away; as long as SAVED_MS in useSettings.ts. */
+@media (prefers-reduced-motion: no-preference) {
+  .saved {
+    animation: pop 900ms ease-out forwards;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  22% {
+    transform: scale(1);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Modal, Stack, Text, Group, ActionIcon, Alert } from "@mantine/core";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { useDialogAbove } from "@/common/hooks/useUnsavedChanges";
 
 export interface ConfirmationModalProps {
   opened: boolean;
@@ -32,6 +33,7 @@ export function ConfirmationModal({
   error,
 }: ConfirmationModalProps) {
   const { t } = useTranslation("common");
+  useDialogAbove(opened);
 
   return (
     <Modal opened={opened} onClose={onClose} title={title}>

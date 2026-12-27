@@ -222,13 +222,12 @@ export function useSetInstitutionFreeUseKey() {
         .then((response) => response.data),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
-        queryKey: queryKeys.institution(variables.institutionId),
-      });
-      queryClient.invalidateQueries({
         queryKey: queryKeys.institutionApiKeys(variables.institutionId),
       });
+      return queryClient.invalidateQueries({
+        queryKey: queryKeys.institution(variables.institutionId),
+      });
     },
-    onError: handleApiError,
   });
 }
 

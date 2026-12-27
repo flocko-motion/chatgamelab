@@ -82,6 +82,7 @@ function WorkshopSettingsPage() {
 
         {/* Single workshop settings */}
         <SingleWorkshopSettings
+          key={activeWorkshopId}
           workshopId={activeWorkshopId}
           institutionId={institutionId}
           institutionName={backendUser?.role?.institution?.name}

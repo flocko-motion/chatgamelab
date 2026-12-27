@@ -1,16 +1,16 @@
 import { Stack, Textarea } from "@mantine/core";
 import { IconForms, IconMessageCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
-import { ErrorText } from "@components/typography";
+import { SettingChoice, SettingField } from "@components/SettingField";
 import { FeedbackForms, FeedbackFormSelect, SITE_FORM_LIST } from "@/features/feedback";
-import { FEEDBACK_TEXTS, useFeedbackSettings } from "../hooks/useFeedbackSettings";
+import { FEEDBACK_TEXTS, useActiveFeedbackForm, useFeedbackText, type FeedbackText } from "../hooks/useFeedbackSettings";
 import type { ServerSettingsState } from "../hooks/useServerSettings";
 import { SettingsCard } from "./SettingsCard";
 
 /** The site's feedback, for the admin: its forms, the active one, and the texts beside every form. */
 export function FeedbackSettings({ state }: { state: ServerSettingsState }) {
   const { t } = useTranslation("common");
-  const feedback = useFeedbackSettings(state);
+  const activeForm = useActiveFeedbackForm(state);
 
   return (
     <Stack gap="lg">
@@ -18,30 +18,21 @@ export function FeedbackSettings({ state }: { state: ServerSettingsState }) {
         icon={<IconMessageCircle size={20} />}
         title={t("serverSettings.feedback.title")}
         description={t("serverSettings.feedback.description")}
-        busy={feedback.saving}
       >
-        <FeedbackFormSelect
-          label={t("serverSettings.feedback.activeForm")}
-          description={t("serverSettings.feedback.activeFormHint")}
-          filter="site"
-          value={feedback.activeFormId ?? null}
-          onChange={feedback.setActiveForm}
-          disabled={feedback.saving}
-        />
+        <SettingChoice stored={activeForm.formId} onSave={activeForm.save}>
+          {(formId, pick) => (
+            <FeedbackFormSelect
+              label={t("serverSettings.feedback.activeForm")}
+              description={t("serverSettings.feedback.activeFormHint")}
+              filter="site"
+              value={formId}
+              onChange={pick}
+            />
+          )}
+        </SettingChoice>
         {FEEDBACK_TEXTS.map((key) => (
-          <Textarea
-            key={`${key}-${feedback.text(key)}`}
-            label={t(`serverSettings.feedback.${key}`)}
-            description={t(`serverSettings.feedback.${key}Hint`)}
-            placeholder={feedback.defaultText(key)}
-            defaultValue={feedback.text(key)}
-            onBlur={(e) => feedback.setText(key, e.currentTarget.value)}
-            size="sm"
-            autosize
-            minRows={2}
-          />
+          <FeedbackTextField key={key} name={key} stored={state.settings?.feedback?.[key] ?? ""} />
         ))}
-        {feedback.failed && <ErrorText>{t("serverSettings.feedback.saveFailed")}</ErrorText>}
       </SettingsCard>
 
       <SettingsCard
@@ -49,8 +40,30 @@ export function FeedbackSettings({ state }: { state: ServerSettingsState }) {
         title={t("serverSettings.feedback.forms")}
         description={t("serverSettings.feedback.formsHint")}
       >
-        <FeedbackForms preset={SITE_FORM_LIST} activeId={feedback.activeFormId} compact />
+        <FeedbackForms preset={SITE_FORM_LIST} activeId={activeForm.formId ?? undefined} compact />
       </SettingsCard>
     </Stack>
+  );
+}
+
+/** One text beside every form: saved when it loses focus. */
+function FeedbackTextField({ name, stored }: { name: FeedbackText; stored: string }) {
+  const { t } = useTranslation("common");
+  const { setting, defaultText } = useFeedbackText(name, stored);
+  return (
+    <SettingField setting={setting}>
+      {(input) => (
+        <Textarea
+          {...input}
+          label={t(`serverSettings.feedback.${name}`)}
+          description={t(`serverSettings.feedback.${name}Hint`)}
+          placeholder={defaultText}
+          onChange={(e) => setting.change(e.currentTarget.value)}
+          size="sm"
+          autosize
+          minRows={2}
+        />
+      )}
+    </SettingField>
   );
 }

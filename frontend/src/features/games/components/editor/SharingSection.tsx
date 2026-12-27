@@ -3,6 +3,7 @@ import { IconHeartFilled } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import type { GameView } from "@/api/types";
 import { ActionButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { HelperText } from "@components/typography";
 import type { GameEditor } from "../../hooks/useGameEditor";
 import { useEmbedPanel } from "../../hooks/useEmbedPanel";
@@ -39,12 +40,14 @@ export function SharingSection({ editor, game, showShareLinks, workshopId, onSpo
         title={t("games.createModal.publicLabel")}
         description={t("games.createModal.publicDescription")}
         control={
-          <Switch
-            aria-label={t("games.createModal.publicLabel")}
-            checked={isPublic}
-            onChange={(e) => editor.set("public", e.currentTarget.checked)}
-            disabled={!editor.publicSwitch.enabled}
-          />
+          <ChangedField changed={editor.changed("public")} choice>
+            <Switch
+              aria-label={t("games.createModal.publicLabel")}
+              checked={isPublic}
+              onChange={(e) => editor.set("public", e.currentTarget.checked)}
+              disabled={!editor.publicSwitch.enabled}
+            />
+          </ChangedField>
         }
       >
         {game.mayPublish && !isPublic && <HelperText c="orange.8">{t("games.privacyHint")}</HelperText>}

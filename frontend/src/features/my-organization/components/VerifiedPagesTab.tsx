@@ -19,6 +19,7 @@ import {
   EditIconButton,
   GenericIconButton,
 } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { BodyText, HelperText, ItemTitle, Label } from "@components/typography";
 import type { VerifiedPageView } from "@/api/types";
 import type { VerifiedPagesTabState } from "../hooks/useVerifiedPagesTab";
@@ -62,22 +63,26 @@ export function VerifiedPagesTab({ state }: { state: VerifiedPagesTabState }) {
               <HelperText c="orange.8">{t("myOrganization.verifiedPages.editReapproval")}</HelperText>
             )}
             {state.editing && <HelperText>{t("myOrganization.verifiedPages.pageIdStays")}</HelperText>}
-            <TextInput
-              label={t("myOrganization.verifiedPages.pageUrl")}
-              description={t("myOrganization.verifiedPages.pageUrlHint")}
-              placeholder="https://example.org/play"
-              value={draft.pageUrl}
-              error={draft.pageUrlError}
-              onChange={(e) => draft.setPageUrl(e.currentTarget.value)}
-            />
-            <TextInput
-              label={t("myOrganization.verifiedPages.callbackUrl")}
-              description={t("myOrganization.verifiedPages.callbackUrlHint")}
-              placeholder="https://example.org/chatgamelab-callback"
-              value={draft.callbackUrl}
-              error={draft.callbackUrlError}
-              onChange={(e) => draft.setCallbackUrl(e.currentTarget.value)}
-            />
+            <ChangedField changed={draft.pageUrlChanged}>
+              <TextInput
+                label={t("myOrganization.verifiedPages.pageUrl")}
+                description={t("myOrganization.verifiedPages.pageUrlHint")}
+                placeholder="https://example.org/play"
+                value={draft.pageUrl}
+                error={draft.pageUrlError}
+                onChange={(e) => draft.setPageUrl(e.currentTarget.value)}
+              />
+            </ChangedField>
+            <ChangedField changed={draft.callbackUrlChanged}>
+              <TextInput
+                label={t("myOrganization.verifiedPages.callbackUrl")}
+                description={t("myOrganization.verifiedPages.callbackUrlHint")}
+                placeholder="https://example.org/chatgamelab-callback"
+                value={draft.callbackUrl}
+                error={draft.callbackUrlError}
+                onChange={(e) => draft.setCallbackUrl(e.currentTarget.value)}
+              />
+            </ChangedField>
             <Group justify="flex-end">
               {state.editing && (
                 <CancelButton onClick={state.cancelEdit}>{t("cancel")}</CancelButton>

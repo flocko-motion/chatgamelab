@@ -840,13 +840,7 @@
         "othersGameNotice": "Kjo lojë është krijuar nga dikush tjetër. Mund të ndryshosh gjithçka: ruajtja e bën lojën tënden, ndërsa origjinali mbetet i pandryshuar.",
         "saveAsOwn": "Ruaje si lojën time",
         "savedAsOwn": "U ruajt si loja jote",
-        "title": "Përpuno lojën",
-        "unsavedChanges": {
-          "discard": "Hidh poshtë ndryshimet",
-          "keepEditing": "Vazhdo redaktimin",
-          "message": "Keni ndryshime të paruajtura. Jeni i sigurt që doni t'i hidhni poshtë?",
-          "title": "Ndryshime të paruajtura"
-        }
+        "title": "Përpuno lojën"
       },
       "editor": {
         "allSet": "Gjithçka gati: krijo lojën.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Të ndryshohet lidhja?",
         "changeLinkWarning": "Lidhja e vjetër nuk do të funksionojë më – përfshirë kodet QR që janë printuar ose dërguar tashmë.",
         "description": "Një faqe pa hyrje që tregon se për çfarë bëhej fjalë në punëtori dhe rendit lojërat publike të grupit. Ajo nuk tregon kurrë se kush e ka krijuar një lojë.",
-        "descriptionError": "Përshkrimi nuk mund të ruhej.",
         "enabled": "Shfaq faqen publike",
         "enabledHint": "Kur çaktivizohet, lidhja shfaq vetëm një njoftim dhe lidhjet e lojës në faqe nuk funksionojnë më.",
         "link": "Lidhja",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Faqe publike",
         "showLink": "Shfaq lidhjen dhe kodin QR",
         "slugInvalid": "Përdor a–z, 0–9 dhe viza të vetme, nga 3 deri në 60 karaktere.",
-        "slugTaken": "Kjo lidhje është zënë tashmë.",
         "text": "Përshkrimi",
         "textHint": "Për çfarë bëhej fjalë në punëtori? Maksimumi 2000 karaktere.",
         "title": "Faqe publike"
@@ -1898,7 +1890,6 @@
         "formsHint": "Çdo administrator mund t'i përpunojë këta formularë.",
         "privacyNote": "Shënim për privatësinë",
         "privacyNoteHint": "Shfaqet mbi pyetjet e çdo formulari. Lëreni bosh për të përdorur tekstin e parazgjedhur që shfaqet, në gjuhën e secilit lojtar.",
-        "saveFailed": "Cilësimet e komenteve nuk mund të ruheshin. Ju lutemi provoni përsëri.",
         "title": "Komente në faqe"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Lojë pa titull"
     },
+    "settingField": {
+      "saved": "U ruajt",
+      "unsaved": "E paruajtur"
+    },
     "settings": "Cilësimet",
     "share": {
       "copied": "U kopjua",
@@ -2113,6 +2108,12 @@
       "role-desc": "Roli (Z-A)"
     },
     "unnamed": "Pa emër",
+    "unsavedChanges": {
+      "discard": "Hidh poshtë ndryshimet",
+      "keepEditing": "Vazhdo redaktimin",
+      "message": "Keni ndryshime të paruajtura. Jeni i sigurt që doni t'i hidhni poshtë?",
+      "title": "Ndryshime të paruajtura"
+    },
     "usage": {
       "activityNotYet": "Aktiviteti nuk numërohet ende.",
       "activitySince": "Aktiviteti numërohet që nga {{date}}.",

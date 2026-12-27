@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSite, useUpdateSiteBranding } from "@/api/hooks";
 import type { Branding } from "@/api/types";
+import { useSetting } from "@/common/hooks/useSettings";
 
 export type BrandingField = keyof Branding;
 
@@ -25,49 +26,34 @@ export const BRANDING_GROUPS: { id: string; fields: BrandingField[] }[] = [
   { id: "credit", fields: ["creditName", "creditUrl"] },
 ];
 
-/**
- * The site's branding as the admin edits it: each field's value and default,
- * saving one field at a time. A field saved as its default goes back to
- * following the default.
- */
-export function useSiteBrandingForm() {
-  const { data, isLoading } = useSite();
+/** One branding field as the admin edits it, saved on its own; saved as its default, it follows the default. */
+export function useBrandingField(field: BrandingField) {
+  const { t } = useTranslation("common");
+  const { data } = useSite();
   const update = useUpdateSiteBranding();
+  const def = data?.defaults[field] ?? "";
 
-  const value = (field: BrandingField) => data?.branding[field] ?? "";
-  const defaultOf = (field: BrandingField) => data?.defaults[field] ?? "";
-  const isDefault = (field: BrandingField) => value(field) === defaultOf(field);
-
-  const [errors, setErrors] = useState<Partial<Record<BrandingField, BrandingError>>>({});
-  const setError = (field: BrandingField, error: BrandingError | undefined) =>
-    setErrors((all) => ({ ...all, [field]: error }));
-
-  const save = (field: BrandingField, next: string) => {
-    const trimmed = next.trim();
-    const error = check(field, trimmed);
-    setError(field, error);
-    if (error || trimmed === value(field)) return;
-    update.mutate({ [field]: trimmed === defaultOf(field) ? null : trimmed });
-  };
-  const reset = (field: BrandingField) => {
-    setError(field, undefined);
-    update.mutate({ [field]: null });
-  };
+  const setting = useSetting({
+    stored: data?.branding[field] ?? "",
+    onSave: (value) => update.mutateAsync({ [field]: value === def ? null : value }),
+    savesOn: "leave",
+    normalize: (value) => value.trim(),
+    check: (value) => {
+      const error = check(field, value);
+      return error && t(`serverSettings.branding.errors.${error}`);
+    },
+  });
 
   return {
-    loading: isLoading,
-    saving: update.isPending,
-    value,
-    defaultOf,
-    isDefault,
-    error: (field: BrandingField) => errors[field],
-    save,
-    reset,
+    setting,
+    default: def,
+    changed: setting.value.trim() !== def,
+    reset: () => void setting.pick(def),
   };
 }
 
 /** Why a value does not fit its field: the server refuses the same. */
-export type BrandingError = "nameRequired" | "notEmail" | "notUrl";
+type BrandingError = "nameRequired" | "notEmail" | "notUrl";
 
 function check(field: BrandingField, value: string): BrandingError | undefined {
   if (field === "siteName") return value ? undefined : "nameRequired";

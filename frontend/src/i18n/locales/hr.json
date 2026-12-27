@@ -840,13 +840,7 @@
         "othersGameNotice": "Ovu je igru izradio netko drugi. Možete promijeniti bilo što: spremanjem će postati vaša igra, a izvornik će ostati nepromijenjen.",
         "saveAsOwn": "Spremi kao svoju igru",
         "savedAsOwn": "Spremljeno kao vaša igra",
-        "title": "Uredi igru",
-        "unsavedChanges": {
-          "discard": "Odbaci promjene",
-          "keepEditing": "Nastavi uređivati",
-          "message": "Imate nespremljene promjene. Želite li ih sigurno odbaciti?",
-          "title": "Nespremljene promjene"
-        }
+        "title": "Uredi igru"
       },
       "editor": {
         "allSet": "Sve je spremno: izradi igru.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Promijeniti poveznicu?",
         "changeLinkWarning": "Stara poveznica prestat će raditi – uključujući QR kodove koji su već ispisani ili poslani.",
         "description": "Stranica bez prijave koja prikazuje o čemu je radionica bila i navodi javne igre grupe. Nikada ne navodi tko je izradio igru.",
-        "descriptionError": "Opis nije moguće spremiti.",
         "enabled": "Prikaži javnu stranicu",
         "enabledHint": "Kada je isključeno, poveznica prikazuje samo obavijest, a poveznice za igranje na stranici prestaju raditi.",
         "link": "Poveznica",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Javna stranica",
         "showLink": "Prikaži poveznicu i QR kôd",
         "slugInvalid": "Upotrijebite a–z, 0–9 i pojedinačne crtice, od 3 do 60 znakova.",
-        "slugTaken": "Ova je poveznica već zauzeta.",
         "text": "Opis",
         "textHint": "O čemu je bila radionica? Najviše 2000 znakova.",
         "title": "Javna stranica"
@@ -1898,7 +1890,6 @@
         "formsHint": "Svaki administrator može uređivati ove obrasce.",
         "privacyNote": "Napomena o privatnosti",
         "privacyNoteHint": "Prikazuje se iznad pitanja u svakom obrascu. Ostavite prazno za korištenje prikazanog zadanog teksta, na jeziku svakog igrača.",
-        "saveFailed": "Postavke povratnih informacija nisu se mogle spremiti. Pokušajte ponovno.",
         "title": "Povratne informacije na web-stranici"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Igra bez naslova"
     },
+    "settingField": {
+      "saved": "Spremljeno",
+      "unsaved": "Nije spremljeno"
+    },
     "settings": "Postavke",
     "share": {
       "copied": "Kopirano",
@@ -2113,6 +2108,12 @@
       "role-desc": "Uloga (Ž-A)"
     },
     "unnamed": "Bez naziva",
+    "unsavedChanges": {
+      "discard": "Odbaci promjene",
+      "keepEditing": "Nastavi uređivati",
+      "message": "Imate nespremljene promjene. Želite li ih sigurno odbaciti?",
+      "title": "Nespremljene promjene"
+    },
     "usage": {
       "activityNotYet": "Aktivnost se još ne broji.",
       "activitySince": "Aktivnost se broji od {{date}}.",

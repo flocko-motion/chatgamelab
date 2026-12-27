@@ -71,12 +71,15 @@ export function useUpdateWorkshop() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    // One after the other: the server reads and writes the whole workshop.
+    scope: { id: "workshop-settings" },
+    // What is left out keeps its value on the server.
     mutationFn: async ({
       id,
-      ...data
+      ...changes
     }: {
       id: string;
-      name: string;
+      name?: string;
       active?: boolean;
       public?: boolean;
       showPublicGames?: boolean;
@@ -85,42 +88,28 @@ export function useUpdateWorkshop() {
       promptConstraints?: string;
       isPaused?: boolean;
       allowGameSharing?: boolean;
-      // Omitted keeps the current value on the server.
       allowedTiers?: string[];
       allowsImages?: boolean;
       allowsAudio?: boolean;
       publicSlug?: string;
       publicDescription?: string;
       publicLinks?: PublicWorkshopLink[];
+      /** Empty: none. */
+      feedbackFormId?: string;
     }) => {
-      const response = await api.patchApiWorkshopsId(id, {
-        publicSlug: data.publicSlug,
-        publicDescription: data.publicDescription,
-        publicLinks: data.publicLinks,
-        name: data.name,
-        active: data.active ?? true,
-        public: data.public ?? false,
-        showPublicGames: data.showPublicGames ?? false,
-        showOtherParticipantsGames: data.showOtherParticipantsGames ?? true,
-        aiQualityTier: data.aiQualityTier,
-        promptConstraints: data.promptConstraints,
-        isPaused: data.isPaused ?? false,
-        allowGameSharing: data.allowGameSharing ?? false,
-        allowedTiers: data.allowedTiers,
-        allowsImages: data.allowsImages,
-        allowsAudio: data.allowsAudio,
-      });
+      const response = await api.patchApiWorkshopsId(id, changes);
       return response.data;
     },
     onSuccess: (_, variables) => {
       // Invalidate all workshop queries (including workshopsByInstitution)
       queryClient.invalidateQueries({ queryKey: ["workshops"] });
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.workshop(variables.id),
-      });
       // Workshop settings affect game visibility filtering on the backend,
       // so refetch games when settings change
       queryClient.invalidateQueries({ queryKey: queryKeys.games });
+      // Saved once the workshop shows it.
+      return queryClient.invalidateQueries({
+        queryKey: queryKeys.workshop(variables.id),
+      });
     },
   });
 }
@@ -178,6 +167,7 @@ export function useSetWorkshopApiKey() {
   const queryClient = useQueryClient();
 
   return useMutation({
+    scope: { id: "workshop-settings" },
     mutationFn: async (data: {
       workshopId: string;
       apiKeyShareId: string | null;
@@ -196,7 +186,7 @@ export function useSetWorkshopApiKey() {
         );
       });
       queryClient.invalidateQueries({ queryKey: ["workshops"] });
-      queryClient.invalidateQueries({
+      return queryClient.invalidateQueries({
         queryKey: queryKeys.workshop(variables.workshopId),
       });
     },

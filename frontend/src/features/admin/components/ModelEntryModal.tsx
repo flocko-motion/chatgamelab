@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Alert, Chip, Group, Modal, NumberInput, SimpleGrid, Stack, TextInput } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { ActionButton, CancelButton, TextButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { BodyText, HelperText, Label } from "@components/typography";
 import type { Medium, Price } from "@/api/types";
+import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { PriceLine } from "./PriceLine";
 import { MEDIA, PRICE_FIELDS, type EngineModelsPage, type EntryDraft } from "../hooks/useEngineModelsPage";
 
@@ -25,10 +27,14 @@ export function ModelEntryModal({
   onClose: () => void;
 }) {
   const { t } = useTranslation("common");
+  const confirmLeave = useConfirmLeave();
+  const close = async () => {
+    if (await confirmLeave()) onClose();
+  };
   return (
     <Modal
       opened={!!draft}
-      onClose={onClose}
+      onClose={close}
       size="lg"
       centered
       title={draft?.row ? draft.row.model : t("serverSettings.models.table.add")}
@@ -47,6 +53,17 @@ function EntryForm({ page, draft, onClose }: { page: EngineModelsPage; draft: En
   const [makes, setMakes] = useState<Medium[]>(facts?.out ?? ["text"]);
   const [price, setPrice] = useState<Price>(facts?.price ?? {});
   const [window, setWindow] = useState<number>(facts?.window ?? 0);
+  // What the fields differ in from the stored entry; a new model has none.
+  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+  const setOf = (media: readonly Medium[] = ["text"]) => [...media].sort();
+  const takesChanged = !same(setOf(takes), setOf(facts?.in));
+  const makesChanged = !same(setOf(makes), setOf(facts?.out));
+  const priceChanged = (field: keyof Price) => price[field] !== facts?.price?.[field];
+  const windowChanged = window !== (facts?.window ?? 0);
+  const dirty =
+    model !== (row?.model ?? "") || takesChanged || makesChanged || PRICE_FIELDS.some(priceChanged) || windowChanged;
+  useUnsavedChanges(dirty && !page.saving);
+
   // A price the server reads from a price list is shown, not set.
   const listed = !!facts?.priceListId;
 
@@ -92,27 +109,31 @@ function EntryForm({ page, draft, onClose }: { page: EngineModelsPage; draft: En
       <SimpleGrid cols={{ base: 1, sm: 2 }}>
         <Stack gap={4}>
           <Label>{t("serverSettings.models.entry.takes")}</Label>
-          <Chip.Group multiple value={takes} onChange={(v) => setTakes(v as Medium[])}>
-            <Group gap="xs">
-              {MEDIA.map((m) => (
-                <Chip key={m} value={m} size="xs">
-                  {t(`serverSettings.models.media.${m}`)}
-                </Chip>
-              ))}
-            </Group>
-          </Chip.Group>
+          <ChangedField changed={!!row && takesChanged} choice>
+            <Chip.Group multiple value={takes} onChange={(v) => setTakes(v as Medium[])}>
+              <Group gap="xs">
+                {MEDIA.map((m) => (
+                  <Chip key={m} value={m} size="xs">
+                    {t(`serverSettings.models.media.${m}`)}
+                  </Chip>
+                ))}
+              </Group>
+            </Chip.Group>
+          </ChangedField>
         </Stack>
         <Stack gap={4}>
           <Label>{t("serverSettings.models.entry.makes")}</Label>
-          <Chip.Group multiple value={makes} onChange={(v) => setMakes(v as Medium[])}>
-            <Group gap="xs">
-              {MEDIA.map((m) => (
-                <Chip key={m} value={m} size="xs">
-                  {t(`serverSettings.models.media.${m}`)}
-                </Chip>
-              ))}
-            </Group>
-          </Chip.Group>
+          <ChangedField changed={!!row && makesChanged} choice>
+            <Chip.Group multiple value={makes} onChange={(v) => setMakes(v as Medium[])}>
+              <Group gap="xs">
+                {MEDIA.map((m) => (
+                  <Chip key={m} value={m} size="xs">
+                    {t(`serverSettings.models.media.${m}`)}
+                  </Chip>
+                ))}
+              </Group>
+            </Chip.Group>
+          </ChangedField>
         </Stack>
       </SimpleGrid>
 
@@ -132,31 +153,34 @@ function EntryForm({ page, draft, onClose }: { page: EngineModelsPage; draft: En
             <HelperText size="xs">{t("serverSettings.models.entry.pricesHint")}</HelperText>
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm" verticalSpacing="xs">
               {PRICE_FIELDS.map((field) => (
-                <NumberInput
-                  key={field}
-                  size="sm"
-                  label={t(`serverSettings.models.entry.price.${field}`)}
-                  prefix="$"
-                  min={0}
-                  decimalScale={4}
-                  value={price[field] ?? ""}
-                  onChange={(v) => setPrice((p) => ({ ...p, [field]: typeof v === "number" ? v : undefined }))}
-                />
+                <ChangedField key={field} changed={!!row && priceChanged(field)}>
+                  <NumberInput
+                    size="sm"
+                    label={t(`serverSettings.models.entry.price.${field}`)}
+                    prefix="$"
+                    min={0}
+                    decimalScale={4}
+                    value={price[field] ?? ""}
+                    onChange={(v) => setPrice((p) => ({ ...p, [field]: typeof v === "number" ? v : undefined }))}
+                  />
+                </ChangedField>
               ))}
             </SimpleGrid>
           </>
         )}
       </Stack>
 
-      <NumberInput
-        label={t("serverSettings.models.entry.window")}
-        description={t("serverSettings.models.entry.windowHint")}
-        min={0}
-        step={1000}
-        thousandSeparator=","
-        value={window || ""}
-        onChange={(v) => setWindow(typeof v === "number" ? v : 0)}
-      />
+      <ChangedField changed={!!row && windowChanged}>
+        <NumberInput
+          label={t("serverSettings.models.entry.window")}
+          description={t("serverSettings.models.entry.windowHint")}
+          min={0}
+          step={1000}
+          thousandSeparator=","
+          value={window || ""}
+          onChange={(v) => setWindow(typeof v === "number" ? v : 0)}
+        />
+      </ChangedField>
 
       {row?.default && !listed && (
         <HelperText size="xs">

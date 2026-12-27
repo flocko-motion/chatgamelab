@@ -840,13 +840,7 @@
         "othersGameNotice": "Ciyaartan qof kale ayaa leh. Wax kasta waad beddeli kartaa: kaydintu waxay ka dhigaysaa ciyaar adiga kuu gaar ah, asalkuna siduu yahay ayuu ahaanayaa.",
         "saveAsOwn": "U kaydi sidii ciyaartayda",
         "savedAsOwn": "Waxaa loo kaydiyay sidii ciyaartaada",
-        "title": "Tafatir Ciyaarta",
-        "unsavedChanges": {
-          "discard": "Tir tirtir Isbeddelada",
-          "keepEditing": "Sii Tafatirka",
-          "message": "Waxaad haysataa isbeddelo aan la keydin. Ma hubtaa inaad dooneyso inaad tirtirto?",
-          "title": "Isbeddelo aan la keydin"
-        }
+        "title": "Tafatir Ciyaarta"
       },
       "editor": {
         "allSet": "Wax walba waa diyaar: ciyaarta samee.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Ma beddeshaa xiriirka?",
         "changeLinkWarning": "Xiriirkii hore wuu shaqayn waayaa – oo ay ku jiraan koodhadhka QR-ka ee hore loo daabacay ama loo diray.",
         "description": "Bog aan gelitaan u baahnayn oo muujinaya waxa aqoon-is-weydaarsigu ku saabsanaa, isla markaana taxaya ciyaaraha dadweynaha ee kooxda. Marna ma sheego cidda ciyaar samaysay.",
-        "descriptionError": "Sharraxaadda lama kaydin karin.",
         "enabled": "Muuji bogga dadweynaha",
         "enabledHint": "Marka la damiyo, xiriirku wuxuu muujinayaa oo keliya ogeysiis, xiriirrada ciyaarta ee bogguna way shaqayn waayaan.",
         "link": "Xiriir",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Bogga dadweynaha",
         "showLink": "Muuji xiriirka \u0026 koodhka QR",
         "slugInvalid": "Isticmaal a–z, 0–9 iyo xarriiqooyin hal ah, 3 ilaa 60 xaraf.",
-        "slugTaken": "Xiriirkan hore ayaa loo qaatay.",
         "text": "Sharraxaad",
         "textHint": "Maxuu ku saabsanaa aqoon-is-weydaarsigu? Ugu badnaan 2000 xaraf.",
         "title": "Bogga dadweynaha"
@@ -1898,7 +1890,6 @@
         "formsHint": "Maamule kasta wuu wax ka beddeli karaa foomamkan.",
         "privacyNote": "Ogeysiiska asturnaanta",
         "privacyNoteHint": "Wuxuu ka muuqdaa su'aalaha dushooda foom kasta. Madhan ka tag si loo isticmaalo qoraalka caadiga ah ee muuqda, luqadda ciyaaryahan kasta.",
-        "saveFailed": "Dejimaha ra'yi-celinta lama kaydin karin. Fadlan isku day mar kale.",
         "title": "Ra'yi-celinta degelka"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Ciyaar aan cinwaan lahayn"
     },
+    "settingField": {
+      "saved": "Waa la keydiyay",
+      "unsaved": "Lama keydin"
+    },
     "settings": "Dejimaha",
     "share": {
       "copied": "La koobiyeeyay",
@@ -2113,6 +2108,12 @@
       "role-desc": "Door (Z-A)"
     },
     "unnamed": "Aan magac lahayn",
+    "unsavedChanges": {
+      "discard": "Tir tirtir Isbeddelada",
+      "keepEditing": "Sii Tafatirka",
+      "message": "Waxaad haysataa isbeddelo aan la keydin. Ma hubtaa inaad dooneyso inaad tirtirto?",
+      "title": "Isbeddelo aan la keydin"
+    },
     "usage": {
       "activityNotYet": "Firfircoonida weli lama tiriyo.",
       "activitySince": "Firfircoonida waxaa la tirinayaa laga bilaabo {{date}}.",

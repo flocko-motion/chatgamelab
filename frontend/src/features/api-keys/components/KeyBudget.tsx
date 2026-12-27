@@ -1,6 +1,7 @@
 import { Badge, Box, Group, Modal, Progress, Stack, TextInput } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { ActionButton, TextButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { BodyText, HelperText } from "@components/typography";
 import type { BudgetState } from "@/api/types";
 import type { BudgetBar, KeyBudgetSummary, useKeyBudget } from "../hooks/useKeyBudget";
@@ -82,30 +83,34 @@ export function KeyBudgetModal({
     >
       <Stack gap="md">
         <BodyText size="sm">{t("apiKeys.budget.modal.description")}</BodyText>
-        <TextInput
-          label={t("apiKeys.budget.modal.economy")}
-          description={t("apiKeys.budget.modal.economyHint")}
-          value={modal.economy.value}
-          onChange={(e) => modal.economy.set(e.currentTarget.value)}
-          error={modal.economy.invalid ? t("apiKeys.budget.modal.invalid") : undefined}
-          inputMode="numeric"
-          rightSection="€"
-        />
-        <TextInput
-          label={t("apiKeys.budget.modal.stop")}
-          description={t("apiKeys.budget.modal.stopHint")}
-          value={modal.stop.value}
-          onChange={(e) => modal.stop.set(e.currentTarget.value)}
-          error={
-            modal.stop.invalid
-              ? t("apiKeys.budget.modal.invalid")
-              : modal.stop.belowEconomy
-                ? t("apiKeys.budget.modal.stopBelowEconomy")
-                : undefined
-          }
-          inputMode="numeric"
-          rightSection="€"
-        />
+        <ChangedField changed={modal.economy.changed}>
+          <TextInput
+            label={t("apiKeys.budget.modal.economy")}
+            description={t("apiKeys.budget.modal.economyHint")}
+            value={modal.economy.value}
+            onChange={(e) => modal.economy.set(e.currentTarget.value)}
+            error={modal.economy.invalid ? t("apiKeys.budget.modal.invalid") : undefined}
+            inputMode="numeric"
+            rightSection="€"
+          />
+        </ChangedField>
+        <ChangedField changed={modal.stop.changed}>
+          <TextInput
+            label={t("apiKeys.budget.modal.stop")}
+            description={t("apiKeys.budget.modal.stopHint")}
+            value={modal.stop.value}
+            onChange={(e) => modal.stop.set(e.currentTarget.value)}
+            error={
+              modal.stop.invalid
+                ? t("apiKeys.budget.modal.invalid")
+                : modal.stop.belowEconomy
+                  ? t("apiKeys.budget.modal.stopBelowEconomy")
+                  : undefined
+            }
+            inputMode="numeric"
+            rightSection="€"
+          />
+        </ChangedField>
         {summary && (
           <Stack gap={4}>
             <Group gap="xs">
@@ -127,7 +132,7 @@ export function KeyBudgetModal({
           </Stack>
         )}
         <Group justify="flex-end" mt="md">
-          <TextButton onClick={modal.close}>{t("cancel")}</TextButton>
+          <TextButton onClick={modal.cancel}>{t("cancel")}</TextButton>
           <ActionButton onClick={modal.save} loading={modal.saving} disabled={!modal.valid}>
             {t("save")}
           </ActionButton>

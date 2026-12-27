@@ -840,13 +840,7 @@
         "othersGameNotice": "Dette spil er lavet af en anden. Du kan ændre alt: Når du gemmer, bliver det dit eget spil, og originalen forbliver uændret.",
         "saveAsOwn": "Gem som mit spil",
         "savedAsOwn": "Gemt som dit spil",
-        "title": "Rediger spil",
-        "unsavedChanges": {
-          "discard": "Kassér ændringer",
-          "keepEditing": "Fortsæt med at redigere",
-          "message": "Du har ugemte ændringer. Er du sikker på, at du vil kassere dem?",
-          "title": "Ugemte ændringer"
-        }
+        "title": "Rediger spil"
       },
       "editor": {
         "allSet": "Alt er klar: Opret spillet.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Vil du ændre linket?",
         "changeLinkWarning": "Det gamle link holder op med at virke – også QR-koder, der allerede er printet eller sendt.",
         "description": "En side uden login, der viser, hvad workshoppen handlede om, og viser gruppens offentlige spil. Den oplyser aldrig, hvem der har lavet et spil.",
-        "descriptionError": "Beskrivelsen kunne ikke gemmes.",
         "enabled": "Vis offentlig side",
         "enabledHint": "Når den er slået fra, viser linket kun en meddelelse, og sidens spillinks holder op med at virke.",
         "link": "Link",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Offentlig side",
         "showLink": "Vis link og QR-kode",
         "slugInvalid": "Brug a–z, 0–9 og enkelte bindestreger, 3 til 60 tegn.",
-        "slugTaken": "Dette link er allerede taget.",
         "text": "Beskrivelse",
         "textHint": "Hvad handlede workshoppen om? Højst 2000 tegn.",
         "title": "Offentlig side"
@@ -1898,7 +1890,6 @@
         "formsHint": "Alle administratorer kan redigere disse formularer.",
         "privacyNote": "Privatlivsnote",
         "privacyNoteHint": "Vises over spørgsmålene i alle formularer. Lad feltet stå tomt for at bruge den viste standardtekst på hver spillers eget sprog.",
-        "saveFailed": "Feedbackindstillingerne kunne ikke gemmes. Prøv igen.",
         "title": "Feedback om webstedet"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Unavngivet spil"
     },
+    "settingField": {
+      "saved": "Gemt",
+      "unsaved": "Ikke gemt"
+    },
     "settings": "Indstillinger",
     "share": {
       "copied": "Kopieret",
@@ -2113,6 +2108,12 @@
       "role-desc": "Rolle (Å-A)"
     },
     "unnamed": "Uden navn",
+    "unsavedChanges": {
+      "discard": "Kassér ændringer",
+      "keepEditing": "Fortsæt med at redigere",
+      "message": "Du har ugemte ændringer. Er du sikker på, at du vil kassere dem?",
+      "title": "Ugemte ændringer"
+    },
     "usage": {
       "activityNotYet": "Aktivitet tælles endnu ikke.",
       "activitySince": "Aktivitet tælles fra {{date}}.",

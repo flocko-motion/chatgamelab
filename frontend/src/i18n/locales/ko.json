@@ -840,13 +840,7 @@
         "othersGameNotice": "이 게임은 다른 사람이 만든 게임입니다. 무엇이든 변경할 수 있습니다. 저장하면 나만의 게임이 되며, 원본은 그대로 유지됩니다.",
         "saveAsOwn": "내 게임으로 저장",
         "savedAsOwn": "내 게임으로 저장됨",
-        "title": "게임 편집",
-        "unsavedChanges": {
-          "discard": "변경 사항 버리기",
-          "keepEditing": "계속 편집",
-          "message": "저장하지 않은 변경 사항이 있습니다. 정말 버리시겠습니까?",
-          "title": "저장되지 않은 변경 사항"
-        }
+        "title": "게임 편집"
       },
       "editor": {
         "allSet": "모두 준비되었습니다: 게임을 만들어 보세요.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "링크를 변경하시겠습니까?",
         "changeLinkWarning": "이미 인쇄되었거나 전송된 QR 코드를 포함하여 이전 링크는 더 이상 작동하지 않습니다.",
         "description": "로그인 없이 워크숍에서 어떤 활동을 했는지 보여주고 그룹의 공개 게임을 나열하는 페이지입니다. 게임을 만든 사람이 누구인지는 절대 표시하지 않습니다.",
-        "descriptionError": "설명을 저장할 수 없습니다.",
         "enabled": "공개 페이지 표시",
         "enabledHint": "끄면 링크에는 안내문만 표시되고 페이지의 플레이 링크는 작동하지 않습니다.",
         "link": "링크",
@@ -1514,7 +1507,6 @@
         "shareTitle": "공개 페이지",
         "showLink": "링크 및 QR 코드 표시",
         "slugInvalid": "a–z, 0–9 및 단일 하이픈을 사용하여 3~60자로 입력하세요.",
-        "slugTaken": "이 링크는 이미 사용 중입니다.",
         "text": "설명",
         "textHint": "워크숍에서 어떤 활동을 했나요? 최대 2000자까지 입력할 수 있습니다.",
         "title": "공개 페이지"
@@ -1898,7 +1890,6 @@
         "formsHint": "모든 관리자가 이 양식을 편집할 수 있습니다.",
         "privacyNote": "개인정보 안내",
         "privacyNoteHint": "모든 양식의 질문 위에 표시됩니다. 비워두면 표시된 기본 문구를 각 플레이어의 언어로 사용합니다.",
-        "saveFailed": "피드백 설정을 저장하지 못했습니다. 다시 시도해 주세요.",
         "title": "사이트 피드백"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "제목 없는 게임"
     },
+    "settingField": {
+      "saved": "저장됨",
+      "unsaved": "저장되지 않음"
+    },
     "settings": "설정",
     "share": {
       "copied": "복사됨",
@@ -2113,6 +2108,12 @@
       "role-desc": "역할 (Z-A)"
     },
     "unnamed": "이름 없음",
+    "unsavedChanges": {
+      "discard": "변경 사항 버리기",
+      "keepEditing": "계속 편집",
+      "message": "저장하지 않은 변경 사항이 있습니다. 정말 버리시겠습니까?",
+      "title": "저장되지 않은 변경 사항"
+    },
     "usage": {
       "activityNotYet": "활동은 아직 집계되지 않습니다.",
       "activitySince": "활동은 {{date}}부터 집계됩니다.",

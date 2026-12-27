@@ -840,13 +840,7 @@
         "othersGameNotice": "Ta gra należy do kogoś innego. Możesz zmienić wszystko: zapisanie jej utworzy Twoją własną grę, a oryginał pozostanie bez zmian.",
         "saveAsOwn": "Zapisz jako moją grę",
         "savedAsOwn": "Zapisano jako Twoją grę",
-        "title": "Edytuj grę",
-        "unsavedChanges": {
-          "discard": "Odrzuć zmiany",
-          "keepEditing": "Kontynuuj edycję",
-          "message": "Masz niezapisane zmiany. Czy na pewno chcesz je odrzucić?",
-          "title": "Niezapisane zmiany"
-        }
+        "title": "Edytuj grę"
       },
       "editor": {
         "allSet": "Wszystko gotowe: utwórz grę.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Zmienić link?",
         "changeLinkWarning": "Stary link przestanie działać – dotyczy to również wydrukowanych lub wysłanych wcześniej kodów QR.",
         "description": "Strona bez logowania, która pokazuje, czego dotyczył warsztat, i zawiera listę publicznych gier grupy. Nigdy nie podaje, kto utworzył daną grę.",
-        "descriptionError": "Nie udało się zapisać opisu.",
         "enabled": "Pokaż stronę publiczną",
         "enabledHint": "Po wyłączeniu link będzie wyświetlać tylko komunikat, a linki do rozgrywki na stronie przestaną działać.",
         "link": "Link",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Strona publiczna",
         "showLink": "Pokaż link i kod QR",
         "slugInvalid": "Użyj znaków a–z, cyfr 0–9 i pojedynczych łączników; od 3 do 60 znaków.",
-        "slugTaken": "Ten link jest już zajęty.",
         "text": "Opis",
         "textHint": "Czego dotyczył warsztat? Maksymalnie 2000 znaków.",
         "title": "Strona publiczna"
@@ -1898,7 +1890,6 @@
         "formsHint": "Każdy administrator może edytować te formularze.",
         "privacyNote": "Informacja o prywatności",
         "privacyNoteHint": "Wyświetlana nad pytaniami w każdym formularzu. Pozostaw puste, aby użyć pokazanego tekstu domyślnego w języku danego gracza.",
-        "saveFailed": "Nie udało się zapisać ustawień opinii. Spróbuj ponownie.",
         "title": "Opinie w witrynie"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Gra bez tytułu"
     },
+    "settingField": {
+      "saved": "Zapisano",
+      "unsaved": "Niezapisane"
+    },
     "settings": "Ustawienia",
     "share": {
       "copied": "Skopiowano",
@@ -2113,6 +2108,12 @@
       "role-desc": "Rola (Z-A)"
     },
     "unnamed": "Bez nazwy",
+    "unsavedChanges": {
+      "discard": "Odrzuć zmiany",
+      "keepEditing": "Kontynuuj edycję",
+      "message": "Masz niezapisane zmiany. Czy na pewno chcesz je odrzucić?",
+      "title": "Niezapisane zmiany"
+    },
     "usage": {
       "activityNotYet": "Aktywność nie jest jeszcze liczona.",
       "activitySince": "Aktywność jest liczona od {{date}}.",

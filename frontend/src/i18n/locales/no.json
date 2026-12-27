@@ -840,13 +840,7 @@
         "othersGameNotice": "Dette spillet er laget av noen andre. Du kan endre hva som helst: Når du lagrer, blir det ditt eget spill, mens originalen forblir som den er.",
         "saveAsOwn": "Lagre som mitt spill",
         "savedAsOwn": "Lagret som ditt spill",
-        "title": "Rediger spill",
-        "unsavedChanges": {
-          "discard": "Forkast endringer",
-          "keepEditing": "Fortsett å redigere",
-          "message": "Du har ulagrede endringer. Er du sikker på at du vil forkaste dem?",
-          "title": "Ulagrede endringer"
-        }
+        "title": "Rediger spill"
       },
       "editor": {
         "allSet": "Alt klart: opprett spillet.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Endre lenken?",
         "changeLinkWarning": "Den gamle lenken slutter å virke – også QR-koder som allerede er skrevet ut eller sendt.",
         "description": "En side uten innlogging som viser hva workshopen handlet om, og som viser gruppens offentlige spill. Den oppgir aldri hvem som har laget et spill.",
-        "descriptionError": "Beskrivelsen kunne ikke lagres.",
         "enabled": "Vis offentlig side",
         "enabledHint": "Når dette er deaktivert, viser lenken bare en melding, og sidens spill-lenker slutter å virke.",
         "link": "Lenke",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Offentlig side",
         "showLink": "Vis lenke og QR-kode",
         "slugInvalid": "Bruk a–z, 0–9 og enkle bindestreker, 3 til 60 tegn.",
-        "slugTaken": "Denne lenken er allerede tatt.",
         "text": "Beskrivelse",
         "textHint": "Hva handlet workshopen om? Maksimalt 2000 tegn.",
         "title": "Offentlig side"
@@ -1898,7 +1890,6 @@
         "formsHint": "Alle administratorer kan redigere disse skjemaene.",
         "privacyNote": "Personvernmerknad",
         "privacyNoteHint": "Vises over spørsmålene i alle skjemaer. La stå tomt for å bruke standardteksten som vises, på språket til hver spiller.",
-        "saveFailed": "Innstillingene for tilbakemeldinger kunne ikke lagres. Prøv igjen.",
         "title": "Tilbakemeldinger om nettstedet"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Spill uten navn"
     },
+    "settingField": {
+      "saved": "Lagret",
+      "unsaved": "Ikke lagret"
+    },
     "settings": "Innstillinger",
     "share": {
       "copied": "Kopiert",
@@ -2113,6 +2108,12 @@
       "role-desc": "Rolle (Å-A)"
     },
     "unnamed": "Uten navn",
+    "unsavedChanges": {
+      "discard": "Forkast endringer",
+      "keepEditing": "Fortsett å redigere",
+      "message": "Du har ulagrede endringer. Er du sikker på at du vil forkaste dem?",
+      "title": "Ulagrede endringer"
+    },
     "usage": {
       "activityNotYet": "Aktivitet telles ikke ennå.",
       "activitySince": "Aktivitet telles fra {{date}}.",

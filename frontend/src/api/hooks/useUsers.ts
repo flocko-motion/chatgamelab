@@ -43,7 +43,8 @@ export function useOwnGuestCode() {
   });
 }
 
-export function useUpdateUser() {
+/** Changes a user. A failure opens the error dialog, unless the caller shows it itself. */
+export function useUpdateUser({ callerShowsFailure = false }: { callerShowsFailure?: boolean } = {}) {
   const queryClient = useQueryClient();
 
   return useMutation<
@@ -59,7 +60,7 @@ export function useUpdateUser() {
       // Always invalidate currentUser - settings updates affect the logged-in user
       queryClient.invalidateQueries({ queryKey: queryKeys.currentUser });
     },
-    onError: handleApiError,
+    onError: callerShowsFailure ? undefined : handleApiError,
   });
 }
 

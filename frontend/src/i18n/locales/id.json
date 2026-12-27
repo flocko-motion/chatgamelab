@@ -840,13 +840,7 @@
         "othersGameNotice": "Game ini dibuat oleh orang lain. Kamu dapat mengubah apa saja: saat disimpan, game ini menjadi milikmu, sementara versi aslinya tetap seperti semula.",
         "saveAsOwn": "Simpan sebagai game saya",
         "savedAsOwn": "Disimpan sebagai game kamu",
-        "title": "Edit Gim",
-        "unsavedChanges": {
-          "discard": "Buang Perubahan",
-          "keepEditing": "Lanjutkan Mengedit",
-          "message": "Anda memiliki perubahan yang belum disimpan. Apakah Anda yakin ingin membuangnya?",
-          "title": "Perubahan Belum Disimpan"
-        }
+        "title": "Edit Gim"
       },
       "editor": {
         "allSet": "Semuanya siap: buat game.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Ubah tautan?",
         "changeLinkWarning": "Tautan lama akan berhenti berfungsi – termasuk kode QR yang sudah dicetak atau dikirim.",
         "description": "Halaman tanpa login yang menampilkan topik lokakarya dan mencantumkan permainan publik grup. Halaman ini tidak pernah mencantumkan nama pembuat permainan.",
-        "descriptionError": "Deskripsi tidak dapat disimpan.",
         "enabled": "Tampilkan halaman publik",
         "enabledHint": "Jika dinonaktifkan, tautan hanya menampilkan pemberitahuan, dan tautan untuk memainkan halaman tersebut berhenti berfungsi.",
         "link": "Tautan",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Halaman publik",
         "showLink": "Tampilkan tautan \u0026 kode QR",
         "slugInvalid": "Gunakan a–z, 0–9, dan tanda hubung tunggal, 3 hingga 60 karakter.",
-        "slugTaken": "Tautan ini sudah digunakan.",
         "text": "Deskripsi",
         "textHint": "Apa topik lokakaryanya? Maksimal 2000 karakter.",
         "title": "Halaman publik"
@@ -1898,7 +1890,6 @@
         "formsHint": "Semua admin dapat mengedit formulir ini.",
         "privacyNote": "Catatan privasi",
         "privacyNoteHint": "Ditampilkan di atas pertanyaan pada setiap formulir. Biarkan kosong untuk menggunakan teks default yang ditampilkan, dalam bahasa masing-masing pemain.",
-        "saveFailed": "Pengaturan masukan tidak dapat disimpan. Silakan coba lagi.",
         "title": "Masukan di situs"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Game Tanpa Judul"
     },
+    "settingField": {
+      "saved": "Tersimpan",
+      "unsaved": "Belum disimpan"
+    },
     "settings": "Pengaturan",
     "share": {
       "copied": "Disalin",
@@ -2113,6 +2108,12 @@
       "role-desc": "Peran (Z-A)"
     },
     "unnamed": "Tanpa Nama",
+    "unsavedChanges": {
+      "discard": "Buang Perubahan",
+      "keepEditing": "Lanjutkan Mengedit",
+      "message": "Anda memiliki perubahan yang belum disimpan. Apakah Anda yakin ingin membuangnya?",
+      "title": "Perubahan Belum Disimpan"
+    },
     "usage": {
       "activityNotYet": "Aktivitas belum dihitung.",
       "activitySince": "Aktivitas dihitung sejak {{date}}.",

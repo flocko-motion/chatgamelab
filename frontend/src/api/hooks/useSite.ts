@@ -1,6 +1,5 @@
 import { api } from "../client/api";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { handleApiError } from "@/config/queryClient";
 import { queryKeys } from "../queryKeys";
 import type { Error as ApiError, SiteResp } from "../generated/api.gen";
 
@@ -15,11 +14,13 @@ export function useSite() {
 
 /**
  * Changes the site's branding (admin only): a value sets a field, null gives
- * it back its default; fields not sent stay.
+ * it back its default; fields not sent stay. The field shows a failure itself.
  */
 export function useUpdateSiteBranding() {
   const queryClient = useQueryClient();
   return useMutation<SiteResp, ApiError, Record<string, string | null>>({
+    // In order, so the last answer is the newest state.
+    scope: { id: "site-branding" },
     mutationFn: (branding) =>
       api
         .patchApiSystemSettingsBranding({ branding: branding as Record<string, string> })
@@ -27,6 +28,5 @@ export function useUpdateSiteBranding() {
     onSuccess: (site) => {
       queryClient.setQueryData(queryKeys.site, site);
     },
-    onError: handleApiError,
   });
 }

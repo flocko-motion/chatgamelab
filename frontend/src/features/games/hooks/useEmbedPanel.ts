@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { handleApiError } from "@/api/client";
 import { useGameEmbed, useGenres, useSetGameEmbed, useVerifiedPages } from "@/api/hooks";
 import type { GameView, Mode } from "@/api/types";
 import { engineRoot } from "@/features/play/playback";
@@ -58,7 +59,8 @@ export function useEmbedPanel(game: GameView) {
   // may not list pages, the one the server names.
   const savedPageExists = !!embed?.verifiedPageId && (pagesHidden || embed.verifiedPageId === orgPage?.id);
 
-  const change = (patch: Partial<Choices>) => {
+  /** Saves the change; false while it is not complete yet, rejects when it fails. */
+  const change = async (patch: Partial<Choices>) => {
     const next = { ...choices, ...patch };
     // An organisation has one verified page: the link always takes it, also
     // in place of one removed since.
@@ -68,22 +70,27 @@ export function useEmbedPanel(game: GameView) {
       setDraft(null);
       // Off keeps the link and its token, as it was set.
       if (embed?.enabled) {
-        save.mutate({ enabled: false, mode: embed.mode, verifiedPageId: embed.verifiedPageId });
+        return save.mutateAsync({ enabled: false, mode: embed.mode, verifiedPageId: embed.verifiedPageId });
       }
-      return;
+      return false;
     }
     setDraft(next);
     const complete = !!next.shareId && !!next.pageId;
-    if (!complete) return;
-    save.mutate(
-      {
+    if (!complete) return false;
+    try {
+      const set = await save.mutateAsync({
         enabled: true,
         mode: "verified",
         sponsorKeyShareId: next.shareId ?? undefined,
         verifiedPageId: next.pageId ?? undefined,
-      },
-      { onSettled: () => setDraft(null) },
-    );
+      });
+      setDraft(null);
+      return set;
+    } catch (error) {
+      // A refused key leaves the panel open, so the reason shows at the key.
+      setDraft(patch.on === undefined && !saved.on ? { ...next, shareId: saved.shareId } : null);
+      throw error;
+    }
   };
 
   // The key paying now may be one the caller cannot choose (someone else's).
@@ -111,12 +118,15 @@ export function useEmbedPanel(game: GameView) {
     if (moved.current || !embed?.enabled || !embed.sponsorKeyShareId || !orgPage) return;
     if (embed.verifiedPageId === orgPage.id) return;
     moved.current = true;
-    save.mutate({
-      enabled: true,
-      mode: "verified",
-      sponsorKeyShareId: embed.sponsorKeyShareId,
-      verifiedPageId: orgPage.id,
-    });
+    save.mutate(
+      {
+        enabled: true,
+        mode: "verified",
+        sponsorKeyShareId: embed.sponsorKeyShareId,
+        verifiedPageId: orgPage.id,
+      },
+      { onError: handleApiError },
+    );
   }, [embed, orgPage, save]);
 
   // Live: saved on, with an existing page and a key. Only then the snippet.

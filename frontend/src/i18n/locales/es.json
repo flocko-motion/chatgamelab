@@ -840,13 +840,7 @@
         "othersGameNotice": "Este juego es de otra persona. Puedes cambiarlo todo: al guardarlo se convertirá en tu propio juego y el original seguirá igual.",
         "saveAsOwn": "Guardar como mi juego",
         "savedAsOwn": "Guardado como tu juego",
-        "title": "Editar juego",
-        "unsavedChanges": {
-          "discard": "Descartar cambios",
-          "keepEditing": "Seguir editando",
-          "message": "Tienes cambios sin guardar. ¿Seguro que quieres descartarlos?",
-          "title": "Cambios sin guardar"
-        }
+        "title": "Editar juego"
       },
       "editor": {
         "allSet": "Todo listo: crea el juego.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "¿Cambiar el enlace?",
         "changeLinkWarning": "El enlace antiguo dejará de funcionar, incluidos los códigos QR que ya se hayan impreso o enviado.",
         "description": "Una página sin inicio de sesión que muestra de qué trató el taller y enumera los juegos públicos del grupo. Nunca indica quién creó un juego.",
-        "descriptionError": "No se pudo guardar la descripción.",
         "enabled": "Mostrar página pública",
         "enabledHint": "Cuando está desactivado, el enlace solo muestra un aviso y los enlaces de juego de la página dejan de funcionar.",
         "link": "Enlace",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Página pública",
         "showLink": "Mostrar enlace y código QR",
         "slugInvalid": "Usa a–z, 0–9 y guiones simples, entre 3 y 60 caracteres.",
-        "slugTaken": "Este enlace ya está ocupado.",
         "text": "Descripción",
         "textHint": "¿De qué trató el taller? Como máximo, 2000 caracteres.",
         "title": "Página pública"
@@ -1898,7 +1890,6 @@
         "formsHint": "Todos los administradores pueden editar estos formularios.",
         "privacyNote": "Aviso de privacidad",
         "privacyNoteHint": "Aparece encima de las preguntas de todos los formularios. Déjalo vacío para usar el texto predeterminado que se muestra, en el idioma de cada persona.",
-        "saveFailed": "No se ha podido guardar la configuración de las opiniones. Inténtalo de nuevo.",
         "title": "Opiniones sobre el sitio"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Juego sin título"
     },
+    "settingField": {
+      "saved": "Guardado",
+      "unsaved": "Sin guardar"
+    },
     "settings": "Configuración",
     "share": {
       "copied": "Copiado",
@@ -2113,6 +2108,12 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Sin nombre",
+    "unsavedChanges": {
+      "discard": "Descartar cambios",
+      "keepEditing": "Seguir editando",
+      "message": "Tienes cambios sin guardar. ¿Seguro que quieres descartarlos?",
+      "title": "Cambios sin guardar"
+    },
     "usage": {
       "activityNotYet": "La actividad aún no se cuenta.",
       "activitySince": "La actividad se cuenta desde el {{date}}.",

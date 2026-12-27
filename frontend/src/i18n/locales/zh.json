@@ -840,13 +840,7 @@
         "othersGameNotice": "这是其他人的游戏。你可以修改任何内容：保存后它会成为你的游戏，原游戏保持不变。",
         "saveAsOwn": "保存为我的游戏",
         "savedAsOwn": "已保存为你的游戏",
-        "title": "编辑游戏",
-        "unsavedChanges": {
-          "discard": "放弃更改",
-          "keepEditing": "继续编辑",
-          "message": "你有未保存的更改，确定要放弃吗？",
-          "title": "未保存的更改"
-        }
+        "title": "编辑游戏"
       },
       "editor": {
         "allSet": "一切就绪：创建游戏。",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "更改链接？",
         "changeLinkWarning": "旧链接将停止工作，包括已经打印或发送的二维码。",
         "description": "这是一个无需登录即可访问的页面，用于展示工作坊的主题并列出小组的公开游戏。页面不会显示游戏创建者的姓名。",
-        "descriptionError": "无法保存描述。",
         "enabled": "显示公开页面",
         "enabledHint": "关闭后，链接只会显示一则通知，页面上的游戏链接也将停止工作。",
         "link": "链接",
@@ -1514,7 +1507,6 @@
         "shareTitle": "公开页面",
         "showLink": "显示链接和二维码",
         "slugInvalid": "请使用 a–z、0–9 和单个连字符，长度为 3 至 60 个字符。",
-        "slugTaken": "此链接已被占用。",
         "text": "描述",
         "textHint": "工作坊的主题是什么？最多 2000 个字符。",
         "title": "公开页面"
@@ -1898,7 +1890,6 @@
         "formsHint": "所有管理员都可以编辑这些表单。",
         "privacyNote": "隐私提示",
         "privacyNoteHint": "显示在每份表单的问题上方。留空则使用所示的默认文本，并以每位玩家的语言显示。",
-        "saveFailed": "无法保存反馈设置，请重试。",
         "title": "网站反馈"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "未命名游戏"
     },
+    "settingField": {
+      "saved": "已保存",
+      "unsaved": "未保存"
+    },
     "settings": "设置",
     "share": {
       "copied": "已复制",
@@ -2113,6 +2108,12 @@
       "role-desc": "角色（Z-A）"
     },
     "unnamed": "未命名",
+    "unsavedChanges": {
+      "discard": "放弃更改",
+      "keepEditing": "继续编辑",
+      "message": "你有未保存的更改，确定要放弃吗？",
+      "title": "未保存的更改"
+    },
     "usage": {
       "activityNotYet": "尚未统计活跃度。",
       "activitySince": "活跃度自 {{date}} 起统计。",

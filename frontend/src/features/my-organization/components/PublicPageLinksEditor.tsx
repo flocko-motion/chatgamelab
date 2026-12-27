@@ -17,13 +17,14 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { ChangedField } from "@components/SettingField";
 import type { PublicWorkshopLink } from "@/api/types";
+import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { PUBLIC_LINKS_MAX } from "@/common/lib/publicWorkshop";
 
 interface PublicPageLinksEditorProps {
   links: PublicWorkshopLink[];
-  onSave: (links: PublicWorkshopLink[]) => Promise<void>;
-  saving: boolean;
+  onSave: (links: PublicWorkshopLink[]) => Promise<unknown>;
 }
 
 const EMPTY: PublicWorkshopLink = { title: "", description: "", url: "" };
@@ -32,10 +33,10 @@ const EMPTY: PublicWorkshopLink = { title: "", description: "", url: "" };
 export function PublicPageLinksEditor({
   links,
   onSave,
-  saving,
 }: PublicPageLinksEditorProps) {
   const { t } = useTranslation("common");
   const [rows, setRows] = useState<PublicWorkshopLink[]>(links);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const edit = (index: number, patch: Partial<PublicWorkshopLink>) =>
@@ -48,15 +49,21 @@ export function PublicPageLinksEditor({
   };
 
   const save = async () => {
+    setSaving(true);
     try {
       await onSave(rows);
       setError(null);
     } catch {
       setError(t("myOrganization.publicPage.links.error"));
+    } finally {
+      setSaving(false);
     }
   };
 
+  const changed = (index: number, key: keyof PublicWorkshopLink) =>
+    (rows[index][key] ?? "") !== (links[index]?.[key] ?? "");
   const dirty = JSON.stringify(rows) !== JSON.stringify(links);
+  useUnsavedChanges(dirty && !saving);
 
   return (
     <Stack gap="xs">
@@ -73,13 +80,14 @@ export function PublicPageLinksEditor({
         <Card key={index} padding="xs" radius="sm" withBorder>
           <Stack gap="xs">
             <Group gap="xs" wrap="nowrap" align="flex-end">
-              <TextInput
-                size="xs"
-                style={{ flex: 1 }}
-                label={t("myOrganization.publicPage.links.linkTitle")}
-                value={row.title ?? ""}
-                onChange={(e) => edit(index, { title: e.currentTarget.value })}
-              />
+              <ChangedField changed={changed(index, "title")} grow>
+                <TextInput
+                  size="xs"
+                  label={t("myOrganization.publicPage.links.linkTitle")}
+                  value={row.title ?? ""}
+                  onChange={(e) => edit(index, { title: e.currentTarget.value })}
+                />
+              </ChangedField>
               <Tooltip label={t("myOrganization.publicPage.links.up")}>
                 <ActionIcon
                   variant="subtle"
@@ -114,19 +122,23 @@ export function PublicPageLinksEditor({
                 </ActionIcon>
               </Tooltip>
             </Group>
-            <TextInput
-              size="xs"
-              label={t("myOrganization.publicPage.links.url")}
-              placeholder="https://"
-              value={row.url ?? ""}
-              onChange={(e) => edit(index, { url: e.currentTarget.value })}
-            />
-            <TextInput
-              size="xs"
-              label={t("myOrganization.publicPage.links.linkDescription")}
-              value={row.description ?? ""}
-              onChange={(e) => edit(index, { description: e.currentTarget.value })}
-            />
+            <ChangedField changed={changed(index, "url")}>
+              <TextInput
+                size="xs"
+                label={t("myOrganization.publicPage.links.url")}
+                placeholder="https://"
+                value={row.url ?? ""}
+                onChange={(e) => edit(index, { url: e.currentTarget.value })}
+              />
+            </ChangedField>
+            <ChangedField changed={changed(index, "description")}>
+              <TextInput
+                size="xs"
+                label={t("myOrganization.publicPage.links.linkDescription")}
+                value={row.description ?? ""}
+                onChange={(e) => edit(index, { description: e.currentTarget.value })}
+              />
+            </ChangedField>
           </Stack>
         </Card>
       ))}

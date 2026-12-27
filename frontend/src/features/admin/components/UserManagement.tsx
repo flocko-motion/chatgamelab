@@ -23,6 +23,7 @@ import type { UserView } from "@/api/types";
 import { ListTable, type ListColumn } from "@components/ListTable";
 import { ActionButton, DangerButton, GenericIconButton, TextButton } from "@components/buttons";
 import { BodyText, HelperText, PageTitle } from "@components/typography";
+import { ChangedField } from "@components/SettingField";
 import { getRoleColor, useTranslateRole } from "@/common/lib/roles";
 import { formatDate } from "@/common/lib/formatters";
 import { USER_LIST_PRESET, type UserColumnKey } from "../lib/userListPresets";
@@ -230,14 +231,16 @@ export function UserManagement() {
           <HelperText>
             {t("admin.users.editingUser", { name: state.editModal.user?.name })}
           </HelperText>
-          <TextInput
-            label={t("admin.users.name")}
-            placeholder={t("admin.users.namePlaceholder")}
-            value={state.editModal.name}
-            onChange={(e) => state.editModal.setName(e.currentTarget.value)}
-          />
+          <ChangedField changed={!state.editModal.unchanged}>
+            <TextInput
+              label={t("admin.users.name")}
+              placeholder={t("admin.users.namePlaceholder")}
+              value={state.editModal.name}
+              onChange={(e) => state.editModal.setName(e.currentTarget.value)}
+            />
+          </ChangedField>
           <ConfirmRow
-            onCancel={state.editModal.close}
+            onCancel={state.editModal.cancel}
             onConfirm={state.editModal.confirm}
             loading={state.editModal.loading}
             disabled={state.editModal.unchanged}

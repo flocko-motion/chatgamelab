@@ -154,6 +154,7 @@ export function WorkshopsTab({ institutionId, institutionName, autoCreate }: Wor
       >
         {settingsModal.workshopId && (
           <SingleWorkshopSettings
+            key={settingsModal.workshopId}
             workshopId={settingsModal.workshopId}
             institutionId={institutionId}
             institutionName={institutionName}

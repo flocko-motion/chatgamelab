@@ -2,6 +2,7 @@ import { Card, Group, Select, Stack, Switch, Textarea, TextInput } from "@mantin
 import { IconArrowDown, IconArrowUp, IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { DeleteIconButton, GenericIconButton, TextButton } from "@components/buttons";
+import { ChangedField } from "@components/SettingField";
 import { HelperText, Label } from "@components/typography";
 import type { QuestionActions } from "../hooks/useFeedbackFormEditor";
 import {
@@ -49,41 +50,46 @@ export function QuestionEditor({ number, question, actions }: QuestionEditorProp
           </Group>
         </Group>
 
-        <Textarea
-          label={t("feedback.editor.questionText")}
-          value={question.text}
-          onChange={(e) => actions.set({ text: e.currentTarget.value })}
-          maxLength={MAX_QUESTION}
-          autosize
-          minRows={1}
-          required
-        />
-        <Select
-          label={t("feedback.editor.kind")}
-          data={QUESTION_KINDS.map((kind) => ({
-            value: kind,
-            label: t(`feedback.editor.kinds.${kind}`),
-          }))}
-          value={question.kind}
-          onChange={(value) => {
-            const kind = QUESTION_KINDS.find((k) => k === value);
-            if (kind) actions.set({ kind });
-          }}
-          allowDeselect={false}
-        />
+        <ChangedField changed={actions.changed("text")}>
+          <Textarea
+            label={t("feedback.editor.questionText")}
+            value={question.text}
+            onChange={(e) => actions.set({ text: e.currentTarget.value })}
+            maxLength={MAX_QUESTION}
+            autosize
+            minRows={1}
+            required
+          />
+        </ChangedField>
+        <ChangedField changed={actions.changed("kind")}>
+          <Select
+            label={t("feedback.editor.kind")}
+            data={QUESTION_KINDS.map((kind) => ({
+              value: kind,
+              label: t(`feedback.editor.kinds.${kind}`),
+            }))}
+            value={question.kind}
+            onChange={(value) => {
+              const kind = QUESTION_KINDS.find((k) => k === value);
+              if (kind) actions.set({ kind });
+            }}
+            allowDeselect={false}
+          />
+        </ChangedField>
 
         {question.kind !== "text" && (
           <Stack gap="xs">
             <Label>{t("feedback.editor.options")}</Label>
             {question.options.map((option, index) => (
               <Group key={option.key} gap="xs" wrap="nowrap" align="flex-end">
-                <TextInput
-                  label={t("feedback.editor.option", { number: index + 1 })}
-                  value={option.text}
-                  onChange={(e) => actions.setOption(option.key, e.currentTarget.value)}
-                  maxLength={MAX_OPTION}
-                  style={{ flex: 1 }}
-                />
+                <ChangedField changed={actions.optionChanged(option)} grow>
+                  <TextInput
+                    label={t("feedback.editor.option", { number: index + 1 })}
+                    value={option.text}
+                    onChange={(e) => actions.setOption(option.key, e.currentTarget.value)}
+                    maxLength={MAX_OPTION}
+                  />
+                </ChangedField>
                 <GenericIconButton
                   icon={<IconX size={16} />}
                   onClick={() => actions.removeOption(option.key)}
@@ -100,13 +106,15 @@ export function QuestionEditor({ number, question, actions }: QuestionEditorProp
           </Stack>
         )}
 
-        <Switch
-          size="sm"
-          label={t("feedback.editor.remember")}
-          description={t("feedback.editor.rememberHint")}
-          checked={question.remember}
-          onChange={(e) => actions.set({ remember: e.currentTarget.checked })}
-        />
+        <ChangedField changed={actions.changed("remember")} choice>
+          <Switch
+            size="sm"
+            label={t("feedback.editor.remember")}
+            description={t("feedback.editor.rememberHint")}
+            checked={question.remember}
+            onChange={(e) => actions.set({ remember: e.currentTarget.checked })}
+          />
+        </ChangedField>
       </Stack>
     </Card>
   );

@@ -840,13 +840,7 @@
         "othersGameNotice": "Tato hra patří někomu jinému. Můžeš změnit cokoli: uložením z ní vytvoříš vlastní hru a originál zůstane beze změny.",
         "saveAsOwn": "Uložit jako vlastní hru",
         "savedAsOwn": "Uloženo jako tvoje hra",
-        "title": "Upravit hru",
-        "unsavedChanges": {
-          "discard": "Zahodit změny",
-          "keepEditing": "Pokračovat v úpravách",
-          "message": "Máte neuložené změny. Opravdu je chcete zahodit?",
-          "title": "Neuložené změny"
-        }
+        "title": "Upravit hru"
       },
       "editor": {
         "allSet": "Vše připraveno: vytvořte hru.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Změnit odkaz?",
         "changeLinkWarning": "Starý odkaz přestane fungovat – včetně QR kódů, které již byly vytištěny nebo odeslány.",
         "description": "Stránka bez přihlášení, která ukazuje, čemu se workshop věnoval, a uvádí veřejné hry skupiny. Nikdy neuvádí, kdo hru vytvořil.",
-        "descriptionError": "Popis se nepodařilo uložit.",
         "enabled": "Zobrazit veřejnou stránku",
         "enabledHint": "Když je tato možnost vypnutá, odkaz zobrazí pouze oznámení a odkazy pro hraní na stránce přestanou fungovat.",
         "link": "Odkaz",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Veřejná stránka",
         "showLink": "Zobrazit odkaz a QR kód",
         "slugInvalid": "Použijte a–z, 0–9 a jednotlivé pomlčky, 3 až 60 znaků.",
-        "slugTaken": "Tento odkaz je již obsazený.",
         "text": "Popis",
         "textHint": "Čemu se workshop věnoval? Maximálně 2000 znaků.",
         "title": "Veřejná stránka"
@@ -1898,7 +1890,6 @@
         "formsHint": "Tyto formuláře může upravovat každý administrátor.",
         "privacyNote": "Poznámka k ochraně soukromí",
         "privacyNoteHint": "Zobrazuje se nad otázkami každého formuláře. Nechte prázdné pro použití zobrazeného výchozího textu v jazyce daného hráče.",
-        "saveFailed": "Nastavení zpětné vazby se nepodařilo uložit. Zkuste to prosím znovu.",
         "title": "Zpětná vazba na webu"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Nepojmenovaná hra"
     },
+    "settingField": {
+      "saved": "Uloženo",
+      "unsaved": "Neuloženo"
+    },
     "settings": "Nastavení",
     "share": {
       "copied": "Zkopírováno",
@@ -2113,6 +2108,12 @@
       "role-desc": "Role (Z–A)"
     },
     "unnamed": "Nepojmenovaný",
+    "unsavedChanges": {
+      "discard": "Zahodit změny",
+      "keepEditing": "Pokračovat v úpravách",
+      "message": "Máte neuložené změny. Opravdu je chcete zahodit?",
+      "title": "Neuložené změny"
+    },
     "usage": {
       "activityNotYet": "Aktivita se zatím nepočítá.",
       "activitySince": "Aktivita se počítá od {{date}}.",

@@ -31,24 +31,22 @@ export function useServerSettings() {
     label: `${key.name || ""} (${key.platform || ""})`,
   }));
 
-  /** A level's youth-protection rule as it applies, its default, and whether the admin changed it. */
-  const rule = (level: RuleLevel) => {
-    const value = settings?.[RULE_FIELD[level]] ?? "";
-    const def = settings?.promptConstraintDefaults?.[level] ?? "";
-    return { value, default: def, changed: !!value && value !== def };
-  };
-  /** Sets a level's rule; the default text, or none, gives back the default. */
-  const setRule = (level: RuleLevel, text: string) => {
-    if (text.trim() === rule(level).value) return;
-    update.mutate({ [RULE_FIELD[level]]: text });
-  };
-  const resetRule = (level: RuleLevel) => update.mutate({ [RULE_FIELD[level]]: "" });
+  const byLevel = (value: (level: RuleLevel) => string | null | undefined) =>
+    Object.fromEntries(RULE_LEVELS.map((level) => [level, value(level) ?? ""])) as Record<RuleLevel, string>;
 
   return {
     loading: settingsLoading || keysLoading,
-    rule,
-    setRule,
-    resetRule,
+    /** The youth-protection rules as they apply, and the site's defaults. */
+    rules: byLevel((level) => settings?.[RULE_FIELD[level]]),
+    ruleDefaults: byLevel((level) => settings?.promptConstraintDefaults?.[level]),
+    /** Saves the rules given; the default text gives back the default. */
+    saveRules: (rules: Partial<Record<RuleLevel, string>>) =>
+      update.mutateAsync(
+        Object.fromEntries(Object.entries(rules).map(([level, text]) => [RULE_FIELD[level as RuleLevel], text])),
+      ),
+    /** How long a session not played is kept, in hours; 0: for good. */
+    retentionHours: (settings?.sessionRetentionHours ?? 48) as number | string,
+    saveRetentionHours: (hours: number | string) => update.mutateAsync({ sessionRetentionHours: Number(hours) }),
     settings,
     keyOptions,
     hasFreeUseKey: !!settings?.freeUseApiKeyId,

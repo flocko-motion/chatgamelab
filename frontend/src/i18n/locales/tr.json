@@ -840,13 +840,7 @@
         "othersGameNotice": "Bu oyun başka birine ait. Her şeyi değiştirebilirsin: Kaydettiğinde oyun senin oyunun olur, orijinal oyun olduğu gibi kalır.",
         "saveAsOwn": "Oyunum olarak kaydet",
         "savedAsOwn": "Oyunun olarak kaydedildi",
-        "title": "Oyunu Düzenle",
-        "unsavedChanges": {
-          "discard": "Değişiklikleri Sil",
-          "keepEditing": "Düzenlemeye Devam Et",
-          "message": "Kaydedilmemiş değişiklikleriniz var. Bunları silmek istediğinizden emin misiniz?",
-          "title": "Kaydedilmemiş Değişiklikler"
-        }
+        "title": "Oyunu Düzenle"
       },
       "editor": {
         "allSet": "Her şey hazır: oyunu oluştur.",
@@ -1490,7 +1484,6 @@
         "changeLinkTitle": "Bağlantı değiştirilsin mi?",
         "changeLinkWarning": "Eski bağlantı, daha önce basılmış veya gönderilmiş QR kodları da dâhil olmak üzere çalışmayı durdurur.",
         "description": "Atölyenin ne hakkında olduğunu gösteren ve grubun herkese açık oyunlarını listeleyen, giriş gerektirmeyen bir sayfa. Oyunu kimin oluşturduğu hiçbir zaman belirtilmez.",
-        "descriptionError": "Açıklama kaydedilemedi.",
         "enabled": "Herkese açık sayfayı göster",
         "enabledHint": "Kapalı olduğunda bağlantı yalnızca bir bildirim gösterir ve sayfanın oyun bağlantıları çalışmaz.",
         "link": "Bağlantı",
@@ -1514,7 +1507,6 @@
         "shareTitle": "Herkese açık sayfa",
         "showLink": "Bağlantıyı ve QR kodunu göster",
         "slugInvalid": "a–z, 0–9 ve tekli tireler kullanın; 3 ila 60 karakter olmalıdır.",
-        "slugTaken": "Bu bağlantı zaten kullanılıyor.",
         "text": "Açıklama",
         "textHint": "Atölye ne hakkındaydı? En fazla 2000 karakter.",
         "title": "Herkese açık sayfa"
@@ -1898,7 +1890,6 @@
         "formsHint": "Bu formları tüm yöneticiler düzenleyebilir.",
         "privacyNote": "Gizlilik notu",
         "privacyNoteHint": "Her formda soruların üstünde gösterilir. Görünen varsayılan metni her oyuncunun kendi dilinde kullanmak için boş bırakın.",
-        "saveFailed": "Geri bildirim ayarları kaydedilemedi. Lütfen tekrar deneyin.",
         "title": "Sitede geri bildirim"
       },
       "freeUseKey": {
@@ -2098,6 +2089,10 @@
     "sessions": {
       "untitledGame": "Adsız Oyun"
     },
+    "settingField": {
+      "saved": "Kaydedildi",
+      "unsaved": "Kaydedilmedi"
+    },
     "settings": "Ayarlar",
     "share": {
       "copied": "Kopyalandı",
@@ -2113,6 +2108,12 @@
       "role-desc": "Rol (Z-A)"
     },
     "unnamed": "Adsız",
+    "unsavedChanges": {
+      "discard": "Değişiklikleri Sil",
+      "keepEditing": "Düzenlemeye Devam Et",
+      "message": "Kaydedilmemiş değişiklikleriniz var. Bunları silmek istediğinizden emin misiniz?",
+      "title": "Kaydedilmemiş Değişiklikler"
+    },
     "usage": {
       "activityNotYet": "Etkinlik henüz sayılmıyor.",
       "activitySince": "Etkinlik {{date}} tarihinden beri sayılıyor.",

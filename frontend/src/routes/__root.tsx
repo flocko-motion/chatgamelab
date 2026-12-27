@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { AppLayout, type NavItem } from "../common/components/Layout";
 import { InactiveWorkshopMessage } from "../common/components/InactiveWorkshopMessage";
+import { useConfirmLeave, useLeavePageGuard } from "../common/hooks/useUnsavedChanges";
 import { useAuth } from "../providers/AuthProvider";
 import { useWorkshopMode } from "../providers/WorkshopModeProvider";
 import { OrganisationSuspendedMessage } from "../common/components/OrganisationSuspendedMessage";
@@ -54,6 +55,8 @@ function RootComponent() {
   const { isInWorkshopMode, activeWorkshopName, exitWorkshopMode } =
     useWorkshopMode();
   const { t } = useTranslation("navigation");
+  const confirmLeave = useConfirmLeave();
+  useLeavePageGuard();
   const location = useLocation();
   const navigate = useNavigate();
   const theme = useMantineTheme();
@@ -281,6 +284,7 @@ function RootComponent() {
           workshopName: activeWorkshopName,
           onExitWorkshopMode: isInWorkshopMode
             ? async () => {
+                if (!(await confirmLeave())) return;
                 await exitWorkshopMode();
                 const destination = hasRole(backendUser, Role.Individual)
                   ? ROUTES.DASHBOARD

@@ -90,6 +90,7 @@ export function useDeleteFeedbackForm() {
 export function useSetWorkshopFeedbackForm() {
   const queryClient = useQueryClient();
   return useMutation<unknown, ApiError, { workshopId: string; formId: string | null }>({
+    scope: { id: "workshop-settings" },
     mutationFn: ({ workshopId, formId }) =>
       api.patchApiWorkshopsId(workshopId, { feedbackFormId: formId ?? "" }),
     onSuccess: (_, { workshopId }) => {

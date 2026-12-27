@@ -9,6 +9,7 @@ import {
 } from "@/api/hooks";
 import type { OrganisationView } from "@/api/types";
 import { inviteErrorMessage } from "@/common/lib/invite";
+import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { ORGANISATION_LIST_PRESET } from "../lib/organisationListPresets";
 
 /** An organisation's operator and address, as an admin enters them. */
@@ -52,6 +53,9 @@ export function useOrganizationsManagement() {
   const updateOrganisation = useUpdateOrganisation();
   const [editing, setEditing] = useState<OrganisationView | null>(null);
   const [editName, setEditName] = useState("");
+  const renamed = !!editing && editName !== editing.name;
+  useUnsavedChanges(renamed && !updateOrganisation.isPending);
+  const confirmLeave = useConfirmLeave();
   const rename = () =>
     editing &&
     updateOrganisation.mutate(
@@ -126,7 +130,12 @@ export function useOrganizationsManagement() {
     },
     editModal: {
       opened: !!editing,
-      close: () => setEditing(null),
+      /** Asks first while the name is unsaved. */
+      close: async () => {
+        if (await confirmLeave()) setEditing(null);
+      },
+      cancel: () => setEditing(null),
+      changed: renamed,
       name: editName,
       setName: setEditName,
       confirm: rename,

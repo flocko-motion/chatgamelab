@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useShareApiKeyWithInstitution } from "@/api/hooks";
 import { useOrgKeyOptions } from "./useOrgKeyOptions";
 
 interface UseOrgKeyChoiceOptions {
   institutionId: string;
-  /** Uses the chosen key, a share of the organisation (null: none). */
+  /** Uses the chosen key, a share of the organisation (null: none); rejects when it fails. */
   apply: (shareId: string | null) => Promise<unknown>;
   /** `apply` is running. */
   applying: boolean;
@@ -29,13 +29,26 @@ export function useOrgKeyChoice({ institutionId, apply, applying, emptyLabel }: 
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const choose = async (value: string | null) => {
+  // Answers the choice the confirmation is about.
+  const settle = useRef<((used: boolean) => void) | null>(null);
+  const close = (used: boolean) => {
+    setPending(null);
+    setError(null);
+    settle.current?.(used);
+    settle.current = null;
+  };
+
+  /** Resolves once the choice is decided: whether the key is used now. */
+  const choose = async (value: string | null): Promise<boolean> => {
     if (value && personalKeyIds.has(value)) {
       setPending(value);
       setError(null);
-      return;
+      return new Promise((resolve) => {
+        settle.current = resolve;
+      });
     }
     await apply(value);
+    return true;
   };
 
   const confirm = async () => {
@@ -45,8 +58,7 @@ export function useOrgKeyChoice({ institutionId, apply, applying, emptyLabel }: 
     try {
       const newShare = await shareApiKey.mutateAsync({ shareId: selfShareId, institutionId });
       if (newShare?.id) await apply(newShare.id);
-      setPending(null);
-      setError(null);
+      close(!!newShare?.id);
     } catch {
       setError(t("myOrganization.apiKeys.loadError"));
     }
@@ -58,10 +70,7 @@ export function useOrgKeyChoice({ institutionId, apply, applying, emptyLabel }: 
     autoShareModal: {
       opened: !!pending,
       keyName: pending ? (personalKeyNames.get(pending) ?? "") : "",
-      close: () => {
-        setPending(null);
-        setError(null);
-      },
+      close: () => close(false),
       confirm,
       loading: shareApiKey.isPending || applying,
       error,

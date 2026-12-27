@@ -2,23 +2,24 @@ import { ActionIcon, Badge, Divider, Loader, SimpleGrid, Stack, TextInput, Toolt
 import { IconArrowBackUp, IconBrush } from "@tabler/icons-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
+import { useSite } from "@/api/hooks";
+import { SettingField } from "@components/SettingField";
 import { Label } from "@components/typography";
-import { BRANDING_GROUPS, useSiteBrandingForm, type BrandingField } from "../hooks/useSiteBrandingForm";
+import { BRANDING_GROUPS, useBrandingField, type BrandingField } from "../hooks/useBrandingField";
 import { SettingsCard } from "./SettingsCard";
 
 /** How the site presents itself (name, operator, links), for the admin. */
 export function SiteBranding() {
   const { t } = useTranslation("common");
-  const form = useSiteBrandingForm();
+  const { isLoading } = useSite();
 
   return (
     <SettingsCard
       icon={<IconBrush size={20} />}
       title={t("serverSettings.branding.title")}
       description={t("serverSettings.branding.description")}
-      busy={form.saving}
     >
-      {form.loading ? (
+      {isLoading ? (
         <Loader size="sm" />
       ) : (
         BRANDING_GROUPS.map((group, i) => (
@@ -28,7 +29,7 @@ export function SiteBranding() {
               <Label>{t(`serverSettings.branding.groups.${group.id}`)}</Label>
               <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" verticalSpacing="sm">
                 {group.fields.map((field) => (
-                  <BrandingInput key={field} field={field} form={form} />
+                  <BrandingInput key={field} field={field} />
                 ))}
               </SimpleGrid>
             </Stack>
@@ -40,56 +41,51 @@ export function SiteBranding() {
 }
 
 /** One branding field: saved when it loses focus; a changed one can go back to its default. */
-function BrandingInput({
-  field,
-  form,
-}: {
-  field: BrandingField;
-  form: ReturnType<typeof useSiteBrandingForm>;
-}) {
+function BrandingInput({ field }: { field: BrandingField }) {
   const { t } = useTranslation("common");
-  const value = form.value(field);
-  const changed = !form.isDefault(field);
-  const error = form.error(field);
+  const { setting, default: def, changed, reset } = useBrandingField(field);
 
   return (
-    <TextInput
-      key={`${field}-${value}`}
-      label={
-        <>
-          {t(`serverSettings.branding.fields.${field}`)}
-          {changed && (
-            <Badge ml="xs" size="xs" variant="light" color="accent">
-              {t("serverSettings.branding.changed")}
-            </Badge>
-          )}
-        </>
-      }
-      placeholder={t("serverSettings.branding.hidden")}
-      error={error && t(`serverSettings.branding.errors.${error}`)}
-      defaultValue={value}
-      type={field === "supportEmail" ? "email" : field.endsWith("Url") ? "url" : "text"}
-      size="sm"
-      disabled={form.saving}
-      onBlur={(e) => form.save(field, e.currentTarget.value)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") e.currentTarget.blur();
-      }}
-      rightSection={
-        changed && (
-          <Tooltip label={t("serverSettings.branding.resetTo", { value: form.defaultOf(field) })} withArrow>
-            <ActionIcon
-              variant="subtle"
-              color="gray"
-              size="sm"
-              aria-label={t("serverSettings.branding.reset")}
-              onClick={() => form.reset(field)}
-            >
-              <IconArrowBackUp size={16} />
-            </ActionIcon>
-          </Tooltip>
-        )
-      }
-    />
+    <SettingField setting={setting}>
+      {(input) => (
+        <TextInput
+          {...input}
+          label={
+            <>
+              {t(`serverSettings.branding.fields.${field}`)}
+              {changed && (
+                <Badge ml="xs" size="xs" variant="light" color="accent">
+                  {t("serverSettings.branding.changed")}
+                </Badge>
+              )}
+            </>
+          }
+          placeholder={t("serverSettings.branding.hidden")}
+          type={field === "supportEmail" ? "email" : field.endsWith("Url") ? "url" : "text"}
+          size="sm"
+          onChange={(e) => setting.change(e.currentTarget.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") e.currentTarget.blur();
+          }}
+          rightSection={
+            changed && (
+              <Tooltip label={t("serverSettings.branding.resetTo", { value: def })} withArrow>
+                <ActionIcon
+                  variant="subtle"
+                  color="gray"
+                  size="sm"
+                  aria-label={t("serverSettings.branding.reset")}
+                  // Keeps the focus in the field, so leaving it saves nothing first.
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={reset}
+                >
+                  <IconArrowBackUp size={16} />
+                </ActionIcon>
+              </Tooltip>
+            )
+          }
+        />
+      )}
+    </SettingField>
   );
 }
