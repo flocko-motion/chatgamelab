@@ -1,6 +1,6 @@
 /**
- * The pictures switch in the header during play: it paints the session's
- * state and passes the player's press on; the engine decides.
+ * The pictures switch in the game's Settings during play: it paints the
+ * session's state and passes the player's press on; the engine decides.
  */
 import { allows, switches, type PlaybackEngineState } from "../state.js";
 import { text } from "../texts.js";
@@ -10,7 +10,7 @@ export class PicturesSwitch {
     private readonly button: HTMLButtonElement,
     onToggle: (on: boolean) => void,
   ) {
-    button.addEventListener("click", () => onToggle(button.getAttribute("aria-pressed") !== "true"));
+    button.addEventListener("click", () => onToggle(button.getAttribute("aria-checked") !== "true"));
   }
 
   /**
@@ -23,10 +23,8 @@ export class PicturesSwitch {
     button.hidden = !settled || !switches(state, "images");
     if (!settled) return;
     const on = settled.choice.toggles.images;
-    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-checked", String(on));
     button.disabled = !on && !allows(state, "images");
-    button.title = text(button.disabled ? "picture.unavailable" : on ? "picture.stop" : "picture.again");
-    // The label goes at a phone's width, so the button names itself.
-    button.setAttribute("aria-label", button.title);
+    button.title = button.disabled ? text("picture.unavailable") : "";
   }
 }

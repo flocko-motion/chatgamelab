@@ -715,10 +715,9 @@
         "summary": "Vprašanja: {{questions}} · Odgovori: {{responses}}"
       },
       "player": {
-        "button": "Povratne informacije",
         "consentNeeded": "Če želite shraniti povratne informacije, se strinjajte ali odstranite kljukico pri »{{option}}«.",
         "decline": "Ne želim",
-        "includeSession": "Priloži mojo sejo",
+        "includeSession": "Priloži podroben dnevnik te seje",
         "later": "Vprašaj me pozneje:",
         "leaveWithout": "Zapusti brez povratnih informacij",
         "minutes": "čez {{minutes}} min",
@@ -2559,7 +2558,6 @@
       "expand": "Razširi",
       "feed": "Zgodovina",
       "fill": "{{share}} % · {{tokens}} od {{window}} žetonov",
-      "hide": "Skrij vpogled v UI",
       "images": "slike: {{n}}",
       "label": "Vpogled v UI",
       "lastCarried": "nazadnje preneseno",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Kliknite blok ali povezavo v poteku, da preberete, kaj je naredil.",
       "role": "vloga",
       "settingEmpty": "Igra to pušča prazno.",
-      "show": "Prikaži vpogled v UI",
       "snapshotAgree": "Strinjam se in ustvari",
       "snapshotConsent": "Strinjam se, da se dosedanji pogovor, vključno z vsemi mojimi sporočili, in tehnični podatki o tej seji trajno shranijo, da lahko upravitelj tega spletnega mesta razišče težavo. Prebere jih lahko samo upravitelj.",
       "snapshotCreate": "Ustvari posnetek za odpravljanje napak",
@@ -2606,10 +2603,8 @@
       "unknown": "Te igre je konec. Še vedno lahko preberete vse, kar je bilo povedano, in kadar koli začnete novo igro."
     },
     "picture": {
-      "again": "Spet ustvarjaj slike",
       "enlarge": "Povečaj sliko",
       "scene": "Slika prizora",
-      "stop": "Ne ustvarjaj več novih slik",
       "unavailable": "S tem ključem slik ni"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Spremeni velikost poteka in podrobnosti",
       "resizePanels": "Spremeni velikost podoken",
       "send": "Pošlji",
+      "settings": "Nastavitve",
       "theme": "Videz",
       "title": "Igra · {{siteName}}"
     },

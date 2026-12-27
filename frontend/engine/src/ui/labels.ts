@@ -11,13 +11,16 @@ type Place = "text" | "aria" | "ariaAndTitle" | "placeholder";
 
 const LABELS: readonly (readonly [selector: string, place: Place, key: TextKey])[] = [
   ["#back", "ariaAndTitle", "screen.back"],
-  ["#pictures .tool-label", "text", "screen.pictures"],
-  ["#theme", "ariaAndTitle", "screen.theme"],
+  ["#settings .tool-label", "text", "screen.settings"],
+  ["#pictures .menu-label", "text", "screen.pictures"],
+  ["#theme-row .menu-label", "text", "screen.theme"],
+  ["#bar-feedback .tool-label", "text", "screen.feedback"],
   ["#notice-text", "text", "status.connecting"],
   ["#talk", "ariaAndTitle", "talk.pauseAction"],
   ["#typed", "placeholder", "screen.input"],
   ["#send", "ariaAndTitle", "screen.send"],
   ["#feedback", "ariaAndTitle", "screen.feedback"],
+  ["#feedback .bar-label", "text", "screen.feedback"],
   ["#feedback-close", "ariaAndTitle", "screen.closeFeedback"],
   ["#split", "aria", "screen.resizePanels"],
   [".insights-graph .pane-head h2", "text", "screen.pipeline"],

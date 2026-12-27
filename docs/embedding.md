@@ -100,7 +100,7 @@ straight away.
 | `data-tier` | no | `low`, `medium` or `high`: the quality the game plays at. |
 | `data-images` | no | `on` or `off`: whether the game draws pictures. |
 | `data-sound` | no | `on` or `off`: whether replies in a game played in turns are read aloud. Without it, the player's last choice in this browser holds. A live conversation always speaks. |
-| `data-feedback` | no | `on`: a small button opens a feedback form in the frame, where the game's workshop or the ChatGameLab site has set one. Without it, or in a small frame (part 5), there is no button. |
+| `data-feedback` | no | `on`: a button opens a feedback form in the frame, where the game's workshop or the ChatGameLab site has set one. Without it, or in a small frame (part 5), there is no button. |
 | `data-css` | no | An `https` address of a stylesheet, loaded as well as the `<style data-cgl>` blocks. |
 | `data-title` | no | The frame's title for screen readers; otherwise the game's own page names it, in the player's language. |
 

@@ -715,10 +715,9 @@
         "summary": "Preguntas: {{questions}} · Respuestas: {{responses}}"
       },
       "player": {
-        "button": "Opiniones",
         "consentNeeded": "Para guardar tu opinión, da tu consentimiento o desmarca «{{option}}».",
         "decline": "No quiero",
-        "includeSession": "Incluir mi sesión",
+        "includeSession": "Adjuntar un registro detallado de esta sesión",
         "later": "Preguntarme más tarde:",
         "leaveWithout": "Salir sin opinar",
         "minutes": "en {{minutes}} min",
@@ -2559,7 +2558,6 @@
       "expand": "Expandir",
       "feed": "Historial",
       "fill": "{{share}} % · {{tokens}} de {{window}} tokens",
-      "hide": "Ocultar la vista de la IA",
       "images": "{{n}} imágenes",
       "label": "Vista de la IA",
       "lastCarried": "último transporte",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Haz clic en un bloque o una conexión del flujo para ver qué ha hecho.",
       "role": "rol",
       "settingEmpty": "El juego deja esto vacío.",
-      "show": "Mostrar la vista de la IA",
       "snapshotAgree": "Aceptar y crear",
       "snapshotConsent": "Acepto que la conversación hasta ahora, incluido lo que he escrito, y los detalles técnicos de esta sesión se guarden de forma permanente para que la persona o entidad que opera este sitio web pueda investigar el problema. Solo ella puede leerlos.",
       "snapshotCreate": "Crear instantánea de depuración",
@@ -2606,10 +2603,8 @@
       "unknown": "Este juego ha terminado. Puedes seguir leyendo todo lo que se dijo y comenzar un juego nuevo cuando quieras."
     },
     "picture": {
-      "again": "Volver a crear imágenes",
       "enlarge": "Ampliar la imagen",
       "scene": "Imagen de la escena",
-      "stop": "Dejar de crear imágenes nuevas",
       "unavailable": "Con esta clave no hay imágenes"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Cambiar el tamaño del flujo y los detalles",
       "resizePanels": "Cambiar el tamaño de los paneles",
       "send": "Enviar",
+      "settings": "Configuración",
       "theme": "Tema",
       "title": "Juego · {{siteName}}"
     },

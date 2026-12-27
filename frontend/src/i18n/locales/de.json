@@ -2126,11 +2126,10 @@
         "privacyPolicy": "Mehr dazu in der Datenschutzerklärung: {{url}}"
       },
       "player": {
-        "button": "Feedback",
         "title": "Dein Feedback",
         "shareTitle": "Teile deine Sitzung mit uns",
         "shareHint": "Schick das bisherige Gespräch mit deinem Feedback mit: Es hilft uns herauszufinden, was schiefgelaufen ist.",
-        "includeSession": "Meine Sitzung mitschicken",
+        "includeSession": "Ausführliches Protokoll dieser Sitzung mitschicken",
         "consentNeeded": "Um dein Feedback zu speichern, stimme zu oder entferne das Häkchen bei „{{option}}“.",
         "save": "Feedback speichern",
         "thanks": "Danke für dein Feedback!",
@@ -2444,9 +2443,7 @@
     "picture": {
       "enlarge": "Bild vergrößern",
       "scene": "Szenenbild",
-      "unavailable": "Mit diesem Schlüssel gibt es keine Bilder",
-      "stop": "Keine neuen Bilder mehr erstellen",
-      "again": "Wieder Bilder erstellen"
+      "unavailable": "Mit diesem Schlüssel gibt es keine Bilder"
     },
     "screen": {
       "feedback": "Feedback",
@@ -2459,7 +2456,8 @@
       "input": "Was tust du?",
       "send": "Senden",
       "resizePanels": "Größe der Bereiche ändern",
-      "resizeInsights": "Größe von Ablauf und Details ändern"
+      "resizeInsights": "Größe von Ablauf und Details ändern",
+      "settings": "Einstellungen"
     },
     "tiers": {
       "low": "Sparsam",
@@ -2543,8 +2541,6 @@
       "snapshotNoneByHand": "Es wurde kein Snapshot gespeichert. Kopiere diesen Text und füge ihn in deine Nachricht an uns ein.",
       "snapshotPrivacy": "Mehr dazu in der Datenschutzerklärung: {{url}}",
       "label": "KI-Einblick",
-      "show": "KI-Einblick zeigen",
-      "hide": "KI-Einblick ausblenden",
       "feed": "Verlauf",
       "empty": "Bisher ist noch nichts gelaufen.",
       "close": "Schließen",

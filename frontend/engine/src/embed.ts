@@ -18,9 +18,23 @@ export function sessionAddress(id: string, params: URLSearchParams): string {
   return `?${next.toString()}`;
 }
 
-/** Whether the host switched the feedback button on; a game shows none unasked. */
-export function offersFeedback(params: URLSearchParams): boolean {
-  return params.get("feedback") === "on";
+/** What frames the page: nothing, the web app on the page's own origin, or another website. */
+export type Framing = "none" | "platform" | "website";
+
+/** Where the feedback button sits, and what opens the form: the web app around the page, or the page's own layer. */
+export interface FeedbackButton {
+  place: "bar" | "input";
+  opens: "platform" | "layer";
+}
+
+/**
+ * The feedback button a game has where a form applies. It sits in the game's
+ * bar; another website shows no bar, so there it joins the input row, and
+ * only once the host switched it on.
+ */
+export function feedbackButton(framing: Framing, params: URLSearchParams): FeedbackButton | null {
+  if (framing === "website") return params.get("feedback") === "on" ? { place: "input", opens: "layer" } : null;
+  return { place: "bar", opens: framing === "platform" ? "platform" : "layer" };
 }
 
 /** The most CSS a host may hand over, in characters. */

@@ -16,8 +16,7 @@ interface PlayerFeedbackProps {
 
 /**
  * Giving feedback in one session: the form, and all that is written in it.
- * Mount it anew for another session, and outside the top bar, which comes and
- * goes while a game runs; the bar only gets a button for the door.
+ * Mount it anew for another session. The button for the door is the game's own.
  */
 export function PlayerFeedback({ sessionId, onChange }: PlayerFeedbackProps) {
   const feedback = usePlayerFeedback(sessionId);

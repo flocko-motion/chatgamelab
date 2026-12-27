@@ -715,10 +715,9 @@
         "summary": "질문: {{questions}} · 응답: {{responses}}"
       },
       "player": {
-        "button": "피드백",
         "consentNeeded": "피드백을 저장하려면 동의하거나 ‘{{option}}’ 선택을 해제하세요.",
         "decline": "원하지 않아요",
-        "includeSession": "내 세션 포함",
+        "includeSession": "이 세션의 상세 기록 첨부",
         "later": "나중에 묻기:",
         "leaveWithout": "피드백 없이 나가기",
         "minutes": "{{minutes}}분 후",
@@ -2559,7 +2558,6 @@
       "expand": "펼치기",
       "feed": "기록",
       "fill": "{{share}}% · {{window}} 토큰 중 {{tokens}}",
-      "hide": "AI 인사이트 숨기기",
       "images": "이미지 {{n}}개",
       "label": "AI 인사이트",
       "lastCarried": "마지막 전달 내용",
@@ -2574,7 +2572,6 @@
       "pickBlock": "파이프라인에서 블록이나 연결선을 클릭하면 해당 항목의 작업 내용을 확인할 수 있습니다.",
       "role": "역할",
       "settingEmpty": "게임에서 이 항목을 비워 두었습니다.",
-      "show": "AI 인사이트 표시",
       "snapshotAgree": "동의하고 만들기",
       "snapshotConsent": "이 사이트의 운영자가 문제를 살펴볼 수 있도록 내가 쓴 내용을 포함한 지금까지의 대화와 이 세션의 기술 정보가 영구적으로 저장되는 데 동의합니다. 운영자만 이를 읽을 수 있습니다.",
       "snapshotCreate": "디버그 스냅샷 만들기",
@@ -2606,10 +2603,8 @@
       "unknown": "게임이 종료되었습니다. 지금까지 오간 모든 내용을 계속 읽을 수 있으며, 원할 때 언제든 새 게임을 시작할 수 있습니다."
     },
     "picture": {
-      "again": "다시 그림 만들기",
       "enlarge": "그림 크게 보기",
       "scene": "장면 그림",
-      "stop": "새 그림 만들기 중지",
       "unavailable": "이 키로는 그림을 만들 수 없습니다"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "처리 흐름과 세부 정보 크기 조정",
       "resizePanels": "패널 크기 조정",
       "send": "보내기",
+      "settings": "설정",
       "theme": "테마",
       "title": "게임 · {{siteName}}"
     },

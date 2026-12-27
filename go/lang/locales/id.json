@@ -715,10 +715,9 @@
         "summary": "Pertanyaan: {{questions}} · Tanggapan: {{responses}}"
       },
       "player": {
-        "button": "Masukan",
         "consentNeeded": "Untuk menyimpan masukan Anda, setujui ini atau hapus centang “{{option}}”.",
         "decline": "Saya tidak mau",
-        "includeSession": "Sertakan sesi saya",
+        "includeSession": "Lampirkan log terperinci sesi ini",
         "later": "Tanyakan nanti:",
         "leaveWithout": "Keluar tanpa masukan",
         "minutes": "dalam {{minutes}} mnt",
@@ -2559,7 +2558,6 @@
       "expand": "Perluas",
       "feed": "Riwayat",
       "fill": "{{share}}% · {{tokens}} dari {{window}} token",
-      "hide": "Sembunyikan Wawasan AI",
       "images": "{{n}} gambar",
       "label": "Wawasan AI",
       "lastCarried": "terakhir dibawa",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Klik blok atau kabel dalam alur untuk membaca apa yang dilakukannya.",
       "role": "peran",
       "settingEmpty": "Game membiarkan ini kosong.",
-      "show": "Tampilkan Wawasan AI",
       "snapshotAgree": "Setuju dan buat",
       "snapshotConsent": "Saya setuju bahwa percakapan sejauh ini, termasuk yang saya tulis, dan detail teknis sesi ini disimpan secara permanen agar pengelola situs ini dapat menyelidiki masalahnya. Hanya pengelola yang dapat membacanya.",
       "snapshotCreate": "Buat snapshot debug",
@@ -2606,10 +2603,8 @@
       "unknown": "Game ini telah berakhir. Kamu tetap dapat membaca semua yang telah dikatakan dan memulai game baru kapan saja."
     },
     "picture": {
-      "again": "Buat gambar lagi",
       "enlarge": "Perbesar gambar",
       "scene": "Gambar adegan",
-      "stop": "Berhenti membuat gambar baru",
       "unavailable": "Gambar tidak tersedia dengan kunci ini"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Ubah ukuran alur dan detail",
       "resizePanels": "Ubah ukuran panel",
       "send": "Kirim",
+      "settings": "Pengaturan",
       "theme": "Tema",
       "title": "Permainan · {{siteName}}"
     },

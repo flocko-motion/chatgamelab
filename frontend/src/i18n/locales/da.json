@@ -715,10 +715,9 @@
         "summary": "Spørgsmål: {{questions}} · Besvarelser: {{responses}}"
       },
       "player": {
-        "button": "Feedback",
         "consentNeeded": "For at gemme din feedback skal du acceptere eller fjerne markeringen ved “{{option}}”.",
         "decline": "Det vil jeg ikke",
-        "includeSession": "Send min session med",
+        "includeSession": "Vedhæft en detaljeret log over denne session",
         "later": "Spørg mig senere:",
         "leaveWithout": "Forlad uden feedback",
         "minutes": "om {{minutes}} min.",
@@ -2559,7 +2558,6 @@
       "expand": "Fold ud",
       "feed": "Historik",
       "fill": "{{share}} % · {{tokens}} af {{window}} tokens",
-      "hide": "Skjul AI-indblik",
       "images": "{{n}} billeder",
       "label": "AI-indblik",
       "lastCarried": "sidst båret",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Klik på en blok eller en forbindelse i forløbet for at se, hvad den gjorde.",
       "role": "rolle",
       "settingEmpty": "Spillet lader dette stå tomt.",
-      "show": "Vis AI-indblik",
       "snapshotAgree": "Acceptér og opret",
       "snapshotConsent": "Jeg accepterer, at samtalen indtil nu, også det, jeg selv har skrevet, og tekniske detaljer om denne session gemmes permanent, så den, der driver dette websted, kan undersøge problemet. Kun den, der driver webstedet, kan læse dem.",
       "snapshotCreate": "Opret fejlfindingssnapshot",
@@ -2606,10 +2603,8 @@
       "unknown": "Dette spil er slut. Du kan stadig læse alt, der blev sagt, og starte et nyt spil, når du vil."
     },
     "picture": {
-      "again": "Lav billeder igen",
       "enlarge": "Forstør billedet",
       "scene": "Scenebillede",
-      "stop": "Stop med at lave nye billeder",
       "unavailable": "Billeder er ikke tilgængelige med denne nøgle"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Ændr størrelsen på forløbet og detaljerne",
       "resizePanels": "Ændr størrelsen på panelerne",
       "send": "Send",
+      "settings": "Indstillinger",
       "theme": "Design",
       "title": "Spil · {{siteName}}"
     },

@@ -715,10 +715,9 @@
         "summary": "Otázky: {{questions}} · Odpovědi: {{responses}}"
       },
       "player": {
-        "button": "Zpětná vazba",
         "consentNeeded": "Chcete-li zpětnou vazbu uložit, vyslovte souhlas, nebo zrušte zaškrtnutí „{{option}}“.",
         "decline": "Nechci",
-        "includeSession": "Přiložit moji relaci",
+        "includeSession": "Přiložit podrobný záznam této relace",
         "later": "Zeptat se později:",
         "leaveWithout": "Odejít bez zpětné vazby",
         "minutes": "za {{minutes}} min",
@@ -2559,7 +2558,6 @@
       "expand": "Rozbalit",
       "feed": "Historie",
       "fill": "{{share}} % · {{tokens}} z {{window}} tokenů",
-      "hide": "Skrýt vhled do AI",
       "images": "{{n}} obrázků",
       "label": "Vhled do AI",
       "lastCarried": "naposledy přeneseno",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Kliknutím na blok nebo spojení v procesu si přečteš, co udělalo.",
       "role": "role",
       "settingEmpty": "Hra toto pole ponechává prázdné.",
-      "show": "Zobrazit vhled do AI",
       "snapshotAgree": "Souhlasit a vytvořit",
       "snapshotConsent": "Souhlasím s tím, že se dosavadní rozhovor, včetně všeho, co v něm píšu, a technické údaje o této relaci trvale uloží, aby provozovatel tohoto webu mohl problém prověřit. Přečíst si je může jen provozovatel.",
       "snapshotCreate": "Vytvořit ladicí snímek",
@@ -2606,10 +2603,8 @@
       "unknown": "Tato hra skončila. Stále si můžete přečíst vše, co bylo řečeno, a kdykoli začít novou hru."
     },
     "picture": {
-      "again": "Znovu vytvářet obrázky",
       "enlarge": "Zvětšit obrázek",
       "scene": "Obrázek scény",
-      "stop": "Přestat vytvářet nové obrázky",
       "unavailable": "S tímto klíčem nejsou obrázky k dispozici"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Změnit velikost průběhu a podrobností",
       "resizePanels": "Změnit velikost panelů",
       "send": "Odeslat",
+      "settings": "Nastavení",
       "theme": "Vzhled",
       "title": "Hra · {{siteName}}"
     },

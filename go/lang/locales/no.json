@@ -715,10 +715,9 @@
         "summary": "Spørsmål: {{questions}} · Besvarelser: {{responses}}"
       },
       "player": {
-        "button": "Tilbakemelding",
         "consentNeeded": "For å lagre tilbakemeldingen må du samtykke eller fjerne haken ved «{{option}}».",
         "decline": "Jeg vil ikke",
-        "includeSession": "Legg ved økten min",
+        "includeSession": "Legg ved en detaljert logg over denne økten",
         "later": "Spør meg senere:",
         "leaveWithout": "Forlat uten tilbakemelding",
         "minutes": "om {{minutes}} min",
@@ -2559,7 +2558,6 @@
       "expand": "Vis",
       "feed": "Historikk",
       "fill": "{{share}} % · {{tokens}} av {{window}} tokens",
-      "hide": "Skjul AI-innsikt",
       "images": "{{n}} bilder",
       "label": "AI-innsikt",
       "lastCarried": "sist båret",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Klikk på en blokk eller en forbindelse i arbeidsflyten for å lese hva den gjorde.",
       "role": "rolle",
       "settingEmpty": "Spillet lar dette stå tomt.",
-      "show": "Vis AI-innsikt",
       "snapshotAgree": "Godta og opprett",
       "snapshotConsent": "Jeg samtykker til at samtalen så langt, også det jeg selv har skrevet, og tekniske detaljer om denne økten lagres permanent, slik at den som driver dette nettstedet, kan undersøke problemet. Bare den som driver nettstedet, kan lese dem.",
       "snapshotCreate": "Opprett feilsøkingsbilde",
@@ -2606,10 +2603,8 @@
       "unknown": "Dette spillet er over. Du kan fortsatt lese alt som ble sagt, og starte et nytt spill når du vil."
     },
     "picture": {
-      "again": "Lag bilder igjen",
       "enlarge": "Forstørr bildet",
       "scene": "Scenebilde",
-      "stop": "Slutt å lage nye bilder",
       "unavailable": "Med denne nøkkelen finnes det ingen bilder"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Endre størrelse på forløp og detaljer",
       "resizePanels": "Endre størrelse på panelene",
       "send": "Send",
+      "settings": "Innstillinger",
       "theme": "Tema",
       "title": "Spill · {{siteName}}"
     },

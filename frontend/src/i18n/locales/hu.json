@@ -715,10 +715,9 @@
         "summary": "Kérdések: {{questions}} · Kitöltések: {{responses}}"
       },
       "player": {
-        "button": "Visszajelzés",
         "consentNeeded": "A visszajelzésed mentéséhez egyezz bele, vagy vedd ki a pipát innen: „{{option}}”.",
         "decline": "Nem szeretnék",
-        "includeSession": "A munkamenetem csatolása",
+        "includeSession": "A munkamenet részletes naplójának csatolása",
         "later": "Kérdezz később:",
         "leaveWithout": "Kilépés visszajelzés nélkül",
         "minutes": "{{minutes}} perc múlva",
@@ -2559,7 +2558,6 @@
       "expand": "Kibontás",
       "feed": "Előzmények",
       "fill": "{{share}}% · {{tokens}} / {{window}} token",
-      "hide": "MI-betekintés elrejtése",
       "images": "{{n}} kép",
       "label": "MI-betekintés",
       "lastCarried": "legutóbb továbbított",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Kattints egy blokkra vagy kapcsolatra a folyamatban, hogy lásd, mit csinált.",
       "role": "szerep",
       "settingEmpty": "A játék üresen hagyja ezt.",
-      "show": "MI-betekintés megjelenítése",
       "snapshotAgree": "Beleegyezés és készítés",
       "snapshotConsent": "Beleegyezem, hogy az eddigi beszélgetést, azt is, amit én írtam, valamint ennek a játékmenetnek a technikai adatait tartósan tárolják, hogy a webhely üzemeltetője utánajárhasson a problémának. Ezeket csak az üzemeltető olvashatja el.",
       "snapshotCreate": "Hibakeresési pillanatkép készítése",
@@ -2606,10 +2603,8 @@
       "unknown": "Ez a játék véget ért. Továbbra is elolvashatsz mindent, ami elhangzott, és bármikor új játékot indíthatsz."
     },
     "picture": {
-      "again": "Képek készítése újra",
       "enlarge": "Kép nagyítása",
       "scene": "A jelenet képe",
-      "stop": "Új képek készítésének leállítása",
       "unavailable": "Ezzel a kulccsal nincsenek képek"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "A folyamat és a részletek átméretezése",
       "resizePanels": "Panelek átméretezése",
       "send": "Küldés",
+      "settings": "Beállítások",
       "theme": "Téma",
       "title": "Játék · {{siteName}}"
     },

@@ -715,10 +715,9 @@
         "summary": "Questions : {{questions}} · Réponses : {{responses}}"
       },
       "player": {
-        "button": "Avis",
         "consentNeeded": "Pour enregistrer votre avis, donnez votre accord ou décochez « {{option}} ».",
         "decline": "Je ne veux pas",
-        "includeSession": "Joindre ma session",
+        "includeSession": "Joindre un journal détaillé de cette session",
         "later": "Me demander plus tard :",
         "leaveWithout": "Quitter sans donner d’avis",
         "minutes": "dans {{minutes}} min",
@@ -2559,7 +2558,6 @@
       "expand": "Développer",
       "feed": "Historique",
       "fill": "{{share}} % · {{tokens}} sur {{window}} tokens",
-      "hide": "Masquer l’aperçu de l’IA",
       "images": "{{n}} images",
       "label": "Aperçu de l’IA",
       "lastCarried": "dernier contenu transporté",
@@ -2574,7 +2572,6 @@
       "pickBlock": "Cliquez sur un bloc ou une connexion dans le pipeline pour voir ce qu’il a fait.",
       "role": "rôle",
       "settingEmpty": "Le jeu laisse ce champ vide.",
-      "show": "Afficher l’aperçu de l’IA",
       "snapshotAgree": "Accepter et créer",
       "snapshotConsent": "J’accepte que la conversation jusqu’ici, y compris ce que j’ai écrit, et des détails techniques de cette session soient enregistrés de façon permanente, afin que l’opérateur de ce site puisse examiner le problème. Seul l’opérateur peut les lire.",
       "snapshotCreate": "Créer un instantané de débogage",
@@ -2606,10 +2603,8 @@
       "unknown": "Ce jeu est terminé. Vous pouvez toujours relire tout ce qui a été dit et commencer un nouveau jeu quand vous le souhaitez."
     },
     "picture": {
-      "again": "Créer à nouveau des images",
       "enlarge": "Agrandir l'image",
       "scene": "Image de la scène",
-      "stop": "Ne plus créer de nouvelles images",
       "unavailable": "Pas d'images avec cette clé"
     },
     "pipeline": {
@@ -2691,6 +2686,7 @@
       "resizeInsights": "Redimensionner le déroulement et les détails",
       "resizePanels": "Redimensionner les panneaux",
       "send": "Envoyer",
+      "settings": "Paramètres",
       "theme": "Thème",
       "title": "Jeu · {{siteName}}"
     },

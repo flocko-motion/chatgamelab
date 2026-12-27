@@ -56,6 +56,24 @@ body[data-embedded] [data-part="header"] {
   display: none !important;
 }
 
+/* With room for it, the feedback button says its word beside the icon. No
+   stronger than one class, so a host's rule for its data-part wins. */
+@media (min-width: 30rem) {
+  .bar-button:where(body[data-embedded] #feedback:not([hidden])) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: auto;
+    padding: 0 0.6rem;
+    border-radius: 1.125rem;
+  }
+  .bar-label:where(body[data-embedded] *) {
+    display: inline;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
 /* Medium and small: the conversation, without status values. */
 @media (max-width: 39.99rem), (max-height: 29.99rem) {
   body[data-embedded] [data-part="status"],

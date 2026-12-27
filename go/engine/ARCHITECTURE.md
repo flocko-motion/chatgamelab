@@ -1074,8 +1074,8 @@ wants to own when things render.
   wishes passes them on: `mode` (`live` or `rounds`), `tier`, `images` and
   `sound` (`on` or `off`), as an embed's `data-mode`, `data-tier`,
   `data-images` and `data-sound` set them; a missing one means the default.
-  `feedback=on` (`data-feedback`) shows a button that lays the web app's own
-  feedback page over the game and holds it meanwhile.
+  On another website, `feedback=on` (`data-feedback`) shows the feedback
+  button where a form applies.
   It remembers the session in its own
   browser storage per game or share, so a host page reloaded with `new` offers
   to continue or start anew. Every launch error is shown on its launch panel,
@@ -1086,6 +1086,11 @@ wants to own when things render.
   go through the pause and picked up when the hold ends; one the player
   paused stays paused. The page says `cgl-ready` once it hears holds, and
   hears them only from a parent on its own origin.
+- **Feedback starts in the game.** Its bar has a feedback button where a form
+  applies to the session. In the web app a press sends `cgl-feedback` to the
+  page around the frame, on its own origin only, which opens its form and
+  holds the game. Without the web app around it, the game lays the web app's
+  feedback page over itself and holds itself meanwhile.
 - **Framed by another website it is just the game.** A parent on another
   origin marks the page `body[data-embedded]`: no header, no Insights, and a
   layout by the frame's size alone, in CSS (controls only, the conversation,

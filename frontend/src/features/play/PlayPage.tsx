@@ -1,12 +1,9 @@
 import { useState } from "react";
-import { Group, useMantineTheme } from "@mantine/core";
-import { IconMessageCircle } from "@tabler/icons-react";
-import { useTranslation } from "react-i18next";
+import { useMantineTheme } from "@mantine/core";
 import { AppLayout, type AppLayoutProps } from "@/common/components/Layout";
-import { TopBarButton } from "@components/buttons";
 import { PlayerFeedback, type FeedbackDoor } from "@/features/feedback";
 import { ViewGameButton } from "./components/ViewGameButton";
-import { useGameNeedsRoom } from "./hooks/useGameFrame";
+import { useGameAsksForFeedback, useGameNeedsRoom } from "./hooks/useGameFrame";
 import { PlaybackHost } from "./PlaybackHost";
 import type { PlaybackTarget } from "./playback";
 
@@ -24,25 +21,12 @@ interface PlayPageProps extends Pick<AppLayoutProps, "navItems"> {
  * would cover the controls.
  */
 export function PlayPage({ target, navItems, headerProps, signedIn }: PlayPageProps) {
-  const { t } = useTranslation("common");
   const theme = useMantineTheme();
   const sessionId = target.kind === "session" ? target.id : null;
   const gameNeedsRoom = useGameNeedsRoom(sessionId);
   const [feedback, setFeedback] = useState<FeedbackDoor | null>(null);
 
-  const actions = sessionId && (
-    <Group gap="xs" wrap="nowrap">
-      {feedback && (
-        <TopBarButton
-          icon={(size) => <IconMessageCircle size={size} />}
-          label={t("feedback.player.button")}
-          onClick={feedback.open}
-        />
-      )}
-      {/* A running session's game, to look at or edit; not for players who are not signed in. */}
-      {signedIn && <ViewGameButton sessionId={sessionId} />}
-    </Group>
-  );
+  useGameAsksForFeedback(feedback?.open);
 
   return (
     <AppLayout
@@ -54,7 +38,8 @@ export function PlayPage({ target, navItems, headerProps, signedIn }: PlayPagePr
       navItems={signedIn ? navItems : []}
       headerProps={{
         ...(signedIn ? { ...headerProps, withoutTabBar: true } : { isSignedOut: true }),
-        pageAction: actions || undefined,
+        // A running session's game, to look at or edit; not for players who are not signed in.
+        pageAction: sessionId && signedIn ? <ViewGameButton sessionId={sessionId} /> : undefined,
       }}
     >
       <PlaybackHost target={target} held={!!feedback?.opened} />

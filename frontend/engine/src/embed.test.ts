@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { handedCSS, offersFeedback, sessionAddress, stylesheetURL } from "./embed.js";
+import { feedbackButton, handedCSS, sessionAddress, stylesheetURL } from "./embed.js";
 
 test("the session's address keeps the stylesheet and the language", () => {
   const params = new URLSearchParams("new&share=t1&player=p1&request=r1&css=https%3A%2F%2Fa.org%2Fs.css&lang=de");
@@ -23,9 +23,18 @@ test("a stylesheet from the address must be https", () => {
   assert.equal(stylesheetURL(new URLSearchParams("")), null);
 });
 
-test("a host switches the feedback button on, and a reload keeps it", () => {
-  assert.equal(offersFeedback(new URLSearchParams("feedback=on")), true);
-  assert.equal(offersFeedback(new URLSearchParams("feedback=off")), false);
-  assert.equal(offersFeedback(new URLSearchParams("")), false, "off unless asked for");
+test("the game's bar has the feedback button in the web app, which opens its own form", () => {
+  assert.deepEqual(feedbackButton("platform", new URLSearchParams("")), { place: "bar", opens: "platform" });
+});
+
+test("a game open in a tab of its own lays the form over itself", () => {
+  assert.deepEqual(feedbackButton("none", new URLSearchParams("")), { place: "bar", opens: "layer" });
+});
+
+test("a host website switches the feedback button on, and a reload keeps it", () => {
+  const on = new URLSearchParams("feedback=on");
+  assert.deepEqual(feedbackButton("website", on), { place: "input", opens: "layer" });
+  assert.equal(feedbackButton("website", new URLSearchParams("feedback=off")), null);
+  assert.equal(feedbackButton("website", new URLSearchParams("")), null, "off unless asked for");
   assert.equal(sessionAddress("s1", new URLSearchParams("new&share=t1&feedback=on")), "?session=s1&feedback=on");
 });
