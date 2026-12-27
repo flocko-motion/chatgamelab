@@ -666,7 +666,7 @@
           "text": "Fri tekst"
         },
         "leaveTrigger": "Spørg, når spillet forlades",
-        "leaveTriggerHint": "Formularen åbner også, når en spiller forlader spillet.",
+        "leaveTriggerHint": "Spillere, der forlader spillet, bliver først spurgt, om de vil give feedback.",
         "moveDown": "Flyt spørgsmålet ned",
         "moveUp": "Flyt spørgsmålet op",
         "name": "Formularens navn",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "For at gemme din feedback skal du acceptere eller fjerne markeringen ved “{{option}}”.",
         "decline": "Det vil jeg ikke",
+        "giveFeedback": "Giv feedback",
         "includeSession": "Vedhæft en detaljeret log over denne session",
         "later": "Spørg mig senere:",
+        "leaveQuestion": "Inden du går: Hvordan var spillet?",
         "leaveWithout": "Forlad uden feedback",
         "minutes": "om {{minutes}} min.",
+        "notNow": "Ikke nu",
         "save": "Gem feedback",
         "saveFailed": "Din feedback kunne ikke gemmes. Prøv igen.",
         "shareHint": "Send samtalen indtil nu med din feedback: Den hjælper os med at finde ud af, hvad der gik galt.",

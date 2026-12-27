@@ -666,7 +666,7 @@
           "text": "Dowolny tekst"
         },
         "leaveTrigger": "Zapytaj przy wychodzeniu z gry",
-        "leaveTriggerHint": "Formularz otwiera się także wtedy, gdy gracz wychodzi z gry.",
+        "leaveTriggerHint": "Gracze wychodzący z gry są najpierw pytani, czy chcą podzielić się opinią.",
         "moveDown": "Przenieś pytanie w dół",
         "moveUp": "Przenieś pytanie w górę",
         "name": "Nazwa formularza",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Aby zapisać opinię, wyraź zgodę lub odznacz „{{option}}”.",
         "decline": "Nie chcę",
+        "giveFeedback": "Podziel się opinią",
         "includeSession": "Dołącz szczegółowy zapis tej sesji",
         "later": "Zapytaj później:",
+        "leaveQuestion": "Zanim wyjdziesz: jak podobała Ci się gra?",
         "leaveWithout": "Wyjdź bez opinii",
         "minutes": "za {{minutes}} min",
+        "notNow": "Nie teraz",
         "save": "Zapisz opinię",
         "saveFailed": "Nie udało się zapisać opinii. Spróbuj ponownie.",
         "shareHint": "Wyślij dotychczasową rozmowę razem ze swoją opinią: pomoże nam ustalić, co poszło nie tak.",

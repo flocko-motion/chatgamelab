@@ -666,7 +666,7 @@
           "text": "Teks bebas"
         },
         "leaveTrigger": "Tanyakan saat keluar dari gim",
-        "leaveTriggerHint": "Formulir juga terbuka saat pemain keluar dari gim.",
+        "leaveTriggerHint": "Pemain yang keluar dari gim ditanya dulu apakah mereka ingin memberi masukan.",
         "moveDown": "Pindahkan pertanyaan ke bawah",
         "moveUp": "Pindahkan pertanyaan ke atas",
         "name": "Nama formulir",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Untuk menyimpan masukan Anda, setujui ini atau hapus centang “{{option}}”.",
         "decline": "Saya tidak mau",
+        "giveFeedback": "Beri masukan",
         "includeSession": "Lampirkan log terperinci sesi ini",
         "later": "Tanyakan nanti:",
+        "leaveQuestion": "Sebelum Anda pergi: bagaimana gimnya?",
         "leaveWithout": "Keluar tanpa masukan",
         "minutes": "dalam {{minutes}} mnt",
+        "notNow": "Jangan sekarang",
         "save": "Simpan masukan",
         "saveFailed": "Masukan Anda tidak dapat disimpan. Silakan coba lagi.",
         "shareHint": "Kirim percakapan sejauh ini bersama masukan Anda: ini membantu kami menemukan apa yang salah.",

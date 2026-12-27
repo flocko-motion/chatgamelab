@@ -666,7 +666,7 @@
           "text": "Texte libre"
         },
         "leaveTrigger": "Demander en quittant le jeu",
-        "leaveTriggerHint": "Le formulaire s’ouvre aussi quand quelqu’un quitte le jeu.",
+        "leaveTriggerHint": "On demande d’abord aux personnes qui quittent le jeu si elles veulent donner leur avis.",
         "moveDown": "Déplacer la question vers le bas",
         "moveUp": "Déplacer la question vers le haut",
         "name": "Nom du formulaire",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Pour enregistrer votre avis, donnez votre accord ou décochez « {{option}} ».",
         "decline": "Je ne veux pas",
+        "giveFeedback": "Donner mon avis",
         "includeSession": "Joindre un journal détaillé de cette session",
         "later": "Me demander plus tard :",
+        "leaveQuestion": "Avant de partir : comment était le jeu ?",
         "leaveWithout": "Quitter sans donner d’avis",
         "minutes": "dans {{minutes}} min",
+        "notNow": "Pas maintenant",
         "save": "Enregistrer mon avis",
         "saveFailed": "Votre avis n’a pas pu être enregistré. Réessayez.",
         "shareHint": "Envoyez la conversation jusqu’ici avec votre avis : elle nous aide à trouver ce qui n’a pas marché.",

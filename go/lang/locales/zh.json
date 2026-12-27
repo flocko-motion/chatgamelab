@@ -666,7 +666,7 @@
           "text": "自由填写"
         },
         "leaveTrigger": "离开游戏时询问",
-        "leaveTriggerHint": "玩家离开游戏时，表单也会打开。",
+        "leaveTriggerHint": "玩家离开游戏时，会先询问其是否愿意提供反馈。",
         "moveDown": "下移问题",
         "moveUp": "上移问题",
         "name": "表单名称",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "要保存反馈，请表示同意，或取消勾选“{{option}}”。",
         "decline": "我不想填写",
+        "giveFeedback": "提供反馈",
         "includeSession": "附上本次会话的详细记录",
         "later": "稍后再问：",
+        "leaveQuestion": "离开之前：这个游戏怎么样？",
         "leaveWithout": "不反馈直接离开",
         "minutes": "{{minutes}} 分钟后",
+        "notNow": "暂时不要",
         "save": "保存反馈",
         "saveFailed": "无法保存你的反馈，请重试。",
         "shareHint": "将目前为止的对话随反馈一起发送：这有助于我们找出问题所在。",

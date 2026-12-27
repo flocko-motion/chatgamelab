@@ -666,7 +666,7 @@
           "text": "Fritext"
         },
         "leaveTrigger": "Fråga när spelet lämnas",
-        "leaveTriggerHint": "Formuläret öppnas också när en spelare lämnar spelet.",
+        "leaveTriggerHint": "Spelare som lämnar spelet får först frågan om de vill ge feedback.",
         "moveDown": "Flytta ned frågan",
         "moveUp": "Flytta upp frågan",
         "name": "Formulärets namn",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "För att spara din feedback behöver du godkänna detta eller avmarkera ”{{option}}”.",
         "decline": "Jag vill inte",
+        "giveFeedback": "Ge feedback",
         "includeSession": "Bifoga en detaljerad logg över den här sessionen",
         "later": "Fråga mig senare:",
+        "leaveQuestion": "Innan du går: Hur var spelet?",
         "leaveWithout": "Lämna utan feedback",
         "minutes": "om {{minutes}} min",
+        "notNow": "Inte nu",
         "save": "Spara feedback",
         "saveFailed": "Din feedback kunde inte sparas. Försök igen.",
         "shareHint": "Skicka samtalet hittills tillsammans med din feedback: det hjälper oss att ta reda på vad som gick fel.",

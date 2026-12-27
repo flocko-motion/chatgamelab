@@ -666,7 +666,7 @@
           "text": "Qoraal xor ah"
         },
         "leaveTrigger": "Weydii marka ciyaarta laga baxayo",
-        "leaveTriggerHint": "Foomku wuxuu sidoo kale furmaa marka ciyaaryahan ka baxo ciyaarta.",
+        "leaveTriggerHint": "Ciyaartoyda ka baxaya ciyaarta waxaa marka hore la weydiiyaa inay rabaan inay bixiyaan ra'yi-celin.",
         "moveDown": "Su'aasha hoos u dhaqaaji",
         "moveUp": "Su'aasha kor u dhaqaaji",
         "name": "Magaca foomka",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Si aad u kaydiso ra'yi-celintaada, oggolow ama ka saar calaamadda \"{{option}}\".",
         "decline": "Ma doonayo",
+        "giveFeedback": "Bixi ra'yi-celin",
         "includeSession": "Ku lifaaq diiwaan faahfaahsan oo kalfadhigan ah",
         "later": "Hadhow i weydii:",
+        "leaveQuestion": "Intaadan bixin: sidee ahayd ciyaartu?",
         "leaveWithout": "Ka bax ra'yi-celin la'aan",
         "minutes": "{{minutes}} daqiiqo kadib",
+        "notNow": "Hadda maya",
         "save": "Kaydi ra'yi-celinta",
         "saveFailed": "Ra'yi-celintaada lama kaydin karin. Fadlan isku day mar kale.",
         "shareHint": "Wada hadalka ilaa hadda la dir ra'yi-celintaada: wuxuu naga caawinayaa inaan ogaanno waxa qaldamay.",

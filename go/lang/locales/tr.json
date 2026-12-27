@@ -666,7 +666,7 @@
           "text": "Serbest metin"
         },
         "leaveTrigger": "Oyundan çıkarken sor",
-        "leaveTriggerHint": "Form, bir oyuncu oyundan çıktığında da açılır.",
+        "leaveTriggerHint": "Oyundan çıkan oyunculara önce geri bildirim vermek isteyip istemedikleri sorulur.",
         "moveDown": "Soruyu aşağı taşı",
         "moveUp": "Soruyu yukarı taşı",
         "name": "Formun adı",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Geri bildirimini kaydetmek için onay ver veya “{{option}}” seçeneğinin işaretini kaldır.",
         "decline": "İstemiyorum",
+        "giveFeedback": "Geri bildirim ver",
         "includeSession": "Bu oturumun ayrıntılı kaydını ekle",
         "later": "Daha sonra sor:",
+        "leaveQuestion": "Gitmeden önce: Oyun nasıldı?",
         "leaveWithout": "Geri bildirim vermeden çık",
         "minutes": "{{minutes}} dk sonra",
+        "notNow": "Şimdi değil",
         "save": "Geri bildirimi kaydet",
         "saveFailed": "Geri bildirimin kaydedilemedi. Lütfen tekrar dene.",
         "shareHint": "Şu ana kadarki konuşmayı geri bildiriminle birlikte gönder: neyin ters gittiğini bulmamıza yardımcı olur.",

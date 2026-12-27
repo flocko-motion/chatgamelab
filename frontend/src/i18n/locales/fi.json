@@ -666,7 +666,7 @@
           "text": "Vapaa teksti"
         },
         "leaveTrigger": "Kysy pelistä poistuttaessa",
-        "leaveTriggerHint": "Lomake avautuu myös, kun pelaaja poistuu pelistä.",
+        "leaveTriggerHint": "Pelistä poistuvilta pelaajilta kysytään ensin, haluavatko he antaa palautetta.",
         "moveDown": "Siirrä kysymys alas",
         "moveUp": "Siirrä kysymys ylös",
         "name": "Lomakkeen nimi",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Tallenna palautteesi hyväksymällä tämä tai poistamalla valinta kohdasta ”{{option}}”.",
         "decline": "En halua",
+        "giveFeedback": "Anna palautetta",
         "includeSession": "Liitä mukaan yksityiskohtainen loki tästä sessiosta",
         "later": "Kysy myöhemmin:",
+        "leaveQuestion": "Ennen kuin lähdet: millainen peli oli?",
         "leaveWithout": "Poistu antamatta palautetta",
         "minutes": "{{minutes}} min kuluttua",
+        "notNow": "Ei nyt",
         "save": "Tallenna palaute",
         "saveFailed": "Palautetta ei voitu tallentaa. Yritä uudelleen.",
         "shareHint": "Lähetä tähänastinen keskustelu palautteesi mukana: se auttaa meitä selvittämään, mikä meni vikaan.",

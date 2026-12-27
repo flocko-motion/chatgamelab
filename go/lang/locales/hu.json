@@ -666,7 +666,7 @@
           "text": "Szabad szöveg"
         },
         "leaveTrigger": "Kérdezés a játék elhagyásakor",
-        "leaveTriggerHint": "Az űrlap akkor is megnyílik, amikor egy játékos kilép a játékból.",
+        "leaveTriggerHint": "A játékból kilépő játékosoktól először megkérdezzük, szeretnének-e visszajelzést adni.",
         "moveDown": "Kérdés lejjebb helyezése",
         "moveUp": "Kérdés feljebb helyezése",
         "name": "Az űrlap neve",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "A visszajelzésed mentéséhez egyezz bele, vagy vedd ki a pipát innen: „{{option}}”.",
         "decline": "Nem szeretnék",
+        "giveFeedback": "Visszajelzés küldése",
         "includeSession": "A munkamenet részletes naplójának csatolása",
         "later": "Kérdezz később:",
+        "leaveQuestion": "Mielőtt elmész: milyen volt a játék?",
         "leaveWithout": "Kilépés visszajelzés nélkül",
         "minutes": "{{minutes}} perc múlva",
+        "notNow": "Most nem",
         "save": "Visszajelzés mentése",
         "saveFailed": "A visszajelzésedet nem sikerült menteni. Próbáld meg újra.",
         "shareHint": "Küldd el a visszajelzéseddel együtt az eddigi beszélgetést: segít kideríteni, mi ment félre.",

@@ -666,7 +666,7 @@
           "text": "자유 입력"
         },
         "leaveTrigger": "게임을 나갈 때 묻기",
-        "leaveTriggerHint": "플레이어가 게임을 나갈 때도 양식이 열립니다.",
+        "leaveTriggerHint": "게임을 나가는 플레이어에게 먼저 피드백을 남길지 묻습니다.",
         "moveDown": "질문을 아래로 이동",
         "moveUp": "질문을 위로 이동",
         "name": "양식 이름",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "피드백을 저장하려면 동의하거나 ‘{{option}}’ 선택을 해제하세요.",
         "decline": "원하지 않아요",
+        "giveFeedback": "피드백 남기기",
         "includeSession": "이 세션의 상세 기록 첨부",
         "later": "나중에 묻기:",
+        "leaveQuestion": "나가기 전에: 게임은 어땠나요?",
         "leaveWithout": "피드백 없이 나가기",
         "minutes": "{{minutes}}분 후",
+        "notNow": "지금은 안 할래요",
         "save": "피드백 저장",
         "saveFailed": "피드백을 저장하지 못했습니다. 다시 시도하세요.",
         "shareHint": "지금까지의 대화를 피드백과 함께 보내 주세요. 무엇이 잘못되었는지 찾는 데 도움이 됩니다.",

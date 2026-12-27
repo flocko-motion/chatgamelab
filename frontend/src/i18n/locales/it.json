@@ -666,7 +666,7 @@
           "text": "Testo libero"
         },
         "leaveTrigger": "Chiedi all'uscita dal gioco",
-        "leaveTriggerHint": "Il modulo si apre anche quando qualcuno esce dal gioco.",
+        "leaveTriggerHint": "A chi esce dal gioco viene prima chiesto se vuole lasciare un feedback.",
         "moveDown": "Sposta la domanda in basso",
         "moveUp": "Sposta la domanda in alto",
         "name": "Nome del modulo",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Per salvare il tuo feedback, accetta o togli la spunta da «{{option}}».",
         "decline": "Non voglio",
+        "giveFeedback": "Lascia un feedback",
         "includeSession": "Allega un registro dettagliato di questa sessione",
         "later": "Chiedimelo più tardi:",
+        "leaveQuestion": "Prima di andare: com'era il gioco?",
         "leaveWithout": "Esci senza feedback",
         "minutes": "tra {{minutes}} min",
+        "notNow": "Non ora",
         "save": "Salva feedback",
         "saveFailed": "Non è stato possibile salvare il tuo feedback. Riprova.",
         "shareHint": "Invia la conversazione fino a questo punto insieme al tuo feedback: ci aiuta a capire che cosa è andato storto.",

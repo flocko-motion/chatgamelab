@@ -1,14 +1,15 @@
 /**
  * What this browser keeps of a player's feedback: the answers to questions
- * marked "remember", by form, and the sessions they do not want to be asked
- * in again. A browser that keeps nothing just forgets them.
+ * marked "remember", by form, the sessions they do not want to be asked in
+ * again, and those they were asked in on the way out. A browser that keeps nothing just forgets them.
  */
 import type { Answers } from "./answers";
 
 const REMEMBERED = "cgl.feedback.remembered.";
 const DECLINED = "cgl.feedback.declined";
-/** The oldest declined sessions fall off the list. */
-const DECLINED_KEPT = 100;
+const ASKED_LEAVING = "cgl.feedback.askedLeaving";
+/** The oldest sessions fall off their list. */
+const SESSIONS_KEPT = 100;
 
 /** The answers kept for a form's next session, by question. */
 export function rememberedAnswers(formId: string): Answers {
@@ -24,16 +25,28 @@ export function rememberAnswers(formId: string, answers: Answers): void {
 }
 
 export function hasDeclined(sessionId: string): boolean {
-  return declined().includes(sessionId);
+  return sessions(DECLINED).includes(sessionId);
 }
 
 export function decline(sessionId: string): void {
-  write(DECLINED, [...declined().filter((id) => id !== sessionId), sessionId].slice(-DECLINED_KEPT));
+  addSession(DECLINED, sessionId);
 }
 
-function declined(): string[] {
-  const kept = read(DECLINED);
+export function wasAskedLeaving(sessionId: string): boolean {
+  return sessions(ASKED_LEAVING).includes(sessionId);
+}
+
+export function markAskedLeaving(sessionId: string): void {
+  addSession(ASKED_LEAVING, sessionId);
+}
+
+function sessions(key: string): string[] {
+  const kept = read(key);
   return isTexts(kept) ? kept : [];
+}
+
+function addSession(key: string, sessionId: string): void {
+  write(key, [...sessions(key).filter((id) => id !== sessionId), sessionId].slice(-SESSIONS_KEPT));
 }
 
 const isTexts = (value: unknown): value is string[] =>

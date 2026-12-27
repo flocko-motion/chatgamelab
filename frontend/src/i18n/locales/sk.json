@@ -666,7 +666,7 @@
           "text": "Voľný text"
         },
         "leaveTrigger": "Opýtať sa pri odchode z hry",
-        "leaveTriggerHint": "Formulár sa otvorí aj vtedy, keď hráč opúšťa hru.",
+        "leaveTriggerHint": "Hráči, ktorí opúšťajú hru, dostanú najprv otázku, či chcú poskytnúť spätnú väzbu.",
         "moveDown": "Posunúť otázku nadol",
         "moveUp": "Posunúť otázku nahor",
         "name": "Názov formulára",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Ak chcete spätnú väzbu uložiť, vyjadrite súhlas alebo zrušte začiarknutie „{{option}}“.",
         "decline": "Nechcem",
+        "giveFeedback": "Poskytnúť spätnú väzbu",
         "includeSession": "Priložiť podrobný záznam tejto relácie",
         "later": "Opýtať sa neskôr:",
+        "leaveQuestion": "Skôr než odídete: aká bola hra?",
         "leaveWithout": "Odísť bez spätnej väzby",
         "minutes": "o {{minutes}} min",
+        "notNow": "Teraz nie",
         "save": "Uložiť spätnú väzbu",
         "saveFailed": "Spätnú väzbu sa nepodarilo uložiť. Skúste to znova.",
         "shareHint": "Pošlite spolu so spätnou väzbou aj doterajší rozhovor: pomôže nám zistiť, čo sa pokazilo.",

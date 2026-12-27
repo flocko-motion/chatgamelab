@@ -2116,7 +2116,7 @@
         "timer": "Nachfragen nach (Minuten)",
         "timerHint": "Das Formular öffnet sich nach dieser Spielzeit von selbst.",
         "leaveTrigger": "Beim Verlassen des Spiels nachfragen",
-        "leaveTriggerHint": "Das Formular öffnet sich auch, wenn jemand das Spiel verlässt.",
+        "leaveTriggerHint": "Beim Verlassen des Spiels werden Spieler*innen zuerst gefragt, ob sie Feedback geben möchten.",
         "save": "Formular speichern"
       },
       "defaults": {
@@ -2134,6 +2134,9 @@
         "thanks": "Danke für dein Feedback!",
         "saveFailed": "Dein Feedback konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
         "decline": "Ich möchte nicht",
+        "leaveQuestion": "Bevor du gehst: Wie war das Spiel?",
+        "giveFeedback": "Feedback geben",
+        "notNow": "Nicht jetzt",
         "leaveWithout": "Ohne Feedback verlassen",
         "later": "Später fragen:",
         "minutes": "in {{minutes}} Min."

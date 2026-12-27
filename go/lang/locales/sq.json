@@ -666,7 +666,7 @@
           "text": "Tekst i lirë"
         },
         "leaveTrigger": "Pyet kur dilet nga loja",
-        "leaveTriggerHint": "Formulari hapet edhe kur një lojtar del nga loja.",
+        "leaveTriggerHint": "Lojtarët që dalin nga loja pyeten së pari nëse duan të japin komente.",
         "moveDown": "Zhvendos pyetjen poshtë",
         "moveUp": "Zhvendos pyetjen lart",
         "name": "Emri i formularit",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Për të ruajtur komentet, jep pëlqimin ose hiqe shenjën te „{{option}}”.",
         "decline": "Nuk dua",
+        "giveFeedback": "Jep komente",
         "includeSession": "Bashkëngjit një regjistër të hollësishëm të këtij sesioni",
         "later": "Më pyet më vonë:",
+        "leaveQuestion": "Para se të ikësh: si ishte loja?",
         "leaveWithout": "Dil pa komente",
         "minutes": "pas {{minutes}} min",
+        "notNow": "Jo tani",
         "save": "Ruaj komentet",
         "saveFailed": "Komentet e tua nuk u ruajtën dot. Provo përsëri.",
         "shareHint": "Dërgo bisedën deri tani bashkë me komentet e tua: na ndihmon të gjejmë çfarë shkoi keq.",
