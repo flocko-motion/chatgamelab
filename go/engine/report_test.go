@@ -62,7 +62,7 @@ func played(t *testing.T, store engine.Persist, spec engine.SessionSpec) *engine
 // The log follows a turn from block to block: who sent what to whom, with the
 // prompts the models were given, in the order it happened.
 func TestTheLogFollowsATurnAcrossEveryWire(t *testing.T) {
-	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "wires", Scenario: "A bridge."})
+	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "session-wires", Scenario: "A bridge."})
 	lines := timeline(t, report(t, s).Log)
 
 	inOrder(t, lines,
@@ -84,7 +84,7 @@ func TestTheLogFollowsATurnAcrossEveryWire(t *testing.T) {
 // A wire that carries nothing yet is no gap: each wire that carried something
 // has its line. Checked against what insights saw on each wire.
 func TestEveryWireThatCarriedSomethingIsInTheLog(t *testing.T) {
-	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "every"})
+	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "session-every"})
 	lines := timeline(t, report(t, s).Log)
 	for _, e := range s.Topology().Edges {
 		seen, _ := s.InspectEdge(e.From, e.To, e.Kind)
@@ -100,7 +100,7 @@ func TestEveryWireThatCarriedSomethingIsInTheLog(t *testing.T) {
 // Streamed text is one line however many pieces it came in, with its start
 // and its end; the narration's audio has none.
 func TestStreamedTextIsOneLineAndAudioNone(t *testing.T) {
-	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "stream"})
+	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "session-stream"})
 	lines := timeline(t, report(t, s).Log)
 
 	utterances := regexp.MustCompile(`(?m)^(\S+ \S+) – (\S+)  utterance  expand → out-text \(stream\)$`).FindAllString(lines, -1)
@@ -115,7 +115,7 @@ func TestStreamedTextIsOneLineAndAudioNone(t *testing.T) {
 // A prompt is logged whole, however long.
 func TestALongPromptIsLoggedWhole(t *testing.T) {
 	scenario := "A bridge. " + strings.Repeat("It is a very long bridge. ", 2000) + "It ends here."
-	s := launchStored(t, &engine.MemoryPersist{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "long", Scenario: scenario})
+	s := launchStored(t, &engine.MemoryPersist{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "session-long", Scenario: scenario})
 	defer s.Close()
 	waitForTurn(t, s, "[story turn")
 	if !strings.Contains(timeline(t, report(t, s).Log), scenario) {
@@ -127,10 +127,10 @@ func TestALongPromptIsLoggedWhole(t *testing.T) {
 // comes after it after.
 func TestTheLogSurvivesAResumeAndMarksIt(t *testing.T) {
 	store := &engine.MemoryPersist{}
-	first := played(t, store, engine.SessionSpec{ID: "restart"})
+	first := played(t, store, engine.SessionSpec{ID: "session-restart"})
 	first.Close()
 
-	resumed := resume(t, store, "restart")
+	resumed := resume(t, store, "session-restart")
 	if err := resumed.Say("I keep going"); err != nil {
 		t.Fatal(err)
 	}
@@ -144,7 +144,7 @@ func TestTheLogSurvivesAResumeAndMarksIt(t *testing.T) {
 // A page that detaches and attaches again leaves its marks, and the header
 // says where and on what the player plays.
 func TestAPageReloadIsMarked(t *testing.T) {
-	s := launchStored(t, &engine.MemoryPersist{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "reload"})
+	s := launchStored(t, &engine.MemoryPersist{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "session-reload"})
 	defer s.Close()
 	page := engine.Page{Server: "https://play.example.org", Device: "Mozilla/5.0 (iPad) Safari/18"}
 	s.PageAttached(page)()
@@ -166,7 +166,7 @@ func TestTheLogsHeaderHoldsTheDebugDetails(t *testing.T) {
 	offer.KeyName = "Workshop key"
 	offer.Keys = func(context.Context) (string, error) { return testKey, nil }
 	s, err := engine.Launch(context.Background(), engine.SessionSpec{
-		Subgenre: engine.SubgenreAdventureRounds, ID: "header", GameID: "game-17", Title: "The Bridge",
+		Subgenre: engine.SubgenreAdventureRounds, ID: "session-header", GameID: "game-17", Title: "The Bridge",
 		Scenario: "A troll guards a bridge.\nIt is " + testKey + ".", Language: "de",
 		Guardrail: "Keep it gentle.", GuardrailSource: &engine.GuardrailSource{Level: "workshop", Name: "Summer camp"},
 		Status: map[string]string{"Mood": "grumpy"}, Persist: &engine.MemoryPersist{},
@@ -180,7 +180,7 @@ func TestTheLogsHeaderHoldsTheDebugDetails(t *testing.T) {
 	r := report(t, s)
 	header, _, _ := strings.Cut(r.Log, "== Timeline ==")
 	for _, want := range []string{
-		"header", "game-17", "The Bridge", "A troll guards a bridge.", "grumpy", "adventure-rounds",
+		engine.PublicSessionID("session-header"), "game-17", "The Bridge", "A troll guards a bridge.", "grumpy", "adventure-rounds",
 		"platform: mock", "tier: medium", "story: ", "tooling: ", "language: de",
 		"Keep it gentle.", "level: workshop", "name: Workshop key", "sk-…a1b2",
 	} {
@@ -197,14 +197,14 @@ func TestTheLogsHeaderHoldsTheDebugDetails(t *testing.T) {
 // and wire its timeline holds.
 func TestBothTextsExplainThemselves(t *testing.T) {
 	store := &engine.MemoryPersist{}
-	first := played(t, store, engine.SessionSpec{ID: "legend"})
+	first := played(t, store, engine.SessionSpec{ID: "session-legend"})
 	first.PageAttached(engine.Page{})()
 	first.Close()
-	r := report(t, resume(t, store, "legend"))
+	r := report(t, resume(t, store, "session-legend"))
 
 	for name, text := range map[string]string{"transcript": r.Transcript, "log": r.Log} {
 		head := strings.Join(strings.SplitN(text, "\n", 6)[:5], "\n")
-		if !strings.Contains(head, "ChatGameLab "+name) || !strings.Contains(head, "legend") {
+		if !strings.Contains(head, "ChatGameLab "+name) || !strings.Contains(head, engine.PublicSessionID("session-legend")) {
 			t.Errorf("the %s does not begin with what it is and its session: %q", name, head)
 		}
 	}
@@ -233,7 +233,7 @@ func TestBothTextsExplainThemselves(t *testing.T) {
 // The transcript is what the player saw, in order, both sides, readable.
 func TestTheTranscriptReadsAsThePlayerSawIt(t *testing.T) {
 	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{
-		ID: "seen", Title: "The Bridge", Status: map[string]string{"Mood": "grumpy"},
+		ID: "session-seen", Title: "The Bridge", Status: map[string]string{"Mood": "grumpy"},
 	})
 	for deadline := time.Now().Add(3 * time.Second); !hasStream(s.History(), "image") && time.Now().Before(deadline); {
 		time.Sleep(5 * time.Millisecond)
@@ -258,7 +258,7 @@ func TestTheLogHoldsALiveConversation(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	s := launchStored(t, &engine.MemoryPersist{}, engine.SessionSpec{
-		Subgenre: engine.SubgenreNPCLive, ID: "live", Scenario: "You keep a bridge.", Guardrail: "Keep it gentle.",
+		Subgenre: engine.SubgenreNPCLive, ID: "session-live", Scenario: "You keep a bridge.", Guardrail: "Keep it gentle.",
 	})
 	defer s.Close()
 	if err := awaitConnection(ctx, s); err != nil {
@@ -301,7 +301,7 @@ func TestAReplacedKeyStaysBlottedOut(t *testing.T) {
 	}
 	const newKey = "sk-proj-anotherlongsecretvalue-c3d4"
 	s, err := engine.Launch(context.Background(), engine.SessionSpec{
-		Subgenre: engine.SubgenreAdventureRounds, ID: "rotated", Scenario: "It is " + testKey + ".", Persist: &engine.MemoryPersist{},
+		Subgenre: engine.SubgenreAdventureRounds, ID: "session-rotated", Scenario: "It is " + testKey + ".", Persist: &engine.MemoryPersist{},
 	}, keyed(testKey))
 	if err != nil {
 		t.Fatal(err)
@@ -336,7 +336,7 @@ func (p *slowRead) LoadHistory(ctx context.Context, id string) ([]engine.Session
 // A report taken in the middle of play has each utterance once, finished or
 // still under way.
 func TestAReportDuringPlayHoldsEachUtteranceOnce(t *testing.T) {
-	s := launchStored(t, &slowRead{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "during"})
+	s := launchStored(t, &slowRead{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "session-during"})
 	defer s.Close()
 	utterance := regexp.MustCompile(`(?m)^(\S+ \S+) – \S+  utterance  ([^\[\n]*)`)
 	played := make(chan struct{})
@@ -359,6 +359,31 @@ func TestAReportDuringPlayHoldsEachUtteranceOnce(t *testing.T) {
 				t.Fatalf("an utterance stands in the log twice: %s", line)
 			}
 			seen[line] = true
+		}
+	}
+}
+
+// Whoever holds a session's ID can play it, so both texts name the session by
+// its hash, also where the player pasted the game's address.
+func TestNeitherTextHoldsTheSessionsID(t *testing.T) {
+	const id, hash = "3f9a1c2e-5b7d-4e8f-9a0b-1c2d3e4f5a6b", "8e6ba48f-8a0c-8a7d-8b6b-8985098c2471"
+	if got := engine.PublicSessionID(id); got != hash {
+		t.Fatalf("PublicSessionID = %s, want %s", got, hash)
+	}
+	s := launchStored(t, &engine.MemoryPersist{}, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: id})
+	defer s.Close()
+	waitForTurn(t, s, "[story turn 2]")
+	if err := s.Say("I am at https://example.org/play/" + id + " or " + strings.ToUpper(id)); err != nil {
+		t.Fatal(err)
+	}
+	waitForTurn(t, s, "[story turn 4]")
+	r := report(t, s)
+	for name, text := range map[string]string{"transcript": r.Transcript, "log": r.Log} {
+		if strings.Contains(strings.ToLower(text), id) {
+			t.Errorf("the %s holds the session's ID", name)
+		}
+		if !strings.Contains(text, "Session: "+hash) || !strings.Contains(text, "play/"+hash) {
+			t.Errorf("the %s does not name the session by its hash throughout", name)
 		}
 	}
 }

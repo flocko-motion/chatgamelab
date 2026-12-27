@@ -21,7 +21,7 @@ var errorTold = map[ErrorCode]string{
 
 func transcriptText(spec SessionSpec, events []SessionEvent, open []SessionEvent) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "ChatGameLab transcript\nSession: %s\n", spec.ID)
+	fmt.Fprintf(&b, "ChatGameLab transcript\nSession: %s\n", PublicSessionID(spec.ID))
 	if spec.Title != "" {
 		fmt.Fprintf(&b, "Game: %s\n", spec.Title)
 	}

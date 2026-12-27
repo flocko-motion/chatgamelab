@@ -175,8 +175,10 @@ it, and its lines are stored with the session.
 
 **`Session.Report` answers a session as two texts**: the transcript, what the
 player saw, and the log, the timeline headed by the debug details. Neither
-names the player or holds a whole key. The log holds the game's prompts, so
-the engine has no route to it: whoever embeds the engine decides who reads.
+holds a whole key or the session's ID, which would let its reader play on; a
+hash (`PublicSessionID`) names the session. The log holds the game's prompts,
+so the engine has no route to it: whoever embeds the engine decides who
+reads.
 
 ## Genres
 

@@ -2,19 +2,22 @@ package engine
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
 	"time"
 
+	"github.com/google/uuid"
 	"gopkg.in/yaml.v3"
 
 	"engine/internal/ports"
 )
 
 // Report is a session as two texts, for whoever reads a feedback or looks
-// into a fault. Neither names the player.
+// into a fault. Neither holds what would let its reader play on or pay with
+// the key.
 type Report struct {
 	// Transcript is what the player saw, in order.
 	Transcript string
@@ -58,11 +61,26 @@ func (s *Session) Report(ctx context.Context) (Report, error) {
 
 	settlement.offer.Keys = s.keys.watch(settlement.offer.Keys)
 	short := readKey(ctx, settlement.offer)
-	// Blotted out again here, for the texts that are no lines of the recorder's.
+	// Blotted out again here, for the texts that are no lines of the recorder's;
+	// the session's ID too, as a player may have pasted the game's address.
+	hash := PublicSessionID(spec.ID)
+	ids := strings.NewReplacer(spec.ID, hash, strings.ToUpper(spec.ID), hash)
+	public := func(text string) string { return ids.Replace(s.keys.blot(text)) }
 	return Report{
-		Transcript: s.keys.blot(transcriptText(spec, events, streaming)),
-		Log:        s.keys.blot(logText(spec, settlement, short, pushToTalk, lines)),
+		Transcript: public(transcriptText(spec, events, streaming)),
+		Log:        public(logText(spec, settlement, short, pushToTalk, lines)),
 	}, nil
+}
+
+// PublicSessionID names a session to readers who may not play it: a hash of
+// its ID, since whoever holds the ID itself can open the session and play on.
+// It is a UUID, the same for the same session.
+func PublicSessionID(sessionID string) string {
+	data := []byte(sessionID)
+	if id, err := uuid.Parse(sessionID); err == nil {
+		data = id[:]
+	}
+	return uuid.NewHash(sha256.New(), uuid.Nil, data, 8).String()
 }
 
 // readKey is what a reader may see of the key that pays.
@@ -241,7 +259,7 @@ const lineTime = "2006-01-02 15:04:05.000"
 
 func logText(spec SessionSpec, settled settlement, shortKey string, pushToTalk bool, lines []recordLine) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "ChatGameLab log\nSession: %s\n\n", spec.ID)
+	fmt.Fprintf(&b, "ChatGameLab log\nSession: %s\n\n", PublicSessionID(spec.ID))
 	b.WriteString("Everything that happened in one game session, block by block, for debugging.\n")
 	b.WriteString("What the player saw is in the transcript of the same session.\n\n== Details ==\n")
 	details, err := yaml.Marshal(detailsOf(spec, settled, shortKey, pushToTalk, lines))
