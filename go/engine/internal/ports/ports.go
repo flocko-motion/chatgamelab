@@ -32,11 +32,16 @@ type (
 	}
 	InjectionKind string
 	// Request is the character of a live conversation asking for help. It
-	// carries no question: what is needed is in the transcript.
+	// carries no question: what is needed is in the transcript. It is sent
+	// again once settled, with the answer the character got and who gave it.
 	Request struct {
-		ID string
-		At time.Time
+		ID     string
+		At     time.Time
+		By     Answerer
+		Answer string
+		Waited time.Duration
 	}
+	Answerer string
 	// Fragment is a piece of a live conversation's transcript: who said it,
 	// what, and when. StartMs and EndMs are the provider's, from the
 	// conversation's start, zero where it gives none; At is when it arrived.
@@ -76,6 +81,15 @@ const (
 	InjectBackground InjectionKind = "background"
 	// InjectSpeech is something the model says aloud, in its own words.
 	InjectSpeech InjectionKind = "speech"
+)
+
+// Who answered a request; empty while it is open.
+const (
+	AnsweredByObserver Answerer = "observer"
+	// AnsweredByFallback is the live block itself, with no answer in time.
+	AnsweredByFallback Answerer = "fallback"
+	// AnsweredByNobody is a conversation that ended first.
+	AnsweredByNobody Answerer = "nobody"
 )
 
 // InjectionKinds lists every kind, in the order a client offers them.

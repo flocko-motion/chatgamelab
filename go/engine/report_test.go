@@ -85,14 +85,18 @@ func TestTheLogFollowsATurnAcrossEveryWire(t *testing.T) {
 // has its line. Checked against what insights saw on each wire.
 func TestEveryWireThatCarriedSomethingIsInTheLog(t *testing.T) {
 	s := played(t, &engine.MemoryPersist{}, engine.SessionSpec{ID: "session-every"})
-	lines := timeline(t, report(t, s).Log)
+	// The wires first: a picture may still arrive while the test reads.
+	var carried []engine.TopologyEdge
 	for _, e := range s.Topology().Edges {
 		seen, _ := s.InspectEdge(e.From, e.To, e.Kind)
-		if e.Kind == "audio" || e.Kind == "setting" || len(seen.Recent) == 0 {
-			continue
+		if e.Kind != "audio" && e.Kind != "setting" && len(seen.Recent) > 0 {
+			carried = append(carried, e)
 		}
+	}
+	lines := timeline(t, report(t, s).Log)
+	for _, e := range carried {
 		if !strings.Contains(lines, "  "+e.From+" → "+e.To+" (") {
-			t.Errorf("%s → %s (%s) carried %d values and has no line", e.From, e.To, e.Kind, len(seen.Recent))
+			t.Errorf("%s → %s (%s) carried something and has no line", e.From, e.To, e.Kind)
 		}
 	}
 }

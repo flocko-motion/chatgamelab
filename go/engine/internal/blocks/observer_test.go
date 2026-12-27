@@ -2,6 +2,7 @@ package blocks
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -622,7 +623,7 @@ func TestTheWatchHoldsBackWhileARequestIsAnswered(t *testing.T) {
 	if in := <-out; in.Request != "item_1" {
 		t.Fatalf("sent %+v, want the answer", in)
 	}
-	if asked := watch.nextAsk(t); !strings.Contains(asked, "answer to its request] Nine hundred.") {
+	if asked := watch.nextAsk(t); !strings.Contains(asked, "was given: Nine hundred.") {
 		t.Errorf("the watch went on without knowing the answer:\n%s", asked)
 	}
 }
@@ -648,5 +649,64 @@ func TestAReplyWithoutAMarkedAnswerIsNotSent(t *testing.T) {
 	case in := <-out:
 		t.Errorf("sent %+v", in)
 	case <-time.After(200 * time.Millisecond):
+	}
+}
+
+// A request is one entry on the log: what the player last said, the answer,
+// who gave it and the wait, as the conversation reports them.
+func TestARequestIsOneEntryWithItsAnswerAndWait(t *testing.T) {
+	model := newScriptedModel()
+	b, out := startObserver(t, ObserverConfig{
+		Tool: model, RequestBrief: "Help.", Beat: 10 * time.Second, Quiet: time.Hour, Settle: 20 * time.Millisecond,
+	})
+	b.TranscriptInPort() <- said(SpeakerCharacter, "A candle is four.", 1000)
+	b.TranscriptInPort() <- said(SpeakerPlayer, "250 candles,", 2000)
+	b.TranscriptInPort() <- said(SpeakerCharacter, "Mm-hmm.", 2200)
+	b.TranscriptInPort() <- said(SpeakerPlayer, " how much?", 2500)
+	time.Sleep(20 * time.Millisecond)
+	for _, id := range []string{"item_1", "item_2"} {
+		if id == "item_2" {
+			b.TranscriptInPort() <- said(SpeakerPlayer, "And 22 percent?", 4000)
+			time.Sleep(20 * time.Millisecond)
+		}
+		b.RequestInPort() <- ports.Request{ID: id, At: time.Now()}
+		model.nextAsk(t)
+		if id == "item_1" {
+			model.replies <- "[ANSWER] A thousand."
+			<-out
+			b.RequestInPort() <- ports.Request{ID: id, By: ports.AnsweredByObserver, Answer: "A thousand.", Waited: 3 * time.Second}
+		} else {
+			// Too late: the conversation has answered it by itself.
+			b.RequestInPort() <- ports.Request{ID: id, By: ports.AnsweredByFallback, Answer: "I cannot say.", Waited: 7 * time.Second}
+			time.Sleep(20 * time.Millisecond)
+			model.replies <- "[ANSWER] A thousand."
+			<-out
+		}
+	}
+	b.RequestInPort() <- ports.Request{ID: "item_3", At: time.Now()}
+	model.nextAsk(t)
+	b.StateInPort() <- ports.State{Phase: ports.PhaseReady}
+	time.Sleep(50 * time.Millisecond)
+
+	state := b.State()
+	var got []ObserverRequest
+	for _, e := range state.Log {
+		if e.Kind == EntryRequest {
+			r := *e.Request
+			r.id = ""
+			got = append(got, r)
+		}
+	}
+	asked := "250 candles, how much?"
+	want := []ObserverRequest{
+		{Question: asked, Answer: "A thousand.", By: "observer", WaitedMs: 3000},
+		{Question: "And 22 percent?", Answer: "I cannot say.", By: "fallback", WaitedMs: 7000},
+		{By: "nobody"},
+	}
+	if !slices.Equal(got, want) {
+		t.Errorf("requests on the log:\n%+v\nwant\n%+v", got, want)
+	}
+	if f := state.Figures; f.Requests != 3 || f.Answered != 1 || f.FellBack != 1 {
+		t.Errorf("counted %d requests, %d answered, %d fell back", f.Requests, f.Answered, f.FellBack)
 	}
 }

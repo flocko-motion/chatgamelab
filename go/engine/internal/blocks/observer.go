@@ -74,6 +74,9 @@ type Observer struct {
 	// contradict the answer.
 	helping     int
 	lastRequest time.Time
+	// lastHelp is when the last request was taken up; the next one is about
+	// what was said since.
+	lastHelp time.Time
 	// reminded is when the rules last went to the character.
 	reminded time.Time
 	// open says the conversation is open; with none, it neither calls nor notices.
@@ -103,6 +106,8 @@ type ObserverConfig struct {
 	Tool adapters.Tool
 	// Brief is its system prompt: what it watches for and how it answers.
 	Brief string
+	// Effort is how hard the watch thinks; empty is the model's own.
+	Effort adapters.Effort
 	// RequestBrief is the system prompt for answering a request of the
 	// character's; of the reply, what follows MarkAnswer goes to it.
 	RequestBrief string
@@ -214,9 +219,9 @@ const (
 	EntryRules = "rules"
 	// EntrySpeech is a line a character of a cast was given to say.
 	EntrySpeech = "speech"
-	// EntryRequest is the character asking for help, EntryAnswer what it got.
+	// EntryRequest is the character asking for help: one entry for the
+	// question, the answer and the wait.
 	EntryRequest = "request"
-	EntryAnswer  = "answer"
 )
 
 // ObserverEntry is one thing on an observer's log.
@@ -227,6 +232,24 @@ type ObserverEntry struct {
 	Text    string    `json:"text"`
 	// Late says a line held a fragment that arrived after later ones had left the pool.
 	Late bool `json:"late,omitempty"`
+	// Request is what became of a request, on its entry. Replaced whole,
+	// never changed, as readers hold on to it.
+	Request *ObserverRequest `json:"request,omitempty"`
+}
+
+// ObserverRequest is a request of the character's for help.
+type ObserverRequest struct {
+	id string
+	// Question is the player's last words before it was answered: the
+	// request itself does not say what it is about.
+	Question string `json:"question"`
+	// Answer is what the character was given; By who gave it: "observer",
+	// "fallback" (the conversation itself, with no answer in time), or
+	// "nobody" where the conversation ended first. Empty, it is still open.
+	Answer string `json:"answer"`
+	By     string `json:"by"`
+	// WaitedMs is how long the character waited.
+	WaitedMs int64 `json:"waitedMs"`
 }
 
 // ObserverFigures count what an observer has done.
@@ -248,12 +271,19 @@ type ObserverFigures struct {
 	Reminders int `json:"reminders"`
 	// Quiet counts the replies that found nothing to do.
 	Quiet int `json:"quiet"`
+	// Requests counts the character's calls for help; Answered those the
+	// observer answered, FellBack those the conversation answered itself.
+	Requests int `json:"requests"`
+	Answered int `json:"answered"`
+	FellBack int `json:"fellBack"`
 }
 
 // ObserverState is where an observer stands now, for a reader.
 type ObserverState struct {
-	Thinking bool  `json:"thinking"`
-	BeatMs   int64 `json:"beatMs"`
+	Thinking bool `json:"thinking"`
+	// Helping says a request of the character's is being answered.
+	Helping bool  `json:"helping"`
+	BeatMs  int64 `json:"beatMs"`
 	// GapMs is the least time between two calls of its model.
 	GapMs   int64 `json:"gapMs"`
 	QuietMs int64 `json:"quietMs"`
@@ -426,6 +456,7 @@ func (b *Observer) State() ObserverState {
 	}
 	s := ObserverState{
 		Thinking:       !b.busySince.IsZero(),
+		Helping:        b.helping > 0,
 		BeatMs:         b.beat.Milliseconds(),
 		GapMs:          b.cfg.Gap.Milliseconds(),
 		QuietMs:        b.cfg.Quiet.Milliseconds(),
@@ -484,8 +515,13 @@ func (b *Observer) Start(ctx context.Context) {
 				}
 				b.follow(st.Phase == ports.PhaseWorking)
 			case r := <-b.requests:
-				b.note(ObserverEntry{At: r.At, Kind: EntryRequest, Text: "the character asks for help"}, true)
+				if r.By != "" {
+					b.settled(r)
+					continue
+				}
+				b.note(ObserverEntry{At: r.At, Kind: EntryRequest, Request: &ObserverRequest{id: r.ID}}, true)
 				b.mu.Lock()
+				b.figures.Requests++
 				b.helping++
 				b.lastRequest = r.At
 				b.mu.Unlock()
@@ -559,6 +595,11 @@ func (b *Observer) follow(open bool) {
 		dropped = len(b.pool) + len(b.pending)
 		b.pool, b.pending = nil, nil
 		b.held, b.awaiting = "", false
+		for _, e := range b.log {
+			if e.Request != nil && e.Request.By == "" {
+				b.updateRequestLocked(e.Request.id, func(o *ObserverRequest) { o.By = string(ports.AnsweredByNobody) })
+			}
+		}
 		// A silence counts from the next conversation, not from before a pause.
 		b.lastAny, b.noticedAt, b.quietNotice = time.Time{}, time.Time{}, b.cfg.Quiet
 	}
@@ -761,7 +802,7 @@ func (b *Observer) think(ctx context.Context, replies chan<- reply) {
 
 	go func() {
 		started := time.Now()
-		text, used, err := b.cfg.Tool.Query(ctx, brief, prompt)
+		text, used, err := adapters.QueryEffort(ctx, b.cfg.Tool, brief, prompt, b.cfg.Effort)
 		if err == nil {
 			b.meter.bill(used)
 		}
@@ -794,6 +835,9 @@ func (b *Observer) unsettled(r ports.Request, now time.Time) time.Duration {
 // the character is waiting.
 func (b *Observer) help(ctx context.Context, r ports.Request, answers chan<- assistance) {
 	b.mu.Lock()
+	question := b.playerWordsLocked(b.lastHelp)
+	b.lastHelp = time.Now()
+	b.updateRequestLocked(r.ID, func(o *ObserverRequest) { o.Question = question })
 	if b.cfg.Tool == nil || b.cfg.RequestBrief == "" || !b.open {
 		b.helping--
 		b.mu.Unlock()
@@ -802,6 +846,7 @@ func (b *Observer) help(ctx context.Context, r ports.Request, answers chan<- ass
 	prompt, brief := b.requestPromptLocked(), b.cfg.RequestBrief
 	b.figures.Calls++
 	b.mu.Unlock()
+	b.journal.Note(b.name, "asked", r.ID+", about: "+question)
 	go func() {
 		started := time.Now()
 		text, used, err := adapters.QueryEffort(ctx, b.cfg.Tool, brief, prompt, b.cfg.RequestEffort)
@@ -844,9 +889,87 @@ func (b *Observer) helped(a assistance) {
 	}
 	b.out.Send(ports.Injection{Kind: ports.InjectSpeech, Text: text, Request: a.request.ID})
 	b.note(ObserverEntry{At: now, Kind: EntryThought, Text: a.reply.text}, false)
-	b.note(ObserverEntry{At: now, Kind: EntryAnswer, Text: text}, false)
+	b.mu.Lock()
+	// At once, so the watch knows it before the conversation confirms it.
+	b.updateRequestLocked(a.request.ID, func(o *ObserverRequest) {
+		if o.By == "" {
+			o.Answer = text
+		}
+	})
+	b.mu.Unlock()
 	b.journal.Note(b.name, "answer", fmt.Sprintf("%s, thought for %.1f s: %s", a.request.ID, a.reply.took.Seconds(), text))
 }
+
+// settled takes the conversation's word on how a request ended.
+func (b *Observer) settled(r ports.Request) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if r.By == ports.AnsweredByObserver {
+		b.figures.Answered++
+	} else {
+		b.figures.FellBack++
+	}
+	b.updateRequestLocked(r.ID, func(o *ObserverRequest) {
+		o.By, o.Answer, o.WaitedMs = string(r.By), r.Answer, r.Waited.Milliseconds()
+	})
+}
+
+// updateRequestLocked replaces what is known of a request, on the log and
+// among what waits for the model; the caller holds mu.
+func (b *Observer) updateRequestLocked(id string, change func(*ObserverRequest)) {
+	var changed *ObserverRequest
+	for _, entries := range [][]ObserverEntry{b.log, b.pending} {
+		for i, e := range entries {
+			if e.Request == nil || e.Request.id != id {
+				continue
+			}
+			if changed == nil {
+				next := *e.Request
+				change(&next)
+				changed = &next
+			}
+			entries[i].Request = changed
+		}
+	}
+}
+
+// playerWordsLocked is what the player said last: since the request before,
+// and since the character last said more than a "Mm-hmm" in between. The
+// caller holds mu.
+func (b *Observer) playerWordsLocked(since time.Time) string {
+	type line struct {
+		speaker, text string
+		at            time.Time
+	}
+	var lines []line
+	for _, e := range b.log {
+		if e.Kind == EntryLine {
+			lines = append(lines, line{e.Speaker, e.Text + " ", e.At})
+		}
+	}
+	for _, f := range b.pool {
+		lines = append(lines, line{f.Speaker, f.Text, f.At})
+	}
+	words, between := "", ""
+	for _, l := range slices.Backward(lines) {
+		if !l.at.After(since) {
+			break
+		}
+		if l.speaker == SpeakerPlayer {
+			words, between = l.text+words, ""
+			continue
+		}
+		between = l.text + between
+		if words != "" && len(strings.Fields(between)) > backchannelWords {
+			break
+		}
+	}
+	return strings.Join(strings.Fields(words), " ")
+}
+
+// backchannelWords is how many words of the character's still count as
+// listening along ("Mm-hmm, go on") rather than a turn of its own.
+const backchannelWords = 3
 
 // requestPromptLocked is the log and what still waits in the pool, so the
 // player's latest words are there; the caller holds mu.
@@ -914,9 +1037,10 @@ func render(e ObserverEntry) string {
 		}
 		return fmt.Sprintf("%s [sent, %s] %s\n", clock, e.Kind, e.Text)
 	case EntryRequest:
-		return fmt.Sprintf("%s [request] %s\n", clock, e.Text)
-	case EntryAnswer:
-		return fmt.Sprintf("%s [sent, answer to its request] %s\n", clock, e.Text)
+		if e.Request.Answer == "" {
+			return fmt.Sprintf("%s [request] the character asks for help\n", clock)
+		}
+		return fmt.Sprintf("%s [request] the character asked for help and was given: %s\n", clock, e.Request.Answer)
 	case EntryDropped:
 		return fmt.Sprintf("%s [not sent] %s\n", clock, e.Text)
 	case EntryRules:

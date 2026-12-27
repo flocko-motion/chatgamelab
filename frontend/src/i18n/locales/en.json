@@ -2662,7 +2662,16 @@
       "quietReplies": "nothing to do",
       "gap": "calls at most every",
       "reminders": "reminded of the rules",
-      "entryRules": "rules sent"
+      "entryRules": "rules sent",
+      "helping": "helping the character",
+      "requests": "requests for help",
+      "requestsValue": "{{n}} · {{answered}} answered · {{fellBack}} too late",
+      "entryRequest": "character asks the director",
+      "entryHeld": "direction waiting for a pause",
+      "entrySpeech": "speech sent",
+      "requestAnswered": "answered by the director after {{s}}",
+      "requestFellBack": "no answer in time · went on without the director after {{s}}",
+      "requestUnanswered": "the conversation ended first"
     },
     "relay": {
       "connecting": "Relay: not running",

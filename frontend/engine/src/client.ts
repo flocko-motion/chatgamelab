@@ -18,6 +18,7 @@ export type {
   Mode,
   NodeDetail,
   ModelClass,
+  ObserverRequest,
   ObserverState,
   OfferOption,
   Options,
