@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Modal, Stack, Text, TextInput, Group, ActionIcon, Alert } from '@mantine/core';
+import { Modal, Stack, TextInput, Group, ActionIcon, Alert, UnstyledButton } from '@mantine/core';
 import { IconSend, IconAlertCircle } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
+import { HelperText } from '@components/typography';
 
 export interface InviteModalProps {
   opened: boolean;
@@ -40,9 +41,9 @@ export function InviteModal({
   return (
     <Modal opened={opened} onClose={handleClose} title={title}>
       <Stack gap="md">
-        <Text size="sm" c="dimmed">
+        <HelperText c="dimmed">
           {description}
-        </Text>
+        </HelperText>
         <TextInput
           label={t('myOrganization.email')}
           placeholder={t('myOrganization.emailPlaceholder')}
@@ -56,14 +57,9 @@ export function InviteModal({
           </Alert>
         )}
         <Group justify="flex-end">
-          <Text
-            size="sm"
-            c="dimmed"
-            style={{ cursor: 'pointer' }}
-            onClick={handleClose}
-          >
-            {t('cancel')}
-          </Text>
+          <UnstyledButton onClick={handleClose}>
+            <HelperText component="span" c="dimmed">{t('cancel')}</HelperText>
+          </UnstyledButton>
           <ActionIcon
             color="blue"
             variant="filled"

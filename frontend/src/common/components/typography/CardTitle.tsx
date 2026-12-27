@@ -1,5 +1,5 @@
 import { Title } from '@mantine/core';
-import type { ReactNode } from 'react';
+import type { SizedTitleProps } from './types';
 
 /**
  * CardTitle - Heading for a card component
@@ -17,14 +17,13 @@ import type { ReactNode } from 'react';
  * <CardTitle accent>Create Adventures</CardTitle>
  */
 
-export interface CardTitleProps {
-  children: ReactNode;
+export interface CardTitleProps extends SizedTitleProps {
   accent?: boolean;
 }
 
-export function CardTitle({ children, accent = false }: CardTitleProps) {
+export function CardTitle({ children, accent = false, c, ta }: CardTitleProps) {
   return (
-    <Title order={3} c={accent ? 'accent.9' : 'gray.9'}>
+    <Title order={3} c={c ?? (accent ? 'accent.9' : 'gray.9')} ta={ta}>
       {children}
     </Title>
   );

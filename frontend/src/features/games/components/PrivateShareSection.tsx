@@ -1,7 +1,6 @@
 import {
   Stack,
   Group,
-  Text,
   Modal,
   Select,
   Alert,
@@ -21,6 +20,7 @@ import {
 import { useMediaQuery, useDisclosure } from "@mantine/hooks";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { FinePrint, HelperText, ItemText } from "@components/typography";
 import { ActionButton, CancelButton, DangerButton } from "@components/buttons";
 import {
   useApiKeys,
@@ -191,9 +191,9 @@ export function PrivateShareSection({
 
   if (statusLoading) {
     return (
-      <Text size="sm" c="dimmed">
+      <HelperText c="dimmed">
         {t("games.privateShare.loading")}
-      </Text>
+      </HelperText>
     );
   }
 
@@ -206,9 +206,9 @@ export function PrivateShareSection({
         {/* Workshop share subsection */}
         {(isWorkshopMode || workshopShares.length > 0) && (
           <Stack gap="xs">
-            <Text size="sm" fw={600}>
+            <ItemText fw={600}>
               {t("games.privateShare.workshopSubsection")}
-            </Text>
+            </ItemText>
             {workshopShares.length > 0 ? (
               workshopShares.map((share) => (
                 <ShareCard
@@ -222,9 +222,9 @@ export function PrivateShareSection({
               ))
             ) : isWorkshopMode ? (
               <>
-                <Text size="sm" c="dimmed">
+                <HelperText c="dimmed">
                   {t("games.privateShare.workshopCreateHint")}
-                </Text>
+                </HelperText>
                 <div>
                   <ActionButton
                     onClick={handleOpenCreate}
@@ -242,9 +242,9 @@ export function PrivateShareSection({
         {/* Personal / org share subsection */}
         {(personalOrgShares.length > 0 || !isWorkshopMode) && (
           <Stack gap="xs">
-            <Text size="sm" fw={600}>
+            <ItemText fw={600}>
               {t("games.privateShare.personalOrgSubsection")}
-            </Text>
+            </ItemText>
             {personalOrgShares.length > 0 ? (
               personalOrgShares.map((share) => (
                 <ShareCard
@@ -258,9 +258,9 @@ export function PrivateShareSection({
               ))
             ) : !isWorkshopMode ? (
               <>
-                <Text size="sm" c="dimmed">
+                <HelperText c="dimmed">
                   {t("games.privateShare.personalCreateHint")}
-                </Text>
+                </HelperText>
                 <div>
                   <ActionButton
                     onClick={handleOpenCreate}
@@ -273,9 +273,9 @@ export function PrivateShareSection({
               </>
             ) : null}
             {isWorkshopMode && personalOrgShares.length === 0 && (
-              <Text size="sm" c="dimmed">
+              <HelperText c="dimmed">
                 {t("games.privateShare.noPersonalShare")}
-              </Text>
+              </HelperText>
             )}
           </Stack>
         )}
@@ -290,20 +290,20 @@ export function PrivateShareSection({
         centered={!isMobile}
       >
         <Stack gap="md">
-          <Text size="sm" c="dimmed">
+          <HelperText c="dimmed">
             {isWorkshopMode
               ? t("games.privateShare.workshopDescription", {
                   name: workshop?.name ?? "",
                 })
               : t("games.privateShare.description")}
-          </Text>
+          </HelperText>
 
           {!isWorkshopMode && (
             <>
               {keysLoading ? (
-                <Text size="sm" c="dimmed">
+                <HelperText c="dimmed">
                   {t("games.privateShare.loadingKeys")}
-                </Text>
+                </HelperText>
               ) : selectData.length === 0 ? (
                 <Alert
                   icon={<IconAlertCircle size={16} />}
@@ -464,19 +464,19 @@ function ShareCard({
             {getAiQualityTierLabel(t, share.aiQualityTier)}
           </Badge>
         )}
-        <Text size="xs" c="green" fw={500}>
+        <FinePrint c="green" fw={500}>
           {remainingLabel}
-        </Text>
+        </FinePrint>
       </Group>
 
-      <Text size="sm" c="dimmed">
+      <HelperText c="dimmed">
         {sourceLabel}
-      </Text>
+      </HelperText>
 
       {shareUrl && (
         <Group gap="xs" wrap="nowrap">
-          <Text
-            size="xs"
+          <FinePrint
+            c="inherit"
             style={{
               wordBreak: "break-all",
               flex: 1,
@@ -484,7 +484,7 @@ function ShareCard({
             }}
           >
             {shareUrl}
-          </Text>
+          </FinePrint>
           <CopyButton value={shareUrl}>
             {({ copied, copy }) => (
               <Tooltip

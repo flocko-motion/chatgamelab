@@ -59,7 +59,7 @@ function FeedbackList({
     modals.openConfirmModal({
       title: t("feedback.responses.deleteOne.title"),
       children: (
-        <BodyText size="sm">
+        <BodyText>
           {t("feedback.responses.deleteOne.message", { game: r.game.name, time: time(r) })}
         </BodyText>
       ),
@@ -73,7 +73,7 @@ function FeedbackList({
       modals.openConfirmModal({
         title: t("feedback.responses.deleteAll.title"),
         children: (
-          <BodyText size="sm">{t("feedback.responses.deleteAll.message", { count })}</BodyText>
+          <BodyText>{t("feedback.responses.deleteAll.message", { count })}</BodyText>
         ),
         labels,
         confirmProps: { color: "red" },
@@ -99,7 +99,7 @@ function FeedbackList({
       </Tooltip>
     );
 
-  const text = (value: string | undefined) => <BodyText size="sm">{value || "-"}</BodyText>;
+  const text = (value: string | undefined) => <BodyText>{value || "-"}</BodyText>;
   const columns: Record<FeedbackColumnKey, FeedbackColumn> = {
     time: {
       key: "time",
@@ -149,7 +149,7 @@ function FeedbackList({
     <Card withBorder padding="sm" radius="md">
       <Stack gap="xs">
         <Group justify="space-between" wrap="nowrap">
-          <BodyText size="sm" fw={600}>
+          <BodyText fw={600}>
             {r.game.name}
           </BodyText>
           {sharedBadge(r)}

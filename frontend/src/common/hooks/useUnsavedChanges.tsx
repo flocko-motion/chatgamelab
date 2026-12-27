@@ -32,7 +32,7 @@ function useConfirmDiscard(): () => Promise<boolean> {
       new Promise<boolean>((resolve) => {
         openConfirmModal({
           title: t("unsavedChanges.title"),
-          children: <BodyText size="sm">{t("unsavedChanges.message")}</BodyText>,
+          children: <BodyText>{t("unsavedChanges.message")}</BodyText>,
           labels: { confirm: t("unsavedChanges.discard"), cancel: t("unsavedChanges.keepEditing") },
           confirmProps: { color: "red" },
           onConfirm: () => resolve(true),

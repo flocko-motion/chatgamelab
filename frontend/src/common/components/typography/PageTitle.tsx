@@ -1,5 +1,5 @@
 import { Title } from '@mantine/core';
-import type { ReactNode } from 'react';
+import type { SizedTitleProps } from './types';
 
 /**
  * PageTitle - Main heading for a page
@@ -16,13 +16,11 @@ import type { ReactNode } from 'react';
  * <PageTitle>Settings</PageTitle>
  */
 
-export interface PageTitleProps {
-  children: ReactNode;
-}
+export type PageTitleProps = SizedTitleProps;
 
-export function PageTitle({ children }: PageTitleProps) {
+export function PageTitle({ children, c, ta }: PageTitleProps) {
   return (
-    <Title order={1} c="gray.9">
+    <Title order={1} c={c ?? 'gray.9'} ta={ta}>
       {children}
     </Title>
   );

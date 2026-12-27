@@ -3,7 +3,7 @@ import { Box, Card, Collapse, Divider, Group, Loader, SimpleGrid, Stack, Unstyle
 import { IconChevronDown, IconChevronRight, IconKey } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { TextButton } from "@components/buttons";
-import { BodyText, ErrorText, HelperText, SectionTitle } from "@components/typography";
+import { BodyText, ErrorText, HelperText, SectionTitle, LeadText } from "@components/typography";
 import { useAreaCounts, useAreaPeople } from "../hooks/useArea";
 import type { CostScope } from "../lib/scope";
 import classes from "./Costs.module.css";
@@ -36,8 +36,8 @@ export function AreaCounts({ scope, month }: { scope: CostScope; month: string }
               {area.groups.map((group) => (
                 <Stack key={group.key} gap={2}>
                   <Group gap="xs" align="baseline" wrap="wrap">
-                    <BodyText fw={600}>{group.title}</BodyText>
-                    <BodyText size="sm">{group.total}</BodyText>
+                    <LeadText fw={600}>{group.title}</LeadText>
+                    <BodyText>{group.total}</BodyText>
                   </Group>
                   {group.lines.map((line) => (
                     <HelperText key={line}>{line}</HelperText>
@@ -54,7 +54,7 @@ export function AreaCounts({ scope, month }: { scope: CostScope; month: string }
             >
               <Group gap="xs" wrap="nowrap">
                 {peopleOpen ? <IconChevronDown size={16} /> : <IconChevronRight size={16} />}
-                <BodyText size="sm">{t("usage.people.title")}</BodyText>
+                <BodyText>{t("usage.people.title")}</BodyText>
               </Group>
             </UnstyledButton>
             <Collapse in={peopleOpen}>
@@ -81,7 +81,7 @@ function AreaPeople({ scope, month }: { scope: CostScope; month: string }) {
         <Box key={person.key} className={classes.row}>
           <Group justify="space-between" wrap="nowrap" gap="sm">
             <Stack gap={0} className={classes.name}>
-              <BodyText size="sm">{person.name}</BodyText>
+              <BodyText>{person.name}</BodyText>
               <Group gap="sm" wrap="wrap">
                 <HelperText>{person.role}</HelperText>
                 <HelperText>{person.activeDays}</HelperText>

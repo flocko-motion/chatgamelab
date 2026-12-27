@@ -53,7 +53,7 @@ export function ApiKeysTab({
           <Group gap="xs" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
             <IconKey size={16} style={{ flexShrink: 0 }} />
             <Stack gap={0} style={{ minWidth: 0 }}>
-              <BodyText size="sm" fw={500}>
+              <BodyText fw={500}>
                 {share.apiKey?.name || t("unnamed")}
               </BodyText>
               <Group gap={4}>
@@ -99,7 +99,7 @@ export function ApiKeysTab({
         title={t("myOrganization.apiKeys.aboutTitle")}
         color="cyan"
       >
-        <BodyText size="sm">{t("myOrganization.apiKeys.aboutDescription")}</BodyText>
+        <BodyText>{t("myOrganization.apiKeys.aboutDescription")}</BodyText>
       </Alert>
 
       <ListTable
@@ -238,7 +238,7 @@ function useOrgKeyColumns(state: OrgApiKeysTabState): Record<OrgKeyColumnKey, Or
       render: (share) => (
         <Group gap="xs" wrap="nowrap">
           <IconKey size={16} />
-          <BodyText size="sm">{share.apiKey?.name || t("unnamed")}</BodyText>
+          <BodyText>{share.apiKey?.name || t("unnamed")}</BodyText>
         </Group>
       ),
     },
@@ -246,7 +246,7 @@ function useOrgKeyColumns(state: OrgApiKeysTabState): Record<OrgKeyColumnKey, Or
       key: "owner",
       header: t("myOrganization.apiKeys.owner"),
       sortBy: "owner",
-      render: (share) => <BodyText size="sm">{share.apiKey?.userName}</BodyText>,
+      render: (share) => <BodyText>{share.apiKey?.userName}</BodyText>,
     },
     platform: {
       key: "platform",
@@ -254,7 +254,7 @@ function useOrgKeyColumns(state: OrgApiKeysTabState): Record<OrgKeyColumnKey, Or
       sortBy: "platform",
       visibleFrom: "sm",
       render: (share) => (
-        <BodyText size="sm">{state.platformName(share.apiKey?.platform)}</BodyText>
+        <BodyText>{state.platformName(share.apiKey?.platform)}</BodyText>
       ),
     },
     actions: {

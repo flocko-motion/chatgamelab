@@ -1,6 +1,6 @@
 import { Card, Divider, Group, Loader, Stack } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import { BodyText, ErrorText, HelperText, SectionTitle } from "@components/typography";
+import { ErrorText, HelperText, SectionTitle, EmphasisText } from "@components/typography";
 import { formatDay, formatEstimate } from "@/common/lib/formatters";
 import { useCostSum } from "../hooks/useCostSum";
 import type { CostSection as Section } from "../lib/scope";
@@ -45,9 +45,9 @@ export function CostSection({ section, month, title, description }: CostSectionP
             <Stack gap={4}>
               <Group gap="md" align="baseline">
                 <span className={classes.amount}>
-                  <BodyText size="xl" fw={700} component="span">
+                  <EmphasisText fw={700} component="span">
                     {sum.costEur === undefined ? "–" : formatEstimate(sum.costEur, sum.priced, i18n.language)}
-                  </BodyText>
+                  </EmphasisText>
                 </span>
                 <PlayCounts sum={sum} />
               </Group>

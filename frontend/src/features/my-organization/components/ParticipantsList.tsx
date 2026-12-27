@@ -119,7 +119,7 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
         ) : (
           <Group gap="xs" wrap="nowrap">
             <IconUser size={14} color="var(--mantine-color-gray-6)" />
-            <BodyText size="sm">{p.name || unnamed}</BodyText>
+            <BodyText>{p.name || unnamed}</BodyText>
           </Group>
         ),
     },
@@ -133,7 +133,7 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
       key: "games",
       header: t("myOrganization.workshops.games"),
       sortBy: "gamesCount",
-      render: (p) => <BodyText size="sm">{p.gamesCount || 0}</BodyText>,
+      render: (p) => <BodyText>{p.gamesCount || 0}</BodyText>,
     },
     {
       key: "actions",
@@ -155,7 +155,7 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
               nameInput
             ) : (
               <Stack gap={2} style={{ minWidth: 0 }}>
-                <BodyText size="sm" fw={500}>
+                <BodyText fw={500}>
                   {p.name || unnamed}
                 </BodyText>
                 <Group gap="sm">

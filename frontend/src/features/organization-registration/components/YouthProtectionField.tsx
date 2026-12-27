@@ -34,7 +34,7 @@ export function YouthProtectionField({ declaration, value, onChange, showErrors,
   return (
     <Stack gap="sm">
       <CardTitle>{t("organizationRegistration.youthProtection.title")}</CardTitle>
-      <BodyText size="sm">{intro ?? t("organizationRegistration.youthProtection.intro")}</BodyText>
+      <BodyText>{intro ?? t("organizationRegistration.youthProtection.intro")}</BodyText>
       <RuleSuggestions value={value} onPick={onChange} />
       <Textarea
         label={t("organizationRegistration.youthProtection.fieldLabel")}
@@ -48,8 +48,8 @@ export function YouthProtectionField({ declaration, value, onChange, showErrors,
       />
       <Alert color="blue" variant="light" icon={<IconInfoCircle size={16} />}>
         <Stack gap={4}>
-          <BodyText size="sm">{t("organizationRegistration.youthProtection.changeHint")}</BodyText>
-          <BodyText size="sm">{t("organizationRegistration.youthProtection.responsibilityHint")}</BodyText>
+          <BodyText>{t("organizationRegistration.youthProtection.changeHint")}</BodyText>
+          <BodyText>{t("organizationRegistration.youthProtection.responsibilityHint")}</BodyText>
         </Stack>
       </Alert>
     </Stack>

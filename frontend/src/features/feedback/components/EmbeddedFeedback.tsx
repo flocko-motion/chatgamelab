@@ -1,6 +1,6 @@
 import { Center, Loader, Stack } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import { BodyText, ErrorText, SectionTitle } from "@components/typography";
+import { ErrorText, SectionTitle, LeadText } from "@components/typography";
 import { useEmbeddedFeedback } from "../hooks/useEmbeddedFeedback";
 import { FeedbackFields } from "./FeedbackFields";
 
@@ -21,7 +21,7 @@ export function EmbeddedFeedback({ sessionId, language }: EmbeddedFeedbackProps)
   if (saved) {
     return (
       <Center p="xl">
-        <BodyText>{t("feedback.player.thanks")}</BodyText>
+        <LeadText>{t("feedback.player.thanks")}</LeadText>
       </Center>
     );
   }

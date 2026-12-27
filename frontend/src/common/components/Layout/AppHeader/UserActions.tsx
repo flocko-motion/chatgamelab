@@ -1,7 +1,6 @@
 import {
   Group,
   UnstyledButton,
-  Text,
   Tooltip,
 } from "@mantine/core";
 import { useBranding } from "@/providers/branding";
@@ -14,6 +13,7 @@ import {
   IconKey,
   IconMail,
 } from "@tabler/icons-react";
+import { ItemText } from "@components/typography";
 import { LanguageSwitcher } from "../../LanguageSwitcher";
 import { DropdownMenu } from "../../DropdownMenu";
 import navClasses from "./DesktopNavigation.module.css";
@@ -68,9 +68,9 @@ export function UserActions({
             className={navClasses.navButton}
           >
             <IconMail size={18} />
-            <Text size="sm" fw={600}>
+            <ItemText fw={600}>
               {t("header.contact")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Tooltip>
         )}
@@ -128,9 +128,9 @@ export function UserActions({
             className={navClasses.navButton}
           >
             <IconLogout size={18} />
-            <Text size="sm" fw={600}>
+            <ItemText fw={600}>
               {t("header.leaveWorkshopMode")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Tooltip>
         <NotificationBell />

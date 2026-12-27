@@ -5,13 +5,12 @@ import {
   Container,
   Group,
   Stack,
-  Text,
   TextInput,
-  Title,
 } from "@mantine/core";
 import { IconAlertCircle, IconArrowRight } from "@tabler/icons-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { HelperText, SectionTitle } from "@components/typography";
 import { ActionButton } from "@/common/components/buttons/ActionButton";
 import { LanguageSwitcher } from "@/common/components/LanguageSwitcher";
 import { ROUTES } from "@/common/routes/routes";
@@ -96,10 +95,10 @@ export function EnterCodePage({ initialCode }: EnterCodePageProps) {
         <Card shadow="sm" padding="xl" radius="md" withBorder>
           <form onSubmit={handleSubmit}>
             <Stack gap="md">
-              <Title order={2}>{t("enterCode.title")}</Title>
-              <Text size="sm" c="dimmed">
+              <SectionTitle>{t("enterCode.title")}</SectionTitle>
+              <HelperText c="dimmed">
                 {t("enterCode.description")}
-              </Text>
+              </HelperText>
               <TextInput
                 value={input}
                 onChange={(e) => setInput(e.currentTarget.value)}

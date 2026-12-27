@@ -1,7 +1,7 @@
 import { Accordion, Badge, Center, Group, Loader, Paper, SegmentedControl, Stack, Textarea } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { PlayGameButton, TextButton } from "@components/buttons";
-import { BodyText, CardTitle, HelperText } from "@components/typography";
+import { CardTitle, HelperText, LeadText } from "@components/typography";
 import { useGamePlayOffers, type StartWishes } from "@/api/hooks";
 import type { Mode } from "@/api/types";
 import { useLaunchPrompts } from "../hooks/useLaunchPrompts";
@@ -47,7 +47,7 @@ export function AdvancedLaunchPanel({ game, onStart, onBack }: AdvancedLaunchPan
               <HelperText>{t("play.advanced.loading")}</HelperText>
             </Group>
           ) : launch.failed ? (
-            <BodyText>{t("play.advanced.unavailable")}</BodyText>
+            <LeadText>{t("play.advanced.unavailable")}</LeadText>
           ) : (
             <Accordion multiple variant="separated">
               {launch.prompts.map((prompt) => (

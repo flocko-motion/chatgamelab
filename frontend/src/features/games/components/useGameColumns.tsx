@@ -1,6 +1,7 @@
-import { Text, Tooltip } from "@mantine/core";
+import { Tooltip } from "@mantine/core";
 import { IconStar, IconStarFilled } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { HelperText } from "@components/typography";
 import type { GameView } from "@/api/types";
 import type { GameListSort } from "@/api/hooks";
 import type { ListColumn } from "@components/ListTable";
@@ -65,9 +66,9 @@ export function useGameColumns(state: GamesTableState): GameColumn[] {
       sortBy: "creator",
       visibleFrom: "md",
       render: (game) => (
-        <Text size="sm" c="gray.6" lineClamp={1}>
+        <HelperText c="gray.6" lineClamp={1}>
           {game.creatorName || "-"}
-        </Text>
+        </HelperText>
       ),
     },
     // workshopId comes only with games whose settings the caller may see.
@@ -91,9 +92,9 @@ export function useGameColumns(state: GamesTableState): GameColumn[] {
       sortBy: "playCount",
       visibleFrom: "md",
       render: (game) => (
-        <Text size="sm" c="gray.6" ta="center">
+        <HelperText c="gray.6" ta="center">
           {game.playCount}
-        </Text>
+        </HelperText>
       ),
     },
     visibility: {
@@ -114,9 +115,9 @@ export function useGameColumns(state: GamesTableState): GameColumn[] {
         const date = value ? new Date(value) : null;
         return (
           <Tooltip label={date?.toLocaleString()} withArrow disabled={!date}>
-            <Text size="sm" c="gray.6">
+            <HelperText c="gray.6">
               {date ? date.toLocaleDateString() : "-"}
-            </Text>
+            </HelperText>
           </Tooltip>
         );
       },

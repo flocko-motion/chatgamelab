@@ -9,7 +9,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { GameCover } from "@components/GameCover";
-import { CardTitle, HelperText, Label, SectionTitle } from "@components/typography";
+import { CardTitle, HelperText, Label, SectionTitle, FinePrint } from "@components/typography";
 import { pageSummary, pageTextKey, type EditorPage } from "../../lib/editorPages";
 import type { GameEditor } from "../../hooks/useGameEditor";
 import type { EditorNavigation } from "../../hooks/useEditorNavigation";
@@ -187,9 +187,9 @@ function Row({ icon, label, summary, done, next, plain, onOpen }: EntryProps) {
         </ThemeIcon>
         <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
           <Label>{label}</Label>
-          <HelperText size="xs" truncate>
+          <FinePrint truncate>
             {summary}
-          </HelperText>
+          </FinePrint>
         </Stack>
         {!plain && done !== undefined && <Check done={done} size={20} />}
         <IconChevronRight size={18} color="var(--mantine-color-gray-5)" aria-hidden />

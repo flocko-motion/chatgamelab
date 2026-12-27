@@ -40,7 +40,7 @@ function OrgSharesSection({ shares }: { shares: KeyShareView[] }) {
           const name = share.institution?.name || "-";
           return (
             <Group key={share.id} gap="sm" align="center">
-              <BodyText size="sm" fw={500}>{name}</BodyText>
+              <BodyText fw={500}>{name}</BodyText>
               {share.institution?.id && (
                 <UnstyledButton
                   onClick={() => navigate({ to: "/my-organization" })}
@@ -50,7 +50,7 @@ function OrgSharesSection({ shares }: { shares: KeyShareView[] }) {
                       size={16}
                       color="var(--mantine-color-accent-5)"
                     />
-                    <BodyText size="sm" c="accent.5" fw={500}>{t("apiKeys.shares.goToOrg")}</BodyText>
+                    <BodyText c="accent.5" fw={500}>{t("apiKeys.shares.goToOrg")}</BodyText>
                   </Group>
                 </UnstyledButton>
               )}
@@ -75,7 +75,7 @@ function SponsorshipsSection({ shares }: { shares: KeyShareView[] }) {
       <Stack gap={6} pl="md">
         {shares.map((share) => (
           <Group key={share.id} gap="sm" align="center" justify="space-between">
-            <BodyText size="sm">{share.game?.name || t("apiKeys.shares.unknownGame")}</BodyText>
+            <BodyText>{share.game?.name || t("apiKeys.shares.unknownGame")}</BodyText>
             {share.mayRevoke && (
               <DeleteIconButton
                 size="sm"
@@ -118,7 +118,7 @@ function GameSharesSection({ shares }: { shares: ShareLinkEntry[] }) {
             justify="space-between"
           >
             <Group gap="xs">
-              <BodyText size="sm" fw={500}>{share.game?.name || t("apiKeys.shares.unknownGame")}</BodyText>
+              <BodyText fw={500}>{share.game?.name || t("apiKeys.shares.unknownGame")}</BodyText>
               <Badge size="xs" variant="light" color="gray">
                 {source === "organization"
                   ? t("apiKeys.shares.context.organization")

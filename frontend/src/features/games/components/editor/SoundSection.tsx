@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Alert, Group, Input, Paper, SegmentedControl, Stack, Text, Textarea } from "@mantine/core";
+import { Alert, Group, Input, Paper, SegmentedControl, Stack, Textarea } from "@mantine/core";
 import { IconAlertCircle, IconRefresh } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { DangerButton, GenericButtonWithText, TextButton } from "@components/buttons";
 import { ChangedField } from "@components/SettingField";
-import { CardTitle, HelperText } from "@components/typography";
+import { CardTitle, HelperText, ItemText } from "@components/typography";
 import { lockedUnless } from "../../lib/locked";
 import { genreWording } from "../../lib/editorPages";
 import { useGenreFields, useVoiceSlots, voiceChoice, withVoice } from "../../hooks/useGenreFields";
@@ -115,7 +115,7 @@ export function SoundSection({ editor, preview }: { editor: GameEditor; preview:
             {confirming && (
               <Alert color="orange" variant="light">
                 <Stack gap="xs">
-                  <Text size="sm">{t("games.editor.sound.newVoiceConfirm")}</Text>
+                  <ItemText>{t("games.editor.sound.newVoiceConfirm")}</ItemText>
                   <Group gap="xs">
                     <DangerButton
                       onClick={() => {

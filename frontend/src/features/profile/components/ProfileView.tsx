@@ -3,8 +3,6 @@ import {
   Group,
   SimpleGrid,
   Stack,
-  Text,
-  Title,
   ThemeIcon,
   Badge,
   Skeleton,
@@ -21,6 +19,7 @@ import {
   IconTrophy,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { CardTitle, EmphasisText, FinePrint, HelperText, LeadText, SectionTitle } from "@components/typography";
 
 import { useAuth } from "@/providers/AuthProvider";
 import { AgeGroupSetting } from "@/common/components/AgeGroupSetting";
@@ -85,7 +84,7 @@ export function ProfileView() {
 
         <Stack gap="xs" style={{ flex: 1 }}>
           <Group gap="sm" align="center">
-            <Title order={2}>{backendUser.name}</Title>
+            <SectionTitle>{backendUser.name}</SectionTitle>
             {userIsAdmin && (
               <Badge
                 variant="filled"
@@ -98,13 +97,13 @@ export function ProfileView() {
             )}
           </Group>
           {backendUser.email && (
-            <Text c="dimmed" size="sm">
+            <HelperText c="dimmed">
               {backendUser.email}
-            </Text>
+            </HelperText>
           )}
-          <Text size="sm" c="dimmed">
+          <HelperText c="dimmed">
             {t("profile.memberSince")}: {memberSince}
-          </Text>
+          </HelperText>
         </Stack>
       </Group>
     </Card>
@@ -117,7 +116,7 @@ export function ProfileView() {
           <ThemeIcon variant="light" size="lg" color="accent">
             <IconChartBar size={20} />
           </ThemeIcon>
-          <Title order={3}>{t("profile.statisticsSection")}</Title>
+          <CardTitle>{t("profile.statisticsSection")}</CardTitle>
         </Group>
 
         <SimpleGrid cols={{ base: 2, sm: 4 }} spacing="md">
@@ -130,13 +129,13 @@ export function ProfileView() {
                 {statsLoading ? (
                   <Skeleton height={28} width={40} />
                 ) : (
-                  <Text size="xl" fw={700}>
+                  <EmphasisText c="inherit" fw={700}>
                     {stat.value}
-                  </Text>
+                  </EmphasisText>
                 )}
-                <Text size="xs" c="dimmed">
+                <FinePrint c="dimmed">
                   {stat.label}
-                </Text>
+                </FinePrint>
               </Stack>
             </Card>
           ))}
@@ -157,23 +156,23 @@ export function ProfileView() {
               <ThemeIcon variant="light" size="lg" color="accent">
                 <IconSchool size={20} />
               </ThemeIcon>
-              <Title order={3}>{t("profile.workshopSection")}</Title>
+              <CardTitle>{t("profile.workshopSection")}</CardTitle>
             </Group>
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
               <Stack gap="xs">
-                <Text size="sm" c="dimmed">
+                <HelperText c="dimmed">
                   {t("guest.workshop")}
-                </Text>
-                <Text fw={500}>{backendUser.role?.workshop?.name ?? "-"}</Text>
+                </HelperText>
+                <LeadText c="inherit" fw={500}>{backendUser.role?.workshop?.name ?? "-"}</LeadText>
               </Stack>
               <Stack gap="xs">
-                <Text size="sm" c="dimmed">
+                <HelperText c="dimmed">
                   {t("profile.organization")}
-                </Text>
-                <Text fw={500}>
+                </HelperText>
+                <LeadText c="inherit" fw={500}>
                   {backendUser.role?.institution?.name ??
                     t("profile.noOrganization")}
-                </Text>
+                </LeadText>
               </Stack>
             </SimpleGrid>
           </Stack>
@@ -194,25 +193,25 @@ export function ProfileView() {
             <ThemeIcon variant="light" size="lg" color="accent">
               <IconBuilding size={20} />
             </ThemeIcon>
-            <Title order={3}>{t("profile.organizationSection")}</Title>
+            <CardTitle>{t("profile.organizationSection")}</CardTitle>
           </Group>
 
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
             <Stack gap="xs">
-              <Text size="sm" c="dimmed">
+              <HelperText c="dimmed">
                 {t("profile.organization")}
-              </Text>
-              <Text fw={500}>
+              </HelperText>
+              <LeadText c="inherit" fw={500}>
                 {hasOrganization
                   ? backendUser.role?.institution?.name
                   : t("profile.noOrganization")}
-              </Text>
+              </LeadText>
             </Stack>
 
             <Stack gap="xs">
-              <Text size="sm" c="dimmed">
+              <HelperText c="dimmed">
                 {t("profile.role")}
-              </Text>
+              </HelperText>
               {userRole !== undefined ? (
                 <Badge
                   variant={userIsAdmin ? "filled" : "light"}
@@ -222,7 +221,7 @@ export function ProfileView() {
                   {translateRole(backendUser.role?.role)}
                 </Badge>
               ) : (
-                <Text fw={500}>{t("profile.noRole")}</Text>
+                <LeadText c="inherit" fw={500}>{t("profile.noRole")}</LeadText>
               )}
             </Stack>
           </SimpleGrid>
@@ -236,7 +235,7 @@ export function ProfileView() {
             <ThemeIcon variant="light" size="lg" color="accent">
               <IconShieldCheck size={20} />
             </ThemeIcon>
-            <Title order={3}>{t("profile.ageGroupSection")}</Title>
+            <CardTitle>{t("profile.ageGroupSection")}</CardTitle>
           </Group>
           <AgeGroupSetting />
         </Stack>

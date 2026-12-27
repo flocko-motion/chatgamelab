@@ -39,7 +39,7 @@ export function OrgKeyDetails({ shareId }: { shareId: string }) {
             <Group key={gameShare.id} gap="sm" align="center" justify="space-between" wrap="nowrap">
               <Stack gap={2} style={{ minWidth: 0, flex: 1 }}>
                 <Group gap="xs" wrap="wrap">
-                  <BodyText size="sm" fw={500}>
+                  <BodyText fw={500}>
                     {gameShare.gameName || t("apiKeys.shares.unknownGame")}
                   </BodyText>
                   <Badge size="xs" variant="light" color="gray">

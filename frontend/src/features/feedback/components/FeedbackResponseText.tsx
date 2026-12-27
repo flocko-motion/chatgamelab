@@ -44,7 +44,7 @@ function Answers({ answers }: Pick<FeedbackResponseDetailView, "answers">) {
         <div key={a.questionId}>
           <Label>{a.question}</Label>
           <div className={classes.answer}>
-            <BodyText size="sm">{a.values.join("\n")}</BodyText>
+            <BodyText>{a.values.join("\n")}</BodyText>
           </div>
         </div>
       ))}

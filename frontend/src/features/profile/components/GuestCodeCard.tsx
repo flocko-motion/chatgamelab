@@ -5,10 +5,10 @@ import {
   Skeleton,
   Stack,
   ThemeIcon,
-  Title,
 } from "@mantine/core";
 import { IconAlertCircle, IconKey } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { CardTitle } from "@components/typography";
 
 import { useOwnGuestCode } from "@/api/hooks";
 import { GuestCodeDisplay } from "@components/share";
@@ -25,7 +25,7 @@ export function GuestCodeCard() {
           <ThemeIcon variant="light" size="lg" color="accent">
             <IconKey size={20} />
           </ThemeIcon>
-          <Title order={3}>{t("profile.guestCode.title")}</Title>
+          <CardTitle>{t("profile.guestCode.title")}</CardTitle>
         </Group>
 
         {isLoading && <Skeleton height={160} />}

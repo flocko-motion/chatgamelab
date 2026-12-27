@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { GameView } from "@/api/types";
 import { GameCover } from "@components/GameCover";
 import { DangerButton } from "@components/buttons";
-import { BodyText, HelperText } from "@components/typography";
+import { HelperText, LeadText } from "@components/typography";
 import { DownloadSection } from "./DownloadSection";
 import classes from "./GameEditor.module.css";
 
@@ -42,7 +42,7 @@ export function DeletePage({ game, name, deleting, onDelete, othersWorkshopGame,
       <div className={classes.fading}>
         <GameCover game={game} />
       </div>
-      <BodyText>{t("games.editor.delete.whatGoes", { name })}</BodyText>
+      <LeadText>{t("games.editor.delete.whatGoes", { name })}</LeadText>
       <Paper withBorder radius="md" p="md">
         <DownloadSection game={game} />
       </Paper>

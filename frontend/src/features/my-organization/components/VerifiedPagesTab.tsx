@@ -107,7 +107,7 @@ export function VerifiedPagesTab({ state }: { state: VerifiedPagesTabState }) {
         title={t("myOrganization.verifiedPages.removeTitle")}
       >
         <Stack gap="md">
-          <BodyText size="sm">
+          <BodyText>
             {t("myOrganization.verifiedPages.removeWarning", {
               page: state.removing?.pageUrl ?? "",
             })}

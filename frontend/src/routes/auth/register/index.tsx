@@ -85,7 +85,7 @@ function RegisterComponent() {
               <SectionTitle>
                 {t("registerPage.title", "Create Your Account")}
               </SectionTitle>
-              <BodyText size="sm">
+              <BodyText>
                 {t("registerPage.chooseType")}
               </BodyText>
             </Stack>
@@ -135,7 +135,7 @@ function RegisterComponent() {
               <SectionTitle>
                 {t("registerPage.title", "Create Your Account")}
               </SectionTitle>
-              <BodyText size="sm">
+              <BodyText>
                 {t(
                   "registerPage.description",
                   "We use Auth0 as our authentication provider to manage user accounts. You will be redirected to Auth0 to create your account, then returned here to complete your profile.",
@@ -147,7 +147,7 @@ function RegisterComponent() {
 
             <Checkbox
               label={
-                <BodyText size="sm" component="span">
+                <BodyText component="span">
                   {t("registerPage.agreePrefix", "I agree to the")}{" "}
                   <Anchor
                     href={branding.termsUrl}
@@ -209,7 +209,7 @@ function RegisterComponent() {
                 color="var(--mantine-color-blue-6)"
               />
               <SectionTitle>{t("registerPage.organizationTitle")}</SectionTitle>
-              <BodyText size="sm">{t("registerPage.organizationIntro")}</BodyText>
+              <BodyText>{t("registerPage.organizationIntro")}</BodyText>
             </Stack>
             <List size="sm" spacing="xs" type="ordered">
               <List.Item>{t("registerPage.organizationStep1")}</List.Item>

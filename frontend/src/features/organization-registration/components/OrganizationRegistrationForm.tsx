@@ -185,7 +185,7 @@ export function OrganizationRegistrationForm({
               />
               <Checkbox
                 label={
-                  <BodyText size="sm" component="span">
+                  <BodyText component="span">
                     {t("registerPage.agreePrefix")}{" "}
                     <Anchor href={branding.termsUrl} target="_blank" rel="noopener noreferrer" size="sm">
                       {t("registerPage.termsOfService")}

@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
-import { Center, Loader, Text } from '@mantine/core';
+import { Center, Loader } from '@mantine/core';
+import { StatusText } from '@components/typography';
 import { ROUTES } from '@/common/routes/routes';
 import { authLogger } from '@/config/logger';
 
@@ -33,7 +34,7 @@ function Auth0LogoutCallback() {
     <Center h="100vh">
       <div style={{ textAlign: 'center' }}>
         <Loader size="lg" mb="md" />
-        <Text size="lg">Completing logout...</Text>
+        <StatusText>Completing logout...</StatusText>
       </div>
     </Center>
   );

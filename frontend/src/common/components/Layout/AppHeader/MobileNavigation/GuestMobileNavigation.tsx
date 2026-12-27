@@ -4,7 +4,6 @@ import {
   Divider,
   Group,
   UnstyledButton,
-  Text,
   useMantineTheme,
 } from "@mantine/core";
 import { useBranding } from "@/providers/branding";
@@ -13,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../../../providers/AuthProvider";
 import { IconMail, IconLogout, IconUser } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
+import { FinePrint, ItemText, LeadText } from "@components/typography";
 import { ROUTES } from "@/common/routes/routes";
 import { LanguageSwitcher } from "../../../LanguageSwitcher";
 import { VersionDisplay } from "../../../VersionDisplay";
@@ -43,9 +43,9 @@ export function GuestMobileNavigation({
     modals.openConfirmModal({
       title: tAuth("guest.leaveConfirm.title"),
       children: (
-        <Text size="sm">
+        <ItemText>
           {tAuth("guest.leaveConfirm.message")}
-        </Text>
+        </ItemText>
       ),
       labels: {
         confirm: tAuth("guest.leaveConfirm.confirm"),
@@ -91,9 +91,9 @@ export function GuestMobileNavigation({
               }}
             >
               {item.icon}
-              <Text size="md" fw={500}>
+              <LeadText c="inherit" fw={500}>
                 {item.label}
-              </Text>
+              </LeadText>
             </UnstyledButton>
           ))}
         </Stack>
@@ -106,22 +106,22 @@ export function GuestMobileNavigation({
         <Stack gap="xs" px="md" py="sm">
           {workshopName && (
             <Group gap="xs">
-              <Text size="xs" c="dimmed">
+              <FinePrint c="dimmed">
                 {tAuth("guest.workshop")}:
-              </Text>
-              <Text size="sm" fw={500} c={theme.other.layout.text}>
+              </FinePrint>
+              <ItemText fw={500} c={theme.other.layout.text}>
                 {workshopName}
-              </Text>
+              </ItemText>
             </Group>
           )}
           {organizationName && (
             <Group gap="xs">
-              <Text size="xs" c="dimmed">
+              <FinePrint c="dimmed">
                 {tAuth("guest.organization")}:
-              </Text>
-              <Text size="sm" fw={500} c={theme.other.layout.text}>
+              </FinePrint>
+              <ItemText fw={500} c={theme.other.layout.text}>
                 {organizationName}
-              </Text>
+              </ItemText>
             </Group>
           )}
         </Stack>
@@ -147,9 +147,9 @@ export function GuestMobileNavigation({
             }}
           >
             <IconMail size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.contact")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
           )}
 
@@ -169,9 +169,9 @@ export function GuestMobileNavigation({
             }}
           >
             <IconUser size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.profile")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
 
           {/* Leave Workshop */}
@@ -188,9 +188,9 @@ export function GuestMobileNavigation({
             }}
           >
             <IconLogout size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {tAuth("guest.leaveWorkshop")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Stack>
 

@@ -1,7 +1,7 @@
 import { Box, Stack } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { GameCover } from "@components/GameCover";
-import { BodyText, CardTitle, HelperText } from "@components/typography";
+import { BodyText, CardTitle, HelperText, FinePrint, LeadText } from "@components/typography";
 import type { PlayedGame } from "../hooks/usePlayedGame";
 
 /**
@@ -29,9 +29,9 @@ export function PlayedGameIntro({ game }: { game: PlayedGame }) {
           </HelperText>
         )}
       </Stack>
-      {game.description && <BodyText lineClamp={3}>{game.description}</BodyText>}
-      {howItWorks && <BodyText size="sm">{howItWorks}</BodyText>}
-      <HelperText size="xs">{t("play.intro.aiNotice")}</HelperText>
+      {game.description && <LeadText lineClamp={3}>{game.description}</LeadText>}
+      {howItWorks && <BodyText>{howItWorks}</BodyText>}
+      <FinePrint>{t("play.intro.aiNotice")}</FinePrint>
     </Stack>
   );
 }

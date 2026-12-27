@@ -3,7 +3,7 @@ import { Alert, Chip, Group, Modal, NumberInput, SimpleGrid, Stack, TextInput } 
 import { useTranslation } from "react-i18next";
 import { ActionButton, CancelButton, TextButton } from "@components/buttons";
 import { ChangedField } from "@components/SettingField";
-import { BodyText, HelperText, Label } from "@components/typography";
+import { BodyText, Label, FinePrint } from "@components/typography";
 import type { Medium, Price } from "@/api/types";
 import { useConfirmLeave, useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 import { PriceLine } from "./PriceLine";
@@ -141,16 +141,16 @@ function EntryForm({ page, draft, onClose }: { page: EngineModelsPage; draft: En
         <Label>{t("serverSettings.models.entry.prices")}</Label>
         {listed ? (
           <>
-            <HelperText size="xs">
+            <FinePrint>
               {t("serverSettings.models.entry.pricesListed", { source: facts.source, date: facts.read })}
-            </HelperText>
-            <BodyText size="sm">
+            </FinePrint>
+            <BodyText>
               <PriceLine price={price} />
             </BodyText>
           </>
         ) : (
           <>
-            <HelperText size="xs">{t("serverSettings.models.entry.pricesHint")}</HelperText>
+            <FinePrint>{t("serverSettings.models.entry.pricesHint")}</FinePrint>
             <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm" verticalSpacing="xs">
               {PRICE_FIELDS.map((field) => (
                 <ChangedField key={field} changed={!!row && priceChanged(field)}>
@@ -182,14 +182,14 @@ function EntryForm({ page, draft, onClose }: { page: EngineModelsPage; draft: En
       </ChangedField>
 
       {row?.default && !listed && (
-        <HelperText size="xs">
+        <FinePrint>
           {t("serverSettings.models.entry.codeRead", { date: row.default.read, source: row.default.source })}
-        </HelperText>
+        </FinePrint>
       )}
 
       {page.entryError !== null && (
         <Alert color="red" title={t("serverSettings.models.refused")}>
-          <BodyText size="sm">{page.entryError}</BodyText>
+          <BodyText>{page.entryError}</BodyText>
         </Alert>
       )}
 

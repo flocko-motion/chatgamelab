@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { FieldSize } from "@components/FieldSize";
 import { DangerButton } from "@components/buttons";
 import { SettingChoice } from "@components/SettingField";
-import { HelperText } from "@components/typography";
+import { FinePrint } from "@components/typography";
 import { getAiQualityTierOptions, normalizeAiQualityTier } from "@/common/lib/aiQualityTier";
 import type { ServerSettingsState } from "../hooks/useServerSettings";
 import { SettingsCard } from "./SettingsCard";
@@ -97,7 +97,7 @@ export function AiSettings({ state }: { state: ServerSettingsState }) {
               />
             )}
           </SettingChoice>
-          <HelperText size="xs">{t("aiQualityTier.newSessionsOnly")}</HelperText>
+          <FinePrint>{t("aiQualityTier.newSessionsOnly")}</FinePrint>
         </SettingsCard>
       </Stack>
     </FieldSize>
@@ -111,20 +111,20 @@ function KeyHealth({ working }: { working?: boolean }) {
     return (
       <Group gap={4}>
         <IconCircleCheck size={16} color="var(--mantine-color-green-6)" />
-        <HelperText size="xs" c="green">{t("serverSettings.freeUseKey.working")}</HelperText>
+        <FinePrint c="green">{t("serverSettings.freeUseKey.working")}</FinePrint>
       </Group>
     );
   if (working === false)
     return (
       <Group gap={4}>
         <IconCircleX size={16} color="var(--mantine-color-red-6)" />
-        <HelperText size="xs" c="red">{t("serverSettings.freeUseKey.notWorking")}</HelperText>
+        <FinePrint c="red">{t("serverSettings.freeUseKey.notWorking")}</FinePrint>
       </Group>
     );
   return (
     <Group gap={4}>
       <IconCircleMinus size={16} color="var(--mantine-color-gray-5)" />
-      <HelperText size="xs">{t("serverSettings.freeUseKey.untested")}</HelperText>
+      <FinePrint>{t("serverSettings.freeUseKey.untested")}</FinePrint>
     </Group>
   );
 }

@@ -12,8 +12,6 @@ import {
   SimpleGrid,
   Spoiler,
   Stack,
-  Text,
-  Title,
 } from "@mantine/core";
 import {
   IconCopy,
@@ -25,6 +23,7 @@ import {
 } from "@tabler/icons-react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { CardTitle, FinePrint, HelperText, LeadText, PageTitle, SubsectionTitle } from "@components/typography";
 import { usePublicWorkshop, usePublicWorkshopGameFile } from "@/api/hooks";
 import type {
   PublicWorkshopGame,
@@ -106,10 +105,10 @@ export function PublicWorkshopPage({
         <Card shadow="sm" padding="xl" radius="md" withBorder>
           <Stack gap="md" align="center" ta="center">
             <IconWorldOff size={40} color="var(--mantine-color-gray-5)" />
-            <Title order={3}>{t("publicWorkshop.unavailable.title")}</Title>
-            <Text size="sm" c="dimmed">
+            <CardTitle c="inherit">{t("publicWorkshop.unavailable.title")}</CardTitle>
+            <HelperText c="dimmed">
               {t("publicWorkshop.unavailable.message")}
-            </Text>
+            </HelperText>
             <Button component={Link} to={ROUTES.HOME} variant="light">
               {t("publicWorkshop.unavailable.home")}
             </Button>
@@ -125,15 +124,15 @@ export function PublicWorkshopPage({
     <Container size="md" py="xl">
       <Stack gap="xl">
         <Stack gap="xs">
-          <Title order={1}>{page.name}</Title>
+          <PageTitle c="inherit">{page.name}</PageTitle>
           <AboutSite />
           {page.description && (
-            <Text style={{ whiteSpace: "pre-line" }}>{page.description}</Text>
+            <LeadText c="inherit" style={{ whiteSpace: "pre-line" }}>{page.description}</LeadText>
           )}
         </Stack>
 
         <Stack gap="sm">
-          <Title order={3}>{t("publicWorkshop.gamesTitle")}</Title>
+          <CardTitle c="inherit">{t("publicWorkshop.gamesTitle")}</CardTitle>
           {games.length === 0 ? (
             <Alert color="gray" variant="light">
               {t("publicWorkshop.noGames")}
@@ -179,16 +178,16 @@ function AboutSite() {
 
   return (
     <Stack gap={2}>
-      <Text size="sm" c="dimmed">
+      <HelperText c="dimmed">
         {t("publicWorkshop.about.oneLiner")}
-      </Text>
+      </HelperText>
       <Spoiler
         maxHeight={0}
         showLabel={t("publicWorkshop.about.more")}
         hideLabel={t("publicWorkshop.about.less")}
         styles={{ control: { fontSize: "var(--mantine-font-size-sm)" } }}
       >
-        <Text size="sm" c="dimmed" mt="xs">
+        <HelperText c="dimmed" mt="xs">
           {t("publicWorkshop.about.details")}{" "}
           <Anchor
             href={branding.websiteUrl}
@@ -198,7 +197,7 @@ function AboutSite() {
           >
             {t("publicWorkshop.about.link")}
           </Anchor>
-        </Text>
+        </HelperText>
       </Spoiler>
     </Stack>
   );
@@ -212,7 +211,7 @@ function FurtherReading({ links }: { links: PublicWorkshopLink[] }) {
 
   return (
     <Stack gap="sm">
-      <Title order={3}>{t("publicWorkshop.links.title")}</Title>
+      <CardTitle c="inherit">{t("publicWorkshop.links.title")}</CardTitle>
       <Stack gap="xs">
         {links.map((link) => (
           <Card key={link.url} withBorder radius="md" padding="md">
@@ -225,9 +224,9 @@ function FurtherReading({ links }: { links: PublicWorkshopLink[] }) {
               {link.title}
             </Anchor>
             {link.description && (
-              <Text size="sm" c="dimmed">
+              <HelperText c="dimmed">
                 {link.description}
-              </Text>
+              </HelperText>
             )}
           </Card>
         ))}
@@ -244,10 +243,10 @@ function CallToAction() {
     <Card withBorder radius="md" padding="lg">
       <Stack gap="xs" align="center" ta="center">
         <IconSparkles size={28} />
-        <Title order={3}>{t("publicWorkshop.cta.title")}</Title>
-        <Text size="sm" c="dimmed">
+        <CardTitle c="inherit">{t("publicWorkshop.cta.title")}</CardTitle>
+        <HelperText c="dimmed">
           {t("publicWorkshop.cta.text")}
-        </Text>
+        </HelperText>
         <Button component={Link} to={ROUTES.AUTH_REGISTER} mt="xs">
           {t("publicWorkshop.cta.button")}
         </Button>
@@ -280,11 +279,11 @@ function PublicGameCard({
   return (
     <Card shadow="sm" padding="lg" radius="md" withBorder>
       <Stack gap="sm" h="100%">
-        <Title order={4}>{game.name}</Title>
+        <SubsectionTitle c="inherit">{game.name}</SubsectionTitle>
         {game.description && (
-          <Text size="sm" c="dimmed" style={{ whiteSpace: "pre-line" }}>
+          <HelperText c="dimmed" style={{ whiteSpace: "pre-line" }}>
             {game.description}
-          </Text>
+          </HelperText>
         )}
         <Stack gap={4} mt="auto">
           {play && (
@@ -304,14 +303,14 @@ function PublicGameCard({
                   {t("publicWorkshop.play")}
                 </Button>
               )}
-              <Text size="xs" c="dimmed" ta="center">
+              <FinePrint c="dimmed" ta="center">
                 {exhausted
                   ? t("publicWorkshop.playExhausted")
                   : t("publicWorkshop.playRemaining", {
                       remaining: play.remaining,
                       limit: play.limit,
                     })}
-              </Text>
+              </FinePrint>
             </>
           )}
           {!playAvailable && (
@@ -319,9 +318,9 @@ function PublicGameCard({
               <Button leftSection={<IconPlayerPlay size={16} />} disabled>
                 {t("publicWorkshop.play")}
               </Button>
-              <Text size="xs" c="dimmed" ta="center">
+              <FinePrint c="dimmed" ta="center">
                 {t("publicWorkshop.playNoKey")}
-              </Text>
+              </FinePrint>
             </>
           )}
           {/* Side by side while both fit, else one full-width row each. */}

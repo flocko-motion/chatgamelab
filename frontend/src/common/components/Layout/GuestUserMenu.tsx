@@ -1,7 +1,6 @@
 import {
   Group,
   Stack,
-  Text,
   UnstyledButton,
   useMantineTheme,
   Popover,
@@ -18,6 +17,7 @@ import {
 } from "@tabler/icons-react";
 import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
+import { FinePrint, ItemText } from "@components/typography";
 import { useAuth } from "../../../providers/AuthProvider";
 import { UserAvatar } from "../UserAvatar";
 import { ROUTES } from "@/common/routes/routes";
@@ -50,7 +50,7 @@ export function GuestUserMenu({
     modals.openConfirmModal({
       title: tAuth("guest.leaveConfirm.title"),
       children: (
-        <Text size="sm">{tAuth("guest.leaveConfirm.message")}</Text>
+        <ItemText>{tAuth("guest.leaveConfirm.message")}</ItemText>
       ),
       labels: {
         confirm: tAuth("guest.leaveConfirm.confirm"),
@@ -84,12 +84,12 @@ export function GuestUserMenu({
           <Group gap="sm" wrap="nowrap">
             <UserAvatar name={userName} size="lg" />
             <Box style={{ flex: 1, minWidth: 0 }}>
-              <Text fw={600} size="sm" truncate>
+              <ItemText fw={600} truncate>
                 {userName}
-              </Text>
-              <Text size="xs" c="dimmed">
+              </ItemText>
+              <FinePrint c="dimmed">
                 {tAuth("guest.role")}
-              </Text>
+              </FinePrint>
             </Box>
           </Group>
 
@@ -103,12 +103,12 @@ export function GuestUserMenu({
                 style={{ color: theme.colors.accent[6], flexShrink: 0 }}
               />
               <Box style={{ flex: 1, minWidth: 0 }}>
-                <Text size="xs" c="dimmed">
+                <FinePrint c="dimmed">
                   {tAuth("guest.workshop")}
-                </Text>
-                <Text size="sm" fw={500} truncate>
+                </FinePrint>
+                <ItemText fw={500} truncate>
                   {workshopName}
-                </Text>
+                </ItemText>
               </Box>
             </Group>
           )}
@@ -121,12 +121,12 @@ export function GuestUserMenu({
                 style={{ color: theme.colors.violet[6], flexShrink: 0 }}
               />
               <Box style={{ flex: 1, minWidth: 0 }}>
-                <Text size="xs" c="dimmed">
+                <FinePrint c="dimmed">
                   {tAuth("guest.organization")}
-                </Text>
-                <Text size="sm" fw={500} truncate>
+                </FinePrint>
+                <ItemText fw={500} truncate>
                   {organizationName}
-                </Text>
+                </ItemText>
               </Box>
             </Group>
           )}
@@ -156,9 +156,9 @@ export function GuestUserMenu({
             }}
           >
             <IconUser size={16} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.profile")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
 
           {/* Leave workshop button */}
@@ -183,9 +183,9 @@ export function GuestUserMenu({
             }}
           >
             <IconDoorExit size={16} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {tAuth("guest.leaveWorkshop")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Stack>
       </Popover.Dropdown>

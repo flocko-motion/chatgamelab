@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Container, Title, Text, Stack, Alert } from "@mantine/core";
+import { Container, Stack, Alert } from "@mantine/core";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { HelperText, SectionTitle } from "@components/typography";
 import { useAuth } from "@/providers/AuthProvider";
 import { useWorkshopMode } from "@/providers/WorkshopModeProvider";
 import { getUserInstitutionId, Role, hasRole } from "@/common/lib/roles";
@@ -72,11 +73,11 @@ function WorkshopSettingsPage() {
       <Stack gap="lg">
         {/* Header */}
         <Stack gap={0}>
-          <Title order={2}>{t("myWorkshop:settings.title")}</Title>
+          <SectionTitle c="inherit">{t("myWorkshop:settings.title")}</SectionTitle>
           {activeWorkshopName && (
-            <Text c="dimmed" size="sm">
+            <HelperText c="dimmed">
               {activeWorkshopName}
-            </Text>
+            </HelperText>
           )}
         </Stack>
 

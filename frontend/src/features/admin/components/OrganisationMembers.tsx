@@ -23,7 +23,7 @@ export function OrganisationMembers({ org }: { org: OrganisationView }) {
     modals.openConfirmModal({
       title: t("admin.organizations.removeMember"),
       children: (
-        <BodyText size="sm">
+        <BodyText>
           {t("admin.organizations.removeMemberConfirm", {
             name: member.name || member.email || "?",
           })}
@@ -58,7 +58,7 @@ export function OrganisationMembers({ org }: { org: OrganisationView }) {
       key: "name",
       header: t("admin.organizations.memberName"),
       sortBy: "name",
-      render: (member) => <BodyText size="sm">{member.name || "-"}</BodyText>,
+      render: (member) => <BodyText>{member.name || "-"}</BodyText>,
     },
     email: {
       key: "email",
@@ -85,7 +85,7 @@ export function OrganisationMembers({ org }: { org: OrganisationView }) {
     <Card withBorder padding="sm" radius="md">
       <Group justify="space-between" wrap="nowrap">
         <Stack gap={2} style={{ minWidth: 0 }}>
-          <BodyText size="sm" fw={500}>
+          <BodyText fw={500}>
             {member.name || "-"}
           </BodyText>
           {member.email && <HelperText>{member.email}</HelperText>}

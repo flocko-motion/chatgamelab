@@ -62,7 +62,7 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
           {panel.pageUrl && (
             <Stack gap={2}>
               <Label>{t("games.editor.embed.page")}</Label>
-              <BodyText size="sm">{panel.pageUrl}</BodyText>
+              <BodyText>{panel.pageUrl}</BodyText>
               <HelperText>{t("games.editor.embed.pageHint")}</HelperText>
             </Stack>
           )}

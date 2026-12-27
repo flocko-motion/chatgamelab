@@ -1,5 +1,5 @@
 import { Title } from '@mantine/core';
-import type { ReactNode } from 'react';
+import type { SizedTitleProps } from './types';
 
 /**
  * SectionTitle - Heading for a section within a page
@@ -16,14 +16,13 @@ import type { ReactNode } from 'react';
  * <SectionTitle>Settings</SectionTitle>
  */
 
-export interface SectionTitleProps {
-  children: ReactNode;
+export interface SectionTitleProps extends SizedTitleProps {
   accent?: boolean;
 }
 
-export function SectionTitle({ children, accent = false }: SectionTitleProps) {
+export function SectionTitle({ children, accent = false, c, ta }: SectionTitleProps) {
   return (
-    <Title order={2} c={accent ? 'accent.9' : 'gray.9'}>
+    <Title order={2} c={c ?? (accent ? 'accent.9' : 'gray.9')} ta={ta}>
       {children}
     </Title>
   );

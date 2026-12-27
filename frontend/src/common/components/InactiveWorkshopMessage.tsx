@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Stack, Text, Card, Center, Button, Divider } from "@mantine/core";
+import { Stack, Card, Center, Button, Divider } from "@mantine/core";
 import { IconSchoolOff, IconQrcode } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { EmphasisText, ItemText, LeadText } from "@components/typography";
 
 import { GuestCodeDisplay } from "./share";
 import { rememberedGuestCode } from "@/providers/AuthProvider";
@@ -25,21 +26,21 @@ export function InactiveWorkshopMessage({
       <Card shadow="md" p="xl" radius="md" withBorder maw={700} w="100%">
         <Stack align="center" gap="lg">
           <IconSchoolOff size={64} color="var(--mantine-color-orange-5)" />
-          <Text size="xl" fw={600} ta="center">
+          <EmphasisText c="inherit" fw={600} ta="center">
             {t("workshop.inactive.title")}
-          </Text>
-          <Text c="dimmed" ta="center">
+          </EmphasisText>
+          <LeadText c="dimmed" ta="center">
             {t("workshop.inactive.description")}
-          </Text>
+          </LeadText>
 
           {/* The code cannot be fetched here - the backend answers 403 before any
               handler runs - but the browser still holds it, and logging out throws
               it away. Offer it before that button. */}
-          <Text size="sm" ta="center" fw={500}>
+          <ItemText ta="center" fw={500}>
             {token
               ? t("workshop.inactive.photoFirst")
               : t("workshop.inactive.noCode")}
-          </Text>
+          </ItemText>
 
           {token && !showCode && (
             <Button

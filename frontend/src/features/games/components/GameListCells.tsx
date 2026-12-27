@@ -1,4 +1,4 @@
-import { Badge, Group, Stack, Text, Tooltip } from "@mantine/core";
+import { Badge, Group, Stack, Tooltip } from "@mantine/core";
 import {
   IconHeartFilled,
   IconLock,
@@ -7,6 +7,7 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FinePrint, ItemText } from "@components/typography";
 import type { GameView } from "@/api/types";
 import { GameCover } from "@components/GameCover";
 
@@ -27,9 +28,9 @@ export function GameNameCell({
       </div>
       <Stack gap={2} style={{ minWidth: 0 }}>
         <Group gap="xs" wrap="nowrap">
-          <Text fw={600} size="sm" c="gray.8" lineClamp={1}>
+          <ItemText fw={600} c="gray.8" lineClamp={1}>
             {game.name}
-          </Text>
+          </ItemText>
           {isOwner && (
             <Badge
               size="xs"
@@ -60,9 +61,9 @@ export function GameNameCell({
           )}
         </Group>
         {game.description && (
-          <Text size="xs" c="gray.5" lineClamp={1}>
+          <FinePrint c="gray.5" lineClamp={1}>
             {game.description}
-          </Text>
+          </FinePrint>
         )}
       </Stack>
     </Group>

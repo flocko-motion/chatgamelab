@@ -40,7 +40,7 @@ export function OrganizationSuspendModal({ org, onClose }: OrganizationSuspendMo
       title={suspended ? t("admin.organizations.liftTitle") : t("admin.organizations.suspendTitle")}
     >
       <Stack gap="md">
-        <BodyText size="sm">
+        <BodyText>
           {suspended
             ? t("admin.organizations.liftConfirm", { name: org?.name })
             : t("admin.organizations.suspendConfirm", { name: org?.name })}

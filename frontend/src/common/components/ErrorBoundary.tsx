@@ -2,7 +2,7 @@ import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Container, Group, Alert, Box } from '@mantine/core';
 import { DangerButton } from './buttons';
-import { SectionTitle, BodyText, HelperText } from './typography';
+import { SectionTitle, HelperText, LeadText } from './typography';
 import { uiLogger } from '../../config/logger';
 
 interface Props {
@@ -64,9 +64,9 @@ export class ErrorBoundary extends Component<Props, State> {
                 Something went wrong
               </SectionTitle>
               
-              <BodyText>
+              <LeadText>
                 An unexpected error occurred. This has been logged and we'll look into it.
-              </BodyText>
+              </LeadText>
 
               {import.meta.env.DEV && this.state.error && (
                 <Box

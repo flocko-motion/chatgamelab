@@ -8,6 +8,7 @@ import {
 } from "@mantine/core";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { HelperText, ItemText } from "@components/typography";
 
 import { QrCode } from "./QrCode";
 import { buildShareUrl } from "@/common/lib/url";
@@ -54,14 +55,9 @@ export function GuestCodeDisplay({
           </Text>
         )}
         <Group gap="xs" wrap="nowrap">
-          <Text
-            size="sm"
-            ff="monospace"
-            c="dimmed"
-            style={{ wordBreak: "break-all" }}
-          >
+          <HelperText ff="monospace" c="dimmed" style={{ wordBreak: "break-all" }}>
             {url}
-          </Text>
+          </HelperText>
           <CopyButton value={url}>
             {({ copied, copy }) => (
               <Tooltip label={copied ? t("share.copied") : t("share.copyLink")}>
@@ -77,7 +73,7 @@ export function GuestCodeDisplay({
             )}
           </CopyButton>
         </Group>
-        {hint && <Text size="sm">{hint}</Text>}
+        {hint && <ItemText>{hint}</ItemText>}
       </Stack>
     </Group>
   );

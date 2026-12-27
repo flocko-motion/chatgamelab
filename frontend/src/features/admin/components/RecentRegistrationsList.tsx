@@ -27,7 +27,7 @@ export function RecentRegistrationsList() {
     formatDateTime(org.registration?.at, i18n.language);
   const organisation = (org: OrganisationView) => (
     <Stack gap={0}>
-      <BodyText size="sm" fw={500}>
+      <BodyText fw={500}>
         {org.name}
       </BodyText>
       <HelperText>{operatorAndCity(org)}</HelperText>
@@ -36,7 +36,7 @@ export function RecentRegistrationsList() {
   const person = (org: OrganisationView) =>
     org.registration && (
       <Stack gap={0}>
-        <BodyText size="sm">{`${org.registration.personName} (${org.registration.personFunction})`}</BodyText>
+        <BodyText>{`${org.registration.personName} (${org.registration.personFunction})`}</BodyText>
         <HelperText>{org.registration.email}</HelperText>
       </Stack>
     );
@@ -47,7 +47,7 @@ export function RecentRegistrationsList() {
       header: t("admin.registrations.date"),
       sortBy: "registeredAt",
       width: 180,
-      render: (org) => <BodyText size="sm">{registeredAt(org)}</BodyText>,
+      render: (org) => <BodyText>{registeredAt(org)}</BodyText>,
     },
     organisation: {
       key: "organisation",

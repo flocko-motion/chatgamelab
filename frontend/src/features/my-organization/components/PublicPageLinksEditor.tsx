@@ -5,7 +5,6 @@ import {
   Card,
   Group,
   Stack,
-  Text,
   TextInput,
   Tooltip,
 } from "@mantine/core";
@@ -17,6 +16,7 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FinePrint, ItemText } from "@components/typography";
 import { FieldSize } from "@components/FieldSize";
 import { ChangedField } from "@components/SettingField";
 import type { PublicWorkshopLink } from "@/api/types";
@@ -69,12 +69,12 @@ export function PublicPageLinksEditor({
   return (
     <Stack gap="xs">
       <div>
-        <Text size="sm" fw={500}>
+        <ItemText fw={500}>
           {t("myOrganization.publicPage.links.title")}
-        </Text>
-        <Text size="xs" c="dimmed">
+        </ItemText>
+        <FinePrint c="dimmed">
           {t("myOrganization.publicPage.links.hint")}
-        </Text>
+        </FinePrint>
       </div>
 
       {rows.map((row, index) => (
@@ -144,9 +144,9 @@ export function PublicPageLinksEditor({
       ))}
 
       {error && (
-        <Text size="xs" c="red">
+        <FinePrint c="red">
           {error}
-        </Text>
+        </FinePrint>
       )}
 
       <Group gap="xs">

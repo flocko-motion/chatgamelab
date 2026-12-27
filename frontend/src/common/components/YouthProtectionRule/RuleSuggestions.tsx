@@ -20,7 +20,7 @@ export function RuleSuggestions({ value, onPick, inheritLabel, disabled }: RuleS
 
   return (
     <Stack gap="xs">
-      <BodyText size="sm" fw={500}>
+      <BodyText fw={500}>
         {t("organizationRegistration.youthProtection.suggestionsLabel")}
       </BodyText>
       <Group gap="xs">

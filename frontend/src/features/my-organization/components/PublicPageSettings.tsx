@@ -6,7 +6,6 @@ import {
   Card,
   Group,
   Stack,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";
@@ -18,6 +17,7 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FinePrint, ItemText } from "@components/typography";
 import type { WorkshopView } from "@/api/types";
 import { FieldSize } from "@components/FieldSize";
 import { SettingField, SettingSwitch } from "@components/SettingField";
@@ -59,20 +59,20 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
       <Stack gap="sm">
         <Group gap="xs">
           <IconWorld size={16} color="var(--mantine-color-blue-7)" />
-          <Text size="sm" fw={600} c="blue.8">
+          <ItemText fw={600} c="blue.8">
             {t("myOrganization.publicPage.title")}
-          </Text>
+          </ItemText>
         </Group>
-        <Text size="xs" c="dimmed">
+        <FinePrint c="dimmed">
           {t("myOrganization.publicPage.description")}
-        </Text>
+        </FinePrint>
         <Alert
           color="yellow"
           variant="light"
           icon={<IconAlertTriangle size={16} />}
           p="xs"
         >
-          <Text size="xs">{t("games.privacyHint")}</Text>
+          <FinePrint c="inherit">{t("games.privacyHint")}</FinePrint>
         </Alert>
 
         <SettingSwitch
@@ -91,9 +91,9 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
                 description={t("myOrganization.publicPage.linkHint")}
                 inputWrapperOrder={["label", "input", "description", "error"]}
                 leftSection={
-                  <Text size="xs" c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
+                  <FinePrint c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
                     {PUBLIC_WORKSHOP_PREFIX}
-                  </Text>
+                  </FinePrint>
                 }
                 leftSectionWidth={32}
                 maxLength={PUBLIC_SLUG_MAX_LENGTH}
@@ -147,9 +147,9 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
           )}
         </Group>
         {!workshop.public && (
-          <Text size="xs" c="dimmed">
+          <FinePrint c="dimmed">
             {t("myOrganization.publicPage.offHint")}
-          </Text>
+          </FinePrint>
         )}
       </Stack>
 

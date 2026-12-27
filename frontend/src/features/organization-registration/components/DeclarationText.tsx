@@ -28,11 +28,11 @@ export function DeclarationText({ text }: { text: string }) {
       tabIndex={0}
     >
       <Stack gap="xs">
-        <BodyText size="sm" fw={700}>
+        <BodyText fw={700}>
           {title}
         </BodyText>
         <div style={{ whiteSpace: "pre-wrap" }}>
-          <BodyText size="sm">{body}</BodyText>
+          <BodyText>{body}</BodyText>
         </div>
       </Stack>
     </ScrollArea.Autosize>

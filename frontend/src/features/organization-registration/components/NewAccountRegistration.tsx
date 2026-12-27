@@ -45,7 +45,7 @@ export function NewAccountRegistration({ registrationData }: { registrationData:
         <Stack gap="lg">
           <Stack gap="xs" align="center" ta="center">
             <SectionTitle>{t("registerPage.title")}</SectionTitle>
-            <BodyText size="sm">{t("registerPage.chooseType")}</BodyText>
+            <BodyText>{t("registerPage.chooseType")}</BodyText>
           </Stack>
           <Stack gap="xs">
             <ActionButton leftSection={<IconUser size={20} />} onClick={() => setChoice("individual")} fullWidth>

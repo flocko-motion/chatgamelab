@@ -30,7 +30,7 @@ export function SessionSharing({ writing }: { writing: FeedbackWriting }) {
       {includeSession && (
         <Checkbox
           ml={{ base: 0, sm: "xl" }}
-          label={<TextWithLinks size="sm">{consentText}</TextWithLinks>}
+          label={<TextWithLinks>{consentText}</TextWithLinks>}
           description={draft.consentMissing ? undefined : consentNeeded}
           error={draft.consentMissing && consentNeeded}
           checked={consent}
