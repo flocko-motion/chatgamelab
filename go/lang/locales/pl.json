@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Opinia",
-        "consentNeeded": "Sesja zostanie wysłana tylko za Twoją zgodą.",
+        "consentNeeded": "Aby zapisać opinię, wyraź zgodę lub odznacz „{{option}}”.",
         "decline": "Nie chcę",
         "includeSession": "Dołącz moją sesję",
         "later": "Zapytaj później:",
@@ -725,7 +725,7 @@
         "save": "Zapisz opinię",
         "saveFailed": "Nie udało się zapisać opinii. Spróbuj ponownie.",
         "shareHint": "Wyślij dotychczasową rozmowę razem ze swoją opinią: pomoże nam ustalić, co poszło nie tak.",
-        "shareTitle": "Podziel się z nami swoją grą",
+        "shareTitle": "Podziel się z nami swoją sesją",
         "thanks": "Dziękujemy za opinię!",
         "title": "Twoja opinia"
       },

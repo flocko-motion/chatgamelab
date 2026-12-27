@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Feedback",
-        "consentNeeded": "Sesiunea este trimisă doar dacă ești de acord.",
+        "consentNeeded": "Pentru a salva feedbackul, exprimă-ți acordul sau debifează „{{option}}”.",
         "decline": "Nu vreau",
         "includeSession": "Include sesiunea mea",
         "later": "Întreabă-mă mai târziu:",
@@ -725,7 +725,7 @@
         "save": "Salvează feedbackul",
         "saveFailed": "Feedbackul tău nu a putut fi salvat. Încearcă din nou.",
         "shareHint": "Trimite conversația de până acum împreună cu feedbackul tău: ne ajută să aflăm ce nu a mers bine.",
-        "shareTitle": "Împărtășește jocul tău cu noi",
+        "shareTitle": "Împărtășește sesiunea ta cu noi",
         "thanks": "Mulțumim pentru feedback!",
         "title": "Feedbackul tău"
       },

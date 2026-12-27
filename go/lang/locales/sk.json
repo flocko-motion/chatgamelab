@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Spätná väzba",
-        "consentNeeded": "Relácia sa odošle, len ak súhlasíte.",
+        "consentNeeded": "Ak chcete spätnú väzbu uložiť, vyjadrite súhlas alebo zrušte začiarknutie „{{option}}“.",
         "decline": "Nechcem",
         "includeSession": "Priložiť moju reláciu",
         "later": "Opýtať sa neskôr:",
@@ -725,7 +725,7 @@
         "save": "Uložiť spätnú väzbu",
         "saveFailed": "Spätnú väzbu sa nepodarilo uložiť. Skúste to znova.",
         "shareHint": "Pošlite spolu so spätnou väzbou aj doterajší rozhovor: pomôže nám zistiť, čo sa pokazilo.",
-        "shareTitle": "Zdieľajte s nami svoju hru",
+        "shareTitle": "Zdieľajte s nami svoju reláciu",
         "thanks": "Ďakujeme za spätnú väzbu!",
         "title": "Vaša spätná väzba"
       },

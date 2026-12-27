@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Komente",
-        "consentNeeded": "Sesioni dërgohet vetëm nëse je dakord.",
+        "consentNeeded": "Për të ruajtur komentet, jep pëlqimin ose hiqe shenjën te „{{option}}”.",
         "decline": "Nuk dua",
         "includeSession": "Përfshi sesionin tim",
         "later": "Më pyet më vonë:",
@@ -725,7 +725,7 @@
         "save": "Ruaj komentet",
         "saveFailed": "Komentet e tua nuk u ruajtën dot. Provo përsëri.",
         "shareHint": "Dërgo bisedën deri tani bashkë me komentet e tua: na ndihmon të gjejmë çfarë shkoi keq.",
-        "shareTitle": "Ndaje lojën tënde me ne",
+        "shareTitle": "Ndaje sesionin tënd me ne",
         "thanks": "Faleminderit për komentet!",
         "title": "Komentet e tua"
       },

@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Geri bildirim",
-        "consentNeeded": "Oturum yalnızca onay verirsen gönderilir.",
+        "consentNeeded": "Geri bildirimini kaydetmek için onay ver veya “{{option}}” seçeneğinin işaretini kaldır.",
         "decline": "İstemiyorum",
         "includeSession": "Oturumumu ekle",
         "later": "Daha sonra sor:",
@@ -725,7 +725,7 @@
         "save": "Geri bildirimi kaydet",
         "saveFailed": "Geri bildirimin kaydedilemedi. Lütfen tekrar dene.",
         "shareHint": "Şu ana kadarki konuşmayı geri bildiriminle birlikte gönder: neyin ters gittiğini bulmamıza yardımcı olur.",
-        "shareTitle": "Oyununu bizimle paylaş",
+        "shareTitle": "Oturumunu bizimle paylaş",
         "thanks": "Geri bildirimin için teşekkürler!",
         "title": "Geri bildirimin"
       },

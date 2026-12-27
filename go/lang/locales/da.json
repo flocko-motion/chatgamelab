@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Feedback",
-        "consentNeeded": "Sessionen sendes kun med, hvis du accepterer.",
+        "consentNeeded": "For at gemme din feedback skal du acceptere eller fjerne markeringen ved “{{option}}”.",
         "decline": "Det vil jeg ikke",
         "includeSession": "Send min session med",
         "later": "Spørg mig senere:",
@@ -725,7 +725,7 @@
         "save": "Gem feedback",
         "saveFailed": "Din feedback kunne ikke gemmes. Prøv igen.",
         "shareHint": "Send samtalen indtil nu med din feedback: Den hjælper os med at finde ud af, hvad der gik galt.",
-        "shareTitle": "Del dit spil med os",
+        "shareTitle": "Del din session med os",
         "thanks": "Tak for din feedback!",
         "title": "Din feedback"
       },

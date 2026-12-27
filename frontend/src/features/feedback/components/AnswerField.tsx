@@ -9,6 +9,9 @@ interface AnswerFieldProps {
   onChange: (values: string[]) => void;
 }
 
+/** Every question's label in the size of a text question's; set on the label alone, so the options keep theirs. */
+const LABEL = { fz: "md" } as const;
+
 /** One question of a feedback form as the player answers it. A single choice can be taken back. */
 export function AnswerField({ question, values, onChange }: AnswerFieldProps) {
   switch (question.kind) {
@@ -26,7 +29,12 @@ export function AnswerField({ question, values, onChange }: AnswerFieldProps) {
       );
     case "single":
       return (
-        <Radio.Group label={question.text} value={values[0] ?? null} onChange={(value) => onChange([value])}>
+        <Radio.Group
+          label={question.text}
+          labelProps={LABEL}
+          value={values[0] ?? null}
+          onChange={(value) => onChange([value])}
+        >
           <Stack gap="xs" mt="xs">
             {question.options.map((option) => (
               <Radio
@@ -41,7 +49,7 @@ export function AnswerField({ question, values, onChange }: AnswerFieldProps) {
       );
     case "multiple":
       return (
-        <Checkbox.Group label={question.text} value={values} onChange={onChange}>
+        <Checkbox.Group label={question.text} labelProps={LABEL} value={values} onChange={onChange}>
           <Stack gap="xs" mt="xs">
             {question.options.map((option) => (
               <Checkbox key={option} value={option} label={option} />

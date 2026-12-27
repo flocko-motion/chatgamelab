@@ -19,34 +19,46 @@ export function useFeedbackDraft(sessionId: string, feedback: SessionFeedbackVie
   const save = useSaveSessionFeedback(sessionId);
   const [written, setWritten] = useState<Draft | null>(null);
   const form = feedback?.form;
-  const shared = feedback?.response?.sessionShared ?? false;
+  const [consentMissing, setConsentMissing] = useState(false);
 
   const draft: Draft = written ?? {
     answers: form ? startingAnswers(form, feedback.response, rememberedAnswers(form.id)) : {},
-    includeSession: shared,
-    consent: shared,
+    // Sharing is suggested, agreeing to it never is.
+    includeSession: true,
+    consent: feedback?.response?.sessionShared ?? false,
   };
   const set = (change: Partial<Draft>) => setWritten({ ...draft, ...change });
+  const setSharing = (change: Partial<Draft>) => {
+    setConsentMissing(false);
+    set(change);
+  };
 
   return {
     draft,
     setAnswer: (questionId: string, values: string[]) =>
       set({ answers: { ...draft.answers, [questionId]: values } }),
-    setIncludeSession: (includeSession: boolean) => set({ includeSession }),
-    setConsent: (consent: boolean) => set({ consent }),
+    setIncludeSession: (includeSession: boolean) => setSharing({ includeSession, consent: false }),
+    setConsent: (consent: boolean) => setSharing({ consent }),
+    /** Saving was held back: the session is included, but the player has not agreed to it. */
+    consentMissing,
     /** Forgets what was written and not saved. */
     discard: () => {
       setWritten(null);
+      setConsentMissing(false);
       save.reset();
     },
     save: (trigger: FeedbackTrigger, onSaved: () => void) => {
       if (!form) return;
+      if (draft.includeSession && !draft.consent) {
+        setConsentMissing(true);
+        return;
+      }
       const answers = fitting(form.questions, draft.answers);
       save.mutate(
         {
           trigger,
           answers: Object.entries(answers).map(([questionId, values]) => ({ questionId, values })),
-          shareSession: draft.includeSession && draft.consent,
+          shareSession: draft.includeSession,
         },
         {
           onSuccess: () => {

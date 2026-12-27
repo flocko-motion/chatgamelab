@@ -2128,10 +2128,10 @@
       "player": {
         "button": "Feedback",
         "title": "Your feedback",
-        "shareTitle": "Share your game with us",
+        "shareTitle": "Share your session with us",
         "shareHint": "Send the conversation so far along with your feedback: it helps us find what went wrong.",
         "includeSession": "Include my session",
-        "consentNeeded": "The session is only sent along if you agree.",
+        "consentNeeded": "To save your feedback, agree to this or untick “{{option}}”.",
         "save": "Save feedback",
         "thanks": "Thank you for your feedback!",
         "saveFailed": "Your feedback could not be saved. Please try again.",

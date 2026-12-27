@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Zpětná vazba",
-        "consentNeeded": "Relace se odešle, jen pokud souhlasíte.",
+        "consentNeeded": "Chcete-li zpětnou vazbu uložit, vyslovte souhlas, nebo zrušte zaškrtnutí „{{option}}“.",
         "decline": "Nechci",
         "includeSession": "Přiložit moji relaci",
         "later": "Zeptat se později:",
@@ -725,7 +725,7 @@
         "save": "Uložit zpětnou vazbu",
         "saveFailed": "Zpětnou vazbu se nepodařilo uložit. Zkuste to prosím znovu.",
         "shareHint": "Pošlete spolu se zpětnou vazbou i dosavadní rozhovor: pomůže nám zjistit, co se pokazilo.",
-        "shareTitle": "Sdílejte s námi svou hru",
+        "shareTitle": "Sdílejte s námi svou relaci",
         "thanks": "Děkujeme za zpětnou vazbu!",
         "title": "Vaše zpětná vazba"
       },

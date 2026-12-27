@@ -716,7 +716,7 @@
       },
       "player": {
         "button": "Ra'yi-celin",
-        "consentNeeded": "Kalfadhiga waxaa la diraa oo keliya haddii aad oggolaato.",
+        "consentNeeded": "Si aad u kaydiso ra'yi-celintaada, oggolow ama ka saar calaamadda \"{{option}}\".",
         "decline": "Ma doonayo",
         "includeSession": "Ku dar kalfadhigayga",
         "later": "Hadhow i weydii:",
@@ -725,7 +725,7 @@
         "save": "Kaydi ra'yi-celinta",
         "saveFailed": "Ra'yi-celintaada lama kaydin karin. Fadlan isku day mar kale.",
         "shareHint": "Wada hadalka ilaa hadda la dir ra'yi-celintaada: wuxuu naga caawinayaa inaan ogaanno waxa qaldamay.",
-        "shareTitle": "Nala wadaag ciyaartaada",
+        "shareTitle": "Nala wadaag kalfadhigaaga",
         "thanks": "Waad ku mahadsan tahay ra'yi-celintaada!",
         "title": "Ra'yi-celintaada"
       },
