@@ -38,6 +38,34 @@ func TestRecorderKeepsWholeUtterances(t *testing.T) {
 	}
 }
 
+// The player's words in a live conversation arrive in pieces too, and are kept
+// as the line they make, which ends the reply it cuts into: what the character
+// says after it is an utterance of its own.
+func TestRecorderKeepsThePlayersLineWhole(t *testing.T) {
+	r := newRecorder()
+	for _, e := range []SessionEvent{
+		{Stream: "said", Value: "Can I"},
+		{Stream: "said", Value: " pass?"},
+		{Stream: "said", Value: ""},
+		{Stream: "text", Value: "No"},
+		{Stream: "said", Value: "Plea"},
+	} {
+		r.record(e)
+	}
+	want := []SessionEvent{
+		{Stream: "said", Value: "Can I pass?"}, {Stream: "said", Value: ""},
+		{Stream: "text", Value: "No"}, {Stream: "text", Value: ""},
+	}
+	if got := r.replay(); !reflect.DeepEqual(got, want) {
+		t.Errorf("history = %q, want %q", got, want)
+	}
+	r.record(SessionEvent{Stream: "text", Value: ", never."})
+	want = []SessionEvent{{Stream: "said", Value: "Plea"}, {Stream: "text", Value: ", never."}}
+	if got := r.unfinished(); !reflect.DeepEqual(got, want) {
+		t.Errorf("unfinished = %q, want %q", got, want)
+	}
+}
+
 // An utterance is kept with the name it opened with, through a discard, and
 // one still open says its name to a page that reloads meanwhile. A name alone
 // is nothing said.
@@ -77,7 +105,7 @@ func TestRecorderTrimsNoNameOffItsUtterance(t *testing.T) {
 		r.record(SessionEvent{Stream: "text", Value: v})
 	}
 	for range historyLimit - 2 {
-		r.record(SessionEvent{Stream: "said", Value: "on"})
+		r.record(SessionEvent{Stream: "error", Value: "{}"})
 	}
 	if got := r.replay()[0].Value; got != TextOpen+"a-1" {
 		t.Errorf("the history starts with %q", got)

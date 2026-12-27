@@ -30,6 +30,8 @@ import { Problems } from "./problems.js";
 import { DebugSnapshot } from "./debug-snapshot.js";
 import { PicturesSwitch } from "./pictures.js";
 import { TellingLists } from "./telling.js";
+import { DisplayRows } from "./display.js";
+import { Subtitles } from "./subtitles.js";
 import { mountSettings } from "./settings.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -113,7 +115,12 @@ window.addEventListener("pagehide", () => audio.release());
 const transport = new TappedTransport(new WebSocketTransport(liveURL(session, location.origin), () => recover()));
 const openedAt = new Date().toISOString();
 // One connection per seat: a scene of two characters has two.
-const voice = new SeatedVoice(session, (): readonly string[] | undefined => playback.state.topology?.seats);
+// Without a microphone a live conversation still opens, and the player types.
+const voice = new SeatedVoice(
+  session,
+  (): readonly string[] | undefined => playback.state.topology?.seats,
+  (found) => view.setNoMicrophone(!found),
+);
 const playback: PlaybackEngine = new PlaybackEngine(transport, voice, audio);
 
 // Push-to-talk in a live conversation is the player's choice, kept by this
@@ -189,6 +196,9 @@ const view = new View({
   sound,
   ptt: required<HTMLButtonElement>("#ptt"),
   pttLabel: required<HTMLElement>("#ptt-label"),
+  keys: required<HTMLButtonElement>("#keys"),
+  mine: required<HTMLButtonElement>("#mine"),
+  mineLabel: required<HTMLElement>("#mine-label"),
   holdLive: required<HTMLButtonElement>("#hold-live"),
   compose: required<HTMLElement>("#compose"),
   inputs: required<HTMLElement>(".input-wrap"),
@@ -285,6 +295,16 @@ const telling = new TellingLists(
   (choice) => playback.setText(session, choice),
 );
 
+// How the genre's game is shown, kept by this browser for each genre. A game
+// on another website has no Settings to switch it back, and the host styles
+// the dialogue's parts, so it stays with the dialogue.
+const embedded = document.body.hasAttribute("data-embedded");
+const display = new DisplayRows(required<HTMLElement>("#display-options"), preferences, () => {
+  subtitles.render(playback.state, showsSubtitles());
+});
+const subtitles = new Subtitles(required<HTMLElement>("main"), required<HTMLElement>("#subtitles"));
+const showsSubtitles = (): boolean => !embedded && display.value("conversation") === "subtitles";
+
 /** A remembered yes or no, or nothing for a choice never made in this browser. */
 function remembered(key: string): boolean | undefined {
   const kept = preferences.get(key);
@@ -346,9 +366,36 @@ required<HTMLButtonElement>("#ptt").addEventListener("click", () => {
 const speaking = new Speaking((now) => tellPlatform({ type: "cgl-speaking", speaking: now }));
 audio.onSounding = () => speaking.set(speaks(playback.state, audio.sounding));
 
+// Typing in a live conversation: the keyboard button opens a text field and
+// shuts the microphone meanwhile, so the keys are not heard as speech.
+let keyboard = false;
+function setKeyboard(on: boolean): void {
+  keyboard = on;
+  if (on) liveHold.cancel();
+  voice.setTyping(on);
+  view.setKeyboard(on);
+}
+required<HTMLButtonElement>("#keys").addEventListener("click", () => setKeyboard(!keyboard));
+typed.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && keyboard) setKeyboard(false);
+});
+
+// Whether the player sees their own spoken words, kept by this browser: on
+// unless turned off, as on a screen the whole class can see.
+const SHOW_MINE = "cgl.showMine";
+let showMine = preferences.get(SHOW_MINE) !== "0";
+view.setShowMine(showMine);
+required<HTMLButtonElement>("#mine").addEventListener("click", () => {
+  showMine = !showMine;
+  preferences.set(SHOW_MINE, showMine ? "1" : "0");
+  view.setShowMine(showMine);
+});
+
 playback.subscribe((state) => {
   document.title = pageTitle(state.topology?.title, siteName);
   view.render(state);
+  display.render(state);
+  subtitles.render(state, showsSubtitles());
   const now = narration(state);
   if (now !== narrating) {
     narrating = now;

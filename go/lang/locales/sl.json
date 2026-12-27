@@ -2511,6 +2511,11 @@
       "thinking": "razmišlja · {{s}}",
       "waiting": "čaka na odziv"
     },
+    "display": {
+      "conversation": "Prikaz",
+      "dialogue": "Dialog",
+      "subtitles": "Podnapisi"
+    },
     "errors": {
       "connectionLost": "Povezava z igro je bila prekinjena. Znova naloži stran in poskusi še enkrat.",
       "equipFailed": "Pri pripravi UI je šlo nekaj narobe: {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "Poslušam, kaj govorite …",
       "hold": "Pridrži za govorjenje",
       "holdOrTap": "Pridržite za govorjenje ali tapnite za začetek in konec",
+      "keyboard": "Tipkajte namesto govorjenja",
+      "keyboardClose": "Nazaj na govorjenje: zaprite polje za besedilo",
       "latched": "Poslušam … tapnite za konec",
       "live": "Posluša",
       "pauseAction": "Začasno ustavi pogovor",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Nadaljuj pogovor",
       "resuming": "Nadaljevanje …",
       "resumingAction": "Pogovor se nadaljuje",
+      "showMine": "Moje besede",
+      "showMineOff": "Vaše besede so skrite. Kliknite, da med govorjenjem vidite, kaj je razumljeno.",
+      "showMineOn": "Vaše besede se prikazujejo, ko govorite, da vidite, kaj je bilo razumljeno. Kliknite, da jih skrijete.",
       "soundOff": "Zvok je izklopljen: odgovori prihajajo samo kot besedilo. Kliknite, da ga vklopite.",
       "soundOn": "Zvok je vklopljen: odgovori se berejo na glas. Kliknite, da ga izklopite."
     },

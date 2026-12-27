@@ -24,6 +24,8 @@ type LiveSession struct {
 	steer ports.TextInput
 	// injected is what an observer puts into the conversation from the side.
 	injected ports.InjectionInput
+	// typed is what the player typed rather than said, answered as speech.
+	typed ports.TextInput
 	// opening takes words for the character to say once the first
 	// conversation starts.
 	opening ports.TextInput
@@ -59,6 +61,18 @@ type LiveSession struct {
 	audio ports.AudioBroadcast
 	// text is the character's words as they come, each utterance closed.
 	text ports.StreamBroadcast
+	// lines is the player's words as the conversation takes them: spoken
+	// ones as they are transcribed, typed ones whole, each closed. GPT-Live marks no end of the player's line, so a
+	// line ends when the character speaks, the player types, or the
+	// conversation ends.
+	lines ports.StreamBroadcast
+	// lineOpen is whether a line of the player's is open on lines.
+	lineOpen bool
+	// linesMu keeps lines and lineOpen in step, as spoken words and typed
+	// lines arrive on different goroutines.
+	linesMu sync.Mutex
+	// linesWired is whether lines goes anywhere; guarded by mu.
+	linesWired bool
 	// heard is the transcript as it comes, both speakers, with timing.
 	heard ports.FragmentBroadcast
 	state ports.StateBroadcast
@@ -197,6 +211,7 @@ func NewLiveSession(name string, live adapters.Live, cfg adapters.LiveConfig, id
 		mic:       make(ports.AudioInput, 32),
 		steer:     make(ports.TextInput, 16),
 		injected:  make(ports.InjectionInput, 16),
+		typed:     make(ports.TextInput, 4),
 		opening:   make(ports.TextInput, 1),
 		voiceIn:   make(ports.TextInput, 1),
 		voiced:    make(chan struct{}),
@@ -297,6 +312,19 @@ func (b *LiveSession) SecondaryTextInPort() chan<- string { return b.styleIn }
 
 // InjectionInPort takes what an observer puts into the conversation.
 func (b *LiveSession) InjectionInPort() chan<- ports.Injection { return b.injected }
+
+// PlayerTextInPort takes what the player typed rather than said; the
+// character answers it aloud, as it would a spoken line.
+func (b *LiveSession) PlayerTextInPort() chan<- string { return b.typed }
+
+// PlayerLinesOutPort is the player's words as the conversation takes them,
+// spoken or typed, each line closed.
+func (b *LiveSession) PlayerLinesOutPort() <-chan ports.Piece {
+	b.mu.Lock()
+	b.linesWired = true
+	b.mu.Unlock()
+	return b.lines.Subscribe()
+}
 
 func (b *LiveSession) AudioOutPort() <-chan ports.AudioChunk { return b.audio.Subscribe() }
 
@@ -672,13 +700,19 @@ func (b *LiveSession) transcript() []adapters.Utterance {
 
 // remember keeps what was said, for a resume to restore.
 func (b *LiveSession) remember(who adapters.Speaker, text string) {
+	b.join(who, text, "")
+}
+
+// join adds text to the transcript, run on into the speaker's last line
+// after apart, or as a line of its own when the other side spoke last.
+func (b *LiveSession) join(who adapters.Speaker, text, apart string) {
 	if text == "" {
 		return
 	}
 	b.mu.Lock()
 	// Fragments join up so a restored conversation reads as speech.
 	if n := len(b.said); n > 0 && b.said[n-1].Speaker == who {
-		b.said[n-1].Text += text
+		b.said[n-1].Text += apart + text
 		b.mu.Unlock()
 		return
 	}
@@ -687,12 +721,16 @@ func (b *LiveSession) remember(who adapters.Speaker, text string) {
 	b.notePlayer(false)
 }
 
-// notePlayer writes the player's finished lines to the journal, as their words
-// go nowhere else: each once the other side speaks, and, at the end of a
+// notePlayer writes the player's finished lines to the journal where their
+// words go nowhere else (PlayerLinesOutPort is not wired): each once the other side speaks, and, at the end of a
 // conversation, the last one too, which a character who fell silent never
 // answered.
 func (b *LiveSession) notePlayer(ending bool) {
 	b.mu.Lock()
+	if b.linesWired {
+		b.mu.Unlock()
+		return
+	}
 	upTo := len(b.said) - 1
 	if ending {
 		upTo = len(b.said)
@@ -786,6 +824,11 @@ func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
 			if err := conn.Instruct(ctx, text); err != nil {
 				b.journal.Warn(b.name, "instruction-rejected", err.Error())
 			}
+		case line, open := <-b.typed:
+			if !open {
+				return
+			}
+			b.typedLine(ctx, conn, line)
 		case in, open := <-b.injected:
 			if !open {
 				return
@@ -798,6 +841,41 @@ func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
 			}
 		}
 	}
+}
+
+// typedLine hands the conversation a line the player typed. It joins the
+// transcript as the player's, for a resume and the director, and goes out on
+// lines as a line of its own, as a spoken line would.
+func (b *LiveSession) typedLine(ctx context.Context, conn adapters.LiveConn, line string) {
+	line = strings.TrimSpace(line)
+	if line == "" {
+		return
+	}
+	b.stir()
+	if err := conn.Typed(ctx, line, b.speaking()); err != nil {
+		b.journal.Warn(b.name, "typed-rejected", err.Error())
+		return
+	}
+	// Apart from a spoken line just before it, which it runs on into.
+	b.join(adapters.SpeakerPlayer, line, " ")
+	b.linesMu.Lock()
+	b.closeLineLocked()
+	b.lines.Send(ports.Piece(line))
+	b.lines.Send(ports.PieceClose)
+	b.linesMu.Unlock()
+	b.hear(ports.Fragment{Speaker: SpeakerPlayer, Text: line, At: time.Now()})
+}
+
+// hear puts a fragment on the transcript output, as Hear turns it.
+func (b *LiveSession) hear(fragment ports.Fragment) {
+	if b.Hear != nil {
+		heard, keep := b.Hear(fragment)
+		if !keep {
+			return
+		}
+		fragment = heard
+	}
+	b.heard.Send(fragment)
 }
 
 // inject puts an injection into the conversation the way its kind asks.
@@ -814,6 +892,8 @@ func inject(ctx context.Context, conn adapters.LiveConn, in ports.Injection) err
 // consume runs one conversation and returns why it ended, which decides what follows.
 func (b *LiveSession) consume(ctx context.Context, conn adapters.LiveConn) (end ending, next offer) {
 	defer func() {
+		// A line of the player's still open ends with the conversation.
+		b.closeLine()
 		// Said first, so later phases rest at ready.
 		b.converse(false)
 		b.stopCloser()
@@ -882,6 +962,20 @@ func (b *LiveSession) consume(ctx context.Context, conn adapters.LiveConn) (end 
 	}
 }
 
+// closeLine ends the player's open line on lines, if one is open.
+func (b *LiveSession) closeLine() {
+	b.linesMu.Lock()
+	defer b.linesMu.Unlock()
+	b.closeLineLocked()
+}
+
+func (b *LiveSession) closeLineLocked() {
+	if b.lineOpen {
+		b.lines.Send(ports.PieceClose)
+		b.lineOpen = false
+	}
+}
+
 // stir resets the silence clock; dropping one nudge among many costs nothing.
 func (b *LiveSession) stir() {
 	select {
@@ -921,16 +1015,17 @@ func (b *LiveSession) handle(e adapters.LiveEvent) {
 		if e.Speaker == adapters.SpeakerPlayer {
 			speaker = SpeakerPlayer
 		}
-		fragment := ports.Fragment{Speaker: speaker, Text: e.Text, StartMs: e.StartMs, EndMs: e.EndMs, At: time.Now()}
-		if b.Hear == nil {
-			b.heard.Send(fragment)
-		} else if heard, keep := b.Hear(fragment); keep {
-			b.heard.Send(heard)
-		}
+		b.hear(ports.Fragment{Speaker: speaker, Text: e.Text, StartMs: e.StartMs, EndMs: e.EndMs, At: time.Now()})
 		if e.Speaker == adapters.SpeakerPlayer {
-			// The player's own words are remembered but shown to nobody.
+			// The player's own words, for a page to show what was understood.
+			b.linesMu.Lock()
+			b.lines.Send(ports.Piece(e.Text))
+			b.lineOpen = true
+			b.linesMu.Unlock()
 			return
 		}
+		// The character speaks: the player's line before it is finished.
+		b.closeLine()
 		b.mu.Lock()
 		b.drops = 0
 		b.mu.Unlock()
@@ -1104,6 +1199,7 @@ func (b *LiveSession) closeAll() {
 	b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})
 	b.audio.Close()
 	b.text.Close()
+	b.lines.Close()
 	b.heard.Close()
 	b.state.Close()
 	b.usage.Close()
@@ -1161,6 +1257,8 @@ func (b *LiveSession) dropQueued() {
 		case <-b.steer:
 			dropped++
 		case <-b.injected:
+			dropped++
+		case <-b.typed:
 			dropped++
 		default:
 			if dropped > 0 {

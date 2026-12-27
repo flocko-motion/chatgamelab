@@ -2511,6 +2511,11 @@
       "thinking": "tænker · {{s}}",
       "waiting": "venter på det"
     },
+    "display": {
+      "conversation": "Visning",
+      "dialogue": "Dialog",
+      "subtitles": "Undertekster"
+    },
     "errors": {
       "connectionLost": "Forbindelsen til spillet blev afbrudt. Genindlæs for at prøve igen.",
       "equipFailed": "Noget gik galt under klargøringen af AI'en: {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "Hører, hvad du sagde…",
       "hold": "Hold nede for at tale",
       "holdOrTap": "Hold nede for at tale, eller tryk for at starte og stoppe",
+      "keyboard": "Skriv i stedet for at tale",
+      "keyboardClose": "Tilbage til at tale: luk tekstfeltet",
       "latched": "Lytter… tryk for at stoppe",
       "live": "Lytter",
       "pauseAction": "Sæt samtalen på pause",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Fortsæt samtalen",
       "resuming": "Fortsætter…",
       "resumingAction": "Samtalen fortsætter",
+      "showMine": "Mine ord",
+      "showMineOff": "Dine ord er skjult. Klik for at se, hvad der bliver forstået, mens du taler.",
+      "showMineOn": "Dine ord vises, mens du taler, så du kan se, hvad der blev forstået. Klik for at skjule dem.",
       "soundOff": "Lyden er slået fra: svarene kommer kun som tekst. Klik for at slå den til.",
       "soundOn": "Lyden er slået til: svarene læses højt. Klik for at slå den fra."
     },

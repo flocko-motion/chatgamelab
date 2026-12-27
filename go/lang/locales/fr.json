@@ -2511,6 +2511,11 @@
       "thinking": "réfléchit · {{s}}",
       "waiting": "attend la mise en scène"
     },
+    "display": {
+      "conversation": "Affichage",
+      "dialogue": "Dialogue",
+      "subtitles": "Sous-titres"
+    },
     "errors": {
       "connectionLost": "La connexion au jeu a été perdue. Recharge la page pour réessayer.",
       "equipFailed": "Un problème est survenu lors de la préparation de l’IA : {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "J'écoute ce que vous dites…",
       "hold": "Maintenez pour parler",
       "holdOrTap": "Maintenez pour parler, ou touchez pour démarrer et arrêter",
+      "keyboard": "Écrire au lieu de parler",
+      "keyboardClose": "Revenir à la parole : fermer le champ de texte",
       "latched": "J'écoute… touchez pour arrêter",
       "live": "À l'écoute",
       "pauseAction": "Mettre la conversation en pause",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Reprendre la conversation",
       "resuming": "Reprise…",
       "resumingAction": "La conversation reprend",
+      "showMine": "Mes mots",
+      "showMineOff": "Vos mots sont masqués. Cliquez pour voir ce qui est compris pendant que vous parlez.",
+      "showMineOn": "Vos mots s'affichent pendant que vous parlez, pour voir ce qui a été compris. Cliquez pour les masquer.",
       "soundOff": "Le son est désactivé : les réponses arrivent uniquement sous forme de texte. Cliquez pour l'activer.",
       "soundOn": "Le son est activé : les réponses sont lues à voix haute. Cliquez pour le désactiver."
     },

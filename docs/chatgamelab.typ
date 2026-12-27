@@ -176,13 +176,13 @@ The player talks by voice with one character.
 - *The character holds its line.* It stays in character through a long
   conversation and keeps to what the scenario says it must not concede. When it
   starts to drift or give way, it is pulled back.
-- *The conversation is a transcript* of what the character says; the player's
-  own words are heard, and only the character's appear.
+- *The conversation is a transcript* of both sides, shown as subtitles over the
+  picture or as a dialogue; the player can hide their own words.
 - *An idle conversation pauses* once the player has said nothing for a while.
   The player resumes it
   with one press, and the character carries on where it left off. Reloading the
   page carries on too, and so does a dropped connection, by itself.
-- *Playing takes a microphone.* The player speaks and the character listens.
+- *The player speaks or types*, so playing needs no microphone.
 - *Push-to-talk is the player's choice*, for a loud room: the character then
   hears the player only while they hold to talk, and speaking up interrupts it
   as always. The browser remembers the choice, and the game's link can set it,

@@ -3,6 +3,7 @@ package openai
 import (
 	"context"
 	"encoding/base64"
+	"encoding/binary"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -18,13 +19,31 @@ import (
 var LiveSocketURL = "wss://api.openai.com/v1/live/sessions"
 
 // A line is taken as said once the voice has been quiet for sayQuiet after
-// it began: GPT-Live sends no event when its audio is done. sayLimit bounds
-// the whole call, sayFinish the wait for the final usage after closing.
+// it began: GPT-Live sends no event when its audio is done, and streams
+// silence while it says nothing. sayLimit bounds the whole call, sayFinish the
+// wait for the final usage after closing. sayInput is how much silence goes in
+// at a time: the voice speaks only while it receives audio.
 const (
 	sayQuiet  = 1200 * time.Millisecond
 	sayLimit  = 30 * time.Second
 	sayFinish = 5 * time.Second
+	sayInput  = 100 * time.Millisecond
 )
+
+// soundLevel is the loudness (RMS of 16-bit samples) above which a chunk of
+// audio holds a voice rather than silence.
+const soundLevel = 60
+
+// sounds reports whether a chunk of 16-bit PCM holds more than silence.
+func sounds(pcm []byte) bool {
+	var sum float64
+	n := len(pcm) / 2
+	for i := range n {
+		s := float64(int16(binary.LittleEndian.Uint16(pcm[2*i:])))
+		sum += s * s
+	}
+	return n > 0 && sum/float64(n) > soundLevel*soundLevel
+}
 
 // Say has a GPT-Live voice say one line, over the primary WebSocket, and
 // answers its audio as PCM at adapters.SayRate. A voice made from a
@@ -100,8 +119,31 @@ func (l *Live) Say(ctx context.Context, req adapters.SayRequest) ([]byte, adapte
 		return nil, used, adapters.Transient("start gpt-live session", err)
 	}
 
-	var pcm []byte
-	started, asked := false, false
+	// The voice speaks only while it hears something, so silence goes in until
+	// the line is said. It stops by a channel, as a write whose context ends
+	// closes the socket.
+	said := make(chan struct{})
+	defer close(said)
+	listen := func() {
+		silence := base64.StdEncoding.EncodeToString(make([]byte, 2*adapters.SayRate*int(sayInput/time.Millisecond)/1000))
+		tick := time.NewTicker(sayInput)
+		defer tick.Stop()
+		for {
+			if send(map[string]any{"type": "session.input_audio.append", "audio": silence}) != nil {
+				return
+			}
+			select {
+			case <-said:
+				return
+			case <-tick.C:
+			}
+		}
+	}
+
+	// pcm is the line from its first sound to its last; pause the silence
+	// since, which belongs to the line only if the voice goes on.
+	var pcm, pause []byte
+	asked := false
 	var quiet <-chan time.Time
 loop:
 	for {
@@ -126,6 +168,7 @@ loop:
 					continue
 				}
 				asked = true
+				go listen()
 				if err := send(map[string]any{
 					"type":          "session.instructions.append",
 					"event_id":      "say-line",
@@ -135,12 +178,16 @@ loop:
 					return nil, used, adapters.Transient("ask gpt-live to speak", err)
 				}
 			case "session.output_audio.delta":
-				if raw, err := base64.StdEncoding.DecodeString(ev.Delta); err == nil {
-					pcm = append(pcm, raw...)
-					started = true
+				raw, err := base64.StdEncoding.DecodeString(ev.Delta)
+				if err != nil {
+					continue
 				}
-				if started {
+				if sounds(raw) {
+					pcm = append(append(pcm, pause...), raw...)
+					pause = nil
 					quiet = time.After(sayQuiet)
+				} else if len(pcm) > 0 {
+					pause = append(pause, raw...)
 				}
 			case "session.usage.updated":
 				// Cumulative: the latest is the total.

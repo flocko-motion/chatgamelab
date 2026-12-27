@@ -812,7 +812,7 @@ func TestDeclaredInputsMatchTheWiring(t *testing.T) {
 		want  []ports.InputMode
 	}{
 		{"adventure", func() *Wiring { return mustAdventure(t, nil) }, []ports.InputMode{ports.InputText, ports.InputAudioPushToTalk}},
-		{"npc-live", func() *Wiring { return mustNPCLive(t, mockNPCConfig("refuse passage")) }, []ports.InputMode{ports.InputAudioFullDuplex}},
+		{"npc-live", func() *Wiring { return mustNPCLive(t, mockNPCConfig("refuse passage")) }, []ports.InputMode{ports.InputAudioFullDuplex, ports.InputText}},
 		{"npc-rounds", func() *Wiring { return npcRounds(t, NPCRoundsConfig{}) }, []ports.InputMode{ports.InputText, ports.InputAudioPushToTalk}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

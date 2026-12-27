@@ -54,6 +54,11 @@ export function settingLabel(field: string | undefined, name: string): string {
   return (field && named("settings", field)) || blockLabel(name);
 }
 
+/** What a genre's display option, or one of its values, is called in the Settings. */
+export function displayLabel(name: string): string {
+  return named("display", name) ?? name;
+}
+
 /**
  * What a wire is called in the pipeline view, by the blocks it joins: "style"
  * says more than its kind "props". A wire with no text is called by its kind.

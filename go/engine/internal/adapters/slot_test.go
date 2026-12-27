@@ -86,10 +86,11 @@ func (f fakeLive) Open(context.Context, LiveConfig) (LiveConn, error) { return f
 
 type fakeConn struct{ events chan LiveEvent }
 
-func (fakeConn) ID() string                             { return "fake" }
-func (fakeConn) Answer() string                         { return "" }
-func (fakeConn) Instruct(context.Context, string) error { return nil }
-func (fakeConn) Inform(context.Context, string) error   { return nil }
-func (fakeConn) SayAloud(context.Context, string) error { return nil }
-func (c fakeConn) Events() <-chan LiveEvent             { return c.events }
-func (fakeConn) Close() error                           { return nil }
+func (fakeConn) ID() string                                { return "fake" }
+func (fakeConn) Answer() string                            { return "" }
+func (fakeConn) Instruct(context.Context, string) error    { return nil }
+func (fakeConn) Inform(context.Context, string) error      { return nil }
+func (fakeConn) SayAloud(context.Context, string) error    { return nil }
+func (fakeConn) Typed(context.Context, string, bool) error { return nil }
+func (c fakeConn) Events() <-chan LiveEvent                { return c.events }
+func (fakeConn) Close() error                              { return nil }

@@ -15,6 +15,7 @@ import {
   voiceMode,
   type AudioState,
   type PlaybackEngineState,
+  type Utterance,
 } from "../state.js";
 import { blockLabel, said, text, thinkingText, type TextKey } from "../texts.js";
 import { Flowchart } from "./flowchart.js";
@@ -47,6 +48,11 @@ export interface ViewElements {
   /** Push-to-talk in a live conversation: the switch beside the pause control, and its words. */
   ptt: HTMLButtonElement;
   pttLabel: HTMLElement;
+  /** In a live conversation: opens a text field to type instead of speaking. */
+  keys: HTMLButtonElement;
+  /** In a live conversation: whether the player's own words are shown. */
+  mine: HTMLButtonElement;
+  mineLabel: HTMLElement;
   /** The big button the player holds, or taps, to be heard in a live conversation. */
   holdLive: HTMLButtonElement;
   /** The whole input bar, which only exists once the game can take input. */
@@ -147,6 +153,14 @@ export class View {
   #last: PlaybackEngineState | null = null;
   /** The player's choice to be heard only while holding a button, in a live conversation. */
   #pushToTalk = false;
+  /** Whether the text field is open in a live conversation, the microphone shut meanwhile. */
+  #keyboard = false;
+  /** A live conversation without a microphone: the player can only type. */
+  #noMicrophone = false;
+  /** Whether the player's words show in a live conversation; the page remembers it. */
+  #showMine = true;
+  /** The player's lines in a live conversation, which fill in as they are heard. */
+  #liveLines = new Map<number, HTMLElement>();
   #flowchart: Flowchart;
 
   constructor(
@@ -212,8 +226,12 @@ export class View {
     this.#renderAudio(blocked === null ? audio : null);
 
     // Typing needs a node that takes words, and a paused conversation has no session to take them.
+    // In a live conversation the text field opens on request, or for good
+    // without a microphone, so it does not distract whoever speaks.
     const typing =
-      blocked === null && acceptsTypedInput(state) && (audio === null || audio === "live");
+      blocked === null &&
+      acceptsTypedInput(state) &&
+      (audio === null || (audio === "live" && this.typingLive));
     show(this.elements.inputs, typing);
     // With nothing to type into, the button centres in the bar.
     this.elements.compose.classList.toggle("no-typing", !typing);
@@ -230,6 +248,10 @@ export class View {
     show(this.elements.holdLive, liveHold);
     this.elements.holdLive.disabled = !liveHold;
     this.elements.compose.classList.toggle("push-to-talk", this.#pushToTalk && audio !== null);
+    // Typing in a live conversation: the field takes the bar, the pause control stays.
+    this.elements.compose.classList.toggle("keyboard-open", audio !== null && typing);
+    this.elements.compose.classList.toggle("no-microphone", audio !== null && this.#noMicrophone);
+    this.elements.root.classList.toggle("hide-mine", !this.#showMine);
 
     // The author's title, with the genre standing in until there is one.
     this.elements.title.textContent = state.topology?.title || state.topology?.name || "…";
@@ -273,6 +295,30 @@ export class View {
     if (this.#last) this.render(this.#last);
   }
 
+  /** Opens or closes the text field in a live conversation. */
+  setKeyboard(on: boolean): void {
+    this.#keyboard = on;
+    if (this.#last) this.render(this.#last);
+    if (on && !this.elements.typed.disabled) this.elements.typed.focus();
+  }
+
+  /** A live conversation opened without a microphone: the text field stays open. */
+  setNoMicrophone(on: boolean): void {
+    this.#noMicrophone = on;
+    if (this.#last) this.render(this.#last);
+  }
+
+  /** Whether the player's spoken words show in a live conversation. */
+  setShowMine(on: boolean): void {
+    this.#showMine = on;
+    if (this.#last) this.render(this.#last);
+  }
+
+  /** Whether a live conversation has its text field open. */
+  get typingLive(): boolean {
+    return this.#keyboard || this.#noMicrophone;
+  }
+
   /** Whether the big button may be pressed now. */
   get holdsLive(): boolean {
     return !this.elements.holdLive.disabled;
@@ -300,6 +346,18 @@ export class View {
     this.elements.pttLabel.textContent = text("talk.pushToTalk");
     ptt.title = text(this.#pushToTalk ? "talk.pushToTalkOn" : "talk.pushToTalkOff");
 
+    const keys = this.elements.keys;
+    // Without a microphone the field is open for good, and the switch for it is no use.
+    show(keys, !this.#noMicrophone);
+    keys.setAttribute("aria-pressed", String(this.#keyboard));
+    keys.title = text(this.#keyboard ? "talk.keyboardClose" : "talk.keyboard");
+    keys.setAttribute("aria-label", keys.title);
+
+    const mine = this.elements.mine;
+    mine.setAttribute("aria-pressed", String(this.#showMine));
+    this.elements.mineLabel.textContent = text("talk.showMine");
+    mine.title = text(this.#showMine ? "talk.showMineOn" : "talk.showMineOff");
+
     this.elements.audio.dataset.state = audio;
     this.elements.audioLabel.textContent = text(AUDIO_LABEL[audio]);
     // A second press during a transition would race the answer to the first.
@@ -315,6 +373,7 @@ export class View {
     this.#narratives.clear();
     this.#renderedUtterances = 0;
     this.#renderedNotices = 0;
+    this.#liveLines.clear();
     this.#shownImage = null;
     this.#illustrated.clear();
     this.#pendingLine = null;
@@ -338,6 +397,29 @@ export class View {
     if (pending) words.textContent = text;
     else this.#paint(words, "playerMessages", text);
     return action;
+  }
+
+  /**
+   * A line of the player's in a live conversation, as it was understood:
+   * quieter than the character's, filling in while they speak.
+   */
+  #liveLine(utterance: Utterance): HTMLElement {
+    const action = element("div", "player-action live");
+    const bubble = part(element("div", "bubble"), "player-message");
+    const words = element("span", "bubble-text");
+    bubble.append(words);
+    action.append(bubble);
+    this.#liveLines.set(utterance.id, words);
+    this.#fillLive(words, utterance);
+    return action;
+  }
+
+  #fillLive(words: HTMLElement, utterance: Utterance): void {
+    const said = utterance.text.trim() || "…";
+    if (words.textContent === said) return;
+    words.textContent = said;
+    words.parentElement?.parentElement?.classList.toggle("streaming", !utterance.complete);
+    this.#scrollToEnd();
   }
 
   /** Stands a bubble for a spoken line while what was heard is on its way, last in the feed. */
@@ -475,11 +557,16 @@ export class View {
     // A line that came back replaces its pending bubble, so the bubble goes first.
     if (!state.hearing) this.#renderPendingLine(state);
     const before = this.#renderedUtterances;
+    const live = voiceMode(state) === "full-duplex";
     // Append-only: the feed is a timeline.
     for (let i = this.#renderedUtterances; i < state.utterances.length; i++) {
       const utterance = state.utterances[i];
       if (!utterance) continue;
       if (utterance.speaker === "player") {
+        if (live) {
+          this.#append(this.#liveLine(utterance));
+          continue;
+        }
         this.#append(this.#playerLine(utterance.text));
         continue;
       }
@@ -515,6 +602,11 @@ export class View {
     // last line, so streaming also needs a working block.
     const working = Object.values(state.phases).includes("working");
     for (const utterance of state.utterances.slice(-4)) {
+      const words = this.#liveLines.get(utterance.id);
+      if (words) {
+        this.#fillLive(words, utterance);
+        continue;
+      }
       const card = this.#cards.get(utterance.id);
       const narrative = this.#narratives.get(utterance.id);
       if (!card || !narrative) continue;
@@ -544,7 +636,10 @@ export class View {
   #renderThinking(state: PlaybackEngineState, blocked: Unavailable | null): void {
     const fault = blocked === null ? (state.problem ?? state.fault) : null;
     // A reply is coming while the player's line is the last word, or on its way.
-    const awaiting = this.#sent || state.hearing || state.utterances.at(-1)?.speaker === "player";
+    // Not after the player's line in a live conversation: the character may let it pass.
+    const last = state.utterances.at(-1);
+    const live = voiceMode(state) === "full-duplex";
+    const awaiting = this.#sent || state.hearing || (last?.speaker === "player" && !live);
     this.elements.thinking.hidden = blocked !== null || !(fault || awaiting);
     this.elements.thinking.classList.toggle("fault", fault !== null);
     this.elements.thinkingText.textContent = fault

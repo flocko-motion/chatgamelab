@@ -2511,6 +2511,11 @@
       "thinking": "razmišlja · {{s}}",
       "waiting": "čeka na njega"
     },
+    "display": {
+      "conversation": "Prikaz",
+      "dialogue": "Dijalog",
+      "subtitles": "Titlovi"
+    },
     "errors": {
       "connectionLost": "Veza s igrom je prekinuta. Ponovno učitaj stranicu i pokušaj opet.",
       "equipFailed": "Nešto je pošlo po zlu pri pripremi AI-ja: {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "Slušam što govorite…",
       "hold": "Drži pritisnuto za govor",
       "holdOrTap": "Drži za govor ili dodirni za početak i kraj",
+      "keyboard": "Tipkaj umjesto da govoriš",
+      "keyboardClose": "Natrag na govor: zatvori polje za tekst",
       "latched": "Slušam… dodirni za kraj",
       "live": "Sluša",
       "pauseAction": "Pauziraj razgovor",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Nastavi razgovor",
       "resuming": "Nastavlja se…",
       "resumingAction": "Razgovor se nastavlja",
+      "showMine": "Moje riječi",
+      "showMineOff": "Tvoje riječi su skrivene. Klikni da vidiš što je shvaćeno dok govoriš.",
+      "showMineOn": "Tvoje riječi prikazuju se dok govoriš, da vidiš što je shvaćeno. Klikni da ih sakriješ.",
       "soundOff": "Zvuk je isključen: odgovori stižu samo kao tekst. Klikni da ga uključiš.",
       "soundOn": "Zvuk je uključen: odgovori se čitaju naglas. Klikni da ga isključiš."
     },

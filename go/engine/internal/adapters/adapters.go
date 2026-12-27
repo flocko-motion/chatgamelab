@@ -112,6 +112,10 @@ type LiveConn interface {
 	Inform(ctx context.Context, text string) error
 	// SayAloud appends something for the model to say, in its own words.
 	SayAloud(ctx context.Context, text string) error
+	// Typed hands the model a line the player typed rather than said, for
+	// the character to answer aloud as it would a spoken one. Speaking says
+	// the character is talking just now, and is to stop for the line.
+	Typed(ctx context.Context, text string, speaking bool) error
 	Events() <-chan LiveEvent
 	Close() error
 }

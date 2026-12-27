@@ -2511,6 +2511,11 @@
       "thinking": "přemýšlí · {{s}}",
       "waiting": "čeká na režii"
     },
+    "display": {
+      "conversation": "Zobrazení",
+      "dialogue": "Dialog",
+      "subtitles": "Titulky"
+    },
     "errors": {
       "connectionLost": "Spojení se hrou bylo přerušeno. Načti stránku znovu a zkus to znovu.",
       "equipFailed": "Při přípravě AI se něco pokazilo: {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "Slyším, co říkáte…",
       "hold": "Podržením tlačítka mluvte",
       "holdOrTap": "Podržením mluvte, nebo klepnutím spusťte a zastavte",
+      "keyboard": "Psát místo mluvení",
+      "keyboardClose": "Zpět k mluvení: zavřít textové pole",
       "latched": "Poslouchám… klepnutím zastavíte",
       "live": "Poslouchá",
       "pauseAction": "Pozastavit rozhovor",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Pokračovat v rozhovoru",
       "resuming": "Pokračuje se…",
       "resumingAction": "V rozhovoru se pokračuje",
+      "showMine": "Moje slova",
+      "showMineOff": "Vaše slova jsou skrytá. Klikněte, abyste při mluvení viděli, čemu bylo rozuměno.",
+      "showMineOn": "Vaše slova se zobrazují, když mluvíte, abyste viděli, čemu bylo rozuměno. Klikněte pro skrytí.",
       "soundOff": "Zvuk je vypnutý: odpovědi přicházejí jen jako text. Klikněte pro zapnutí.",
       "soundOn": "Zvuk je zapnutý: odpovědi se čtou nahlas. Klikněte pro vypnutí."
     },

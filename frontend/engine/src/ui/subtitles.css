@@ -1,0 +1,113 @@
+/* A live conversation as subtitles: main.subtitled. The picture is the
+   standing one, grown to fill the scene, so it still opens large on a click. */
+.subtitles[hidden] { display: none; }
+
+/* Hidden but laid out, so the dialogue is at its end when it comes back. */
+main.subtitled .scene-scroll { visibility: hidden; }
+
+/* The skins frame the standing picture; filling the scene it has no frame. */
+main.subtitled .scene-area .standing-image {
+  inset: 0;
+  z-index: 0;
+  height: auto;
+  padding: 0;
+  background: #111111;
+}
+main.subtitled .scene-area .standing-image::before,
+main.subtitled .scene-area .standing-image::after { display: none; }
+main.subtitled .scene-area .standing-image img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  padding: 0;
+  object-fit: cover;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  clip-path: none;
+  mask: none;
+  filter: none;
+  transform: none;
+}
+main.subtitled .scene-area .standing-image img:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
+/* A press goes through to the picture. The shade runs on behind the bar. */
+.subtitles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  color: #ffffff;
+  font-family: var(--game-message-font, inherit);
+  text-shadow: 0 1px 3px #000000, 0 0 12px #000000;
+  pointer-events: none;
+}
+.subtitle-notice {
+  position: absolute;
+  top: 0;
+  max-width: 40rem;
+  margin: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgb(0 0 0 / 0.7);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+}
+.subtitle-notice:empty { visibility: hidden; }
+.subtitle-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 5rem 1.5rem calc(var(--dock-height) + 1rem);
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75) 45%);
+}
+/* Every line has a place that keeps its height, empty or not, so no line
+   moves another; words start at the side, so new ones move no earlier ones. */
+.subtitle-lines p {
+  flex: none;
+  width: 100%;
+  max-width: 52rem;
+  height: 2lh;
+  margin: 0;
+  overflow: hidden;
+  line-height: 1.3;
+  text-align: start;
+  transition: opacity 0.8s;
+}
+.subtitle-before {
+  display: flex;
+  align-items: flex-end;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  opacity: 0.6;
+}
+.subtitle-now {
+  font-size: clamp(1.2rem, 3.2vw, 2rem);
+  font-weight: 600;
+}
+.subtitle-mine {
+  color: #ffe08a;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-style: italic;
+}
+.hide-mine .subtitle-mine { visibility: hidden; }
+.subtitle-lines.quiet p { opacity: 0.4; }
+
+/* A phone's narrow lines hold less, so the current one gets a third. */
+@media (max-width: 30rem) {
+  .subtitle-lines { padding-inline: 1rem; }
+  .subtitle-lines .subtitle-now { height: 3lh; }
+}
+/* A phone held sideways: the current words, not the ones before. */
+@media (max-height: 26rem) {
+  .subtitle-lines { padding-top: 1rem; }
+  .subtitle-before { display: none; }
+}

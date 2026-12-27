@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/coder/websocket"
@@ -18,6 +19,7 @@ import (
 // asked to say a line, then falls silent; on close it reports the usage.
 func TestSayCollectsTheVoiceUntilItFallsQuiet(t *testing.T) {
 	var start, line map[string]any
+	var heard atomic.Bool
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if got := r.Header.Get("Authorization"); got != "Bearer sk-test" {
 			t.Errorf("authorization %q", got)
@@ -44,9 +46,12 @@ func TestSayCollectsTheVoiceUntilItFallsQuiet(t *testing.T) {
 			case "session.start":
 				start = event
 				send(map[string]any{"type": "session.started"})
+			case "session.input_audio.append":
+				heard.Store(true)
 			case "session.instructions.append":
 				line = event
-				for _, chunk := range []string{"ab", "cd"} {
+				// Silence before, within and after the line, as GPT-Live streams it.
+				for _, chunk := range []string{"\x00\x00", "ab", "\x00\x00", "cd", "\x00\x00"} {
 					send(map[string]any{"type": "session.output_audio.delta", "delta": base64.StdEncoding.EncodeToString([]byte(chunk))})
 				}
 				send(map[string]any{"type": "session.usage.updated", "usage": map[string]any{"seconds": 2}})
@@ -66,8 +71,11 @@ func TestSayCollectsTheVoiceUntilItFallsQuiet(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Say: %v", err)
 	}
-	if string(pcm) != "abcd" {
-		t.Errorf("audio %q, want both chunks", pcm)
+	if string(pcm) != "ab\x00\x00cd" {
+		t.Errorf("audio %q, want the line from its first sound to its last", pcm)
+	}
+	if !heard.Load() {
+		t.Error("no audio went in; GPT-Live speaks only while it receives some")
 	}
 	if used.AudioSeconds != 3 || used.Model != "gpt-live-1" {
 		t.Errorf("usage %+v, want the final 3 s on gpt-live-1", used)

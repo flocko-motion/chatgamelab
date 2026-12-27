@@ -34,11 +34,21 @@ import {
   type SessionEvent,
 } from "./protocol.js";
 import type { Conversation, ToggleName } from "./state.js";
-import { emptyState, explain, isPicture, overReason, type PlaybackEngineState } from "./state.js";
+import {
+  emptyState,
+  explain,
+  isPicture,
+  overReason,
+  voiceMode,
+  type PlaybackEngineState,
+} from "./state.js";
 import { notice, tierKey, type Notice, type NoticeValue, type TextKey } from "./texts.js";
 import type { Transport, TransportMessage } from "./transport.js";
 import type { Speaker } from "./speaker.js";
 import type { Voice } from "./voice.js";
+
+/** The end of a sentence whose words came before it. */
+const SENTENCE_REST = /^\s*[.,;:!?…。，、！？؟،؛।።)\]»”"']+(?=\s|$)/u;
 
 /** A change of text length or style: "" ends the player's choice, a missing one leaves it. */
 export interface TextChoice {
@@ -78,6 +88,8 @@ export class PlaybackEngine {
   #said: string | null = null;
   /** Typed lines sent and not yet back on `said`, oldest first. */
   #typed: string[] = [];
+  /** The player's line still filling in on `said`, until an empty delta closes it. */
+  #saying: Utterance | null = null;
   /** Spoken clips sent whose words have not come back on `said`, nor failed. */
   #clips = 0;
   /** Whether the player holds a button to speak in a live conversation, which the engine is told. */
@@ -134,6 +146,7 @@ export class PlaybackEngine {
     this.#unnamed = null;
     // What was heard of a clip still pending comes back with the history.
     this.#typed = [];
+    this.#saying = null;
     this.#clips = 0;
     this.state.hearing = false;
     this.#notify();
@@ -419,7 +432,14 @@ export class PlaybackEngine {
         if (event.Value === "") this.#closeOpen();
         else if (event.Value === TEXT_DISCARD) this.#discard();
         else if (event.Value.startsWith(TEXT_REPLACE)) this.#replace(event.Value.slice(TEXT_REPLACE.length));
-        else this.#extend(event.Value);
+        else {
+          const words = this.#open ? event.Value : this.#finishCutOff("npc", event.Value);
+          if (words !== "") {
+            // A reply ends the player's line, which a history kept before lines were closed leaves open.
+            this.#closeSaying();
+            this.#extend(words);
+          }
+        }
         // Something answered, so a fault reported earlier has passed.
         this.state.fault = null;
         break;
@@ -731,20 +751,40 @@ export class PlaybackEngine {
     this.state.hearing = this.#clips > 0;
   }
 
+  /** Ends the player's line still filling in, if there is one. */
+  #closeSaying(): void {
+    if (this.#saying) this.#saying.complete = true;
+    this.#saying = null;
+  }
+
   /**
-   * A line of the player's, typed or as the engine heard it: it ends the
-   * reply before it and joins the conversation. A line heard from a clip this
-   * page sent ends that clip's wait, and is the line given back if its turn
-   * is dropped; a typed one was kept when it was sent.
+   * A line of the player's, typed or as the engine heard it, filling in like
+   * the character's and closed by an empty delta: a typed line and one heard
+   * from a clip come whole, a live conversation's speech as it is
+   * transcribed. A new line ends the reply before it and joins the
+   * conversation. A line heard from a clip this page sent ends that clip's
+   * wait, and is the line given back if its turn is dropped; a typed one was
+   * kept when it was sent.
    */
-  #applySaid(line: string): void {
+  #applySaid(delta: string): void {
+    if (delta === "") {
+      this.#closeSaying();
+      return;
+    }
+    if (this.#saying) {
+      this.#saying.text += delta;
+      return;
+    }
+    if (this.#typed[0] !== delta) delta = this.#finishCutOff("player", delta);
+    if (delta === "") return;
     this.takeFloor();
-    this.state.utterances.push({ id: this.#nextUtterance++, speaker: "player", text: line, complete: true });
-    if (this.#typed[0] === line) {
+    this.#saying = { id: this.#nextUtterance++, speaker: "player", text: delta, complete: false };
+    this.state.utterances.push(this.#saying);
+    if (this.#typed[0] === delta) {
       this.#typed.shift();
     } else if (this.#clips > 0) {
       this.#settleClip();
-      this.#said = line;
+      this.#said = delta;
     }
     // Something answered, so a fault reported earlier has passed.
     this.state.fault = null;
@@ -831,6 +871,20 @@ export class PlaybackEngine {
     }
     this.state.audioChunks++;
     if (this.state.voice !== "live") this.speaker?.play(frame);
+  }
+
+  /**
+   * In a live conversation one side's words cut the other's line off, and the
+   * punctuation that ended its sentence still comes after. It goes back to
+   * that line, so it does not open one of its own; what follows it is returned.
+   */
+  #finishCutOff(speaker: Utterance["speaker"], delta: string): string {
+    const end = SENTENCE_REST.exec(delta)?.[0];
+    if (!end || voiceMode(this.state) !== "full-duplex") return delta;
+    const cut = this.state.utterances.filter((u) => u.speaker === speaker).at(-1);
+    if (!cut || !/[\p{L}\p{N}]\s*$/u.test(cut.text)) return delta;
+    cut.text = cut.text.trimEnd() + end.trim();
+    return delta.slice(end.length);
   }
 
   #extend(delta: string): void {

@@ -1080,6 +1080,7 @@ func (s *Session) Topology() ports.Topology {
 	t.StatusLabels = maps.Clone(s.spec.StatusLabels)
 	s.mu.Unlock()
 	t.Imagery = string(s.wiring.Imagery)
+	t.Display = s.wiring.Display
 	if s.wiring.Partner != nil {
 		t.Seats = []string{"", genre.SeatPartner}
 	}

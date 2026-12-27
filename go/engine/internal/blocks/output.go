@@ -42,13 +42,24 @@ func (r *recorder) record(ctx context.Context, v string) bool {
 	}
 }
 
+// PlayerOutputText is the text sink for whole texts, one a value.
 type PlayerOutputText struct {
 	recorder
 	in ports.TextInput
+	// lines is whether each value is a whole line, closed as it arrives.
+	lines bool
 }
 
 func NewPlayerOutputText(name, stream string) *PlayerOutputText {
 	return &PlayerOutputText{recorder: newRecorder(name, stream), in: make(ports.TextInput, 64)}
+}
+
+// NewPlayerOutputLines takes whole lines and closes each, for a stream that
+// fills in where another genre's source streams its lines.
+func NewPlayerOutputLines(name, stream string) *PlayerOutputText {
+	b := NewPlayerOutputText(name, stream)
+	b.lines = true
+	return b
 }
 
 func (b *PlayerOutputText) TextInPort() chan<- string    { return b.in }
@@ -58,6 +69,9 @@ func (b *PlayerOutputText) Start(ctx context.Context) {
 	go func() {
 		for v := range b.in {
 			if !b.record(ctx, v) {
+				return
+			}
+			if b.lines && v != "" && !b.record(ctx, "") {
 				return
 			}
 		}

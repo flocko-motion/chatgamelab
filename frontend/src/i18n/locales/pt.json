@@ -2511,6 +2511,11 @@
       "thinking": "pensando · {{s}}",
       "waiting": "aguardando"
     },
+    "display": {
+      "conversation": "Exibição",
+      "dialogue": "Diálogo",
+      "subtitles": "Legendas"
+    },
     "errors": {
       "connectionLost": "A conexão com o jogo foi perdida. Recarregue a página para tentar novamente.",
       "equipFailed": "Algo deu errado ao preparar a IA: {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "Ouvindo o que você disse…",
       "hold": "Mantenha pressionado para falar",
       "holdOrTap": "Mantenha pressionado para falar, ou toque para iniciar e parar",
+      "keyboard": "Digitar em vez de falar",
+      "keyboardClose": "Voltar a falar: fechar o campo de texto",
       "latched": "Ouvindo… toque para parar",
       "live": "Ouvindo",
       "pauseAction": "Pausar a conversa",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Retomar a conversa",
       "resuming": "Retomando…",
       "resumingAction": "Retomando a conversa",
+      "showMine": "Minhas palavras",
+      "showMineOff": "Suas palavras estão ocultas. Clique para ver o que é entendido enquanto você fala.",
+      "showMineOn": "Suas palavras aparecem enquanto você fala, para você ver o que foi entendido. Clique para ocultá-las.",
       "soundOff": "O som está desativado: as respostas chegam só como texto. Clique para ativá-lo.",
       "soundOn": "O som está ativado: as respostas são lidas em voz alta. Clique para desativá-lo."
     },

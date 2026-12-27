@@ -197,6 +197,15 @@ func (g *Graph) ConnectSecondaryTextOut(src SecondaryTextOut, dst TextIn) {
 	})
 }
 
+// ConnectPlayerLines wires the player's words, as a conversation understood
+// them, into a block that takes streamed text.
+func (g *Graph) ConnectPlayerLines(src PlayerLinesOut, dst StreamIn) {
+	stream := src.PlayerLinesOutPort()
+	g.connect(src, dst, KindStream, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.StreamInPort(), seen)
+	})
+}
+
 // ConnectField wires one field of a structured reply into a block's text
 // input: the wire takes the field, so a reply with several feeds several
 // blocks, each the part it reads. A field the reply's schema lacks is a
@@ -316,6 +325,14 @@ func (g *Graph) ConnectTextOutToSecondary(src TextOut, dst SecondaryTextIn) {
 	stream := src.TextOutPort()
 	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
 		go pumpChan(ctx, stream, dst.SecondaryTextInPort(), seen)
+	})
+}
+
+// ConnectPlayerText wires what the player types into a spoken conversation.
+func (g *Graph) ConnectPlayerText(src TextOut, dst PlayerTextIn) {
+	stream := src.TextOutPort()
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.PlayerTextInPort(), seen)
 	})
 }
 
@@ -638,6 +655,9 @@ type Topology struct {
 	// Inputs and Imagery are stated by the genre; a client picks its controls and layout from them.
 	Inputs  []string `json:"inputs"`
 	Imagery string   `json:"imagery"`
+	// Display are the genre's own choices in how the game is shown, for the
+	// client's settings; most genres have none.
+	Display []DisplayOption `json:"display,omitempty"`
 	// Switches are the toggles that turn a block of this wiring off and on
 	// during play, such as images where a block makes pictures; a client
 	// offers only these.

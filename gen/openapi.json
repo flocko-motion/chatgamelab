@@ -1014,6 +1014,24 @@
         ],
         "type": "object"
       },
+      "DisplayOption": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "values"
+        ],
+        "type": "object"
+      },
       "EdgeDetail": {
         "properties": {
           "from": {
@@ -5654,6 +5672,12 @@
         "properties": {
           "dev": {
             "type": "boolean"
+          },
+          "display": {
+            "items": {
+              "$ref": "#/components/schemas/DisplayOption"
+            },
+            "type": "array"
           },
           "edges": {
             "items": {

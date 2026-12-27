@@ -1544,6 +1544,12 @@ type DevLoginResp struct {
 	UserId openapi_types.UUID `json:"userId"`
 }
 
+// DisplayOption defines model for DisplayOption.
+type DisplayOption struct {
+	Name   string   `json:"name"`
+	Values []string `json:"values"`
+}
+
 // EdgeDetail defines model for EdgeDetail.
 type EdgeDetail struct {
 	From   string   `json:"from"`
@@ -3093,6 +3099,7 @@ type Toggles struct {
 // Topology defines model for Topology.
 type Topology struct {
 	Dev          *bool              `json:"dev,omitempty"`
+	Display      *[]DisplayOption   `json:"display,omitempty"`
 	Edges        []TopologyEdge     `json:"edges"`
 	Imagery      string             `json:"imagery"`
 	Inputs       []string           `json:"inputs"`

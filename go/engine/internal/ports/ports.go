@@ -101,6 +101,9 @@ type (
 	StreamOut        interface{ StreamOutPort() <-chan Piece }
 	InjectionOut     interface{ InjectionOutPort() <-chan Injection }
 	TranscriptOut    interface{ TranscriptOutPort() <-chan Fragment }
+	// PlayerLinesOut is the player's words in a spoken conversation, as they
+	// are understood: streamed text, each line closed.
+	PlayerLinesOut interface{ PlayerLinesOutPort() <-chan Piece }
 	// StructuredOut is a reply as JSON of a schema; a wire takes one of its
 	// fields (Graph.ConnectField), which HasField says the schema has.
 	StructuredOut interface {
@@ -195,6 +198,9 @@ type (
 	VoiceIn interface{ VoiceInPort() chan<- string }
 	// OpeningIn takes the cue that opens the game, apart from the turns.
 	OpeningIn interface{ OpeningInPort() chan<- string }
+	// PlayerTextIn takes what the player typed into a conversation that is
+	// otherwise spoken, apart from the instructions on its text input.
+	PlayerTextIn interface{ PlayerTextInPort() chan<- string }
 	// FailureIn takes failures whole, as a sink that reports them does.
 	FailureIn interface{ FailureInPort() chan<- Failure }
 )
@@ -268,6 +274,15 @@ const (
 	ImageryStanding Imagery = "standing"
 	ImageryPerTurn  Imagery = "per-turn"
 )
+
+// DisplayOption is a choice a genre offers in how a client shows its game. It
+// changes nothing in the game, so the engine only names it: the client offers
+// the values, keeps the player's pick and draws it.
+type DisplayOption struct {
+	Name string `json:"name"`
+	// Values are what it can be set to; the first is the default.
+	Values []string `json:"values"`
+}
 
 // Switchable is a block whose work a session toggle turns off and on during play.
 type Switchable interface{ SetActive(on bool) }

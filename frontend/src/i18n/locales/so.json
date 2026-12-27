@@ -2511,6 +2511,11 @@
       "thinking": "wuu fikirayaa · {{s}}",
       "waiting": "wuu sugayaa"
     },
+    "display": {
+      "conversation": "Muujinta",
+      "dialogue": "Wada-hadal",
+      "subtitles": "Qoraal-hoosaad"
+    },
     "errors": {
       "connectionLost": "Xidhiidhkii ciyaarta wuu lumay. Dib u cusboonaysii bogga si aad mar kale isugu daydo.",
       "equipFailed": "Wax baa khaldamay markii AI-ga la diyaarinayay: {{detail}}",
@@ -2732,6 +2737,8 @@
       "hearing": "Waxaan maqlayaa waxaad sheegtay…",
       "hold": "Qabo si aad u hadasho",
       "holdOrTap": "Qabo si aad u hadasho, ama taabo si aad u bilowdo oo u joojiso",
+      "keyboard": "Qor halkii aad ka hadli lahayd",
+      "keyboardClose": "Ku noqo hadalka: xir sanduuqa qoraalka",
       "latched": "Waan dhagaysanayaa… taabo si aad u joojiso",
       "live": "Wuu dhagaysanayaa",
       "pauseAction": "Hakii wada-hadalka",
@@ -2745,6 +2752,9 @@
       "resumeAction": "Sii wad wada-hadalka",
       "resuming": "Waa la sii wadayaa…",
       "resumingAction": "Wada-hadalka waa la sii wadayaa",
+      "showMine": "Erayadayda",
+      "showMineOff": "Erayadaada waa qarsoon yihiin. Guji si aad u aragto waxa la fahmayo inta aad hadlayso.",
+      "showMineOn": "Erayadaada waa la muujiyaa inta aad hadlayso, si aad u aragto waxa la fahmay. Guji si aad u qariso.",
       "soundOff": "Codku wuu dansan yahay: jawaabuhu waxay u yimaadaan qoraal oo keliya. Guji si aad u shido.",
       "soundOn": "Codku wuu shidan yahay: jawaabaha kor ayaa loo akhriyaa. Guji si aad u damiso."
     },
