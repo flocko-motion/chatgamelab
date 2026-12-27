@@ -2632,8 +2632,9 @@ type Sample struct {
 
 // SaveSessionFeedbackReq defines model for SaveSessionFeedbackReq.
 type SaveSessionFeedbackReq struct {
-	Answers []FeedbackAnswerReq `json:"answers"`
-	Trigger FeedbackTrigger     `json:"trigger"`
+	Answers      []FeedbackAnswerReq `json:"answers"`
+	ShareSession bool                `json:"shareSession"`
+	Trigger      FeedbackTrigger     `json:"trigger"`
 }
 
 // SchemafAuth0LoginRequest defines model for SchemafAuth0LoginRequest.
@@ -5716,7 +5717,10 @@ type ClientInterface interface {
 	// applies to their session, replacing the one they gave before.
 	//
 	// Every answer is optional. Answers to a form edited meanwhile are refused
-	// (409, feedback_form_changed): read the session's feedback again.
+	// (409, feedback_form_changed): read the session's feedback again. With
+	// shareSession the session as it is now, its transcript and log, is stored
+	// with the response, and without it neither; where the session cannot be
+	// loaded now, nothing is saved (409, session_not_shareable).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5728,7 +5732,10 @@ type ClientInterface interface {
 	// applies to their session, replacing the one they gave before.
 	//
 	// Every answer is optional. Answers to a form edited meanwhile are refused
-	// (409, feedback_form_changed): read the session's feedback again.
+	// (409, feedback_form_changed): read the session's feedback again. With
+	// shareSession the session as it is now, its transcript and log, is stored
+	// with the response, and without it neither; where the session cannot be
+	// loaded now, nothing is saved (409, session_not_shareable).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -9987,7 +9994,10 @@ func (c *Client) GetApiSessionsIdFeedback(ctx context.Context, id string, reqEdi
 // applies to their session, replacing the one they gave before.
 //
 // Every answer is optional. Answers to a form edited meanwhile are refused
-// (409, feedback_form_changed): read the session's feedback again.
+// (409, feedback_form_changed): read the session's feedback again. With
+// shareSession the session as it is now, its transcript and log, is stored
+// with the response, and without it neither; where the session cannot be
+// loaded now, nothing is saved (409, session_not_shareable).
 //
 // Takes any type of body and a specified content type.
 //
@@ -10009,7 +10019,10 @@ func (c *Client) PutApiSessionsIdFeedbackWithBody(ctx context.Context, id string
 // applies to their session, replacing the one they gave before.
 //
 // Every answer is optional. Answers to a form edited meanwhile are refused
-// (409, feedback_form_changed): read the session's feedback again.
+// (409, feedback_form_changed): read the session's feedback again. With
+// shareSession the session as it is now, its transcript and log, is stored
+// with the response, and without it neither; where the session cannot be
+// loaded now, nothing is saved (409, session_not_shareable).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -21840,7 +21853,10 @@ type ClientWithResponsesInterface interface {
 	// applies to their session, replacing the one they gave before.
 	//
 	// Every answer is optional. Answers to a form edited meanwhile are refused
-	// (409, feedback_form_changed): read the session's feedback again.
+	// (409, feedback_form_changed): read the session's feedback again. With
+	// shareSession the session as it is now, its transcript and log, is stored
+	// with the response, and without it neither; where the session cannot be
+	// loaded now, nothing is saved (409, session_not_shareable).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -21852,7 +21868,10 @@ type ClientWithResponsesInterface interface {
 	// applies to their session, replacing the one they gave before.
 	//
 	// Every answer is optional. Answers to a form edited meanwhile are refused
-	// (409, feedback_form_changed): read the session's feedback again.
+	// (409, feedback_form_changed): read the session's feedback again. With
+	// shareSession the session as it is now, its transcript and log, is stored
+	// with the response, and without it neither; where the session cannot be
+	// loaded now, nothing is saved (409, session_not_shareable).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -34497,7 +34516,10 @@ func (c *ClientWithResponses) GetApiSessionsIdFeedbackWithResponse(ctx context.C
 // applies to their session, replacing the one they gave before.
 //
 // Every answer is optional. Answers to a form edited meanwhile are refused
-// (409, feedback_form_changed): read the session's feedback again.
+// (409, feedback_form_changed): read the session's feedback again. With
+// shareSession the session as it is now, its transcript and log, is stored
+// with the response, and without it neither; where the session cannot be
+// loaded now, nothing is saved (409, session_not_shareable).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -34515,7 +34537,10 @@ func (c *ClientWithResponses) PutApiSessionsIdFeedbackWithBodyWithResponse(ctx c
 // applies to their session, replacing the one they gave before.
 //
 // Every answer is optional. Answers to a form edited meanwhile are refused
-// (409, feedback_form_changed): read the session's feedback again.
+// (409, feedback_form_changed): read the session's feedback again. With
+// shareSession the session as it is now, its transcript and log, is stored
+// with the response, and without it neither; where the session cannot be
+// loaded now, nothing is saved (409, session_not_shareable).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

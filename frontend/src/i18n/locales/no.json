@@ -728,6 +728,19 @@
         },
         "summary": "Spørsmål: {{questions}} · Besvarelser: {{responses}}"
       },
+      "player": {
+        "button": "Tilbakemelding",
+        "consentNeeded": "Økten sendes bare med hvis du samtykker.",
+        "decline": "Jeg vil ikke",
+        "includeSession": "Legg ved økten min",
+        "later": "Spør meg senere:",
+        "leaveWithout": "Forlat uten tilbakemelding",
+        "minutes": "om {{minutes}} min",
+        "save": "Lagre tilbakemelding",
+        "saveFailed": "Tilbakemeldingen kunne ikke lagres. Prøv igjen.",
+        "thanks": "Takk for tilbakemeldingen!",
+        "title": "Din tilbakemelding"
+      },
       "responses": {
         "answers": "Svar",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopier kodebit",
+          "feedback": "Tilbakemeldingsknapp",
+          "feedbackHint": "Spillet viser en liten knapp som åpner tilbakemeldingsskjemaet til workshopen eller dette nettstedet. Uten skjema eller i en svært liten ramme er det ingen knapp.",
           "incomplete": "Velg hva som skal betale for å få kodebiten.",
           "mode": "Slik spilles spillet",
           "modeDefault": "Standard",
@@ -2242,6 +2257,7 @@
     "conflict": "Denne handlingen kommer i konflikt med eksisterende data. Prøv igjen.",
     "contentFiltered": "Forespørselen din ble filtrert av AI-ens innholdspolicy. Prøv å formulere på nytt.",
     "duplicateName": "Navnet for dette spillet er allerede i bruk. Velg et annet navn.",
+    "feedbackFormChanged": "Skjemaet ble nettopp endret. Sjekk svarene dine og lagre på nytt.",
     "forbidden": "Du har ikke tillatelse til å utføre denne handlingen.",
     "generic": "Noe gikk galt. Prøv igjen.",
     "guestStays": "Som gjest blir du værende der du ble med. For å delta i en annen workshop åpner du invitasjonslenken uten å logge inn: Du blir med som en ny gjest.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Denne lenken er allerede tatt.",
     "rateLimitExceeded": "For mange forespørsler. Vent litt og prøv igjen.",
     "server": "Serverfeil. Prøv igjen senere.",
+    "sessionNotShareable": "Økten din kan ikke legges ved akkurat nå. Fjern haken for å lagre tilbakemeldingen uten den.",
     "titles": {
       "aiError": "AI-feil",
       "authentication": "Autentiseringsfeil",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Tilbake",
+      "closeFeedback": "Lukk tilbakemeldingsskjemaet",
+      "feedback": "Tilbakemelding",
       "input": "Hva gjør du?",
       "pictures": "Bilder",
       "pipeline": "forløp",

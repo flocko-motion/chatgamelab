@@ -55,6 +55,9 @@ const (
 	ErrCodeNotAPicture   = "not_a_picture"  // the upload is no PNG or JPEG
 	ErrCodeFileTooLarge  = "file_too_large"
 
+	// A session shared with its feedback (api: sessionTexts)
+	ErrCodeSessionNotShareable = "session_not_shareable" // the session cannot be loaded now
+
 	// A verified page's addresses (core: checkPageURLs)
 	ErrCodePageURLInvalid     = "page_url_invalid"     // the page's address is no full web address
 	ErrCodeCallbackURLInvalid = "callback_url_invalid" // the callback is no full web address

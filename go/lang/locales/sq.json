@@ -728,6 +728,19 @@
         },
         "summary": "Pyetje: {{questions}} · Përgjigje: {{responses}}"
       },
+      "player": {
+        "button": "Komente",
+        "consentNeeded": "Sesioni dërgohet vetëm nëse je dakord.",
+        "decline": "Nuk dua",
+        "includeSession": "Përfshi sesionin tim",
+        "later": "Më pyet më vonë:",
+        "leaveWithout": "Dil pa komente",
+        "minutes": "pas {{minutes}} min",
+        "save": "Ruaj komentet",
+        "saveFailed": "Komentet e tua nuk u ruajtën dot. Provo përsëri.",
+        "thanks": "Faleminderit për komentet!",
+        "title": "Komentet e tua"
+      },
       "responses": {
         "answers": "Përgjigjet",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopjo fragmentin",
+          "feedback": "Butoni i komenteve",
+          "feedbackHint": "Loja shfaq një buton të vogël që hap formularin e komenteve të punëtorisë së saj ose të këtij siti. Pa formular ose në një kornizë shumë të vogël nuk ka buton.",
           "incomplete": "Zgjidhni çfarë paguan për të marrë fragmentin e kodit.",
           "mode": "Si luhet loja",
           "modeDefault": "Parazgjedhje",
@@ -2242,6 +2257,7 @@
     "conflict": "Ky veprim bie ndesh me të dhënat ekzistuese. Ju lutemi provoni përsëri.",
     "contentFiltered": "Kërkesa juaj u filtrua nga politika e përmbajtjes së AI. Ju lutemi provoni ta riformuloni.",
     "duplicateName": "Emri për këtë lojë është tashmë në përdorim. Ju lutemi zgjidhni një emër tjetër.",
+    "feedbackFormChanged": "Formulari sapo u ndryshua. Kontrollo përgjigjet dhe ruaji përsëri.",
     "forbidden": "Nuk keni leje ta kryeni këtë veprim.",
     "generic": "Diçka shkoi keq. Ju lutemi provoni përsëri.",
     "guestStays": "Si i ftuar, qëndron aty ku u bashkove. Për të marrë pjesë në një workshop tjetër, hapni lidhjen e ftesës pa u identifikuar: do t'i bashkoheni si i ftuar i ri.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Kjo lidhje është zënë tashmë.",
     "rateLimitExceeded": "Shumë kërkesa. Ju lutemi prisni pak dhe provoni përsëri.",
     "server": "Gabim serveri. Ju lutemi provoni më vonë.",
+    "sessionNotShareable": "Sesioni yt nuk mund të përfshihet tani. Hiqe shenjën për t'i ruajtur komentet pa të.",
     "titles": {
       "aiError": "Gabim AI",
       "authentication": "Gabim autenticimi",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Kthehu",
+      "closeFeedback": "Mbyll formularin e komenteve",
+      "feedback": "Komente",
       "input": "Çfarë bën?",
       "pictures": "Figura",
       "pipeline": "rrjedha",

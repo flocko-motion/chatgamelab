@@ -728,6 +728,19 @@
         },
         "summary": "Frågor: {{questions}} · Inskickade svar: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "Sessionen skickas bara med om du godkänner det.",
+        "decline": "Jag vill inte",
+        "includeSession": "Skicka med min session",
+        "later": "Fråga mig senare:",
+        "leaveWithout": "Lämna utan feedback",
+        "minutes": "om {{minutes}} min",
+        "save": "Spara feedback",
+        "saveFailed": "Din feedback kunde inte sparas. Försök igen.",
+        "thanks": "Tack för din feedback!",
+        "title": "Din feedback"
+      },
       "responses": {
         "answers": "Svar",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiera kodsnutt",
+          "feedback": "Feedbackknapp",
+          "feedbackHint": "Spelet visar en liten knapp som öppnar feedbackformuläret för dess workshop eller den här webbplatsen. Utan formulär eller i en mycket liten ram finns ingen knapp.",
           "incomplete": "Välj vad som ska betala för att få kodsnutten.",
           "mode": "Hur spelet spelas",
           "modeDefault": "Standard",
@@ -2242,6 +2257,7 @@
     "conflict": "Denna åtgärd står i konflikt med befintlig data. Försök igen.",
     "contentFiltered": "Din förfrågan filtrerades av AI:ns innehållspolicy. Försök formulera dig på ett annat sätt.",
     "duplicateName": "Namnet för detta spel används redan. Välj ett annat namn.",
+    "feedbackFormChanged": "Formuläret har precis ändrats. Kontrollera dina svar och spara igen.",
     "forbidden": "Du har inte behörighet att utföra denna åtgärd.",
     "generic": "Något gick fel. Försök igen.",
     "guestStays": "Som gäst stannar du där du gick med. Om du vill delta i en annan workshop öppnar du dess inbjudningslänk utan att logga in: du går med som en ny gäst.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Den här länken är redan tagen.",
     "rateLimitExceeded": "För många förfrågningar. Vänta en stund och försök igen.",
     "server": "Serverfel. Försök igen senare.",
+    "sessionNotShareable": "Din session kan inte skickas med just nu. Avmarkera rutan för att spara din feedback utan den.",
     "titles": {
       "aiError": "AI-fel",
       "authentication": "Autentiseringsfel",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Tillbaka",
+      "closeFeedback": "Stäng feedbackformuläret",
+      "feedback": "Feedback",
       "input": "Vad gör du?",
       "pictures": "Bilder",
       "pipeline": "flöde",

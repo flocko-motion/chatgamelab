@@ -86,6 +86,9 @@ session not played for the site's retention window is deleted. The admin sets
 the window, in hours; 0 keeps every session. A finished session can be read
 back as it was played.
 
+While playing, the player can give feedback with a form the workshop or the
+site has set.
+
 A session meets *problems*, such as a lost connection; it resolves them by
 itself where it can. A session can also be *over*, for instance when the AI
 provider's safety filter stops it. That is final: the session stays readable,
@@ -555,7 +558,7 @@ at its tier, with the link's play limit and the key's caveats, like a share
 link. Changing the paying key keeps the snippet.
 
 The embed link may set the half, the tier, pictures and sound for its
-players.
+players, and offer them a feedback button.
 
 == Verified pages
 

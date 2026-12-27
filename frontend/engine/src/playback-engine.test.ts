@@ -441,3 +441,134 @@ test("a page that loads later reads the labels off the topology", async () => {
   assert.equal(statusLabel(playback.state, "Gold"), "Goldstücke");
   assert.equal(statusLabel(playback.state, "Health"), "Gesundheit", "labels from play stand over the topology's");
 });
+
+/** A live conversation the page around the game can hold, and what was asked of the engine and the voice. */
+async function liveGame(pause: () => Promise<void> = async () => {}) {
+  const transport = new FakeTransport();
+  const voice = new RecordingVoice();
+  const playback = new PlaybackEngine(transport, voice, new RecordingSpeaker());
+  const client = {
+    postApiEngineSessionsIdPause: async () => {
+      voice.calls.push("pause");
+      await pause();
+    },
+  };
+  const session = { client, id: "s1" } as unknown as Parameters<typeof playback.pause>[0];
+  playback.connect();
+  transport.receive(invitation());
+  await playback.until((s) => s.voice === "live", 1000);
+  /** The engine lets the conversation go, and invites for the press, as it does after every pause. */
+  const paused = () => {
+    transport.receive(event("pause", ""));
+    transport.receive(invitation("press"));
+  };
+  return { transport, voice, playback, session, paused };
+}
+
+test("a held game lets the conversation go and picks it up afterwards", async () => {
+  const { voice, playback, session, paused } = await liveGame();
+
+  await playback.setHeld(session, true);
+  paused();
+  assert.deepEqual(voice.calls, ["connect", "pause", "close"]);
+
+  await playback.setHeld(session, false);
+  await playback.until((s) => s.voice === "live", 1000);
+  assert.equal(playback.state.paused, false);
+  assert.deepEqual(voice.calls, ["connect", "pause", "close", "connect"]);
+});
+
+test("a conversation the player paused stays paused after a hold", async () => {
+  const { voice, playback, session, paused } = await liveGame();
+  await playback.pause(session);
+  paused();
+
+  await playback.setHeld(session, true);
+  await playback.setHeld(session, false);
+
+  assert.equal(playback.state.paused, true);
+  assert.deepEqual(voice.calls, ["connect", "pause", "close"]);
+});
+
+test("a hold that ends before the engine confirmed the pause still picks the conversation up", async () => {
+  const { voice, playback, session, paused } = await liveGame();
+
+  await playback.setHeld(session, true);
+  await playback.setHeld(session, false);
+  assert.deepEqual(voice.calls, ["connect", "pause"], "nothing connects while the pause is under way");
+  paused();
+
+  await playback.until((s) => s.voice === "live", 1000);
+  assert.deepEqual(voice.calls, ["connect", "pause", "close", "connect"]);
+});
+
+test("a hold that ends early picks the conversation up once, also when the invitation outruns the pause", async () => {
+  const { transport, voice, playback, session } = await liveGame();
+  await playback.setHeld(session, true);
+  await playback.setHeld(session, false);
+
+  transport.receive(invitation("press"));
+  assert.deepEqual(voice.calls, ["connect", "pause"], "the pause would close what connects now");
+  transport.receive(event("pause", ""));
+
+  await playback.until((s) => s.voice === "live", 1000);
+  assert.deepEqual(voice.calls, ["connect", "pause", "close", "connect"]);
+  assert.equal(playback.state.paused, false);
+});
+
+test("a held game answers no invitation before the hold ends", async () => {
+  const transport = new FakeTransport();
+  const voice = new RecordingVoice();
+  const playback = new PlaybackEngine(transport, voice, new RecordingSpeaker());
+  const session = { client: {}, id: "s1" } as unknown as Parameters<typeof playback.pause>[0];
+  playback.connect();
+
+  await playback.setHeld(session, true);
+  transport.receive(invitation());
+  assert.deepEqual(voice.calls, []);
+
+  await playback.setHeld(session, false);
+  await playback.until((s) => s.voice === "live", 1000);
+  assert.deepEqual(voice.calls, ["connect"]);
+});
+
+test("a conversation still connecting when the hold begins is let go once it stands", async () => {
+  const transport = new FakeTransport();
+  const voice = new RecordingVoice();
+  let connected = (): void => {};
+  voice.connect = () => {
+    voice.calls.push("connect");
+    return new Promise<void>((resolve) => (connected = resolve));
+  };
+  const playback = new PlaybackEngine(transport, voice, new RecordingSpeaker());
+  const client = { postApiEngineSessionsIdPause: async () => void voice.calls.push("pause") };
+  const session = { client, id: "s1" } as unknown as Parameters<typeof playback.pause>[0];
+  playback.connect();
+  transport.receive(invitation());
+
+  await playback.setHeld(session, true);
+  assert.deepEqual(voice.calls, ["connect"]);
+  connected();
+  await playback.until((s) => s.pausing, 1000);
+  assert.deepEqual(voice.calls, ["connect", "pause"]);
+});
+
+test("a pause the engine refused leaves nothing to pick up", async () => {
+  const { voice, playback, session } = await liveGame(async () => {
+    throw new Error("no");
+  });
+  await playback.setHeld(session, true);
+  await playback.setHeld(session, false);
+  assert.equal(playback.state.voice, "live");
+  assert.deepEqual(voice.calls, ["connect", "pause"]);
+});
+
+test("a game without a conversation is held and let go without a word", async () => {
+  const playback = new PlaybackEngine(new FakeTransport());
+  const session = { client: {}, id: "s1" } as unknown as Parameters<typeof playback.pause>[0];
+  playback.connect();
+  await playback.setHeld(session, true);
+  await playback.setHeld(session, false);
+  assert.equal(playback.state.paused, false);
+  assert.equal(playback.state.problem, null);
+});

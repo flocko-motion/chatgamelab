@@ -728,6 +728,19 @@
         },
         "summary": "Kysymykset: {{questions}} · Palautteet: {{responses}}"
       },
+      "player": {
+        "button": "Palaute",
+        "consentNeeded": "Sessio lähetetään mukana vain, jos hyväksyt sen.",
+        "decline": "En halua",
+        "includeSession": "Liitä mukaan sessioni",
+        "later": "Kysy myöhemmin:",
+        "leaveWithout": "Poistu antamatta palautetta",
+        "minutes": "{{minutes}} min kuluttua",
+        "save": "Tallenna palaute",
+        "saveFailed": "Palautetta ei voitu tallentaa. Yritä uudelleen.",
+        "thanks": "Kiitos palautteestasi!",
+        "title": "Palautteesi"
+      },
       "responses": {
         "answers": "Vastaukset",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopioi koodinpätkä",
+          "feedback": "Palautepainike",
+          "feedbackHint": "Peli näyttää pienen painikkeen, joka avaa sen työpajan tai tämän sivuston palautelomakkeen. Ilman lomaketta tai hyvin pienessä kehyksessä painiketta ei ole.",
           "incomplete": "Valitse, mikä maksaa, jotta saat upotuskoodin.",
           "mode": "Miten peliä pelataan",
           "modeDefault": "Oletus",
@@ -2242,6 +2257,7 @@
     "conflict": "Tämä toiminto on ristiriidassa olemassa olevien tietojen kanssa. Yritä uudelleen.",
     "contentFiltered": "AI:n sisältöpolitiikka suodatti pyyntösi. Yritä muotoilla se uudelleen.",
     "duplicateName": "Tämän pelin nimi on jo käytössä. Valitse toinen nimi.",
+    "feedbackFormChanged": "Lomaketta muutettiin juuri. Tarkista vastauksesi ja tallenna uudelleen.",
     "forbidden": "Sinulla ei ole lupaa tehdä tätä toimintoa.",
     "generic": "Jotain meni pieleen. Yritä uudelleen.",
     "guestStays": "Vieraana pysyt siellä, missä liityit mukaan. Jos haluat osallistua toiseen työpajaan, avaa sen kutsulinkki kirjautumatta: liityt siihen uutena vieraana.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Tämä linkki on jo käytössä.",
     "rateLimitExceeded": "Liikaa pyyntöjä. Odota hetki ja yritä uudelleen.",
     "server": "Palvelinvirhe. Yritä myöhemmin uudelleen.",
+    "sessionNotShareable": "Sessiotasi ei voi juuri nyt liittää mukaan. Poista valinta, niin voit tallentaa palautteen ilman sitä.",
     "titles": {
       "aiError": "AI-virhe",
       "authentication": "Kirjautumisvirhe",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Takaisin",
+      "closeFeedback": "Sulje palautelomake",
+      "feedback": "Palaute",
       "input": "Mitä teet?",
       "pictures": "Kuvat",
       "pipeline": "kulku",

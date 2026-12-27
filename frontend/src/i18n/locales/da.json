@@ -728,6 +728,19 @@
         },
         "summary": "Spørgsmål: {{questions}} · Besvarelser: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "Sessionen sendes kun med, hvis du accepterer.",
+        "decline": "Det vil jeg ikke",
+        "includeSession": "Send min session med",
+        "later": "Spørg mig senere:",
+        "leaveWithout": "Forlad uden feedback",
+        "minutes": "om {{minutes}} min.",
+        "save": "Gem feedback",
+        "saveFailed": "Din feedback kunne ikke gemmes. Prøv igen.",
+        "thanks": "Tak for din feedback!",
+        "title": "Din feedback"
+      },
       "responses": {
         "answers": "Svar",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiér kodestykke",
+          "feedback": "Feedbackknap",
+          "feedbackHint": "Spillet viser en lille knap, der åbner feedbackformularen for dets workshop eller dette websted. Uden en formular eller i en meget lille ramme er der ingen knap.",
           "incomplete": "Vælg, hvad der skal betale for at få kodestykket.",
           "mode": "Sådan spilles spillet",
           "modeDefault": "Standard",
@@ -2242,6 +2257,7 @@
     "conflict": "Denne handling er i konflikt med eksisterende data. Prøv igen.",
     "contentFiltered": "Din forespørgsel blev filtreret af AI'ens indholdspolitik. Prøv at omformulere.",
     "duplicateName": "Navnet på dette spil er allerede i brug. Vælg et andet navn.",
+    "feedbackFormChanged": "Formularen er lige blevet ændret. Tjek dine svar, og gem igen.",
     "forbidden": "Du har ikke tilladelse til at udføre denne handling.",
     "generic": "Noget gik galt. Prøv igen.",
     "guestStays": "Som gæst bliver du dér, hvor du deltog. Hvis du vil deltage i en anden workshop, skal du åbne dens invitationslink uden at logge ind: Du deltager som en ny gæst.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Dette link er allerede taget.",
     "rateLimitExceeded": "For mange forespørgsler. Vent et øjeblik og prøv igen.",
     "server": "Serverfejl. Prøv igen senere.",
+    "sessionNotShareable": "Din session kan ikke sendes med lige nu. Fjern fluebenet for at gemme din feedback uden den.",
     "titles": {
       "aiError": "AI-fejl",
       "authentication": "Godkendelsesfejl",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Tilbage",
+      "closeFeedback": "Luk feedbackformularen",
+      "feedback": "Feedback",
       "input": "Hvad gør du?",
       "pictures": "Billeder",
       "pipeline": "forløb",

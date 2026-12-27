@@ -728,6 +728,19 @@
         },
         "summary": "Questions : {{questions}} · Réponses : {{responses}}"
       },
+      "player": {
+        "button": "Avis",
+        "consentNeeded": "La session n’est envoyée que si vous êtes d’accord.",
+        "decline": "Je ne veux pas",
+        "includeSession": "Joindre ma session",
+        "later": "Me demander plus tard :",
+        "leaveWithout": "Quitter sans donner d’avis",
+        "minutes": "dans {{minutes}} min",
+        "save": "Enregistrer mon avis",
+        "saveFailed": "Votre avis n’a pas pu être enregistré. Réessayez.",
+        "thanks": "Merci pour votre avis !",
+        "title": "Votre avis"
+      },
       "responses": {
         "answers": "Réponses",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Copier l’extrait",
+          "feedback": "Bouton d’avis",
+          "feedbackHint": "Le jeu affiche un petit bouton qui ouvre le formulaire d’avis de son atelier ou de ce site. Sans formulaire, ou dans un très petit cadre, il n’y a pas de bouton.",
           "incomplete": "Choisissez ce qui paie pour obtenir le snippet.",
           "mode": "Comment se joue le jeu",
           "modeDefault": "Par défaut",
@@ -2242,6 +2257,7 @@
     "conflict": "Cette action est en conflit avec des données existantes. Veuillez réessayer.",
     "contentFiltered": "Votre requête a été filtrée par la politique de contenu de l’IA. Essayez de reformuler.",
     "duplicateName": "Le nom de ce jeu est déjà utilisé. Veuillez en choisir un autre.",
+    "feedbackFormChanged": "Le formulaire vient d’être modifié. Vérifiez vos réponses et enregistrez à nouveau.",
     "forbidden": "Vous n’avez pas l’autorisation d’effectuer cette action.",
     "generic": "Une erreur s’est produite. Veuillez réessayer.",
     "guestStays": "En tant qu’invité, vous restez dans l’atelier que vous avez rejoint. Pour participer à un autre atelier, ouvrez son lien d’invitation sans vous connecter : vous le rejoindrez en tant que nouvel invité.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Ce lien est déjà utilisé.",
     "rateLimitExceeded": "Trop de requêtes. Veuillez patienter puis réessayer.",
     "server": "Erreur serveur. Veuillez réessayer plus tard.",
+    "sessionNotShareable": "Votre session ne peut pas être jointe pour le moment. Décochez la case pour enregistrer votre avis sans elle.",
     "titles": {
       "aiError": "Erreur IA",
       "authentication": "Erreur d’authentification",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Retour",
+      "closeFeedback": "Fermer le formulaire d’avis",
+      "feedback": "Avis",
       "input": "Que faites-vous ?",
       "pictures": "Images",
       "pipeline": "déroulement",

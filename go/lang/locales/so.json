@@ -728,6 +728,19 @@
         },
         "summary": "Su'aalo: {{questions}} · Jawaabo: {{responses}}"
       },
+      "player": {
+        "button": "Ra'yi-celin",
+        "consentNeeded": "Kalfadhiga waxaa la diraa oo keliya haddii aad oggolaato.",
+        "decline": "Ma doonayo",
+        "includeSession": "Ku dar kalfadhigayga",
+        "later": "Hadhow i weydii:",
+        "leaveWithout": "Ka bax ra'yi-celin la'aan",
+        "minutes": "{{minutes}} daqiiqo kadib",
+        "save": "Kaydi ra'yi-celinta",
+        "saveFailed": "Ra'yi-celintaada lama kaydin karin. Fadlan isku day mar kale.",
+        "thanks": "Waad ku mahadsan tahay ra'yi-celintaada!",
+        "title": "Ra'yi-celintaada"
+      },
       "responses": {
         "answers": "Jawaabaha",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Nuqul ka samee qaybta koodka",
+          "feedback": "Badhanka ra'yi-celinta",
+          "feedbackHint": "Ciyaartu waxay muujisaa badhan yar oo furaya foomka ra'yi-celinta ee aqoon-isweydaarsigeeda ama boggan. Haddii aan foom jirin ama jaangooyadu aad u yar tahay, badhan ma jiro.",
           "incomplete": "Dooro waxa lacag bixinaya si aad u hesho snippet-ka.",
           "mode": "Sida ciyaarta loo ciyaarayo",
           "modeDefault": "Caadi",
@@ -2242,6 +2257,7 @@
     "conflict": "Ficilkan wuxuu khilaafsan yahay xog horay u jirtay. Fadlan isku day mar kale.",
     "contentFiltered": "Codsigaaga waxaa shaandheeyay siyaasadda nuxurka ee AI. Fadlan dib u habee codsigaaga.",
     "duplicateName": "Magaca ciyaartan hore ayaa loo isticmaalay. Fadlan dooro magac kale.",
+    "feedbackFormChanged": "Foomka hadda ayaa la beddelay. Fadlan hubi jawaabahaaga oo mar kale kaydi.",
     "forbidden": "Ma haysid oggolaansho aad ficilkan ku fuliso.",
     "generic": "Wax qaldamay. Fadlan isku day mar kale.",
     "guestStays": "Marti ahaan waxaad ku sii jiraysaa meesha aad ku biirtay. Si aad uga qaybqaadato aqoon-is-weydaarsi kale, fur xiriirkiisa casuumaadda adigoon gelin: waxaad ugu biiraysaa marti cusub ahaan.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Xiriirkan hore ayaa loo qaatay.",
     "rateLimitExceeded": "Codsiyo aad u badan. Fadlan sug daqiiqad kadib isku day mar kale.",
     "server": "Khalad server. Fadlan isku day goor dambe.",
+    "sessionNotShareable": "Kalfadhigaaga hadda laguma dari karo. Ka saar calaamadda si aad u kaydiso ra'yi-celintaada iyada oo aan kalfadhigu ku jirin.",
     "titles": {
       "aiError": "Khalad AI",
       "authentication": "Khalad Aqoonsi",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Dib u noqo",
+      "closeFeedback": "Xir foomka ra'yi-celinta",
+      "feedback": "Ra'yi-celin",
       "input": "Maxaad samaynaysaa?",
       "pictures": "Sawirro",
       "pipeline": "hab-socod",

@@ -1,9 +1,8 @@
-import { Box } from "@mantine/core";
 import { IconEye } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { useSessionGame } from "@/api/hooks";
 import { useAuth } from "@/providers/AuthProvider";
-import { GenericButtonWithText, GenericIconButton } from "@components/buttons";
+import { TopBarButton } from "@components/buttons";
 import { GameViewerModals } from "@/features/games/components";
 import { useGameViewer } from "@/features/games/hooks/useGameViewer";
 
@@ -24,16 +23,7 @@ export function ViewGameButton({ sessionId }: { sessionId: string }) {
 
   return (
     <>
-      {/* Text and icon from a tablet up; on a phone, where the bar is narrow, the icon. */}
-      <Box visibleFrom="sm">
-        <GenericButtonWithText icon={<IconEye size={16} />} variant="default" size="sm" onClick={open}>
-          {t("viewGame")}
-        </GenericButtonWithText>
-      </Box>
-      <Box hiddenFrom="sm">
-        <GenericIconButton icon={<IconEye size={20} />} variant="default" onClick={open} aria-label={t("viewGame")} />
-      </Box>
-
+      <TopBarButton icon={(size) => <IconEye size={size} />} label={t("viewGame")} onClick={open} />
       <GameViewerModals viewer={viewer} fromSession />
     </>
   );

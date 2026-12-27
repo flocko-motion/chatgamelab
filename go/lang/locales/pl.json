@@ -728,6 +728,19 @@
         },
         "summary": "Pytania: {{questions}} · Odpowiedzi: {{responses}}"
       },
+      "player": {
+        "button": "Opinia",
+        "consentNeeded": "Sesja zostanie wysłana tylko za Twoją zgodą.",
+        "decline": "Nie chcę",
+        "includeSession": "Dołącz moją sesję",
+        "later": "Zapytaj później:",
+        "leaveWithout": "Wyjdź bez opinii",
+        "minutes": "za {{minutes}} min",
+        "save": "Zapisz opinię",
+        "saveFailed": "Nie udało się zapisać opinii. Spróbuj ponownie.",
+        "thanks": "Dziękujemy za opinię!",
+        "title": "Twoja opinia"
+      },
       "responses": {
         "answers": "Odpowiedzi",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiuj fragment kodu",
+          "feedback": "Przycisk opinii",
+          "feedbackHint": "Gra pokazuje mały przycisk, który otwiera formularz opinii jej warsztatu lub tej strony. Bez formularza albo w bardzo małej ramce przycisku nie ma.",
           "incomplete": "Wybierz, co ma zostać opłacone, aby otrzymać fragment kodu.",
           "mode": "Sposób rozgrywki",
           "modeDefault": "Domyślny",
@@ -2242,6 +2257,7 @@
     "conflict": "Ta operacja koliduje z istniejącymi danymi. Spróbuj ponownie.",
     "contentFiltered": "Twoja prośba została odfiltrowana przez politykę treści AI. Spróbuj sformułować ją inaczej.",
     "duplicateName": "Nazwa tej gry jest już używana. Wybierz inną nazwę.",
+    "feedbackFormChanged": "Formularz właśnie się zmienił. Sprawdź swoje odpowiedzi i zapisz ponownie.",
     "forbidden": "Nie masz uprawnień do wykonania tej akcji.",
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",
     "guestStays": "Jako gość pozostajesz w miejscu, do którego dołączyłeś. Aby wziąć udział w innych warsztatach, otwórz ich link z zaproszeniem bez logowania: dołączysz do nich jako nowy gość.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Ten link jest już zajęty.",
     "rateLimitExceeded": "Zbyt wiele żądań. Odczekaj chwilę i spróbuj ponownie.",
     "server": "Błąd serwera. Spróbuj ponownie później.",
+    "sessionNotShareable": "Nie można teraz dołączyć Twojej sesji. Odznacz pole, aby zapisać opinię bez niej.",
     "titles": {
       "aiError": "Błąd AI",
       "authentication": "Błąd uwierzytelniania",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Wstecz",
+      "closeFeedback": "Zamknij formularz opinii",
+      "feedback": "Opinia",
       "input": "Co robisz?",
       "pictures": "Obrazy",
       "pipeline": "przebieg",

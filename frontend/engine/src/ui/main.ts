@@ -10,7 +10,9 @@ import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
 import { mountEmbed, tellPlatform } from "./embed.js";
-import { sessionAddress } from "../embed.js";
+import { offersFeedback, sessionAddress } from "../embed.js";
+import { mountFeedback } from "./feedback.js";
+import { mountHold } from "./hold.js";
 import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
 import { HoldToTalk, LiveHold } from "./talk.js";
@@ -45,6 +47,14 @@ mountEmbed(params);
 // Only the one-time key of a creation under way, for this tab: sessions are
 // remembered by whoever opens the page, the platform or the address.
 const pending = browserMemory(() => sessionStorage);
+// What this browser keeps between games. Here, as starting a session reads it.
+const preferences = browserMemory(() => localStorage);
+// Whether a game played in turns reads its replies aloud is the player's
+// choice too, kept by this browser as push-to-talk is: it is the next game's
+// default, which the start panel shows and an embed's `data-sound` overrides.
+// Off, the server makes no voice, which costs nothing. The web app's start
+// panel keeps the same keys (`frontend/src/features/play/lib/remembered.ts`).
+const SOUND = "cgl.sound";
 const launch = new LaunchPanel({
   panel: required<HTMLElement>("#launch"),
   text: required<HTMLElement>("#launch-text"),
@@ -105,7 +115,6 @@ const playback: PlaybackEngine = new PlaybackEngine(transport, voice, audio);
 // can be prepared by their links. In a loud room the character then hears
 // only whoever holds the button.
 const PUSH_TO_TALK = "cgl.pushToTalk";
-const preferences = browserMemory(() => localStorage);
 const askedPushToTalk = params.get("ptt");
 if (askedPushToTalk === "1" || askedPushToTalk === "0") preferences.set(PUSH_TO_TALK, askedPushToTalk);
 let pushToTalk = preferences.get(PUSH_TO_TALK) === "1";
@@ -113,12 +122,6 @@ voice.setPushToTalk(pushToTalk);
 playback.setPushToTalk(pushToTalk);
 const typed = required<HTMLInputElement>("#typed");
 const hold = required<HTMLButtonElement>("#hold");
-// Whether a game played in turns reads its replies aloud is the player's
-// choice too, kept by this browser as push-to-talk is: it is the next game's
-// default, which the start panel shows and an embed's `data-sound` overrides.
-// Off, the server makes no voice, which costs nothing. The web app's start
-// panel keeps the same keys (`frontend/src/features/play/lib/remembered.ts`).
-const SOUND = "cgl.sound";
 const sound = required<HTMLButtonElement>("#sound");
 
 const details = new Details(
@@ -377,6 +380,34 @@ void playback.restore(session).then(async () => {
   if (tabs.current === "guardrail") void guardrail.show();
   playback.connect();
 });
+
+// A form lies over the game: what is being said is dropped, and a live
+// conversation waits until the form is gone.
+const holdGame = (held: boolean): void => {
+  if (held) {
+    talk.cancel();
+    liveHold.cancel();
+  }
+  void playback.setHeld(session, held);
+};
+mountHold(holdGame);
+// The platform has a feedback button of its own; a host asks for this one.
+if (offersFeedback(params)) {
+  const game = required<HTMLElement>("main");
+  void mountFeedback(
+    {
+      button: required<HTMLButtonElement>("#feedback"),
+      layer: required<HTMLElement>("#feedback-layer"),
+      close: required<HTMLButtonElement>("#feedback-close"),
+    },
+    session,
+    () => document.documentElement.lang,
+    (open) => {
+      game.inert = open;
+      holdGame(open);
+    },
+  );
+}
 
 // One control for the whole conversation, because a live one has two states
 // worth being in: open, where the character hears everything and the meter

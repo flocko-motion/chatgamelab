@@ -26,8 +26,8 @@ func TestEmbedSuite(t *testing.T) {
 // world is an organisation whose head wrote a game in its workshop and
 // gave a key to the organisation.
 type world struct {
-	org, game, share string
-	head             *testutil.UserClient
+	org, workshop, game, share string
+	head                       *testutil.UserClient
 }
 
 func (s *EmbedTestSuite) world() world {
@@ -40,7 +40,7 @@ func (s *EmbedTestSuite) world() world {
 	workshop := Must(head.CreateWorkshop(org, testutil.Unique("Werkstatt"))).Id.String()
 	Must(head.SetActiveWorkshop(&workshop))
 	game := Must(head.UploadGame("alien-first-contact")).Id.String()
-	return world{org: org, game: game, share: share, head: head}
+	return world{org: org, workshop: workshop, game: game, share: share, head: head}
 }
 
 // A game embeds only for a verified page: there is no embedding on any
@@ -300,4 +300,21 @@ func (s *EmbedTestSuite) TestAVerifiedPagesAddressesAreFullAddresses() {
 	s.Refused(err, testutil.CodeCallbackURLInvalid, "a callback on another scheme")
 	_, err = w.head.CreateVerifiedPage(w.org, "https://example.org/play#start", "https://example.org/callback")
 	s.Refused(err, testutil.CodePageURLInvalid, "a page address with a fragment")
+}
+
+// An embedded game's player gives feedback in the game's workshop's form,
+// known by the session alone.
+func (s *EmbedTestSuite) TestAnEmbeddedPlayerGivesFeedback() {
+	w := s.world()
+	page := s.approvedPage(w, s.StartHost())
+	embed := Must(w.head.SetGameEmbed(w.game, testutil.Embedding{Enabled: true, PaidBy: w.share, VerifiedPage: page.Id.String()}))
+	form := Must(w.head.CreateFeedbackForm(testutil.FeedbackFormDraft{
+		Name: testutil.Unique("Umfrage"), Questions: []testutil.FeedbackQuestion{testutil.AskText("Wie war es?")},
+	}))
+	Must(w.head.UseFeedbackFormInWorkshop(w.workshop, form.Id.String()))
+
+	session := Must(s.Public().CreateSession(testutil.ForShare(embed.Token).FromHost("visitor-1", "a")))
+	s.Equal(form.Id, Must(s.Public().SessionFeedback(session)).Form.Id)
+	Must(s.Public().GiveFeedbackSharingSession(session, testutil.Answer(form, 0, "Gut")))
+	s.Equal("Gut", Must(w.head.GetFeedbackResponse(testutil.PublicSessionID(session))).Answers[0].Values[0])
 }

@@ -728,6 +728,19 @@
         },
         "summary": "Pertanyaan: {{questions}} · Tanggapan: {{responses}}"
       },
+      "player": {
+        "button": "Masukan",
+        "consentNeeded": "Sesi hanya dikirim jika Anda setuju.",
+        "decline": "Saya tidak mau",
+        "includeSession": "Sertakan sesi saya",
+        "later": "Tanyakan nanti:",
+        "leaveWithout": "Keluar tanpa masukan",
+        "minutes": "dalam {{minutes}} mnt",
+        "save": "Simpan masukan",
+        "saveFailed": "Masukan Anda tidak dapat disimpan. Silakan coba lagi.",
+        "thanks": "Terima kasih atas masukan Anda!",
+        "title": "Masukan Anda"
+      },
       "responses": {
         "answers": "Jawaban",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Salin snippet",
+          "feedback": "Tombol masukan",
+          "feedbackHint": "Game menampilkan tombol kecil yang membuka formulir masukan milik lokakaryanya atau situs ini. Tanpa formulir, atau dalam bingkai yang sangat kecil, tombol tidak muncul.",
           "incomplete": "Pilih apa yang akan membayar untuk mendapatkan cuplikannya.",
           "mode": "Cara memainkan gim",
           "modeDefault": "Default",
@@ -2242,6 +2257,7 @@
     "conflict": "Tindakan ini bertentangan dengan data yang ada. Silakan coba lagi.",
     "contentFiltered": "Permintaan Anda difilter oleh kebijakan konten AI. Silakan coba ubah kalimatnya.",
     "duplicateName": "Nama gim ini sudah digunakan. Silakan pilih nama lain.",
+    "feedbackFormChanged": "Formulir baru saja diubah. Periksa jawaban Anda dan simpan lagi.",
     "forbidden": "Anda tidak memiliki izin untuk melakukan tindakan ini.",
     "generic": "Terjadi kesalahan. Silakan coba lagi.",
     "guestStays": "Sebagai tamu, Anda tetap berada di tempat Anda bergabung. Untuk mengikuti lokakarya lain, buka tautan undangannya tanpa masuk: Anda akan bergabung sebagai tamu baru.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Tautan ini sudah digunakan.",
     "rateLimitExceeded": "Terlalu banyak permintaan. Silakan tunggu sebentar dan coba lagi.",
     "server": "Kesalahan server. Silakan coba lagi nanti.",
+    "sessionNotShareable": "Sesi Anda tidak dapat disertakan saat ini. Hapus centangnya untuk menyimpan masukan tanpa sesi.",
     "titles": {
       "aiError": "Kesalahan AI",
       "authentication": "Kesalahan Autentikasi",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Kembali",
+      "closeFeedback": "Tutup formulir masukan",
+      "feedback": "Masukan",
       "input": "Apa yang kamu lakukan?",
       "pictures": "Gambar",
       "pipeline": "alur",

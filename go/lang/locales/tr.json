@@ -728,6 +728,19 @@
         },
         "summary": "Sorular: {{questions}} · Yanıtlar: {{responses}}"
       },
+      "player": {
+        "button": "Geri bildirim",
+        "consentNeeded": "Oturum yalnızca onay verirsen gönderilir.",
+        "decline": "İstemiyorum",
+        "includeSession": "Oturumumu ekle",
+        "later": "Daha sonra sor:",
+        "leaveWithout": "Geri bildirim vermeden çık",
+        "minutes": "{{minutes}} dk sonra",
+        "save": "Geri bildirimi kaydet",
+        "saveFailed": "Geri bildirimin kaydedilemedi. Lütfen tekrar dene.",
+        "thanks": "Geri bildirimin için teşekkürler!",
+        "title": "Geri bildirimin"
+      },
       "responses": {
         "answers": "Yanıtlar",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kodu kopyala",
+          "feedback": "Geri bildirim düğmesi",
+          "feedbackHint": "Oyun, atölyesinin veya bu sitenin geri bildirim formunu açan küçük bir düğme gösterir. Form yoksa veya çerçeve çok küçükse düğme görünmez.",
           "incomplete": "Kod parçacığını almak için neyin ödeme yaptığını seçin.",
           "mode": "Oyunun oynanma şekli",
           "modeDefault": "Varsayılan",
@@ -2242,6 +2257,7 @@
     "conflict": "Bu işlem mevcut verilerle çakışıyor. Lütfen tekrar deneyin.",
     "contentFiltered": "İsteğiniz yapay zekânın içerik politikası tarafından filtrelendi. Lütfen farklı şekilde ifade edin.",
     "duplicateName": "Bu oyun adı zaten kullanılıyor. Lütfen farklı bir ad seçin.",
+    "feedbackFormChanged": "Form az önce değiştirildi. Yanıtlarını kontrol edip yeniden kaydet.",
     "forbidden": "Bu işlemi gerçekleştirmek için izniniz yok.",
     "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "guestStays": "Misafir olarak katıldığınız yerde kalırsınız. Başka bir atölyeye katılmak için davet bağlantısını giriş yapmadan açın: yeni bir misafir olarak katılırsınız.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Bu bağlantı zaten kullanılıyor.",
     "rateLimitExceeded": "Çok fazla istek gönderildi. Lütfen biraz bekleyip tekrar deneyin.",
     "server": "Sunucu hatası. Lütfen daha sonra tekrar deneyin.",
+    "sessionNotShareable": "Oturumun şu anda eklenemiyor. Geri bildirimini oturum olmadan kaydetmek için işareti kaldır.",
     "titles": {
       "aiError": "Yapay Zekâ Hatası",
       "authentication": "Kimlik Doğrulama Hatası",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Geri",
+      "closeFeedback": "Geri bildirim formunu kapat",
+      "feedback": "Geri bildirim",
       "input": "Ne yapıyorsun?",
       "pictures": "Resimler",
       "pipeline": "akış",

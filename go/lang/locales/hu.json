@@ -728,6 +728,19 @@
         },
         "summary": "Kérdések: {{questions}} · Kitöltések: {{responses}}"
       },
+      "player": {
+        "button": "Visszajelzés",
+        "consentNeeded": "A munkamenetet csak akkor küldjük el, ha beleegyezel.",
+        "decline": "Nem szeretnék",
+        "includeSession": "A munkamenetem csatolása",
+        "later": "Kérdezz később:",
+        "leaveWithout": "Kilépés visszajelzés nélkül",
+        "minutes": "{{minutes}} perc múlva",
+        "save": "Visszajelzés mentése",
+        "saveFailed": "A visszajelzésedet nem sikerült menteni. Próbáld meg újra.",
+        "thanks": "Köszönjük a visszajelzésed!",
+        "title": "A visszajelzésed"
+      },
       "responses": {
         "answers": "Válaszok",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kódrészlet másolása",
+          "feedback": "Visszajelzés gomb",
+          "feedbackHint": "A játék egy kis gombot mutat, amely megnyitja a műhelye vagy a webhely visszajelzési űrlapját. Űrlap nélkül vagy nagyon kis keretben nincs gomb.",
           "incomplete": "Válaszd ki, mi fizet a kódrészletért.",
           "mode": "Hogyan zajlik a játék",
           "modeDefault": "Alapértelmezett",
@@ -2242,6 +2257,7 @@
     "conflict": "Ez a művelet ütközik a meglévő adatokkal. Próbáld újra.",
     "contentFiltered": "A kérésedet az MI tartalomszűrője blokkolta. Próbáld másként megfogalmazni.",
     "duplicateName": "Ezt a játéknevet már használják. Válassz másikat.",
+    "feedbackFormChanged": "Az űrlap épp most megváltozott. Nézd át a válaszaidat, és mentsd újra.",
     "forbidden": "Nincs jogosultságod a művelet végrehajtásához.",
     "generic": "Valami hiba történt. Próbáld újra.",
     "guestStays": "Vendégként ott maradsz, ahová csatlakoztál. Ha egy másik műhelyben szeretnél részt venni, nyisd meg a meghívólinkjét bejelentkezés nélkül: új vendégként csatlakozol hozzá.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Ezt a hivatkozást már használják.",
     "rateLimitExceeded": "Túl sok kérés. Várj egy kicsit, majd próbáld újra.",
     "server": "Szerverhiba. Próbáld később.",
+    "sessionNotShareable": "A munkameneted most nem csatolható. Vedd ki a pipát, hogy nélküle mentsd a visszajelzésed.",
     "titles": {
       "aiError": "MI hiba",
       "authentication": "Hitelesítési hiba",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Vissza",
+      "closeFeedback": "Visszajelzési űrlap bezárása",
+      "feedback": "Visszajelzés",
       "input": "Mit teszel?",
       "pictures": "Képek",
       "pipeline": "folyamat",

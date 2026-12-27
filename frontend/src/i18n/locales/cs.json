@@ -728,6 +728,19 @@
         },
         "summary": "Otázky: {{questions}} · Odpovědi: {{responses}}"
       },
+      "player": {
+        "button": "Zpětná vazba",
+        "consentNeeded": "Relace se odešle, jen pokud souhlasíte.",
+        "decline": "Nechci",
+        "includeSession": "Přiložit moji relaci",
+        "later": "Zeptat se později:",
+        "leaveWithout": "Odejít bez zpětné vazby",
+        "minutes": "za {{minutes}} min",
+        "save": "Uložit zpětnou vazbu",
+        "saveFailed": "Zpětnou vazbu se nepodařilo uložit. Zkuste to prosím znovu.",
+        "thanks": "Děkujeme za zpětnou vazbu!",
+        "title": "Vaše zpětná vazba"
+      },
       "responses": {
         "answers": "Odpovědi",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopírovat úryvek kódu",
+          "feedback": "Tlačítko zpětné vazby",
+          "feedbackHint": "Hra zobrazí malé tlačítko, které otevře formulář zpětné vazby jejího workshopu nebo tohoto webu. Bez formuláře nebo ve velmi malém rámu se tlačítko nezobrazí.",
           "incomplete": "Vyberte, co se má zaplatit, abyste získali úryvek kódu.",
           "mode": "Jak se hra hraje",
           "modeDefault": "Výchozí",
@@ -2242,6 +2257,7 @@
     "conflict": "Tato akce koliduje s existujícími daty. Zkuste to prosím znovu.",
     "contentFiltered": "Váš požadavek byl odfiltrován obsahovou politikou AI. Zkuste jej přeformulovat.",
     "duplicateName": "Název této hry se již používá. Zvolte prosím jiný název.",
+    "feedbackFormChanged": "Formulář byl právě změněn. Zkontrolujte prosím své odpovědi a uložte je znovu.",
     "forbidden": "Nemáte oprávnění provést tuto akci.",
     "generic": "Něco se pokazilo. Zkuste to prosím znovu.",
     "guestStays": "Jako host zůstanete tam, kde jste se připojili. Chcete-li se účastnit jiného workshopu, otevřete jeho odkaz s pozvánkou bez přihlášení: připojíte se k němu jako nový host.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Tento odkaz je již obsazený.",
     "rateLimitExceeded": "Příliš mnoho požadavků. Chvíli počkejte a zkuste to znovu.",
     "server": "Chyba serveru. Zkuste to prosím později.",
+    "sessionNotShareable": "Vaši relaci teď nelze přiložit. Zrušte zaškrtnutí a uložte zpětnou vazbu bez ní.",
     "titles": {
       "aiError": "Chyba AI",
       "authentication": "Chyba ověření",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Zpět",
+      "closeFeedback": "Zavřít formulář zpětné vazby",
+      "feedback": "Zpětná vazba",
       "input": "Co uděláš?",
       "pictures": "Obrázky",
       "pipeline": "průběh",

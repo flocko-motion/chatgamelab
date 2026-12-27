@@ -728,6 +728,19 @@
         },
         "summary": "Pitanja: {{questions}} · Odgovori: {{responses}}"
       },
+      "player": {
+        "button": "Povratne informacije",
+        "consentNeeded": "Sesija se šalje samo ako pristanete.",
+        "decline": "Ne želim",
+        "includeSession": "Uključi moju sesiju",
+        "later": "Pitaj me kasnije:",
+        "leaveWithout": "Napusti bez povratnih informacija",
+        "minutes": "za {{minutes}} min",
+        "save": "Sačuvaj povratne informacije",
+        "saveFailed": "Povratne informacije nisu sačuvane. Pokušajte ponovo.",
+        "thanks": "Hvala na povratnim informacijama!",
+        "title": "Vaše povratne informacije"
+      },
       "responses": {
         "answers": "Odgovori",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiraj isječak",
+          "feedback": "Dugme za povratne informacije",
+          "feedbackHint": "Igra prikazuje malo dugme koje otvara obrazac za povratne informacije njene radionice ili ove stranice. Bez obrasca ili u vrlo malom okviru nema dugmeta.",
           "incomplete": "Odaberite šta će platiti kako biste dobili isječak koda.",
           "mode": "Način igranja igre",
           "modeDefault": "Zadano",
@@ -2242,6 +2257,7 @@
     "conflict": "Ova radnja je u sukobu s postojećim podacima. Pokušajte ponovo.",
     "contentFiltered": "Vaš zahtjev je filtriran prema AI pravilima sadržaja. Pokušajte drugačije formulisati.",
     "duplicateName": "Naziv ove igre je već u upotrebi. Molimo odaberite drugačiji naziv.",
+    "feedbackFormChanged": "Obrazac je upravo izmijenjen. Provjerite svoje odgovore i sačuvajte ponovo.",
     "forbidden": "Nemate dozvolu za ovu radnju.",
     "generic": "Nešto je pošlo po zlu. Pokušajte ponovo.",
     "guestStays": "Kao gost ostaješ tamo gdje si se pridružio. Da bi učestvovao u drugoj radionici, otvori njenu poveznicu za poziv bez prijavljivanja: pridružit ćeš joj se kao novi gost.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Ovaj link je već zauzet.",
     "rateLimitExceeded": "Previše zahtjeva. Sačekajte trenutak i pokušajte ponovo.",
     "server": "Greška servera. Pokušajte kasnije.",
+    "sessionNotShareable": "Vaša sesija se trenutno ne može uključiti. Uklonite kvačicu da sačuvate povratne informacije bez nje.",
     "titles": {
       "aiError": "AI greška",
       "authentication": "Greška autentikacije",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Nazad",
+      "closeFeedback": "Zatvori obrazac za povratne informacije",
+      "feedback": "Povratne informacije",
       "input": "Šta radiš?",
       "pictures": "Slike",
       "pipeline": "tok",

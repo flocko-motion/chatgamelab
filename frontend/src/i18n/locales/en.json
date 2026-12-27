@@ -1076,6 +1076,8 @@
           }
         },
         "embed": {
+          "feedback": "Feedback button",
+          "feedbackHint": "The game shows a small button that opens the feedback form of its workshop or this site. Without a form, or in a very small frame, there is no button.",
           "waitingForApproval": "The organisation's page waits for an admin's approval. Until then the game does not start there.",
           "toggle": "Embed on a website",
           "toggleHint": "Shows this game on your organisation's verified page, with nothing of {{siteName}} around it. Visitors play as guests; the key you choose pays.",
@@ -2130,6 +2132,19 @@
         "consentText": "I agree that the conversation so far, including what I wrote, and technical details of this session are stored permanently with my feedback. The owner of this form and the operator of this site can read them.",
         "privacyPolicy": "More on this in the privacy policy: {{url}}"
       },
+      "player": {
+        "button": "Feedback",
+        "title": "Your feedback",
+        "includeSession": "Include my session",
+        "consentNeeded": "The session is only sent along if you agree.",
+        "save": "Save feedback",
+        "thanks": "Thank you for your feedback!",
+        "saveFailed": "Your feedback could not be saved. Please try again.",
+        "decline": "I don't want to",
+        "leaveWithout": "Leave without feedback",
+        "later": "Ask me later:",
+        "minutes": "in {{minutes}} min"
+      },
       "responses": {
         "time": "Time",
         "form": "Form",
@@ -2232,6 +2247,8 @@
     }
   },
   "errors": {
+    "feedbackFormChanged": "The form has just been changed. Please check your answers and save again.",
+    "sessionNotShareable": "Your session can't be included right now. Untick it to save your feedback without it.",
     "aiError": "The AI service encountered an error. Please try again.",
     "backendUserFetch": "Failed to load user data from server. Please try again.",
     "billingNotActive": "Your OpenAI account is not active. Please check your billing details at https://platform.openai.com/settings/organization/billing.",
@@ -2435,6 +2452,8 @@
       "again": "Make pictures again"
     },
     "screen": {
+      "feedback": "Feedback",
+      "closeFeedback": "Close the feedback form",
       "back": "Back",
       "pictures": "Pictures",
       "title": "Game · {{siteName}}",

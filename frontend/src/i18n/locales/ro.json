@@ -728,6 +728,19 @@
         },
         "summary": "Întrebări: {{questions}} · Răspunsuri: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "Sesiunea este trimisă doar dacă ești de acord.",
+        "decline": "Nu vreau",
+        "includeSession": "Include sesiunea mea",
+        "later": "Întreabă-mă mai târziu:",
+        "leaveWithout": "Ieși fără feedback",
+        "minutes": "peste {{minutes}} min",
+        "save": "Salvează feedbackul",
+        "saveFailed": "Feedbackul tău nu a putut fi salvat. Încearcă din nou.",
+        "thanks": "Mulțumim pentru feedback!",
+        "title": "Feedbackul tău"
+      },
       "responses": {
         "answers": "Răspunsuri",
         "deleteAll": {
@@ -880,6 +893,8 @@
         },
         "embed": {
           "copy": "Copiază fragmentul",
+          "feedback": "Buton de feedback",
+          "feedbackHint": "Jocul afișează un buton mic care deschide formularul de feedback al atelierului său sau al acestui site. Fără formular sau într-un cadru foarte mic, butonul lipsește.",
           "incomplete": "Alege ce plătește pentru a primi fragmentul de cod.",
           "mode": "Cum se joacă jocul",
           "modeDefault": "Implicit",
@@ -2242,6 +2257,7 @@
     "conflict": "Această acțiune intră în conflict cu date existente. Te rugăm să încerci din nou.",
     "contentFiltered": "Cererea ta a fost filtrată de politica de conținut a IA. Încearcă să reformulezi.",
     "duplicateName": "Numele acestui joc este deja folosit. Te rugăm să alegi altul.",
+    "feedbackFormChanged": "Formularul tocmai a fost modificat. Verifică răspunsurile și salvează din nou.",
     "forbidden": "Nu ai permisiunea de a efectua această acțiune.",
     "generic": "Ceva nu a mers bine. Te rugăm să încerci din nou.",
     "guestStays": "Ca invitat, rămâi în locul în care te-ai alăturat. Pentru a participa la un alt atelier, deschide linkul de invitație fără să te conectezi: te vei alătura ca invitat nou.",
@@ -2265,6 +2281,7 @@
     "publicSlugTaken": "Acest link este deja folosit.",
     "rateLimitExceeded": "Prea multe cereri. Așteaptă puțin și încearcă din nou.",
     "server": "Eroare de server. Te rugăm să încerci mai târziu.",
+    "sessionNotShareable": "Sesiunea ta nu poate fi inclusă acum. Debifează opțiunea pentru a salva feedbackul fără ea.",
     "titles": {
       "aiError": "Eroare IA",
       "authentication": "Eroare de autentificare",
@@ -2662,6 +2679,8 @@
     },
     "screen": {
       "back": "Înapoi",
+      "closeFeedback": "Închide formularul de feedback",
+      "feedback": "Feedback",
       "input": "Ce faci?",
       "pictures": "Imagini",
       "pipeline": "flux",

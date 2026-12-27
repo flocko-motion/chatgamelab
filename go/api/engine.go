@@ -11,6 +11,8 @@ import (
 	"net/http"
 	"net/url"
 
+	"cgl/log"
+	"cgl/obj"
 	"cgl/session"
 	"engine"
 	engineapi "engine/api"
@@ -718,6 +720,28 @@ func resumeSession(ctx context.Context, id string) (*engine.Session, error) {
 		return nil, engine.Refuse(engine.ProblemUnknown, "there is no session "+id)
 	}
 	return session.ResumeSession(context.WithoutCancel(ctx), sessionID)
+}
+
+// sessionTexts is a session as text, as it stands now: its transcript and
+// log. One the engine holds no longer is restored first, which takes that it
+// can still be played; where it cannot, the refusal is session_not_shareable.
+// It checks no right: the caller has asked the core whether the player may
+// hand the session in.
+func sessionTexts(ctx context.Context, id uuid.UUID) (*core.SharedSession, error) {
+	live, err := Engine.Session(ctx, id.String())
+	var problem interface{ Code() string }
+	if errors.As(err, &problem) && problem.Code() == string(engine.ProblemFailed) {
+		return nil, err // a fault, not the session's state
+	}
+	if err != nil {
+		log.Warn("a session cannot be loaded to share it", "error", err)
+		return nil, coded(http.StatusConflict, obj.ErrCodeSessionNotShareable, "the session cannot be loaded now")
+	}
+	report, err := live.Report(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return &core.SharedSession{Transcript: report.Transcript, Log: report.Log}, nil
 }
 
 // engineCaller names who creates a session, so a one-time key answers only
