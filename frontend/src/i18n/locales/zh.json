@@ -728,6 +728,19 @@
         },
         "summary": "问题：{{questions}} · 答卷：{{responses}}"
       },
+      "player": {
+        "button": "反馈",
+        "consentNeeded": "只有在你同意后才会发送会话。",
+        "decline": "我不想填写",
+        "includeSession": "附上我的会话",
+        "later": "稍后再问：",
+        "leaveWithout": "不反馈直接离开",
+        "minutes": "{{minutes}} 分钟后",
+        "save": "保存反馈",
+        "saveFailed": "无法保存你的反馈，请重试。",
+        "thanks": "感谢你的反馈！",
+        "title": "你的反馈"
+      },
       "responses": {
         "answers": "回答",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "该操作与现有数据冲突，请重试。",
     "contentFiltered": "你的请求被 AI 的内容政策过滤，请尝试换种说法。",
     "duplicateName": "该游戏名称已被使用，请选择其他名称。",
+    "feedbackFormChanged": "表单刚刚已更改。请检查你的回答并重新保存。",
     "forbidden": "你没有执行此操作的权限。",
     "generic": "出现问题，请重试。",
     "guestStays": "作为访客，你会留在加入的地方。要参加其他工作坊，请在未登录的情况下打开其邀请链接：你会作为新访客加入。",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "此链接已被占用。",
     "rateLimitExceeded": "请求过多，请稍后再试。",
     "server": "服务器错误，请稍后再试。",
+    "sessionNotShareable": "目前无法附上你的会话。取消勾选即可只保存反馈。",
     "titles": {
       "aiError": "AI 错误",
       "authentication": "身份验证错误",

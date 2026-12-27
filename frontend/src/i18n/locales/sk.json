@@ -728,6 +728,19 @@
         },
         "summary": "Otázky: {{questions}} · Odpovede: {{responses}}"
       },
+      "player": {
+        "button": "Spätná väzba",
+        "consentNeeded": "Relácia sa odošle, len ak súhlasíte.",
+        "decline": "Nechcem",
+        "includeSession": "Priložiť moju reláciu",
+        "later": "Opýtať sa neskôr:",
+        "leaveWithout": "Odísť bez spätnej väzby",
+        "minutes": "o {{minutes}} min",
+        "save": "Uložiť spätnú väzbu",
+        "saveFailed": "Spätnú väzbu sa nepodarilo uložiť. Skúste to znova.",
+        "thanks": "Ďakujeme za spätnú väzbu!",
+        "title": "Vaša spätná väzba"
+      },
       "responses": {
         "answers": "Odpovede",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Táto akcia je v konflikte s existujúcimi údajmi. Skúste to znova.",
     "contentFiltered": "Vašu požiadavku odfiltrovala obsahová politika AI. Skúste to preformulovať.",
     "duplicateName": "Názov tejto hry sa už používa. Vyberte iný názov.",
+    "feedbackFormChanged": "Formulár bol práve zmenený. Skontrolujte svoje odpovede a uložte ich znova.",
     "forbidden": "Nemáte oprávnenie vykonať túto akciu.",
     "generic": "Niečo sa pokazilo. Skúste to znova.",
     "guestStays": "Ako hosť zostávate tam, kde ste sa pridali. Ak sa chcete zúčastniť iného workshopu, otvorte jeho pozývací odkaz bez prihlásenia: pridáte sa k nemu ako nový hosť.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Tento odkaz je už obsadený.",
     "rateLimitExceeded": "Príliš veľa požiadaviek. Počkajte chvíľu a skúste to znova.",
     "server": "Chyba servera. Skúste to neskôr.",
+    "sessionNotShareable": "Vašu reláciu teraz nemožno priložiť. Zrušte začiarknutie a uložte spätnú väzbu bez nej.",
     "titles": {
       "aiError": "Chyba AI",
       "authentication": "Chyba autentifikácie",

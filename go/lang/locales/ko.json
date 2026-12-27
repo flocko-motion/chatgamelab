@@ -728,6 +728,19 @@
         },
         "summary": "질문: {{questions}} · 응답: {{responses}}"
       },
+      "player": {
+        "button": "피드백",
+        "consentNeeded": "동의한 경우에만 세션이 함께 전송됩니다.",
+        "decline": "원하지 않아요",
+        "includeSession": "내 세션 포함",
+        "later": "나중에 묻기:",
+        "leaveWithout": "피드백 없이 나가기",
+        "minutes": "{{minutes}}분 후",
+        "save": "피드백 저장",
+        "saveFailed": "피드백을 저장하지 못했습니다. 다시 시도하세요.",
+        "thanks": "피드백을 보내 주셔서 감사합니다!",
+        "title": "내 피드백"
+      },
       "responses": {
         "answers": "답변",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "이 동작이 기존 데이터와 충돌합니다. 다시 시도해 주세요.",
     "contentFiltered": "요청이 AI의 콘텐츠 정책에 의해 필터링되었습니다. 다른 표현으로 시도하세요.",
     "duplicateName": "이 게임 이름은 이미 사용 중입니다. 다른 이름을 선택하세요.",
+    "feedbackFormChanged": "양식이 방금 변경되었습니다. 답변을 확인하고 다시 저장하세요.",
     "forbidden": "이 작업을 수행할 권한이 없습니다.",
     "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
     "guestStays": "게스트는 참가한 곳에 계속 남습니다. 다른 워크숍에 참여하려면 로그인하지 않은 상태로 초대 링크를 여세요. 새 게스트로 참여하게 됩니다.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "이 링크는 이미 사용 중입니다.",
     "rateLimitExceeded": "요청이 너무 많습니다. 잠시 후 다시 시도하세요.",
     "server": "서버 오류입니다. 잠시 후 다시 시도해 주세요.",
+    "sessionNotShareable": "지금은 세션을 포함할 수 없습니다. 선택을 해제하면 세션 없이 피드백을 저장할 수 있습니다.",
     "titles": {
       "aiError": "AI 오류",
       "authentication": "인증 오류",

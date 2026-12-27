@@ -728,6 +728,19 @@
         },
         "summary": "Fragen: {{questions}} · Antwortn: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "De Session werd bloß mitgschickt, wennst zuastimmst.",
+        "decline": "I mog ned",
+        "includeSession": "Mei Session mitschicka",
+        "later": "Später frogn:",
+        "leaveWithout": "Ohne Feedback geh",
+        "minutes": "in {{minutes}} Min.",
+        "save": "Feedback speichan",
+        "saveFailed": "Dei Feedback hod ned gspeichat wern kenna. Probier's bittschee no amoi.",
+        "thanks": "Dank da schee fia dei Feedback!",
+        "title": "Dei Feedback"
+      },
       "responses": {
         "answers": "Antwortn",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Die Aktion beißt si mit bestehende Daten. Probier's no amoi.",
     "contentFiltered": "Dei Anfrage is von da KI-Inhaltsrichtlinie blockiert wor'n. Formulier's anders.",
     "duplicateName": "Diesen Spuinam is scho vergeban. Bitte andern auswählen.",
+    "feedbackFormChanged": "Des Formular is grod gändert worn. Schau bittschee deine Antwortn no amoi o und speicher's nomoi.",
     "forbidden": "Du host koa Berechtigung fia de Aktion.",
     "generic": "Da is wos schief ganga. Probier's no amoi.",
     "guestStays": "Als Gast bleibst du dort, wo du beigetreten bist. Um bei am andern Workshop mitzumachen, öffne seinen Einladungslink, ohne di anzumelden: Du trittst als neuer Gast bei.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Den Link gibt's scho.",
     "rateLimitExceeded": "Z'vü Anfrogn. Wart a bissl und versuch's wieda.",
     "server": "Serverfehler. Probier's späder no amoi.",
+    "sessionNotShareable": "Dei Session ko grod ned mitgschickt wern. Nimm's Hakerl weg, dann werd dei Feedback ohne sie gspeichat.",
     "titles": {
       "aiError": "KI-Fehler",
       "authentication": "Authentifizierungsfehler",

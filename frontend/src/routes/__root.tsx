@@ -25,9 +25,7 @@ import { useLocation } from "@tanstack/react-router";
 import { ROUTES } from "../common/routes/routes";
 import { PUBLIC_WORKSHOP_PREFIX } from "../common/lib/publicWorkshop";
 import { CODE_LINK_PREFIX } from "../common/lib/wordToken";
-import { PlaybackHost } from "../features/play/PlaybackHost";
-import { ViewGameButton } from "../features/play/components/ViewGameButton";
-import { useGameNeedsRoom } from "../features/play/hooks/useGameFrame";
+import { PlayPage } from "../features/play/PlayPage";
 import { playbackTarget } from "../features/play/playback";
 import {
   isAdmin,
@@ -75,7 +73,6 @@ function RootComponent() {
 
   // The play routes host the playback-engine, edge to edge
   const playback = playbackTarget(pathname);
-  const gameNeedsRoom = useGameNeedsRoom(playback?.kind === "session" ? playback.id : null);
 
   // Public routes that don't require authentication
   const isLandingPage = pathname === ROUTES.LANDING;
@@ -306,37 +303,17 @@ function RootComponent() {
         }
     : undefined;
 
-  // Play routes: one layout and one host for all of them, which comes to a
-  // session on the platform's launch panel before the frame mounts. Guests
-  // get the header with logo, Contact and Language. Checked before auth
-  // loading; the host waits for it before launching. The game fills the
-  // screen, so the phone's tab bar stays away: it would cover the controls.
+  // Play routes: one page for all of them, which comes to a session on the
+  // platform's launch panel before the game's frame mounts. Checked before auth
+  // loading; the page waits for it before launching.
   if (playback && !shouldRedirect && !shouldRedirectGuest) {
     return (
-      <AppLayout
-        variant="authenticated"
-        background="#e8e8ec"
-        darkMode={true}
-        withContainer={false}
-        hideHeader={gameNeedsRoom}
-        navItems={isFullyAuthenticated ? navItems : []}
-        headerProps={
-          isFullyAuthenticated
-            ? {
-                ...headerProps,
-                withoutTabBar: true,
-                // A running session's game, to look at or edit; not for
-                // players who are not signed in.
-                pageAction:
-                  playback.kind === "session" ? (
-                    <ViewGameButton sessionId={playback.id} />
-                  ) : undefined,
-              }
-            : { isSignedOut: true }
-        }
-      >
-        <PlaybackHost target={playback} />
-      </AppLayout>
+      <PlayPage
+        target={playback}
+        navItems={navItems}
+        headerProps={headerProps}
+        signedIn={!!isFullyAuthenticated}
+      />
     );
   }
 

@@ -4532,13 +4532,17 @@
             },
             "type": "array"
           },
+          "shareSession": {
+            "type": "boolean"
+          },
           "trigger": {
             "$ref": "#/components/schemas/FeedbackTrigger"
           }
         },
         "required": [
           "trigger",
-          "answers"
+          "answers",
+          "shareSession"
         ],
         "type": "object"
       },
@@ -14077,7 +14081,7 @@
         "summary": "Returns what the player of a session needs to"
       },
       "put": {
-        "description": "applies to their session, replacing the one they gave before.\n\nEvery answer is optional. Answers to a form edited meanwhile are refused\n(409, feedback_form_changed): read the session's feedback again.",
+        "description": "applies to their session, replacing the one they gave before.\n\nEvery answer is optional. Answers to a form edited meanwhile are refused\n(409, feedback_form_changed): read the session's feedback again. With\nshareSession the session as it is now, its transcript and log, is stored\nwith the response, and without it neither; where the session cannot be\nloaded now, nothing is saved (409, session_not_shareable).",
         "operationId": "putApiSessionsIdFeedback",
         "parameters": [
           {

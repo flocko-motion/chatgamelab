@@ -728,6 +728,19 @@
         },
         "summary": "Preguntas: {{questions}} · Respuestas: {{responses}}"
       },
+      "player": {
+        "button": "Opiniones",
+        "consentNeeded": "La sesión solo se envía si das tu consentimiento.",
+        "decline": "No quiero",
+        "includeSession": "Incluir mi sesión",
+        "later": "Preguntarme más tarde:",
+        "leaveWithout": "Salir sin opinar",
+        "minutes": "en {{minutes}} min",
+        "save": "Guardar opinión",
+        "saveFailed": "No se ha podido guardar tu opinión. Inténtalo de nuevo.",
+        "thanks": "¡Gracias por tu opinión!",
+        "title": "Tu opinión"
+      },
       "responses": {
         "answers": "Respuestas",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Esta acción entra en conflicto con datos existentes. Inténtalo de nuevo.",
     "contentFiltered": "Tu solicitud fue filtrada por la política de contenido de la IA. Intenta reformularla.",
     "duplicateName": "El nombre de este juego ya está en uso. Elige uno diferente.",
+    "feedbackFormChanged": "El formulario acaba de cambiar. Revisa tus respuestas y guarda de nuevo.",
     "forbidden": "No tienes permiso para realizar esta acción.",
     "generic": "Algo salió mal. Inténtalo de nuevo.",
     "guestStays": "Como invitado, te quedas donde te uniste. Para participar en otro taller, abre su enlace de invitación sin iniciar sesión: te unirás a él como invitado nuevo.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Este enlace ya está ocupado.",
     "rateLimitExceeded": "Demasiadas solicitudes. Espera un momento y vuelve a intentarlo.",
     "server": "Error del servidor. Inténtalo más tarde.",
+    "sessionNotShareable": "Ahora mismo no se puede incluir tu sesión. Desmarca la casilla para guardar tu opinión sin ella.",
     "titles": {
       "aiError": "Error de IA",
       "authentication": "Error de autenticación",

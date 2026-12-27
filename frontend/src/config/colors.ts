@@ -149,6 +149,7 @@ export const semanticColors = {
   bgNote: '#FFF7B8',
 
   // Full-page backgrounds (landing, registration): paper with a soft glow of the two neons.
+  bgPlay: '#e8e8ec', // behind a game while it starts
   bgLandingGradient: PAPER_BACKGROUND,
   bgRegistrationGradient: PAPER_BACKGROUND,
 

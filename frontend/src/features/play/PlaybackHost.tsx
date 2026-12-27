@@ -5,14 +5,21 @@ import { useBranding } from "@/providers/branding";
 import { AdvancedLaunchPanel } from "./components/AdvancedLaunchPanel";
 import { LaunchPanel } from "./components/LaunchPanel";
 import { useLeaveGame } from "./hooks/useGameFrame";
+import { useGameHold } from "./hooks/useGameHold";
 import { usePlaybackLaunch } from "./hooks/usePlaybackLaunch";
 import { playbackURL, type PlaybackTarget } from "./playback";
+
+interface PlaybackHostProps {
+  target: PlaybackTarget;
+  /** Something of the page lies over the game: it takes no input, and a live conversation waits. */
+  held: boolean;
+}
 
 /**
  * Every play route: the platform's launch panel until the session is had
  * (usePlaybackLaunch), then the playback-engine playing it in an iframe.
  */
-export function PlaybackHost({ target }: { target: PlaybackTarget }) {
+export function PlaybackHost({ target, held }: PlaybackHostProps) {
   const { i18n } = useTranslation();
   const branding = useBranding();
   const navigate = useNavigate();
@@ -21,11 +28,14 @@ export function PlaybackHost({ target }: { target: PlaybackTarget }) {
   const { view } = launch;
   const leave = () => navigate({ to: "/games" });
   useLeaveGame(leave);
+  const frame = useGameHold(held);
 
   if (view.kind === "playing") {
     return (
       <iframe
         key={view.id}
+        ref={frame}
+        inert={held}
         src={playbackURL(view.id, i18n.language, isAuthenticated)}
         title={branding.siteName}
         allow="microphone; autoplay; clipboard-write; fullscreen"

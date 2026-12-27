@@ -59,6 +59,12 @@ export class PlaybackEngine {
   #clips = 0;
   /** Whether the player holds a button to speak in a live conversation, which the engine is told. */
   #pushToTalk = false;
+  /** The session while the page around the game holds it (setHeld); null otherwise. */
+  #held: SessionRef | null = null;
+  /** Whether the conversation is away only for the hold, so the hold's end picks it up. */
+  #awayForHold = false;
+  /** Whether the invitation that follows the hold's pause is still to come. */
+  #invitationDue = false;
 
   /**
    * The voice and the speaker are optional, so a headless run can watch a
@@ -138,6 +144,51 @@ export class PlaybackEngine {
   resume(): void {
     if (!this.state.paused || this.state.resuming) return;
     this.state.resuming = true;
+    void this.#openVoice();
+  }
+
+  /**
+   * Holds the game while something of the page around it lies over it, and lets
+   * it go again. A live conversation is let go meanwhile and picked up after;
+   * one the player paused stays paused. A game played in turns needs nothing.
+   */
+  async setHeld(session: SessionRef, held: boolean): Promise<void> {
+    if ((this.#held !== null) === held) return;
+    this.#held = held ? session : null;
+    if (held) await this.#awayWhileHeld();
+    else this.#backFromHold();
+  }
+
+  /** Lets an open conversation go for the hold; one connecting follows once it stands. */
+  async #awayWhileHeld(): Promise<void> {
+    if (!this.#held || this.state.voice !== "live" || this.state.paused || this.state.pausing) return;
+    this.#awayForHold = true;
+    this.#invitationDue = true;
+    await this.pause(this.#held);
+    // Refused: nothing was let go, so there is nothing to pick up.
+    if (!this.state.pausing && !this.state.paused) this.#awayForHold = false;
+  }
+
+  /**
+   * Picks up what the hold let go, once the engine has both let the
+   * conversation go and invited again; the two come in either order, and a
+   * pause heard late would close what is connecting.
+   */
+  #backFromHold(): void {
+    if (this.#held || !this.#awayForHold || !this.state.paused) return;
+    if (this.state.pausing || this.#invitationDue) return;
+    this.#awayForHold = false;
+    this.resume();
+  }
+
+  /** Answers an invitation, or keeps it for the end of a hold. */
+  #answerInvitation(): void {
+    if (this.#held) {
+      this.state.paused = true;
+      this.state.pausing = false;
+      this.#awayForHold = true;
+      return;
+    }
     void this.#openVoice();
   }
 
@@ -343,13 +394,15 @@ export class PlaybackEngine {
         this.#applyUsage(event.Value);
         break;
       case "connect":
+        this.#invitationDue = false;
         // An invitation that waits for the press follows a pause, or a conversation that could
         // not go on by itself: answering it would re-bill one nobody asked to resume. Any other
         // is answered at once, the first and one after the provider dropped the conversation.
         if (event.Value === INVITE_PRESS) {
           this.state.paused = true;
+          this.#backFromHold();
         } else {
-          void this.#openVoice();
+          this.#answerInvitation();
         }
         this.state.invited = true;
         break;
@@ -370,6 +423,7 @@ export class PlaybackEngine {
         this.state.resuming = false;
         this.state.invited = false;
         this.state.voice = "idle";
+        this.#awayForHold = false;
         this.voice?.close();
         break;
       case "pause":
@@ -378,6 +432,7 @@ export class PlaybackEngine {
         this.state.pausing = false;
         this.state.voice = "idle";
         this.voice?.close();
+        this.#backFromHold();
         break;
       default:
         this.state.notes.push(`${event.Stream}: ${event.Value}`);
@@ -403,6 +458,7 @@ export class PlaybackEngine {
       this.state.voice = "live";
       this.state.paused = false;
       this.state.problem = null;
+      void this.#awayWhileHeld();
     } catch (error) {
       this.state.voice = "failed";
       this.state.problem = notice("errors.voiceFailed", error);
@@ -425,8 +481,10 @@ export class PlaybackEngine {
 
     // Audio opens here from where the session stands, so replay never resumes a pause.
     if (this.state.invited && !this.state.paused && !this.state.over && this.state.voice === "idle") {
-      void this.#openVoice();
+      this.#answerInvitation();
+      this.#notify();
     }
+    this.#backFromHold();
   }
 
   async #loadSnapshot(session: SessionRef): Promise<void> {
@@ -452,6 +510,9 @@ export class PlaybackEngine {
       case "paused":
         this.state.invited = true;
         this.state.paused = true;
+        // Paused and invited while this page was not listening.
+        this.state.pausing = false;
+        this.#invitationDue = false;
         break;
     }
     this.#notify();

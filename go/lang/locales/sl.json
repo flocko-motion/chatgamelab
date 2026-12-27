@@ -728,6 +728,19 @@
         },
         "summary": "Vprašanja: {{questions}} · Odgovori: {{responses}}"
       },
+      "player": {
+        "button": "Povratne informacije",
+        "consentNeeded": "Seja se pošlje samo, če se strinjate.",
+        "decline": "Ne želim",
+        "includeSession": "Priloži mojo sejo",
+        "later": "Vprašaj me pozneje:",
+        "leaveWithout": "Zapusti brez povratnih informacij",
+        "minutes": "čez {{minutes}} min",
+        "save": "Shrani povratne informacije",
+        "saveFailed": "Povratnih informacij ni bilo mogoče shraniti. Poskusite znova.",
+        "thanks": "Hvala za povratne informacije!",
+        "title": "Vaše povratne informacije"
+      },
       "responses": {
         "answers": "Odgovori",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "To dejanje je v konfliktu z obstoječimi podatki. Poskusite znova.",
     "contentFiltered": "Vašo zahtevo je filtrirala vsebinska politika AI. Poskusite preoblikovati zahtevo.",
     "duplicateName": "Ime te igre je že v uporabi. Izberite drugo ime.",
+    "feedbackFormChanged": "Obrazec je bil pravkar spremenjen. Preverite svoje odgovore in jih znova shranite.",
     "forbidden": "Nimate dovoljenja za izvedbo tega dejanja.",
     "generic": "Nekaj je šlo narobe. Poskusite znova.",
     "guestStays": "Kot gost ostanete tam, kjer ste se pridružili. Če želite sodelovati v drugi delavnici, odprite njeno povezavo do vabila, ne da bi se prijavili: pridružite se ji kot nov gost.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Ta povezava je že zasedena.",
     "rateLimitExceeded": "Preveč zahtev. Počakajte trenutek in poskusite znova.",
     "server": "Napaka strežnika. Poskusite kasneje.",
+    "sessionNotShareable": "Vaše seje trenutno ni mogoče priložiti. Odstranite kljukico, da shranite povratne informacije brez nje.",
     "titles": {
       "aiError": "Napaka AI",
       "authentication": "Napaka overjanja",

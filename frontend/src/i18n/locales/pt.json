@@ -728,6 +728,19 @@
         },
         "summary": "Perguntas: {{questions}} · Respostas: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "A sessão só é enviada se você concordar.",
+        "decline": "Não quero",
+        "includeSession": "Incluir minha sessão",
+        "later": "Perguntar mais tarde:",
+        "leaveWithout": "Sair sem dar feedback",
+        "minutes": "em {{minutes}} min",
+        "save": "Salvar feedback",
+        "saveFailed": "Não foi possível salvar seu feedback. Tente novamente.",
+        "thanks": "Obrigado pelo seu feedback!",
+        "title": "Seu feedback"
+      },
       "responses": {
         "answers": "Respostas",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Esta ação conflita com dados existentes. Tente novamente.",
     "contentFiltered": "Seu pedido foi filtrado pela política de conteúdo da IA. Tente reformular.",
     "duplicateName": "O nome deste jogo já está em uso. Escolha um nome diferente.",
+    "feedbackFormChanged": "O formulário acabou de ser alterado. Confira suas respostas e salve novamente.",
     "forbidden": "Você não tem permissão para executar esta ação.",
     "generic": "Algo deu errado. Tente novamente.",
     "guestStays": "Como convidado, você permanece onde entrou. Para participar de outro workshop, abra o link de convite sem fazer login: você entrará nele como um novo convidado.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Este link já está em uso.",
     "rateLimitExceeded": "Muitas solicitações. Aguarde um momento e tente novamente.",
     "server": "Erro do servidor. Tente novamente mais tarde.",
+    "sessionNotShareable": "Sua sessão não pode ser incluída agora. Desmarque a opção para salvar o feedback sem ela.",
     "titles": {
       "aiError": "Erro de IA",
       "authentication": "Erro de Autenticação",

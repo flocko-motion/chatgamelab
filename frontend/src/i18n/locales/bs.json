@@ -728,6 +728,19 @@
         },
         "summary": "Pitanja: {{questions}} · Odgovori: {{responses}}"
       },
+      "player": {
+        "button": "Povratne informacije",
+        "consentNeeded": "Sesija se šalje samo ako pristanete.",
+        "decline": "Ne želim",
+        "includeSession": "Uključi moju sesiju",
+        "later": "Pitaj me kasnije:",
+        "leaveWithout": "Napusti bez povratnih informacija",
+        "minutes": "za {{minutes}} min",
+        "save": "Sačuvaj povratne informacije",
+        "saveFailed": "Povratne informacije nisu sačuvane. Pokušajte ponovo.",
+        "thanks": "Hvala na povratnim informacijama!",
+        "title": "Vaše povratne informacije"
+      },
       "responses": {
         "answers": "Odgovori",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Ova radnja je u sukobu s postojećim podacima. Pokušajte ponovo.",
     "contentFiltered": "Vaš zahtjev je filtriran prema AI pravilima sadržaja. Pokušajte drugačije formulisati.",
     "duplicateName": "Naziv ove igre je već u upotrebi. Molimo odaberite drugačiji naziv.",
+    "feedbackFormChanged": "Obrazac je upravo izmijenjen. Provjerite svoje odgovore i sačuvajte ponovo.",
     "forbidden": "Nemate dozvolu za ovu radnju.",
     "generic": "Nešto je pošlo po zlu. Pokušajte ponovo.",
     "guestStays": "Kao gost ostaješ tamo gdje si se pridružio. Da bi učestvovao u drugoj radionici, otvori njenu poveznicu za poziv bez prijavljivanja: pridružit ćeš joj se kao novi gost.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Ovaj link je već zauzet.",
     "rateLimitExceeded": "Previše zahtjeva. Sačekajte trenutak i pokušajte ponovo.",
     "server": "Greška servera. Pokušajte kasnije.",
+    "sessionNotShareable": "Vaša sesija se trenutno ne može uključiti. Uklonite kvačicu da sačuvate povratne informacije bez nje.",
     "titles": {
       "aiError": "AI greška",
       "authentication": "Greška autentikacije",

@@ -3,6 +3,7 @@ package testing
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"cgl/testing/testutil"
 
@@ -408,6 +409,64 @@ func (s *FeedbackTestSuite) TestASharedSessionComesWithItsResponse() {
 	s.False(response.SessionShared)
 	s.Nil(response.Transcript)
 	s.Nil(response.Log)
+}
+
+// With the player's consent, saving copies the session as it is now; saving
+// again takes a fresh copy, also once the server has let the session go.
+func (s *FeedbackTestSuite) TestAPlayerSharesTheirSession() {
+	w := s.world()
+	s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.SettledState(session))
+	given := Must(w.guest.GiveFeedbackSharingSession(session))
+	s.True(given.Response.SessionShared)
+	id := testutil.PublicSessionID(session)
+	first := Must(w.head.GetFeedbackResponse(id))
+	s.NotContains(*first.Transcript, "I wave at the ship")
+	s.Contains(*first.Log, "== Timeline ==")
+
+	MustSucceed(w.guest.Say(session, "I wave at the ship"))
+	s.Eventually(func() bool {
+		Must(w.guest.GiveFeedbackSharingSession(session))
+		return strings.Contains(*Must(w.head.GetFeedbackResponse(id)).Transcript, "I wave at the ship")
+	}, 10*time.Second, 200*time.Millisecond, "a fresh copy holds the turn played since")
+
+	s.RestartBackend()
+	Must(w.guest.GiveFeedbackSharingSession(session))
+	again := Must(w.head.GetFeedbackResponse(id))
+	s.Contains(*again.Transcript, "I wave at the ship")
+	s.NotContains(*again.Transcript+*again.Log, session, "a session's id opens it")
+}
+
+// A share link's guest shares their session as well; nobody shares someone
+// else's.
+func (s *FeedbackTestSuite) TestWhoSharesASession() {
+	w := s.world()
+	s.workshopForm(w)
+	link := Must(w.head.CreateGameShare(w.game, w.share, nil))
+	shared := Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+	s.True(Must(s.Public().GiveFeedbackSharingSession(shared)).Response.SessionShared)
+
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	_, err := w.staff.GiveFeedbackSharingSession(session)
+	s.NotFound(err, "someone else's session")
+}
+
+// A session the server cannot load now is not shared, and says so; what was
+// shared before stays, and the answers can be saved without it.
+func (s *FeedbackTestSuite) TestASessionThatCannotBeLoadedIsNotShared() {
+	w := s.world()
+	form := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedbackSharingSession(session))
+	Must(w.head.EditWorkshop(w.workshop, func(u *testutil.WorkshopUpdate) { u.IsPaused = true }))
+	Must(w.guest.GiveFeedbackSharingSession(session))
+
+	s.RestartBackend()
+	_, err := w.guest.GiveFeedbackSharingSession(session, testutil.Answer(form, 0, "Gut"))
+	s.Refused(err, testutil.CodeSessionNotShareable)
+	s.True(Must(w.guest.SessionFeedback(session)).Response.SessionShared)
+	s.False(Must(w.guest.GiveFeedback(session, testutil.Answer(form, 0, "Gut"))).Response.SessionShared)
 }
 
 // The download holds what the list shows for the same filter, and only what

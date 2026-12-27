@@ -728,6 +728,19 @@
         },
         "summary": "Vragen: {{questions}} · Inzendingen: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "De sessie wordt alleen meegestuurd als je akkoord gaat.",
+        "decline": "Ik wil niet",
+        "includeSession": "Mijn sessie meesturen",
+        "later": "Vraag het me later:",
+        "leaveWithout": "Verlaten zonder feedback",
+        "minutes": "over {{minutes}} min.",
+        "save": "Feedback opslaan",
+        "saveFailed": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
+        "thanks": "Bedankt voor je feedback!",
+        "title": "Jouw feedback"
+      },
       "responses": {
         "answers": "Antwoorden",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Deze actie botst met bestaande gegevens. Probeer het opnieuw.",
     "contentFiltered": "Je verzoek is gefilterd door het AI-inhoudsbeleid. Probeer het anders te formuleren.",
     "duplicateName": "De naam voor deze game is al in gebruik. Kies een andere naam.",
+    "feedbackFormChanged": "Het formulier is zojuist gewijzigd. Controleer je antwoorden en sla opnieuw op.",
     "forbidden": "Je hebt geen toestemming voor deze actie.",
     "generic": "Er ging iets mis. Probeer het opnieuw.",
     "guestStays": "Als gast blijf je op de plek waar je bent toegetreden. Als je aan een andere workshop wilt deelnemen, open je de uitnodigingslink zonder je aan te melden: je neemt als nieuwe gast deel.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Deze link is al in gebruik.",
     "rateLimitExceeded": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
     "server": "Serverfout. Probeer het later opnieuw.",
+    "sessionNotShareable": "Je sessie kan nu niet worden meegestuurd. Haal het vinkje weg om je feedback zonder sessie op te slaan.",
     "titles": {
       "aiError": "AI-fout",
       "authentication": "Authenticatiefout",

@@ -26,10 +26,13 @@ function embeddedElsewhere(): boolean {
 /**
  * Tells the web app around the page what it cannot see, on its own origin
  * only: `cgl-picture`, whether an enlarged picture wants the whole screen,
- * and `cgl-leave`, that the player leaves the game. Its side is
- * features/play/hooks/useGameFrame.ts.
+ * `cgl-leave`, that the player leaves the game, and `cgl-ready`, that the
+ * page hears holds (./hold.ts). Its side is features/play/hooks:
+ * useGameFrame.ts and useGameHold.ts.
  */
-export function tellPlatform(message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" }): void {
+export function tellPlatform(
+  message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" } | { type: "cgl-ready" },
+): void {
   if (window.parent === window || embeddedElsewhere()) return;
   window.parent.postMessage(message, window.location.origin);
 }

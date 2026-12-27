@@ -26,8 +26,12 @@ type (
 	FeedbackResponsePage   = page[FeedbackResponse]
 )
 
-// CodeFeedbackFormChanged: the answers fit an earlier state of the form.
-const CodeFeedbackFormChanged = "feedback_form_changed"
+const (
+	// CodeFeedbackFormChanged: the answers fit an earlier state of the form.
+	CodeFeedbackFormChanged = "feedback_form_changed"
+	// CodeSessionNotShareable: the session cannot go with its feedback now.
+	CodeSessionNotShareable = "session_not_shareable"
+)
 
 // FeedbackFormDraft is a feedback form as a test writes it.
 type FeedbackFormDraft struct {
@@ -142,11 +146,21 @@ func (c caller) GiveFeedback(sessionID string, answers ...FeedbackAnswer) (Sessi
 
 // GiveFeedbackBy saves a session's response, opened by a trigger.
 func (c caller) GiveFeedbackBy(trigger, sessionID string, answers ...FeedbackAnswer) (SessionFeedback, error) {
+	return c.saveFeedback(trigger, sessionID, false, answers)
+}
+
+// GiveFeedbackSharingSession saves a session's response with consent to
+// share the session: its transcript and log go along.
+func (c caller) GiveFeedbackSharingSession(sessionID string, answers ...FeedbackAnswer) (SessionFeedback, error) {
+	return c.saveFeedback("button", sessionID, true, answers)
+}
+
+func (c caller) saveFeedback(trigger, sessionID string, share bool, answers []FeedbackAnswer) (SessionFeedback, error) {
 	if answers == nil {
 		answers = []FeedbackAnswer{}
 	}
 	return decode[SessionFeedback](c.api.PutApiSessionsIdFeedbackWithResponse(ctx(), sessionID, apiclient.SaveSessionFeedbackReq{
-		Trigger: apiclient.FeedbackTrigger(trigger), Answers: answers,
+		Trigger: apiclient.FeedbackTrigger(trigger), Answers: answers, ShareSession: share,
 	}))
 }
 

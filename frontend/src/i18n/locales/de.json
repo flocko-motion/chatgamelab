@@ -2130,6 +2130,19 @@
         "consentText": "Ich bin einverstanden, dass das bisherige Gespräch, auch das, was ich geschrieben habe, und technische Details dieser Sitzung dauerhaft mit meinem Feedback gespeichert werden. Wem dieses Formular gehört und wer diese Website betreibt, kann sie lesen.",
         "privacyPolicy": "Mehr dazu in der Datenschutzerklärung: {{url}}"
       },
+      "player": {
+        "button": "Feedback",
+        "title": "Dein Feedback",
+        "includeSession": "Meine Sitzung mitschicken",
+        "consentNeeded": "Die Sitzung wird nur mitgeschickt, wenn du zustimmst.",
+        "save": "Feedback speichern",
+        "thanks": "Danke für dein Feedback!",
+        "saveFailed": "Dein Feedback konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
+        "decline": "Ich möchte nicht",
+        "leaveWithout": "Ohne Feedback verlassen",
+        "later": "Später fragen:",
+        "minutes": "in {{minutes}} Min."
+      },
       "responses": {
         "time": "Zeit",
         "form": "Formular",
@@ -2232,6 +2245,8 @@
     }
   },
   "errors": {
+    "feedbackFormChanged": "Das Formular wurde gerade geändert. Bitte prüfe deine Antworten und speichere noch einmal.",
+    "sessionNotShareable": "Deine Sitzung kann gerade nicht mitgeschickt werden. Entferne das Häkchen, um dein Feedback ohne sie zu speichern.",
     "aiError": "Der KI-Dienst hat einen Fehler festgestellt. Bitte versuche es erneut.",
     "backendUserFetch": "Benutzerdaten konnten nicht vom Server geladen werden. Bitte versuche es erneut.",
     "billingNotActive": "Dein OpenAI-Konto ist nicht aktiv. Bitte überprüfe deine Zahlungsdaten auf https://platform.openai.com/settings/organization/billing.",

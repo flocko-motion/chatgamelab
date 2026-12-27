@@ -258,6 +258,13 @@ export {
   type StartWishes,
 } from "./usePlay";
 
+// Feedback a player gives in their session
+export {
+  useSessionFeedback,
+  useSaveSessionFeedback,
+  type SaveSessionFeedbackReq,
+} from "./useSessionFeedback";
+
 // Feedback: the responses players gave, to read, delete and download
 export {
   useFeedbackResponses,

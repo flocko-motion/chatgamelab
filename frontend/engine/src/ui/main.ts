@@ -11,6 +11,7 @@ import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
 import { mountEmbed, tellPlatform } from "./embed.js";
 import { sessionAddress } from "../embed.js";
+import { mountHold } from "./hold.js";
 import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
 import { HoldToTalk, LiveHold } from "./talk.js";
@@ -376,6 +377,16 @@ void playback.restore(session).then(async () => {
   // A page that opens on the guardrail's tab reads it once the language is set.
   if (tabs.current === "guardrail") void guardrail.show();
   playback.connect();
+});
+
+// The platform lays a form over the game: what is being said is dropped, and a
+// live conversation waits until the form is gone.
+mountHold((held) => {
+  if (held) {
+    talk.cancel();
+    liveHold.cancel();
+  }
+  void playback.setHeld(session, held);
 });
 
 // One control for the whole conversation, because a live one has two states

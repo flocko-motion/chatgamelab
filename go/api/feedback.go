@@ -1,7 +1,7 @@
 // package: api / schemaf endpoints
 // type:    logic
 // job:     a session's feedback for its player, and the responses for those who read and delete them
-// limits:  decides nothing: the core does (core/feedback.go); forms are feedback_forms.go's
+// limits:  decides nothing: the core does (core/feedback.go); a shared session's texts are the engine's (Session.Report); forms are feedback_forms.go's
 package api
 
 import (
@@ -40,7 +40,10 @@ func (GetSessionFeedbackEndpoint) Handle(ctx context.Context, req SessionIDReq) 
 // applies to their session, replacing the one they gave before.
 //
 // Every answer is optional. Answers to a form edited meanwhile are refused
-// (409, feedback_form_changed): read the session's feedback again.
+// (409, feedback_form_changed): read the session's feedback again. With
+// shareSession the session as it is now, its transcript and log, is stored
+// with the response, and without it neither; where the session cannot be
+// loaded now, nothing is saved (409, session_not_shareable).
 type SaveSessionFeedbackEndpoint struct{}
 
 func (SaveSessionFeedbackEndpoint) Method() string             { return "PUT" }
@@ -55,7 +58,25 @@ func (SaveSessionFeedbackEndpoint) Handle(ctx context.Context, req SaveSessionFe
 	for _, a := range req.Answers {
 		d.Answers = append(d.Answers, core.FeedbackAnswerDraft{QuestionID: a.QuestionID, Values: a.Values})
 	}
+	if req.ShareSession {
+		if d.Shared, err = sharedSession(ctx, id); err != nil {
+			return SessionFeedbackResp{}, err
+		}
+	}
 	return wire.SessionFeedbackViewOf(core.SaveFeedback(ctx, id, d))
+}
+
+// sharedSession is the session as text, for a player who may give feedback
+// in it.
+func sharedSession(ctx context.Context, id uuid.UUID) (*core.SharedSession, error) {
+	feedback, err := core.ReadSessionFeedback(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if feedback.Form == nil {
+		return nil, core.ErrNotFound
+	}
+	return sessionTexts(ctx, id)
 }
 
 // SaveSessionFeedbackReq is the session from the path and its response.
@@ -63,6 +84,8 @@ type SaveSessionFeedbackReq struct {
 	ID      string               `path:"id"`
 	Trigger wire.FeedbackTrigger `json:"trigger"`
 	Answers []FeedbackAnswerReq  `json:"answers"`
+	// ShareSession: the player agreed to share the session with the response.
+	ShareSession bool `json:"shareSession"`
 }
 
 // FeedbackAnswerReq answers one question: with a text, or the options

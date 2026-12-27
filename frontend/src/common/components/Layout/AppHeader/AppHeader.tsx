@@ -132,8 +132,9 @@ export function AppHeader({
           wrap="nowrap"
           gap="md"
         >
-          {/* Left section: Logo + Navigation (desktop) */}
-          <Group gap="lg" align="center" wrap="nowrap">
+          {/* Left section: Logo + Navigation (desktop). Where a phone gets tight,
+              the site's name gives way, not the actions. */}
+          <Group gap="lg" align="center" wrap="nowrap" miw={0}>
             {/* Logo - navigates to workshop for Guests/workshop mode, dashboard otherwise */}
             <UnstyledButton
               onClick={() =>
@@ -145,6 +146,7 @@ export function AppHeader({
               }
               aria-label={t("header.goToDashboard")}
               style={{
+                minWidth: 0,
                 borderRadius: "var(--mantine-radius-sm)",
                 transition: "background-color 150ms ease",
               }}
@@ -171,7 +173,7 @@ export function AppHeader({
           </Group>
 
           {/* Right section */}
-          <Group gap="sm" align="center" wrap="nowrap">
+          <Group gap="sm" align="center" wrap="nowrap" style={{ flexShrink: 0 }}>
             {pageAction && <Box ref={pageActionRef}>{pageAction}</Box>}
 
             {/* Desktop: Full user actions, or always inline when signed out */}

@@ -728,6 +728,19 @@
         },
         "summary": "Domande: {{questions}} · Risposte: {{responses}}"
       },
+      "player": {
+        "button": "Feedback",
+        "consentNeeded": "La sessione viene inviata solo se accetti.",
+        "decline": "Non voglio",
+        "includeSession": "Allega la mia sessione",
+        "later": "Chiedimelo più tardi:",
+        "leaveWithout": "Esci senza feedback",
+        "minutes": "tra {{minutes}} min",
+        "save": "Salva feedback",
+        "saveFailed": "Non è stato possibile salvare il tuo feedback. Riprova.",
+        "thanks": "Grazie per il tuo feedback!",
+        "title": "Il tuo feedback"
+      },
       "responses": {
         "answers": "Risposte",
         "deleteAll": {
@@ -2242,6 +2255,7 @@
     "conflict": "Questa azione è in conflitto con dati esistenti. Riprova.",
     "contentFiltered": "La tua richiesta è stata filtrata dalla policy sui contenuti dell'IA. Prova a riformularla.",
     "duplicateName": "Il nome di questo gioco è già in uso. Scegline uno diverso.",
+    "feedbackFormChanged": "Il modulo è stato appena modificato. Controlla le tue risposte e salva di nuovo.",
     "forbidden": "Non hai il permesso di eseguire questa azione.",
     "generic": "Qualcosa è andato storto. Riprova.",
     "guestStays": "In quanto ospite, rimani nel workshop a cui hai partecipato. Per partecipare a un altro workshop, apri il relativo link d'invito senza accedere: vi entrerai come nuovo ospite.",
@@ -2265,6 +2279,7 @@
     "publicSlugTaken": "Questo link è già in uso.",
     "rateLimitExceeded": "Troppe richieste. Attendi un momento e riprova.",
     "server": "Errore del server. Riprova più tardi.",
+    "sessionNotShareable": "Al momento la tua sessione non può essere allegata. Togli la spunta per salvare il feedback senza.",
     "titles": {
       "aiError": "Errore IA",
       "authentication": "Errore di autenticazione",
