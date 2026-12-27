@@ -124,6 +124,12 @@ func (c *liveConn) SayAloud(_ context.Context, text string) error {
 	return nil
 }
 
+// Assist is said at once, marked so a test can tell it from the script.
+func (c *liveConn) Assist(_ context.Context, _, text string) error {
+	c.say("(was helped: " + text + ")")
+	return nil
+}
+
 // Typed is answered at once, marked so a test can tell it from the script.
 func (c *liveConn) Typed(_ context.Context, text string, _ bool) error {
 	c.say("(answers the typed line: " + text + ")")

@@ -87,13 +87,18 @@ type ToolSlot struct {
 func (s *ToolSlot) Set(tool Tool) { s.held.Store(&tool) }
 
 func (s *ToolSlot) Query(ctx context.Context, system, user string) (string, Usage, error) {
+	return s.QueryEffort(ctx, system, user, "")
+}
+
+// QueryEffort asks the held tool with an effort, if it takes one.
+func (s *ToolSlot) QueryEffort(ctx context.Context, system, user string, effort Effort) (string, Usage, error) {
 	held := s.held.Load()
 	if held == nil || *held == nil {
 		return "", Usage{}, ErrUnset
 	}
 	s.Listen.prompt(ctx, string(ModelTooling), Part{PartSystem, system}, Part{PartInput, user})
 	began := time.Now()
-	text, used, err := (*held).Query(ctx, system, user)
+	text, used, err := QueryEffort(ctx, *held, system, user, effort)
 	s.Listen.reply(ctx, string(ModelTooling), began, used.Model, text, err)
 	report(s.Report, err)
 	return text, used, err

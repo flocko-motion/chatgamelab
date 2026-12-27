@@ -106,6 +106,8 @@ func Describe(value any) string {
 		return string(typed)
 	case Injection:
 		return string(typed.Kind) + ": " + typed.Text
+	case Request:
+		return "the character asks for help (" + typed.ID + ")"
 	case Fragment:
 		return typed.Speaker + ": " + typed.Text
 	case AudioChunk:

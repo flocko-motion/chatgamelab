@@ -26,8 +26,17 @@ type (
 		// To is the seat it is meant for where several conversations share
 		// one observer; empty reaches every one.
 		To string
+		// Request is the character's request it answers, by id; empty, it
+		// answers none.
+		Request string
 	}
 	InjectionKind string
+	// Request is the character of a live conversation asking for help. It
+	// carries no question: what is needed is in the transcript.
+	Request struct {
+		ID string
+		At time.Time
+	}
 	// Fragment is a piece of a live conversation's transcript: who said it,
 	// what, and when. StartMs and EndMs are the provider's, from the
 	// conversation's start, zero where it gives none; At is when it arrived.
@@ -100,6 +109,7 @@ type (
 	PropsOut         interface{ PropsOutPort() <-chan PropMap }
 	StreamOut        interface{ StreamOutPort() <-chan Piece }
 	InjectionOut     interface{ InjectionOutPort() <-chan Injection }
+	RequestOut       interface{ RequestOutPort() <-chan Request }
 	TranscriptOut    interface{ TranscriptOutPort() <-chan Fragment }
 	// PlayerLinesOut is the player's words in a spoken conversation, as they
 	// are understood: streamed text, each line closed.
@@ -190,6 +200,8 @@ type (
 	StreamIn interface{ StreamInPort() chan<- Piece }
 	// InjectionIn takes text put into a live conversation from the side.
 	InjectionIn interface{ InjectionInPort() chan<- Injection }
+	// RequestIn takes the requests of a live conversation's character.
+	RequestIn interface{ RequestInPort() chan<- Request }
 	// TranscriptIn takes a live conversation's transcript, both speakers.
 	TranscriptIn interface{ TranscriptInPort() chan<- Fragment }
 	// SecondaryTextIn is a block's second text input, apart from its first.
@@ -221,6 +233,8 @@ const (
 	// not carried, as the block holds the value from the start.
 	KindSetting
 	KindTranscript
+	// KindRequest is a live conversation's character asking for help.
+	KindRequest
 )
 
 func (k Kind) String() string {
@@ -245,6 +259,8 @@ func (k Kind) String() string {
 		return "setting"
 	case KindTranscript:
 		return "transcript"
+	case KindRequest:
+		return "request"
 	}
 	return "unknown"
 }

@@ -556,3 +556,97 @@ func TestACastKeepsNudgingASilentPlayer(t *testing.T) {
 		t.Error("the observer stood down although the characters carry the scene")
 	}
 }
+
+// A request is answered beside the beat and a call in flight, with the
+// player's words that came just after it, and quotes its id.
+func TestARequestIsAnsweredAtOnceWithThePlayersLastWords(t *testing.T) {
+	model := newScriptedModel()
+	b, out := startObserver(t, ObserverConfig{
+		Tool: model, RequestBrief: "Help.", Beat: 20 * time.Millisecond, Gap: time.Hour,
+		Quiet: time.Hour, Settle: 100 * time.Millisecond,
+	})
+	b.TranscriptInPort() <- said(SpeakerCharacter, "A candle is four.", 1000)
+	model.nextAsk(t) // the beat's call, left unanswered
+	if err := b.SetBeat(10 * time.Second); err != nil {
+		t.Fatal(err)
+	}
+
+	b.RequestInPort() <- ports.Request{ID: "item_1", At: time.Now()}
+	b.TranscriptInPort() <- said(SpeakerPlayer, "250 candles, how much?", 2000)
+	asked := model.nextAsk(t)
+	if !strings.Contains(asked, "player: 250 candles, how much?") || !strings.Contains(asked, "A candle is four.") {
+		t.Errorf("the model was not given the conversation up to the question:\n%s", asked)
+	}
+	// The scripted model hands its replies to whichever call reads first.
+	model.replies <- "[WORKING] 250 x 4\n[ANSWER] A thousand."
+	model.replies <- "[WORKING] 250 x 4\n[ANSWER] A thousand."
+	for {
+		select {
+		case in := <-out:
+			if in.Request == "" {
+				continue
+			}
+			if in.Request != "item_1" || in.Text != "A thousand." {
+				t.Errorf("answered %+v", in)
+			}
+			return
+		case <-time.After(3 * time.Second):
+			t.Fatal("the request was never answered")
+		}
+	}
+}
+
+// While a request is answered the watch holds back: what a call in flight
+// brings is not sent, no new one starts, and it reads the answer afterwards.
+func TestTheWatchHoldsBackWhileARequestIsAnswered(t *testing.T) {
+	watch, help := newScriptedModel(), newScriptedModel()
+	b, out := startObserver(t, ObserverConfig{
+		Tool: byBrief{"Help.": help, "Watch.": watch}, Brief: "Watch.", RequestBrief: "Help.",
+		Beat: 20 * time.Millisecond, Quiet: 60 * time.Millisecond, Settle: 50 * time.Millisecond,
+	})
+	b.TranscriptInPort() <- said(SpeakerPlayer, "How much is that?", 1000)
+	watch.nextAsk(t)
+
+	b.RequestInPort() <- ports.Request{ID: "item_1", At: time.Now()}
+	help.nextAsk(t)
+	watch.replies <- "She is lost.\n[BACKGROUND] I ask what they mean."
+	select {
+	case a := <-watch.asked:
+		t.Fatalf("the watch was called while a request was open:\n%s", a)
+	case in := <-out:
+		t.Fatalf("the watch sent %+v while a request was open", in)
+	case <-time.After(300 * time.Millisecond):
+	}
+
+	help.replies <- "[ANSWER] Nine hundred."
+	if in := <-out; in.Request != "item_1" {
+		t.Fatalf("sent %+v, want the answer", in)
+	}
+	if asked := watch.nextAsk(t); !strings.Contains(asked, "answer to its request] Nine hundred.") {
+		t.Errorf("the watch went on without knowing the answer:\n%s", asked)
+	}
+}
+
+// byBrief is a model per system prompt.
+type byBrief map[string]*scriptedModel
+
+func (m byBrief) Query(ctx context.Context, system, user string) (string, adapters.Usage, error) {
+	return m[system].Query(ctx, system, user)
+}
+
+// The notes before an answer may hold what the character keeps back, so a
+// reply that marks no answer sends nothing: the live session falls back.
+func TestAReplyWithoutAMarkedAnswerIsNotSent(t *testing.T) {
+	model := newScriptedModel()
+	b, out := startObserver(t, ObserverConfig{
+		Tool: model, RequestBrief: "Help.", Beat: 10 * time.Second, Quiet: time.Hour, Settle: 20 * time.Millisecond,
+	})
+	b.RequestInPort() <- ports.Request{ID: "item_1", At: time.Now()}
+	model.nextAsk(t)
+	model.replies <- "[KEEP] never below 8"
+	select {
+	case in := <-out:
+		t.Errorf("sent %+v", in)
+	case <-time.After(200 * time.Millisecond):
+	}
+}

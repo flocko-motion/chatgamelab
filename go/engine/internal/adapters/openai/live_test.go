@@ -11,6 +11,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
+	"github.com/coder/websocket"
+
 	"engine/internal/adapters"
 )
 
@@ -214,5 +216,94 @@ func TestTypedNoteKeepsTheLineInItsQuote(t *testing.T) {
 	long := typedNote(strings.Repeat("你", 1000))
 	if !utf8.ValidString(long) || strings.Count(long, "你") != typedBytes/3 || !strings.Contains(long, "…»") {
 		t.Errorf("a long line is not cut between characters: %d kept", strings.Count(long, "你"))
+	}
+}
+
+// sideband is a conversation whose provider end is run by serve.
+func sideband(t *testing.T, serve func(ctx context.Context, ws *websocket.Conn)) *liveConn {
+	t.Helper()
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if ws, err := websocket.Accept(w, r, nil); err == nil {
+			serve(r.Context(), ws)
+		}
+	}))
+	t.Cleanup(server.Close)
+	ws, _, err := websocket.Dial(context.Background(), server.URL, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = ws.CloseNow() })
+	return &liveConn{
+		ws:        ws,
+		events:    make(chan adapters.LiveEvent),
+		done:      make(chan struct{}),
+		finalised: make(chan struct{}),
+		pending:   map[string]struct{}{},
+	}
+}
+
+// An event nobody wired must show by name with what it carries, or the model
+// waits on something no log mentions. One that streams is cut off.
+func TestUnhandledEventsAreReported(t *testing.T) {
+	const novel = `{"type":"session.something.new","detail":"x"}`
+	c := sideband(t, func(ctx context.Context, ws *websocket.Conn) {
+		send := func(s string) { _ = ws.Write(ctx, websocket.MessageText, []byte(s)) }
+		send(novel)
+		for range unhandledPerType + 5 {
+			send(`{"type":"session.streaming"}`)
+		}
+		send(`{"type":"session.closed","reason":"close_requested"}`)
+		_, _, _ = ws.Read(ctx)
+	})
+	go c.read(context.Background())
+
+	var got []adapters.LiveEvent
+	streamed := 0
+	for e := range c.events {
+		if e.Name == "session.streaming" {
+			streamed++
+			continue
+		}
+		got = append(got, e)
+	}
+	if len(got) != 2 || got[0].Kind != adapters.EventUnhandled || got[1].Kind != adapters.EventClosed {
+		t.Fatalf("got events %v, want the unhandled one and the close", got)
+	}
+	if got[0].Name != "session.something.new" || got[0].Text != novel {
+		t.Errorf("reported as %q with payload %q", got[0].Name, got[0].Text)
+	}
+	if streamed != unhandledPerType {
+		t.Errorf("a streaming type was reported %d times, want %d", streamed, unhandledPerType)
+	}
+}
+
+// A delegation, as GPT-Live sends it, is the character asking for help; the
+// answer is commentary that quotes its id, or the model goes on waiting.
+func TestADelegationIsARequestAndIsAnsweredByItsID(t *testing.T) {
+	answered := make(chan map[string]any, 1)
+	c := sideband(t, func(ctx context.Context, ws *websocket.Conn) {
+		_ = ws.Write(ctx, websocket.MessageText, []byte(`{"type":"session.delegation.created","offset_ms":66400,`+
+			`"delegation":{"id":"item_1","type":"delegation","target":"client"},"event_id":"event_1"}`))
+		_, data, err := ws.Read(ctx)
+		if err != nil {
+			return
+		}
+		var msg map[string]any
+		_ = json.Unmarshal(data, &msg)
+		answered <- msg
+		_, _, _ = ws.Read(ctx)
+	})
+	go c.read(context.Background())
+
+	e := <-c.events
+	if e.Kind != adapters.EventRequest || e.RequestID != "item_1" {
+		t.Fatalf("a delegation came as %v with id %q", e.Kind, e.RequestID)
+	}
+	if err := c.Assist(context.Background(), e.RequestID, "Nine hundred."); err != nil {
+		t.Fatal(err)
+	}
+	msg := <-answered
+	if msg["type"] != "session.commentary.append" || msg["delegation_id"] != "item_1" || msg["content"] != "Nine hundred." {
+		t.Errorf("answered with %v", msg)
 	}
 }
