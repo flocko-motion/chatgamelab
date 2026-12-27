@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { editorPages, pageDone, type EditorPage } from "../lib/editorPages";
+import { editorPages, type EditorPage } from "../lib/editorPages";
 import type { GameEditor } from "./useGameEditor";
 import { useGenreFields, useVoiceSlots } from "./useGenreFields";
 
@@ -14,9 +14,8 @@ export type EditorView =
  * The editor's way around: a new game from nothing starts with the genre
  * question, picking a genre opens Card, and from then on the overview opens
  * any section in any order and each returns to it. A section is green once
- * its required fields are filled in (one that requires nothing, once it has
- * been opened); while creating, the first section not yet green is the next
- * one, and the game can be created once every section is green.
+ * its required fields are filled in (one that requires nothing always is);
+ * while creating, the first section not yet green is the next one.
  */
 export function useEditorNavigation(editor: GameEditor) {
   const shows = useGenreFields(editor.values.genre);
@@ -24,7 +23,6 @@ export function useEditorNavigation(editor: GameEditor) {
   const pages = editorPages(!editor.creating, shows, speaks);
   const [genreChosen, setGenreChosen] = useState(false);
   const [chosen, setChosen] = useState<EditorView>({ kind: "overview" });
-  const [opened, setOpened] = useState<Set<EditorPage>>(new Set());
 
   const askGenre = editor.fresh && !genreChosen;
   // A section the genre does not have, or deleting what may not be deleted,
@@ -34,13 +32,10 @@ export function useEditorNavigation(editor: GameEditor) {
   const mayDelete = !editor.creating && !!editor.game?.mayDelete;
   if (view.kind === "delete" && !mayDelete) view = { kind: "overview" };
 
-  const done = (page: EditorPage) => pageDone(page, editor.values, shows, opened.has(page), !editor.creating);
+  const done = (page: EditorPage) => !editor.problems.some((p) => p.page === page);
   const next = pages.find((page) => !done(page)) ?? null;
 
-  const open = (page: EditorPage) => {
-    setOpened((seen) => new Set(seen).add(page));
-    setChosen({ kind: "page", page });
-  };
+  const open = (page: EditorPage) => setChosen({ kind: "page", page });
 
   return {
     view,

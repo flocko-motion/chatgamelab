@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { ChangedField } from "@components/SettingField";
 import { Label } from "@components/typography";
 import { lockedUnless } from "../../lib/locked";
-import { genreWording, joinDuo, splitDuo, STATUS_FIELDS_MAX } from "../../lib/editorPages";
-import { NAME_MAX, type GameEditor } from "../../hooks/useGameEditor";
+import { genreWording, joinDuo, NAME_MAX, splitDuo, STATUS_FIELDS_MAX, type RequiredField } from "../../lib/editorPages";
+import type { GameEditor } from "../../hooks/useGameEditor";
 import { useThemeOptions } from "../../hooks/useEditorChoices";
 import { StatusFieldsEditor } from "../StatusFieldsEditor";
 import { GameCoverSection } from "../GameCoverSection";
@@ -15,10 +15,20 @@ interface SectionProps {
   shows: (field: "statusFields" | "imageStyle" | "voiceStyle") => boolean;
 }
 
+/** What a field says when it will not do yet. */
+function useProblemText(editor: GameEditor) {
+  const { t } = useTranslation("common");
+  return (field: RequiredField) => {
+    const key = editor.fieldError(field);
+    return key && t(key);
+  };
+}
+
 /** Card: what players see in the gallery, the title and a description. */
 export function CardSection({ editor }: SectionProps) {
   const { t } = useTranslation("common");
   const { values, set, rights } = editor;
+  const problem = useProblemText(editor);
   const wording = genreWording(values.genre);
   return (
     <Stack gap="lg">
@@ -31,7 +41,7 @@ export function CardSection({ editor }: SectionProps) {
           }
           value={values.name}
           onChange={(e) => set("name", e.target.value)}
-          error={editor.nameError ? t(editor.nameError) : undefined}
+          error={problem("name")}
           maxLength={NAME_MAX}
           {...lockedUnless(rights.card)}
           required
@@ -63,6 +73,7 @@ export function CardSection({ editor }: SectionProps) {
 export function StorySection({ editor, shows }: SectionProps) {
   const { t } = useTranslation("common");
   const { values, set, rights } = editor;
+  const problem = useProblemText(editor);
   const wording = genreWording(values.genre);
   const [first, second] = splitDuo(values.systemMessageScenario);
   const [storedFirst, storedSecond] = splitDuo(editor.stored?.systemMessageScenario ?? values.systemMessageScenario);
@@ -76,6 +87,7 @@ export function StorySection({ editor, shows }: SectionProps) {
               description={t("games.editor.story.duo.firstCharacterHint")}
               placeholder={t("games.editor.story.duo.firstCharacterPlaceholder")}
               value={first}
+              error={problem("systemMessageScenario")}
               onChange={(e) => set("systemMessageScenario", joinDuo(e.target.value, second))}
               minRows={4}
               autosize
@@ -89,6 +101,7 @@ export function StorySection({ editor, shows }: SectionProps) {
               description={t("games.editor.story.duo.secondCharacterHint")}
               placeholder={t("games.editor.story.duo.secondCharacterPlaceholder")}
               value={second}
+              error={problem("secondCharacter")}
               onChange={(e) => set("systemMessageScenario", joinDuo(first, e.target.value))}
               minRows={4}
               autosize
@@ -104,6 +117,7 @@ export function StorySection({ editor, shows }: SectionProps) {
             description={t(`games.editor.story.${wording}.scenarioHint`)}
             placeholder={t(`games.editor.story.${wording}.scenarioPlaceholder`)}
             value={values.systemMessageScenario}
+            error={problem("systemMessageScenario")}
             onChange={(e) => set("systemMessageScenario", e.target.value)}
             minRows={5}
             autosize
@@ -118,6 +132,7 @@ export function StorySection({ editor, shows }: SectionProps) {
           description={t(`games.editor.story.${wording}.gameStartHint`)}
           placeholder={t(`games.editor.story.${wording}.gameStartPlaceholder`)}
           value={values.systemMessageGameStart}
+          error={problem("systemMessageGameStart")}
           onChange={(e) => set("systemMessageGameStart", e.target.value)}
           minRows={3}
           autosize
@@ -144,6 +159,7 @@ export function StorySection({ editor, shows }: SectionProps) {
 export function LookSection({ editor, shows }: SectionProps) {
   const { t } = useTranslation("common");
   const { values, set, rights } = editor;
+  const problem = useProblemText(editor);
   const themeOptions = useThemeOptions(values.theme);
   return (
     <Stack gap="lg">
@@ -154,6 +170,7 @@ export function LookSection({ editor, shows }: SectionProps) {
             description={t("games.editor.look.imageStyleHint")}
             placeholder={t("games.editor.look.imageStylePlaceholder")}
             value={values.imageStyle}
+            error={problem("imageStyle")}
             onChange={(e) => set("imageStyle", e.target.value)}
             {...lockedUnless(rights.content)}
             required
