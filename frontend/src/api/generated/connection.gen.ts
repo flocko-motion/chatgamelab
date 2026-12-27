@@ -227,8 +227,8 @@ async function carry(input: RequestInfo | URL, init: RequestInit | undefined, wh
   // there is one.
   const { url, method: rawMethod } = new Request(given ? given.url : input, {
     ...init,
-    method: init?.method ?? given?.method,
-    body: body === undefined || body === null ? undefined : "",
+    method: init?.method ?? given?.method ?? "GET",
+    body: body === undefined || body === null ? null : "",
   });
   const method = rawMethod.toUpperCase();
   const what = `${method} ${new URL(url).pathname}`;
