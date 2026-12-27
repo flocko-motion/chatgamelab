@@ -666,7 +666,7 @@
           "text": "Fritekst"
         },
         "leaveTrigger": "Spør når spillet forlates",
-        "leaveTriggerHint": "Skjemaet åpner seg også når en spiller forlater spillet.",
+        "leaveTriggerHint": "Spillere som forlater spillet, blir først spurt om de vil gi tilbakemelding.",
         "moveDown": "Flytt spørsmålet ned",
         "moveUp": "Flytt spørsmålet opp",
         "name": "Navn på skjemaet",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "For å lagre tilbakemeldingen må du samtykke eller fjerne haken ved «{{option}}».",
         "decline": "Jeg vil ikke",
+        "giveFeedback": "Gi tilbakemelding",
         "includeSession": "Legg ved en detaljert logg over denne økten",
         "later": "Spør meg senere:",
+        "leaveQuestion": "Før du går: Hvordan var spillet?",
         "leaveWithout": "Forlat uten tilbakemelding",
         "minutes": "om {{minutes}} min",
+        "notNow": "Ikke nå",
         "save": "Lagre tilbakemelding",
         "saveFailed": "Tilbakemeldingen kunne ikke lagres. Prøv igjen.",
         "shareHint": "Send samtalen så langt sammen med tilbakemeldingen din: Den hjelper oss å finne ut hva som gikk galt.",

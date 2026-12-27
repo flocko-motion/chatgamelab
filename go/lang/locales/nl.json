@@ -666,7 +666,7 @@
           "text": "Vrije tekst"
         },
         "leaveTrigger": "Vragen bij het verlaten van het spel",
-        "leaveTriggerHint": "Het formulier gaat ook open wanneer een speler het spel verlaat.",
+        "leaveTriggerHint": "Spelers die het spel verlaten, krijgen eerst de vraag of ze feedback willen geven.",
         "moveDown": "Vraag naar beneden",
         "moveUp": "Vraag naar boven",
         "name": "Naam van het formulier",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Ga akkoord of vink ‘{{option}}’ uit om je feedback op te slaan.",
         "decline": "Ik wil niet",
+        "giveFeedback": "Feedback geven",
         "includeSession": "Een gedetailleerd logboek van deze sessie meesturen",
         "later": "Vraag het me later:",
+        "leaveQuestion": "Voordat je gaat: hoe was het spel?",
         "leaveWithout": "Verlaten zonder feedback",
         "minutes": "over {{minutes}} min.",
+        "notNow": "Niet nu",
         "save": "Feedback opslaan",
         "saveFailed": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
         "shareHint": "Stuur het gesprek tot nu toe mee met je feedback: het helpt ons te ontdekken wat er misging.",

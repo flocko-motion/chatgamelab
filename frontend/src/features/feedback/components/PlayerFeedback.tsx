@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { usePlayerFeedback } from "../hooks/usePlayerFeedback";
+import { LeaveQuestion } from "./LeaveQuestion";
 import { PlayerFeedbackForm } from "./PlayerFeedbackForm";
 
-/** What the page around a session needs of its feedback: whether the form lies over the game, and how to open it. */
+/** What the page around a session needs of its feedback: whether the form, or the question before it, lies over the game, and how to open it. */
 export interface FeedbackDoor {
   opened: boolean;
   open: () => void;
@@ -15,19 +16,26 @@ interface PlayerFeedbackProps {
 }
 
 /**
- * Giving feedback in one session: the form, and all that is written in it.
+ * Giving feedback in one session: the question on leaving, the form, and all that is written in it.
  * Mount it anew for another session. The button for the door is the game's own.
  */
 export function PlayerFeedback({ sessionId, onChange }: PlayerFeedbackProps) {
   const feedback = usePlayerFeedback(sessionId);
   const applies = !!feedback.writing.form;
-  const opened = applies && feedback.prompt.trigger !== null;
-  const { open } = feedback.prompt;
+  const { open, asksLeaving, trigger } = feedback.prompt;
+  const asking = applies && asksLeaving;
+  const formOpened = applies && trigger !== null;
+  const opened = asking || formOpened;
 
   useEffect(() => {
     onChange(applies ? { opened, open } : null);
   }, [applies, opened, open, onChange]);
   useEffect(() => () => onChange(null), [onChange]);
 
-  return <PlayerFeedbackForm feedback={feedback} opened={opened} />;
+  return (
+    <>
+      <LeaveQuestion prompt={feedback.prompt} opened={asking} />
+      <PlayerFeedbackForm feedback={feedback} opened={formOpened} />
+    </>
+  );
 }

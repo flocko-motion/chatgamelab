@@ -666,7 +666,7 @@
           "text": "Texto libre"
         },
         "leaveTrigger": "Preguntar al salir del juego",
-        "leaveTriggerHint": "El formulario también se abre cuando alguien sale del juego.",
+        "leaveTriggerHint": "A quien sale del juego se le pregunta primero si quiere dar su opinión.",
         "moveDown": "Mover la pregunta hacia abajo",
         "moveUp": "Mover la pregunta hacia arriba",
         "name": "Nombre del formulario",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Para guardar tu opinión, da tu consentimiento o desmarca «{{option}}».",
         "decline": "No quiero",
+        "giveFeedback": "Dar mi opinión",
         "includeSession": "Adjuntar un registro detallado de esta sesión",
         "later": "Preguntarme más tarde:",
+        "leaveQuestion": "Antes de irte: ¿qué tal el juego?",
         "leaveWithout": "Salir sin opinar",
         "minutes": "en {{minutes}} min",
+        "notNow": "Ahora no",
         "save": "Guardar opinión",
         "saveFailed": "No se ha podido guardar tu opinión. Inténtalo de nuevo.",
         "shareHint": "Envía la conversación hasta ahora junto con tu opinión: nos ayuda a descubrir qué ha fallado.",

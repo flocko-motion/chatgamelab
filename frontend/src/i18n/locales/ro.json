@@ -666,7 +666,7 @@
           "text": "Text liber"
         },
         "leaveTrigger": "Întreabă la ieșirea din joc",
-        "leaveTriggerHint": "Formularul se deschide și când un jucător iese din joc.",
+        "leaveTriggerHint": "Jucătorii care ies din joc sunt întâi întrebați dacă vor să ofere feedback.",
         "moveDown": "Mută întrebarea în jos",
         "moveUp": "Mută întrebarea în sus",
         "name": "Numele formularului",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Pentru a salva feedbackul, exprimă-ți acordul sau debifează „{{option}}”.",
         "decline": "Nu vreau",
+        "giveFeedback": "Oferă feedback",
         "includeSession": "Atașează un jurnal detaliat al acestei sesiuni",
         "later": "Întreabă-mă mai târziu:",
+        "leaveQuestion": "Înainte să pleci: cum a fost jocul?",
         "leaveWithout": "Ieși fără feedback",
         "minutes": "peste {{minutes}} min",
+        "notNow": "Nu acum",
         "save": "Salvează feedbackul",
         "saveFailed": "Feedbackul tău nu a putut fi salvat. Încearcă din nou.",
         "shareHint": "Trimite conversația de până acum împreună cu feedbackul tău: ne ajută să aflăm ce nu a mers bine.",

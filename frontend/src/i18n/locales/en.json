@@ -2116,7 +2116,7 @@
         "timer": "Ask after (minutes)",
         "timerHint": "The form opens by itself after this much playing time.",
         "leaveTrigger": "Ask when leaving the game",
-        "leaveTriggerHint": "The form also opens when a player leaves the game.",
+        "leaveTriggerHint": "Players who leave the game are first asked whether they want to give feedback.",
         "save": "Save form"
       },
       "defaults": {
@@ -2134,6 +2134,9 @@
         "thanks": "Thank you for your feedback!",
         "saveFailed": "Your feedback could not be saved. Please try again.",
         "decline": "I don't want to",
+        "leaveQuestion": "Before you go: how was the game?",
+        "giveFeedback": "Give feedback",
+        "notNow": "Not now",
         "leaveWithout": "Leave without feedback",
         "later": "Ask me later:",
         "minutes": "in {{minutes}} min"

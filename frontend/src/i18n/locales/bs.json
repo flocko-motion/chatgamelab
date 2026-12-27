@@ -666,7 +666,7 @@
           "text": "Slobodan tekst"
         },
         "leaveTrigger": "Pitaj pri napuštanju igre",
-        "leaveTriggerHint": "Obrazac se otvara i kada igrač napušta igru.",
+        "leaveTriggerHint": "Igrači koji napuštaju igru prvo dobiju pitanje žele li dati povratne informacije.",
         "moveDown": "Pomjeri pitanje nadolje",
         "moveUp": "Pomjeri pitanje nagore",
         "name": "Naziv obrasca",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Da sačuvate povratne informacije, pristanite ili uklonite kvačicu kod „{{option}}“.",
         "decline": "Ne želim",
+        "giveFeedback": "Daj povratne informacije",
         "includeSession": "Priloži detaljan zapisnik ove sesije",
         "later": "Pitaj me kasnije:",
+        "leaveQuestion": "Prije nego što odete: kakva je bila igra?",
         "leaveWithout": "Napusti bez povratnih informacija",
         "minutes": "za {{minutes}} min",
+        "notNow": "Ne sada",
         "save": "Sačuvaj povratne informacije",
         "saveFailed": "Povratne informacije nisu sačuvane. Pokušajte ponovo.",
         "shareHint": "Pošaljite dosadašnji razgovor uz svoje povratne informacije: pomaže nam da otkrijemo šta je pošlo po zlu.",

@@ -666,7 +666,7 @@
           "text": "Volný text"
         },
         "leaveTrigger": "Zeptat se při odchodu ze hry",
-        "leaveTriggerHint": "Formulář se otevře i tehdy, když hráč opouští hru.",
+        "leaveTriggerHint": "Hráči, kteří opouštějí hru, jsou nejprve dotázáni, zda chtějí poskytnout zpětnou vazbu.",
         "moveDown": "Posunout otázku dolů",
         "moveUp": "Posunout otázku nahoru",
         "name": "Název formuláře",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Chcete-li zpětnou vazbu uložit, vyslovte souhlas, nebo zrušte zaškrtnutí „{{option}}“.",
         "decline": "Nechci",
+        "giveFeedback": "Poskytnout zpětnou vazbu",
         "includeSession": "Přiložit podrobný záznam této relace",
         "later": "Zeptat se později:",
+        "leaveQuestion": "Než odejdete: jaká byla hra?",
         "leaveWithout": "Odejít bez zpětné vazby",
         "minutes": "za {{minutes}} min",
+        "notNow": "Teď ne",
         "save": "Uložit zpětnou vazbu",
         "saveFailed": "Zpětnou vazbu se nepodařilo uložit. Zkuste to prosím znovu.",
         "shareHint": "Pošlete spolu se zpětnou vazbou i dosavadní rozhovor: pomůže nám zjistit, co se pokazilo.",

@@ -666,7 +666,7 @@
           "text": "Texto livre"
         },
         "leaveTrigger": "Perguntar ao sair do jogo",
-        "leaveTriggerHint": "O formulário também abre quando alguém sai do jogo.",
+        "leaveTriggerHint": "Quem sai do jogo é primeiro perguntado se quer dar feedback.",
         "moveDown": "Mover pergunta para baixo",
         "moveUp": "Mover pergunta para cima",
         "name": "Nome do formulário",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Para salvar seu feedback, concorde ou desmarque “{{option}}”.",
         "decline": "Não quero",
+        "giveFeedback": "Dar feedback",
         "includeSession": "Anexar um registro detalhado desta sessão",
         "later": "Perguntar mais tarde:",
+        "leaveQuestion": "Antes de sair: o que você achou do jogo?",
         "leaveWithout": "Sair sem dar feedback",
         "minutes": "em {{minutes}} min",
+        "notNow": "Agora não",
         "save": "Salvar feedback",
         "saveFailed": "Não foi possível salvar seu feedback. Tente novamente.",
         "shareHint": "Envie a conversa até agora junto com seu feedback: ela nos ajuda a descobrir o que deu errado.",

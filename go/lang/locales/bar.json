@@ -666,7 +666,7 @@
           "text": "Freitext"
         },
         "leaveTrigger": "Beim Verlassn vom Spui nachfragn",
-        "leaveTriggerHint": "Des Formular geht aa auf, wenn wer des Spui verlasst.",
+        "leaveTriggerHint": "Wer des Spui verlasst, werd z'erst gfragt, ob a Feedback gem mog.",
         "moveDown": "Frag owi",
         "moveUp": "Frag aufi",
         "name": "Nam vom Formular",
@@ -717,10 +717,13 @@
       "player": {
         "consentNeeded": "Zum Feedback speichan stimm zua oda duas Hackal bei „{{option}}“ weg.",
         "decline": "I mog ned",
+        "giveFeedback": "Feedback gem",
         "includeSession": "Ausführlichs Protokoll vo dera Session mitschicka",
         "later": "Später frogn:",
+        "leaveQuestion": "Bevor'st gehst: Wia war des Spui?",
         "leaveWithout": "Ohne Feedback geh",
         "minutes": "in {{minutes}} Min.",
+        "notNow": "Ned jetz",
         "save": "Feedback speichan",
         "saveFailed": "Dei Feedback hod ned gspeichat wern kenna. Probier's bittschee no amoi.",
         "shareHint": "Schick des bisherige Gspräch mit deim Feedback mit: Des huift uns rauszfindn, wos schiafganga is.",
