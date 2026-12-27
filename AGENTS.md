@@ -53,7 +53,8 @@ lists its commands.
   the Go tests in `go/` only; for the files you touched, also run
   `go test ./...` in `go/engine/`, `scripts/test.sh` (the integration
   suites), and `npx tsc -b`, `npm run engine:typecheck` and
-  `npm run engine:test` in `frontend/`. Texts: `make translate-check`.
+  `npm run engine:test` in `frontend/` (it runs the web app's tests,
+  `npm test`, too). Texts: `make translate-check`.
 - **Generating code:** `./schemaf.sh codegen` (see Code generation).
 - **Running the platform:** `./schemaf.sh dev` (see One worktree per issue ›
   Ports).

@@ -555,6 +555,13 @@
     "back": "Zruck",
     "cancel": "Abbrecha",
     "close": "Zumachen",
+    "connection": {
+      "retry": "No amoi probiern",
+      "stillAway": "Der Server is oiwei no ned erreichbar.",
+      "title": "Koa Verbindung zum Server",
+      "unavailable": "Der Server antwort grod ned.",
+      "unreachable": "Der Server is ned erreichbar. Schau dei Internetverbindung o."
+    },
     "copyGame": "Spui kopiern",
     "copyVersion": "Version kopiern",
     "costs": {

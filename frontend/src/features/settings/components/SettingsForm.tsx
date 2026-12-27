@@ -14,6 +14,7 @@ import { useAuth } from "@/providers/AuthProvider";
 import { uiLogger } from "@/config/logger";
 import { checkName, useUpdateUser } from "@/api/hooks";
 import { AgeGroupSetting } from "@/common/components/AgeGroupSetting";
+import { ErrorCodes, extractRawErrorCode, extractRawErrorMessage } from "@/common/types/errorCodes";
 import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
 
 export function SettingsForm() {
@@ -154,24 +155,14 @@ export function SettingsForm() {
         onError: (error: unknown) => {
           uiLogger.error("Failed to update settings", { error });
 
-          // Check for specific error types
-          if (error && typeof error === "object" && "error" in error) {
-            const errorData = error as {
-              error?: { code?: string; error?: string };
-            };
-            const code = errorData.error?.code || "";
-            const message = errorData.error?.error || "";
-
-            if (code === "profane_name") {
-              setSubmitError(t("errors:nameProfane"));
-            } else if (code === "conflict" && emailChanged) {
-              // the name was checked before submitting, so a conflict is the email
-              setError("email", { type: "manual", message: t("settings.errors.emailTaken") });
-            } else if (message.includes("Name is already taken")) {
-              setSubmitError(t("settings.errors.nameTaken"));
-            } else {
-              setSubmitError(t("settings.errors.saveFailed"));
-            }
+          const code = extractRawErrorCode(error);
+          if (code === ErrorCodes.PROFANE_NAME) {
+            setSubmitError(t("errors:nameProfane"));
+          } else if (code === ErrorCodes.CONFLICT && emailChanged) {
+            // the name was checked before submitting, so a conflict is the email
+            setError("email", { type: "manual", message: t("settings.errors.emailTaken") });
+          } else if (extractRawErrorMessage(error)?.includes("Name is already taken")) {
+            setSubmitError(t("settings.errors.nameTaken"));
           } else {
             setSubmitError(t("settings.errors.saveFailed"));
           }

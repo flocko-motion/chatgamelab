@@ -1,4 +1,4 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../queryKeys";

@@ -555,6 +555,13 @@
     "back": "Nazad",
     "cancel": "Otkaži",
     "close": "Zatvori",
+    "connection": {
+      "retry": "Pokušaj ponovo",
+      "stillAway": "Server i dalje nije dostupan.",
+      "title": "Nema veze sa serverom",
+      "unavailable": "Server trenutno ne odgovara.",
+      "unreachable": "Server nije dostupan. Provjerite internet vezu."
+    },
     "copyGame": "Kopiraj igru",
     "copyVersion": "Kopiraj verziju",
     "costs": {

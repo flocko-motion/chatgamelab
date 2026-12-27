@@ -1,16 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
 import type {
   CreateVerifiedPageReq,
-  Error as ApiError,
   MessageResp,
   VerifiedPageFilter,
   VerifiedPageSort,
   UpdateVerifiedPageReq,
   VerifiedPageView,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListPreset } from "../lists";
 import { ErrorCodes, extractRawErrorCode } from "@/common/types/errorCodes";
 

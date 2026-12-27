@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
 import type {
-  Error as ApiError,
   SaveSessionFeedbackReq,
   SessionFeedbackView,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 export type { SaveSessionFeedbackReq };
 

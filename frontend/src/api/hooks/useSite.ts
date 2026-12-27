@@ -1,7 +1,8 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../queryKeys";
-import type { Error as ApiError, SiteResp } from "../generated/api.gen";
+import type { SiteResp } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /** How the site presents itself: its branding, and each field's default. Public. */
 export function useSite() {

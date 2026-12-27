@@ -555,6 +555,13 @@
     "back": "Natrag",
     "cancel": "Odustani",
     "close": "Zatvori",
+    "connection": {
+      "retry": "Pokušaj ponovno",
+      "stillAway": "Poslužitelj i dalje nije dostupan.",
+      "title": "Nema veze s poslužiteljem",
+      "unavailable": "Poslužitelj trenutačno ne odgovara.",
+      "unreachable": "Poslužitelj nije dostupan. Provjerite internetsku vezu."
+    },
     "copyGame": "Kopiraj igru",
     "copyVersion": "Kopiraj verziju",
     "costs": {

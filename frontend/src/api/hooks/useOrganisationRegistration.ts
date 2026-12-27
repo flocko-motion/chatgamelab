@@ -3,16 +3,16 @@
  * its withdrawal, admins' suspensions and the organisations registered lately.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
 import type {
   ConsentToDeclarationReq,
   DeclarationResp,
-  Error as ApiError,
   OrganisationView,
   OrganisationConsentView,
   OrganisationSuspensionView,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /** The declaration organisations consent to, with the restrictions suggested beside it. */
 export function useDeclaration() {

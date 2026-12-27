@@ -1,4 +1,4 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
 import { queryKeys } from "../queryKeys";
@@ -6,7 +6,6 @@ import type {
   KeyShareView,
   MessageResp,
   OrganisationView,
-  Error as ApiError,
   ApiKeyView,
   CreateApiKeyReq,
   OwnApiKeyView,
@@ -16,6 +15,7 @@ import type {
   KeyBudgetView,
   SetApiKeyBudgetReq,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListPreset } from "../lists";
 
 /** The caller's keys and every share of them, for choosing a key. */

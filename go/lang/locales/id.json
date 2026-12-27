@@ -555,6 +555,13 @@
     "back": "Kembali",
     "cancel": "Batal",
     "close": "Tutup",
+    "connection": {
+      "retry": "Coba lagi",
+      "stillAway": "Server masih tidak dapat dijangkau.",
+      "title": "Tidak ada koneksi ke server",
+      "unavailable": "Server sedang tidak merespons.",
+      "unreachable": "Server tidak dapat dijangkau. Silakan periksa koneksi internet Anda."
+    },
     "copyGame": "Salin Gim",
     "copyVersion": "Salin versi",
     "costs": {

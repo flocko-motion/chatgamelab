@@ -555,6 +555,13 @@
     "back": "Tilbage",
     "cancel": "Annuller",
     "close": "Luk",
+    "connection": {
+      "retry": "Prøv igen",
+      "stillAway": "Der er stadig ikke forbindelse til serveren.",
+      "title": "Ingen forbindelse til serveren",
+      "unavailable": "Serveren svarer ikke lige nu.",
+      "unreachable": "Der er ikke forbindelse til serveren. Kontrollér din internetforbindelse."
+    },
     "copyGame": "Kopiér spil",
     "copyVersion": "Kopiér version",
     "costs": {

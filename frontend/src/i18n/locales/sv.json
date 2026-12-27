@@ -555,6 +555,13 @@
     "back": "Tillbaka",
     "cancel": "Avbryt",
     "close": "Stäng",
+    "connection": {
+      "retry": "Försök igen",
+      "stillAway": "Det går fortfarande inte att nå servern.",
+      "title": "Ingen anslutning till servern",
+      "unavailable": "Servern svarar inte just nu.",
+      "unreachable": "Det går inte att nå servern. Kontrollera din internetanslutning."
+    },
     "copyGame": "Kopiera spel",
     "copyVersion": "Kopiera version",
     "costs": {

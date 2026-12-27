@@ -6,7 +6,7 @@
  * The auth provider imports this file directly rather than `@/api/hooks`,
  * since some hooks there read `useAuth` and that would close an import cycle.
  */
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import type {
   CheckNameResp,
   CompleteRegistrationReq,

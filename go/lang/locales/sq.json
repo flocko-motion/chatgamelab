@@ -555,6 +555,13 @@
     "back": "Kthehu",
     "cancel": "Anulo",
     "close": "Mbyll",
+    "connection": {
+      "retry": "Provo përsëri",
+      "stillAway": "Ende nuk mund të lidhet me serverin.",
+      "title": "Nuk ka lidhje me serverin",
+      "unavailable": "Serveri nuk po përgjigjet tani.",
+      "unreachable": "Nuk mund të lidhet me serverin. Ju lutemi kontrolloni lidhjen tuaj të internetit."
+    },
     "copyGame": "Kopjo lojën",
     "copyVersion": "Kopjo versionin",
     "costs": {

@@ -555,6 +555,13 @@
     "back": "返回",
     "cancel": "取消",
     "close": "关闭",
+    "connection": {
+      "retry": "重试",
+      "stillAway": "仍然无法连接到服务器。",
+      "title": "未连接到服务器",
+      "unavailable": "服务器目前没有响应。",
+      "unreachable": "无法连接到服务器，请检查你的网络连接。"
+    },
     "copyGame": "复制游戏",
     "copyVersion": "复制版本号",
     "costs": {

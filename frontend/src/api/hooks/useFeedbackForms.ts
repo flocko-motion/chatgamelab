@@ -1,15 +1,15 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
 import type {
   CreateFeedbackFormReq,
-  Error as ApiError,
   FeedbackFormFilter,
   FeedbackFormSort,
   FeedbackFormView,
   MessageResp,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListPreset } from "../lists";
 
 /** A filter of the feedback form list (the server's enum). */

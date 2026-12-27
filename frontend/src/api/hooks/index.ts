@@ -286,3 +286,6 @@ export {
   type FeedbackResponseListSort,
   type FeedbackSelection,
 } from "./useFeedbackResponses";
+
+// The connection to the server, and checking it again
+export { useConnection, type ServerConnection } from "./useConnection";

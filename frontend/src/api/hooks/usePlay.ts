@@ -1,6 +1,7 @@
 import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
+import { ApiError } from "../generated/connection.gen";
 import { queryKeys } from "../queryKeys";
 import type {
   CreateRequest,
@@ -87,7 +88,7 @@ export function useCreateSession() {
         return data.id;
       } catch (thrown) {
         // Answered with a refusal: the next try is a new intent.
-        if (thrown instanceof Response) tabStorage.remove(slot);
+        if (thrown instanceof ApiError) tabStorage.remove(slot);
         throw thrown;
       }
     },

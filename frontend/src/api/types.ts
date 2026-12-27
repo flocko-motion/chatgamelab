@@ -25,7 +25,6 @@ export type {
   DeclarationResp,
   DeclarationView,
   CreateFeedbackFormReq,
-  Error as ApiError,
   FeedbackFormView,
   FeedbackQuestionKind,
   FeedbackQuestionView,
@@ -94,3 +93,7 @@ export type {
   ListPreset,
   ListSortOption,
 } from "./lists";
+
+/** What a failed call throws, and the state of the connection to the server. */
+export { ApiError, ConnectionLostError, ServerError } from "./generated/connection.gen";
+export type { ConnectionState } from "./generated/connection.gen";

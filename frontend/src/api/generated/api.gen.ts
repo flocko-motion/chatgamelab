@@ -6596,3 +6596,12 @@ export class Api<
       }),
   };
 }
+
+import { clientFetch } from "./connection.gen";
+
+/**
+ * The finished client: every endpoint of the API is a method on it. It
+ * carries calls through a dropped connection and throws typed errors (see
+ * connection.gen.ts).
+ */
+export const api = new Api({ customFetch: clientFetch }).api;

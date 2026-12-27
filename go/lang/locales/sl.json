@@ -555,6 +555,13 @@
     "back": "Nazaj",
     "cancel": "Prekliči",
     "close": "Zapri",
+    "connection": {
+      "retry": "Poskusi znova",
+      "stillAway": "Strežnik še vedno ni dosegljiv.",
+      "title": "Ni povezave s strežnikom",
+      "unavailable": "Strežnik se trenutno ne odziva.",
+      "unreachable": "Strežnik ni dosegljiv. Preverite internetno povezavo."
+    },
     "copyGame": "Kopiraj igro",
     "copyVersion": "Kopiraj različico",
     "costs": {

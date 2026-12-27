@@ -555,6 +555,13 @@
     "back": "뒤로",
     "cancel": "취소",
     "close": "닫기",
+    "connection": {
+      "retry": "다시 시도",
+      "stillAway": "아직 서버에 연결할 수 없습니다.",
+      "title": "서버에 연결되어 있지 않음",
+      "unavailable": "지금 서버가 응답하지 않습니다.",
+      "unreachable": "서버에 연결할 수 없습니다. 인터넷 연결을 확인하세요."
+    },
     "copyGame": "게임 복사",
     "copyVersion": "버전 복사",
     "costs": {

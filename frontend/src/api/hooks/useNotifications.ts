@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
 import type {
   AcknowledgeNotificationReq,
-  Error as ApiError,
   NotificationView,
   NotificationsResp,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /** How often the bell asks again while the tab is visible. */
 const NOTIFICATIONS_POLL_MS = 60_000;

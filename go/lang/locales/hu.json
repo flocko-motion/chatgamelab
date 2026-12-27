@@ -555,6 +555,13 @@
     "back": "Vissza",
     "cancel": "Mégse",
     "close": "Bezárás",
+    "connection": {
+      "retry": "Újrapróbálás",
+      "stillAway": "A szerver még mindig nem érhető el.",
+      "title": "Nincs kapcsolat a szerverrel",
+      "unavailable": "A szerver jelenleg nem válaszol.",
+      "unreachable": "A szerver nem érhető el. Ellenőrizd az internetkapcsolatodat."
+    },
     "copyGame": "Játék másolása",
     "copyVersion": "Verzió másolása",
     "costs": {

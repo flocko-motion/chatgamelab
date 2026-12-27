@@ -555,6 +555,13 @@
     "back": "戻る",
     "cancel": "キャンセル",
     "close": "閉じる",
+    "connection": {
+      "retry": "再試行",
+      "stillAway": "まだサーバーに接続できません。",
+      "title": "サーバーに接続されていません",
+      "unavailable": "現在、サーバーが応答していません。",
+      "unreachable": "サーバーに接続できません。インターネット接続を確認してください。"
+    },
     "copyGame": "ゲームをコピー",
     "copyVersion": "バージョンをコピー",
     "costs": {
