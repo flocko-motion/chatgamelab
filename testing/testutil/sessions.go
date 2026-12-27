@@ -183,3 +183,19 @@ func (c caller) GetGameSessions(gameID string) ([]GameSession, error) {
 func (c caller) DeleteSession(sessionID string) error {
 	return done(c.api.DeleteApiSessionsIdWithResponse(ctx(), sessionID))
 }
+
+// PreferText keeps how long and in which style games tell the caller; nil
+// leaves one as it is, "" ends the preference.
+func (c caller) PreferText(length, style *string) (TextSettings, error) {
+	return decode[TextSettings](c.api.PatchApiUsersMeTextWithResponse(ctx(), apiclient.UpdateMyTextReq{
+		Length: (*apiclient.TextLength)(length), Style: (*apiclient.TextStyle)(style),
+	}))
+}
+
+// SetWorkshopText sets how long and in which style a workshop's games tell;
+// nil leaves one as it is.
+func (c caller) SetWorkshopText(workshopID string, length, style *string) (Workshop, error) {
+	return decode[Workshop](c.api.PatchApiWorkshopsIdWithResponse(ctx(), workshopID, apiclient.UpdateWorkshopReq{
+		TextLength: (*apiclient.TextLength)(length), TextStyle: (*apiclient.TextStyle)(style),
+	}))
+}

@@ -11,6 +11,8 @@ import (
 	"cgl/core"
 	"cgl/obj"
 
+	"engine"
+
 	schemafapi "github.com/flocko-motion/schemaf/api"
 	"github.com/google/uuid"
 )
@@ -181,6 +183,8 @@ func (UpdateWorkshopEndpoint) Handle(ctx context.Context, req UpdateWorkshopReq)
 		PublicDescription: req.PublicDescription,
 		PublicLinks:       req.PublicLinks,
 		FeedbackForm:      form,
+		TextLength:        req.TextLength,
+		TextStyle:         req.TextStyle,
 	}))
 }
 
@@ -207,6 +211,10 @@ type UpdateWorkshopReq struct {
 	// FeedbackFormID is the form its sessions give feedback with, one of its
 	// organisation's; empty: none.
 	FeedbackFormID *string `json:"feedbackFormId,omitempty"`
+	// TextLength and TextStyle are how its games tell for players without a
+	// preference of their own.
+	TextLength *engine.TextLength `json:"textLength,omitempty"`
+	TextStyle  *engine.TextStyle  `json:"textStyle,omitempty"`
 }
 
 // DeleteWorkshopEndpoint deletes a workshop with its guests; its other games

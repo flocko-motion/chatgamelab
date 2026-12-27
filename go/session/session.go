@@ -112,32 +112,37 @@ type PlayOffer struct {
 // GamePlayOffers is what the caller may pick from before a new session of a
 // game starts: the keys that can pay, the default first. Refused as the
 // start would be when none can; like the game views it asks no provider.
-func GamePlayOffers(ctx context.Context, gameID uuid.UUID) ([]PlayOffer, error) {
+// With them comes what the session's text length and style come from.
+func GamePlayOffers(ctx context.Context, gameID uuid.UUID) ([]PlayOffer, core.PlayText, error) {
 	starting, err := core.StartGame(ctx, gameID)
 	if err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return startOffers(starting)
+	return startOffers(ctx, starting, nil)
 }
 
 // SharePlayOffers is GamePlayOffers for a share link: its one key, if it can pay.
-func SharePlayOffers(ctx context.Context, token string) ([]PlayOffer, error) {
+func SharePlayOffers(ctx context.Context, token string) ([]PlayOffer, core.PlayText, error) {
 	link, err := core.ShareLinkPlay(ctx, token)
 	if err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
 	starting, err := core.StartShare(ctx, link)
 	if err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return startOffers(starting)
+	return startOffers(ctx, starting, link)
 }
 
-func startOffers(starting *core.GameStart) ([]PlayOffer, error) {
+func startOffers(ctx context.Context, starting *core.GameStart, link *core.LinkPlay) ([]PlayOffer, core.PlayText, error) {
 	if err := starting.Playable(); err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers), nil
+	text, err := core.ReadPlayText(ctx, link)
+	if err != nil {
+		return nil, core.PlayText{}, core.PlayRefusal(err)
+	}
+	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers), text, nil
 }
 
 // playOffers describes the offers whose key worked at its last check, in

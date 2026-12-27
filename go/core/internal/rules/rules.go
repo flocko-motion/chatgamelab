@@ -351,6 +351,7 @@ var Rules = map[Role]Grants{
 			{Edit, UserCard, Own},
 			{Read, UserAccount, Own},
 			{Edit, UserAccount, Own},
+			{Edit, TextPreference, Own}, // nobody else's: neither their organisation's head nor the admin
 			{Read, UserContact, Own},
 			{Read, UserSecrets, Own},
 			// changing the own email is the roles' (a guest has none); nobody
@@ -436,6 +437,7 @@ var Rules = map[Role]Grants{
 
 			{Play, Session, ViaGuestSessionID},
 			{Create, FeedbackResponse, ViaGuestSessionID}, // the session's id opens its response as it opens the session
+			{Edit, TextPreference, ViaGuestSessionID},     // kept on the guest the session is played by, for their next game; all of that account the id opens
 
 			{Read, Invite, ViaInviteLink}, // a link joins a workshop, without an account too
 			{Use, Invite, ViaInviteLink},

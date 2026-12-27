@@ -289,12 +289,13 @@ func (s *UsageTestSuite) TestTheSitesFreeUsePaysThroughAShare() {
 	s.Equal(site, testutil.Ref(usage.Rows[0].ApiKeyShareId))
 	s.Empty(Must(player.Usage(testutil.UsageQuery{})).Rows, "the player paid nothing")
 
-	// clearing the free use ends the share; what it paid stays
+	// clearing the free use ends the share; what it paid stays, and the turn
+	// still running may add to it
 	Must(admin.SetSystemFreeUseApiKey(nil))
 	for _, share := range Must(admin.GetApiKeys()).Shares {
 		s.False(share.Site, "the site's share is gone from the key")
 	}
-	s.Equal(usage.Rows[0].CostUsd, Must(admin.Usage(testutil.UsageQuery{ApiKeyShareID: site})).Rows[0].CostUsd)
+	s.GreaterOrEqual(Must(admin.Usage(testutil.UsageQuery{ApiKeyShareID: site})).Rows[0].CostUsd, usage.Rows[0].CostUsd)
 }
 
 // A deleted key has no secret and plays no more; what it and its shares paid

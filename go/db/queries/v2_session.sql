@@ -79,6 +79,31 @@ SELECT w.name AS workshop_name, w.prompt_constraints AS workshop_rule, wo.name A
 FROM workshop w LEFT JOIN institution wo ON wo.id = w.institution_id
 WHERE w.id = @id;
 
+-- name: V2UserText :one
+-- A player's preferred text length and style.
+SELECT text_length, text_style FROM app_user WHERE id = @id AND deleted_at IS NULL;
+
+-- name: V2OutsideGuestText :many
+-- The same of the guest a host's visitor is on a share link; none while they
+-- are new.
+SELECT text_length, text_style FROM app_user
+WHERE private_share_id = @private_share_id::uuid AND outside_id = @outside_id::text AND deleted_at IS NULL;
+
+-- name: V2WorkshopText :many
+-- The text length and style a workshop's games tell in; none for a workshop
+-- gone.
+SELECT text_length, text_style FROM workshop WHERE id = @id AND deleted_at IS NULL;
+
+-- name: V2SetUserText :one
+-- Keeps a player's text length and style: NULL leaves one as it is, '' ends
+-- the preference.
+UPDATE app_user SET
+  text_length = CASE WHEN sqlc.narg(text_length)::text IS NULL THEN text_length ELSE NULLIF(sqlc.narg(text_length)::text, '') END,
+  text_style  = CASE WHEN sqlc.narg(text_style)::text IS NULL THEN text_style ELSE NULLIF(sqlc.narg(text_style)::text, '') END,
+  modified_at = now()
+WHERE id = @id AND deleted_at IS NULL
+RETURNING text_length, text_style;
+
 -- Carried over from v1 unchanged (#344); the core uses these.
 
 -- name: V2CountGameSessionMessage :exec

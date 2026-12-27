@@ -420,6 +420,16 @@ func mayGiveFeedback(ctx context.Context, player uuid.UUID, linkGuest bool) bool
 	return me.Valid && me.UUID == player && granted(ctx, rules.Create, rules.FeedbackResponse, rules.Own)
 }
 
+// maySetTextPreference: player's own, by a session's id if a share link made
+// that player a guest: {Edit, TextPreference}.
+func maySetTextPreference(ctx context.Context, player uuid.UUID, linkGuest bool) bool {
+	if linkGuest {
+		return granted(ctx, rules.Edit, rules.TextPreference, rules.ViaGuestSessionID)
+	}
+	me := account(ctx)
+	return me.Valid && me.UUID == player && granted(ctx, rules.Edit, rules.TextPreference, rules.Own)
+}
+
 // listInvitesGates opens V2Invites for a list: the rows by {List, Invite}
 // and {List, HeadInvite}.
 func listInvitesGates(ctx context.Context) (db.V2InvitesParams, error) {

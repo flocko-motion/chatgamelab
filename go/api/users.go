@@ -12,6 +12,8 @@ import (
 	"cgl/core"
 	"cgl/obj"
 
+	"engine"
+
 	schemafapi "github.com/flocko-motion/schemaf/api"
 	"github.com/google/uuid"
 )
@@ -247,6 +249,29 @@ func (UpdateMyLanguageEndpoint) Handle(ctx context.Context, req UpdateMyLanguage
 type UpdateMyLanguageReq struct {
 	Language string `json:"language"`
 }
+
+// UpdateMyTextEndpoint sets how long and in which style games tell the
+// caller, for this game and all later ones, and answers with it as stored.
+//
+// Left out: unchanged. Empty: no preference, so the workshop's default
+// applies, else normal. Sessions already begun keep their own.
+type UpdateMyTextEndpoint struct{}
+
+func (UpdateMyTextEndpoint) Method() string             { return "PATCH" }
+func (UpdateMyTextEndpoint) Path() string               { return "/api/users/me/text" }
+func (UpdateMyTextEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthRequired }
+func (UpdateMyTextEndpoint) Handle(ctx context.Context, req UpdateMyTextReq) (TextResp, error) {
+	return core.SetMyText(ctx, core.TextChanges{Length: req.Length, Style: req.Style})
+}
+
+// UpdateMyTextReq is what changes in the caller's text length and style.
+type UpdateMyTextReq struct {
+	Length *engine.TextLength `json:"length,omitempty"`
+	Style  *engine.TextStyle  `json:"style,omitempty"`
+}
+
+// TextResp is a text length and style; one left out is not set.
+type TextResp = engine.Text
 
 // SetActiveWorkshopEndpoint enters or leaves workshop mode and answers with
 // the caller as GET /api/users/me does.
