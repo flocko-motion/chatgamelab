@@ -1627,6 +1627,14 @@ export interface SchemafUser {
   id: string;
 }
 
+export interface SendTestMailReq {
+  to: string;
+}
+
+export interface SendTestMailResp {
+  failure?: TestMailFailure;
+}
+
 export interface SessionDeletedResp {
   status: string;
 }
@@ -1817,6 +1825,11 @@ export interface SystemSettings {
   promptConstraintU13p?: string;
   promptConstraintU18?: string;
   sessionRetentionHours: number;
+}
+
+export interface TestMailFailure {
+  reason: string;
+  step: string;
 }
 
 export interface ThemeInfo {
@@ -5594,6 +5607,28 @@ export class Api<
       this.request<SystemSettings, Error>({
         path: `/api/system/settings/free-use-key`,
         method: "PATCH",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description admins only. It answers once the mail server accepted the mail or a step failed. A mail not delivered is an answer, not an error; without a mail server, or without a valid address, the request is refused.
+     *
+     * @name PostApiSystemSettingsTestMail
+     * @summary Sends a test mail through the stored mail settings;
+     * @request POST:/api/system/settings/test-mail
+     * @secure
+     */
+    postApiSystemSettingsTestMail: (
+      data: SendTestMailReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<SendTestMailResp, Error>({
+        path: `/api/system/settings/test-mail`,
+        method: "POST",
         body: data,
         secure: true,
         type: "application/json",

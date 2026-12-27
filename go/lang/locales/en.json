@@ -1851,7 +1851,22 @@
         "consentCopyHint": "Receives a copy of every organisation's consent. Empty: the support email.",
         "save": "Save",
         "clearPassword": "Remove password",
-        "saveFailed": "Could not save. Please check the fields."
+        "saveFailed": "Could not save. Please check the fields.",
+        "test": {
+          "to": "Send a test mail to",
+          "hint": "Uses the saved settings, so save your changes first.",
+          "send": "Send test mail",
+          "sent": "The mail server accepted the test mail to {{address}}. Check that it arrives.",
+          "notSent": "The test mail could not be sent.",
+          "step": {
+            "connect": "The mail server cannot be reached.",
+            "encrypt": "The encrypted connection to the mail server failed.",
+            "login": "Logging in to the mail server failed.",
+            "sender": "The mail server refused the sender.",
+            "recipient": "The mail server refused the recipient.",
+            "message": "The mail server did not accept the mail."
+          }
+        }
       },
       "feedback": {
         "title": "Feedback on the site",
@@ -2826,6 +2841,10 @@
     "format": {
       "euros": "€{{amount}}",
       "date": "{{day}}/{{month}}/{{year}}"
+    },
+    "test": {
+      "subject": "{{siteName}}: test mail",
+      "body": "This is a test mail from {{siteName}}. The mail settings work."
     }
   }
 }

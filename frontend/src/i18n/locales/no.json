@@ -1936,6 +1936,21 @@
         "portHint": "587 med STARTTLS, 465 med TLS.",
         "save": "Lagre",
         "saveFailed": "Kunne ikke lagre. Kontroller feltene.",
+        "test": {
+          "hint": "Bruker de lagrede innstillingene, så lagre endringene først.",
+          "notSent": "Test-e-posten kunne ikke sendes.",
+          "send": "Send test-e-post",
+          "sent": "E-postserveren godtok test-e-posten til {{address}}. Sjekk at den kommer fram.",
+          "step": {
+            "connect": "Får ikke kontakt med e-postserveren.",
+            "encrypt": "Den krypterte tilkoblingen til e-postserveren mislyktes.",
+            "login": "Innloggingen på e-postserveren mislyktes.",
+            "message": "E-postserveren godtok ikke e-posten.",
+            "recipient": "E-postserveren avviste mottakeren.",
+            "sender": "E-postserveren avviste avsenderen."
+          },
+          "to": "Send en test-e-post til"
+        },
         "title": "E-postserver",
         "user": "Brukernavn"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Dette er en test-e-post fra {{siteName}}. E-postinnstillingene virker.",
+      "subject": "{{siteName}}: test-e-post"
     }
   },
   "myWorkshop": {

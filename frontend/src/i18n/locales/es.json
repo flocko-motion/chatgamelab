@@ -1936,6 +1936,21 @@
         "portHint": "587 con STARTTLS, 465 con TLS.",
         "save": "Guardar",
         "saveFailed": "No se ha podido guardar. Revisa los campos.",
+        "test": {
+          "hint": "Usa la configuración guardada, así que guarda antes los cambios.",
+          "notSent": "No se ha podido enviar el correo de prueba.",
+          "send": "Enviar correo de prueba",
+          "sent": "El servidor de correo ha aceptado el correo de prueba para {{address}}. Comprueba que llegue.",
+          "step": {
+            "connect": "No se puede conectar con el servidor de correo.",
+            "encrypt": "La conexión cifrada con el servidor de correo ha fallado.",
+            "login": "El inicio de sesión en el servidor de correo ha fallado.",
+            "message": "El servidor de correo no ha aceptado el correo.",
+            "recipient": "El servidor de correo ha rechazado el destinatario.",
+            "sender": "El servidor de correo ha rechazado el remitente."
+          },
+          "to": "Enviar un correo de prueba a"
+        },
         "title": "Servidor de correo",
         "user": "Usuario"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}/{{month}}/{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Este es un correo de prueba de {{siteName}}. La configuración de correo funciona.",
+      "subject": "{{siteName}}: correo de prueba"
     }
   },
   "myWorkshop": {

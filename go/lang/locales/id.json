@@ -1936,6 +1936,21 @@
         "portHint": "587 dengan STARTTLS, 465 dengan TLS.",
         "save": "Simpan",
         "saveFailed": "Gagal menyimpan. Silakan periksa kolom isian.",
+        "test": {
+          "hint": "Menggunakan pengaturan yang tersimpan, jadi simpan perubahan terlebih dahulu.",
+          "notSent": "Email uji tidak dapat dikirim.",
+          "send": "Kirim email uji",
+          "sent": "Server email menerima email uji untuk {{address}}. Periksa apakah email itu sampai.",
+          "step": {
+            "connect": "Server email tidak dapat dihubungi.",
+            "encrypt": "Koneksi terenkripsi ke server email gagal.",
+            "login": "Login ke server email gagal.",
+            "message": "Server email tidak menerima email tersebut.",
+            "recipient": "Server email menolak penerima.",
+            "sender": "Server email menolak pengirim."
+          },
+          "to": "Kirim email uji ke"
+        },
         "title": "Server email",
         "user": "Nama pengguna"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}/{{month}}/{{year}}",
       "euros": "€{{amount}}"
+    },
+    "test": {
+      "body": "Ini adalah email uji dari {{siteName}}. Pengaturan email berfungsi.",
+      "subject": "{{siteName}}: email uji"
     }
   },
   "myWorkshop": {

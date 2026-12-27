@@ -1936,6 +1936,21 @@
         "portHint": "587 mit STARTTLS, 465 mit TLS.",
         "save": "Speichern",
         "saveFailed": "Speichern hod ned klappt. Bitte schau d’Felder durch.",
+        "test": {
+          "hint": "Nimmt de gspeicherten Einstellungen. Speicher Änderungen oiso zerst.",
+          "notSent": "De Testmail hod ned gschickt wern kenna.",
+          "send": "Testmail schicka",
+          "sent": "Da Mailserver hod de Testmail an {{address}} ognumma. Schau, ob s’ okimmt.",
+          "step": {
+            "connect": "Da Mailserver is ned erreichbar.",
+            "encrypt": "De verschlüsselte Verbindung zum Mailserver hod ned klappt.",
+            "login": "De Anmeldung am Mailserver hod ned klappt.",
+            "message": "Da Mailserver hod de Mail ned ognumma.",
+            "recipient": "Da Mailserver hod an Empfänger abglehnt.",
+            "sender": "Da Mailserver hod an Absender abglehnt."
+          },
+          "to": "Testmail schicka an"
+        },
         "title": "Mailserver",
         "user": "Benutzername"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Des is a Testmail vo {{siteName}}. De Mail-Einstellungen funktioniern.",
+      "subject": "{{siteName}}: Testmail"
     }
   },
   "myWorkshop": {

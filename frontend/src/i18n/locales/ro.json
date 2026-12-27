@@ -1936,6 +1936,21 @@
         "portHint": "587 cu STARTTLS, 465 cu TLS.",
         "save": "Salvează",
         "saveFailed": "Nu s-a putut salva. Verifică câmpurile.",
+        "test": {
+          "hint": "Folosește setările salvate, așa că salvează mai întâi modificările.",
+          "notSent": "E-mailul de test nu a putut fi trimis.",
+          "send": "Trimite e-mail de test",
+          "sent": "Serverul de e-mail a acceptat e-mailul de test către {{address}}. Verifică dacă ajunge.",
+          "step": {
+            "connect": "Serverul de e-mail nu poate fi contactat.",
+            "encrypt": "Conexiunea criptată la serverul de e-mail a eșuat.",
+            "login": "Autentificarea la serverul de e-mail a eșuat.",
+            "message": "Serverul de e-mail nu a acceptat e-mailul.",
+            "recipient": "Serverul de e-mail a refuzat destinatarul.",
+            "sender": "Serverul de e-mail a refuzat expeditorul."
+          },
+          "to": "Trimite un e-mail de test către"
+        },
         "title": "Server de e-mail",
         "user": "Utilizator"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Acesta este un e-mail de test de la {{siteName}}. Setările de e-mail funcționează.",
+      "subject": "{{siteName}}: e-mail de test"
     }
   },
   "myWorkshop": {

@@ -1936,6 +1936,21 @@
         "portHint": "587 con STARTTLS, 465 con TLS.",
         "save": "Salva",
         "saveFailed": "Impossibile salvare. Controlla i campi.",
+        "test": {
+          "hint": "Usa le impostazioni salvate, quindi salva prima le modifiche.",
+          "notSent": "Impossibile inviare l'e-mail di prova.",
+          "send": "Invia e-mail di prova",
+          "sent": "Il server di posta ha accettato l'e-mail di prova per {{address}}. Controlla che arrivi.",
+          "step": {
+            "connect": "Il server di posta non è raggiungibile.",
+            "encrypt": "La connessione cifrata al server di posta non è riuscita.",
+            "login": "L'accesso al server di posta non è riuscito.",
+            "message": "Il server di posta non ha accettato l'e-mail.",
+            "recipient": "Il server di posta ha rifiutato il destinatario.",
+            "sender": "Il server di posta ha rifiutato il mittente."
+          },
+          "to": "Invia un'e-mail di prova a"
+        },
         "title": "Server di posta",
         "user": "Nome utente"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}/{{month}}/{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Questa è un'e-mail di prova di {{siteName}}. Le impostazioni di posta funzionano.",
+      "subject": "{{siteName}}: e-mail di prova"
     }
   },
   "myWorkshop": {

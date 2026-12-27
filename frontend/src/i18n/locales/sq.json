@@ -1936,6 +1936,21 @@
         "portHint": "587 me STARTTLS, 465 me TLS.",
         "save": "Ruaj",
         "saveFailed": "Ruajtja nuk funksionoi. Ju lutemi kontrolloni fushat.",
+        "test": {
+          "hint": "Përdor cilësimet e ruajtura, prandaj ruani më parë ndryshimet.",
+          "notSent": "Mesazhi i provës nuk mund të dërgohej.",
+          "send": "Dërgo mesazh prove",
+          "sent": "Serveri i postës e pranoi mesazhin e provës për {{address}}. Kontrolloni nëse mbërrin.",
+          "step": {
+            "connect": "Serveri i postës nuk mund të arrihet.",
+            "encrypt": "Lidhja e koduar me serverin e postës dështoi.",
+            "login": "Hyrja në serverin e postës dështoi.",
+            "message": "Serveri i postës nuk e pranoi mesazhin.",
+            "recipient": "Serveri i postës e refuzoi marrësin.",
+            "sender": "Serveri i postës e refuzoi dërguesin."
+          },
+          "to": "Dërgo një mesazh prove te"
+        },
         "title": "Serveri i postës",
         "user": "Emri i përdoruesit"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Ky është një mesazh prove nga {{siteName}}. Cilësimet e postës funksionojnë.",
+      "subject": "{{siteName}}: mesazh prove"
     }
   },
   "myWorkshop": {

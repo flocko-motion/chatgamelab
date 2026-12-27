@@ -10,6 +10,7 @@ import type {
   Error as ApiError,
   GetVersionResp,
   UpdateSystemSettingsReq,
+  SendTestMailResp,
   SystemConstraintsResp,
   SchemafUpdateState,
 } from "../generated/api.gen";
@@ -92,6 +93,18 @@ export function useUpdateSystemSettings() {
         .then((response) => response.data),
     // Saved once the settings show it.
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.systemSettings }),
+  });
+}
+
+/**
+ * Sends a test mail to an address through the stored mail settings (admin
+ * only). A mail not delivered is an answer, with the step that failed.
+ */
+export function useSendTestMail() {
+  return useMutation<SendTestMailResp, ApiError, string>({
+    mutationFn: (to) => api.postApiSystemSettingsTestMail({ to }).then((response) => response.data),
+    // Pressing the button again is the retry.
+    retry: false,
   });
 }
 

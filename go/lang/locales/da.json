@@ -1936,6 +1936,21 @@
         "portHint": "587 med STARTTLS, 465 med TLS.",
         "save": "Gem",
         "saveFailed": "Kunne ikke gemme. Tjek felterne.",
+        "test": {
+          "hint": "Bruger de gemte indstillinger, så gem dine ændringer først.",
+          "notSent": "Testmailen kunne ikke sendes.",
+          "send": "Send testmail",
+          "sent": "Mailserveren har accepteret testmailen til {{address}}. Tjek, at den kommer frem.",
+          "step": {
+            "connect": "Mailserveren kan ikke nås.",
+            "encrypt": "Den krypterede forbindelse til mailserveren mislykkedes.",
+            "login": "Login på mailserveren mislykkedes.",
+            "message": "Mailserveren accepterede ikke mailen.",
+            "recipient": "Mailserveren afviste modtageren.",
+            "sender": "Mailserveren afviste afsenderen."
+          },
+          "to": "Send en testmail til"
+        },
         "title": "Mailserver",
         "user": "Brugernavn"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Dette er en testmail fra {{siteName}}. Mailindstillingerne virker.",
+      "subject": "{{siteName}}: testmail"
     }
   },
   "myWorkshop": {

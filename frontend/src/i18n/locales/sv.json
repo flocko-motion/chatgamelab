@@ -1936,6 +1936,21 @@
         "portHint": "587 med STARTTLS, 465 med TLS.",
         "save": "Spara",
         "saveFailed": "Det gick inte att spara. Kontrollera fälten.",
+        "test": {
+          "hint": "Använder de sparade inställningarna, så spara dina ändringar först.",
+          "notSent": "Testmejlet kunde inte skickas.",
+          "send": "Skicka testmejl",
+          "sent": "E-postservern tog emot testmejlet till {{address}}. Kontrollera att det kommer fram.",
+          "step": {
+            "connect": "E-postservern kan inte nås.",
+            "encrypt": "Den krypterade anslutningen till e-postservern misslyckades.",
+            "login": "Inloggningen på e-postservern misslyckades.",
+            "message": "E-postservern tog inte emot mejlet.",
+            "recipient": "E-postservern avvisade mottagaren.",
+            "sender": "E-postservern avvisade avsändaren."
+          },
+          "to": "Skicka ett testmejl till"
+        },
         "title": "E-postserver",
         "user": "Användarnamn"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{year}}-{{month}}-{{day}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Det här är ett testmejl från {{siteName}}. E-postinställningarna fungerar.",
+      "subject": "{{siteName}}: testmejl"
     }
   },
   "myWorkshop": {

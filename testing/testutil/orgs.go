@@ -295,6 +295,12 @@ func (c caller) UpdateSystemSettings(update SettingsUpdate) (SystemSettings, err
 	return decode[SystemSettings](c.api.PatchApiSystemSettingsWithResponse(ctx(), update))
 }
 
+// SendTestMail sends a test mail through the platform's mail settings, and
+// answers how it went.
+func (c caller) SendTestMail(to string) (TestMailResult, error) {
+	return decode[TestMailResult](c.api.PostApiSystemSettingsTestMailWithResponse(ctx(), apiclient.SendTestMailReq{To: to}))
+}
+
 // SetSystemFreeUseApiKey sets the key everyone plays with for free, or
 // clears it with nil.
 func (c caller) SetSystemFreeUseApiKey(apiKeyID *string) (SystemSettings, error) {

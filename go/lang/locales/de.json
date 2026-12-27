@@ -1851,7 +1851,22 @@
         "consentCopyHint": "Erhält eine Kopie jeder Zustimmung einer Organisation. Leer: die Support-E-Mail.",
         "save": "Speichern",
         "clearPassword": "Passwort entfernen",
-        "saveFailed": "Speichern hat nicht geklappt. Bitte prüfe die Felder."
+        "saveFailed": "Speichern hat nicht geklappt. Bitte prüfe die Felder.",
+        "test": {
+          "to": "Testmail senden an",
+          "hint": "Nutzt die gespeicherten Einstellungen. Speichere Änderungen also zuerst.",
+          "send": "Testmail senden",
+          "sent": "Der Mailserver hat die Testmail an {{address}} angenommen. Prüfe, ob sie ankommt.",
+          "notSent": "Die Testmail konnte nicht gesendet werden.",
+          "step": {
+            "connect": "Der Mailserver ist nicht erreichbar.",
+            "encrypt": "Die verschlüsselte Verbindung zum Mailserver ist fehlgeschlagen.",
+            "login": "Die Anmeldung am Mailserver ist fehlgeschlagen.",
+            "sender": "Der Mailserver hat den Absender abgelehnt.",
+            "recipient": "Der Mailserver hat den Empfänger abgelehnt.",
+            "message": "Der Mailserver hat die Mail nicht angenommen."
+          }
+        }
       },
       "feedback": {
         "title": "Feedback auf der Website",
@@ -2826,6 +2841,10 @@
     "format": {
       "euros": "{{amount}} €",
       "date": "{{day}}.{{month}}.{{year}}"
+    },
+    "test": {
+      "subject": "{{siteName}}: Testmail",
+      "body": "Das ist eine Testmail von {{siteName}}. Die Mail-Einstellungen funktionieren."
     }
   }
 }

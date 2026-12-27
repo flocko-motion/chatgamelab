@@ -335,6 +335,32 @@ func (s *SystemSettingsTestSuite) TestTheMailServerKeepsItsPassword() {
 	s.Forbidden(err, "only the admin sets the mail server")
 }
 
+// The admin tries the mail settings with a test mail, and hears what fails.
+func (s *SystemSettingsTestSuite) TestATestMailTriesTheMailServer() {
+	admin := s.DevUser()
+	_, err := admin.SendTestMail("you@example.org")
+	s.Invalid(err, "without a mail server there is nothing to try")
+
+	// Nothing listens on this port of the backend's own machine.
+	Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{
+		Mail: &testutil.MailSettingsReq{Host: "localhost", Port: 1, From: "noreply@example.org"}}))
+	defer func() {
+		Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{Mail: &testutil.MailSettingsReq{}}))
+	}()
+
+	result := Must(admin.SendTestMail("you@example.org"))
+	s.Require().NotNil(result.Failure)
+	s.Equal("connect", result.Failure.Step)
+	s.NotEmpty(result.Failure.Reason)
+
+	_, err = admin.SendTestMail("nobody")
+	s.Invalid(err, "a test mail needs an address")
+
+	head := s.CreateUser("testmailhead")
+	_, err = head.SendTestMail("you@example.org")
+	s.Forbidden(err, "only the admin sends a test mail")
+}
+
 // --- Session retention ---
 
 // retention sets the site's session retention, in hours.

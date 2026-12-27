@@ -2750,6 +2750,16 @@ type SchemafUser struct {
 	Id string `json:"id"`
 }
 
+// SendTestMailReq defines model for SendTestMailReq.
+type SendTestMailReq struct {
+	To string `json:"to"`
+}
+
+// SendTestMailResp defines model for SendTestMailResp.
+type SendTestMailResp struct {
+	Failure *TestMailFailure `json:"failure,omitempty"`
+}
+
 // SessionDeletedResp defines model for SessionDeletedResp.
 type SessionDeletedResp struct {
 	Status string `json:"status"`
@@ -2939,6 +2949,12 @@ type SystemSettings struct {
 	PromptConstraintU13p     *string             `json:"promptConstraintU13p,omitempty"`
 	PromptConstraintU18      *string             `json:"promptConstraintU18,omitempty"`
 	SessionRetentionHours    int                 `json:"sessionRetentionHours"`
+}
+
+// TestMailFailure defines model for TestMailFailure.
+type TestMailFailure struct {
+	Reason string `json:"reason"`
+	Step   string `json:"step"`
 }
 
 // ThemeInfo defines model for ThemeInfo.
@@ -3938,6 +3954,9 @@ type PatchApiSystemSettingsBrandingJSONRequestBody = UpdateSiteBrandingReq
 
 // PatchApiSystemSettingsFreeUseKeyJSONRequestBody defines body for PatchApiSystemSettingsFreeUseKey for application/json ContentType.
 type PatchApiSystemSettingsFreeUseKeyJSONRequestBody = SetSystemFreeUseApiKeyReq
+
+// PostApiSystemSettingsTestMailJSONRequestBody defines body for PostApiSystemSettingsTestMail for application/json ContentType.
+type PostApiSystemSettingsTestMailJSONRequestBody = SendTestMailReq
 
 // PostApiUpdatesRequestJSONRequestBody defines body for PostApiUpdatesRequest for application/json ContentType.
 type PostApiUpdatesRequestJSONRequestBody = SchemafUpdateRequest
@@ -6008,6 +6027,32 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /api/system/settings/free-use-key (the `PatchApiSystemSettingsFreeUseKey` operationId).
 	PatchApiSystemSettingsFreeUseKey(ctx context.Context, body PatchApiSystemSettingsFreeUseKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiSystemSettingsTestMailWithBody Sends a test mail through the stored mail settings;
+	//
+	// admins only.
+	//
+	// It answers once the mail server accepted the mail or a step failed. A mail
+	// not delivered is an answer, not an error; without a mail server, or
+	// without a valid address, the request is refused.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+	PostApiSystemSettingsTestMailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiSystemSettingsTestMail Sends a test mail through the stored mail settings;
+	//
+	// admins only.
+	//
+	// It answers once the mail server accepted the mail or a step failed. A mail
+	// not delivered is an answer, not an error; without a mail server, or
+	// without a valid address, the request is refused.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+	PostApiSystemSettingsTestMail(ctx context.Context, body PostApiSystemSettingsTestMailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiThemes Lists every look the playback-engine can wear.
 	//
@@ -10530,6 +10575,52 @@ func (c *Client) PatchApiSystemSettingsFreeUseKeyWithBody(ctx context.Context, c
 // Corresponds with PATCH /api/system/settings/free-use-key (the `PatchApiSystemSettingsFreeUseKey` operationId).
 func (c *Client) PatchApiSystemSettingsFreeUseKey(ctx context.Context, body PatchApiSystemSettingsFreeUseKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPatchApiSystemSettingsFreeUseKeyRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiSystemSettingsTestMailWithBody Sends a test mail through the stored mail settings;
+//
+// admins only.
+//
+// It answers once the mail server accepted the mail or a step failed. A mail
+// not delivered is an answer, not an error; without a mail server, or
+// without a valid address, the request is refused.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+func (c *Client) PostApiSystemSettingsTestMailWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiSystemSettingsTestMailRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiSystemSettingsTestMail Sends a test mail through the stored mail settings;
+//
+// admins only.
+//
+// It answers once the mail server accepted the mail or a step failed. A mail
+// not delivered is an answer, not an error; without a mail server, or
+// without a valid address, the request is refused.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+func (c *Client) PostApiSystemSettingsTestMail(ctx context.Context, body PostApiSystemSettingsTestMailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiSystemSettingsTestMailRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -18036,6 +18127,46 @@ func NewPatchApiSystemSettingsFreeUseKeyRequestWithBody(server string, contentTy
 	return req, nil
 }
 
+// NewPostApiSystemSettingsTestMailRequest calls the generic PostApiSystemSettingsTestMail builder with application/json body
+func NewPostApiSystemSettingsTestMailRequest(server string, body PostApiSystemSettingsTestMailJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiSystemSettingsTestMailRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiSystemSettingsTestMailRequestWithBody constructs an http.Request for the PostApiSystemSettingsTestMail method, with any body, and a specified content type
+func NewPostApiSystemSettingsTestMailRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/system/settings/test-mail")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetApiThemesRequest constructs an http.Request for the GetApiThemes method
 func NewGetApiThemesRequest(server string) (*http.Request, error) {
 	var err error
@@ -22294,6 +22425,32 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /api/system/settings/free-use-key (the `PatchApiSystemSettingsFreeUseKey` operationId).
 	PatchApiSystemSettingsFreeUseKeyWithResponse(ctx context.Context, body PatchApiSystemSettingsFreeUseKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiSystemSettingsFreeUseKeyResponse, error)
+
+	// PostApiSystemSettingsTestMailWithBodyWithResponse Sends a test mail through the stored mail settings;
+	//
+	// admins only.
+	//
+	// It answers once the mail server accepted the mail or a step failed. A mail
+	// not delivered is an answer, not an error; without a mail server, or
+	// without a valid address, the request is refused.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+	PostApiSystemSettingsTestMailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiSystemSettingsTestMailResponse, error)
+
+	// PostApiSystemSettingsTestMailWithResponse Sends a test mail through the stored mail settings;
+	//
+	// admins only.
+	//
+	// It answers once the mail server accepted the mail or a step failed. A mail
+	// not delivered is an answer, not an error; without a mail server, or
+	// without a valid address, the request is refused.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+	PostApiSystemSettingsTestMailWithResponse(ctx context.Context, body PostApiSystemSettingsTestMailJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSystemSettingsTestMailResponse, error)
 
 	// GetApiThemesWithResponse Lists every look the playback-engine can wear.
 	//
@@ -29969,6 +30126,54 @@ func (r PatchApiSystemSettingsFreeUseKeyResponse) ContentType() string {
 	return ""
 }
 
+type PostApiSystemSettingsTestMailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SendTestMailResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiSystemSettingsTestMailResponse) GetJSON200() *SendTestMailResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiSystemSettingsTestMailResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiSystemSettingsTestMailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiSystemSettingsTestMailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiSystemSettingsTestMailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiSystemSettingsTestMailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiThemesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -35211,6 +35416,44 @@ func (c *ClientWithResponses) PatchApiSystemSettingsFreeUseKeyWithResponse(ctx c
 		return nil, err
 	}
 	return ParsePatchApiSystemSettingsFreeUseKeyResponse(rsp)
+}
+
+// PostApiSystemSettingsTestMailWithBodyWithResponse Sends a test mail through the stored mail settings;
+//
+// admins only.
+//
+// It answers once the mail server accepted the mail or a step failed. A mail
+// not delivered is an answer, not an error; without a mail server, or
+// without a valid address, the request is refused.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+func (c *ClientWithResponses) PostApiSystemSettingsTestMailWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiSystemSettingsTestMailResponse, error) {
+	rsp, err := c.PostApiSystemSettingsTestMailWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiSystemSettingsTestMailResponse(rsp)
+}
+
+// PostApiSystemSettingsTestMailWithResponse Sends a test mail through the stored mail settings;
+//
+// admins only.
+//
+// It answers once the mail server accepted the mail or a step failed. A mail
+// not delivered is an answer, not an error; without a mail server, or
+// without a valid address, the request is refused.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/system/settings/test-mail (the `PostApiSystemSettingsTestMail` operationId).
+func (c *ClientWithResponses) PostApiSystemSettingsTestMailWithResponse(ctx context.Context, body PostApiSystemSettingsTestMailJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiSystemSettingsTestMailResponse, error) {
+	rsp, err := c.PostApiSystemSettingsTestMail(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiSystemSettingsTestMailResponse(rsp)
 }
 
 // GetApiThemesWithResponse Lists every look the playback-engine can wear.
@@ -41012,6 +41255,39 @@ func ParsePatchApiSystemSettingsFreeUseKeyResponse(rsp *http.Response) (*PatchAp
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SystemSettings
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiSystemSettingsTestMailResponse parses an HTTP response from a PostApiSystemSettingsTestMailWithResponse call
+func ParsePostApiSystemSettingsTestMailResponse(rsp *http.Response) (*PostApiSystemSettingsTestMailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiSystemSettingsTestMailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SendTestMailResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

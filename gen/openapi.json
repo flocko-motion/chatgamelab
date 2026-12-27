@@ -4841,6 +4841,25 @@
         ],
         "type": "object"
       },
+      "SendTestMailReq": {
+        "properties": {
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "type": "object"
+      },
+      "SendTestMailResp": {
+        "properties": {
+          "failure": {
+            "$ref": "#/components/schemas/TestMailFailure"
+          }
+        },
+        "type": "object"
+      },
       "SessionDeletedResp": {
         "properties": {
           "status": {
@@ -5380,6 +5399,21 @@
           "sessionRetentionHours",
           "mail",
           "feedback"
+        ],
+        "type": "object"
+      },
+      "TestMailFailure": {
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "step",
+          "reason"
         ],
         "type": "object"
       },
@@ -14755,6 +14789,53 @@
           }
         ],
         "summary": "Sets or clears the site-wide free-use API"
+      }
+    },
+    "/api/system/settings/test-mail": {
+      "post": {
+        "description": "admins only.\n\nIt answers once the mail server accepted the mail or a step failed. A mail\nnot delivered is an answer, not an error; without a mail server, or\nwithout a valid address, the request is refused.",
+        "operationId": "postApiSystemSettingsTest-mail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTestMailReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendTestMailResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Sends a test mail through the stored mail settings;"
       }
     },
     "/api/themes": {

@@ -1936,6 +1936,21 @@
         "portHint": "587 STARTTLS-salauksella, 465 TLS-salauksella.",
         "save": "Tallenna",
         "saveFailed": "Tallennus epäonnistui. Tarkista kentät.",
+        "test": {
+          "hint": "Käyttää tallennettuja asetuksia, joten tallenna muutokset ensin.",
+          "notSent": "Testiviestiä ei voitu lähettää.",
+          "send": "Lähetä testiviesti",
+          "sent": "Sähköpostipalvelin hyväksyi testiviestin osoitteeseen {{address}}. Tarkista, että se saapuu perille.",
+          "step": {
+            "connect": "Sähköpostipalvelimeen ei saada yhteyttä.",
+            "encrypt": "Salattu yhteys sähköpostipalvelimeen epäonnistui.",
+            "login": "Kirjautuminen sähköpostipalvelimelle epäonnistui.",
+            "message": "Sähköpostipalvelin ei hyväksynyt viestiä.",
+            "recipient": "Sähköpostipalvelin hylkäsi vastaanottajan.",
+            "sender": "Sähköpostipalvelin hylkäsi lähettäjän."
+          },
+          "to": "Lähetä testiviesti osoitteeseen"
+        },
         "title": "Sähköpostipalvelin",
         "user": "Käyttäjätunnus"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Tämä on testiviesti. Lähettäjä: {{siteName}}. Sähköpostiasetukset toimivat.",
+      "subject": "{{siteName}}: testiviesti"
     }
   },
   "myWorkshop": {

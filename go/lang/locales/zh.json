@@ -1936,6 +1936,21 @@
         "portHint": "STARTTLS 用 587，TLS 用 465。",
         "save": "保存",
         "saveFailed": "保存失败。请检查各字段。",
+        "test": {
+          "hint": "使用已保存的设置，因此请先保存更改。",
+          "notSent": "无法发送测试邮件。",
+          "send": "发送测试邮件",
+          "sent": "邮件服务器已接受发往 {{address}} 的测试邮件。请检查是否收到。",
+          "step": {
+            "connect": "无法连接到邮件服务器。",
+            "encrypt": "与邮件服务器的加密连接失败。",
+            "login": "登录邮件服务器失败。",
+            "message": "邮件服务器未接受该邮件。",
+            "recipient": "邮件服务器拒绝了收件人。",
+            "sender": "邮件服务器拒绝了发件人。"
+          },
+          "to": "测试邮件发送至"
+        },
         "title": "邮件服务器",
         "user": "登录名"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{year}}年{{month}}月{{day}}日",
       "euros": "€{{amount}}"
+    },
+    "test": {
+      "body": "这是来自 {{siteName}} 的测试邮件。邮件设置工作正常。",
+      "subject": "{{siteName}}：测试邮件"
     }
   },
   "myWorkshop": {

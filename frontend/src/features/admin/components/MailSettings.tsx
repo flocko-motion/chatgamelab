@@ -7,6 +7,7 @@ import { ChangedField } from "@components/SettingField";
 import type { ServerSettingsState } from "../hooks/useServerSettings";
 import { useMailSettingsForm } from "../hooks/useMailSettingsForm";
 import { SettingsCard } from "./SettingsCard";
+import { TestMail } from "./TestMail";
 
 /** The mail server the site's mails go through, for the admin. */
 export function MailSettings({ state }: { state: ServerSettingsState }) {
@@ -92,6 +93,7 @@ export function MailSettings({ state }: { state: ServerSettingsState }) {
             {k("save")}
           </ActionButton>
         </Group>
+        <TestMail test={m.test} disabled={!m.testable} />
       </SettingsCard>
     </FieldSize>
   );

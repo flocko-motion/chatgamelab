@@ -1936,6 +1936,21 @@
         "portHint": "587 avec STARTTLS, 465 avec TLS.",
         "save": "Enregistrer",
         "saveFailed": "L’enregistrement a échoué. Veuillez vérifier les champs.",
+        "test": {
+          "hint": "Utilise les paramètres enregistrés : enregistrez donc d’abord vos modifications.",
+          "notSent": "L’e-mail de test n’a pas pu être envoyé.",
+          "send": "Envoyer un e-mail de test",
+          "sent": "Le serveur de messagerie a accepté l’e-mail de test pour {{address}}. Vérifiez qu’il arrive bien.",
+          "step": {
+            "connect": "Le serveur de messagerie est injoignable.",
+            "encrypt": "La connexion chiffrée au serveur de messagerie a échoué.",
+            "login": "L’authentification auprès du serveur de messagerie a échoué.",
+            "message": "Le serveur de messagerie n’a pas accepté l’e-mail.",
+            "recipient": "Le serveur de messagerie a refusé le destinataire.",
+            "sender": "Le serveur de messagerie a refusé l’expéditeur."
+          },
+          "to": "Envoyer un e-mail de test à"
+        },
         "title": "Serveur de messagerie",
         "user": "Identifiant"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}/{{month}}/{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "Ceci est un e-mail de test de {{siteName}}. Les paramètres de messagerie fonctionnent.",
+      "subject": "{{siteName}} : e-mail de test"
     }
   },
   "myWorkshop": {

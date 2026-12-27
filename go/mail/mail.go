@@ -56,7 +56,7 @@ func Sent() []Message {
 }
 
 // Send delivers msg through server; without a host it only logs it. A
-// failure is logged and returned.
+// failure is logged and returned, a StepError.
 func Send(server Server, msg Message) error {
 	msg.SentAt = time.Now().UTC()
 	keep(msg)

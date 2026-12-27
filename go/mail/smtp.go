@@ -49,13 +49,41 @@ func (s Server) config() smtpConfig {
 	}
 }
 
+// Step is one step of delivering a mail.
+type Step string
+
+// The steps of delivering a mail, in their order.
+const (
+	StepConnect   Step = "connect"
+	StepEncrypt   Step = "encrypt"
+	StepLogin     Step = "login"
+	StepSender    Step = "sender"
+	StepRecipient Step = "recipient"
+	StepMessage   Step = "message"
+)
+
+// StepError is a mail not delivered: the step that failed, and why, in the
+// mail server's words where it answered. It never holds the password.
+type StepError struct {
+	Step Step
+	Err  error
+}
+
+func (e *StepError) Error() string { return e.Err.Error() }
+func (e *StepError) Unwrap() error { return e.Err }
+
+// failed is a StepError with a message.
+func failed(step Step, format string, args ...any) error {
+	return &StepError{Step: step, Err: fmt.Errorf(format, args...)}
+}
+
 // sendSMTP delivers msg through the server cfg names: implicit TLS on port
 // 465, otherwise STARTTLS when the server offers it; logging in when cfg has a
-// user. Errors name the step that failed.
+// user. What fails is a StepError.
 func sendSMTP(cfg smtpConfig, msg Message) error {
 	data, err := buildMessage(cfg.from, msg)
 	if err != nil {
-		return err
+		return failed(StepMessage, "writing message: %w", err)
 	}
 	addr := net.JoinHostPort(cfg.host, cfg.port)
 	tlsConfig := &tls.Config{ServerName: cfg.host}
@@ -67,20 +95,20 @@ func sendSMTP(cfg smtpConfig, msg Message) error {
 		conn, err = net.DialTimeout("tcp", addr, dialTimeout)
 	}
 	if err != nil {
-		return fmt.Errorf("connecting to %s: %w", addr, err)
+		return failed(StepConnect, "connecting to %s: %w", addr, err)
 	}
 	_ = conn.SetDeadline(time.Now().Add(sessionTimeout))
 	c, err := smtp.NewClient(conn, cfg.host)
 	if err != nil {
 		conn.Close()
-		return fmt.Errorf("greeting from %s: %w", addr, err)
+		return failed(StepConnect, "greeting from %s: %w", addr, err)
 	}
 	defer c.Close()
 
 	if cfg.port != "465" {
 		if ok, _ := c.Extension("STARTTLS"); ok {
 			if err := c.StartTLS(tlsConfig); err != nil {
-				return fmt.Errorf("STARTTLS: %w", err)
+				return failed(StepEncrypt, "STARTTLS: %w", err)
 			}
 		}
 	}
@@ -88,10 +116,10 @@ func sendSMTP(cfg smtpConfig, msg Message) error {
 		_, mechanisms := c.Extension("AUTH")
 		auth, err := chooseAuth(mechanisms, cfg)
 		if err != nil {
-			return err
+			return failed(StepLogin, "%w", err)
 		}
 		if err := c.Auth(auth); err != nil {
-			return fmt.Errorf("login as %s: %w", cfg.user, err)
+			return failed(StepLogin, "login as %s: %w", cfg.user, err)
 		}
 	}
 	return deliver(c, envelopeAddress(cfg.from), envelopeAddress(msg.To), data)
@@ -189,22 +217,25 @@ func isLocalhost(name string) bool {
 }
 
 // deliver sends data from one sender to one recipient and ends the session.
+// Once the server accepted the message, the mail is delivered, however the
+// session ends.
 func deliver(c *smtp.Client, from, to string, data []byte) error {
 	if err := c.Mail(from); err != nil {
-		return fmt.Errorf("sender %s: %w", from, err)
+		return failed(StepSender, "sender %s: %w", from, err)
 	}
 	if err := c.Rcpt(to); err != nil {
-		return fmt.Errorf("recipient %s: %w", to, err)
+		return failed(StepRecipient, "recipient %s: %w", to, err)
 	}
 	w, err := c.Data()
 	if err != nil {
-		return fmt.Errorf("DATA: %w", err)
+		return failed(StepMessage, "DATA: %w", err)
 	}
 	if _, err := w.Write(data); err != nil {
-		return fmt.Errorf("writing message: %w", err)
+		return failed(StepMessage, "writing message: %w", err)
 	}
 	if err := w.Close(); err != nil {
-		return fmt.Errorf("message not accepted: %w", err)
+		return failed(StepMessage, "message not accepted: %w", err)
 	}
-	return c.Quit()
+	_ = c.Quit()
+	return nil
 }

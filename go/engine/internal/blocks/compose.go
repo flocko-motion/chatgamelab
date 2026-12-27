@@ -22,6 +22,8 @@ type Parts struct {
 type Compose struct {
 	name  string
 	build tunable[func(Parts) string]
+	// awaits are the props it builds nothing without.
+	awaits []string
 
 	in     ports.TextInput
 	second ports.TextInput
@@ -38,6 +40,21 @@ func NewCompose(name string, build func(Parts) string) *Compose {
 		second: make(ports.TextInput, 16),
 		props:  make(ports.PropsInput, 16),
 	}
+}
+
+// Await has it hold its texts until each of the props is known. Props and
+// texts reach it on ways of their own, so a text can overtake a prop sent
+// before it. Call before Start.
+func (b *Compose) Await(keys ...string) { b.awaits = append(b.awaits, keys...) }
+
+// knows says whether every prop it awaits is among props.
+func (b *Compose) knows(props ports.PropMap) bool {
+	for _, key := range b.awaits {
+		if _, known := props[key]; !known {
+			return false
+		}
+	}
+	return true
 }
 
 func (b *Compose) NodeName() string { return b.name }
@@ -95,7 +112,7 @@ func (b *Compose) Start(ctx context.Context) {
 					drained = true
 				}
 			}
-			for len(firsts) > 0 && len(seconds) > 0 {
+			for b.knows(props) && len(firsts) > 0 && len(seconds) > 0 {
 				b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseWorking})
 				b.out.Send(b.build.get()(Parts{Text: firsts[0], Secondary: seconds[0], Props: maps.Clone(props)}))
 				b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})

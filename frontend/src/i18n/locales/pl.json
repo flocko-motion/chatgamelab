@@ -1936,6 +1936,21 @@
         "portHint": "587 z STARTTLS, 465 z TLS.",
         "save": "Zapisz",
         "saveFailed": "Nie udało się zapisać. Sprawdź pola.",
+        "test": {
+          "hint": "Używane są zapisane ustawienia, więc najpierw zapisz zmiany.",
+          "notSent": "Nie udało się wysłać testowego e-maila.",
+          "send": "Wyślij testowy e-mail",
+          "sent": "Serwer poczty przyjął testowy e-mail na adres {{address}}. Sprawdź, czy dotarł.",
+          "step": {
+            "connect": "Nie można połączyć się z serwerem poczty.",
+            "encrypt": "Szyfrowane połączenie z serwerem poczty nie powiodło się.",
+            "login": "Logowanie do serwera poczty nie powiodło się.",
+            "message": "Serwer poczty nie przyjął e-maila.",
+            "recipient": "Serwer poczty odrzucił odbiorcę.",
+            "sender": "Serwer poczty odrzucił nadawcę."
+          },
+          "to": "Wyślij testowy e-mail na adres"
+        },
         "title": "Serwer poczty",
         "user": "Nazwa użytkownika"
       },
@@ -2339,6 +2354,10 @@
     "format": {
       "date": "{{day}}.{{month}}.{{year}}",
       "euros": "{{amount}} €"
+    },
+    "test": {
+      "body": "To jest testowy e-mail od {{siteName}}. Ustawienia poczty działają.",
+      "subject": "{{siteName}}: testowy e-mail"
     }
   },
   "myWorkshop": {
