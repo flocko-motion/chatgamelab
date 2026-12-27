@@ -71,6 +71,26 @@ Check these wherever they apply; a hit raises the file's rating to at least
 - **Concepts follow the spec.** Code that changes who may do what, a role, or
   a user flow either implements the spec or changes it in the same pull
   request (`docs/rules/spec-alignment.md`).
+- **A player's choices are kept in the browser, through one mechanism**
+  (`frontend/src/features/play/lib/remembered.ts`, shared by the start
+  panel and the playback-engine), so the player doesn't press the same
+  button in every game. A new kept choice joins it rather than storing on
+  its own. It is a default, never an override: a wish for this session
+  (the start panel, `data-sound`, `?ptt=`) wins over it, and the start
+  panel shows it.
+- **A new stream, port or event carries something no existing one does.**
+  Before accepting one in the engine, check what the provider already
+  delivers and what the engine already carries (the adapter's events, the
+  block's ports, `StreamNames`), and whether another genre puts the same
+  thing on an existing stream. A difference in how a thing is shown
+  (filling in, quieter, hideable) is no reason for its own stream. A port
+  is named for what it carries, never reused under a name meant for
+  something else. A hit is **decide**.
+- **It fits the work under way.** Search the open issues, epics, pull requests
+  and worktrees for the same feature or data, and read the decisions in their
+  comments and hand-offs. A second mechanism for what an epic builds, or a
+  decision contradicted (such as a session's id leaving the core, #704), is
+  **decide**: name the overlap and what each side should keep.
 - **The rules in `docs/rules/`** whose `applies_to` matches a changed file.
 
 ## Steps
@@ -83,7 +103,8 @@ Check these wherever they apply; a hit raises the file's rating to at least
    (`gh api repos/{owner}/{repo}/compare/<baseRefName>...<headRefOid> --jq .behind_by`
    above 0, or `mergeable` is `CONFLICTING`) or with stale generated files
    (`gen/inputs.sha256`, the generated clients) is routine upkeep, not a
-   finding: the reviewer does it, and the review doesn't mention it. In the
+   finding: the reviewer does it, and the review mentions only conflicts
+   resolved by hand. In the
    owner's session, in a worktree of the pull request's branch
    (`.worktrees/pr<pr>/`, reused if it exists):
    `git fetch origin && git rebase origin/<baseRefName>`; a conflict in a
@@ -92,9 +113,12 @@ Check these wherever they apply; a hit raises the file's rating to at least
    (`chore: regenerate after rebase`). The owner granted this: the reviewer
    stages and commits these files itself. Push with
    `git push --force-with-lease`; CI checks the result, no local test run.
-   A conflict in a hand-written file is the one exception: leave the branch
-   as it was (`git rebase --abort`) and put the conflict in the review as a
-   blocker for the contributor. A fork the owner can't push to, and any
+   A conflict in a hand-written file is resolved by the reviewer too: where
+   the two sides want different things, the base stands (it is merged), and
+   the pull request's part is fitted to it, or dropped where the base removed
+   what it built on. The resolution goes into the replayed commit (`git add`,
+   then `git rebase --continue`), and the review names each such file and how
+   it was resolved, so the owner can check it. A fork the owner can't push to, and any
    session but the owner's: say in the review that it needs a rebase, and
    do nothing else. Then wait for the checks with `gh pr checks <pr> --watch`,
    and read the log of each failing one (`gh run view --job <id> --log-failed`)

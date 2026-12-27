@@ -1,5 +1,32 @@
 # ChatGameLab: notes for agents
 
+## ⚠️ THE SPEC IS HIGH-LEVEL CONCEPT, NOTHING ELSE ⚠️
+
+**Read this before every edit to `docs/chatgamelab.typ`. Agents keep getting
+it wrong.**
+
+The spec says *what the product is*, in a few plain sentences per feature.
+It is **not** a lab diary, **not** a hand-off, **not** a record of technical
+or UI decisions.
+
+- **One clause, not a paragraph.** A change to the spec is usually one
+  clause added to an existing sentence. Write that clause first, and stop.
+  Example: "The browser remembers sound and push-to-talk for the next game;
+  the rest holds for that session only." Not seven lines on what is kept,
+  where it is chosen, what overrides it.
+- **No lists of what is shown.** Instead of "shows a, b, c … d", write
+  "shows details on …". Example: "… with details on its people, workshops
+  and games", not every column and figure.
+- **Never in the spec:** file paths, keys, endpoints, field names, toggles by
+  their code names, display formats, validation rules, figures, lists of
+  cases, which control sits where, new headings or labels for one change.
+  These go to `ARCHITECTURE.md` or the code.
+- **An issue's or hand-off's "Spec: …" lists what the change does**, not the
+  text the spec should get. Turn it into the concept.
+- **A UI tweak usually needs no spec edit at all.**
+- **Before handing off, re-read your spec diff.** If it is longer than two
+  lines, cut it down.
+
 ## What to read
 
 - `docs/chatgamelab.typ`: the spec, what the product is and does. "The spec"
