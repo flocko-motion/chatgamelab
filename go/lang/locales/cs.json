@@ -726,6 +726,41 @@
           "responseCount-desc": "Nejvíce odpovědí"
         },
         "summary": "Otázky: {{questions}} · Odpovědi: {{responses}}"
+      },
+      "responses": {
+        "answers": "Odpovědi",
+        "deleteAll": {
+          "message": "Počet zpětných vazeb, které zobrazuje aktuální filtr: {{count}}. Smazat všechny? Toto nelze vrátit.",
+          "title": "Smazat filtrované"
+        },
+        "deleteOne": {
+          "message": "Smazat zpětnou vazbu ke hře „{{game}}“ z {{time}}? Toto nelze vrátit.",
+          "title": "Smazat zpětnou vazbu"
+        },
+        "download": "Stáhnout",
+        "empty": "Zatím žádná zpětná vazba.",
+        "form": "Formulář",
+        "game": "Hra",
+        "loadError": "Zpětnou vazbu se nepodařilo načíst.",
+        "log": "Protokol",
+        "noAnswers": "Nebyla zodpovězena žádná otázka.",
+        "noResults": "Žádná zpětná vazba neodpovídá vašim filtrům.",
+        "organisation": "Organizace",
+        "session": "Sezení",
+        "shared": "Sdíleno",
+        "sort": {
+          "createdAt-asc": "Čas (nejstarší)",
+          "createdAt-desc": "Čas (nejnovější)",
+          "form-asc": "Formulář (A–Z)",
+          "form-desc": "Formulář (Z–A)",
+          "game-asc": "Hra (A–Z)",
+          "game-desc": "Hra (Z–A)",
+          "workshop-asc": "Workshop (A–Z)",
+          "workshop-desc": "Workshop (Z–A)"
+        },
+        "time": "Čas",
+        "transcript": "Přepis",
+        "workshop": "Workshop"
       }
     },
     "footer": {

@@ -5,6 +5,8 @@
 package wire
 
 import (
+	"slices"
+	"strings"
 	"time"
 
 	"cgl/core"
@@ -101,6 +103,19 @@ type FeedbackResponseDetailView struct {
 	Log        *string `json:"log,omitempty"`
 }
 
+// FeedbackResponseChoicesView is what a list of responses can be narrowed to.
+type FeedbackResponseChoicesView struct {
+	Forms     []FeedbackFormChoice `json:"forms"`
+	Workshops []NamedRef           `json:"workshops"`
+}
+
+// FeedbackFormChoice is a form with responses.
+type FeedbackFormChoice struct {
+	NamedRef
+	// Institution is whose form it is; absent: the site's.
+	Institution *NamedRef `json:"institution,omitempty"`
+}
+
 // SessionFeedbackView is a session's feedback for its player.
 type SessionFeedbackView struct {
 	// Form is the form that applies; absent: the session has no feedback.
@@ -148,6 +163,32 @@ func FeedbackFormViewPageOf(p core.Page[*core.FeedbackForm], err error) (Page[Fe
 // FeedbackResponseViewPageOf converts a page of responses.
 func FeedbackResponseViewPageOf(p core.Page[*core.FeedbackResponse], err error) (Page[FeedbackResponseView], error) {
 	return pageOf(p, err, feedbackResponseView)
+}
+
+// FeedbackResponseChoicesViewOf gathers the forms and workshops of responses
+// listed newest first; one named differently over time goes by its last name.
+func FeedbackResponseChoicesViewOf(p core.Page[*core.FeedbackResponse], err error) (FeedbackResponseChoicesView, error) {
+	if err != nil {
+		return FeedbackResponseChoicesView{}, err
+	}
+	v := FeedbackResponseChoicesView{Forms: []FeedbackFormChoice{}, Workshops: []NamedRef{}}
+	seen := map[uuid.UUID]bool{}
+	for _, r := range p.Items {
+		if !seen[r.FormID] {
+			seen[r.FormID] = true
+			v.Forms = append(v.Forms, FeedbackFormChoice{
+				NamedRef: NamedRef{ID: r.FormID, Name: r.FormName}, Institution: namedRef(r.OrganisationID, r.OrganisationName),
+			})
+		}
+		if w := namedRef(r.WorkshopID, r.WorkshopName); w != nil && !seen[w.ID] {
+			seen[w.ID] = true
+			v.Workshops = append(v.Workshops, *w)
+		}
+	}
+	byName := func(a, b NamedRef) int { return strings.Compare(strings.ToLower(a.Name), strings.ToLower(b.Name)) }
+	slices.SortStableFunc(v.Forms, func(a, b FeedbackFormChoice) int { return byName(a.NamedRef, b.NamedRef) })
+	slices.SortStableFunc(v.Workshops, byName)
+	return v, nil
 }
 
 // FeedbackResponseDetailViewOf converts one response with what it says.

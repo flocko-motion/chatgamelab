@@ -726,6 +726,41 @@
           "responseCount-desc": "Mais respostas"
         },
         "summary": "Perguntas: {{questions}} · Respostas: {{responses}}"
+      },
+      "responses": {
+        "answers": "Respostas",
+        "deleteAll": {
+          "message": "Feedbacks exibidos pelo filtro atual: {{count}}. Excluir todos? Isto não pode ser desfeito.",
+          "title": "Excluir filtrados"
+        },
+        "deleteOne": {
+          "message": "Excluir o feedback sobre \"{{game}}\" de {{time}}? Isto não pode ser desfeito.",
+          "title": "Excluir feedback"
+        },
+        "download": "Baixar",
+        "empty": "Ainda não há feedback.",
+        "form": "Formulário",
+        "game": "Jogo",
+        "loadError": "Falha ao carregar o feedback.",
+        "log": "Registro",
+        "noAnswers": "Nenhuma pergunta foi respondida.",
+        "noResults": "Nenhum feedback corresponde aos seus filtros.",
+        "organisation": "Organização",
+        "session": "Sessão",
+        "shared": "Compartilhada",
+        "sort": {
+          "createdAt-asc": "Horário (Mais antigo)",
+          "createdAt-desc": "Horário (Mais recente)",
+          "form-asc": "Formulário (A-Z)",
+          "form-desc": "Formulário (Z-A)",
+          "game-asc": "Jogo (A-Z)",
+          "game-desc": "Jogo (Z-A)",
+          "workshop-asc": "Workshop (A-Z)",
+          "workshop-desc": "Workshop (Z-A)"
+        },
+        "time": "Horário",
+        "transcript": "Transcrição",
+        "workshop": "Workshop"
       }
     },
     "footer": {

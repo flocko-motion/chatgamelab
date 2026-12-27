@@ -726,6 +726,41 @@
           "responseCount-desc": "Flest besvarelser"
         },
         "summary": "Spørgsmål: {{questions}} · Besvarelser: {{responses}}"
+      },
+      "responses": {
+        "answers": "Svar",
+        "deleteAll": {
+          "message": "Antal besvarelser, som det aktuelle filter viser: {{count}}. Vil du slette dem alle? Dette kan ikke fortrydes.",
+          "title": "Slet filtrerede"
+        },
+        "deleteOne": {
+          "message": "Vil du slette feedbacken om \"{{game}}\" fra {{time}}? Dette kan ikke fortrydes.",
+          "title": "Slet feedback"
+        },
+        "download": "Download",
+        "empty": "Ingen feedback endnu.",
+        "form": "Formular",
+        "game": "Spil",
+        "loadError": "Feedbacken kunne ikke indlæses.",
+        "log": "Log",
+        "noAnswers": "Ingen spørgsmål blev besvaret.",
+        "noResults": "Ingen feedback matcher dine filtre.",
+        "organisation": "Organisation",
+        "session": "Session",
+        "shared": "Delt",
+        "sort": {
+          "createdAt-asc": "Tid (ældste)",
+          "createdAt-desc": "Tid (nyeste)",
+          "form-asc": "Formular (A-Å)",
+          "form-desc": "Formular (Å-A)",
+          "game-asc": "Spil (A-Å)",
+          "game-desc": "Spil (Å-A)",
+          "workshop-asc": "Workshop (A-Å)",
+          "workshop-desc": "Workshop (Å-A)"
+        },
+        "time": "Tid",
+        "transcript": "Transskription",
+        "workshop": "Workshop"
       }
     },
     "footer": {

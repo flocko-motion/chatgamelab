@@ -726,6 +726,41 @@
           "responseCount-desc": "Najviac odpovedí"
         },
         "summary": "Otázky: {{questions}} · Odpovede: {{responses}}"
+      },
+      "responses": {
+        "answers": "Odpovede",
+        "deleteAll": {
+          "message": "Počet spätných väzieb, ktoré zobrazuje aktuálny filter: {{count}}. Vymazať všetky? Toto nie je možné vrátiť späť.",
+          "title": "Vymazať filtrované"
+        },
+        "deleteOne": {
+          "message": "Vymazať spätnú väzbu k hre „{{game}}“ z {{time}}? Toto nie je možné vrátiť späť.",
+          "title": "Vymazať spätnú väzbu"
+        },
+        "download": "Stiahnuť",
+        "empty": "Zatiaľ žiadna spätná väzba.",
+        "form": "Formulár",
+        "game": "Hra",
+        "loadError": "Spätnú väzbu sa nepodarilo načítať.",
+        "log": "Protokol",
+        "noAnswers": "Nebola zodpovedaná žiadna otázka.",
+        "noResults": "Žiadna spätná väzba nezodpovedá vašim filtrom.",
+        "organisation": "Organizácia",
+        "session": "Relácia",
+        "shared": "Zdieľaná",
+        "sort": {
+          "createdAt-asc": "Čas (najstaršie)",
+          "createdAt-desc": "Čas (najnovšie)",
+          "form-asc": "Formulár (A-Z)",
+          "form-desc": "Formulár (Z-A)",
+          "game-asc": "Hra (A-Z)",
+          "game-desc": "Hra (Z-A)",
+          "workshop-asc": "Workshop (A-Z)",
+          "workshop-desc": "Workshop (Z-A)"
+        },
+        "time": "Čas",
+        "transcript": "Prepis",
+        "workshop": "Workshop"
       }
     },
     "footer": {

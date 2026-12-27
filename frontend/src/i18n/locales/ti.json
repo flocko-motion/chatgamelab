@@ -726,6 +726,41 @@
           "responseCount-desc": "ብዙሕ መልስታት"
         },
         "summary": "ሕቶታት: {{questions}} · መልስታት: {{responses}}"
+      },
+      "responses": {
+        "answers": "መልስታት",
+        "deleteAll": {
+          "message": "እዚ ናይ ሕጂ መጻረዪ ዘርእዮም ርእይቶታት፦ {{count}}። ኩሎም ክድምሰሱ ድዮም? እዚ ክምለስ ኣይክእልን እዩ።",
+          "title": "ዝተጻረዩ ደምስስ"
+        },
+        "deleteOne": {
+          "message": "ናይ {{time}} ርእይቶ ብዛዕባ \"{{game}}\" ክድምሰስ ድዩ? እዚ ክምለስ ኣይክእልን እዩ።",
+          "title": "ርእይቶ ደምስስ"
+        },
+        "download": "ኣውርድ",
+        "empty": "ክሳብ ሕጂ ርእይቶ የለን።",
+        "form": "ቅጥዒ",
+        "game": "ጸወታ",
+        "loadError": "ርእይቶታት ክጽዓን ኣይከኣለን።",
+        "log": "መዝገብ",
+        "noAnswers": "ዝተመለሰ ሕቶ የለን።",
+        "noResults": "ምስ መጻረዪታትኩም ዝሰማማዕ ርእይቶ የለን።",
+        "organisation": "ማሕበር",
+        "session": "ክፍለ-ግዜ",
+        "shared": "ዝተኻፈለ",
+        "sort": {
+          "createdAt-asc": "ግዜ (ዝኣረገ)",
+          "createdAt-desc": "ግዜ (ሓድሽ)",
+          "form-asc": "ቅጥዒ (A-Z)",
+          "form-desc": "ቅጥዒ (Z-A)",
+          "game-asc": "ጸወታ (A-Z)",
+          "game-desc": "ጸወታ (Z-A)",
+          "workshop-asc": "ስልጠና (A-Z)",
+          "workshop-desc": "ስልጠና (Z-A)"
+        },
+        "time": "ግዜ",
+        "transcript": "ጽሑፍ ዘረባ",
+        "workshop": "ስልጠና"
       }
     },
     "footer": {

@@ -32,6 +32,7 @@ import {
   FilterBar,
   FilterMultiSelect,
   FilterSegmentedControl,
+  FilterSelect,
   FilterToggles,
   SearchInput,
   SortSelector,
@@ -129,7 +130,7 @@ export function ListTable<T, F extends string, S extends string>({
   compact = false,
   optionLook,
 }: ListTableProps<T, F, S>) {
-  const { preset } = list;
+  const { preset, query } = list;
   const { t } = useTranslation(["common", ...presetNamespaces(preset)]);
   const label = (option: { label?: string; text?: string }) =>
     option.text ?? (option.label ? t(option.label) : "");
@@ -147,11 +148,28 @@ export function ListTable<T, F extends string, S extends string>({
     if (next.length === 0) return;
     list.setPicks((next.length === allPicks.length ? [] : next) as never);
   };
+  // Each dropdown holds one of the picks; a new choice replaces its own.
+  const selects = (preset.selects ?? []).map((select) => {
+    const options = select.options.map((o) => ({ value: o.value, label: label(o) }));
+    const mine = (v: string) => options.some((o) => o.value === v);
+    const picks: readonly string[] = query.picked;
+    return (
+      <FilterSelect
+        key={select.label}
+        label={t(select.label)}
+        anyLabel={t("list.clearPicks")}
+        options={options}
+        value={picks.find(mine) ?? null}
+        onChange={(v) =>
+          list.setPicks([...picks.filter((p) => !mine(p)), ...(v ? [v] : [])] as never)
+        }
+      />
+    );
+  });
   const sorts = preset.sorts
     .filter((s) => s.label)
     .map((s) => ({ by: s.by, dir: s.dir, label: label(s) }));
   const { isMobile } = useResponsiveDesign();
-  const { query } = list;
   // Cards have no headers: their sorts and shortcuts go to the toolbar.
   const cards = isMobile || layout === "grid";
 
@@ -260,7 +278,13 @@ export function ListTable<T, F extends string, S extends string>({
 
   return (
     <div className={classes.root}>
-      <Group justify="space-between" wrap={isMobile ? "nowrap" : "wrap"} gap="sm">
+      {/* Dropdowns beside the search have their label above, so the rest lines up with their fields. */}
+      <Group
+        justify="space-between"
+        align={selects.length > 0 && !isMobile ? "flex-end" : "center"}
+        wrap={isMobile ? "nowrap" : "wrap"}
+        gap="sm"
+      >
         {/* Left: what narrows and orders the list. On a phone (cards, no
             headers) also the header shortcuts, the order and the search, each
             an icon: star, filter, sort, search. There the group takes the
@@ -291,6 +315,7 @@ export function ListTable<T, F extends string, S extends string>({
               clearLabel={t("list.clearPicks")}
             />
           )}
+          {!isMobile && selects}
           {filters.length > 1 && (
             <FilterSegmentedControl<F>
               value={query.filter}
@@ -314,6 +339,8 @@ export function ListTable<T, F extends string, S extends string>({
           {actions}
         </Group>
       </Group>
+      {/* On a phone the dropdowns take a line each: they show a name. */}
+      {isMobile && selects.length > 0 && <Stack gap="xs">{selects}</Stack>}
 
       <div>{body}</div>
 
@@ -615,6 +642,7 @@ function presetNamespaces(preset: List<unknown>["preset"]): string[] {
     ...(preset.toggles ?? []).map((o) => o.label),
     preset.multiFilter?.label,
     ...(preset.multiFilter?.options ?? []).map((o) => o.label),
+    ...(preset.selects ?? []).map((s) => s.label),
     ...preset.sorts.map((s) => s.label),
   ];
   const namespaces = keys.flatMap((k) => (k && k.includes(":") ? [k.split(":")[0]] : []));

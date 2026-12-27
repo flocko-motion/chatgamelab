@@ -726,6 +726,41 @@
           "responseCount-desc": "Meiste Antwortn"
         },
         "summary": "Fragen: {{questions}} · Antwortn: {{responses}}"
+      },
+      "responses": {
+        "answers": "Antwortn",
+        "deleteAll": {
+          "message": "Rückmeldunga, de da aktuelle Filter zoagt: {{count}}. Olle löschn? Des lasst si nimma rückgängig macha.",
+          "title": "Gfilterte löschn"
+        },
+        "deleteOne": {
+          "message": "Des Feedback zu „{{game}}“ vom {{time}} löschn? Des lasst si nimma rückgängig macha.",
+          "title": "Feedback löschn"
+        },
+        "download": "Runterladen",
+        "empty": "No koa Feedback.",
+        "form": "Formular",
+        "game": "Spui",
+        "loadError": "Des Feedback hod ned glodn wern kenna.",
+        "log": "Protokoll",
+        "noAnswers": "Koa Frog is beantwort worn.",
+        "noResults": "Koa Feedback passt zu deine Filter.",
+        "organisation": "Organisation",
+        "session": "Session",
+        "shared": "Teilt",
+        "sort": {
+          "createdAt-asc": "Zeit (oideste)",
+          "createdAt-desc": "Zeit (neiste)",
+          "form-asc": "Formular (A-Z)",
+          "form-desc": "Formular (Z-A)",
+          "game-asc": "Spui (A-Z)",
+          "game-desc": "Spui (Z-A)",
+          "workshop-asc": "Workshop (A-Z)",
+          "workshop-desc": "Workshop (Z-A)"
+        },
+        "time": "Zeit",
+        "transcript": "Transkript",
+        "workshop": "Workshop"
       }
     },
     "footer": {

@@ -2136,6 +2136,41 @@
         "privacyNote": "Please don't enter anything private here, such as your full name, address or phone number.",
         "consentText": "I agree that the conversation so far, including what I wrote, and technical details of this session are stored permanently with my feedback. The owner of this form and the operator of this site can read them.",
         "privacyPolicy": "More on this in the privacy policy: {{url}}"
+      },
+      "responses": {
+        "time": "Time",
+        "form": "Form",
+        "organisation": "Organization",
+        "workshop": "Workshop",
+        "game": "Game",
+        "session": "Session",
+        "shared": "Shared",
+        "answers": "Answers",
+        "transcript": "Transcript",
+        "log": "Log",
+        "noAnswers": "No question was answered.",
+        "empty": "No feedback yet.",
+        "noResults": "No feedback matches your filters.",
+        "loadError": "Failed to load the feedback.",
+        "download": "Download",
+        "deleteOne": {
+          "title": "Delete feedback",
+          "message": "Delete the feedback on “{{game}}” from {{time}}? This cannot be undone."
+        },
+        "deleteAll": {
+          "title": "Delete filtered",
+          "message": "Feedback the current filter shows: {{count}}. Delete all of it? This cannot be undone."
+        },
+        "sort": {
+          "createdAt-desc": "Time (Newest)",
+          "createdAt-asc": "Time (Oldest)",
+          "form-asc": "Form (A-Z)",
+          "form-desc": "Form (Z-A)",
+          "workshop-asc": "Workshop (A-Z)",
+          "workshop-desc": "Workshop (Z-A)",
+          "game-asc": "Game (A-Z)",
+          "game-desc": "Game (Z-A)"
+        }
       }
     }
   },

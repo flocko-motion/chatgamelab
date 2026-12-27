@@ -5,8 +5,11 @@
 package testutil
 
 import (
+	"context"
 	"crypto/sha256"
 	"fmt"
+	"net/http"
+	"net/url"
 
 	"cgl/apiclient"
 
@@ -170,6 +173,37 @@ func (c caller) ListFeedbackResponsesPage(q ListQuery) (FeedbackResponsePage, er
 	}))
 }
 
+// FeedbackResponseChoices is the forms and workshops the responses can be
+// narrowed to, by name.
+func (c caller) FeedbackResponseChoices() (forms, workshops []string, err error) {
+	v, err := decode[apiclient.FeedbackResponseChoicesView](c.api.GetApiFeedbackResponsesChoicesWithResponse(ctx()))
+	for _, f := range v.Forms {
+		forms = append(forms, f.Name)
+	}
+	for _, w := range v.Workshops {
+		workshops = append(workshops, w.Name)
+	}
+	return forms, workshops, err
+}
+
+// DownloadFeedback is the zip of the responses the filters keep: its files'
+// texts by name.
+func (c caller) DownloadFeedback(filters ...string) (map[string]string, error) {
+	r, err := c.api.GetApiFeedbackResponsesZipWithResponse(ctx(), func(_ context.Context, req *http.Request) error {
+		req.URL.RawQuery = url.Values{"filter": filters}.Encode()
+		return nil
+	})
+	if err := done(r, err); err != nil {
+		return nil, err
+	}
+	_, files, err := CglFiles(r.Body)
+	texts := map[string]string{}
+	for name, data := range files {
+		texts[name] = string(data)
+	}
+	return texts, err
+}
+
 // GetFeedbackResponse is one response with what it says.
 func (c caller) GetFeedbackResponse(responseID string) (FeedbackResponseDetail, error) {
 	return decode[FeedbackResponseDetail](c.api.GetApiFeedbackResponsesIdWithResponse(ctx(), responseID))
@@ -186,6 +220,13 @@ func (c caller) DeleteFeedbackResponses(filters ...string) (int, error) {
 	resp, err := decode[apiclient.FeedbackResponsesDeletedResp](c.api.DeleteApiFeedbackResponsesWithResponse(ctx(),
 		&apiclient.DeleteApiFeedbackResponsesParams{Filter: nonEmpty(filters)}))
 	return resp.Deleted, err
+}
+
+// DeleteCountedFeedbackResponses deletes every response the filters keep, if
+// they are as many as counted.
+func (c caller) DeleteCountedFeedbackResponses(count int, filters ...string) error {
+	return done(c.api.DeleteApiFeedbackResponsesWithResponse(ctx(),
+		&apiclient.DeleteApiFeedbackResponsesParams{Filter: nonEmpty(filters), Count: &count}))
 }
 
 // PublicSessionID is the hash a session is known by to those who may not

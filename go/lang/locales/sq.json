@@ -726,6 +726,41 @@
           "responseCount-desc": "Më shumë përgjigje"
         },
         "summary": "Pyetje: {{questions}} · Përgjigje: {{responses}}"
+      },
+      "responses": {
+        "answers": "Përgjigjet",
+        "deleteAll": {
+          "message": "Komente që shfaq filtri aktual: {{count}}. Të fshihen të gjitha? Kjo nuk mund të zhbëhet.",
+          "title": "Fshi të filtruarat"
+        },
+        "deleteOne": {
+          "message": "Të fshihet komenti për \"{{game}}\" i datës {{time}}? Kjo nuk mund të zhbëhet.",
+          "title": "Fshi komentin"
+        },
+        "download": "Shkarko",
+        "empty": "Ende nuk ka komente.",
+        "form": "Formulari",
+        "game": "Lojë",
+        "loadError": "Komentet nuk mund të ngarkoheshin.",
+        "log": "Regjistri",
+        "noAnswers": "Asnjë pyetje nuk mori përgjigje.",
+        "noResults": "Asnjë koment nuk përputhet me filtrat tuaj.",
+        "organisation": "Organizata",
+        "session": "Sesioni",
+        "shared": "I ndarë",
+        "sort": {
+          "createdAt-asc": "Koha (më e vjetra)",
+          "createdAt-desc": "Koha (më e reja)",
+          "form-asc": "Formulari (A-Z)",
+          "form-desc": "Formulari (Z-A)",
+          "game-asc": "Lojë (A-Z)",
+          "game-desc": "Lojë (Z-A)",
+          "workshop-asc": "Punëtori (A-Z)",
+          "workshop-desc": "Punëtori (Z-A)"
+        },
+        "time": "Koha",
+        "transcript": "Transkripti",
+        "workshop": "Punëtori"
       }
     },
     "footer": {

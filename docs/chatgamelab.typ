@@ -523,7 +523,8 @@ A session's usage outlives the session, its game, its key and its player's
 account.
 
 A player's feedback on a session also outlives it. It is stored without their
-account and, if they agree, with a detailed log of the session.
+account and, if they agree, with a detailed log of the session. Head and staff
+read, download and delete the feedback on their organisation's forms, admins all.
 
 == Open questions
 

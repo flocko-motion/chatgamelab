@@ -726,6 +726,41 @@
           "responseCount-desc": "Flest inskickade svar"
         },
         "summary": "Frågor: {{questions}} · Inskickade svar: {{responses}}"
+      },
+      "responses": {
+        "answers": "Svar",
+        "deleteAll": {
+          "message": "Antal svar som det aktuella filtret visar: {{count}}. Ta bort alla? Detta kan inte ångras.",
+          "title": "Ta bort filtrerade"
+        },
+        "deleteOne": {
+          "message": "Ta bort feedbacken om \"{{game}}\" från {{time}}? Detta kan inte ångras.",
+          "title": "Ta bort feedback"
+        },
+        "download": "Ladda ner",
+        "empty": "Ingen feedback ännu.",
+        "form": "Formulär",
+        "game": "Spel",
+        "loadError": "Feedbacken kunde inte laddas.",
+        "log": "Logg",
+        "noAnswers": "Ingen fråga besvarades.",
+        "noResults": "Ingen feedback matchar dina filter.",
+        "organisation": "Organisation",
+        "session": "Session",
+        "shared": "Delad",
+        "sort": {
+          "createdAt-asc": "Tid (äldst)",
+          "createdAt-desc": "Tid (nyast)",
+          "form-asc": "Formulär (A-Ö)",
+          "form-desc": "Formulär (Ö-A)",
+          "game-asc": "Spel (A-Ö)",
+          "game-desc": "Spel (Ö-A)",
+          "workshop-asc": "Workshop (A-Ö)",
+          "workshop-desc": "Workshop (Ö-A)"
+        },
+        "time": "Tid",
+        "transcript": "Utskrift",
+        "workshop": "Workshop"
       }
     },
     "footer": {

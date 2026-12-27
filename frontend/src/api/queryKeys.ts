@@ -108,6 +108,13 @@ export const queryKeys = {
   feedbackForms: ["feedbackForms"] as const,
   feedbackForm: (id: string) => ["feedbackForm", id] as const,
 
+  // Feedback: the responses players gave
+  feedbackResponses: ["feedbackResponses"] as const,
+  feedbackResponseList: (params: Record<string, unknown>) =>
+    ["feedbackResponses", "list", params] as const,
+  feedbackResponseChoices: ["feedbackResponses", "choices"] as const,
+  feedbackResponse: (id: string) => ["feedbackResponses", "one", id] as const,
+
   // System
   version: ["version"] as const,
   serverStatus: ["serverStatus"] as const,

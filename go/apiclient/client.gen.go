@@ -1551,6 +1551,13 @@ type FeedbackAnswerView struct {
 	Values     []string             `json:"values"`
 }
 
+// FeedbackFormChoice defines model for FeedbackFormChoice.
+type FeedbackFormChoice struct {
+	Id          openapi_types.UUID `json:"id"`
+	Institution *NamedRef          `json:"institution,omitempty"`
+	Name        string             `json:"name"`
+}
+
 // FeedbackFormFilter defines model for FeedbackFormFilter.
 type FeedbackFormFilter string
 
@@ -1597,6 +1604,12 @@ type FeedbackQuestionView struct {
 	Options  []string             `json:"options"`
 	Remember bool                 `json:"remember"`
 	Text     string               `json:"text"`
+}
+
+// FeedbackResponseChoicesView defines model for FeedbackResponseChoicesView.
+type FeedbackResponseChoicesView struct {
+	Forms     []FeedbackFormChoice `json:"forms"`
+	Workshops []NamedRef           `json:"workshops"`
 }
 
 // FeedbackResponseDetailView defines model for FeedbackResponseDetailView.
@@ -3605,6 +3618,7 @@ type GetApiFeedbackFormsParams struct {
 type DeleteApiFeedbackResponsesParams struct {
 	Filter *[]string `form:"filter,omitempty" json:"filter,omitempty"`
 	Search *string   `form:"search,omitempty" json:"search,omitempty"`
+	Count  *int      `form:"count,omitempty" json:"count,omitempty"`
 }
 
 // GetApiFeedbackResponsesParams defines parameters for GetApiFeedbackResponses.
@@ -4724,7 +4738,9 @@ type ClientInterface interface {
 	// DeleteApiFeedbackResponses Deletes every feedback response the list
 	//
 	// shows for the same filter and search, of those the caller may delete.
-	// Without either it is refused (400).
+	// Without either it is refused (400). With the count the caller agreed to,
+	// it is refused (409, conflict) once the list shows another number: a
+	// response that came in meanwhile is not deleted unseen.
 	//
 	// Corresponds with DELETE /api/feedback/responses (the `DeleteApiFeedbackResponses` operationId).
 	DeleteApiFeedbackResponses(ctx context.Context, params *DeleteApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -4736,6 +4752,25 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
 	GetApiFeedbackResponses(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiFeedbackResponsesChoices Returns the forms and workshops of the
+	//
+	// feedback responses the caller may list, by name: what the list's filters
+	// can name. A workshop deleted since is among them.
+	//
+	// Corresponds with GET /api/feedback/responses/choices (the `GetApiFeedbackResponsesChoices` operationId).
+	GetApiFeedbackResponsesChoices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiFeedbackResponsesZip Downloads feedback responses as a zip.
+	//
+	// It takes the list's filter and search as query parameters and holds every
+	// response the list shows for them: <id>.yaml each, <id>.transcript.txt and
+	// <id>.log.txt where the session was shared, responses.csv with all of them
+	// as one table, and README.txt, which explains the files. <id> is the
+	// response's id.
+	//
+	// Corresponds with GET /api/feedback/responses/zip (the `GetApiFeedbackResponsesZip` operationId).
+	GetApiFeedbackResponsesZip(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteApiFeedbackResponsesId Deletes one feedback response.
 	//
@@ -7974,7 +8009,9 @@ func (c *Client) PutApiFeedbackFormsId(ctx context.Context, id string, body PutA
 // DeleteApiFeedbackResponses Deletes every feedback response the list
 //
 // shows for the same filter and search, of those the caller may delete.
-// Without either it is refused (400).
+// Without either it is refused (400). With the count the caller agreed to,
+// it is refused (409, conflict) once the list shows another number: a
+// response that came in meanwhile is not deleted unseen.
 //
 // Corresponds with DELETE /api/feedback/responses (the `DeleteApiFeedbackResponses` operationId).
 func (c *Client) DeleteApiFeedbackResponses(ctx context.Context, params *DeleteApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -7997,6 +8034,45 @@ func (c *Client) DeleteApiFeedbackResponses(ctx context.Context, params *DeleteA
 // Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
 func (c *Client) GetApiFeedbackResponses(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetApiFeedbackResponsesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiFeedbackResponsesChoices Returns the forms and workshops of the
+//
+// feedback responses the caller may list, by name: what the list's filters
+// can name. A workshop deleted since is among them.
+//
+// Corresponds with GET /api/feedback/responses/choices (the `GetApiFeedbackResponsesChoices` operationId).
+func (c *Client) GetApiFeedbackResponsesChoices(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiFeedbackResponsesChoicesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiFeedbackResponsesZip Downloads feedback responses as a zip.
+//
+// It takes the list's filter and search as query parameters and holds every
+// response the list shows for them: <id>.yaml each, <id>.transcript.txt and
+// <id>.log.txt where the session was shared, responses.csv with all of them
+// as one table, and README.txt, which explains the files. <id> is the
+// response's id.
+//
+// Corresponds with GET /api/feedback/responses/zip (the `GetApiFeedbackResponsesZip` operationId).
+func (c *Client) GetApiFeedbackResponsesZip(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiFeedbackResponsesZipRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -13857,6 +13933,18 @@ func NewDeleteApiFeedbackResponsesRequest(server string, params *DeleteApiFeedba
 
 		}
 
+		if params.Count != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "count", *params.Count, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -13975,6 +14063,60 @@ func NewGetApiFeedbackResponsesRequest(server string, params *GetApiFeedbackResp
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiFeedbackResponsesChoicesRequest constructs an http.Request for the GetApiFeedbackResponsesChoices method
+func NewGetApiFeedbackResponsesChoicesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/responses/choices")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiFeedbackResponsesZipRequest constructs an http.Request for the GetApiFeedbackResponsesZip method
+func NewGetApiFeedbackResponsesZipRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/responses/zip")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -20600,7 +20742,9 @@ type ClientWithResponsesInterface interface {
 	// DeleteApiFeedbackResponsesWithResponse Deletes every feedback response the list
 	//
 	// shows for the same filter and search, of those the caller may delete.
-	// Without either it is refused (400).
+	// Without either it is refused (400). With the count the caller agreed to,
+	// it is refused (409, conflict) once the list shows another number: a
+	// response that came in meanwhile is not deleted unseen.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -20616,6 +20760,29 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
 	GetApiFeedbackResponsesWithResponse(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesResponse, error)
+
+	// GetApiFeedbackResponsesChoicesWithResponse Returns the forms and workshops of the
+	//
+	// feedback responses the caller may list, by name: what the list's filters
+	// can name. A workshop deleted since is among them.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/feedback/responses/choices (the `GetApiFeedbackResponsesChoices` operationId).
+	GetApiFeedbackResponsesChoicesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesChoicesResponse, error)
+
+	// GetApiFeedbackResponsesZipWithResponse Downloads feedback responses as a zip.
+	//
+	// It takes the list's filter and search as query parameters and holds every
+	// response the list shows for them: <id>.yaml each, <id>.transcript.txt and
+	// <id>.log.txt where the session was shared, responses.csv with all of them
+	// as one table, and README.txt, which explains the files. <id> is the
+	// response's id.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/feedback/responses/zip (the `GetApiFeedbackResponsesZip` operationId).
+	GetApiFeedbackResponsesZipWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesZipResponse, error)
 
 	// DeleteApiFeedbackResponsesIdWithResponse Deletes one feedback response.
 	//
@@ -25151,6 +25318,95 @@ func (r GetApiFeedbackResponsesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiFeedbackResponsesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiFeedbackResponsesChoicesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackResponseChoicesView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiFeedbackResponsesChoicesResponse) GetJSON200() *FeedbackResponseChoicesView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiFeedbackResponsesChoicesResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiFeedbackResponsesChoicesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiFeedbackResponsesChoicesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiFeedbackResponsesChoicesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiFeedbackResponsesChoicesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiFeedbackResponsesZipResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiFeedbackResponsesZipResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiFeedbackResponsesZipResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiFeedbackResponsesZipResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiFeedbackResponsesZipResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiFeedbackResponsesZipResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -32543,7 +32799,9 @@ func (c *ClientWithResponses) PutApiFeedbackFormsIdWithResponse(ctx context.Cont
 // DeleteApiFeedbackResponsesWithResponse Deletes every feedback response the list
 //
 // shows for the same filter and search, of those the caller may delete.
-// Without either it is refused (400).
+// Without either it is refused (400). With the count the caller agreed to,
+// it is refused (409, conflict) once the list shows another number: a
+// response that came in meanwhile is not deleted unseen.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -32570,6 +32828,41 @@ func (c *ClientWithResponses) GetApiFeedbackResponsesWithResponse(ctx context.Co
 		return nil, err
 	}
 	return ParseGetApiFeedbackResponsesResponse(rsp)
+}
+
+// GetApiFeedbackResponsesChoicesWithResponse Returns the forms and workshops of the
+//
+// feedback responses the caller may list, by name: what the list's filters
+// can name. A workshop deleted since is among them.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/feedback/responses/choices (the `GetApiFeedbackResponsesChoices` operationId).
+func (c *ClientWithResponses) GetApiFeedbackResponsesChoicesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesChoicesResponse, error) {
+	rsp, err := c.GetApiFeedbackResponsesChoices(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiFeedbackResponsesChoicesResponse(rsp)
+}
+
+// GetApiFeedbackResponsesZipWithResponse Downloads feedback responses as a zip.
+//
+// It takes the list's filter and search as query parameters and holds every
+// response the list shows for them: <id>.yaml each, <id>.transcript.txt and
+// <id>.log.txt where the session was shared, responses.csv with all of them
+// as one table, and README.txt, which explains the files. <id> is the
+// response's id.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/feedback/responses/zip (the `GetApiFeedbackResponsesZip` operationId).
+func (c *ClientWithResponses) GetApiFeedbackResponsesZipWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesZipResponse, error) {
+	rsp, err := c.GetApiFeedbackResponsesZip(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiFeedbackResponsesZipResponse(rsp)
 }
 
 // DeleteApiFeedbackResponsesIdWithResponse Deletes one feedback response.
@@ -37320,6 +37613,68 @@ func ParseGetApiFeedbackResponsesResponse(rsp *http.Response) (*GetApiFeedbackRe
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiFeedbackResponsesChoicesResponse parses an HTTP response from a GetApiFeedbackResponsesChoicesWithResponse call
+func ParseGetApiFeedbackResponsesChoicesResponse(rsp *http.Response) (*GetApiFeedbackResponsesChoicesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiFeedbackResponsesChoicesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackResponseChoicesView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiFeedbackResponsesZipResponse parses an HTTP response from a GetApiFeedbackResponsesZipWithResponse call
+func ParseGetApiFeedbackResponsesZipResponse(rsp *http.Response) (*GetApiFeedbackResponsesZipResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiFeedbackResponsesZipResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error

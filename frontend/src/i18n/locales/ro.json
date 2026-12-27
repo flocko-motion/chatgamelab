@@ -726,6 +726,41 @@
           "responseCount-desc": "Cele mai multe răspunsuri"
         },
         "summary": "Întrebări: {{questions}} · Răspunsuri: {{responses}}"
+      },
+      "responses": {
+        "answers": "Răspunsuri",
+        "deleteAll": {
+          "message": "Răspunsuri afișate de filtrul actual: {{count}}. Le ștergi pe toate? Nu poate fi anulat.",
+          "title": "Șterge cele filtrate"
+        },
+        "deleteOne": {
+          "message": "Ștergi feedbackul despre „{{game}}” din {{time}}? Nu poate fi anulat.",
+          "title": "Șterge feedbackul"
+        },
+        "download": "Descarcă",
+        "empty": "Încă nu există feedback.",
+        "form": "Formular",
+        "game": "Joc",
+        "loadError": "Feedbackul nu a putut fi încărcat.",
+        "log": "Jurnal",
+        "noAnswers": "Nu s-a răspuns la nicio întrebare.",
+        "noResults": "Niciun feedback nu corespunde filtrelor tale.",
+        "organisation": "Organizație",
+        "session": "Sesiune",
+        "shared": "Partajată",
+        "sort": {
+          "createdAt-asc": "Ora (cele mai vechi)",
+          "createdAt-desc": "Ora (cele mai noi)",
+          "form-asc": "Formular (A-Z)",
+          "form-desc": "Formular (Z-A)",
+          "game-asc": "Joc (A-Z)",
+          "game-desc": "Joc (Z-A)",
+          "workshop-asc": "Atelier (A-Z)",
+          "workshop-desc": "Atelier (Z-A)"
+        },
+        "time": "Ora",
+        "transcript": "Transcriere",
+        "workshop": "Atelier"
       }
     },
     "footer": {

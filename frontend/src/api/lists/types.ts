@@ -44,6 +44,16 @@ export interface ListMultiFilter<O extends string> {
   options: readonly ListOption<O>[];
 }
 
+/**
+ * Options of which one is picked from a dropdown, each a server filter, e.g.
+ * one per form; none picked narrows nothing. Several dropdowns combine.
+ */
+export interface ListSelect<O extends string> {
+  /** What is picked from, e.g. "Form": an i18n key (`ns:key` for another namespace). */
+  label: string;
+  options: readonly ListOption<O>[];
+}
+
 /** An order the list knows; with a label it is also offered in the sort menu. */
 export interface ListSortOption<S extends string> {
   by: S;
@@ -55,8 +65,10 @@ export interface ListSortOption<S extends string> {
 /**
  * What a list offers, in one place: its filters (one at a time, the first is
  * the default), its toggles (each on or off, combined), its multi-filter
- * (options picked together, met by any), its orders and where its query lives. A preset is declared once (module level, or memoized when
- * built from data), so it stays the same between renders.
+ * (options picked together, met by any) or its dropdowns (one option each),
+ * its orders and where its query lives. A preset is declared once (module
+ * level, or memoized when built from data), so it stays the same between
+ * renders.
  */
 export interface ListPreset<F extends string, S extends string, O extends string = never> {
   /** None: one plain list. More than one: the toolbar offers them. */
@@ -64,6 +76,8 @@ export interface ListPreset<F extends string, S extends string, O extends string
   toggles?: readonly ListOption<O>[];
   /** Options picked together (e.g. genres), beside the filters and toggles. */
   multiFilter?: ListMultiFilter<O>;
+  /** Dropdowns of one option each (e.g. a form, a workshop); a list has these or a multi-filter. */
+  selects?: readonly ListSelect<O>[];
   sorts: readonly ListSortOption<S>[];
   defaultSort: { by: S; dir: SortDir };
   /** Server filters always asked for, whatever the user picks. */

@@ -726,6 +726,41 @@
           "responseCount-desc": "Jawaabaha ugu badan"
         },
         "summary": "Su'aalo: {{questions}} · Jawaabo: {{responses}}"
+      },
+      "responses": {
+        "answers": "Jawaabaha",
+        "deleteAll": {
+          "message": "Jawaab-celinnada shaandhada hadda ay muujinayso: {{count}}. Dhammaan ma tirtiraysaa? Tani lama celin karo.",
+          "title": "Tirtir kuwa la shaandheeyay"
+        },
+        "deleteOne": {
+          "message": "Ma tirtiraysaa jawaab-celinta ku saabsan \"{{game}}\" ee {{time}}? Tani lama celin karo.",
+          "title": "Tirtir jawaab-celinta"
+        },
+        "download": "Soo dejiso",
+        "empty": "Weli jawaab-celin ma jirto.",
+        "form": "Foomka",
+        "game": "Ciyaar",
+        "loadError": "Jawaab-celinta lama soo dejin karin.",
+        "log": "Diiwaanka dhacdooyinka",
+        "noAnswers": "Su'aalna lagama jawaabin.",
+        "noResults": "Ma jirto jawaab-celin ku habboon shaandhooyinkaaga.",
+        "organisation": "Urur",
+        "session": "Kalfadhiga",
+        "shared": "La wadaagay",
+        "sort": {
+          "createdAt-asc": "Waqtiga (kuwa ugu duugo)",
+          "createdAt-desc": "Waqtiga (kuwa ugu cusboon)",
+          "form-asc": "Foomka (A-Z)",
+          "form-desc": "Foomka (Z-A)",
+          "game-asc": "Ciyaar (A-Z)",
+          "game-desc": "Ciyaar (Z-A)",
+          "workshop-asc": "Aqoon-is-weydaarsi (A-Z)",
+          "workshop-desc": "Aqoon-is-weydaarsi (Z-A)"
+        },
+        "time": "Waqtiga",
+        "transcript": "Qoraalka hadalka",
+        "workshop": "Aqoon-is-weydaarsi"
       }
     },
     "footer": {

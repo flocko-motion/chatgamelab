@@ -2,6 +2,7 @@ import { createRootRoute, Outlet, useNavigate } from "@tanstack/react-router";
 import { Center, Loader, useMantineTheme } from "@mantine/core";
 import {
   IconMessage,
+  IconMessageCircle,
   IconHome,
   IconBuilding,
   IconUsers,
@@ -231,6 +232,7 @@ function RootComponent() {
         pathname.startsWith(ROUTES.ADMIN_SERVER_SETTINGS) ||
         pathname.startsWith(ROUTES.ADMIN_ORGANIZATIONS) ||
         pathname.startsWith(ROUTES.ADMIN_USERS) ||
+        pathname.startsWith(ROUTES.ADMIN_FEEDBACK) ||
         isSiteUsage,
       children: [
         {
@@ -250,6 +252,12 @@ function RootComponent() {
           icon: <IconUsers size={18} />,
           onClick: () => navigate({ to: ROUTES.ADMIN_USERS as "/" }),
           active: pathname.startsWith(ROUTES.ADMIN_USERS),
+        },
+        {
+          label: t("orgFeedback"),
+          icon: <IconMessageCircle size={18} />,
+          onClick: () => navigate({ to: ROUTES.ADMIN_FEEDBACK as "/" }),
+          active: pathname.startsWith(ROUTES.ADMIN_FEEDBACK),
         },
         {
           label: t("usage"),

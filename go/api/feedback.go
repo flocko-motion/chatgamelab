@@ -107,6 +107,26 @@ type ListFeedbackResponsesReq struct {
 	ListParams[FeedbackResponseFilter, FeedbackResponseSort]
 }
 
+// FeedbackResponseChoicesReq asks for nothing in particular.
+type FeedbackResponseChoicesReq struct{}
+
+// FeedbackResponseChoicesResp is what the responses can be narrowed to.
+type FeedbackResponseChoicesResp = wire.FeedbackResponseChoicesView
+
+// GetFeedbackResponseChoicesEndpoint returns the forms and workshops of the
+// feedback responses the caller may list, by name: what the list's filters
+// can name. A workshop deleted since is among them.
+type GetFeedbackResponseChoicesEndpoint struct{}
+
+func (GetFeedbackResponseChoicesEndpoint) Method() string { return "GET" }
+func (GetFeedbackResponseChoicesEndpoint) Path() string   { return "/api/feedback/responses/choices" }
+func (GetFeedbackResponseChoicesEndpoint) Auth() schemafapi.AuthLevel {
+	return schemafapi.AuthRequired
+}
+func (GetFeedbackResponseChoicesEndpoint) Handle(ctx context.Context, _ FeedbackResponseChoicesReq) (FeedbackResponseChoicesResp, error) {
+	return wire.FeedbackResponseChoicesViewOf(core.List(ctx, core.FeedbackResponses, core.ListQuery{}))
+}
+
 // FeedbackResponseIDReq names a feedback response by its id.
 type FeedbackResponseIDReq struct {
 	ID string `path:"id"`
@@ -155,7 +175,9 @@ func (DeleteFeedbackResponseEndpoint) Handle(ctx context.Context, req FeedbackRe
 
 // DeleteFeedbackResponsesEndpoint deletes every feedback response the list
 // shows for the same filter and search, of those the caller may delete.
-// Without either it is refused (400).
+// Without either it is refused (400). With the count the caller agreed to,
+// it is refused (409, conflict) once the list shows another number: a
+// response that came in meanwhile is not deleted unseen.
 type DeleteFeedbackResponsesEndpoint struct{}
 
 func (DeleteFeedbackResponsesEndpoint) Method() string             { return "DELETE" }
@@ -166,12 +188,23 @@ func (DeleteFeedbackResponsesEndpoint) Handle(ctx context.Context, req DeleteFee
 	for i, f := range req.Filter {
 		filter[i] = string(f)
 	}
+	if req.Count != nil {
+		page, err := core.List(ctx, core.FeedbackResponses, core.ListQuery{Filter: filter, Search: opt(req.Search), Limit: 1})
+		if err != nil {
+			return FeedbackResponsesDeletedResp{}, err
+		}
+		if page.Total != *req.Count {
+			return FeedbackResponsesDeletedResp{}, errConflict("the number of responses has changed")
+		}
+	}
 	n, err := core.DeleteFeedbackResponses(ctx, filter, opt(req.Search))
 	return FeedbackResponsesDeletedResp{Deleted: n}, err
 }
 
-// DeleteFeedbackResponsesReq is the list's filter and search.
+// DeleteFeedbackResponsesReq is the list's filter and search, and how many
+// responses the caller expects them to show.
 type DeleteFeedbackResponsesReq struct {
 	Filter []FeedbackResponseFilter `query:"filter"`
 	Search *string                  `query:"search"`
+	Count  *int                     `query:"count"`
 }

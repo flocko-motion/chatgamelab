@@ -537,6 +537,13 @@ export interface FeedbackAnswerView {
   values: string[];
 }
 
+export interface FeedbackFormChoice {
+  /** @format uuid */
+  id: string;
+  institution?: NamedRef;
+  name: string;
+}
+
 export interface FeedbackFormView {
   /** @format date-time */
   createdAt: string;
@@ -575,6 +582,11 @@ export interface FeedbackQuestionView {
   options: string[];
   remember: boolean;
   text: string;
+}
+
+export interface FeedbackResponseChoicesView {
+  forms: FeedbackFormChoice[];
+  workshops: NamedRef[];
 }
 
 export interface FeedbackResponseDetailView {
@@ -3717,7 +3729,7 @@ export class Api<
       }),
 
     /**
-     * @description shows for the same filter and search, of those the caller may delete. Without either it is refused (400).
+     * @description shows for the same filter and search, of those the caller may delete. Without either it is refused (400). With the count the caller agreed to, it is refused (409, conflict) once the list shows another number: a response that came in meanwhile is not deleted unseen.
      *
      * @name DeleteApiFeedbackResponses
      * @summary Deletes every feedback response the list
@@ -3728,6 +3740,7 @@ export class Api<
       query?: {
         filter?: string[];
         search?: string;
+        count?: number;
       },
       params: RequestParams = {},
     ) =>
@@ -3765,6 +3778,39 @@ export class Api<
         query: query,
         secure: true,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description feedback responses the caller may list, by name: what the list's filters can name. A workshop deleted since is among them.
+     *
+     * @name GetApiFeedbackResponsesChoices
+     * @summary Returns the forms and workshops of the
+     * @request GET:/api/feedback/responses/choices
+     * @secure
+     */
+    getApiFeedbackResponsesChoices: (params: RequestParams = {}) =>
+      this.request<FeedbackResponseChoicesView, Error>({
+        path: `/api/feedback/responses/choices`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description It takes the list's filter and search as query parameters and holds every response the list shows for them: <id>.yaml each, <id>.transcript.txt and <id>.log.txt where the session was shared, responses.csv with all of them as one table, and README.txt, which explains the files. <id> is the response's id.
+     *
+     * @name GetApiFeedbackResponsesZip
+     * @summary Downloads feedback responses as a zip.
+     * @request GET:/api/feedback/responses/zip
+     * @secure
+     */
+    getApiFeedbackResponsesZip: (params: RequestParams = {}) =>
+      this.request<void, Error>({
+        path: `/api/feedback/responses/zip`,
+        method: "GET",
+        secure: true,
         ...params,
       }),
 

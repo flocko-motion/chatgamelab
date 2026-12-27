@@ -726,6 +726,41 @@
           "responseCount-desc": "回答の多い順"
         },
         "summary": "質問：{{questions}} · 回答：{{responses}}"
+      },
+      "responses": {
+        "answers": "回答",
+        "deleteAll": {
+          "message": "現在のフィルターで表示されるフィードバック：{{count}}件。すべて削除しますか？取り消せません。",
+          "title": "絞り込み結果を削除"
+        },
+        "deleteOne": {
+          "message": "{{time}}の「{{game}}」へのフィードバックを削除しますか？取り消せません。",
+          "title": "フィードバックを削除"
+        },
+        "download": "ダウンロード",
+        "empty": "フィードバックはまだありません。",
+        "form": "フォーム",
+        "game": "ゲーム",
+        "loadError": "フィードバックを読み込めませんでした。",
+        "log": "ログ",
+        "noAnswers": "回答された質問はありません。",
+        "noResults": "フィルターに一致するフィードバックはありません。",
+        "organisation": "組織",
+        "session": "セッション",
+        "shared": "共有あり",
+        "sort": {
+          "createdAt-asc": "日時（古い順）",
+          "createdAt-desc": "日時（新しい順）",
+          "form-asc": "フォーム（A-Z）",
+          "form-desc": "フォーム（Z-A）",
+          "game-asc": "ゲーム（A-Z）",
+          "game-desc": "ゲーム（Z-A）",
+          "workshop-asc": "ワークショップ（A-Z）",
+          "workshop-desc": "ワークショップ（Z-A）"
+        },
+        "time": "日時",
+        "transcript": "書き起こし",
+        "workshop": "ワークショップ"
       }
     },
     "footer": {

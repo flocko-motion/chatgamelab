@@ -726,6 +726,41 @@
           "responseCount-desc": "Najwięcej odpowiedzi"
         },
         "summary": "Pytania: {{questions}} · Odpowiedzi: {{responses}}"
+      },
+      "responses": {
+        "answers": "Odpowiedzi",
+        "deleteAll": {
+          "message": "Opinie widoczne przy bieżącym filtrze: {{count}}. Usunąć wszystkie? Tego nie można cofnąć.",
+          "title": "Usuń przefiltrowane"
+        },
+        "deleteOne": {
+          "message": "Usunąć opinię o grze „{{game}}” z {{time}}? Tego nie można cofnąć.",
+          "title": "Usuń opinię"
+        },
+        "download": "Pobierz",
+        "empty": "Nie ma jeszcze opinii.",
+        "form": "Formularz",
+        "game": "Gra",
+        "loadError": "Nie udało się wczytać opinii.",
+        "log": "Dziennik",
+        "noAnswers": "Nie odpowiedziano na żadne pytanie.",
+        "noResults": "Brak opinii pasujących do filtrów.",
+        "organisation": "Organizacja",
+        "session": "Sesja",
+        "shared": "Udostępniona",
+        "sort": {
+          "createdAt-asc": "Czas (najstarsze)",
+          "createdAt-desc": "Czas (najnowsze)",
+          "form-asc": "Formularz (A-Z)",
+          "form-desc": "Formularz (Z-A)",
+          "game-asc": "Gra (A-Z)",
+          "game-desc": "Gra (Z-A)",
+          "workshop-asc": "Warsztat (A-Z)",
+          "workshop-desc": "Warsztat (Z-A)"
+        },
+        "time": "Czas",
+        "transcript": "Transkrypcja",
+        "workshop": "Warsztat"
       }
     },
     "footer": {

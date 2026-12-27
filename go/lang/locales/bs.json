@@ -726,6 +726,41 @@
           "responseCount-desc": "Najviše odgovora"
         },
         "summary": "Pitanja: {{questions}} · Odgovori: {{responses}}"
+      },
+      "responses": {
+        "answers": "Odgovori",
+        "deleteAll": {
+          "message": "Povratne informacije koje prikazuje trenutni filter: {{count}}. Obrisati sve? Ovo se ne može poništiti.",
+          "title": "Obriši filtrirane"
+        },
+        "deleteOne": {
+          "message": "Obrisati povratnu informaciju o igri „{{game}}“ od {{time}}? Ovo se ne može poništiti.",
+          "title": "Obriši povratnu informaciju"
+        },
+        "download": "Preuzmi",
+        "empty": "Još nema povratnih informacija.",
+        "form": "Obrazac",
+        "game": "Igra",
+        "loadError": "Povratne informacije se nisu mogle učitati.",
+        "log": "Zapisnik",
+        "noAnswers": "Nijedno pitanje nije odgovoreno.",
+        "noResults": "Nijedna povratna informacija ne odgovara vašim filterima.",
+        "organisation": "Organizacija",
+        "session": "Sesija",
+        "shared": "Podijeljena",
+        "sort": {
+          "createdAt-asc": "Vrijeme (najstarije)",
+          "createdAt-desc": "Vrijeme (najnovije)",
+          "form-asc": "Obrazac (A-Ž)",
+          "form-desc": "Obrazac (Ž-A)",
+          "game-asc": "Igra (A-Ž)",
+          "game-desc": "Igra (Ž-A)",
+          "workshop-asc": "Radionica (A-Ž)",
+          "workshop-desc": "Radionica (Ž-A)"
+        },
+        "time": "Vrijeme",
+        "transcript": "Transkript",
+        "workshop": "Radionica"
       }
     },
     "footer": {
