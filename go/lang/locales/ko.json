@@ -393,7 +393,6 @@
       "serverDefault": "서버 기본값"
     },
     "allGames": {
-      "continue": "플레이",
       "copyConfirm": {
         "confirm": "게임 복사",
         "message": "이 작업을 수행하면 \"{{name}}\"의 복사본이 내 게임에 생성됩니다.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "즐겨찾기만 표시",
       "play": "플레이",
       "reportGame": "게임 신고",
-      "restart": "다시 시작",
-      "resumeChoice": {
-        "advanced": "고급 설정",
-        "continue": "계속하기",
-        "message": "이미 \"{{game}}\"을(를) 시작했습니다. 중단한 곳에서 계속할까요, 아니면 새로 시작할까요? 새로 시작하면 이전 세션이 대체됩니다.",
-        "startNew": "새로 시작",
-        "title": "계속할까요, 새로 시작할까요?"
-      },
-      "startChoice": {
-        "message": "\"{{game}}\"을(를) 현재 구성된 대로 시작하거나, 시작 전에 사용할 프롬프트를 조정하세요.",
-        "start": "시작",
-        "title": "게임을 시작할까요?"
-      },
       "title": "게임",
       "unfavorite": "즐겨찾기 해제",
       "workshop": "워크숍 / 조직"
@@ -1403,11 +1389,6 @@
         "all": "전체",
         "favorites": "즐겨찾기"
       },
-      "restartConfirm": {
-        "confirm": "다시 시작",
-        "message": "\"{{game}}\"을(를) 정말 다시 시작하시겠습니까? 현재 진행 상황을 잃게 됩니다.",
-        "title": "게임 다시 시작"
-      },
       "title": "내 게임"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "내 게임",
         "public": "공개"
       },
+      "intro": {
+        "aiNotice": "글, 그림, 음성은 AI가 만들며 오류가 있을 수 있습니다.",
+        "howItWorks": {
+          "adventure": "무엇을 할지 쓰면 AI가 이야기를 이어 갑니다. 정해진 결말은 없습니다.",
+          "discussion": "AI가 연기하는 두 캐릭터가 서로 대화합니다. 대화를 듣거나 참여해 보세요.",
+          "npc": "AI가 연기하는 캐릭터와 대화합니다. 정해진 결말은 없습니다."
+        },
+        "madeBy": "제작: {{organisation}}",
+        "madeInWorkshop": "{{organisation}}의 워크숍에서 제작"
+      },
       "launch": {
         "backToGames": "게임으로 돌아가기",
         "cannotOpen": "이 게임을 계속 진행할 수 없습니다",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "캐릭터와 실시간으로 대화하거나, 글 또는 음성으로 번갈아 진행할 수 있습니다.",
         "continue": "계속하기",
         "inProgress": "진행 중인 게임이 있습니다",
-        "inProgressHint": "중단한 지점부터 계속하거나 처음부터 다시 시작하세요.",
+        "inProgressHint": "중단한 지점부터 계속하거나 새로 시작하세요. 새로 시작하면 이전 게임이 대체됩니다.",
         "live": "실시간 대화",
         "noPlaysLeft": "이 링크의 플레이 횟수가 모두 소진되어 게임을 새로 시작할 수 없습니다.",
         "offline": "게임 서버에 연결할 수 없습니다.",
@@ -1768,7 +1759,8 @@
       "playNow": "지금 플레이",
       "selectGameTitle": "게임 선택",
       "start": {
-        "details": "설정 조정",
+        "changePrompts": "프롬프트 변경",
+        "details": "설정",
         "hideDetails": "설정 숨기기",
         "images": "이미지",
         "key": "결제 주체",

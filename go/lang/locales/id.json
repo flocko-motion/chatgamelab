@@ -393,7 +393,6 @@
       "serverDefault": "Bawaan Server"
     },
     "allGames": {
-      "continue": "Mainkan",
       "copyConfirm": {
         "confirm": "Salin Gim",
         "message": "Ini akan membuat salinan \"{{name}}\" di gim Anda.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Tampilkan hanya favorit",
       "play": "Mainkan",
       "reportGame": "Laporkan gim",
-      "restart": "Mulai Ulang",
-      "resumeChoice": {
-        "advanced": "Pengaturan lanjutan",
-        "continue": "Lanjutkan",
-        "message": "Kamu sudah memulai \"{{game}}\". Lanjutkan dari bagian terakhir, atau mulai dari awal? Memulai dari awal akan menggantikan sesi sebelumnya.",
-        "startNew": "Mulai dari awal",
-        "title": "Lanjutkan atau mulai dari awal?"
-      },
-      "startChoice": {
-        "message": "Mulai \"{{game}}\" seperti yang telah dibuat, atau sesuaikan prompt yang digunakan saat game dimulai terlebih dahulu.",
-        "start": "Mulai",
-        "title": "Mulai game?"
-      },
       "title": "Permainan",
       "unfavorite": "Hapus dari favorit",
       "workshop": "Lokakarya / Organisasi"
@@ -1403,11 +1389,6 @@
         "all": "Semua",
         "favorites": "Favorit"
       },
-      "restartConfirm": {
-        "confirm": "Mulai Ulang",
-        "message": "Apakah kamu yakin ingin memulai ulang \"{{game}}\"? Progresmu saat ini akan hilang.",
-        "title": "Mulai Ulang Game"
-      },
       "title": "Gim Saya"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Gim Saya",
         "public": "Publik"
       },
+      "intro": {
+        "aiNotice": "Teks, gambar, dan suara dibuat oleh AI dan bisa mengandung kesalahan.",
+        "howItWorks": {
+          "adventure": "Kamu menulis apa yang kamu lakukan, dan AI melanjutkan ceritanya. Tidak ada akhir yang pasti.",
+          "discussion": "Dua karakter yang dimainkan oleh AI saling berbicara. Dengarkan, atau ikut dalam percakapan.",
+          "npc": "Kamu berbicara dengan karakter yang dimainkan oleh AI. Tidak ada akhir yang pasti."
+        },
+        "madeBy": "Dibuat oleh {{organisation}}",
+        "madeInWorkshop": "Dibuat di lokakarya {{organisation}}"
+      },
       "launch": {
         "backToGames": "Kembali ke permainan",
         "cannotOpen": "Permainan ini tidak dapat dilanjutkan",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Berbicaralah langsung dengan karakter, atau bermain bergiliran dengan mengetik atau berbicara.",
         "continue": "Lanjutkan",
         "inProgress": "Anda memiliki permainan yang sedang berlangsung",
-        "inProgressHint": "Lanjutkan dari bagian terakhir, atau mulai lagi dari awal.",
+        "inProgressHint": "Lanjutkan dari bagian terakhir, atau mulai dari awal. Memulai dari awal akan menggantikan permainanmu sebelumnya.",
         "live": "Berbicara langsung",
         "noPlaysLeft": "Tautan ini tidak memiliki kesempatan bermain tersisa, jadi permainan tidak dapat dimulai dari awal.",
         "offline": "Tidak dapat terhubung ke server permainan.",
@@ -1768,7 +1759,8 @@
       "playNow": "Mainkan sekarang",
       "selectGameTitle": "Pilih Gim",
       "start": {
-        "details": "Sesuaikan pengaturan",
+        "changePrompts": "Ubah prompt",
+        "details": "Pengaturan",
         "hideDetails": "Sembunyikan pengaturan",
         "images": "Gambar",
         "key": "Dibayar oleh",

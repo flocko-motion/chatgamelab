@@ -81,6 +81,8 @@ SELECT g.*,
   w.institution_id                                                         AS workshop_organisation_id,
   cr.institution_id                                                        AS creator_organisation_id,
   o.of_own_organisation,
+  -- the organisation it was made in, the same for every caller
+  mo.name                                                                  AS made_by_organisation,
   gc.created_at                                                            AS cover_at,
   count(*) OVER ()                                                         AS total
 FROM game g
@@ -99,6 +101,8 @@ CROSS JOIN LATERAL (
   SELECT COALESCE(w.institution_id  = sqlc.narg(own_organisation)::uuid
                OR cr.institution_id = sqlc.narg(own_organisation)::uuid, false)::bool AS of_own_organisation
 ) o
+-- where it was made: its workshop's organisation before its creator's
+LEFT JOIN institution mo ON mo.id = COALESCE(w.institution_id, cr.institution_id) AND mo.deleted_at IS NULL
 LEFT JOIN game_cover gc ON gc.game_id = g.id   -- when its cover was made, not the picture
 WHERE g.deleted_at IS NULL
   AND (sqlc.narg(id)::uuid IS NULL OR g.id = sqlc.narg(id)::uuid)

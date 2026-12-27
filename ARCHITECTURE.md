@@ -250,7 +250,7 @@ That floor is enforced automatically.
   as `mayEdit`, and the edit route checks it again.
 - **Adapting the prompts before a session starts** is for admins, heads and
   staff (`core.MayPresetPrompts`): a game's view says so as
-  `mayPresetPrompts`, the portal's start choice then offers its advanced
+  `mayPresetPrompts`, the portal's play page then offers its advanced
   settings beside starting and continuing, and the session's creation
   refuses adapted prompts to anyone else.
 

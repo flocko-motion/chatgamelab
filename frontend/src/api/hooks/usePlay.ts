@@ -33,6 +33,14 @@ function playOffersQuery(target: PlayTarget) {
   };
 }
 
+/** The query for what a share link offers. */
+function shareInfoQuery(token: string) {
+  return {
+    queryKey: queryKeys.shareInfo(token),
+    queryFn: () => api.getApiPlayTokenInfo(token).then((r) => r.data),
+  };
+}
+
 const ONCE_PREFIX = "cgl.once.";
 
 /**
@@ -96,13 +104,23 @@ export function useFetchShareInfo() {
   const queryClient = useQueryClient();
   return useCallback(
     (token: string) =>
-      queryClient.fetchQuery<GuestGameInfoResp>({
-        queryKey: queryKeys.shareInfo(token),
-        queryFn: () => api.getApiPlayTokenInfo(token).then((r) => r.data),
-        staleTime: 0,
-      }),
+      queryClient.fetchQuery<GuestGameInfoResp>({ ...shareInfoQuery(token), staleTime: 0 }),
     [queryClient],
   );
+}
+
+/** What a share link offers, as a query, for showing the game it plays. */
+export function useShareInfo(token: string | undefined) {
+  return useQuery<GuestGameInfoResp>({ ...shareInfoQuery(token ?? ""), enabled: !!token });
+}
+
+/**
+ * Where the cover of a share link's game is, or null while it has none: the
+ * link opens it, without signing in.
+ */
+export function shareCoverUrl(token: string, info: Pick<GuestGameInfoResp, "coverAt">): string | null {
+  if (!info.coverAt) return null;
+  return `/api/play/${encodeURIComponent(token)}/cover?v=${encodeURIComponent(info.coverAt)}`;
 }
 
 /**

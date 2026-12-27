@@ -74,6 +74,7 @@ export {
 export {
   useUserSessions,
   useSessionGame,
+  useFetchGameSession,
   useGameSessionMap,
   useDeleteSession,
   type UseUserSessionsParams,
@@ -251,6 +252,8 @@ export {
   useCreateSession,
   useOpenSession,
   useFetchShareInfo,
+  useShareInfo,
+  shareCoverUrl,
   useFetchPlayOffers,
   useGamePlayOffers,
   type NewSession,

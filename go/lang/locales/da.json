@@ -393,7 +393,6 @@
       "serverDefault": "Serverstandard"
     },
     "allGames": {
-      "continue": "Spil",
       "copyConfirm": {
         "confirm": "Kopiér spil",
         "message": "Dette opretter en kopi af \"{{name}}\" i dine spil.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Vis kun favoritter",
       "play": "Spil",
       "reportGame": "Rapportér spil",
-      "restart": "Genstart",
-      "resumeChoice": {
-        "advanced": "Avancerede indstillinger",
-        "continue": "Fortsæt",
-        "message": "Du er allerede begyndt på \"{{game}}\". Vil du fortsætte, hvor du slap, eller starte forfra? En ny start erstatter din tidligere session.",
-        "startNew": "Start forfra",
-        "title": "Fortsætte eller starte forfra?"
-      },
-      "startChoice": {
-        "message": "Start \"{{game}}\", som det er bygget, eller tilpas først de prompts, det starter med.",
-        "start": "Start",
-        "title": "Start spillet?"
-      },
       "title": "Spil",
       "unfavorite": "Fjern fra favoritter",
       "workshop": "Workshop / Org"
@@ -1403,11 +1389,6 @@
         "all": "Alle",
         "favorites": "Favoritter"
       },
-      "restartConfirm": {
-        "confirm": "Genstart",
-        "message": "Er du sikker på, at du vil genstarte \"{{game}}\"? Dine aktuelle fremskridt går tabt.",
-        "title": "Genstart spil"
-      },
       "title": "Mine spil"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Mine spil",
         "public": "Offentlige"
       },
+      "intro": {
+        "aiNotice": "Tekster, billeder og stemmer er lavet af AI og kan indeholde fejl.",
+        "howItWorks": {
+          "adventure": "Du skriver, hvad du gør, og AI'en fortæller historien videre. Der er ingen fast slutning.",
+          "discussion": "To figurer, som AI'en spiller, taler med hinanden. Lyt med, eller deltag i samtalen.",
+          "npc": "Du taler med en figur, som AI'en spiller. Der er ingen fast slutning."
+        },
+        "madeBy": "Lavet af {{organisation}}",
+        "madeInWorkshop": "Lavet på et værksted hos {{organisation}}"
+      },
       "launch": {
         "backToGames": "Tilbage til spillene",
         "cannotOpen": "Dette spil kan ikke fortsætte",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Tal med figuren live, eller skift mellem hinanden ved at skrive eller tale.",
         "continue": "Fortsæt",
         "inProgress": "Du har et igangværende spil",
-        "inProgressHint": "Fortsæt, hvor du slap, eller begynd forfra.",
+        "inProgressHint": "Fortsæt, hvor du slap, eller begynd forfra. Hvis du begynder forfra, erstattes dit tidligere spil.",
         "live": "Tal live",
         "noPlaysLeft": "Dette link har ingen spil tilbage, så spillet kan ikke begynde på ny.",
         "offline": "Kan ikke få forbindelse til spilserveren.",
@@ -1768,7 +1759,8 @@
       "playNow": "Spil nu",
       "selectGameTitle": "Vælg et spil",
       "start": {
-        "details": "Tilpas indstillinger",
+        "changePrompts": "Skift prompts",
+        "details": "Indstillinger",
         "hideDetails": "Skjul indstillinger",
         "images": "Billeder",
         "key": "Betales af",

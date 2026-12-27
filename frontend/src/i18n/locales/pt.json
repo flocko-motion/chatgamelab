@@ -393,7 +393,6 @@
       "serverDefault": "Padrão do Servidor"
     },
     "allGames": {
-      "continue": "Jogar",
       "copyConfirm": {
         "confirm": "Copiar Jogo",
         "message": "Isto criará uma cópia de \"{{name}}\" nos seus jogos.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Mostrar apenas favoritos",
       "play": "Jogar",
       "reportGame": "Denunciar jogo",
-      "restart": "Reiniciar",
-      "resumeChoice": {
-        "advanced": "Configurações avançadas",
-        "continue": "Continuar",
-        "message": "Você já começou \"{{game}}\". Quer continuar de onde parou ou começar de novo? Começar de novo substitui sua sessão anterior.",
-        "startNew": "Começar de novo",
-        "title": "Continuar ou começar de novo?"
-      },
-      "startChoice": {
-        "message": "Inicie \"{{game}}\" tal como foi criado ou adapte primeiro os prompts com que ele começa.",
-        "start": "Iniciar",
-        "title": "Iniciar o jogo?"
-      },
       "title": "Jogos",
       "unfavorite": "Remover dos favoritos",
       "workshop": "Workshop / Org"
@@ -1403,11 +1389,6 @@
         "all": "Todos",
         "favorites": "Favoritos"
       },
-      "restartConfirm": {
-        "confirm": "Reiniciar",
-        "message": "Tem certeza de que deseja reiniciar \"{{game}}\"? Seu progresso atual será perdido.",
-        "title": "Reiniciar jogo"
-      },
       "title": "Meus Jogos"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Meus Jogos",
         "public": "Público"
       },
+      "intro": {
+        "aiNotice": "Os textos, as imagens e as vozes são criados por IA e podem conter erros.",
+        "howItWorks": {
+          "adventure": "Você escreve o que faz, e a IA continua a história. Não há um final definido.",
+          "discussion": "Duas personagens interpretadas pela IA conversam entre si. Escute ou participe da conversa.",
+          "npc": "Você conversa com uma personagem interpretada pela IA. Não há um final definido."
+        },
+        "madeBy": "Criado por {{organisation}}",
+        "madeInWorkshop": "Criado em um workshop de {{organisation}}"
+      },
       "launch": {
         "backToGames": "Voltar aos jogos",
         "cannotOpen": "Este jogo não pode continuar",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Converse com a personagem ao vivo ou jogue à vez, escrevendo ou falando.",
         "continue": "Continuar",
         "inProgress": "Você tem um jogo em andamento",
-        "inProgressHint": "Continue de onde parou ou comece novamente do início.",
+        "inProgressHint": "Continue de onde parou ou comece novamente. Começar novamente substitui seu jogo anterior.",
         "live": "Falar ao vivo",
         "noPlaysLeft": "Este link não tem mais jogadas disponíveis, então o jogo não pode começar novamente.",
         "offline": "Não foi possível conectar ao servidor do jogo.",
@@ -1768,7 +1759,8 @@
       "playNow": "Jogar agora",
       "selectGameTitle": "Selecione um Jogo",
       "start": {
-        "details": "Ajustar configurações",
+        "changePrompts": "Alterar prompts",
+        "details": "Configurações",
         "hideDetails": "Ocultar configurações",
         "images": "Imagens",
         "key": "Pago por",

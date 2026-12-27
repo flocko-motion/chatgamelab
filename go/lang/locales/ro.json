@@ -393,7 +393,6 @@
       "serverDefault": "Implicit server"
     },
     "allGames": {
-      "continue": "Joacă",
       "copyConfirm": {
         "confirm": "Copiază jocul",
         "message": "Acest lucru va crea o copie a „{{name}}” în jocurile tale.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Afișează doar favoritele",
       "play": "Joacă",
       "reportGame": "Raportează jocul",
-      "restart": "Repornește",
-      "resumeChoice": {
-        "advanced": "Setări avansate",
-        "continue": "Continuă",
-        "message": "Ai început deja „{{game}}”. Continui de unde ai rămas sau începi din nou? Începerea unei sesiuni noi o înlocuiește pe cea anterioară.",
-        "startNew": "Începe din nou",
-        "title": "Continui sau începi din nou?"
-      },
-      "startChoice": {
-        "message": "Porniți „{{game}}” așa cum a fost creat sau adaptați mai întâi prompturile cu care începe.",
-        "start": "Pornește",
-        "title": "Porniți jocul?"
-      },
       "title": "Jocuri",
       "unfavorite": "Elimină din favorite",
       "workshop": "Atelier / Org"
@@ -1403,11 +1389,6 @@
         "all": "Toate",
         "favorites": "Favorite"
       },
-      "restartConfirm": {
-        "confirm": "Repornește",
-        "message": "Sigur vrei să repornești jocul „{{game}}”? Progresul actual va fi pierdut.",
-        "title": "Repornește jocul"
-      },
       "title": "Jocurile mele"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Jocurile mele",
         "public": "Publice"
       },
+      "intro": {
+        "aiNotice": "Textele, imaginile și vocile sunt create de AI și pot conține greșeli.",
+        "howItWorks": {
+          "adventure": "Scrii ce faci, iar AI-ul continuă povestea. Nu există un final stabilit.",
+          "discussion": "Două personaje interpretate de AI vorbesc între ele. Ascultă sau alătură-te conversației.",
+          "npc": "Vorbești cu un personaj interpretat de AI. Nu există un final stabilit."
+        },
+        "madeBy": "Creat de {{organisation}}",
+        "madeInWorkshop": "Creat într-un atelier al organizației {{organisation}}"
+      },
       "launch": {
         "backToGames": "Înapoi la jocuri",
         "cannotOpen": "Acest joc nu poate continua",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Vorbește live cu personajul sau jucați pe rând, tastând sau vorbind.",
         "continue": "Continuă",
         "inProgress": "Ai un joc în desfășurare",
-        "inProgressHint": "Continuă de unde ai rămas sau începe din nou de la început.",
+        "inProgressHint": "Continuă de unde ai rămas sau începe din nou. Dacă începi din nou, jocul tău anterior este înlocuit.",
         "live": "Vorbește live",
         "noPlaysLeft": "Acest link nu mai are jocuri disponibile, așa că jocul nu poate începe din nou.",
         "offline": "Serverul jocului nu poate fi accesat.",
@@ -1768,7 +1759,8 @@
       "playNow": "Joacă acum",
       "selectGameTitle": "Selectează un joc",
       "start": {
-        "details": "Ajustează setările",
+        "changePrompts": "Modifică prompturile",
+        "details": "Setări",
         "hideDetails": "Ascunde setările",
         "images": "Imagini",
         "key": "Plătit de",

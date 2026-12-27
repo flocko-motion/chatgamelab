@@ -54,6 +54,15 @@ export function blocksContinue(problem: Problem): boolean {
 }
 
 /**
+ * Why a click on a game plays nothing: what keeps the caller from starting
+ * it, unless their own session of it can still go on; null when they can play.
+ */
+export function heldBack(subject: { readonly playability?: string }, hasSession: boolean): Problem | null {
+  const problem = unplayable(subject);
+  return problem && hasSession && !blocksContinue(problem) ? null : problem;
+}
+
+/**
  * What a failed call to the engine says: its problem, from the error body
  * the generated client throws the response with, or "offline" when nothing
  * answered.

@@ -9,7 +9,7 @@ import {
   IconEdit,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
-import { blocksContinue, unplayable } from "@/common/lib/playability";
+import { heldBack, unplayable } from "@/common/lib/playability";
 import { UnplayableNote } from "@components/UnplayableNote";
 import { GenericIconButton } from "@components/buttons";
 import type { GameView } from "@/api/types";
@@ -39,12 +39,8 @@ export interface GameCardProps {
   onEdit: () => void;
   editLabel: string;
 
-  /**
-   * A click on the tile opens the game: it starts, or, with a session of it,
-   * asks whether to continue or start anew. `canStartNew` false: only
-   * continuing is possible.
-   */
-  onOpen: (canStartNew: boolean) => void;
+  /** A click on the tile opens the game's play page. */
+  onOpen: () => void;
   playLabel: string;
 
   // The caller's session of it (optional)
@@ -83,10 +79,9 @@ export interface GameCardProps {
 /**
  * GameCard - a game as a tile in a game list
  *
- * A click on the tile opens the game: it starts, or, with a session of it,
- * asks whether to continue or start anew. The cover carries its genre, a
- * Private tag for a private game (public goes unsaid), Sponsored, and the
- * favourite star; below it the facts (plays, date), the name, who made it
+ * A click on the tile opens the game's play page. The cover carries its
+ * genre, a Private tag for a private game (public goes unsaid), Sponsored,
+ * and the favourite star; below it the facts (plays, date), the name, who made it
  * (their critter) and the description; at the foot what a click does and
  * Edit (opens it in the editor), which line up across a row. Hover lifts
  * the card with a little wobble. Compact, it is the same tile, smaller.
@@ -119,8 +114,8 @@ export function GameCard({
   const continues = hasSession;
   // A game the caller cannot start says why, and a click on it plays nothing.
   const problem = unplayable(game);
-  const held = problem !== null && (!continues || blocksContinue(problem));
-  const play = held ? undefined : () => onOpen(problem === null);
+  const held = !!heldBack(game, continues);
+  const play = held ? undefined : onOpen;
   const playText = continues ? continueLabel : playLabel;
 
   return (

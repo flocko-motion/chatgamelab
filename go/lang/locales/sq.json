@@ -393,7 +393,6 @@
       "serverDefault": "Parazgjedhja e serverit"
     },
     "allGames": {
-      "continue": "Luaj",
       "copyConfirm": {
         "confirm": "Kopjo lojën",
         "message": "Kjo do të krijojë një kopje të \"{{name}}\" te lojërat tuaja.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Shfaq vetëm të preferuarat",
       "play": "Luaj",
       "reportGame": "Raporto lojën",
-      "restart": "Rinis",
-      "resumeChoice": {
-        "advanced": "Cilësime të avancuara",
-        "continue": "Vazhdo",
-        "message": "E ke filluar tashmë \"{{game}}\". Do të vazhdosh aty ku e le, apo do të nisësh nga e para? Nisja nga e para zëvendëson sesionin e mëparshëm.",
-        "startNew": "Nis nga e para",
-        "title": "Të vazhdosh apo të nisësh nga e para?"
-      },
-      "startChoice": {
-        "message": "Niseni \"{{game}}\" siç është ndërtuar, ose përshtatni më parë udhëzimet me të cilat nis.",
-        "start": "Nis",
-        "title": "Të nisë loja?"
-      },
       "title": "Lojërat",
       "unfavorite": "Hiq nga të preferuarat",
       "workshop": "Punëtori / Org"
@@ -1403,11 +1389,6 @@
         "all": "Të gjitha",
         "favorites": "Të preferuarat"
       },
-      "restartConfirm": {
-        "confirm": "Rinis",
-        "message": "A je i sigurt që dëshiron të rinisësh \"{{game}}\"? Përparimi yt aktual do të humbasë.",
-        "title": "Rinis lojën"
-      },
       "title": "Lojërat e mia"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Lojërat e mia",
         "public": "Publike"
       },
+      "intro": {
+        "aiNotice": "Tekstet, figurat dhe zërat krijohen nga AI dhe mund të përmbajnë gabime.",
+        "howItWorks": {
+          "adventure": "Ti shkruan çfarë bën dhe AI e vazhdon historinë. Nuk ka një fund të caktuar.",
+          "discussion": "Dy personazhe që i luan AI flasin me njëri-tjetrin. Dëgjoji ose bashkoju bisedës.",
+          "npc": "Ti flet me një personazh që e luan AI. Nuk ka një fund të caktuar."
+        },
+        "madeBy": "Krijuar nga {{organisation}}",
+        "madeInWorkshop": "Krijuar në një punishte të {{organisation}}"
+      },
       "launch": {
         "backToGames": "Kthehu te lojërat",
         "cannotOpen": "Kjo lojë nuk mund të vazhdojë",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Flisni drejtpërdrejt me personazhin ose luani me radhë, duke shkruar ose duke folur.",
         "continue": "Vazhdo",
         "inProgress": "Ke një lojë në vazhdim",
-        "inProgressHint": "Vazhdo aty ku e le, ose nis nga fillimi.",
+        "inProgressHint": "Vazhdo aty ku e le, ose nis nga e para. Nisja nga e para zëvendëson lojën tënde të mëparshme.",
         "live": "Flisni drejtpërdrejt",
         "noPlaysLeft": "Ky link nuk ka më lojëra të disponueshme, ndaj loja nuk mund të nisë nga e para.",
         "offline": "Nuk mund të lidhet me serverin e lojës.",
@@ -1768,7 +1759,8 @@
       "playNow": "Luaj tani",
       "selectGameTitle": "Zgjidh një lojë",
       "start": {
-        "details": "Përshtat cilësimet",
+        "changePrompts": "Ndrysho udhëzimet",
+        "details": "Cilësimet",
         "hideDetails": "Fshih cilësimet",
         "images": "Figura",
         "key": "Paguar nga",

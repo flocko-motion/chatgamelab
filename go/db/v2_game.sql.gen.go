@@ -190,6 +190,8 @@ SELECT g.id, g.created_by, g.created_at, g.modified_by, g.modified_at, g.name, g
   w.institution_id                                                         AS workshop_organisation_id,
   cr.institution_id                                                        AS creator_organisation_id,
   o.of_own_organisation,
+  -- the organisation it was made in, the same for every caller
+  mo.name                                                                  AS made_by_organisation,
   gc.created_at                                                            AS cover_at,
   count(*) OVER ()                                                         AS total
 FROM game g
@@ -205,6 +207,7 @@ CROSS JOIN LATERAL (
   SELECT COALESCE(w.institution_id  = $26::uuid
                OR cr.institution_id = $26::uuid, false)::bool AS of_own_organisation
 ) o
+LEFT JOIN institution mo ON mo.id = COALESCE(w.institution_id, cr.institution_id) AND mo.deleted_at IS NULL
 LEFT JOIN game_cover gc ON gc.game_id = g.id   -- when its cover was made, not the picture
 WHERE g.deleted_at IS NULL
   AND ($46::uuid IS NULL OR g.id = $46::uuid)
@@ -360,6 +363,7 @@ type V2GameCardsRow struct {
 	WorkshopOrganisationID       uuid.NullUUID   `json:"workshop_organisation_id"`
 	CreatorOrganisationID        uuid.NullUUID   `json:"creator_organisation_id"`
 	OfOwnOrganisation            bool            `json:"of_own_organisation"`
+	MadeByOrganisation           sql.NullString  `json:"made_by_organisation"`
 	CoverAt                      sql.NullTime    `json:"cover_at"`
 	Total                        int64           `json:"total"`
 }
@@ -384,6 +388,7 @@ type V2GameCardsRow struct {
 // the organisation its creator is head or staff of now: their games are its too
 // "of own organisation" for games: made in one of its workshops, or by its
 // head or staff while they are; "of own organisation's workshop" is the first only
+// where it was made: its workshop's organisation before its creator's
 // paging
 func (q *Queries) V2GameCards(ctx context.Context, arg V2GameCardsParams) ([]V2GameCardsRow, error) {
 	rows, err := q.db.QueryContext(ctx, v2GameCards,
@@ -504,6 +509,7 @@ func (q *Queries) V2GameCards(ctx context.Context, arg V2GameCardsParams) ([]V2G
 			&i.WorkshopOrganisationID,
 			&i.CreatorOrganisationID,
 			&i.OfOwnOrganisation,
+			&i.MadeByOrganisation,
 			&i.CoverAt,
 			&i.Total,
 		); err != nil {

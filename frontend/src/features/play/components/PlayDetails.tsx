@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Collapse, SegmentedControl, Select, Stack, Switch } from "@mantine/core";
+import { useState, type ReactNode } from "react";
+import { Collapse, Group, SegmentedControl, Select, Stack, Switch } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { TextButton } from "@components/buttons";
 import { HelperText, Label } from "@components/typography";
@@ -10,19 +10,22 @@ import type { PlayChoiceState } from "../hooks/usePlayChoice";
  * The start panel's details, folded under its buttons: which key pays,
  * where several can, the tier, pictures, sound and push-to-talk, each within
  * what the key allows. Opening them is optional: Play starts with the defaults.
- * Nothing left to choose shows nothing.
+ * Nothing left to choose shows only the links beside.
  */
-export function PlayDetails({ play }: { play: PlayChoiceState }) {
+export function PlayDetails({ play, beside }: { play: PlayChoiceState; beside?: ReactNode }) {
   const { t } = useTranslation("common");
   const [open, setOpen] = useState(false);
   const { details, offer, offers } = play;
-  if (!details || !offer) return null;
+  if (!details || !offer) return beside ? <Group justify="center">{beside}</Group> : null;
 
   return (
     <Stack gap="xs">
-      <TextButton size="xs" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {open ? t("play.start.hideDetails") : t("play.start.details")}
-      </TextButton>
+      <Group gap="xs" justify="center" wrap="wrap">
+        <TextButton size="xs" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+          {open ? t("play.start.hideDetails") : t("play.start.details")}
+        </TextButton>
+        {beside}
+      </Group>
       <Collapse in={open}>
         <Stack gap="sm">
           {offers.length > 1 && (

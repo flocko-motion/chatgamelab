@@ -393,7 +393,6 @@
       "serverDefault": "Domyślne serwera"
     },
     "allGames": {
-      "continue": "Graj",
       "copyConfirm": {
         "confirm": "Skopiuj grę",
         "message": "To utworzy kopię \"{{name}}\" w Twoich grach.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Pokaż tylko ulubione",
       "play": "Graj",
       "reportGame": "Zgłoś grę",
-      "restart": "Uruchom ponownie",
-      "resumeChoice": {
-        "advanced": "Ustawienia zaawansowane",
-        "continue": "Kontynuuj",
-        "message": "Rozpoczęto już grę „{{game}}”. Kontynuować od miejsca, w którym przerwano, czy zacząć od nowa? Rozpoczęcie od nowa zastąpi wcześniejszą sesję.",
-        "startNew": "Zacznij od nowa",
-        "title": "Kontynuować czy zacząć od nowa?"
-      },
-      "startChoice": {
-        "message": "Uruchom „{{game}}” w obecnej formie albo najpierw dostosuj prompty, z którymi gra się rozpoczyna.",
-        "start": "Uruchom",
-        "title": "Uruchomić grę?"
-      },
       "title": "Gry",
       "unfavorite": "Usuń z ulubionych",
       "workshop": "Warsztat / Organizacja"
@@ -1403,11 +1389,6 @@
         "all": "Wszystkie",
         "favorites": "Ulubione"
       },
-      "restartConfirm": {
-        "confirm": "Uruchom ponownie",
-        "message": "Czy na pewno chcesz ponownie uruchomić grę „{{game}}”? Twój obecny postęp zostanie utracony.",
-        "title": "Uruchom ponownie grę"
-      },
       "title": "Moje gry"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Moje gry",
         "public": "Publiczne"
       },
+      "intro": {
+        "aiNotice": "Teksty, obrazy i głosy tworzy AI i mogą zawierać błędy.",
+        "howItWorks": {
+          "adventure": "Piszesz, co robisz, a AI opowiada historię dalej. Nie ma ustalonego zakończenia.",
+          "discussion": "Dwie postacie odgrywane przez AI rozmawiają ze sobą. Posłuchaj albo dołącz do rozmowy.",
+          "npc": "Rozmawiasz z postacią odgrywaną przez AI. Nie ma ustalonego zakończenia."
+        },
+        "madeBy": "Autor: {{organisation}}",
+        "madeInWorkshop": "Powstało na warsztatach organizacji {{organisation}}"
+      },
       "launch": {
         "backToGames": "Wróć do gier",
         "cannotOpen": "Nie można kontynuować tej gry",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Rozmawiaj z postacią na żywo albo graj na zmianę, pisząc lub mówiąc.",
         "continue": "Kontynuuj",
         "inProgress": "Masz rozpoczętą grę",
-        "inProgressHint": "Kontynuuj od miejsca, w którym skończyłeś, albo zacznij od początku.",
+        "inProgressHint": "Kontynuuj od miejsca, w którym przerwano grę, albo zacznij od nowa. Rozpoczęcie od nowa zastąpi wcześniejszą grę.",
         "live": "Rozmowa na żywo",
         "noPlaysLeft": "Ten link nie ma już dostępnych rozgrywek, więc nie można rozpocząć gry od nowa.",
         "offline": "Nie można połączyć się z serwerem gry.",
@@ -1768,7 +1759,8 @@
       "playNow": "Zagraj teraz",
       "selectGameTitle": "Wybierz grę",
       "start": {
-        "details": "Dostosuj ustawienia",
+        "changePrompts": "Zmień prompty",
+        "details": "Ustawienia",
         "hideDetails": "Ukryj ustawienia",
         "images": "Obrazy",
         "key": "Płaci",

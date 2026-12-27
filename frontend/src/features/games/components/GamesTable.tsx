@@ -40,7 +40,7 @@ export function GamesTable(props: GamesTableProps) {
     : { title: tEmpty(config.empty.titleKey), description: tEmpty(config.empty.descriptionKey) };
 
   const renderCard = (game: GameView) => {
-    const { hasSession, session } = state.getSessionState(game);
+    const { hasSession } = state.getSessionState(game);
     const p = state.permissions(game);
     const favorites = config.columns.includes("favorite");
     return (
@@ -48,10 +48,10 @@ export function GamesTable(props: GamesTableProps) {
         game={game}
         onEdit={() => state.view(game)}
         editLabel={t("edit")}
-        onOpen={(canStartNew) => state.openGame(game, session, canStartNew)}
+        onOpen={() => state.playGame(game)}
         playLabel={t("allGames.play")}
         hasSession={hasSession}
-        continueLabel={t("allGames.continue")}
+        continueLabel={t("play.launch.continue")}
         showVisibility={config.columns.includes("visibility")}
         isOwner={p.isOwner}
         isFavorite={favorites && state.isFavorite(game)}

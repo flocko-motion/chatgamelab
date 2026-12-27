@@ -427,21 +427,7 @@
       "title": "Spiele",
       "unfavorite": "Aus Favoriten entfernen",
       "onlyFavorites": "Nur Favoriten anzeigen",
-      "workshop": "Workshop / Org",
-      "continue": "Spielen",
-      "restart": "Neu starten",
-      "startChoice": {
-        "title": "Spiel starten?",
-        "message": "Starte „{{game}}“, wie es gebaut ist, oder passe vorher die Prompts an, mit denen es startet.",
-        "start": "Starten"
-      },
-      "resumeChoice": {
-        "title": "Weiterspielen oder neu starten?",
-        "message": "Du hast „{{game}}“ schon angefangen. Machst du dort weiter, wo du aufgehört hast, oder startest du neu? Ein Neustart ersetzt deine bisherige Sitzung.",
-        "continue": "Weiterspielen",
-        "advanced": "Erweiterte Einstellungen",
-        "startNew": "Neu starten"
-      }
+      "workshop": "Workshop / Org"
     },
     "apiKeys": {
       "aboutSection": {
@@ -1213,12 +1199,7 @@
         "all": "Alle",
         "favorites": "Favoriten"
       },
-      "title": "Meine Spiele",
-      "restartConfirm": {
-        "confirm": "Neu starten",
-        "message": "Möchtest du \"{{game}}\" wirklich neu starten? Dein aktueller Fortschritt geht verloren.",
-        "title": "Spiel neu starten"
-      }
+      "title": "Meine Spiele"
     },
     "myOrganization": {
       "verifiedPages": {
@@ -1560,7 +1541,7 @@
         "cannotOpen": "Dieses Spiel kann nicht weitergehen",
         "offline": "Der Spielserver ist nicht erreichbar.",
         "inProgress": "Du hast ein angefangenes Spiel",
-        "inProgressHint": "Spiel dort weiter, wo du aufgehört hast, oder fang von vorne an.",
+        "inProgressHint": "Spiel dort weiter, wo du aufgehört hast, oder beginne neu. Ein Neubeginn ersetzt dein bisheriges Spiel.",
         "continue": "Weiterspielen",
         "startAnew": "Neu beginnen",
         "startAnewUsesPlay": "Neu zu beginnen verbraucht eines der Spiele dieses Links.",
@@ -1588,8 +1569,9 @@
       "start": {
         "title": "Bereit zum Spielen?",
         "play": "Spielen",
-        "details": "Einstellungen anpassen",
+        "details": "Einstellungen",
         "hideDetails": "Einstellungen ausblenden",
+        "changePrompts": "Prompts ändern",
         "key": "Bezahlt von",
         "tier": "Qualität",
         "images": "Bilder",
@@ -1604,6 +1586,16 @@
           "system_free_use": "Freie Nutzung",
           "private_share": "Mit dir geteilt"
         }
+      },
+      "intro": {
+        "madeInWorkshop": "Entstanden in einem Workshop von {{organisation}}",
+        "madeBy": "Gemacht von {{organisation}}",
+        "howItWorks": {
+          "adventure": "Du schreibst, was du tust, und die KI erzählt die Geschichte weiter. Ein festes Ende gibt es nicht.",
+          "npc": "Du sprichst mit einer Figur, die die KI spielt. Ein festes Ende gibt es nicht.",
+          "discussion": "Zwei Figuren, die die KI spielt, unterhalten sich. Hör zu oder misch dich ins Gespräch ein."
+        },
+        "aiNotice": "Texte, Bilder und Stimmen macht eine KI. Sie können Fehler enthalten."
       }
     },
     "profile": "Profil",

@@ -393,7 +393,6 @@
       "serverDefault": "Szerver alapértelmezett"
     },
     "allGames": {
-      "continue": "Játék",
       "copyConfirm": {
         "confirm": "Játék másolása",
         "message": "Ez létrehozza a(z) „{{name}}” játék másolatát a játékaid között.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Csak a kedvencek megjelenítése",
       "play": "Játék",
       "reportGame": "Játék jelentése",
-      "restart": "Újrakezdés",
-      "resumeChoice": {
-        "advanced": "Speciális beállítások",
-        "continue": "Folytatás",
-        "message": "Már elkezdted a(z) „{{game}}” játékot. Ott folytatod, ahol abbahagytad, vagy újrakezded? Az újrakezdés felülírja a korábbi játékmenetedet.",
-        "startNew": "Újrakezdés",
-        "title": "Folytatod vagy újrakezded?"
-      },
-      "startChoice": {
-        "message": "Indítsd el a(z) „{{game}}” játékot úgy, ahogy elkészült, vagy előbb módosítsd a kezdéskor használt promptokat.",
-        "start": "Indítás",
-        "title": "Játék indítása?"
-      },
       "title": "Játékok",
       "unfavorite": "Eltávolítás a kedvencekből",
       "workshop": "Műhely / szervezet"
@@ -1403,11 +1389,6 @@
         "all": "Összes",
         "favorites": "Kedvencek"
       },
-      "restartConfirm": {
-        "confirm": "Újrakezdés",
-        "message": "Biztosan újra szeretnéd kezdeni a(z) „{{game}}” játékot? Az eddigi előrehaladásod el fog veszni.",
-        "title": "Játék újrakezdése"
-      },
       "title": "Saját játékaim"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Saját játékaim",
         "public": "Nyilvános"
       },
+      "intro": {
+        "aiNotice": "A szövegeket, képeket és hangokat MI készíti, és hibákat tartalmazhatnak.",
+        "howItWorks": {
+          "adventure": "Leírod, mit teszel, és az MI továbbmeséli a történetet. Nincs előre megszabott vége.",
+          "discussion": "Két szereplő beszélget egymással, mindkettőt az MI játssza. Hallgasd őket, vagy kapcsolódj be a beszélgetésbe.",
+          "npc": "Egy szereplővel beszélgetsz, akit az MI játszik. Nincs előre megszabott vége."
+        },
+        "madeBy": "Készítette: {{organisation}}",
+        "madeInWorkshop": "Egy műhelyben készült, szervezet: {{organisation}}"
+      },
       "launch": {
         "backToGames": "Vissza a játékokhoz",
         "cannotOpen": "Ez a játék nem folytatható",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Beszélgess élőben a szereplővel, vagy játsszatok felváltva, gépelve vagy beszélve.",
         "continue": "Folytatás",
         "inProgress": "Van egy folyamatban lévő játékod",
-        "inProgressHint": "Folytasd ott, ahol abbahagytad, vagy kezdd újra az elejétől.",
+        "inProgressHint": "Folytasd ott, ahol abbahagytad, vagy kezdd elölről. Az újrakezdés felülírja a korábbi játékodat.",
         "live": "Élő beszélgetés",
         "noPlaysLeft": "Ezen a linken már nincs több játékalkalom, ezért a játék nem indítható újra.",
         "offline": "A játékszerver nem érhető el.",
@@ -1768,7 +1759,8 @@
       "playNow": "Játssz most",
       "selectGameTitle": "Válassz játékot",
       "start": {
-        "details": "Beállítások módosítása",
+        "changePrompts": "Promptok módosítása",
+        "details": "Beállítások",
         "hideDetails": "Beállítások elrejtése",
         "images": "Képek",
         "key": "Fizeti",

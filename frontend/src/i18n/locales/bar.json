@@ -393,7 +393,6 @@
       "serverDefault": "Server-Standard"
     },
     "allGames": {
-      "continue": "Spuin",
       "copyConfirm": {
         "confirm": "Spui kopiern",
         "message": "Dad erstellt a Kopie vo \"{{name}}\" in deine Spiele.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Nur Favoriten anzeigen",
       "play": "Spuin",
       "reportGame": "Spui melden",
-      "restart": "Neu startn",
-      "resumeChoice": {
-        "advanced": "Erweiterte Einstellungen",
-        "continue": "Weiterspui",
-        "message": "Du host „{{game}}“ scho o'fangen. Wuißt du dort weitermacha, wo'd aufgehört host, oder ganz neu o'fangen? Wennst neu o'fangst, wird dei bisherige Sitzung ersetzt.",
-        "startNew": "Neu o'fangen",
-        "title": "Weiterspui'n oder neu o'fangen?"
-      },
-      "startChoice": {
-        "message": "Start „{{game}}“, wia's baut is, oder pass vorher de Prompts o, mit denen's startet.",
-        "start": "Starten",
-        "title": "Spui starten?"
-      },
       "title": "Spiele",
       "unfavorite": "Aus Favoriten entferna",
       "workshop": "Workshop / Org"
@@ -1403,11 +1389,6 @@
         "all": "Alle",
         "favorites": "Favoriten"
       },
-      "restartConfirm": {
-        "confirm": "Neu startn",
-        "message": "Wüst du \"{{game}}\" wirklich neu startn? Dein aktueller Fortschritt is weg.",
-        "title": "Spui neu startn"
-      },
       "title": "Meine Spiele"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Meine Spiele",
         "public": "Öffentlich"
       },
+      "intro": {
+        "aiNotice": "Texte, Buidl und Stimmen macht a KI. Do kennan Fehler drin sei.",
+        "howItWorks": {
+          "adventure": "Du schreibst, wos'd duast, und de KI verzählt de Gschicht weiter. A fests End gibt's ned.",
+          "discussion": "Zwoa Figuren, de wo de KI spuit, redn mitananda. Hör zua oder misch di ins Gspräch ei.",
+          "npc": "Du redst mit ana Figur, de wo de KI spuit. A fests End gibt's ned."
+        },
+        "madeBy": "Gmacht vo {{organisation}}",
+        "madeInWorkshop": "Entstandn in ana Werkstatt vo {{organisation}}"
+      },
       "launch": {
         "backToGames": "Zruck zu de Spui",
         "cannotOpen": "Des Spui ko ned weitergeh",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Red live mit der Figur, oder abwechselnd, zum Tippen oder zum Reden.",
         "continue": "Weiterspui",
         "inProgress": "Du host a angefangenes Spui",
-        "inProgressHint": "Spui dort weiter, wo'd aufghört host, oder fang von vorn o.",
+        "inProgressHint": "Spui dort weiter, wo'd aufghört host, oder fang neu o. Wennst neu o'fangst, wird dei bisherigs Spui ersetzt.",
         "live": "Live reden",
         "noPlaysLeft": "Bei dem Link san koa Spui mehr übrig, drum ko des Spui ned neu o'fangen.",
         "offline": "Der Spuiserver is ned erreichbar.",
@@ -1768,7 +1759,8 @@
       "playNow": "Glei spuin",
       "selectGameTitle": "Spui auswähln",
       "start": {
-        "details": "Eistellunga opassn",
+        "changePrompts": "Prompts ändern",
+        "details": "Eistellunga",
         "hideDetails": "Eistellunga ausblendn",
         "images": "Buidl",
         "key": "Zahlt vo",

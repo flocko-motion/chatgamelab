@@ -8,6 +8,9 @@ import classes from "./GameCover.module.css";
 
 export interface GameCoverProps {
   game: Pick<GameView, "id" | "name" | "coverAt">;
+  /** Where the picture is, for who reaches it another way than signed in
+   * (a share link's guest); by default the game's own address. */
+  src?: string | null;
   /** A cover is being drawn: a spinner and a note over what shows now. It
    * also shows by itself while this browser draws the game's cover. */
   busy?: boolean;
@@ -31,9 +34,9 @@ export interface GameCoverProps {
  * @example
  * <GameCover game={game} />
  */
-export function GameCover({ game, busy = false, flush = false, ratio = "3/2" }: GameCoverProps) {
+export function GameCover({ game, src, busy = false, flush = false, ratio = "3/2" }: GameCoverProps) {
   const { t } = useTranslation("common");
-  const url = gameCoverUrl(game);
+  const url = src === undefined ? gameCoverUrl(game) : src;
   const drawing = useCoverDrawing(game.id) || busy;
   // A picture that would not load shows the tile, never a broken image.
   const [failedUrl, setFailedUrl] = useState<string | null>(null);

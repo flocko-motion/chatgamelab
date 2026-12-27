@@ -393,7 +393,6 @@
       "serverDefault": "Sunucu Varsayılanı"
     },
     "allGames": {
-      "continue": "Oyna",
       "copyConfirm": {
         "confirm": "Oyunu Kopyala",
         "message": "\"{{name}}\" oyununun bir kopyası oyunlarınıza eklenecek.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Yalnızca favorileri göster",
       "play": "Oyna",
       "reportGame": "Oyunu bildir",
-      "restart": "Yeniden Başlat",
-      "resumeChoice": {
-        "advanced": "Gelişmiş ayarlar",
-        "continue": "Devam et",
-        "message": "\"{{game}}\" oyununa zaten başladın. Kaldığın yerden devam etmek mi, yoksa yeniden başlamak mı istersin? Yeniden başlamak önceki oturumunun yerini alır.",
-        "startNew": "Yeniden başla",
-        "title": "Devam mı, yeniden başlamak mı?"
-      },
-      "startChoice": {
-        "message": "\"{{game}}\" oyununu oluşturulduğu haliyle başlatın veya önce başladığı komutları uyarlayın.",
-        "start": "Başlat",
-        "title": "Oyun başlatılsın mı?"
-      },
       "title": "Oyunlar",
       "unfavorite": "Favorilerden çıkar",
       "workshop": "Atölye / Kuruluş"
@@ -1403,11 +1389,6 @@
         "all": "Tümü",
         "favorites": "Favoriler"
       },
-      "restartConfirm": {
-        "confirm": "Yeniden Başlat",
-        "message": "\"{{game}}\" oyununu yeniden başlatmak istediğinizden emin misiniz? Mevcut ilerlemeniz kaybolacak.",
-        "title": "Oyunu Yeniden Başlat"
-      },
       "title": "Oyunlarım"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Oyunlarım",
         "public": "Herkese Açık"
       },
+      "intro": {
+        "aiNotice": "Metinler, resimler ve sesler yapay zekâ tarafından üretilir ve hata içerebilir.",
+        "howItWorks": {
+          "adventure": "Ne yaptığını yazarsın, yapay zekâ hikâyeyi sürdürür. Belirli bir son yoktur.",
+          "discussion": "Yapay zekânın canlandırdığı iki karakter birbiriyle konuşur. Dinle veya sohbete katıl.",
+          "npc": "Yapay zekânın canlandırdığı bir karakterle konuşursun. Belirli bir son yoktur."
+        },
+        "madeBy": "Yapan: {{organisation}}",
+        "madeInWorkshop": "Bir atölyede yapıldı, kuruluş: {{organisation}}"
+      },
       "launch": {
         "backToGames": "Oyunlara dön",
         "cannotOpen": "Bu oyun devam edemez",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Karakterle canlı konuşabilir veya yazarak ya da konuşarak sırayla oynayabilirsin.",
         "continue": "Devam et",
         "inProgress": "Devam eden bir oyunun var",
-        "inProgressHint": "Kaldığın yerden devam et veya baştan başla.",
+        "inProgressHint": "Kaldığın yerden devam et veya baştan başla. Baştan başlamak önceki oyununun yerini alır.",
         "live": "Canlı konuş",
         "noPlaysLeft": "Bu bağlantının oyun hakkı kalmadı, bu nedenle oyun yeniden başlatılamaz.",
         "offline": "Oyun sunucusuna ulaşılamıyor.",
@@ -1768,7 +1759,8 @@
       "playNow": "Hemen oyna",
       "selectGameTitle": "Bir Oyun Seç",
       "start": {
-        "details": "Ayarları düzenle",
+        "changePrompts": "Komutları değiştir",
+        "details": "Ayarlar",
         "hideDetails": "Ayarları gizle",
         "images": "Görseller",
         "key": "Ödeyen",

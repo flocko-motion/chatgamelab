@@ -393,7 +393,6 @@
       "serverDefault": "Serverstandard"
     },
     "allGames": {
-      "continue": "Spill",
       "copyConfirm": {
         "confirm": "Kopier spill",
         "message": "Dette oppretter en kopi av \"{{name}}\" i spillene dine.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Vis bare favoritter",
       "play": "Spill",
       "reportGame": "Rapporter spill",
-      "restart": "Start på nytt",
-      "resumeChoice": {
-        "advanced": "Avanserte innstillinger",
-        "continue": "Fortsett",
-        "message": "Du har allerede begynt på «{{game}}». Vil du fortsette der du slapp, eller begynne på nytt? En ny start erstatter den tidligere økten din.",
-        "startNew": "Begynn på nytt",
-        "title": "Fortsette eller begynne på nytt?"
-      },
-      "startChoice": {
-        "message": "Start «{{game}}» slik det er laget, eller tilpass instruksjonene det starter med først.",
-        "start": "Start",
-        "title": "Starte spillet?"
-      },
       "title": "Spill",
       "unfavorite": "Fjern fra favoritter",
       "workshop": "Workshop / org"
@@ -1403,11 +1389,6 @@
         "all": "Alle",
         "favorites": "Favoritter"
       },
-      "restartConfirm": {
-        "confirm": "Start på nytt",
-        "message": "Er du sikker på at du vil starte \"{{game}}\" på nytt? Den nåværende fremgangen din vil gå tapt.",
-        "title": "Start spillet på nytt"
-      },
       "title": "Mine spill"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Mine spill",
         "public": "Offentlige"
       },
+      "intro": {
+        "aiNotice": "Tekster, bilder og stemmer er laget av KI og kan inneholde feil.",
+        "howItWorks": {
+          "adventure": "Du skriver hva du gjør, og KI-en forteller historien videre. Det finnes ingen fast slutt.",
+          "discussion": "To figurer som KI-en spiller, snakker med hverandre. Lytt med, eller bli med i samtalen.",
+          "npc": "Du snakker med en figur som KI-en spiller. Det finnes ingen fast slutt."
+        },
+        "madeBy": "Laget av {{organisation}}",
+        "madeInWorkshop": "Laget på et verksted hos {{organisation}}"
+      },
       "launch": {
         "backToGames": "Tilbake til spillene",
         "cannotOpen": "Dette spillet kan ikke fortsette",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Snakk live med figuren, eller ta turer ved å skrive eller snakke.",
         "continue": "Fortsett",
         "inProgress": "Du har et påbegynt spill",
-        "inProgressHint": "Fortsett der du slapp, eller start på nytt fra begynnelsen.",
+        "inProgressHint": "Fortsett der du slapp, eller start på nytt. Hvis du starter på nytt, erstattes det tidligere spillet ditt.",
         "live": "Snakk live",
         "noPlaysLeft": "Denne lenken har ingen spill igjen, så spillet kan ikke startes på nytt.",
         "offline": "Får ikke kontakt med spillserveren.",
@@ -1768,7 +1759,8 @@
       "playNow": "Spill nå",
       "selectGameTitle": "Velg et spill",
       "start": {
-        "details": "Juster innstillinger",
+        "changePrompts": "Endre instruksjoner",
+        "details": "Innstillinger",
         "hideDetails": "Skjul innstillinger",
         "images": "Bilder",
         "key": "Betales av",

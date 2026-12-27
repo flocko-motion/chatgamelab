@@ -82,10 +82,10 @@ function DashboardGameCard({ game, card, date }: { game: GameView; card: CardAct
     <GameCard
       compact
       game={game}
-      onOpen={(canStartNew) => card.open(game, canStartNew)}
+      onOpen={() => card.open(game)}
       playLabel={t("allGames.play")}
       hasSession={!!card.session(game)}
-      continueLabel={t("allGames.continue")}
+      continueLabel={t("play.launch.continue")}
       onEdit={() => card.edit(game)}
       editLabel={t("edit")}
       isOwner={card.isOwner(game)}

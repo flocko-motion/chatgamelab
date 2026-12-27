@@ -393,7 +393,6 @@
       "serverDefault": "Predvolené serverom"
     },
     "allGames": {
-      "continue": "Hrať",
       "copyConfirm": {
         "confirm": "Kopírovať hru",
         "message": "Týmto vytvoríte kópiu „{{name}}“ vo svojich hrách.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Zobraziť iba obľúbené",
       "play": "Hrať",
       "reportGame": "Nahlásiť hru",
-      "restart": "Reštartovať",
-      "resumeChoice": {
-        "advanced": "Rozšírené nastavenia",
-        "continue": "Pokračovať",
-        "message": "Hru „{{game}}“ si už začal. Chceš pokračovať tam, kde si skončil, alebo začať odznova? Nový začiatok nahradí tvoju predchádzajúcu reláciu.",
-        "startNew": "Začať odznova",
-        "title": "Pokračovať alebo začať odznova?"
-      },
-      "startChoice": {
-        "message": "Spustite hru „{{game}}“ tak, ako bola vytvorená, alebo najprv upravte prompty, s ktorými sa spustí.",
-        "start": "Spustiť",
-        "title": "Spustiť hru?"
-      },
       "title": "Hry",
       "unfavorite": "Odstrániť z obľúbených",
       "workshop": "Workshop / org."
@@ -1403,11 +1389,6 @@
         "all": "Všetky",
         "favorites": "Obľúbené"
       },
-      "restartConfirm": {
-        "confirm": "Reštartovať",
-        "message": "Naozaj chcete reštartovať hru „{{game}}“? Váš aktuálny postup sa stratí.",
-        "title": "Reštartovať hru"
-      },
       "title": "Moje hry"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Moje hry",
         "public": "Verejné"
       },
+      "intro": {
+        "aiNotice": "Texty, obrázky a hlasy vytvára AI a môžu obsahovať chyby.",
+        "howItWorks": {
+          "adventure": "Píšeš, čo robíš, a AI rozpráva príbeh ďalej. Pevný koniec neexistuje.",
+          "discussion": "Dve postavy, ktoré hrá AI, sa spolu rozprávajú. Počúvaj alebo sa zapoj do rozhovoru.",
+          "npc": "Rozprávaš sa s postavou, ktorú hrá AI. Pevný koniec neexistuje."
+        },
+        "madeBy": "Autor: {{organisation}}",
+        "madeInWorkshop": "Vzniklo v dielni organizácie {{organisation}}"
+      },
       "launch": {
         "backToGames": "Späť na hry",
         "cannotOpen": "Táto hra nemôže pokračovať",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Rozprávaj sa s postavou naživo alebo sa striedajte pri písaní či rozprávaní.",
         "continue": "Pokračovať",
         "inProgress": "Máš rozohranú hru",
-        "inProgressHint": "Pokračuj tam, kde si skončil, alebo začni od začiatku.",
+        "inProgressHint": "Pokračuj tam, kde si prestal/a, alebo začni odznova. Nový začiatok nahradí tvoju predchádzajúcu hru.",
         "live": "Rozprávať sa naživo",
         "noPlaysLeft": "Tento odkaz už nemá žiadne zostávajúce hrania, takže hru nemožno začať odznova.",
         "offline": "Nedá sa pripojiť k hernému serveru.",
@@ -1768,7 +1759,8 @@
       "playNow": "Hrať teraz",
       "selectGameTitle": "Vyberte hru",
       "start": {
-        "details": "Upraviť nastavenia",
+        "changePrompts": "Zmeniť prompty",
+        "details": "Nastavenia",
         "hideDetails": "Skryť nastavenia",
         "images": "Obrázky",
         "key": "Platí",
