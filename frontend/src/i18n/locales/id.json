@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Cara bermain yang ditawarkan situs ini. Yang dinonaktifkan tidak memulai permainan baru; permainan yang sudah dibuat tetap ada, dan sesi yang sedang berjalan dapat dilanjutkan.",
+        "extras": {
+          "avatar": "Avatar (eksperimental)"
+        },
         "title": "Genre"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Pengaturan Lokakarya"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Kecepatan menutup",
+      "head": "Kepala",
+      "jawGain": "Rahang pada bunyi pelan",
+      "jawMax": "Bukaan rahang maksimum",
+      "leadMs": "Jeda suara (md)",
+      "openRate": "Kecepatan membuka",
+      "reset": "Setel ulang",
+      "scale": "Kekuatan gerak bibir",
+      "softness": "Perpaduan bentuk",
+      "title": "Bibir avatar"
+    },
     "blocks": {
       "adapted-style": "Gaya",
       "cast": "Tetapkan suara",
@@ -2526,6 +2541,7 @@
       "waiting": "menunggu"
     },
     "display": {
+      "avatar": "Avatar (eksperimental)",
       "conversation": "Tampilan",
       "dialogue": "Dialog",
       "subtitles": "Subtitel"

@@ -107,13 +107,13 @@ type SystemSettings struct {
 	// SessionRetentionHours is how long a session not played is kept, in
 	// hours; 0 keeps every session.
 	SessionRetentionHours int `json:"sessionRetentionHours"`
-	// SwitchedOffHalves are the halves of the genres new sessions may not
-	// play, by their IDs, such as npc-live.
-	SwitchedOffHalves     []string   `json:"switchedOffHalves"`
-	FreeUseApiKeyID       *uuid.UUID `json:"freeUseApiKeyId,omitempty"`
-	FreeUseApiKeyName     string     `json:"freeUseApiKeyName,omitempty"`
-	FreeUseApiKeyPlatform string     `json:"freeUseApiKeyPlatform,omitempty"`
-	FreeUseApiKeyWorking  *bool      `json:"freeUseApiKeyWorking,omitempty"`
+	// Switches are the genres' switches, each on or off for new sessions, by
+	// ID: a half's, such as npc-live, or an extra's, such as npc-live.avatar.
+	Switches              map[string]bool `json:"switches"`
+	FreeUseApiKeyID       *uuid.UUID      `json:"freeUseApiKeyId,omitempty"`
+	FreeUseApiKeyName     string          `json:"freeUseApiKeyName,omitempty"`
+	FreeUseApiKeyPlatform string          `json:"freeUseApiKeyPlatform,omitempty"`
+	FreeUseApiKeyWorking  *bool           `json:"freeUseApiKeyWorking,omitempty"`
 	// Mail is the mail server mails go through.
 	Mail MailSettings `json:"mail"`
 	// Feedback is the site's feedback form and the texts beside every form.

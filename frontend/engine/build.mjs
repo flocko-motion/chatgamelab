@@ -77,6 +77,9 @@ await build({
 
 await cp("src/ui/index.html", `${dist}/index.html`);
 
+// The experimental avatar (#745), loaded only where it is switched on.
+await cp("avatar", `${dist}/avatar`, { recursive: true });
+
 // The playback-engine's texts are the platform's, under playbackEngine in its
 // language files. English is bundled; every other language that has them goes
 // beside the page as locales/<lang>.json, its playbackEngine part only.

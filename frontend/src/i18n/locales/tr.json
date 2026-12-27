@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Bu sitenin sunduğu oynama biçimleri. Kapatılan biçimde yeni oyun başlamaz; önceden oluşturulmuş oyunlar kalır ve süren oturumlara devam edilebilir.",
+        "extras": {
+          "avatar": "Avatar (deneysel)"
+        },
         "title": "Türler"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Atölye Ayarları"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Kapanma hızı",
+      "head": "Kafa",
+      "jawGain": "Kısık seslerde çene",
+      "jawMax": "Çenenin en geniş açılması",
+      "leadMs": "Ses gecikmesi (ms)",
+      "openRate": "Açılma hızı",
+      "reset": "Sıfırla",
+      "scale": "Dudak hareketinin gücü",
+      "softness": "Biçimlerin karışımı",
+      "title": "Avatarın dudakları"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Sesleri seç",
@@ -2526,6 +2541,7 @@
       "waiting": "onu bekliyor"
     },
     "display": {
+      "avatar": "Avatar (deneysel)",
       "conversation": "Görünüm",
       "dialogue": "Diyalog",
       "subtitles": "Altyazı"

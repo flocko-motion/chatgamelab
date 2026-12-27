@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Wöiche Spuiweisn de Seitn obiat. Wos ausgschoit is, fangt koa neis Spui o; Spuie, de's scho gibt, bleibn, und laffade Sessions kenna weidagspuit wern.",
+        "extras": {
+          "avatar": "Avatar (experimentell)"
+        },
         "title": "Genres"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Workshop-Einstellungen"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Tempo beim Zuamacha",
+      "head": "Kopf",
+      "jawGain": "Kiefer bei leise Laute",
+      "jawMax": "Kiefer höchstens offn",
+      "leadMs": "Verzögerung vo da Stimm (ms)",
+      "openRate": "Tempo beim Aufmacha",
+      "reset": "Zrucksetzn",
+      "scale": "Stärkn vo de Lippn",
+      "softness": "Überblendn vo de Forma",
+      "title": "Lippn vom Avatar"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Stimmen besetzen",
@@ -2526,6 +2541,7 @@
       "waiting": "wartet drauf"
     },
     "display": {
+      "avatar": "Avatar (experimentell)",
       "conversation": "Ozeig",
       "dialogue": "Dialog",
       "subtitles": "Untatitl"

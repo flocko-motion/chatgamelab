@@ -91,10 +91,10 @@ export function useUpdateSystemSettings() {
     mutationFn: (request) =>
       api.patchApiSystemSettings(request)
         .then((response) => response.data),
-    // Saved once the settings show it. The halves switched on or off change
+    // Saved once the settings show it. The genres' switches change
     // what the genres offer and which games can start.
     onSuccess: (_, request) => {
-      if (request.halves) {
+      if (request.switches) {
         queryClient.invalidateQueries({ queryKey: queryKeys.genres });
         queryClient.invalidateQueries({ queryKey: queryKeys.games });
       }

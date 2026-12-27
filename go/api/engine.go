@@ -703,11 +703,11 @@ func (ListGenresEndpoint) Handle(ctx context.Context, _ EngineListReq) (GenresRe
 	if err := core.RequireSignedIn(ctx); err != nil {
 		return nil, err
 	}
-	off, err := core.SwitchedOffHalves(ctx)
+	switches, err := core.GenreSwitches(ctx)
 	if err != nil {
 		return nil, err
 	}
-	return engine.GenreList(off...), nil
+	return engine.GenreList(switches), nil
 }
 
 // ListThemesEndpoint lists every look the playback-engine can wear.

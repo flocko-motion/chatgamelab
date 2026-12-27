@@ -55,12 +55,15 @@ type SubgenreInfo struct {
 	Needs      []Toggle      `json:"needs"`
 	VoiceSlots []VoiceSlot   `json:"voiceSlots"`
 	Prompts    []GenrePrompt `json:"prompts"`
+	// Extras are what the half offers beyond itself, each with a switch.
+	Extras []Extra `json:"extras"`
 }
 
 // GenreList is every genre a game can be, with its needs, the game's fields
 // it reads and its halves. The halves a platform switched off are listed too,
 // as not available; a genre with every half off needs what all of them need.
-func GenreList(off ...Subgenre) []GenreInfo {
+func GenreList(switches Switches) []GenreInfo {
+	off := switches.HalvesOff()
 	var out []GenreInfo
 	for _, g := range Genres() {
 		offered := g.Offered(off...)
@@ -71,7 +74,7 @@ func GenreList(off ...Subgenre) []GenreInfo {
 		info := GenreInfo{ID: g, Needs: orNone(needs), Fields: g.Fields(), VoiceSlots: g.VoiceSlots(), Subgenres: []SubgenreInfo{}}
 		for _, s := range g.Subgenres() {
 			info.Subgenres = append(info.Subgenres, SubgenreInfo{
-				ID: s, Mode: s.Mode(), Available: slices.Contains(offered, s), Needs: orNone(s.Needs()), VoiceSlots: s.VoiceSlots(), Prompts: s.Prompts(),
+				ID: s, Mode: s.Mode(), Available: slices.Contains(offered, s), Needs: orNone(s.Needs()), VoiceSlots: s.VoiceSlots(), Prompts: s.Prompts(), Extras: switches.extrasOf(s),
 			})
 		}
 		out = append(out, info)

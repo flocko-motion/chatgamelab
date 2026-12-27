@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Qué formas de jugar ofrece este sitio. Lo que está desactivado no inicia ningún juego nuevo; los juegos ya creados se conservan y las sesiones en curso se pueden continuar.",
+        "extras": {
+          "avatar": "Avatar (experimental)"
+        },
         "title": "Géneros"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Configuración del taller"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Velocidad de cierre",
+      "head": "Cabeza",
+      "jawGain": "Mandíbula con sonidos suaves",
+      "jawMax": "Apertura máxima de la mandíbula",
+      "leadMs": "Retardo de la voz (ms)",
+      "openRate": "Velocidad de apertura",
+      "reset": "Restablecer",
+      "scale": "Intensidad de los labios",
+      "softness": "Fusión de formas",
+      "title": "Labios del avatar"
+    },
     "blocks": {
       "adapted-style": "Estilo",
       "cast": "Asignar voces",
@@ -2526,6 +2541,7 @@
       "waiting": "esperando que continúe"
     },
     "display": {
+      "avatar": "Avatar (experimental)",
       "conversation": "Visualización",
       "dialogue": "Diálogo",
       "subtitles": "Subtítulos"

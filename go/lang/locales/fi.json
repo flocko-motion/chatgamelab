@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Mitä pelitapoja tämä sivusto tarjoaa. Pois päältä olevalla ei voi aloittaa uutta peliä; jo luodut pelit säilyvät, ja käynnissä olevia istuntoja voi jatkaa.",
+        "extras": {
+          "avatar": "Avatar (kokeellinen)"
+        },
         "title": "Pelityypit"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Työpaja-asetukset"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Sulkeutumisnopeus",
+      "head": "Pää",
+      "jawGain": "Leuka hiljaisissa äänissä",
+      "jawMax": "Leuan suurin avautuma",
+      "leadMs": "Äänen viive (ms)",
+      "openRate": "Avautumisnopeus",
+      "reset": "Palauta oletukset",
+      "scale": "Huulten voimakkuus",
+      "softness": "Muotojen sekoitus",
+      "title": "Avatarin huulet"
+    },
     "blocks": {
       "adapted-style": "Tyyli",
       "cast": "Äänien roolitus",
@@ -2526,6 +2541,7 @@
       "waiting": "odottaa ohjausta"
     },
     "display": {
+      "avatar": "Avatar (kokeellinen)",
       "conversation": "Näyttötapa",
       "dialogue": "Keskustelu",
       "subtitles": "Tekstitys"

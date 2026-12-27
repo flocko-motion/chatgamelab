@@ -295,14 +295,14 @@ func (c caller) UpdateSystemSettings(update SettingsUpdate) (SystemSettings, err
 	return decode[SystemSettings](c.api.PatchApiSystemSettingsWithResponse(ctx(), update))
 }
 
-// SwitchHalves switches halves of the genres on or off for new sessions, by
-// their IDs, such as npc-live.
-func (c caller) SwitchHalves(on bool, halves ...string) (SystemSettings, error) {
-	change := make(map[string]bool, len(halves))
-	for _, half := range halves {
-		change[half] = on
+// Switch sets switches of the genres on or off for new sessions, by their
+// IDs, such as npc-live for a half or npc-live.avatar for an extra.
+func (c caller) Switch(on bool, ids ...string) (SystemSettings, error) {
+	change := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		change[id] = on
 	}
-	return c.UpdateSystemSettings(SettingsUpdate{Halves: &change})
+	return c.UpdateSystemSettings(SettingsUpdate{Switches: &change})
 }
 
 // SendTestMail sends a test mail through the platform's mail settings, and

@@ -120,6 +120,8 @@ func main() {
 				spec.Preference = &pref
 			}
 			spec.Persist = store
+			// Whatever is being tried out is on here.
+			spec.Extras = []string{engine.ExtraAvatar}
 			if len(req.PromptOverride) > 0 {
 				spec.PromptOverride = req.PromptOverride
 			}

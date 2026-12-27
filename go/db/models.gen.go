@@ -300,7 +300,7 @@ type SystemSetting struct {
 	FeedbackFormID        uuid.NullUUID   `json:"feedback_form_id"`
 	FeedbackPrivacyNote   string          `json:"feedback_privacy_note"`
 	FeedbackConsentText   string          `json:"feedback_consent_text"`
-	SwitchedOffHalves     []string        `json:"switched_off_halves"`
+	GenreSwitches         json.RawMessage `json:"genre_switches"`
 }
 
 type Usage struct {

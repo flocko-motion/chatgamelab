@@ -211,6 +211,10 @@ with its own needs and its own prompts. A genre may have a single half.
   plays the genre's first half, live; none fitting is refused with `genre`.
   The platform may name halves it switched off, which are left out; a genre
   with every half off is refused with `switched_off`.
+- **A half may declare extras** (`Subgenre.extras`), such as one being tried
+  out: a name and whether it is on by default. Halves and extras alike are
+  switches the platform sets (`Switches`), and it stores only those it set.
+  The extras on when a session starts are stored in its spec and stay.
 - **The half is fixed for the session**: the spec stores it, and a resumed
   session plays it again. A spec whose genre is a half's name plays that half
   (`npc-live`); a former genre's name stands for its genre (`npc-duo` for
@@ -1121,8 +1125,9 @@ wants to own when things render.
   topology, and it builds a row of its Settings for each. They change how the
   game is shown, never the game, so the choice stays in the browser, kept for
   each genre. Their words are texts under `display`, by name. NPC-Live's
-  `conversation` is shown as `subtitles` or as `dialogue`; embedded on another
-  website, where there are no Settings, it is always the dialogue.
+  `conversation` is shown as `subtitles`, as `dialogue` or, with the extra
+  `avatar`, by a head that speaks the lines (experimental); embedded on
+  another website, where there are no Settings, it is always the dialogue.
 - **The playback-engine starts and resumes sessions itself.** Opened with a
   session ID it resumes that one; opened with `new` and a game or a share token
   it creates one, passing on a host page's `player` and `request` IDs with a

@@ -121,7 +121,7 @@ func TestListsJSON(t *testing.T) {
 		Needs     []string `json:"needs"`
 		Subgenres []half   `json:"subgenres"`
 	}
-	remarshal(t, engine.GenreList(), &genres)
+	remarshal(t, engine.GenreList(nil), &genres)
 	want := map[string][]string{"adventure": {}, "npc": {}, "discussion": {"audio-live"}}
 	halves := map[string]string{
 		"adventure":  "[{adventure-rounds rounds []}]",

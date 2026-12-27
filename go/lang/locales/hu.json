@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Milyen játékmódokat kínál ez az oldal. Ami ki van kapcsolva, abban nem indul új játék; a már elkészült játékok megmaradnak, a folyamatban lévő munkamenetek pedig folytathatók.",
+        "extras": {
+          "avatar": "Avatár (kísérleti)"
+        },
         "title": "Műfajok"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Műhely beállítások"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Zárás sebessége",
+      "head": "Fej",
+      "jawGain": "Állkapocs halk hangoknál",
+      "jawMax": "Állkapocs legnagyobb nyitása",
+      "leadMs": "Hang késleltetése (ms)",
+      "openRate": "Nyitás sebessége",
+      "reset": "Visszaállítás",
+      "scale": "Ajakmozgás erőssége",
+      "softness": "Formák összemosása",
+      "title": "Az avatár ajkai"
+    },
     "blocks": {
       "adapted-style": "Stílus",
       "cast": "Hangok kiosztása",
@@ -2526,6 +2541,7 @@
       "waiting": "válaszra vár"
     },
     "display": {
+      "avatar": "Avatár (kísérleti)",
       "conversation": "Megjelenítés",
       "dialogue": "Párbeszéd",
       "subtitles": "Feliratok"

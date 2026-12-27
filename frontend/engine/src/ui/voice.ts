@@ -20,6 +20,7 @@ export class WebRTCVoice implements Voice {
   /** Whether the microphone may send, kept for a microphone not yet open. */
   #sending = true;
   #speaker: HTMLAudioElement | null = null;
+  #muted = false;
   /** What makes the stand-in silence where there is no microphone. */
   #silence: AudioContext | null = null;
 
@@ -137,7 +138,14 @@ export class WebRTCVoice implements Voice {
       this.#speaker.autoplay = true;
       document.body.append(this.#speaker);
     }
+    this.#speaker.muted = this.#muted;
     this.#speaker.srcObject = stream;
+  }
+
+  /** Silences this connection's own playback, for whoever plays its stream instead. */
+  setMuted(on: boolean): void {
+    this.#muted = on;
+    if (this.#speaker) this.#speaker.muted = on;
   }
 }
 
@@ -274,13 +282,19 @@ export class SeatedVoice implements Voice {
   #held = false;
   /** Typing into the conversation: the microphone stays shut, so keys are not heard as speech. */
   #typing = false;
+  /** Whether the avatar plays the character's voice, in step with its lips. */
+  #muted = false;
   #tail: ReturnType<typeof setTimeout> | null = null;
 
-  /** @param onMicrophone says whether a one-character conversation found a microphone. */
+  /**
+   * @param onMicrophone says whether a one-character conversation found a microphone.
+   * @param onRemoteTrack hears a one-character conversation's voice, anew for each connection.
+   */
   constructor(
     private readonly session: SessionRef,
     private readonly seats: () => readonly string[] | undefined,
     private readonly onMicrophone?: (found: boolean) => void,
+    private readonly onRemoteTrack?: (stream: MediaStream) => void,
   ) {}
 
   async connect(): Promise<void> {
@@ -289,7 +303,8 @@ export class SeatedVoice implements Voice {
     this.#voice =
       seats.length > 1
         ? new DuoVoice(this.session, seats)
-        : new WebRTCVoice(this.session, undefined, this.onMicrophone);
+        : new WebRTCVoice(this.session, this.onRemoteTrack, this.onMicrophone);
+    this.setMuted(this.#muted);
     // A new connection is the conversation opened or picked up again: a pause
     // that shut the last one is over, and nothing is held yet.
     this.#sending = true;
@@ -302,6 +317,12 @@ export class SeatedVoice implements Voice {
   setSending(on: boolean): void {
     this.#sending = on;
     this.#apply();
+  }
+
+  /** Silences the page's own playback of the voice while the avatar plays it. */
+  setMuted(on: boolean): void {
+    this.#muted = on;
+    if (this.#voice instanceof WebRTCVoice) this.#voice.setMuted(on);
   }
 
   /** Push-to-talk on: the microphone sends only while held. Off: it sends throughout. */

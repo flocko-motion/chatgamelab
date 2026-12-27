@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "此网站提供哪些玩法。已关闭的玩法不能开始新游戏；已创建的游戏会保留，进行中的会话可以继续。",
+        "extras": {
+          "avatar": "虚拟形象（实验性）"
+        },
         "title": "类型"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "工作坊设置"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "闭合速度",
+      "head": "头部",
+      "jawGain": "轻声时的下颌",
+      "jawMax": "下颌最大张开幅度",
+      "leadMs": "声音延迟（毫秒）",
+      "openRate": "张开速度",
+      "reset": "重置",
+      "scale": "嘴唇动作强度",
+      "softness": "口型融合",
+      "title": "虚拟形象的嘴唇"
+    },
     "blocks": {
       "adapted-style": "风格",
       "cast": "分配声音",
@@ -2526,6 +2541,7 @@
       "waiting": "等待其响应"
     },
     "display": {
+      "avatar": "虚拟形象（实验性）",
       "conversation": "显示方式",
       "dialogue": "对话",
       "subtitles": "字幕"

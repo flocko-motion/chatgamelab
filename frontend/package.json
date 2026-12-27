@@ -10,6 +10,7 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "preview": "vite preview",
     "build:go": "node engine/build.mjs",
+    "engine:avatar": "node engine/avatar.mjs",
     "engine:test": "esbuild engine/src/*.test.ts --bundle --platform=node --format=esm --outdir=engine/.test --out-extension:.js=.mjs --log-level=warning && node --test \"engine/.test/*.test.mjs\"",
     "engine:typecheck": "tsc -p engine --noEmit"
   },

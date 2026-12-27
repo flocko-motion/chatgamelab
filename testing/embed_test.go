@@ -67,8 +67,8 @@ func (s *EmbedTestSuite) TestAnEmbeddedGameOfAGenreSwitchedOffDoesNotStart() {
 	w := s.world()
 	page := s.approvedPage(w, s.StartHost())
 	embed := Must(w.head.SetGameEmbed(w.game, testutil.Embedding{Enabled: true, PaidBy: w.share, VerifiedPage: page.Id.String()}))
-	Must(s.DevUser().SwitchHalves(false, "adventure-rounds"))
-	defer func() { Must(s.DevUser().SwitchHalves(true, "adventure-rounds")) }()
+	Must(s.DevUser().Switch(false, "adventure-rounds"))
+	defer func() { Must(s.DevUser().Switch(true, "adventure-rounds")) }()
 
 	_, err := s.Public().CreateSession(testutil.ForShare(embed.Token).FromHost("visitor-1", "request-1"))
 	s.Refused(err, testutil.CodeSwitchedOff)

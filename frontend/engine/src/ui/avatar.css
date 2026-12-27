@@ -1,0 +1,51 @@
+/* The experimental avatar (#745): main.avatared, always with the subtitles
+   over it. It stands before the session's picture, blurred to a backdrop. */
+.avatar[hidden] { display: none; }
+.avatar {
+  position: absolute;
+  inset: 0 0 var(--dock-height);
+  z-index: 0;
+  pointer-events: none;
+}
+main.avatared .scene-area .standing-image img {
+  filter: blur(18px) brightness(0.7);
+  transform: scale(1.1);
+}
+
+/* Its head and sliders, over the subtitles so they take the pointer. */
+.avatar-tuning {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: none;
+  box-sizing: border-box;
+  width: 16rem;
+  max-width: calc(100% - 1.5rem);
+  max-height: calc(100% - var(--dock-height) - 1.5rem);
+  overflow-y: auto;
+  padding: 0.5rem 0.75rem;
+  color: #ffffff;
+  background: rgb(0 0 0 / 0.7);
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+}
+main.avatared .avatar-tuning { display: block; }
+.avatar-tuning summary { cursor: pointer; }
+.avatar-tuning label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 0.5rem;
+}
+.avatar-tuning input { grid-column: 1 / -1; width: 100%; margin: 0.125rem 0 0; }
+.avatar-tuning select { font: inherit; }
+.avatar-tuning button {
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}

@@ -1144,6 +1144,25 @@
         ],
         "type": "string"
       },
+      "Extra": {
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "available"
+        ],
+        "type": "object"
+      },
       "FavouriteResp": {
         "properties": {
           "favourite": {
@@ -5403,6 +5422,12 @@
           "available": {
             "type": "boolean"
           },
+          "extras": {
+            "items": {
+              "$ref": "#/components/schemas/Extra"
+            },
+            "type": "array"
+          },
           "id": {
             "$ref": "#/components/schemas/Subgenre"
           },
@@ -5434,7 +5459,8 @@
           "available",
           "needs",
           "voiceSlots",
-          "prompts"
+          "prompts",
+          "extras"
         ],
         "type": "object"
       },
@@ -5514,11 +5540,11 @@
           "sessionRetentionHours": {
             "type": "integer"
           },
-          "switchedOffHalves": {
-            "items": {
-              "type": "string"
+          "switches": {
+            "additionalProperties": {
+              "type": "boolean"
             },
-            "type": "array"
+            "type": "object"
           }
         },
         "required": [
@@ -5526,7 +5552,7 @@
           "defaultAiQualityTier",
           "promptConstraintDefaults",
           "sessionRetentionHours",
-          "switchedOffHalves",
+          "switches",
           "mail",
           "feedback"
         ],
@@ -6071,12 +6097,6 @@
           "freeUseAiQualityTier": {
             "type": "string"
           },
-          "halves": {
-            "additionalProperties": {
-              "type": "boolean"
-            },
-            "type": "object"
-          },
           "mail": {
             "$ref": "#/components/schemas/MailSettingsReq"
           },
@@ -6091,6 +6111,12 @@
           },
           "sessionRetentionHours": {
             "type": "integer"
+          },
+          "switches": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
           }
         },
         "type": "object"

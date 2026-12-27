@@ -1640,6 +1640,9 @@
         "working": "Funktioniert"
       },
       "genres": {
+        "extras": {
+          "avatar": "Avatar (experimentell)"
+        },
         "title": "Genres",
         "description": "Welche Spielweisen diese Seite anbietet. Was ausgeschaltet ist, startet kein neues Spiel; bereits erstellte Spiele bleiben, und laufende Sitzungen können fortgesetzt werden."
       },
@@ -2826,7 +2829,20 @@
       "status-names\u003etranslate-status": "Namen",
       "translate-status\u003estart-game": "bereit"
     },
+    "avatar": {
+      "head": "Kopf",
+      "title": "Lippen des Avatars",
+      "openRate": "Tempo beim Öffnen",
+      "closeRate": "Tempo beim Schließen",
+      "softness": "Überblenden der Formen",
+      "scale": "Stärke der Lippen",
+      "jawMax": "Kiefer höchstens offen",
+      "jawGain": "Kiefer bei leisen Lauten",
+      "leadMs": "Verzögerung der Stimme (ms)",
+      "reset": "Zurücksetzen"
+    },
     "display": {
+      "avatar": "Avatar (experimentell)",
       "conversation": "Anzeige",
       "dialogue": "Dialog",
       "subtitles": "Untertitel"

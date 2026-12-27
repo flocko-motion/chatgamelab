@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Ce moduri de joc oferă acest site. Ce este dezactivat nu pornește niciun joc nou; jocurile deja create rămân, iar sesiunile în curs pot fi continuate.",
+        "extras": {
+          "avatar": "Avatar (experimental)"
+        },
         "title": "Genuri"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Setări atelier"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Viteza de închidere",
+      "head": "Cap",
+      "jawGain": "Maxilarul la sunete slabe",
+      "jawMax": "Deschiderea maximă a maxilarului",
+      "leadMs": "Întârzierea vocii (ms)",
+      "openRate": "Viteza de deschidere",
+      "reset": "Resetează",
+      "scale": "Intensitatea buzelor",
+      "softness": "Îmbinarea formelor",
+      "title": "Buzele avatarului"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Distribuie vocile",
@@ -2526,6 +2541,7 @@
       "waiting": "așteaptă răspunsul"
     },
     "display": {
+      "avatar": "Avatar (experimental)",
       "conversation": "Afișare",
       "dialogue": "Dialog",
       "subtitles": "Subtitrări"

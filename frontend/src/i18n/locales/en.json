@@ -1640,6 +1640,9 @@
         "working": "Working"
       },
       "genres": {
+        "extras": {
+          "avatar": "Avatar (experimental)"
+        },
         "title": "Genres",
         "description": "Which ways to play this site offers. What is switched off starts no new game; games already made stay, and sessions under way can be continued."
       },
@@ -2826,7 +2829,20 @@
       "status-names\u003etranslate-status": "names",
       "translate-status\u003estart-game": "ready"
     },
+    "avatar": {
+      "head": "Head",
+      "title": "Avatar's lips",
+      "openRate": "Opening speed",
+      "closeRate": "Closing speed",
+      "softness": "Blending of shapes",
+      "scale": "Lip strength",
+      "jawMax": "Widest jaw",
+      "jawGain": "Jaw on quiet sounds",
+      "leadMs": "Voice delay (ms)",
+      "reset": "Reset"
+    },
     "display": {
+      "avatar": "Avatar (experimental)",
       "conversation": "Display",
       "dialogue": "Dialogue",
       "subtitles": "Subtitles"
