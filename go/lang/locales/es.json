@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Copiar fragmento",
+          "feedback": "Botón de opiniones",
+          "feedbackHint": "El juego muestra un pequeño botón que abre el formulario de opiniones de su taller o de este sitio. Sin formulario, o en un marco muy pequeño, no hay botón.",
           "incomplete": "Elige qué paga para obtener el fragmento de código.",
           "mode": "Cómo se juega",
           "modeDefault": "Predeterminado",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Volver",
+      "closeFeedback": "Cerrar el formulario de opiniones",
+      "feedback": "Opiniones",
       "input": "¿Qué haces?",
       "pictures": "Imágenes",
       "pipeline": "flujo",

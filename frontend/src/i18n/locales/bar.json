@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Snippet kopieren",
+          "feedback": "Feedback-Knopf",
+          "feedbackHint": "Des Spui zoagt an kloana Knopf, der des Feedback-Formular vo seim Workshop oder vo dera Website aufmacht. Ohne Formular oder in am ganz kloana Rahmen gibt's koan Knopf.",
           "incomplete": "Wähl aus, wos zahlt, damitst des Snippet kriagst.",
           "mode": "Wie des Spiel gspielt wird",
           "modeDefault": "Standard",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Zruck",
+      "closeFeedback": "Feedback-Formular zuamacha",
+      "feedback": "Feedback",
       "input": "Wos duast?",
       "pictures": "Buidl",
       "pipeline": "Oblauf",

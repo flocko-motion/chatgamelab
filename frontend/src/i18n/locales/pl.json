@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiuj fragment kodu",
+          "feedback": "Przycisk opinii",
+          "feedbackHint": "Gra pokazuje mały przycisk, który otwiera formularz opinii jej warsztatu lub tej strony. Bez formularza albo w bardzo małej ramce przycisku nie ma.",
           "incomplete": "Wybierz, co ma zostać opłacone, aby otrzymać fragment kodu.",
           "mode": "Sposób rozgrywki",
           "modeDefault": "Domyślny",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Wstecz",
+      "closeFeedback": "Zamknij formularz opinii",
+      "feedback": "Opinia",
       "input": "Co robisz?",
       "pictures": "Obrazy",
       "pipeline": "przebieg",

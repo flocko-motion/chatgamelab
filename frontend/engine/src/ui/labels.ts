@@ -17,6 +17,8 @@ const LABELS: readonly (readonly [selector: string, place: Place, key: TextKey])
   ["#talk", "ariaAndTitle", "talk.pauseAction"],
   ["#typed", "placeholder", "screen.input"],
   ["#send", "ariaAndTitle", "screen.send"],
+  ["#feedback", "ariaAndTitle", "screen.feedback"],
+  ["#feedback-close", "ariaAndTitle", "screen.closeFeedback"],
   ["#split", "aria", "screen.resizePanels"],
   [".insights-graph .pane-head h2", "text", "screen.pipeline"],
   ["#insights-split", "aria", "screen.resizeInsights"],

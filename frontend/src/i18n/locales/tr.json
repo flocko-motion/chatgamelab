@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kodu kopyala",
+          "feedback": "Geri bildirim düğmesi",
+          "feedbackHint": "Oyun, atölyesinin veya bu sitenin geri bildirim formunu açan küçük bir düğme gösterir. Form yoksa veya çerçeve çok küçükse düğme görünmez.",
           "incomplete": "Kod parçacığını almak için neyin ödeme yaptığını seçin.",
           "mode": "Oyunun oynanma şekli",
           "modeDefault": "Varsayılan",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Geri",
+      "closeFeedback": "Geri bildirim formunu kapat",
+      "feedback": "Geri bildirim",
       "input": "Ne yapıyorsun?",
       "pictures": "Resimler",
       "pipeline": "akış",

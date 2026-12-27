@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Copiază fragmentul",
+          "feedback": "Buton de feedback",
+          "feedbackHint": "Jocul afișează un buton mic care deschide formularul de feedback al atelierului său sau al acestui site. Fără formular sau într-un cadru foarte mic, butonul lipsește.",
           "incomplete": "Alege ce plătește pentru a primi fragmentul de cod.",
           "mode": "Cum se joacă jocul",
           "modeDefault": "Implicit",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Înapoi",
+      "closeFeedback": "Închide formularul de feedback",
+      "feedback": "Feedback",
       "input": "Ce faci?",
       "pictures": "Imagini",
       "pipeline": "flux",

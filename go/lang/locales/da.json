@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiér kodestykke",
+          "feedback": "Feedbackknap",
+          "feedbackHint": "Spillet viser en lille knap, der åbner feedbackformularen for dets workshop eller dette websted. Uden en formular eller i en meget lille ramme er der ingen knap.",
           "incomplete": "Vælg, hvad der skal betale for at få kodestykket.",
           "mode": "Sådan spilles spillet",
           "modeDefault": "Standard",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Tilbage",
+      "closeFeedback": "Luk feedbackformularen",
+      "feedback": "Feedback",
       "input": "Hvad gør du?",
       "pictures": "Billeder",
       "pipeline": "forløb",

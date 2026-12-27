@@ -1074,6 +1074,8 @@ wants to own when things render.
   wishes passes them on: `mode` (`live` or `rounds`), `tier`, `images` and
   `sound` (`on` or `off`), as an embed's `data-mode`, `data-tier`,
   `data-images` and `data-sound` set them; a missing one means the default.
+  `feedback=on` (`data-feedback`) shows a button that lays the web app's own
+  feedback page over the game and holds it meanwhile.
   It remembers the session in its own
   browser storage per game or share, so a host page reloaded with `new` offers
   to continue or start anew. Every launch error is shown on its launch panel,

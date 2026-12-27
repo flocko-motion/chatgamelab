@@ -224,8 +224,10 @@ That floor is enforced automatically.
 - A shared session's transcript and log come from the server, never from a
   client. A session that cannot be loaded is not shared, and the player is
   told: consent given is never dropped silently.
-- The form lies in the web app, over the playback-engine's frame, and holds
-  the game meanwhile (`cgl-hold`, `go/engine/ARCHITECTURE.md`).
+- The form is the web app's. On the play page it lies over the
+  playback-engine's frame; an embedded game loads it into its own frame, as a
+  page of its own. Either holds the game meanwhile
+  (`go/engine/ARCHITECTURE.md`).
 
 ### Insights are part of playing (#455)
 

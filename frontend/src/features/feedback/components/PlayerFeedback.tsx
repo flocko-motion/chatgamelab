@@ -21,7 +21,7 @@ interface PlayerFeedbackProps {
  */
 export function PlayerFeedback({ sessionId, onChange }: PlayerFeedbackProps) {
   const feedback = usePlayerFeedback(sessionId);
-  const applies = !!feedback.form;
+  const applies = !!feedback.writing.form;
   const opened = applies && feedback.prompt.trigger !== null;
   const { open } = feedback.prompt;
 

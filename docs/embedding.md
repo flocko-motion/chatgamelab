@@ -82,8 +82,8 @@ script.
 ### Attributes
 
 The snippet carries `data-token`, `data-player` and `data-request`, and
-`data-mode` when a way to play is preselected on the Sharing page. The others
-you add yourself.
+`data-mode` and `data-feedback` when they are set on the Sharing page. The
+others you add yourself.
 
 `data-mode`, `data-tier`, `data-images` and `data-sound` are wishes: a
 missing one means the game's default, and what the paying key does not
@@ -100,6 +100,7 @@ straight away.
 | `data-tier` | no | `low`, `medium` or `high`: the quality the game plays at. |
 | `data-images` | no | `on` or `off`: whether the game draws pictures. |
 | `data-sound` | no | `on` or `off`: whether replies in a game played in turns are read aloud. Without it, the player's last choice in this browser holds. A live conversation always speaks. |
+| `data-feedback` | no | `on`: a small button opens a feedback form in the frame, where the game's workshop or the ChatGameLab site has set one. Without it, or in a small frame (part 5), there is no button. |
 | `data-css` | no | An `https` address of a stylesheet, loaded as well as the `<style data-cgl>` blocks. |
 | `data-title` | no | The frame's title for screen readers; otherwise the game's own page names it, in the player's language. |
 
@@ -255,6 +256,9 @@ what reaches it:
   that pays for the plays, such as OpenAI or Mistral. Spoken input reaches
   the provider as audio. The organisation that picked the key knows which
   provider it is.
+- **What the visitor writes in the feedback form**, with
+  `data-feedback="on"`. It is stored for good, for the form's owner and the
+  ChatGameLab site's operator, with the conversation if the visitor agrees.
 
 ### Youth protection
 
@@ -315,6 +319,7 @@ Select parts as `[data-part="…"]`.
 | `hold` | The button held to speak | every size |
 | `ptt` | The switch for push-to-talk in a voice conversation | every size |
 | `hold-live` | The button held, or tapped, to be heard in a voice conversation with push-to-talk | every size |
+| `feedback` | The button that opens the feedback form, with `data-feedback="on"` | medium, large |
 | `notice` | What the game says while it connects or waits | every size |
 | `preparing` | The steps still running while the game prepares, a line each | every size |
 | `launch` | The panel shown when a game cannot start | every size |

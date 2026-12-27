@@ -73,6 +73,7 @@ function RootComponent() {
 
   // The play routes host the playback-engine, edge to edge
   const playback = playbackTarget(pathname);
+  const isEmbeddedFeedback = /^\/sessions\/[^/]+\/feedback\/?$/.test(pathname);
 
   // Public routes that don't require authentication
   const isLandingPage = pathname === ROUTES.LANDING;
@@ -316,6 +317,9 @@ function RootComponent() {
       />
     );
   }
+
+  // An embedded game's feedback form, in a frame of the game's: the form alone.
+  if (isEmbeddedFeedback) return <Outlet />;
 
   // A visitor of a public workshop page who is not logged in gets the signed-out
   // header on a light page, also while auth is still initializing.

@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Snippet kopiëren",
+          "feedback": "Feedbackknop",
+          "feedbackHint": "De game toont een kleine knop die het feedbackformulier van de workshop of van deze site opent. Zonder formulier of in een heel klein kader is er geen knop.",
           "incomplete": "Kies wat betaalt om de snippet te krijgen.",
           "mode": "Hoe het spel wordt gespeeld",
           "modeDefault": "Standaard",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Terug",
+      "closeFeedback": "Feedbackformulier sluiten",
+      "feedback": "Feedback",
       "input": "Wat doe je?",
       "pictures": "Afbeeldingen",
       "pipeline": "verloop",

@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopírovať úryvok",
+          "feedback": "Tlačidlo spätnej väzby",
+          "feedbackHint": "Hra zobrazí malé tlačidlo, ktoré otvorí formulár spätnej väzby jej workshopu alebo tejto stránky. Bez formulára alebo vo veľmi malom ráme sa tlačidlo nezobrazí.",
           "incomplete": "Vyberte, čo sa má zaplatiť, aby ste získali úryvok kódu.",
           "mode": "Ako sa hrá hra",
           "modeDefault": "Predvolené",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Späť",
+      "closeFeedback": "Zavrieť formulár spätnej väzby",
+      "feedback": "Spätná väzba",
       "input": "Čo urobíš?",
       "pictures": "Obrázky",
       "pipeline": "priebeh",

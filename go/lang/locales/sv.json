@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiera kodsnutt",
+          "feedback": "Feedbackknapp",
+          "feedbackHint": "Spelet visar en liten knapp som öppnar feedbackformuläret för dess workshop eller den här webbplatsen. Utan formulär eller i en mycket liten ram finns ingen knapp.",
           "incomplete": "Välj vad som ska betala för att få kodsnutten.",
           "mode": "Hur spelet spelas",
           "modeDefault": "Standard",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Tillbaka",
+      "closeFeedback": "Stäng feedbackformuläret",
+      "feedback": "Feedback",
       "input": "Vad gör du?",
       "pictures": "Bilder",
       "pipeline": "flöde",

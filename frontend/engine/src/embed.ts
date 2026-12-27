@@ -6,7 +6,7 @@
  */
 
 /** What the session's own address carries over from the page's, so a reload looks the same. */
-const KEPT = ["css", "lang"] as const;
+const KEPT = ["css", "lang", "feedback"] as const;
 
 /** The address a started session replaces the page's with: its ID, and how the page looks. */
 export function sessionAddress(id: string, params: URLSearchParams): string {
@@ -16,6 +16,11 @@ export function sessionAddress(id: string, params: URLSearchParams): string {
     if (value) next.set(name, value);
   }
   return `?${next.toString()}`;
+}
+
+/** Whether the host switched the feedback button on; a game shows none unasked. */
+export function offersFeedback(params: URLSearchParams): boolean {
+  return params.get("feedback") === "on";
 }
 
 /** The most CSS a host may hand over, in characters. */

@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopioi koodinpätkä",
+          "feedback": "Palautepainike",
+          "feedbackHint": "Peli näyttää pienen painikkeen, joka avaa sen työpajan tai tämän sivuston palautelomakkeen. Ilman lomaketta tai hyvin pienessä kehyksessä painiketta ei ole.",
           "incomplete": "Valitse, mikä maksaa, jotta saat upotuskoodin.",
           "mode": "Miten peliä pelataan",
           "modeDefault": "Oletus",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Takaisin",
+      "closeFeedback": "Sulje palautelomake",
+      "feedback": "Palaute",
       "input": "Mitä teet?",
       "pictures": "Kuvat",
       "pipeline": "kulku",

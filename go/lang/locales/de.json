@@ -1076,6 +1076,8 @@
           }
         },
         "embed": {
+          "feedback": "Feedback-Knopf",
+          "feedbackHint": "Das Spiel zeigt einen kleinen Knopf, der das Feedback-Formular seines Workshops oder dieser Website öffnet. Ohne Formular oder in einem sehr kleinen Rahmen gibt es keinen Knopf.",
           "waitingForApproval": "Die Seite der Organisation wartet auf die Freigabe durch einen Admin. Bis dahin startet das Spiel dort nicht.",
           "toggle": "Auf einer Website einbetten",
           "toggleHint": "Zeigt dieses Spiel auf der verifizierten Seite deiner Organisation, ohne etwas von {{siteName}} drumherum. Besucher spielen als Gäste; der gewählte Schlüssel bezahlt.",
@@ -2450,6 +2452,8 @@
       "again": "Wieder Bilder erstellen"
     },
     "screen": {
+      "feedback": "Feedback",
+      "closeFeedback": "Feedback-Formular schließen",
       "back": "Zurück",
       "pictures": "Bilder",
       "title": "Spiel · {{siteName}}",

@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "复制代码片段",
+          "feedback": "反馈按钮",
+          "feedbackHint": "游戏会显示一个小按钮，用于打开其工作坊或本网站的反馈表单。没有表单或框架非常小时，不显示按钮。",
           "incomplete": "选择付费方式以获取代码片段。",
           "mode": "游戏进行方式",
           "modeDefault": "默认",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "返回",
+      "closeFeedback": "关闭反馈表单",
+      "feedback": "反馈",
       "input": "你要做什么？",
       "pictures": "图片",
       "pipeline": "流程",

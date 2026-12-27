@@ -17,6 +17,8 @@ export interface SnippetParts {
   placeholders: { css: string; player: string; request: string };
   /** Live or rounds, for a game that plays both; none plays the default half, live. */
   mode?: Mode;
+  /** The game shows a feedback button, where a form applies. */
+  feedback?: boolean;
 }
 
 /**
@@ -24,14 +26,15 @@ export interface SnippetParts {
  * game fills and the loader script. A verified page also passes its
  * visitor's and page view's IDs, which its callback gets.
  */
-export function embedSnippet({ loaderUrl, token, verified, placeholders, mode }: SnippetParts): string {
+export function embedSnippet({ loaderUrl, token, verified, placeholders, mode, feedback }: SnippetParts): string {
   const ids = verified ? ` data-player="${placeholders.player}" data-request="${placeholders.request}"` : "";
   const half = mode ? ` data-mode="${mode}"` : "";
+  const button = feedback ? ' data-feedback="on"' : "";
   return [
     "<style data-cgl>",
     `  /* ${placeholders.css} */`,
     "</style>",
-    `<div data-cgl-embed data-token="${token}"${ids}${half} style="height: ${SNIPPET_HEIGHT}"></div>`,
+    `<div data-cgl-embed data-token="${token}"${ids}${half}${button} style="height: ${SNIPPET_HEIGHT}"></div>`,
     `<script src="${loaderUrl}" async></script>`,
   ].join("\n");
 }

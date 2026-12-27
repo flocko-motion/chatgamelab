@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Copia snippet",
+          "feedback": "Pulsante feedback",
+          "feedbackHint": "Il gioco mostra un piccolo pulsante che apre il modulo di feedback del suo workshop o di questo sito. Senza un modulo, o in una cornice molto piccola, il pulsante non c'è.",
           "incomplete": "Scegli cosa paga per ottenere lo snippet.",
           "mode": "Come si gioca",
           "modeDefault": "Predefinito",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Indietro",
+      "closeFeedback": "Chiudi il modulo di feedback",
+      "feedback": "Feedback",
       "input": "Cosa fai?",
       "pictures": "Immagini",
       "pipeline": "flusso",

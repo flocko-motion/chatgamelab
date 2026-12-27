@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Copier l’extrait",
+          "feedback": "Bouton d’avis",
+          "feedbackHint": "Le jeu affiche un petit bouton qui ouvre le formulaire d’avis de son atelier ou de ce site. Sans formulaire, ou dans un très petit cadre, il n’y a pas de bouton.",
           "incomplete": "Choisissez ce qui paie pour obtenir le snippet.",
           "mode": "Comment se joue le jeu",
           "modeDefault": "Par défaut",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Retour",
+      "closeFeedback": "Fermer le formulaire d’avis",
+      "feedback": "Avis",
       "input": "Que faites-vous ?",
       "pictures": "Images",
       "pipeline": "déroulement",

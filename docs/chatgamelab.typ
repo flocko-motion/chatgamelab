@@ -558,7 +558,7 @@ at its tier, with the link's play limit and the key's caveats, like a share
 link. Changing the paying key keeps the snippet.
 
 The embed link may set the half, the tier, pictures and sound for its
-players.
+players, and offer them a feedback button.
 
 == Verified pages
 

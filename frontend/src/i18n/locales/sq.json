@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopjo fragmentin",
+          "feedback": "Butoni i komenteve",
+          "feedbackHint": "Loja shfaq një buton të vogël që hap formularin e komenteve të punëtorisë së saj ose të këtij siti. Pa formular ose në një kornizë shumë të vogël nuk ka buton.",
           "incomplete": "Zgjidhni çfarë paguan për të marrë fragmentin e kodit.",
           "mode": "Si luhet loja",
           "modeDefault": "Parazgjedhje",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Kthehu",
+      "closeFeedback": "Mbyll formularin e komenteve",
+      "feedback": "Komente",
       "input": "Çfarë bën?",
       "pictures": "Figura",
       "pipeline": "rrjedha",

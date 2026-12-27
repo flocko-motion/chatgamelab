@@ -38,6 +38,8 @@ export function useEmbedPanel(game: GameView) {
   const { data: genres } = useGenres();
   const modes = genres?.find((g) => g.id === game.genre)?.subgenres.map((s) => s.mode) ?? [];
   const [mode, setMode] = useState<Mode | null>(null);
+  // A part of the snippet too: the host decides.
+  const [feedback, setFeedback] = useState(false);
   const preselected = mode && modes.includes(mode) ? mode : undefined;
 
   // Verified pages are the game's organisation's, as the server names it
@@ -151,6 +153,7 @@ export function useEmbedPanel(game: GameView) {
         token: embed.token,
         verified: true,
         mode: preselected,
+        feedback,
         placeholders: {
           css: t("games.editor.embed.snippetCss"),
           player: t("games.editor.embed.snippetPlayer"),
@@ -187,6 +190,9 @@ export function useEmbedPanel(game: GameView) {
     /** The half the snippet preselects; null leaves the choice to the player. */
     mode: preselected ?? null,
     setMode,
+    /** Whether the snippet asks for a feedback button. */
+    feedback,
+    setFeedback,
     setOn: (on: boolean) => change({ on }),
     setShare: (shareId: string | null) => change({ shareId }),
   };

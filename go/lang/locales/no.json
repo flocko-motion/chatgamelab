@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopier kodebit",
+          "feedback": "Tilbakemeldingsknapp",
+          "feedbackHint": "Spillet viser en liten knapp som åpner tilbakemeldingsskjemaet til workshopen eller dette nettstedet. Uten skjema eller i en svært liten ramme er det ingen knapp.",
           "incomplete": "Velg hva som skal betale for å få kodebiten.",
           "mode": "Slik spilles spillet",
           "modeDefault": "Standard",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Tilbake",
+      "closeFeedback": "Lukk tilbakemeldingsskjemaet",
+      "feedback": "Tilbakemelding",
       "input": "Hva gjør du?",
       "pictures": "Bilder",
       "pipeline": "forløp",

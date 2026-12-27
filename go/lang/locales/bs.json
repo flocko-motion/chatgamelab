@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiraj isječak",
+          "feedback": "Dugme za povratne informacije",
+          "feedbackHint": "Igra prikazuje malo dugme koje otvara obrazac za povratne informacije njene radionice ili ove stranice. Bez obrasca ili u vrlo malom okviru nema dugmeta.",
           "incomplete": "Odaberite šta će platiti kako biste dobili isječak koda.",
           "mode": "Način igranja igre",
           "modeDefault": "Zadano",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Nazad",
+      "closeFeedback": "Zatvori obrazac za povratne informacije",
+      "feedback": "Povratne informacije",
       "input": "Šta radiš?",
       "pictures": "Slike",
       "pipeline": "tok",

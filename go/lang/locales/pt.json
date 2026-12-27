@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Copiar trecho",
+          "feedback": "Botão de feedback",
+          "feedbackHint": "O jogo mostra um pequeno botão que abre o formulário de feedback do seu workshop ou deste site. Sem formulário, ou em um quadro muito pequeno, não há botão.",
           "incomplete": "Escolha o que será pago para obter o trecho.",
           "mode": "Como o jogo é jogado",
           "modeDefault": "Padrão",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Voltar",
+      "closeFeedback": "Fechar o formulário de feedback",
+      "feedback": "Feedback",
       "input": "O que você faz?",
       "pictures": "Imagens",
       "pipeline": "fluxo",

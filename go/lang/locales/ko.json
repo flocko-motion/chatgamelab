@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "스니펫 복사",
+          "feedback": "피드백 버튼",
+          "feedbackHint": "게임에 해당 워크숍 또는 이 사이트의 피드백 양식을 여는 작은 버튼이 표시됩니다. 양식이 없거나 프레임이 아주 작으면 버튼이 없습니다.",
           "incomplete": "스니펫을 받으려면 결제할 항목을 선택하세요.",
           "mode": "게임 진행 방식",
           "modeDefault": "기본값",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "뒤로",
+      "closeFeedback": "피드백 양식 닫기",
+      "feedback": "피드백",
       "input": "무엇을 할까?",
       "pictures": "그림",
       "pipeline": "처리 흐름",

@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Kopiraj isječak",
+          "feedback": "Gumb za povratne informacije",
+          "feedbackHint": "Igra prikazuje mali gumb koji otvara obrazac za povratne informacije njezine radionice ili ove stranice. Bez obrasca ili u vrlo malom okviru nema gumba.",
           "incomplete": "Odaberite što plaća kako biste dobili isječak koda.",
           "mode": "Način igranja",
           "modeDefault": "Zadano",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Natrag",
+      "closeFeedback": "Zatvori obrazac za povratne informacije",
+      "feedback": "Povratne informacije",
       "input": "Što radite?",
       "pictures": "Slike",
       "pipeline": "tijek",

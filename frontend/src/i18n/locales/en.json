@@ -1076,6 +1076,8 @@
           }
         },
         "embed": {
+          "feedback": "Feedback button",
+          "feedbackHint": "The game shows a small button that opens the feedback form of its workshop or this site. Without a form, or in a very small frame, there is no button.",
           "waitingForApproval": "The organisation's page waits for an admin's approval. Until then the game does not start there.",
           "toggle": "Embed on a website",
           "toggleHint": "Shows this game on your organisation's verified page, with nothing of {{siteName}} around it. Visitors play as guests; the key you choose pays.",
@@ -2450,6 +2452,8 @@
       "again": "Make pictures again"
     },
     "screen": {
+      "feedback": "Feedback",
+      "closeFeedback": "Close the feedback form",
       "back": "Back",
       "pictures": "Pictures",
       "title": "Game · {{siteName}}",

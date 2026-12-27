@@ -104,6 +104,12 @@ export function EmbedSection({ panel }: { panel: EmbedPanel }) {
                   <HelperText>{t("games.editor.embed.modeHint")}</HelperText>
                 </Stack>
               )}
+              <Switch
+                label={t("games.editor.embed.feedback")}
+                description={t("games.editor.embed.feedbackHint")}
+                checked={panel.feedback}
+                onChange={(e) => panel.setFeedback(e.currentTarget.checked)}
+              />
               <Code block>{panel.snippet}</Code>
               <CopyButton value={panel.snippet}>
                 {({ copied, copy }) => (

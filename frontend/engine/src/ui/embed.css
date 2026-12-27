@@ -97,7 +97,8 @@ body[data-embedded] [data-part="header"] {
 @media (max-width: 15rem), (max-height: 10rem) {
   body[data-embedded] #scroll,
   body[data-embedded] #standing,
-  body[data-embedded] #thinking {
+  body[data-embedded] #thinking,
+  body[data-embedded] #feedback {
     display: none !important;
   }
   body[data-embedded] main,

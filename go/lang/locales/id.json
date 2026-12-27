@@ -893,6 +893,8 @@
         },
         "embed": {
           "copy": "Salin snippet",
+          "feedback": "Tombol masukan",
+          "feedbackHint": "Game menampilkan tombol kecil yang membuka formulir masukan milik lokakaryanya atau situs ini. Tanpa formulir, atau dalam bingkai yang sangat kecil, tombol tidak muncul.",
           "incomplete": "Pilih apa yang akan membayar untuk mendapatkan cuplikannya.",
           "mode": "Cara memainkan gim",
           "modeDefault": "Default",
@@ -2677,6 +2679,8 @@
     },
     "screen": {
       "back": "Kembali",
+      "closeFeedback": "Tutup formulir masukan",
+      "feedback": "Masukan",
       "input": "Apa yang kamu lakukan?",
       "pictures": "Gambar",
       "pipeline": "alur",

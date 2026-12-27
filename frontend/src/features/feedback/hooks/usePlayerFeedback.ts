@@ -1,26 +1,17 @@
-import { useSessionFeedback } from "@/api/hooks";
-import { useAuth } from "@/providers/AuthProvider";
-import { useFeedbackDraft } from "./useFeedbackDraft";
 import { useFeedbackPrompt } from "./useFeedbackPrompt";
-import { useFeedbackTextDefaults } from "./useFeedbackTextDefaults";
+import { useFeedbackWriting } from "./useFeedbackWriting";
 
-/** Giving feedback in a session: the form that applies, when it is open, and what is written in it. */
+/** Giving feedback on the play page: what is written, and when its form is open. */
 export function usePlayerFeedback(sessionId: string) {
-  const { isLoading } = useAuth();
-  const { data: feedback } = useSessionFeedback(sessionId, !isLoading);
-  const prompt = useFeedbackPrompt(sessionId, feedback);
-  const draft = useFeedbackDraft(sessionId, feedback);
-  const defaults = useFeedbackTextDefaults();
+  const writing = useFeedbackWriting(sessionId);
+  const prompt = useFeedbackPrompt(sessionId, writing.feedback);
 
   return {
-    form: feedback?.form,
-    privacyNote: feedback?.privacyNote || defaults.privacyNote,
-    consentText: feedback?.consentText || defaults.consentText,
+    writing,
     prompt,
-    draft,
     /** Closes the form without saving what was written. */
     dismiss: () => {
-      draft.discard();
+      writing.draft.discard();
       prompt.close();
     },
   };

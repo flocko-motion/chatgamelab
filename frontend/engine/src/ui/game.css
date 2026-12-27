@@ -865,7 +865,7 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
    Beside the microphone, smaller and fainter, so the microphone stays the
    control the bar is for. A speaker while the replies are spoken, crossed out
    while they come as text only. */
-.sound-toggle {
+.bar-button {
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -881,12 +881,12 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
   transition: opacity 0.15s, background 0.15s;
 }
 
-.sound-toggle:hover:not([disabled]) {
+.bar-button:hover:not([disabled]) {
   opacity: 1;
   background: rgba(127, 127, 127, 0.14);
 }
 
-.sound-toggle svg {
+.bar-button svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -895,6 +895,8 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.bar-button[hidden] { display: none; }
 
 .sound-toggle .icon-sound-off { display: none; }
 .sound-toggle[data-state="off"] .icon-sound-on { display: none; }
@@ -1151,3 +1153,41 @@ main[data-indicator-blink] .bubble::before { animation: cursor-blink 1s step-end
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lightbox-zoom { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ── Feedback in an embedded game ───────────────────────────────────────
+
+   The web app's form fills the frame, under a bar that always closes it. */
+.feedback-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #FBFAF6; /* the web app's page, which the form is */
+}
+.feedback-layer[hidden] { display: none; }
+.feedback-layer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.feedback-close {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1f2937;
+  cursor: pointer;
+}
+.feedback-close svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
