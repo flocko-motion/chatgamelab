@@ -48,14 +48,13 @@ export const isStaticLanguage = (
   return (STATIC_LANGUAGES as readonly string[]).includes(language);
 };
 
+/** The groups of a language file the web app shows; `mail` is the server's. */
 export const NAMESPACES = [
   "common",
   "navigation",
-  "game",
   "errors",
   "auth",
   "dashboard",
   "myWorkshop",
+  "playbackEngine",
 ] as const;
-
-export type Namespace = (typeof NAMESPACES)[number];

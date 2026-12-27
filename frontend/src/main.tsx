@@ -12,8 +12,11 @@ import './assets/fonts/fonts.css';
 import './global.css';
 import { initSentry } from './config/sentry';
 import { AppProviders } from './providers/AppProviders';
+import { i18nReady } from './i18n';
 
 initSentry();
+
+await i18nReady;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
