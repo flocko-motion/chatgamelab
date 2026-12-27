@@ -1,5 +1,5 @@
 /** Everything the UI could draw, so a test can play a full game and assert on it without a DOM. */
-import type { JournalEntry, Options, Settled, Toggles, Topology, UsageReport } from "./client.js";
+import type { JournalEntry, Options, SessionText, Settled, Toggles, Topology, UsageReport } from "./client.js";
 import { OVER_REASONS, type OverReason, type Phase, type Problem, type Refusal } from "./protocol.js";
 import type { Notice, TextKey } from "./texts.js";
 import type { VoiceState } from "./voice.js";
@@ -110,6 +110,8 @@ export interface PlaybackEngineState {
   resuming: boolean;
   /** What the session may run on, for what a switch may turn on. Null until fetched. */
   options: Options | null;
+  /** The text length and style: the player's choice, and what holds without one. Null until fetched. */
+  text: SessionText | null;
   /** What the session runs on, once it has settled. */
   settled: Settled | null;
   /**
@@ -148,6 +150,7 @@ export function emptyState(): PlaybackEngineState {
     pausing: false,
     resuming: false,
     options: null,
+    text: null,
     settled: null,
     over: null,
   };

@@ -12,12 +12,16 @@ const LONGEST_WAIT = 2 ** 31 - 1;
 
 /**
  * When a session's feedback form is open: on the button at any time; by
- * itself after the form's minutes on the page. On the way to another page, if
- * the form says so, a question comes first, once per session. By itself it
+ * itself after the form's minutes on the page, once the narrator is done
+ * speaking. On the way to another page, if the form says so, a question comes first, once per session. By itself it
  * asks only while the player has neither given feedback in the session nor
  * declined to.
  */
-export function useFeedbackPrompt(sessionId: string, feedback: SessionFeedbackView | undefined) {
+export function useFeedbackPrompt(
+  sessionId: string,
+  feedback: SessionFeedbackView | undefined,
+  speaking: boolean,
+) {
   const form = feedback?.form;
   const [opened, setOpened] = useState(false);
   const [declined, setDeclined] = useState(() => hasDeclined(sessionId));
@@ -28,15 +32,18 @@ export function useFeedbackPrompt(sessionId: string, feedback: SessionFeedbackVi
   /** The wait after the first: the minutes "later" asked for, or the form's own again. */
   const [later, setLater] = useState<{ minutes?: number } | null>(null);
   /** Whether the wait that ran last is over. */
+  const [waited, setWaited] = useState(false);
+  /** Whether the form may open: the wait is over and the narrator has been silent since. It stays open if they speak again. */
   const [due, setDue] = useState(false);
   const asks = !!form && !feedback?.response && !declined;
 
   const minutes = later?.minutes ?? form?.timerMinutes;
   useEffect(() => {
     if (!asks || minutes === undefined) return;
-    const timer = setTimeout(() => setDue(true), Math.min(minutes * MINUTE, LONGEST_WAIT));
+    const timer = setTimeout(() => setWaited(true), Math.min(minutes * MINUTE, LONGEST_WAIT));
     return () => clearTimeout(timer);
   }, [asks, minutes, later]);
+  if (waited && !speaking && !due) setDue(true);
 
   const { proceed } = useBlocker({
     shouldBlockFn: ({ current, next }) => current.pathname !== next.pathname,
@@ -50,6 +57,7 @@ export function useFeedbackPrompt(sessionId: string, feedback: SessionFeedbackVi
   }, [form, proceed]);
 
   const wait = (next: { minutes?: number }) => {
+    setWaited(false);
     setDue(false);
     setLater(next);
   };
@@ -58,7 +66,7 @@ export function useFeedbackPrompt(sessionId: string, feedback: SessionFeedbackVi
     setOpened(false);
     // The timer ran out under a form opened by the button, or under the
     // question: it runs once more, rather than open the form as they close.
-    if (due) wait({});
+    if (waited) wait({});
     proceed?.();
   };
   const leaving = !!proceed;

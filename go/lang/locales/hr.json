@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Upravljajte radionicama i pozovite sudionike na suradnju na igrama.",
+        "tellingHint": "Igrači mogu sami odabrati duljinu i stil. Promjena vrijedi za nove igre.",
         "title": "Radionice",
         "unnamedParticipant": "Sudionik bez imena",
         "unpause": "Nastavi radionicu",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kvaliteta",
         "title": "Spremni za igru?",
-        "whatIsKept": "Ovaj preglednik pamti zvuk i „Pritisni za govor”; ostale postavke vrijede samo za ovu igru."
+        "whatIsKept": "Ovaj preglednik pamti zvuk i „Pritisni za govor”; ostale postavke vrijede samo za ovu igru.",
+        "whatIsKeptWithText": "Duljina teksta i jezični stil čuvaju se i za tvoje sljedeće igre. Ovaj preglednik pamti zvuk i „Pritisni za govor”; ostale postavke vrijede samo za ovu igru."
       },
       "title": "Odaberi igru",
       "unfavorite": "Ukloni iz favorita",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Razgovor se nastavlja",
       "soundOff": "Zvuk je isključen: odgovori stižu samo kao tekst. Klikni da ga uključiš.",
       "soundOn": "Zvuk je uključen: odgovori se čitaju naglas. Klikni da ga isključiš."
+    },
+    "telling": {
+      "automatic": "Automatski ({{value}})",
+      "length": "Duljina teksta",
+      "lengthLong": "Duga",
+      "lengthNormal": "Normalna",
+      "lengthShort": "Kratka",
+      "style": "Jezični stil",
+      "styleLiterary": "Književni",
+      "styleNormal": "Normalan",
+      "styleSimple": "Jednostavan"
     },
     "thinking": {
       "abstract": "Stvaranje…",

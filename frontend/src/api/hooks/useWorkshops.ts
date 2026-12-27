@@ -11,6 +11,8 @@ import type {
   PublicWorkshopPage,
   PublicWorkshopLink,
   ParticipantSort,
+  TextLength,
+  TextStyle,
   WorkshopFilter,
   WorkshopParticipantView,
   WorkshopSort,
@@ -86,6 +88,8 @@ export function useUpdateWorkshop() {
       showOtherParticipantsGames?: boolean;
       aiQualityTier?: string;
       promptConstraints?: string;
+      textLength?: TextLength;
+      textStyle?: TextStyle;
       isPaused?: boolean;
       allowGameSharing?: boolean;
       allowedTiers?: string[];

@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Administrer workshops og inviter deltagere til at samarbejde om spil.",
+        "tellingHint": "Spillerne kan selv vælge længde og stil. En ændring gælder for nye spil.",
         "title": "Workshops",
         "unnamedParticipant": "Deltager uden navn",
         "unpause": "Genoptag workshop",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kvalitet",
         "title": "Klar til at spille?",
-        "whatIsKept": "Denne browser husker lyd og tryk for at tale; de øvrige indstillinger gælder kun for dette spil."
+        "whatIsKept": "Denne browser husker lyd og tryk for at tale; de øvrige indstillinger gælder kun for dette spil.",
+        "whatIsKeptWithText": "Tekstlængde og sprogstil gemmes også til dine næste spil. Denne browser husker lyd og tryk for at tale; de øvrige indstillinger gælder kun for dette spil."
       },
       "title": "Vælg et spil",
       "unfavorite": "Fjern fra favoritter",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Samtalen fortsætter",
       "soundOff": "Lyden er slået fra: svarene kommer kun som tekst. Klik for at slå den til.",
       "soundOn": "Lyden er slået til: svarene læses højt. Klik for at slå den fra."
+    },
+    "telling": {
+      "automatic": "Automatisk ({{value}})",
+      "length": "Tekstlængde",
+      "lengthLong": "Lang",
+      "lengthNormal": "Normal",
+      "lengthShort": "Kort",
+      "style": "Sprogstil",
+      "styleLiterary": "Litterær",
+      "styleNormal": "Normal",
+      "styleSimple": "Enkel"
     },
     "thinking": {
       "abstract": "Skaber…",

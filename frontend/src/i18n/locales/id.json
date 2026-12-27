@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Kelola lokakarya dan undang peserta untuk berkolaborasi membuat gim.",
+        "tellingHint": "Pemain dapat memilih panjang dan gaya sendiri. Perubahan berlaku untuk permainan baru.",
         "title": "Lokakarya",
         "unnamedParticipant": "Peserta tanpa nama",
         "unpause": "Lanjutkan lokakarya",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kualitas",
         "title": "Siap bermain?",
-        "whatIsKept": "Browser ini mengingat suara dan tekan untuk bicara; pengaturan lainnya hanya berlaku untuk permainan ini."
+        "whatIsKept": "Browser ini mengingat suara dan tekan untuk bicara; pengaturan lainnya hanya berlaku untuk permainan ini.",
+        "whatIsKeptWithText": "Panjang teks dan gaya bahasa juga disimpan untuk permainanmu berikutnya. Browser ini mengingat suara dan tekan untuk bicara; pengaturan lainnya hanya berlaku untuk permainan ini."
       },
       "title": "Pilih Gim",
       "unfavorite": "Hapus dari favorit",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Percakapan sedang dilanjutkan",
       "soundOff": "Suara nonaktif: balasan hanya muncul sebagai teks. Klik untuk mengaktifkannya.",
       "soundOn": "Suara aktif: balasan dibacakan dengan keras. Klik untuk menonaktifkannya."
+    },
+    "telling": {
+      "automatic": "Otomatis ({{value}})",
+      "length": "Panjang teks",
+      "lengthLong": "Panjang",
+      "lengthNormal": "Normal",
+      "lengthShort": "Pendek",
+      "style": "Gaya bahasa",
+      "styleLiterary": "Sastra",
+      "styleNormal": "Normal",
+      "styleSimple": "Sederhana"
     },
     "thinking": {
       "abstract": "Sedang mencipta…",

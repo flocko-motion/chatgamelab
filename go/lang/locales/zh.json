@@ -1650,6 +1650,7 @@
         },
         "status": "状态",
         "subtitle": "管理工作坊并邀请参与者协作制作游戏。",
+        "tellingHint": "玩家可以自行选择长度和风格。更改适用于新游戏。",
         "title": "工作坊",
         "unnamedParticipant": "未命名参与者",
         "unpause": "取消暂停",
@@ -1775,7 +1776,8 @@
         },
         "tier": "质量",
         "title": "准备好开始游戏了吗？",
-        "whatIsKept": "此浏览器会记住声音和按键说话设置；其他设置仅适用于本次游戏。"
+        "whatIsKept": "此浏览器会记住声音和按键说话设置；其他设置仅适用于本次游戏。",
+        "whatIsKeptWithText": "文本长度和语言风格也会保留到你之后的游戏。此浏览器会记住声音和按键说话设置；其他设置仅适用于本次游戏。"
       },
       "title": "选择游戏",
       "unfavorite": "移出收藏",
@@ -2745,6 +2747,17 @@
       "resumingAction": "正在继续对话",
       "soundOff": "声音已关闭：回复只以文字显示。点击可开启。",
       "soundOn": "声音已开启：回复会被朗读出来。点击可关闭。"
+    },
+    "telling": {
+      "automatic": "自动（{{value}}）",
+      "length": "文本长度",
+      "lengthLong": "长",
+      "lengthNormal": "标准",
+      "lengthShort": "短",
+      "style": "语言风格",
+      "styleLiterary": "文学",
+      "styleNormal": "标准",
+      "styleSimple": "简单"
     },
     "thinking": {
       "abstract": "创作中…",

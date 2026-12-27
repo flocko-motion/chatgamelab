@@ -3,6 +3,7 @@ import { IconAlertCircle, IconKey, IconLink, IconMail, IconUser } from "@tabler/
 import { useTranslation } from "react-i18next";
 import { GenericIconButton } from "@components/buttons";
 import { FieldSize } from "@components/FieldSize";
+import { TextLengthSelect, TextStyleSelect } from "@components/TextSettings";
 import { SettingChoice, SettingSwitch } from "@components/SettingField";
 import { CardTitle, HelperText, Label } from "@components/typography";
 import { FeedbackFormSelect } from "@/features/feedback";
@@ -168,6 +169,13 @@ export function SingleWorkshopSettings({
                   onSave={(allowsAudio) => state.update({ allowsAudio })}
                 />
               </Stack>
+              <SettingChoice stored={workshop.textLength ?? "normal"} onSave={(textLength) => state.update({ textLength })}>
+                {(length, pick) => <TextLengthSelect value={length} onChange={pick} />}
+              </SettingChoice>
+              <SettingChoice stored={workshop.textStyle ?? "normal"} onSave={(textStyle) => state.update({ textStyle })}>
+                {(style, pick) => <TextStyleSelect value={style} onChange={pick} />}
+              </SettingChoice>
+              <HelperText>{t("myOrganization.workshops.tellingHint")}</HelperText>
               <RuleEditor
                 label={t("myOrganization.workshops.promptConstraintsLabel")}
                 placeholder={state.promptPlaceholder}

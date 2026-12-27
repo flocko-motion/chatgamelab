@@ -14,7 +14,7 @@ SELECT w.id, w.name, w.institution_id, o.name AS organisation_name,
   w.allowed_tiers, w.allows_images, w.allows_audio,
   -- settings
   w.prompt_constraints, w.default_api_key_share_id, w.public_description, w.public_links,
-  w.feedback_form_id,
+  w.feedback_form_id, w.text_length, w.text_style,
   -- the sections: NULL (no caller, no organisation, no workshop) is false
   COALESCE(
      (@settings_organisation::bool AND w.institution_id = sqlc.narg(own_organisation)::uuid)
@@ -85,6 +85,8 @@ UPDATE workshop SET
   public_description            = sqlc.narg(public_description)::text,
   public_links                  = sqlc.narg(public_links)::jsonb,
   feedback_form_id              = sqlc.narg(feedback_form_id)::uuid,
+  text_length                   = NULLIF(@text_length::text, ''),
+  text_style                    = NULLIF(@text_style::text, ''),
   modified_by                   = @modified_by::uuid,
   modified_at                   = now()
 WHERE id = @id::uuid AND deleted_at IS NULL;

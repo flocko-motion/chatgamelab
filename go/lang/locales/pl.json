@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Zarządzaj warsztatami i zapraszaj uczestników do wspólnego tworzenia gier.",
+        "tellingHint": "Gracze mogą sami wybrać długość i styl. Zmiana dotyczy nowych gier.",
         "title": "Warsztaty",
         "unnamedParticipant": "Uczestnik bez nazwy",
         "unpause": "Wznów warsztat",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Jakość",
         "title": "Gotowy do gry?",
-        "whatIsKept": "Ta przeglądarka zapamiętuje dźwięk i „Naciśnij, aby mówić”; pozostałe ustawienia dotyczą tylko tej gry."
+        "whatIsKept": "Ta przeglądarka zapamiętuje dźwięk i „Naciśnij, aby mówić”; pozostałe ustawienia dotyczą tylko tej gry.",
+        "whatIsKeptWithText": "Długość tekstu i styl językowy są zachowywane także na twoje kolejne gry. Ta przeglądarka zapamiętuje dźwięk i „Naciśnij, aby mówić”; pozostałe ustawienia dotyczą tylko tej gry."
       },
       "title": "Wybierz grę",
       "unfavorite": "Usuń z ulubionych",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Rozmowa jest wznawiana",
       "soundOff": "Dźwięk jest wyłączony: odpowiedzi pojawiają się tylko jako tekst. Kliknij, aby go włączyć.",
       "soundOn": "Dźwięk jest włączony: odpowiedzi są czytane na głos. Kliknij, aby go wyłączyć."
+    },
+    "telling": {
+      "automatic": "Automatycznie ({{value}})",
+      "length": "Długość tekstu",
+      "lengthLong": "Długa",
+      "lengthNormal": "Normalna",
+      "lengthShort": "Krótka",
+      "style": "Styl językowy",
+      "styleLiterary": "Literacki",
+      "styleNormal": "Normalny",
+      "styleSimple": "Prosty"
     },
     "thinking": {
       "abstract": "Tworzenie…",

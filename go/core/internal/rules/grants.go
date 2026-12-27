@@ -110,6 +110,9 @@ const (
 	// UserAccount is how an account is set up: language, age group, tier,
 	// default key, role, timestamps, statistics.
 	UserAccount Entity = "user account"
+	// TextPreference is how long and in which style games tell a user: the
+	// two settings alone, apart from the rest of the account.
+	TextPreference Entity = "text preference"
 	// UserContact is a user's email; a guest has none.
 	UserContact Entity = "user contact"
 	// UserSecrets is a guest's login code: whoever holds it is that guest.
@@ -118,7 +121,8 @@ const (
 	// WorkshopCard is a workshop to those in it: name, organisation, running,
 	// what it shows and allows, tier, public page.
 	WorkshopCard Entity = "workshop card"
-	// WorkshopSettings is a workshop's rule, key share and public page text.
+	// WorkshopSettings is a workshop's rule, key share, text length and style,
+	// and public page text.
 	WorkshopSettings Entity = "workshop settings"
 	// WorkshopParticipants is who is in a workshop; managing it takes someone
 	// out of it.

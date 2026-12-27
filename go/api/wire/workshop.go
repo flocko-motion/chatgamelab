@@ -6,6 +6,8 @@ import (
 	"cgl/core"
 	"cgl/obj"
 
+	"engine"
+
 	"github.com/google/uuid"
 )
 
@@ -52,6 +54,10 @@ type WorkshopView struct {
 	// FeedbackFormID is the form its sessions give feedback with; absent:
 	// the site's, if there is one.
 	FeedbackFormID *uuid.UUID `json:"feedbackFormId,omitempty"`
+	// TextLength and TextStyle are how its games tell for players without a
+	// preference of their own; always set with the settings.
+	TextLength *engine.TextLength `json:"textLength,omitempty"`
+	TextStyle  *engine.TextStyle  `json:"textStyle,omitempty"`
 
 	// HasParticipants: the caller sees who is in the workshop.
 	HasParticipants bool                      `json:"hasParticipants"`
@@ -167,6 +173,8 @@ func workshopView(w *core.WorkshopCard) WorkshopView {
 		v.PublicDescription = s.PublicDescription()
 		v.PublicLinks = s.PublicLinks()
 		v.FeedbackFormID = s.FeedbackForm()
+		text := s.Text()
+		v.TextLength, v.TextStyle = &text.Length, &text.Style
 	}
 	for _, p := range w.Participants() {
 		v.Participants = append(v.Participants, participantView(w.ID(), p))

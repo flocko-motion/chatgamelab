@@ -2,7 +2,7 @@ import { Accordion, Badge, Center, Group, Loader, Paper, SegmentedControl, Stack
 import { useTranslation } from "react-i18next";
 import { PlayGameButton, TextButton } from "@components/buttons";
 import { CardTitle, HelperText, LeadText } from "@components/typography";
-import { useGamePlayOffers, type StartWishes } from "@/api/hooks";
+import { useGamePlayOptions, type StartWishes } from "@/api/hooks";
 import type { Mode } from "@/api/types";
 import { useLaunchPrompts } from "../hooks/useLaunchPrompts";
 import { usePlayChoice } from "../hooks/usePlayChoice";
@@ -23,7 +23,7 @@ interface AdvancedLaunchPanelProps {
 export function AdvancedLaunchPanel({ game, onStart, onBack }: AdvancedLaunchPanelProps) {
   const { t } = useTranslation(["common", "playbackEngine"]);
   const launch = useLaunchPrompts(game);
-  const play = usePlayChoice(useGamePlayOffers(game).data);
+  const play = usePlayChoice(useGamePlayOptions(game).data);
 
   // The play layout does not scroll (the game fills the screen), so this
   // panel scrolls itself: open prompts push the start below the fold.

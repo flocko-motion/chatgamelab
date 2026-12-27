@@ -58,3 +58,19 @@ func TestGuardrailEditedDuringPlay(t *testing.T) {
 		t.Errorf("set back to the resolved one, the session still reports an edit: %+v", got)
 	}
 }
+
+// A guardrail edited during play is the one every genre's resumed session is
+// built on.
+func TestEveryGenreResumesOnTheEditedGuardrail(t *testing.T) {
+	for _, half := range engine.Subgenres() {
+		store := &engine.MemoryPersist{}
+		s := launchStored(t, store, engine.SessionSpec{Subgenre: half, ID: "guard", Guardrail: "No violence."})
+		if err := s.SetGuardrail("Gentle fights are fine."); err != nil {
+			t.Fatal(err)
+		}
+		s.Close()
+		if got := resume(t, store, "guard").Guardrail(); got.Text != "Gentle fights are fine." {
+			t.Errorf("%s resumes on the guardrail %q", half, got.Text)
+		}
+	}
+}

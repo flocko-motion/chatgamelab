@@ -1650,6 +1650,7 @@
         },
         "status": "Durum",
         "subtitle": "Atölyeleri yönetin ve katılımcıları oyunlarda iş birliği yapmaya davet edin.",
+        "tellingHint": "Oyuncular uzunluğu ve üslubu kendileri seçebilir. Değişiklik yeni oyunlar için geçerlidir.",
         "title": "Atölyeler",
         "unnamedParticipant": "Adsız katılımcı",
         "unpause": "Atölyeyi sürdür",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kalite",
         "title": "Oynamaya hazır mısın?",
-        "whatIsKept": "Bu tarayıcı sesi ve bas konuşu hatırlar; diğer ayarlar yalnızca bu oyun için geçerlidir."
+        "whatIsKept": "Bu tarayıcı sesi ve bas konuşu hatırlar; diğer ayarlar yalnızca bu oyun için geçerlidir.",
+        "whatIsKeptWithText": "Metin uzunluğu ve dil üslubu sonraki oyunların için de saklanır. Bu tarayıcı sesi ve bas konuşu hatırlar; diğer ayarlar yalnızca bu oyun için geçerlidir."
       },
       "title": "Oyun Seç",
       "unfavorite": "Favorilerden çıkar",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Konuşmaya devam ediliyor",
       "soundOff": "Ses kapalı: yanıtlar yalnızca metin olarak gelir. Açmak için tıkla.",
       "soundOn": "Ses açık: yanıtlar sesli okunur. Kapatmak için tıkla."
+    },
+    "telling": {
+      "automatic": "Otomatik ({{value}})",
+      "length": "Metin uzunluğu",
+      "lengthLong": "Uzun",
+      "lengthNormal": "Normal",
+      "lengthShort": "Kısa",
+      "style": "Dil üslubu",
+      "styleLiterary": "Edebi",
+      "styleNormal": "Normal",
+      "styleSimple": "Sade"
     },
     "thinking": {
       "abstract": "Oluşturuluyor…",

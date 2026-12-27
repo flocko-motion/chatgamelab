@@ -31,7 +31,8 @@ type Created struct {
 // Start is what the player asks for as a new session starts, each part
 // optional: the language, the half (live or rounds, where the game's genre
 // plays both, engine.PickSubgenre), the key share to pay by its offer's ID,
-// the tier, images and sound, and prompts adapting the chosen half's by name
+// the tier, images and sound, a text length and style of the player's own and
+// those of the page it plays on, and prompts adapting the chosen half's by name
 // (for a caller who may, core.MayPresetPrompts). A wish is never refused:
 // a key that cannot pay gives way to the next, and what the limits do not
 // allow is fitted to the closest allowed.
@@ -40,6 +41,10 @@ type Start struct {
 	Mode     engine.Mode
 	Offer    string
 	Wish     *engine.Wish
+	// Text goes before the player's preference, PageText after it; what a page
+	// misspells is left out, as it is not the player's to fix.
+	Text     engine.TextChange
+	PageText engine.Text
 	Prompts  map[string]string
 }
 
@@ -112,32 +117,37 @@ type PlayOffer struct {
 // GamePlayOffers is what the caller may pick from before a new session of a
 // game starts: the keys that can pay, the default first. Refused as the
 // start would be when none can; like the game views it asks no provider.
-func GamePlayOffers(ctx context.Context, gameID uuid.UUID) ([]PlayOffer, error) {
+// With them comes what the session's text length and style come from.
+func GamePlayOffers(ctx context.Context, gameID uuid.UUID) ([]PlayOffer, core.PlayText, error) {
 	starting, err := core.StartGame(ctx, gameID)
 	if err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return startOffers(starting)
+	return startOffers(ctx, starting, nil)
 }
 
 // SharePlayOffers is GamePlayOffers for a share link: its one key, if it can pay.
-func SharePlayOffers(ctx context.Context, token string) ([]PlayOffer, error) {
+func SharePlayOffers(ctx context.Context, token string) ([]PlayOffer, core.PlayText, error) {
 	link, err := core.ShareLinkPlay(ctx, token)
 	if err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
 	starting, err := core.StartShare(ctx, link)
 	if err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return startOffers(starting)
+	return startOffers(ctx, starting, link)
 }
 
-func startOffers(starting *core.GameStart) ([]PlayOffer, error) {
+func startOffers(ctx context.Context, starting *core.GameStart, link *core.LinkPlay) ([]PlayOffer, core.PlayText, error) {
 	if err := starting.Playable(); err != nil {
-		return nil, core.PlayRefusal(err)
+		return nil, core.PlayText{}, core.PlayRefusal(err)
 	}
-	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers), nil
+	text, err := core.ReadPlayText(ctx, link)
+	if err != nil {
+		return nil, core.PlayText{}, core.PlayRefusal(err)
+	}
+	return playOffers(engine.Genre(starting.Game.Genre()), starting.Offers), text, nil
 }
 
 // playOffers describes the offers whose key worked at its last check, in
@@ -166,6 +176,12 @@ func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, link *
 		return nil, core.PlayRefusal(err)
 	}
 	spec := gameSpec(game, playerLanguage(core.PlayerLanguage(ctx), start.Language), resolveRule(facts))
+	text, err := core.ReadPlayText(ctx, link)
+	if err != nil {
+		return nil, core.PlayRefusal(err)
+	}
+	spec.Text = text.Own.With(start.Text)
+	spec.TextDefault = start.PageText.Known().Or(text.Workshop)
 	spec.GalleryImage = galleryImage(ctx, game.card)
 	spec.PromptOverride = start.Prompts
 	// Which half plays is settled before anything is stored: a game no half

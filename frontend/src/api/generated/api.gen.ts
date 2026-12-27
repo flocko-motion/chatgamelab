@@ -49,6 +49,10 @@ export type Toggle = "images" | "audio-out" | "audio-in" | "audio-live";
 
 export type Tier = "low" | "medium" | "high";
 
+export type TextStyle = "simple" | "normal" | "literary";
+
+export type TextLength = "short" | "normal" | "long";
+
 export type Subgenre =
   | "adventure-rounds"
   | "npc-live"
@@ -430,6 +434,8 @@ export interface CreateRequest {
   promptOverride?: Record<string, string>;
   request?: string;
   share?: string;
+  text?: TextChange;
+  textDefault?: Text;
   wish?: Wish;
 }
 
@@ -1434,6 +1440,12 @@ export interface PlayOffer {
 
 export interface PlayOptionsResp {
   offers: PlayOffer[];
+  text: PlayTextView;
+}
+
+export interface PlayTextView {
+  default: Text;
+  own: Text;
 }
 
 export interface PlayerFeedbackFormView {
@@ -1651,6 +1663,16 @@ export interface SessionFeedbackView {
   response?: GivenFeedbackView;
 }
 
+export interface SessionLogResp {
+  log: string;
+  transcript: string;
+}
+
+export interface SessionText {
+  default: Text;
+  own: Text;
+}
+
 export interface SessionView {
   /** @format uuid */
   apiKeyShareId?: string;
@@ -1783,6 +1805,7 @@ export interface Snapshot {
   props: Record<string, string>;
   settled?: Settled;
   started: boolean;
+  text: SessionText;
   usage: UsageReport;
 }
 
@@ -1830,6 +1853,21 @@ export interface SystemSettings {
 export interface TestMailFailure {
   reason: string;
   step: string;
+}
+
+export interface Text {
+  length?: TextLength;
+  style?: TextStyle;
+}
+
+export interface TextChange {
+  length?: TextLength;
+  style?: TextStyle;
+}
+
+export interface TextRequest {
+  length?: TextLength;
+  style?: TextStyle;
 }
 
 export interface ThemeInfo {
@@ -1961,6 +1999,11 @@ export interface UpdateMyLanguageReq {
   language: string;
 }
 
+export interface UpdateMyTextReq {
+  length?: TextLength;
+  style?: TextStyle;
+}
+
 export interface UpdateSiteBrandingReq {
   branding: Record<string, string>;
 }
@@ -2008,6 +2051,8 @@ export interface UpdateWorkshopReq {
   publicSlug?: string;
   showOtherParticipantsGames?: boolean;
   showPublicGames?: boolean;
+  textLength?: TextLength;
+  textStyle?: TextStyle;
 }
 
 export interface UsageActiveDaysCount {
@@ -2423,6 +2468,8 @@ export interface WorkshopView {
   publicSlug?: string;
   showOtherParticipantsGames: boolean;
   showPublicGames: boolean;
+  textLength?: TextLength;
+  textStyle?: TextStyle;
 }
 
 export interface WorkshopViewPage {
@@ -3592,6 +3639,29 @@ export class Api<
         path: `/api/engine/sessions/${id}/stream`,
         method: "GET",
         secure: true,
+        ...params,
+      }),
+
+    /**
+     * @description during play, and keeps it as its player's preference for later games. Each part left out stays as it is; an empty one ends the player's choice for it, and what the embedding page or the workshop sets holds again. The session takes the change from its next call.
+     *
+     * @name PutApiEngineSessionsIdText
+     * @summary Changes how long and in which style a session tells,
+     * @request PUT:/api/engine/sessions/{id}/text
+     * @secure
+     */
+    putApiEngineSessionsIdText: (
+      id: string,
+      data: TextRequest,
+      params: RequestParams = {},
+    ) =>
+      this.request<SessionText, Error>({
+        path: `/api/engine/sessions/${id}/text`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
         ...params,
       }),
 
@@ -5363,6 +5433,23 @@ export class Api<
       }),
 
     /**
+     * @description looking into it: its transcript, and its log with every wire and model call, each prompt as it was sent. On a dev server only; elsewhere there is no such route, as the log is not for the player.
+     *
+     * @name GetApiSessionsIdLog
+     * @summary Answers a session as two texts, for a developer
+     * @request GET:/api/sessions/{id}/log
+     * @secure
+     */
+    getApiSessionsIdLog: (id: string, params: RequestParams = {}) =>
+      this.request<SessionLogResp, Error>({
+        path: `/api/sessions/${id}/log`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
      * @description and log, as a debug snapshot for the site's admin, and returns the snapshot's id. The player's page asks for their consent first. A session has one snapshot: storing it again refreshes it under the same id. It takes no feedback form and leaves the session's feedback as it is. Open to whom GetSessionFeedback is; where the session cannot be loaded now, nothing is stored (409, session_not_shareable).
      *
      * @name PutApiSessionsIdSnapshot
@@ -5932,6 +6019,25 @@ export class Api<
         path: `/api/users/me/stats`,
         method: "GET",
         secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description caller, in every game begun from now on, and answers with it as stored. Left out: unchanged. Empty: no preference, so the workshop's default applies, else normal. Sessions already begun keep their own.
+     *
+     * @name PatchApiUsersMeText
+     * @summary Sets how long and in which style games tell the
+     * @request PATCH:/api/users/me/text
+     * @secure
+     */
+    patchApiUsersMeText: (data: UpdateMyTextReq, params: RequestParams = {}) =>
+      this.request<Text, Error>({
+        path: `/api/users/me/text`,
+        method: "PATCH",
+        body: data,
+        secure: true,
+        type: "application/json",
         format: "json",
         ...params,
       }),

@@ -1,7 +1,6 @@
 package genre
 
 import (
-	"maps"
 	"strings"
 	"sync"
 	"time"
@@ -66,6 +65,9 @@ type NPCDuoConfig struct {
 	Language     string
 	IdleAfter    time.Duration
 
+	// Text is the length and style it speaks in; a part left empty: normal.
+	Text Text
+
 	PromptOverride map[string]string
 }
 
@@ -125,8 +127,8 @@ var NPCDuoPrompts = Prompts{
 		"so a listener tells them apart.",
 
 	PromptDuoGreeting: "You write the first words a character says when a scene begins. You are given who " +
-		"the character is, who else is there, and the scene. Write what the character says first: one or " +
-		"two short sentences, in character, spoken to the other character, opening the scene. Answer with " +
+		"the character is, who else is there, and the scene. Write what the character says first: " +
+		"{{.ByLength \"at most 15 words\" \"at most 30 words\" \"at most 30 words\"}}, in character, spoken to the other character, opening the scene." + styleLine(" ", "Write them in ", "") + " Answer with " +
 		"only those words, no quotation marks, no stage directions.",
 
 	// The cue each conversation starts on.
@@ -142,17 +144,22 @@ var NPCDuoPrompts = Prompts{
 		"time, or only listen. You hear the player through the same audio input as the other character; " +
 		"tell them apart by what they say. When the player speaks, take them in and answer them. When the " +
 		"player is quiet, carry on with the other character by yourselves: never wait for the player.\n" +
-		"Turn-taking: speak in short turns, one to three sentences, then leave room for the other. No " +
+		"Turn-taking: speak in short turns, {{.ByLength \"at most 15 words\" \"at most 30 words\" \"at most 60 words\"}}, then leave room for the other. No " +
 		"backchannels: never say \"mhm\", \"yes\" or \"right\" while someone else speaks. Wait until " +
 		"whoever speaks has finished. If someone interrupts you, stop and listen.\n" +
 		"Keep the scene alive: ask, react, disagree, bring in something new. Never end the conversation " +
 		"and never say goodbye.\n" +
+		styleLine("Language: ", "Speak in ", "\n") +
 		"Speak naturally and stay in character throughout.",
 }
 
 // NewNPCDuo wires two live characters in one scene, one director beside them.
 func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
-	prompts, err := Resolve(NPCDuoPrompts, cfg.PromptOverride)
+	source, err := newPromptSource(NPCDuoPrompts, cfg.PromptOverride, promptData{Text: cfg.Text, Language: languageName(cfg.Language)})
+	if err != nil {
+		return nil, err
+	}
+	prompts, defaults, err := source.fill()
 	if err != nil {
 		return nil, err
 	}
@@ -285,12 +292,16 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 	w := &Wiring{
 		Graph:        g,
 		Prompts:      prompts,
-		Defaults:     maps.Clone(NPCDuoPrompts),
+		Defaults:     defaults,
+		source:       source,
 		PromptUses:   uses,
 		Guardrail:    cfg.Guardrail,
 		GuardrailUse: guardrailUse,
-		Inputs:       []ports.InputMode{ports.InputAudioFullDuplex},
-		Imagery:      ports.ImageryStanding,
+		textDirection: textDirection(map[TextLength]string{
+			LengthShort: "at most 15 words", LengthNormal: "at most 30 words", LengthLong: "at most 60 words",
+		}),
+		Inputs:  []ports.InputMode{ports.InputAudioFullDuplex},
+		Imagery: ports.ImageryStanding,
 	}
 	sounds.settlePrompt(w)
 

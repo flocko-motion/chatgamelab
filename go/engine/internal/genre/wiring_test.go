@@ -77,7 +77,7 @@ func play(t *testing.T, w *Wiring, actions ...string) {
 // The System Message opens the story thread: the game engine prompt, the
 // scenario, how the game starts, and the constraints. The opening is the
 // Initialization Prompt, the game's own message; Expand's message is its
-// prompt alone.
+// prompt, and what the mock's short prose has it say of the length.
 func TestAdventureSystemMessage(t *testing.T) {
 	thread := &recordingThread{}
 	w := adventure(t, AdventureConfig{
@@ -102,8 +102,8 @@ func TestAdventureSystemMessage(t *testing.T) {
 	if opening.Input != w.Prompts[PromptOpening] || !opening.Directive {
 		t.Errorf("the opening sent %+v, want the Initialization Prompt as the game's own message", opening)
 	}
-	if openingExpand.Input != w.Prompts[PromptOpeningExpand] || expand.Input != w.Prompts[PromptExpand] || !expand.Directive {
-		t.Errorf("Expand sent %q then %q, want its prompts alone", openingExpand.Input, expand.Input)
+	if openingExpand.Input != w.Prompts[PromptOpeningExpand] || !strings.HasPrefix(expand.Input, w.Prompts[PromptExpand]+"\n[Length] WARNING: ") || !expand.Directive {
+		t.Errorf("Expand sent %q then %q, want its prompts, the turn's with the review of the length", openingExpand.Input, expand.Input)
 	}
 	if action.Directive || !strings.Contains(action.Input, `"input":"[mock-tool] I cross"`) {
 		t.Errorf("the action sent %+v, want the rephrased action as the player's", action)

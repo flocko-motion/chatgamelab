@@ -318,3 +318,35 @@ func (s *EmbedTestSuite) TestAnEmbeddedPlayerGivesFeedback() {
 	Must(s.Public().GiveFeedbackSharingSession(session, testutil.Answer(form, 0, "Gut")))
 	s.Equal("Gut", Must(w.head.GetFeedbackResponse(testutil.PublicSessionID(session))).Answers[0].Values[0])
 }
+
+// The page an embedded game runs on sets its text length and style; a
+// visitor's own choice goes before it, and holds when they come back.
+// Another visitor has none. Where the page says auto, the default of the
+// game's workshop holds.
+func (s *EmbedTestSuite) TestAVisitorsTextGoesBeforeThePages() {
+	w := s.world()
+	page := s.approvedPage(w, s.StartHost())
+	token := Must(w.head.SetGameEmbed(w.game, testutil.Embedding{
+		Enabled: true, PaidBy: w.share, VerifiedPage: page.Id.String(),
+	})).Token
+	long, literary := "long", "literary"
+	Must(w.head.SetWorkshopText(w.workshop, &long, &literary))
+	start := func(visitor, request string) string {
+		return Must(s.Public().CreateSession(testutil.ForShare(token).FromHost(visitor, request).OnAPageTelling("short", "simple")))
+	}
+	text := func(session string) string {
+		got := Must(s.Public().SessionState(session)).Text
+		return testutil.Telling(got.Own) + " else " + testutil.Telling(got.Default)
+	}
+
+	first := start("visitor-t", "a")
+	s.Equal("/ else short/simple", text(first))
+	Must(s.Public().ChangeText(first, nil, &literary))
+	s.Equal("/literary else short/simple", text(first))
+
+	s.Equal("/literary else short/simple", text(start("visitor-t", "b")), "the visitor comes back")
+	s.Equal("/ else short/simple", text(start("visitor-u", "c")), "another visitor")
+
+	auto := Must(s.Public().CreateSession(testutil.ForShare(token).FromHost("visitor-v", "d").OnAPageTelling("auto", "simple")))
+	s.Equal("/ else long/simple", text(auto), "for auto the workshop's default holds")
+}

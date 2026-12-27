@@ -76,6 +76,14 @@ func (c caller) SetUserLanguage(language string) error {
 	return done(c.api.PatchApiUsersMeLanguageWithResponse(ctx(), apiclient.UpdateMyLanguageReq{Language: language}))
 }
 
+// PreferText keeps how long and in which style games tell the caller; nil
+// leaves one as it is, "" ends the preference.
+func (c caller) PreferText(length, style *string) (TextSettings, error) {
+	return decode[TextSettings](c.api.PatchApiUsersMeTextWithResponse(ctx(), apiclient.UpdateMyTextReq{
+		Length: (*apiclient.TextLength)(length), Style: (*apiclient.TextStyle)(style),
+	}))
+}
+
 // SetUserRole gives an account a role, with no institution or workshop.
 func (c caller) SetUserRole(userID, role string) (User, error) {
 	return decode[User](c.api.PostApiUsersIdRoleWithResponse(ctx(), userID, apiclient.SetUserRoleReq{Role: role}))

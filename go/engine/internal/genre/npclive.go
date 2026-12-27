@@ -2,7 +2,6 @@ package genre
 
 import (
 	"fmt"
-	"maps"
 	"strings"
 	"time"
 
@@ -53,6 +52,9 @@ type NPCLiveConfig struct {
 
 	// IdleAfter lets a silent conversation go; zero leaves an abandoned game billing.
 	IdleAfter time.Duration
+
+	// Text is the length and style it speaks in; a part left empty: normal.
+	Text Text
 
 	// PromptOverride retunes the genre's prompts by name, without a new build.
 	PromptOverride map[string]string
@@ -159,20 +161,26 @@ var NPCLivePrompts = Prompts{
 	// game opens and said as soon as the conversation starts.
 	PromptGreeting: "You write the first words a character says to the player when a conversation " +
 		"begins. You are given the character's scenario and how the game begins. Write what the " +
-		"character says first: one or two short sentences, in character, spoken directly to the " +
-		"player. Answer with only those words, no quotation marks, no stage directions.",
+		"character says first: {{.ByLength \"at most 15 words\" \"at most 30 words\" \"at most 30 words\"}}, in character, spoken directly to the " +
+		"player." + styleLine(" ", "Write them in ", "") + " Answer with only those words, no quotation marks, no stage directions.",
 
 	// The provider's recommended policy for how any live character talks.
 	PromptConversationPolicy: "\n\nBackchannel policy: Use moderate backchannels. " +
 		"Acknowledge naturally without competing with the main response.\n" +
 		"Interruption policy: Stop speaking when the user interrupts. Listen to what they say.\n" +
+		`{{with .ByLength "at most 15 words" "at most 30 words" ""}}Length: speak {{.}} at a time, then leave the player room to answer.` + "\n{{end}}" +
+		styleLine("Language: ", "Speak in ", "\n") +
 		"Speak naturally and stay in character throughout.",
 }
 
 // NewNPCLive steers from the side: the transcript forks to chat and to an observer
 // that puts directions, background and lines to say back in.
 func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
-	prompts, err := Resolve(NPCLivePrompts, cfg.PromptOverride)
+	source, err := newPromptSource(NPCLivePrompts, cfg.PromptOverride, promptData{Text: cfg.Text, Language: languageName(cfg.Language)})
+	if err != nil {
+		return nil, err
+	}
+	prompts, defaults, err := source.fill()
 	if err != nil {
 		return nil, err
 	}
@@ -306,10 +314,14 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	w := &Wiring{
 		Graph:        g,
 		Prompts:      prompts,
-		Defaults:     maps.Clone(NPCLivePrompts),
+		Defaults:     defaults,
+		source:       source,
 		PromptUses:   uses,
 		Guardrail:    cfg.Guardrail,
 		GuardrailUse: guardrailUse,
+		textDirection: textDirection(map[TextLength]string{
+			LengthShort: "at most 15 words", LengthNormal: "at most 30 words", LengthLong: "as many words as the moment needs",
+		}),
 		// Speech only: GPT-Live cannot deliver user text into a conversation.
 		Inputs: []ports.InputMode{ports.InputAudioFullDuplex},
 		// One picture, kept in view for the whole conversation.

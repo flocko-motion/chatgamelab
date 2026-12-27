@@ -1650,6 +1650,7 @@
         },
         "status": "Állapot",
         "subtitle": "Műhelyek kezelése és résztvevők meghívása közös játékfejlesztésre.",
+        "tellingHint": "A játékosok maguk is megválaszthatják a hosszt és a stílust. A módosítás az új játékokra érvényes.",
         "title": "Műhelyek",
         "unnamedParticipant": "Névtelen résztvevő",
         "unpause": "Műhely folytatása",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Minőség",
         "title": "Készen állsz a játékra?",
-        "whatIsKept": "A hangot és a Nyomd és beszélj beállítást ez a böngésző megjegyzi; a többi beállítás csak erre a játékra érvényes."
+        "whatIsKept": "A hangot és a Nyomd és beszélj beállítást ez a böngésző megjegyzi; a többi beállítás csak erre a játékra érvényes.",
+        "whatIsKeptWithText": "A szöveghossz és a nyelvi stílus a következő játékaidra is megmarad. A hangot és a Nyomd és beszélj beállítást ez a böngésző megjegyzi; a többi beállítás csak erre a játékra érvényes."
       },
       "title": "Válassz játékot",
       "unfavorite": "Eltávolítás a kedvencekből",
@@ -2745,6 +2747,17 @@
       "resumingAction": "A beszélgetés folytatódik",
       "soundOff": "A hang ki van kapcsolva: a válaszok csak szövegként érkeznek. Kattints a bekapcsolásához.",
       "soundOn": "A hang be van kapcsolva: a válaszokat felolvassa. Kattints a kikapcsolásához."
+    },
+    "telling": {
+      "automatic": "Automatikus ({{value}})",
+      "length": "Szöveghossz",
+      "lengthLong": "Hosszú",
+      "lengthNormal": "Normál",
+      "lengthShort": "Rövid",
+      "style": "Nyelvi stílus",
+      "styleLiterary": "Irodalmi",
+      "styleNormal": "Normál",
+      "styleSimple": "Egyszerű"
     },
     "thinking": {
       "abstract": "Alkotás…",

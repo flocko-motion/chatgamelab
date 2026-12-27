@@ -73,6 +73,8 @@ type AppUser struct {
 	AgeGroup             sql.NullString `json:"age_group"`
 	RegisteredAt         sql.NullTime   `json:"registered_at"`
 	OutsideID            sql.NullString `json:"outside_id"`
+	TextLength           sql.NullString `json:"text_length"`
+	TextStyle            sql.NullString `json:"text_style"`
 }
 
 type BackupLog struct {
@@ -425,4 +427,6 @@ type Workshop struct {
 	AllowsImages               bool                  `json:"allows_images"`
 	AllowsAudio                bool                  `json:"allows_audio"`
 	FeedbackFormID             uuid.NullUUID         `json:"feedback_form_id"`
+	TextLength                 sql.NullString        `json:"text_length"`
+	TextStyle                  sql.NullString        `json:"text_style"`
 }

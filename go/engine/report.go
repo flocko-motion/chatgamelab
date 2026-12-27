@@ -134,13 +134,15 @@ type keyDetails struct {
 }
 
 type settingDetails struct {
-	Language   string `yaml:"language"`
-	Mode       Mode   `yaml:"mode"`
-	Images     bool   `yaml:"images"`
-	Narration  bool   `yaml:"replies spoken"`
-	VoiceInput bool   `yaml:"voice input"`
-	Live       bool   `yaml:"live voice"`
-	PushToTalk bool   `yaml:"push to talk"`
+	Language   string     `yaml:"language"`
+	TextLength TextLength `yaml:"text length"`
+	TextStyle  TextStyle  `yaml:"language style"`
+	Mode       Mode       `yaml:"mode"`
+	Images     bool       `yaml:"images"`
+	Narration  bool       `yaml:"replies spoken"`
+	VoiceInput bool       `yaml:"voice input"`
+	Live       bool       `yaml:"live voice"`
+	PushToTalk bool       `yaml:"push to talk"`
 }
 
 type youthDetails struct {
@@ -159,7 +161,7 @@ func detailsOf(spec SessionSpec, settled settlement, version, shortKey string, p
 		Platform: settled.offer.Platform, Tier: settled.Tier.Normal(), Models: map[string]string{},
 		Key: keyDetails{Name: orUnknown(settled.offer.KeyName), Key: shortKey},
 		Settings: settingDetails{
-			Language: orUnknown(spec.Language), Mode: spec.Subgenre.Mode(), Images: settled.Toggles.Images,
+			Language: orUnknown(spec.Language), TextLength: spec.text().Length, TextStyle: spec.text().Style, Mode: spec.Subgenre.Mode(), Images: settled.Toggles.Images,
 			Narration: settled.Toggles.AudioOut, VoiceInput: settled.Toggles.AudioIn, Live: spec.Subgenre.Mode() == ModeLive,
 			PushToTalk: pushToTalk,
 		},
@@ -198,6 +200,7 @@ func orUnknown(s string) string {
 // added to it is here too, without what the header says elsewhere.
 func definition(spec SessionSpec) *yaml.Node {
 	spec.ID, spec.GameID, spec.StartedAt, spec.Language, spec.Preference = "", "", time.Time{}, "", nil
+	spec.Text, spec.TextDefault = Text{}, Text{}
 	spec.Guardrail, spec.GuardrailSource, spec.GuardrailEdit = "", nil, nil
 	blob, err := json.Marshal(spec)
 	if err != nil {

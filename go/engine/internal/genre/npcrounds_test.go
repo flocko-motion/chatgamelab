@@ -49,7 +49,7 @@ func TestNPCRoundsFlow(t *testing.T) {
 	receiveLine(t, image, "the cover")
 	receiveLine(t, text, "the character's first words")
 	opening := thread.seen()[0]
-	if !opening.Directive || opening.Input != NPCRoundsPrompts[PromptNPCOpening] {
+	if !opening.Directive || opening.Input != w.Prompts[PromptNPCOpening] {
 		t.Errorf("the opening was %+v, want the opening cue as the game's own message", opening)
 	}
 	if !strings.Contains(opening.System, testCharacter) || !strings.Contains(opening.System, "A traveller walks up to the bridge.") {
@@ -91,7 +91,7 @@ func TestNPCRoundsConstraintsGoWithTheCalls(t *testing.T) {
 	turns := thread.seen()
 	for i, want := range []bool{true, false, true, false} {
 		carried := strings.Contains(turns[i].Constraints, testGuardrail) &&
-			strings.Contains(turns[i].Constraints, NPCRoundsPrompts[PromptHoldTheLine])
+			strings.Contains(turns[i].Constraints, w.Prompts[PromptHoldTheLine])
 		if carried != want {
 			t.Errorf("call %d carried the constraints: %v, want %v (%q)", i, carried, want, turns[i].Constraints)
 		}

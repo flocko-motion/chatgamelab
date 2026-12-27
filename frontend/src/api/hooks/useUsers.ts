@@ -8,11 +8,13 @@ import type {
   UserStatsView,
   Error as ApiError,
   UserSecretsView,
+  UpdateMyTextReq,
   UpdateUserReq,
   SetUserRoleReq,
   UserFilter,
   UserSort,
 } from "../generated/api.gen";
+import type { TextChoice } from "./usePlay";
 import { useEntityList, type List, type ListPreset } from "../lists";
 
 export function useCurrentUser() {
@@ -61,6 +63,17 @@ export function useUpdateUser({ callerShowsFailure = false }: { callerShowsFailu
       queryClient.invalidateQueries({ queryKey: queryKeys.currentUser });
     },
     onError: callerShowsFailure ? undefined : handleApiError,
+  });
+}
+
+/** Keeps the caller's text length and style for all their games; the setting shows a failure. */
+export function useSetTextPreference() {
+  const queryClient = useQueryClient();
+  return useMutation<unknown, unknown, TextChoice>({
+    // One after the other, so the last pick is the one kept.
+    scope: { id: "text-preference" },
+    mutationFn: (choice) => api.patchApiUsersMeText(choice as UpdateMyTextReq),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["playOptions"] }),
   });
 }
 

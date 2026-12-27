@@ -172,4 +172,5 @@ var vocabulary = map[string]string{
 	"FeedbackForm":               string(rules.FeedbackForm),
 	"FeedbackResponse":           string(rules.FeedbackResponse),
 	"OfSite":                     string(rules.OfSite),
+	"TextPreference":             string(rules.TextPreference),
 }

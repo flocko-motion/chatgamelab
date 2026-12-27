@@ -35,6 +35,11 @@ type CreateRequest struct {
 	// Wish is the tier, images and sound the player asks for, each optional;
 	// what the limits do not allow is fitted to the closest allowed.
 	Wish *engine.Wish `json:"wish,omitempty"`
+	// Text is the text length and style the player chooses with this start,
+	// each optional; TextDefault what the page it plays on sets for players
+	// who chose nothing.
+	Text        engine.TextChange `json:"text,omitzero"`
+	TextDefault engine.Text       `json:"textDefault,omitzero"`
 	// PromptOverride adapts the genre's prompts by name before the session
 	// starts; whoever serves the engine decides who may.
 	PromptOverride map[string]string `json:"promptOverride,omitempty"`
@@ -471,6 +476,34 @@ func (e PromptEditEndpoint) Handle(ctx context.Context, req PromptEditRequest) (
 		return Accepted{}, rejected(err)
 	}
 	return Accepted{}, nil
+}
+
+// TextRequest changes a session's text length and style during play.
+type TextRequest struct {
+	ID string `path:"id"`
+	// Length and Style each stay as they are when left out.
+	Length *engine.TextLength `json:"length,omitempty"`
+	Style  *engine.TextStyle  `json:"style,omitempty"`
+}
+
+// TextEndpoint changes how long and in which style a session tells, during
+// play: from the next call on, and kept across a resume. An empty part ends
+// the player's choice for it.
+type TextEndpoint struct{ API *API }
+
+func (TextEndpoint) Method() string             { return "PUT" }
+func (TextEndpoint) Path() string               { return "/api/engine/sessions/{id}/text" }
+func (TextEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthNone }
+func (e TextEndpoint) Handle(ctx context.Context, req TextRequest) (engine.SessionText, error) {
+	s, err := e.API.Session(ctx, req.ID)
+	if err != nil {
+		return engine.SessionText{}, err
+	}
+	text, err := s.SetText(engine.TextChange{Length: req.Length, Style: req.Style})
+	if err != nil {
+		return engine.SessionText{}, rejected(err)
+	}
+	return text, nil
 }
 
 // GuardrailEndpoint is a session's guardrail: the one its blocks keep to,

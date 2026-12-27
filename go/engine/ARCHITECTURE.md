@@ -115,6 +115,14 @@ the game runs.
   once, such as preparation, is not made again, and a live conversation
   keeps the guardrail it opened with; the next one takes the new.
 
+- **Text length and language style are part of the prompts.** Every genre
+  prompt is a template filled with the session's length and style: the length
+  sets how many words, the style adds its line, and calls on a long
+  thread carry a short reminder of it. A change during play fills the prompts
+  anew and reaches the blocks as an edited prompt does; an open live
+  conversation is told of it in a direction. A prompt the player edited keeps
+  the player's words.
+
 ### Init, gate, loop
 
 A genre's graph is **P-shaped**: an init stem that runs once, a **gate**, and
@@ -179,7 +187,8 @@ player saw, and the log, the timeline headed by the debug details. Neither
 holds a whole key or the session's ID, which would let its reader play on; a
 hash (`PublicSessionID`) names the session. The log holds the game's prompts,
 so the engine has no route to it: whoever embeds the engine decides who
-reads.
+reads. The platform has one on a dev server only, which the debug relay reads
+as `/log` and `/transcript`.
 
 ## Genres
 
@@ -775,6 +784,9 @@ resolves nothing against platform data.
 - **Language** — the player's, fixed at creation and carried to the
   playback-engine. The genres' prompts have the model play in it; the game's
   scenario, starting message and description stay in the designer's words.
+- **Text length and language style** — the player's choice, and beside it what
+  holds for each of the two without one, resolved by whoever serves the
+  engine.
 - **Status labels** — the status fields' names in the player's language, by
   the game's own names, stored once the genre has them and carried to the
   playback-engine on the topology, for display only.
@@ -802,8 +814,8 @@ key stays on the server.
 
 - **A session is its spec, its state and its event log.** The spec is fixed at
   launch, apart from what changes during play: the player's preference, the
-  constraint frequencies, edited prompts and an edited guardrail. The state holds what blocks
-  export, such as conversation continuity and status values, and what the
+  constraint frequencies, the text length and style, edited prompts and an
+  edited guardrail. The state holds what blocks export, such as conversation continuity and status values, and what the
   session has spent.
 - **History is the ordered log of what a player reads back**: text, pictures,
   status and errors, replayed through the same client path as live events.
@@ -1093,7 +1105,9 @@ wants to own when things render.
 - **Feedback starts in the game.** Its bar has a feedback button where a form
   applies to the session. In the web app a press sends `cgl-feedback` to the
   page around the frame, on its own origin only, which opens its form and
-  holds the game. Without the web app around it, the game lays the web app's
+  holds the game. The page also says with `cgl-speaking` whether the narrator
+  of a game in turns is speaking; the form that opens by itself waits for the
+  end. Without the web app around it, the game lays the web app's
   feedback page over itself and holds itself meanwhile.
 - **What concerns the running game is in its own bar**, beside the web app's
   top bar, which is global navigation. The web app says with `cgl-game-entry`

@@ -7,7 +7,9 @@ package api
 import (
 	"context"
 
+	"cgl/core"
 	"cgl/session"
+	"engine"
 	engineapi "engine/api"
 
 	schemafapi "github.com/flocko-motion/schemaf/api"
@@ -18,6 +20,20 @@ import (
 // game's genre it runs and the tiers, images and sound it allows.
 type PlayOptionsResp struct {
 	Offers []session.PlayOffer `json:"offers"`
+	Text   PlayTextView        `json:"text"`
+}
+
+// PlayTextView is how long and in which style the game will tell: the
+// player's own preference, a part left out where they have none, and what
+// holds there instead.
+type PlayTextView struct {
+	Own     engine.Text `json:"own"`
+	Default engine.Text `json:"default"`
+}
+
+// playTextView converts what a play reads.
+func playTextView(text core.PlayText) PlayTextView {
+	return PlayTextView{Own: text.Own, Default: text.Workshop.Or(engine.NormalText())}
 }
 
 // GetGamePlayOptionsEndpoint lists what the caller may pick before starting a
@@ -35,11 +51,11 @@ func (GetGamePlayOptionsEndpoint) Handle(ctx context.Context, req GameIDReq) (Pl
 	if err != nil {
 		return PlayOptionsResp{}, err
 	}
-	offers, err := session.GamePlayOffers(ctx, gameID)
+	offers, text, err := session.GamePlayOffers(ctx, gameID)
 	if err != nil {
 		return PlayOptionsResp{}, engineapi.Refusal(err)
 	}
-	return PlayOptionsResp{Offers: offers}, nil
+	return PlayOptionsResp{Offers: offers, Text: playTextView(text)}, nil
 }
 
 // GetSharePlayOptionsEndpoint lists what a player may pick before starting a
@@ -60,9 +76,9 @@ func (GetSharePlayOptionsEndpoint) Handle(ctx context.Context, req GuestGameInfo
 	if req.Token == "" {
 		return PlayOptionsResp{}, errBadRequest("Missing share token")
 	}
-	offers, err := session.SharePlayOffers(ctx, req.Token)
+	offers, text, err := session.SharePlayOffers(ctx, req.Token)
 	if err != nil {
 		return PlayOptionsResp{}, engineapi.Refusal(err)
 	}
-	return PlayOptionsResp{Offers: offers}, nil
+	return PlayOptionsResp{Offers: offers, Text: playTextView(text)}, nil
 }

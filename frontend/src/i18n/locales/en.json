@@ -1419,7 +1419,8 @@
           "audio": "Audio"
         },
         "feedbackForm": "Feedback form",
-        "feedbackFormHint": "Players in this workshop give feedback with this form. Without one, the site's form applies if there is one."
+        "feedbackFormHint": "Players in this workshop give feedback with this form. Without one, the site's form applies if there is one.",
+        "tellingHint": "Players may choose their own length and style. A change applies to new games."
       },
       "publicPage": {
         "links": {
@@ -1581,7 +1582,8 @@
           "personal": "Your own key",
           "system_free_use": "Free use",
           "private_share": "Shared with you"
-        }
+        },
+        "whatIsKeptWithText": "Text length and language style are kept for your next games too. This browser remembers sound and push to talk; the other settings hold for this game only."
       },
       "intro": {
         "madeInWorkshop": "Made in a workshop of {{organisation}}",
@@ -2803,6 +2805,17 @@
       "director\u003elive-b": "injection",
       "status-names\u003etranslate-status": "names",
       "translate-status\u003estart-game": "ready"
+    },
+    "telling": {
+      "length": "Text length",
+      "style": "Language style",
+      "automatic": "Automatic ({{value}})",
+      "lengthShort": "Short",
+      "lengthNormal": "Normal",
+      "lengthLong": "Long",
+      "styleSimple": "Simple",
+      "styleNormal": "Normal",
+      "styleLiterary": "Literary"
     }
   },
   "mail": {

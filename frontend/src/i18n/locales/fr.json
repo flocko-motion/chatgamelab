@@ -1650,6 +1650,7 @@
         },
         "status": "Statut",
         "subtitle": "Gérez les ateliers et invitez des participants à collaborer sur des jeux.",
+        "tellingHint": "Les joueurs peuvent choisir eux-mêmes la longueur et le style. Un changement s'applique aux nouveaux jeux.",
         "title": "Ateliers",
         "unnamedParticipant": "Participant·e sans nom",
         "unpause": "Relancer l’atelier",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Qualité",
         "title": "Prêt à jouer ?",
-        "whatIsKept": "Ce navigateur retient le son et « Appuyer pour parler » ; les autres paramètres valent pour ce jeu uniquement."
+        "whatIsKept": "Ce navigateur retient le son et « Appuyer pour parler » ; les autres paramètres valent pour ce jeu uniquement.",
+        "whatIsKeptWithText": "La longueur du texte et le style de langue sont aussi conservés pour tes prochains jeux. Ce navigateur retient le son et « Appuyer pour parler » ; les autres paramètres valent pour ce jeu uniquement."
       },
       "title": "Choisissez un jeu",
       "unfavorite": "Retirer des favoris",
@@ -2745,6 +2747,17 @@
       "resumingAction": "La conversation reprend",
       "soundOff": "Le son est désactivé : les réponses arrivent uniquement sous forme de texte. Cliquez pour l'activer.",
       "soundOn": "Le son est activé : les réponses sont lues à voix haute. Cliquez pour le désactiver."
+    },
+    "telling": {
+      "automatic": "Automatique ({{value}})",
+      "length": "Longueur du texte",
+      "lengthLong": "Longue",
+      "lengthNormal": "Normale",
+      "lengthShort": "Courte",
+      "style": "Style de langue",
+      "styleLiterary": "Littéraire",
+      "styleNormal": "Normal",
+      "styleSimple": "Simple"
     },
     "thinking": {
       "abstract": "Création…",

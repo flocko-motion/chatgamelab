@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Beheer workshops en nodig deelnemers uit om samen games te maken.",
+        "tellingHint": "Spelers kunnen zelf een lengte en stijl kiezen. Een wijziging geldt voor nieuwe spellen.",
         "title": "Workshops",
         "unnamedParticipant": "Naamloze deelnemer",
         "unpause": "Workshop hervatten",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kwaliteit",
         "title": "Klaar om te spelen?",
-        "whatIsKept": "Deze browser onthoudt geluid en drukken om te praten; de andere instellingen gelden alleen voor dit spel."
+        "whatIsKept": "Deze browser onthoudt geluid en drukken om te praten; de andere instellingen gelden alleen voor dit spel.",
+        "whatIsKeptWithText": "Tekstlengte en taalstijl gelden ook voor je volgende spellen. Deze browser onthoudt geluid en drukken om te praten; de andere instellingen gelden alleen voor dit spel."
       },
       "title": "Kies een game",
       "unfavorite": "Verwijderen uit favorieten",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Gesprek wordt hervat",
       "soundOff": "Geluid staat uit: antwoorden komen alleen als tekst. Klik om het aan te zetten.",
       "soundOn": "Geluid staat aan: antwoorden worden voorgelezen. Klik om het uit te zetten."
+    },
+    "telling": {
+      "automatic": "Automatisch ({{value}})",
+      "length": "Tekstlengte",
+      "lengthLong": "Lang",
+      "lengthNormal": "Normaal",
+      "lengthShort": "Kort",
+      "style": "Taalstijl",
+      "styleLiterary": "Literair",
+      "styleNormal": "Normaal",
+      "styleSimple": "Eenvoudig"
     },
     "thinking": {
       "abstract": "Creëren…",

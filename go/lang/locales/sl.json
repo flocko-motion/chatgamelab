@@ -1650,6 +1650,7 @@
         },
         "status": "Stanje",
         "subtitle": "Upravljajte delavnice in povabite udeležence k sodelovanju pri igrah.",
+        "tellingHint": "Igralci lahko sami izberejo dolžino in slog. Sprememba velja za nove igre.",
         "title": "Delavnice",
         "unnamedParticipant": "Neimenovani udeleženec",
         "unpause": "Nadaljuj delavnico",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kakovost",
         "title": "Pripravljeni na igro?",
-        "whatIsKept": "Ta brskalnik si zapomni zvok in »Pritisni za govor«; druge nastavitve veljajo samo za to igro."
+        "whatIsKept": "Ta brskalnik si zapomni zvok in »Pritisni za govor«; druge nastavitve veljajo samo za to igro.",
+        "whatIsKeptWithText": "Dolžina besedila in jezikovni slog se ohranita tudi za tvoje naslednje igre. Ta brskalnik si zapomni zvok in »Pritisni za govor«; druge nastavitve veljajo samo za to igro."
       },
       "title": "Izberite igro",
       "unfavorite": "Odstrani iz priljubljenih",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Pogovor se nadaljuje",
       "soundOff": "Zvok je izklopljen: odgovori prihajajo samo kot besedilo. Kliknite, da ga vklopite.",
       "soundOn": "Zvok je vklopljen: odgovori se berejo na glas. Kliknite, da ga izklopite."
+    },
+    "telling": {
+      "automatic": "Samodejno ({{value}})",
+      "length": "Dolžina besedila",
+      "lengthLong": "Dolga",
+      "lengthNormal": "Običajna",
+      "lengthShort": "Kratka",
+      "style": "Jezikovni slog",
+      "styleLiterary": "Literaren",
+      "styleNormal": "Običajen",
+      "styleSimple": "Preprost"
     },
     "thinking": {
       "abstract": "Ustvarjanje…",

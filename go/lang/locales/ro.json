@@ -1650,6 +1650,7 @@
         },
         "status": "Stare",
         "subtitle": "Gestionează atelierele și invită participanții să colaboreze la jocuri.",
+        "tellingHint": "Jucătorii își pot alege singuri lungimea și stilul. O modificare se aplică jocurilor noi.",
         "title": "Ateliere",
         "unnamedParticipant": "Participant fără nume",
         "unpause": "Repornește atelierul",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Calitate",
         "title": "Gata de joc?",
-        "whatIsKept": "Acest browser ține minte sunetul și „Apasă ca să vorbești”; celelalte setări sunt valabile doar pentru acest joc."
+        "whatIsKept": "Acest browser ține minte sunetul și „Apasă ca să vorbești”; celelalte setări sunt valabile doar pentru acest joc.",
+        "whatIsKeptWithText": "Lungimea textului și stilul de limbaj se păstrează și pentru următoarele tale jocuri. Acest browser ține minte sunetul și „Apasă ca să vorbești”; celelalte setări sunt valabile doar pentru acest joc."
       },
       "title": "Selectează un joc",
       "unfavorite": "Elimină din favorite",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Conversația se reia",
       "soundOff": "Sunetul este oprit: răspunsurile vin doar ca text. Dă clic ca să-l pornești.",
       "soundOn": "Sunetul este pornit: răspunsurile sunt citite cu voce tare. Dă clic ca să-l oprești."
+    },
+    "telling": {
+      "automatic": "Automat ({{value}})",
+      "length": "Lungimea textului",
+      "lengthLong": "Lungă",
+      "lengthNormal": "Normală",
+      "lengthShort": "Scurtă",
+      "style": "Stilul de limbaj",
+      "styleLiterary": "Literar",
+      "styleNormal": "Normal",
+      "styleSimple": "Simplu"
     },
     "thinking": {
       "abstract": "Se creează…",

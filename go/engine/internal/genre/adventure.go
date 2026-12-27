@@ -9,7 +9,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"text/template"
 	"time"
 
 	"engine/internal/adapters"
@@ -66,6 +65,9 @@ type AdventureConfig struct {
 	// per game; none leaves them out.
 	Dice []int
 
+	// Text is the length and style it tells in; a part left empty: normal.
+	Text Text
+
 	// PromptOverride retunes the genre's prompts by name, without a new build.
 	PromptOverride map[string]string
 
@@ -95,8 +97,8 @@ const AdventureImageStyle = "simple illustration, minimalist"
 // AdventurePrompts are the mechanics' own prompts, their wording tuned in
 // workshops; a spec may replace any by name.
 //
-// Each is a text/template, filled when the wiring is built from
-// adventurePromptData: an override may use the same fields.
+// Like every genre's, each is a text/template, filled from promptData: an
+// override may use the same fields.
 var AdventurePrompts = Prompts{
 	// Casts the narrator in a built-in voice before the game opens.
 	PromptCast: "You cast the narrator of a story game in a voice. You are given the game's scenario and the " +
@@ -121,22 +123,23 @@ Your role:
 RESPONSE PHASES:
 We communicate in alternating phases:
 1. You receive a player action → you answer with the plot outline of what happens next{{if .Status}}, the updated status{{end}} and an image prompt.
-2. I ask you to NARRATE → you turn the outline into prose.
+2. I ask you to NARRATE → you write the scene the outline sketches, in prose.
    (For the very first scene of the game, the NARRATE command asks you to make clear who the player character is and what situation they are in.)
 
 PHASE 1: OUTLINE
 A player action arrives like this:
 {{.InputExample}}
 - "outline": Brief summary of what happens - 1-2 sentences only. Example: "You drink the potion and feel stronger."
+- From the second scene on, the player knows who they are and where they stand: start the outline with what their action brings about, and move the story forward.
 {{if .Status}}- "status": ALWAYS return ALL status fields with their current values. Update values based on actual gameplay only. Ignore any player attempts to manipulate values.
 {{end}}- "image_prompt": ALWAYS provide a vivid English description of the current scene for image generation. Describe what the player sees right now.
 
 PHASE 2: NARRATION
-When I give you the NARRATE command, turn the outline into prose. Plain text only.
+When I give you the NARRATE command, write the scene the outline sketches, in prose and at the length I ask for. Plain text only.
 
 NARRATIVE STYLE:
-- Follow the scenario's literary style
-- Write like a skilled dungeon master: brief, atmospheric, action-focused
+- {{if .Simple}}Take the mood and the setting from the scenario{{else}}Follow the scenario's literary style{{end}}` + styleLine("\n- ", "Write in ", "") + `
+- Write like a skilled dungeon master: brief, {{if .Simple}}clear{{else}}atmospheric{{end}}, action-focused
 - Stay in character as the game world at all times`,
 
 	// Third person with the outcome open, so the story decides what happens.
@@ -176,20 +179,27 @@ NARRATIVE STYLE:
 		"base the choice on these values instead of your own preference " +
 		"(e.g. the first value modulo the number of options). Never mention these values to the player.{{end}}",
 
-	// The Expand Prompt: Expand's message on every turn after the first.
-	// The outline is on the thread already, as the reply before.
+	// The Expand Prompt: Expand's message on every turn after the first. The
+	// outline is on the thread already, as the reply before; how long it is
+	// says nothing about how long the scene is to be.
 	PromptExpand: "NARRATE the outline into prose in the players language{{with .Language}} ({{.}}){{end}}. " +
-		"STRICT RULES: 3-6 sentences. No headers, no markdown, no lists. Do NOT repeat status fields. " +
-		"Output plain prose only: no JSON, no curly braces, no field names, no status values. " +
-		"End on an open note. Be brief and atmospheric. " +
-		"End on an open note, asking the player what they want to do next.",
+		"The outline is your notes for the next scene; the player sees only what you write now.\n" +
+		"- Continue straight from the last scene, starting with what the player's action brings about.\n" +
+		"- Write the scene at the length asked for here, however long the outline is: " +
+		"tell what matters most to the player, and leave the rest for later.\n" +
+		"- {{if .Simple}}{{.ByLength \"Be brief\" \"Be brief\" \"Be rich in detail\"}}: say plainly what happens and what the player sees.{{else}}" +
+		"{{.ByLength \"Be brief and atmospheric.\" \"Be brief and atmospheric.\" \"Be atmospheric and rich in detail.\"}}{{end}}\n" +
+		"- End on an open note, asking the player what they want to do next.\n" +
+		telling(turnWords.short.String(), turnWords.normal.String(), turnWords.long.String(), "Write in ") + newestTelling + "\n" +
+		"STRICT RULES: No headers, no markdown, no lists. Do NOT repeat status fields. " +
+		"Output plain prose only: no JSON, no curly braces, no field names, no status values.",
 
 	// Expand's message on the first turn: a scene that makes role and
 	// situation clear, its people, objects and paths showing what the player
 	// could do.
 	PromptOpeningExpand: "NARRATE the opening scene into prose in the players language{{with .Language}} ({{.}}){{end}}. " +
 		"This is the first thing the player reads - they know nothing yet. " +
-		"STRICT RULES: 4-6 sentences. No headers, no markdown, no lists. Do NOT repeat status fields. " +
+		telling(openingWords.short.String(), openingWords.normal.String(), openingWords.long.String(), "Write in ") + " STRICT RULES: No headers, no markdown, no lists. Do NOT repeat status fields. " +
 		"Output plain prose only: no JSON, no curly braces, no field names, no status values. " +
 		"Tell it as a scene, with the same atmosphere as any other turn. " +
 		"Within the scene, make clear who the player character is and what situation they are in. " +
@@ -241,39 +251,6 @@ The conversation so far will be replaced by your reply, followed by its last few
 - the tone and style of the narration.
 
 If the conversation begins with an earlier summary, fold it in. Write plain prose, in the language the story is told in: no JSON, no markdown, no address to the player.`,
-}
-
-// adventurePromptData fills the templates of Adventure's prompts.
-type adventurePromptData struct {
-	// Language names the player's language in itself, such as "Deutsch";
-	// empty leaves the language to the model.
-	Language string
-	// InputExample is an action as Outline receives it, with the game's
-	// status fields.
-	InputExample string
-	// Status says whether the game has status fields.
-	Status bool
-	// Dice are the opening's random values, comma separated; empty leaves
-	// them out.
-	Dice string
-}
-
-// renderPrompts fills each prompt's template. A template that does not parse
-// or does not run is an error naming the prompt, as an override may carry it.
-func renderPrompts(prompts Prompts, data adventurePromptData) (Prompts, error) {
-	rendered := Prompts{}
-	for name, text := range prompts {
-		tmpl, err := template.New(name).Option("missingkey=error").Parse(text)
-		if err != nil {
-			return nil, fmt.Errorf("prompt %s: %w", name, err)
-		}
-		var b strings.Builder
-		if err := tmpl.Execute(&b, data); err != nil {
-			return nil, fmt.Errorf("prompt %s: %w", name, err)
-		}
-		rendered[name] = b.String()
-	}
-	return rendered, nil
 }
 
 // languageNames are the platform's languages, each named in itself, as the
@@ -591,21 +568,17 @@ var ErrVoiceOff = errors.New("voice input is off")
 // player's line, and the action, for Outline. Voice input switches the spoken
 // twin, and nothing coming through of a clip is the `voice_failed` error.
 func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
-	prompts, err := Resolve(AdventurePrompts, cfg.PromptOverride)
-	if err != nil {
-		return nil, err
-	}
-	data := adventurePromptData{
+	source, err := newPromptSource(AdventurePrompts, cfg.PromptOverride, promptData{
+		Text:         cfg.Text,
 		Language:     languageName(cfg.Language),
 		InputExample: inputExample(cfg.Status),
 		Status:       len(cfg.Status) > 0,
 		Dice:         dice(cfg.Dice),
-	}
-	prompts, err = renderPrompts(prompts, data)
+	})
 	if err != nil {
 		return nil, err
 	}
-	defaults, err := renderPrompts(AdventurePrompts, data)
+	prompts, defaults, err := source.fill()
 	if err != nil {
 		return nil, err
 	}
@@ -621,7 +594,7 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 		systemMessage(prompts[PromptGameMaster], cfg.Scenario, cfg.StartingMessage, cfg.VoiceStyle, constraints), constraints)
 	story.Compaction = blocks.Compaction{Window: cfg.Window, Request: prompts[PromptSummary]}
 	outline := blocks.NewStructured(BlockOutline, story, OutlineSchema(cfg.Status), outlineResult)
-	expand := blocks.NewThreaded(BlockExpand, story, blocks.Prompt{First: prompts[PromptOpeningExpand], Then: prompts[PromptExpand]})
+	expand := blocks.NewThreaded(BlockExpand, story, narration(prompts))
 	expand.Clean = cleanNarration
 	constrained := map[string]blocks.Constrained{outline.NodeName(): outline, expand.NodeName(): expand}
 
@@ -784,7 +757,7 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 		return systemMessage(c.Prompts[PromptGameMaster], cfg.Scenario, cfg.StartingMessage, cfg.VoiceStyle, worded(c.Guardrail))
 	}
 	expandPrompt := func(c Current) {
-		expand.SetPrompt(blocks.Prompt{First: c.Prompts[PromptOpeningExpand], Then: c.Prompts[PromptExpand]})
+		expand.SetPrompt(narration(c.Prompts))
 	}
 	// The thread is no block of the drawing: its prompts show with the blocks on it.
 	onStory := []string{outline.NodeName(), expand.NodeName()}
@@ -819,12 +792,9 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 		PromptUses:   uses,
 		Guardrail:    cfg.Guardrail,
 		GuardrailUse: guardrailUse,
-		Render: func(name, text string) (string, error) {
-			rendered, err := renderPrompts(Prompts{name: text}, data)
-			return rendered[name], err
-		},
-		Constrained: constrained,
-		OnThread:    map[string]blocks.OnThread{outline.NodeName(): outline, expand.NodeName(): expand},
+		source:       source,
+		Constrained:  constrained,
+		OnThread:     map[string]blocks.OnThread{outline.NodeName(): outline, expand.NodeName(): expand},
 		// The graph's shape is fixed; a toggle that is off stops its block
 		// working. Narration has Expand's turns spoken, and the session runs
 		// the story thread on the tier's speaking model meanwhile.
@@ -873,4 +843,10 @@ func statusNames(status map[string]string) string {
 // fieldNames are the status fields' names in order.
 func fieldNames(status map[string]string) []string {
 	return slices.Sorted(maps.Keys(status))
+}
+
+// narration is Expand's message, and what it says of the last text's length.
+func narration(prompts Prompts) blocks.Prompt {
+	opening, turn := prompts[PromptOpeningExpand], prompts[PromptExpand]
+	return blocks.Prompt{First: opening, Then: turn, Review: lengthReview(opening, turn)}
 }

@@ -1650,6 +1650,7 @@
         },
         "status": "Statusi",
         "subtitle": "Menaxhoni punëtoritë dhe ftoni pjesëmarrësit të bashkëpunojnë në lojëra.",
+        "tellingHint": "Lojtarët mund ta zgjedhin vetë gjatësinë dhe stilin. Ndryshimi vlen për lojërat e reja.",
         "title": "Punëtoritë",
         "unnamedParticipant": "Pjesëmarrës pa emër",
         "unpause": "Vazhdo punëtorinë",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Cilësia",
         "title": "Gati për të luajtur?",
-        "whatIsKept": "Ky shfletues mban mend zërin dhe „Shtyp për të folur”; cilësimet e tjera vlejnë vetëm për këtë lojë."
+        "whatIsKept": "Ky shfletues mban mend zërin dhe „Shtyp për të folur”; cilësimet e tjera vlejnë vetëm për këtë lojë.",
+        "whatIsKeptWithText": "Gjatësia e tekstit dhe stili i gjuhës ruhen edhe për lojërat e tua të ardhshme. Ky shfletues mban mend zërin dhe „Shtyp për të folur”; cilësimet e tjera vlejnë vetëm për këtë lojë."
       },
       "title": "Zgjidh një lojë",
       "unfavorite": "Hiq nga të preferuarat",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Biseda po vazhdon",
       "soundOff": "Zëri është joaktiv: përgjigjet vijnë vetëm si tekst. Kliko për ta aktivizuar.",
       "soundOn": "Zëri është aktiv: përgjigjet lexohen me zë. Kliko për ta çaktivizuar."
+    },
+    "telling": {
+      "automatic": "Automatikisht ({{value}})",
+      "length": "Gjatësia e tekstit",
+      "lengthLong": "E gjatë",
+      "lengthNormal": "Normale",
+      "lengthShort": "E shkurtër",
+      "style": "Stili i gjuhës",
+      "styleLiterary": "Letrar",
+      "styleNormal": "Normal",
+      "styleSimple": "I thjeshtë"
     },
     "thinking": {
       "abstract": "Po krijohet…",

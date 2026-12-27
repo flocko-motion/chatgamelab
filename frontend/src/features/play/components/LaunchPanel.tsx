@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ActionButton, PlayGameButton, TextButton } from "@components/buttons";
 import { CardTitle, HelperText, LeadText } from "@components/typography";
 import { problemText } from "@/common/lib/playability";
-import type { PlayOffer } from "@/api/types";
+import type { PlayOptionsResp } from "@/api/types";
 import type { StartWishes } from "@/api/hooks";
 import { RETRYABLE, type LaunchView } from "../hooks/usePlaybackLaunch";
 import type { PlayedGame } from "../hooks/usePlayedGame";
@@ -65,7 +65,7 @@ export function LaunchPanel({
 
   if (view.kind === "ready") {
     return (
-      <StartPanel game={game} offers={view.offers} onPlay={onPlay} changePrompts={changePrompts} back={back} />
+      <StartPanel game={game} options={view.options} onPlay={onPlay} changePrompts={changePrompts} back={back} />
     );
   }
 
@@ -123,19 +123,19 @@ export function LaunchPanel({
  */
 function StartPanel({
   game,
-  offers,
+  options,
   onPlay,
   changePrompts,
   back,
 }: {
   game: PlayedGame | null;
-  offers: readonly PlayOffer[];
+  options: PlayOptionsResp;
   onPlay: (wishes: StartWishes) => void;
   changePrompts: React.ReactNode;
   back: React.ReactNode;
 }) {
   const { t } = useTranslation("common");
-  const play = usePlayChoice(offers);
+  const play = usePlayChoice(options);
   const { halves } = play;
 
   return (

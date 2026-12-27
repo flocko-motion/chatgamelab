@@ -21,7 +21,8 @@ type Wiring struct {
 	// read through CurrentPrompts and changed through SetPrompt.
 	Prompts Prompts
 	// Defaults are the genre's own prompts, as they would run in this
-	// session, so a view can tell an edited prompt from the genre's.
+	// session, so a view can tell an edited prompt from the genre's. During
+	// play they are read through DefaultPrompts.
 	Defaults Prompts
 	// PromptUses say, by prompt name, which block runs on each prompt and
 	// how a changed text reaches it.
@@ -34,10 +35,12 @@ type Wiring struct {
 	// GuardrailUse says which blocks keep to the guardrail and how a changed
 	// one reaches them.
 	GuardrailUse PromptUse
-	// Render fills a prompt's template as the genre does at launch; nil
-	// takes the text as it is.
-	Render    func(name, text string) (string, error)
-	promptsMu sync.Mutex
+	// source is what Prompts and Defaults are filled from.
+	source promptSource
+	// textDirection words a changed text length and style for a live
+	// conversation under way; nil where a genre holds none.
+	textDirection func(before, now Text) string
+	promptsMu     sync.Mutex
 
 	// Say and Speak are nil where a genre lacks that input or a dummy drives the graph.
 	// Speak refuses what the genre cannot take now, such as speech while
@@ -164,27 +167,82 @@ func (w *Wiring) PromptsOf(block string) []string {
 }
 
 // SetPrompt changes one prompt during play: its block runs on the new text
-// from its next call. A prompt the genre lacks, or a template that does not
-// fill, is refused and changes nothing.
+// from its next call. The genre's own text ends an edit. A prompt the genre
+// lacks, or a template that does not fill, is refused and changes nothing.
 func (w *Wiring) SetPrompt(name, text string) error {
 	use, ok := w.PromptUses[name]
 	if !ok {
 		return fmt.Errorf("no such prompt: %s (this genre has %s)", name, strings.Join(slices.Sorted(maps.Keys(w.PromptUses)), ", "))
 	}
-	if w.Render != nil {
-		rendered, err := w.Render(name, text)
-		if err != nil {
-			return err
-		}
-		text = rendered
-	}
 	w.promptsMu.Lock()
 	defer w.promptsMu.Unlock()
+	rendered, err := renderPrompts(Prompts{name: text}, w.source.data)
+	if err != nil {
+		return err
+	}
+	if rendered[name] == w.Defaults[name] {
+		text = w.source.genre[name]
+	}
+	w.source.session[name] = text
 	prompts := maps.Clone(w.Prompts)
-	prompts[name] = text
+	prompts[name] = rendered[name]
 	w.Prompts = prompts
 	use.Apply(Current{Prompts: maps.Clone(prompts), Guardrail: w.Guardrail})
 	return nil
+}
+
+// DefaultPrompts are the genre's own prompts, as they would run now.
+func (w *Wiring) DefaultPrompts() Prompts {
+	w.promptsMu.Lock()
+	defer w.promptsMu.Unlock()
+	return maps.Clone(w.Defaults)
+}
+
+// Edited says whether a prompt is no longer the genre's own.
+func (w *Wiring) Edited(name string) bool {
+	w.promptsMu.Lock()
+	defer w.promptsMu.Unlock()
+	return w.Prompts[name] != w.Defaults[name]
+}
+
+// SetText changes the text length and style during play: every prompt that
+// words them is filled again, and its blocks run on it from their next call.
+// A prompt edited to say its own keeps what it says. A live conversation
+// under way is told, as its instructions were fixed when it opened.
+func (w *Wiring) SetText(text Text) error {
+	w.promptsMu.Lock()
+	defer w.promptsMu.Unlock()
+	before, source := w.source.data.Text, w.source
+	if text == before {
+		return nil
+	}
+	source.data.Text = text
+	prompts, defaults, err := source.fill()
+	if err != nil {
+		return err
+	}
+	previous := w.Prompts
+	w.source, w.Prompts, w.Defaults = source, prompts, defaults
+	for _, name := range slices.Sorted(maps.Keys(w.PromptUses)) {
+		if prompts[name] != previous[name] {
+			w.PromptUses[name].Apply(Current{Prompts: maps.Clone(prompts), Guardrail: w.Guardrail})
+		}
+	}
+	if w.textDirection != nil {
+		for _, live := range []*blocks.LiveSession{w.Live, w.Partner} {
+			if live != nil {
+				live.Direct(w.textDirection(before, text))
+			}
+		}
+	}
+	return nil
+}
+
+// dropPrompt takes a prompt the session has no block for out of the game.
+func (w *Wiring) dropPrompt(name string) {
+	for _, prompts := range []Prompts{w.Prompts, w.Defaults, w.source.genre, w.source.session} {
+		delete(prompts, name)
+	}
 }
 
 // Compact asks a block's thread to compact now.

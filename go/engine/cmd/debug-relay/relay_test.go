@@ -156,6 +156,25 @@ func TestASnapshotIsTheTabsSnapshot(t *testing.T) {
 	}
 }
 
+// The log and the transcript come as plain text, to read or search as they are.
+func TestTheSessionsTextsComeAsText(t *testing.T) {
+	relay := newRelay(t)
+	openTab(t, relay, "Bridge Keeper", func(expr string) (any, string) {
+		if strings.Contains(expr, ").transcript;") {
+			return "You: hello\nKeeper: halt", ""
+		}
+		return `the prompt "as sent"`, ""
+	})
+	eventually(t, func() bool { code, _ := get(t, relay.URL+"/tab"); return code == 200 })
+
+	if code, body := get(t, relay.URL+"/log"); code != 200 || body != `the prompt "as sent"` {
+		t.Errorf("the log: got %d %s", code, body)
+	}
+	if code, body := get(t, relay.URL+"/transcript"); code != 200 || body != "You: hello\nKeeper: halt" {
+		t.Errorf("the transcript: got %d %s", code, body)
+	}
+}
+
 func TestAnExpressionThatThrowsSaysWhy(t *testing.T) {
 	relay := newRelay(t)
 	openTab(t, relay, "Bridge Keeper", func(string) (any, string) { return nil, "ReferenceError: nope is not defined" })

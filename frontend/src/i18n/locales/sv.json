@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Hantera workshops och bjud in deltagare att samarbeta kring spel.",
+        "tellingHint": "Spelarna kan själva välja längd och stil. En ändring gäller för nya spel.",
         "title": "Workshops",
         "unnamedParticipant": "Namnlös deltagare",
         "unpause": "Återuppta workshop",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Kvalitet",
         "title": "Redo att spela?",
-        "whatIsKept": "Den här webbläsaren kommer ihåg ljud och tryck för att prata; övriga inställningar gäller bara för det här spelet."
+        "whatIsKept": "Den här webbläsaren kommer ihåg ljud och tryck för att prata; övriga inställningar gäller bara för det här spelet.",
+        "whatIsKeptWithText": "Textlängd och språkstil sparas även för dina nästa spel. Den här webbläsaren kommer ihåg ljud och tryck för att prata; övriga inställningar gäller bara för det här spelet."
       },
       "title": "Välj ett spel",
       "unfavorite": "Ta bort från favoriter",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Samtalet fortsätter",
       "soundOff": "Ljudet är av: svaren kommer bara som text. Klicka för att slå på det.",
       "soundOn": "Ljudet är på: svaren läses upp. Klicka för att stänga av det."
+    },
+    "telling": {
+      "automatic": "Automatiskt ({{value}})",
+      "length": "Textlängd",
+      "lengthLong": "Lång",
+      "lengthNormal": "Normal",
+      "lengthShort": "Kort",
+      "style": "Språkstil",
+      "styleLiterary": "Litterär",
+      "styleNormal": "Normal",
+      "styleSimple": "Enkel"
     },
     "thinking": {
       "abstract": "Skapar…",

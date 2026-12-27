@@ -47,7 +47,10 @@ type (
 	Genre               = apiclient.GenreInfo
 	Theme               = apiclient.ThemeInfo
 	Snapshot            = apiclient.Snapshot
+	SessionTexts        = apiclient.SessionLogResp
 	PlayOptions         = apiclient.PlayOptionsResp
+	TextSettings        = apiclient.Text
+	SessionText         = apiclient.SessionText
 	Topology            = apiclient.Topology
 	SessionEvent        = apiclient.SessionEvent
 )
@@ -110,4 +113,17 @@ func (u WorkshopUpdate) request() apiclient.UpdateWorkshopReq {
 type ApiKeys struct {
 	ApiKeys []ApiKey
 	Shares  []ApiKeyShare
+}
+
+// Telling words a text length and style as "short/simple"; a part not set is
+// left empty.
+func Telling(t TextSettings) string {
+	var length, style string
+	if t.Length != nil {
+		length = string(*t.Length)
+	}
+	if t.Style != nil {
+		style = string(*t.Style)
+	}
+	return length + "/" + style
 }

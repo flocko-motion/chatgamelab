@@ -30,8 +30,8 @@ function address(host: HTMLElement): string {
   url.search = "";
   url.searchParams.set("new", "");
   url.searchParams.set("share", host.dataset["token"] ?? "");
-  for (const name of ["player", "request", "lang", "css", "mode", "tier", "images", "sound", "feedback"]) {
-    const value = host.dataset[name];
+  for (const name of ["player", "request", "lang", "css", "mode", "tier", "images", "sound", "text-length", "text-style", "feedback"]) {
+    const value = host.getAttribute(`data-${name}`);
     if (value) url.searchParams.set(name, value);
   }
   return url.toString();

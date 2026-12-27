@@ -104,6 +104,8 @@ type WorkshopChanges struct {
 	PublicLinks       *[]obj.PublicWorkshopLink
 	// FeedbackForm is a form of the workshop's organisation; not valid: none.
 	FeedbackForm *uuid.NullUUID
+	TextLength   *engine.TextLength
+	TextStyle    *engine.TextStyle
 }
 
 // UpdateWorkshop changes a workshop as the caller asks and returns it as
@@ -173,6 +175,8 @@ func UpdateWorkshop(ctx context.Context, id uuid.UUID, ch WorkshopChanges) (*Wor
 		PublicDescription:          sqlString(next.publicDescription),
 		PublicLinks:                links,
 		FeedbackFormID:             next.feedbackForm,
+		TextLength:                 string(next.text.Length),
+		TextStyle:                  string(next.text.Style),
 		ModifiedBy:                 account(ctx).UUID,
 	})
 	if err := slugTakenOr(err); err != nil {
@@ -279,6 +283,11 @@ func (ch WorkshopChanges) applySettings(row *workshopRow) (bool, error) {
 		}
 	}
 	set(&row.feedbackForm, ch.FeedbackForm, &changed)
+	set(&row.text.Length, ch.TextLength, &changed)
+	set(&row.text.Style, ch.TextStyle, &changed)
+	if err := row.text.Check(); err != nil {
+		return false, refuse("%s", err)
+	}
 	return changed, nil
 }
 

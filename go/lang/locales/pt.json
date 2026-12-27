@@ -1650,6 +1650,7 @@
         },
         "status": "Status",
         "subtitle": "Gerencie workshops e convide participantes para colaborar em jogos.",
+        "tellingHint": "Quem joga pode escolher o próprio tamanho e estilo. Uma alteração vale para novos jogos.",
         "title": "Workshops",
         "unnamedParticipant": "Participante sem nome",
         "unpause": "Retomar workshop",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Qualidade",
         "title": "Pronto para jogar?",
-        "whatIsKept": "Este navegador lembra o som e o pressione para falar; as outras configurações valem só para este jogo."
+        "whatIsKept": "Este navegador lembra o som e o pressione para falar; as outras configurações valem só para este jogo.",
+        "whatIsKeptWithText": "O tamanho do texto e o estilo de linguagem também ficam guardados para os seus próximos jogos. Este navegador lembra o som e o pressione para falar; as outras configurações valem só para este jogo."
       },
       "title": "Selecione um Jogo",
       "unfavorite": "Remover dos favoritos",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Retomando a conversa",
       "soundOff": "O som está desativado: as respostas chegam só como texto. Clique para ativá-lo.",
       "soundOn": "O som está ativado: as respostas são lidas em voz alta. Clique para desativá-lo."
+    },
+    "telling": {
+      "automatic": "Automático ({{value}})",
+      "length": "Tamanho do texto",
+      "lengthLong": "Longo",
+      "lengthNormal": "Normal",
+      "lengthShort": "Curto",
+      "style": "Estilo de linguagem",
+      "styleLiterary": "Literário",
+      "styleNormal": "Normal",
+      "styleSimple": "Simples"
     },
     "thinking": {
       "abstract": "Criando…",

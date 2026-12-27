@@ -1650,6 +1650,7 @@
         },
         "status": "Tila",
         "subtitle": "Hallinnoi työpajoja ja kutsu osallistujia tekemään pelejä yhdessä.",
+        "tellingHint": "Pelaajat voivat valita pituuden ja tyylin itse. Muutos koskee uusia pelejä.",
         "title": "Työpajat",
         "unnamedParticipant": "Nimetön osallistuja",
         "unpause": "Jatka työpajaa",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Laatu",
         "title": "Valmiina pelaamaan?",
-        "whatIsKept": "Tämä selain muistaa äänen ja Paina puhuaksesi -valinnan; muut asetukset koskevat vain tätä peliä."
+        "whatIsKept": "Tämä selain muistaa äänen ja Paina puhuaksesi -valinnan; muut asetukset koskevat vain tätä peliä.",
+        "whatIsKeptWithText": "Tekstin pituus ja kielityyli säilyvät myös seuraavissa peleissäsi. Tämä selain muistaa äänen ja Paina puhuaksesi -valinnan; muut asetukset koskevat vain tätä peliä."
       },
       "title": "Valitse peli",
       "unfavorite": "Poista suosikeista",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Keskustelua jatketaan",
       "soundOff": "Ääni on pois päältä: vastaukset tulevat vain tekstinä. Napsauta, niin se menee päälle.",
       "soundOn": "Ääni on päällä: vastaukset luetaan ääneen. Napsauta, niin se menee pois päältä."
+    },
+    "telling": {
+      "automatic": "Automaattinen ({{value}})",
+      "length": "Tekstin pituus",
+      "lengthLong": "Pitkä",
+      "lengthNormal": "Normaali",
+      "lengthShort": "Lyhyt",
+      "style": "Kielityyli",
+      "styleLiterary": "Kirjallinen",
+      "styleNormal": "Normaali",
+      "styleSimple": "Yksinkertainen"
     },
     "thinking": {
       "abstract": "Luodaan…",

@@ -1650,6 +1650,7 @@
         },
         "status": "Estado",
         "subtitle": "Gestiona talleres e invita a participantes a colaborar en juegos.",
+        "tellingHint": "Quienes juegan pueden elegir su propia longitud y estilo. Un cambio se aplica a los juegos nuevos.",
         "title": "Talleres",
         "unnamedParticipant": "Participante sin nombre",
         "unpause": "Reanudar taller",
@@ -1775,7 +1776,8 @@
         },
         "tier": "Calidad",
         "title": "¿Listo para jugar?",
-        "whatIsKept": "Este navegador recuerda el sonido y «Pulsar para hablar»; el resto de la configuración solo se aplica a este juego."
+        "whatIsKept": "Este navegador recuerda el sonido y «Pulsar para hablar»; el resto de la configuración solo se aplica a este juego.",
+        "whatIsKeptWithText": "La longitud del texto y el estilo de lenguaje se conservan también para tus próximos juegos. Este navegador recuerda el sonido y «Pulsar para hablar»; el resto de la configuración solo se aplica a este juego."
       },
       "title": "Selecciona un juego",
       "unfavorite": "Quitar de favoritos",
@@ -2745,6 +2747,17 @@
       "resumingAction": "Reanudando la conversación",
       "soundOff": "El sonido está desactivado: las respuestas llegan solo como texto. Haz clic para activarlo.",
       "soundOn": "El sonido está activado: las respuestas se leen en voz alta. Haz clic para desactivarlo."
+    },
+    "telling": {
+      "automatic": "Automático ({{value}})",
+      "length": "Longitud del texto",
+      "lengthLong": "Larga",
+      "lengthNormal": "Normal",
+      "lengthShort": "Corta",
+      "style": "Estilo de lenguaje",
+      "styleLiterary": "Literario",
+      "styleNormal": "Normal",
+      "styleSimple": "Sencillo"
     },
     "thinking": {
       "abstract": "Creando…",

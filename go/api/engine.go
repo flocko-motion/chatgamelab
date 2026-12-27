@@ -57,6 +57,8 @@ type (
 	EngineEdgeDetail    = engine.EdgeDetail
 	EnginePrompts       = engineapi.Prompts
 	EnginePromptEditReq = engineapi.PromptEditRequest
+	EngineTextReq       = engineapi.TextRequest
+	EngineText          = engine.SessionText
 	EngineGuardrail     = engine.GuardrailReport
 	EngineGuardrailReq  = engineapi.GuardrailEditRequest
 	EngineGraphResp     = engineapi.GraphResponse
@@ -419,6 +421,39 @@ func (EnginePromptEditEndpoint) Handle(ctx context.Context, req EnginePromptEdit
 	return engineapi.PromptEditEndpoint{API: Engine}.Handle(ctx, req)
 }
 
+// EngineTextEndpoint changes how long and in which style a session tells,
+// during play, and keeps it as its player's preference for later games.
+//
+// Each part left out stays as it is; an empty one ends the player's choice
+// for it, and what the embedding page or the workshop sets holds again. The
+// session takes the change from its next call.
+type EngineTextEndpoint struct{}
+
+func (EngineTextEndpoint) Method() string             { return "PUT" }
+func (EngineTextEndpoint) Path() string               { return "/api/engine/sessions/{id}/text" }
+func (EngineTextEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
+func (EngineTextEndpoint) Handle(ctx context.Context, req EngineTextReq) (EngineText, error) {
+	ctx, _, err := engineSession(ctx, req.ID, core.PlaySession)
+	if err != nil {
+		return EngineText{}, err
+	}
+	if err := keepText(ctx, req.ID, engine.TextChange{Length: req.Length, Style: req.Style}); err != nil {
+		return EngineText{}, err
+	}
+	return engineapi.TextEndpoint{API: Engine}.Handle(ctx, req)
+}
+
+// keepText keeps a change of text length and style as the preference of a
+// session's player.
+func keepText(ctx context.Context, id string, ch engine.TextChange) error {
+	sessionID, err := uuid.Parse(id)
+	if err != nil {
+		return err
+	}
+	_, err = core.SetPlayerText(ctx, sessionID, core.TextChanges{Length: ch.Length, Style: ch.Style})
+	return err
+}
+
 // EngineGuardrailEndpoint answers a session's guardrail, the youth-protection
 // rule its blocks keep to: the one now and the one resolved, where it came
 // from, which blocks keep to it and how often each repeats it. mayEdit says
@@ -691,7 +726,8 @@ func (ListThemesEndpoint) Handle(ctx context.Context, _ EngineListReq) (ThemesRe
 func createSession(ctx context.Context, req EngineCreateReq) (*engine.Session, error) {
 	lifetime := context.WithoutCancel(ctx)
 
-	start := session.Start{Language: req.Language, Mode: req.Mode, Offer: req.Offer, Wish: req.Wish, Prompts: req.PromptOverride}
+	start := session.Start{Language: req.Language, Mode: req.Mode, Offer: req.Offer, Wish: req.Wish, Prompts: req.PromptOverride,
+		Text: req.Text, PageText: req.TextDefault}
 	var created *session.Created
 	var err error
 	if req.Share != "" {
@@ -708,6 +744,12 @@ func createSession(ctx context.Context, req EngineCreateReq) (*engine.Session, e
 	}
 	for _, id := range created.Replaced {
 		Engine.Forget(id.String())
+	}
+	// The session tells as chosen; the next ones too, once it is kept.
+	if req.Text != (engine.TextChange{}) {
+		if err := keepText(lifetime, created.Session.ID(), req.Text); err != nil {
+			log.Warn("a player's text length and style were not kept", "error", err)
+		}
 	}
 	return created.Session, nil
 }

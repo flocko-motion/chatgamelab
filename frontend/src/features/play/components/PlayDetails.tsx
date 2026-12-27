@@ -4,13 +4,15 @@ import { useTranslation } from "react-i18next";
 import { TextButton } from "@components/buttons";
 import { HelperText, Label } from "@components/typography";
 import type { Tier } from "@/api/types";
+import { SettingChoice } from "@components/SettingField";
+import { TextLengthSelect, TextStyleSelect } from "@components/TextSettings";
 import type { PlayChoiceState } from "../hooks/usePlayChoice";
 
 /**
  * The start panel's details, folded under its buttons: which key pays,
  * where several can, the tier, pictures, sound and push-to-talk, each within
- * what the key allows. Opening them is optional: Play starts with the defaults.
- * Nothing left to choose shows only the links beside.
+ * what the key allows, and the text length and style. Opening them is
+ * optional: Play starts with the defaults.
  */
 export function PlayDetails({ play, beside }: { play: PlayChoiceState; beside?: ReactNode }) {
   const { t } = useTranslation("common");
@@ -72,7 +74,17 @@ export function PlayDetails({ play, beside }: { play: PlayChoiceState; beside?: 
               onChange={(event) => play.setPushToTalk(event.currentTarget.checked)}
             />
           )}
-          <HelperText>{t("play.start.whatIsKept")}</HelperText>
+          {play.text && (
+            <>
+              <SettingChoice stored={play.text.length} onSave={(length) => play.pickText({ length })}>
+                {(length, pick) => <TextLengthSelect value={length} automatic={play.text?.fallback.length} onChange={pick} />}
+              </SettingChoice>
+              <SettingChoice stored={play.text.style} onSave={(style) => play.pickText({ style })}>
+                {(style, pick) => <TextStyleSelect value={style} automatic={play.text?.fallback.style} onChange={pick} />}
+              </SettingChoice>
+            </>
+          )}
+          <HelperText>{t(play.keepsText ? "play.start.whatIsKeptWithText" : "play.start.whatIsKept")}</HelperText>
         </Stack>
       </Collapse>
     </Stack>

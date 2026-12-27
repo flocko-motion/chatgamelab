@@ -164,7 +164,8 @@ func (s *Session) SetGuardrail(text string) error {
 
 // SetPrompt changes one of the genre's prompts during play: the blocks that
 // run on it take the new text from their next call. The text is stored with
-// the spec as an override, so a resumed session runs on it.
+// the spec as an override, so a resumed session runs on it; the genre's own
+// text ends the override.
 func (s *Session) SetPrompt(name, text string) error {
 	if err := s.wiring.SetPrompt(name, text); err != nil {
 		return err
@@ -174,7 +175,11 @@ func (s *Session) SetPrompt(name, text string) error {
 	if overrides == nil {
 		overrides = map[string]string{}
 	}
-	overrides[name] = text
+	if s.wiring.Edited(name) {
+		overrides[name] = text
+	} else {
+		delete(overrides, name)
+	}
 	s.spec.PromptOverride = overrides
 	s.mu.Unlock()
 	s.checkpoint()

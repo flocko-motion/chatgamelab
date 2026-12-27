@@ -359,3 +359,11 @@ func AsSent(answer any) string {
 	}
 	return string(raw)
 }
+
+// SetWorkshopText sets how long and in which style a workshop's games tell;
+// nil leaves one as it is.
+func (c caller) SetWorkshopText(workshopID string, length, style *string) (Workshop, error) {
+	return decode[Workshop](c.api.PatchApiWorkshopsIdWithResponse(ctx(), workshopID, apiclient.UpdateWorkshopReq{
+		TextLength: (*apiclient.TextLength)(length), TextStyle: (*apiclient.TextStyle)(style),
+	}))
+}

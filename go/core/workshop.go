@@ -10,6 +10,8 @@ import (
 	"cgl/db"
 	"cgl/obj"
 
+	"engine"
+
 	"github.com/google/uuid"
 )
 
@@ -91,6 +93,7 @@ func workshopCardOf(ctx context.Context, r db.V2WorkshopsRow) (*WorkshopCard, er
 			publicDescription: nullString(r.PublicDescription),
 			publicLinks:       unmarshalPublicLinks(r.PublicLinks),
 			feedbackForm:      r.FeedbackFormID,
+			text:              textOf(r.TextLength, r.TextStyle),
 		},
 		mayReadSettings:       r.MayReadSettings,
 		mayListParticipants:   r.MayListParticipants,
@@ -150,6 +153,7 @@ type workshopRow struct {
 	publicDescription *string
 	publicLinks       []obj.PublicWorkshopLink
 	feedbackForm      uuid.NullUUID
+	text              engine.Text // a part left empty: normal
 }
 
 // WorkshopCard is what a workshop is to those in it. It holds the full row,
@@ -251,6 +255,10 @@ func (s *WorkshopSettings) PublicLinks() []obj.PublicWorkshopLink { return s.car
 // FeedbackForm is the form its sessions give feedback with, one of its
 // organisation's; nil: the site's, if there is one.
 func (s *WorkshopSettings) FeedbackForm() *uuid.UUID { return ptrUUID(s.card.row.feedbackForm) }
+
+// Text is the length and style its games tell in, for players without a
+// preference of their own; normal where it sets none.
+func (s *WorkshopSettings) Text() engine.Text { return s.card.row.text.Or(engine.NormalText()) }
 
 // WorkshopParticipant is someone in a workshop: a guest of it, its creator,
 // or a member of its organisation working in it.

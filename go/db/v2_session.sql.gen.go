@@ -399,6 +399,46 @@ func (q *Queries) V2OutsideGuest(ctx context.Context, arg V2OutsideGuestParams) 
 	return id, err
 }
 
+const v2OutsideGuestText = `-- name: V2OutsideGuestText :many
+SELECT text_length, text_style FROM app_user
+WHERE private_share_id = $1::uuid AND outside_id = $2::text AND deleted_at IS NULL
+`
+
+type V2OutsideGuestTextParams struct {
+	PrivateShareID uuid.UUID `json:"private_share_id"`
+	OutsideID      string    `json:"outside_id"`
+}
+
+type V2OutsideGuestTextRow struct {
+	TextLength sql.NullString `json:"text_length"`
+	TextStyle  sql.NullString `json:"text_style"`
+}
+
+// The same of the guest a host's visitor is on a share link; none while they
+// are new.
+func (q *Queries) V2OutsideGuestText(ctx context.Context, arg V2OutsideGuestTextParams) ([]V2OutsideGuestTextRow, error) {
+	rows, err := q.db.QueryContext(ctx, v2OutsideGuestText, arg.PrivateShareID, arg.OutsideID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []V2OutsideGuestTextRow
+	for rows.Next() {
+		var i V2OutsideGuestTextRow
+		if err := rows.Scan(&i.TextLength, &i.TextStyle); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const v2OwnGameSessions = `-- name: V2OwnGameSessions :many
 SELECT id, created_at, modified_at, game_id, user_id, workshop_id, game_share_id, api_key_share_id, platform, language, messages_sent, schema_version, spec, state FROM game_session WHERE user_id = $1 AND game_id = $2 ORDER BY modified_at DESC
 `
@@ -642,6 +682,35 @@ func (q *Queries) V2SessionOwner(ctx context.Context, id uuid.UUID) (uuid.UUID, 
 	return user_id, err
 }
 
+const v2SetUserText = `-- name: V2SetUserText :one
+UPDATE app_user SET
+  text_length = CASE WHEN $1::text IS NULL THEN text_length ELSE NULLIF($1::text, '') END,
+  text_style  = CASE WHEN $2::text IS NULL THEN text_style ELSE NULLIF($2::text, '') END,
+  modified_at = now()
+WHERE id = $3 AND deleted_at IS NULL
+RETURNING text_length, text_style
+`
+
+type V2SetUserTextParams struct {
+	TextLength sql.NullString `json:"text_length"`
+	TextStyle  sql.NullString `json:"text_style"`
+	ID         uuid.UUID      `json:"id"`
+}
+
+type V2SetUserTextRow struct {
+	TextLength sql.NullString `json:"text_length"`
+	TextStyle  sql.NullString `json:"text_style"`
+}
+
+// Keeps a player's text length and style: NULL leaves one as it is, ” ends
+// the preference.
+func (q *Queries) V2SetUserText(ctx context.Context, arg V2SetUserTextParams) (V2SetUserTextRow, error) {
+	row := q.db.QueryRowContext(ctx, v2SetUserText, arg.TextLength, arg.TextStyle, arg.ID)
+	var i V2SetUserTextRow
+	err := row.Scan(&i.TextLength, &i.TextStyle)
+	return i, err
+}
+
 const v2ShareLinkPlay = `-- name: V2ShareLinkPlay :many
 SELECT gs.id, gs.game_id, gs.workshop_id, gs.institution_id, gs.remaining, gs.ai_quality_tier,
   gs.created_by, gs.api_key_share_id, w.ai_quality_tier AS workshop_tier,
@@ -755,6 +824,23 @@ func (q *Queries) V2TouchGameSession(ctx context.Context, id uuid.UUID) error {
 	return err
 }
 
+const v2UserText = `-- name: V2UserText :one
+SELECT text_length, text_style FROM app_user WHERE id = $1 AND deleted_at IS NULL
+`
+
+type V2UserTextRow struct {
+	TextLength sql.NullString `json:"text_length"`
+	TextStyle  sql.NullString `json:"text_style"`
+}
+
+// A player's preferred text length and style.
+func (q *Queries) V2UserText(ctx context.Context, id uuid.UUID) (V2UserTextRow, error) {
+	row := q.db.QueryRowContext(ctx, v2UserText, id)
+	var i V2UserTextRow
+	err := row.Scan(&i.TextLength, &i.TextStyle)
+	return i, err
+}
+
 const v2WorkshopPaused = `-- name: V2WorkshopPaused :one
 SELECT COALESCE((SELECT is_paused FROM workshop WHERE id = $1 AND deleted_at IS NULL), false)::bool
 `
@@ -765,4 +851,38 @@ func (q *Queries) V2WorkshopPaused(ctx context.Context, id uuid.UUID) (bool, err
 	var column_1 bool
 	err := row.Scan(&column_1)
 	return column_1, err
+}
+
+const v2WorkshopText = `-- name: V2WorkshopText :many
+SELECT text_length, text_style FROM workshop WHERE id = $1 AND deleted_at IS NULL
+`
+
+type V2WorkshopTextRow struct {
+	TextLength sql.NullString `json:"text_length"`
+	TextStyle  sql.NullString `json:"text_style"`
+}
+
+// The text length and style a workshop's games tell in; none for a workshop
+// gone.
+func (q *Queries) V2WorkshopText(ctx context.Context, id uuid.UUID) ([]V2WorkshopTextRow, error) {
+	rows, err := q.db.QueryContext(ctx, v2WorkshopText, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []V2WorkshopTextRow
+	for rows.Next() {
+		var i V2WorkshopTextRow
+		if err := rows.Scan(&i.TextLength, &i.TextStyle); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
