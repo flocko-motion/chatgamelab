@@ -1791,6 +1791,7 @@
         "no_plays": "Tidak ada kesempatan bermain tersisa",
         "paused": "Lokakarya sedang dijeda",
         "stale": "Tidak dapat dimainkan lagi",
+        "switched_off": "Situs ini menonaktifkan jenis permainan ini",
         "unknown": "Tidak tersedia",
         "unreachable": "Penyedia AI tidak merespons"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Tingkat kualitas yang digunakan saat kunci API penggunaan gratis aktif. Tingkat lebih tinggi biayanya lebih mahal tetapi mungkin berkualitas lebih baik. Biarkan kosong untuk menggunakan tingkat default.",
         "title": "Tingkat Kualitas AI Penggunaan Gratis"
+      },
+      "genres": {
+        "description": "Cara bermain yang ditawarkan situs ini. Yang dinonaktifkan tidak memulai permainan baru; permainan yang sudah dibuat tetap ada, dan sesi yang sedang berjalan dapat dilanjutkan.",
+        "title": "Genre"
       },
       "mail": {
         "clearPassword": "Hapus kata sandi",
@@ -2671,6 +2676,7 @@
       "over": "Game ini telah berakhir, jadi tidak dapat dilanjutkan.",
       "paused": "Lokakarya dijeda. Permainan akan berlanjut saat lokakarya dilanjutkan.",
       "stale": "Permainan ini tidak dapat dilanjutkan lagi.",
+      "switchedOff": "Situs ini menonaktifkan jenis permainan ini, jadi permainan tidak dapat dimulai.",
       "unknown": "Sesi permainan ini tidak ada.",
       "unreachable": "Penyedia AI sedang tidak merespons, sehingga permainan tidak dapat dilanjutkan. Coba lagi dalam beberapa menit."
     },

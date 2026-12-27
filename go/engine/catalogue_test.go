@@ -109,6 +109,75 @@ func TestPickSubgenre(t *testing.T) {
 	}
 }
 
+// A half switched off is never picked, whatever was asked; what is left
+// decides whether the offers fit, and with nothing left the refusal says the
+// genre is switched off, not that a key cannot run it.
+func TestPickSubgenreLeavesOutHalvesSwitchedOff(t *testing.T) {
+	live := MockOffer()
+	plain := Offer{Platform: PlatformMock, ID: "plain", Caveats: Caveats{
+		Allow:   map[Tier]Toggles{TierMedium: {Images: true}},
+		Default: Choice{Tier: TierMedium, Toggles: Toggles{Images: true}},
+	}}
+	cases := []struct {
+		name    string
+		mode    Mode
+		offers  []Offer
+		off     []Subgenre
+		want    Subgenre
+		problem Problem
+	}{
+		{"live off", "", []Offer{live}, []Subgenre{SubgenreNPCLive}, SubgenreNPCRounds, ""},
+		{"live off, live asked", ModeLive, []Offer{live}, []Subgenre{SubgenreNPCLive}, SubgenreNPCRounds, ""},
+		{"rounds off, rounds asked", ModeRounds, []Offer{live}, []Subgenre{SubgenreNPCRounds}, SubgenreNPCLive, ""},
+		{"rounds off, the key runs no live", "", []Offer{plain}, []Subgenre{SubgenreNPCRounds}, "", ProblemGenre},
+		{"another genre off", "", []Offer{live}, []Subgenre{SubgenreAdventureRounds}, SubgenreNPCLive, ""},
+		{"both off", "", []Offer{live}, []Subgenre{SubgenreNPCLive, SubgenreNPCRounds}, "", ProblemSwitchedOff},
+		{"both off, no offer", "", nil, []Subgenre{SubgenreNPCLive, SubgenreNPCRounds}, "", ProblemSwitchedOff},
+	}
+	for _, c := range cases {
+		got, err := PickSubgenre(GenreNPC, c.mode, c.offers, c.off...)
+		if c.problem != "" {
+			if err == nil || RefusalOf(err).Problem != c.problem {
+				t.Errorf("%s: err %v, want problem %q", c.name, err, c.problem)
+			}
+			continue
+		}
+		if err != nil || got != c.want {
+			t.Errorf("%s: got %q, %v; want %q", c.name, got, err, c.want)
+		}
+	}
+}
+
+// Every half stays listed, as existing games need its details; one switched
+// off is marked, and the genre needs what its other half does.
+func TestGenreListMarksHalvesSwitchedOff(t *testing.T) {
+	for _, info := range GenreList() {
+		for _, half := range info.Subgenres {
+			if !half.Available {
+				t.Errorf("%s is not available with nothing switched off", half.ID)
+			}
+		}
+	}
+	for _, info := range GenreList(SubgenreNPCRounds, SubgenreDiscussionLive) {
+		switch info.ID {
+		case GenreNPC:
+			if len(info.Subgenres) != 2 || !info.Subgenres[0].Available || info.Subgenres[1].Available {
+				t.Errorf("npc halves %+v, want live available, rounds not", info.Subgenres)
+			}
+			if !slices.Equal(info.Needs, []Toggle{ToggleAudioLive}) {
+				t.Errorf("npc needs %v, want audio-live: only live is left", info.Needs)
+			}
+		case GenreDiscussion:
+			if len(info.Subgenres) != 1 || info.Subgenres[0].Available {
+				t.Errorf("discussion halves %+v, want live, not available", info.Subgenres)
+			}
+			if !slices.Equal(info.Needs, []Toggle{ToggleAudioLive}) {
+				t.Errorf("discussion needs %v, want audio-live", info.Needs)
+			}
+		}
+	}
+}
+
 func TestCatalogueListsItsPlatforms(t *testing.T) {
 	var ids []Platform
 	for _, p := range Platforms() {

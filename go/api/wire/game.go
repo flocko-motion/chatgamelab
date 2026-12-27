@@ -55,7 +55,7 @@ type GameView struct {
 
 	// Playability is whether the caller can start the game now: "playable",
 	// or the refusal a start would answer, as an engine problem code
-	// (denied, paused, no_key, genre, key_rejected, …). It follows the
+	// (denied, paused, switched_off, no_key, genre, …). It follows the
 	// start's own steps, by the keys' last recorded checks; the start checks
 	// the key with its provider once more.
 	Playability string `json:"playability"`

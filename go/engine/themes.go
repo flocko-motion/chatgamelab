@@ -29,8 +29,8 @@ func Themes() []ThemeInfo {
 
 func knownTheme(id string) bool { return slices.Contains(themeIDs, id) }
 
-// GenreInfo is one genre as the game editor lists it: the toggles it cannot
-// run without at all, the game's fields it reads, and its halves.
+// GenreInfo is one genre as the game editor lists it: the toggles none of its
+// available halves runs without, the game's fields it reads, and its halves.
 type GenreInfo struct {
 	ID    Genre    `json:"id"`
 	Needs []Toggle `json:"needs"`
@@ -44,25 +44,34 @@ type GenreInfo struct {
 	Subgenres []SubgenreInfo `json:"subgenres"`
 }
 
-// SubgenreInfo is one half of a genre: its mode, the toggles it needs, the
-// voices it speaks in, and its own prompts, for a launch that adapts them.
+// SubgenreInfo is one half of a genre: its mode, whether new sessions may
+// play it, the toggles it needs, the voices it speaks in, and its own
+// prompts, for a launch that adapts them.
 type SubgenreInfo struct {
-	ID         Subgenre      `json:"id"`
-	Mode       Mode          `json:"mode"`
+	ID   Subgenre `json:"id"`
+	Mode Mode     `json:"mode"`
+	// Available is false for a half the platform switched off.
+	Available  bool          `json:"available"`
 	Needs      []Toggle      `json:"needs"`
 	VoiceSlots []VoiceSlot   `json:"voiceSlots"`
 	Prompts    []GenrePrompt `json:"prompts"`
 }
 
 // GenreList is every genre a game can be, with its needs, the game's fields
-// it reads and its halves.
-func GenreList() []GenreInfo {
+// it reads and its halves. The halves a platform switched off are listed too,
+// as not available; a genre with every half off needs what all of them need.
+func GenreList(off ...Subgenre) []GenreInfo {
 	var out []GenreInfo
 	for _, g := range Genres() {
-		info := GenreInfo{ID: g, Needs: orNone(g.Needs()), Fields: g.Fields(), VoiceSlots: g.VoiceSlots(), Subgenres: []SubgenreInfo{}}
+		offered := g.Offered(off...)
+		needs := needsOfAll(offered)
+		if len(offered) == 0 {
+			needs = g.Needs()
+		}
+		info := GenreInfo{ID: g, Needs: orNone(needs), Fields: g.Fields(), VoiceSlots: g.VoiceSlots(), Subgenres: []SubgenreInfo{}}
 		for _, s := range g.Subgenres() {
 			info.Subgenres = append(info.Subgenres, SubgenreInfo{
-				ID: s, Mode: s.Mode(), Needs: orNone(s.Needs()), VoiceSlots: s.VoiceSlots(), Prompts: s.Prompts(),
+				ID: s, Mode: s.Mode(), Available: slices.Contains(offered, s), Needs: orNone(s.Needs()), VoiceSlots: s.VoiceSlots(), Prompts: s.Prompts(),
 			})
 		}
 		out = append(out, info)

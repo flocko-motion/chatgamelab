@@ -1791,6 +1791,7 @@
         "no_plays": "Oyun hakkı kalmadı",
         "paused": "Atölye duraklatıldı",
         "stale": "Artık oynanamıyor",
+        "switched_off": "Bu site bu tür oyunları kapattı",
         "unknown": "Kullanılamıyor",
         "unreachable": "Yapay zekâ sağlayıcısı yanıt vermiyor"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Ücretsiz kullanım API anahtarı etkin olduğunda kullanılacak kalite seviyesi. Daha yüksek seviyeler daha pahalıdır ancak kaliteyi artırabilir. Varsayılan seviye için boş bırakın.",
         "title": "Ücretsiz Kullanım Yapay Zekâ Kalite Seviyesi"
+      },
+      "genres": {
+        "description": "Bu sitenin sunduğu oynama biçimleri. Kapatılan biçimde yeni oyun başlamaz; önceden oluşturulmuş oyunlar kalır ve süren oturumlara devam edilebilir.",
+        "title": "Türler"
       },
       "mail": {
         "clearPassword": "Parolayı kaldır",
@@ -2671,6 +2676,7 @@
       "over": "Bu oyun sona erdiği için devam edemez.",
       "paused": "Atölye duraklatıldı. Oyun devam ettirildiğinde sürer.",
       "stale": "Bu oyuna artık devam edilemiyor.",
+      "switchedOff": "Bu site bu tür oyunları kapattı, bu yüzden oyun başlatılamaz.",
       "unknown": "Bu oyun oturumu mevcut değil.",
       "unreachable": "Yapay zekâ sağlayıcısı şu anda yanıt vermiyor, bu nedenle oyun devam edemiyor. Birkaç dakika sonra tekrar dene."
     },

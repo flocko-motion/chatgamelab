@@ -10,6 +10,7 @@
 const PROBLEM_TEXT = {
   no_key: "problems.noKey",
   genre: "problems.genre",
+  switched_off: "problems.switchedOff",
   no_plays: "problems.noPlays",
   key_rejected: "problems.keyRejected",
   no_credit: "problems.noCredit",

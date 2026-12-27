@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/lib/pq"
 )
 
 const v2GetLatestBackup = `-- name: V2GetLatestBackup :one
@@ -69,7 +70,8 @@ SELECT
   (smtp_password <> '')::bool AS smtp_password_set,
   feedback_form_id,
   feedback_privacy_note,
-  feedback_consent_text
+  feedback_consent_text,
+  switched_off_halves
 FROM system_settings
 LIMIT 1
 `
@@ -95,6 +97,7 @@ type V2GetSystemSettingsRow struct {
 	FeedbackFormID        uuid.NullUUID   `json:"feedback_form_id"`
 	FeedbackPrivacyNote   string          `json:"feedback_privacy_note"`
 	FeedbackConsentText   string          `json:"feedback_consent_text"`
+	SwitchedOffHalves     []string        `json:"switched_off_halves"`
 }
 
 func (q *Queries) V2GetSystemSettings(ctx context.Context) (V2GetSystemSettingsRow, error) {
@@ -121,6 +124,7 @@ func (q *Queries) V2GetSystemSettings(ctx context.Context) (V2GetSystemSettingsR
 		&i.FeedbackFormID,
 		&i.FeedbackPrivacyNote,
 		&i.FeedbackConsentText,
+		pq.Array(&i.SwitchedOffHalves),
 	)
 	return i, err
 }
@@ -179,6 +183,39 @@ SET
 func (q *Queries) V2SetSiteFreeUseShare(ctx context.Context, shareID uuid.NullUUID) error {
 	_, err := q.db.ExecContext(ctx, v2SetSiteFreeUseShare, shareID)
 	return err
+}
+
+const v2SwitchHalf = `-- name: V2SwitchHalf :exec
+UPDATE system_settings
+SET
+  switched_off_halves = CASE WHEN $1::bool
+    THEN array_remove(switched_off_halves, $2::text)
+    ELSE array_append(array_remove(switched_off_halves, $2::text), $2::text)
+  END,
+  modified_at = now()
+`
+
+type V2SwitchHalfParams struct {
+	IsOn bool   `json:"is_on"`
+	Half string `json:"half"`
+}
+
+// Switches one half on or off, leaving the others as they are (#738).
+func (q *Queries) V2SwitchHalf(ctx context.Context, arg V2SwitchHalfParams) error {
+	_, err := q.db.ExecContext(ctx, v2SwitchHalf, arg.IsOn, arg.Half)
+	return err
+}
+
+const v2SwitchedOffHalves = `-- name: V2SwitchedOffHalves :one
+SELECT switched_off_halves FROM system_settings LIMIT 1
+`
+
+// The halves of the genres no new session plays, read on every start (#738).
+func (q *Queries) V2SwitchedOffHalves(ctx context.Context) ([]string, error) {
+	row := q.db.QueryRowContext(ctx, v2SwitchedOffHalves)
+	var switched_off_halves []string
+	err := row.Scan(pq.Array(&switched_off_halves))
+	return switched_off_halves, err
 }
 
 const v2UpdateDefaultAiQualityTier = `-- name: V2UpdateDefaultAiQualityTier :exec

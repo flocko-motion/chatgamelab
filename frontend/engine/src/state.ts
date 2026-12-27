@@ -176,6 +176,7 @@ export function overText(over: OverReason | "unknown"): TextKey {
 const PROBLEM_TEXT: Record<Problem, TextKey> = {
   no_key: "problems.noKey",
   genre: "problems.genre",
+  switched_off: "problems.switchedOff",
   no_plays: "problems.noPlays",
   key_rejected: "problems.keyRejected",
   no_credit: "problems.noCredit",

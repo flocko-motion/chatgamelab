@@ -1791,6 +1791,7 @@
         "no_plays": "Nenhuma jogada restante",
         "paused": "O workshop está pausado",
         "stale": "Não pode mais ser jogado",
+        "switched_off": "Este site desativou este tipo de jogo",
         "unknown": "Indisponível",
         "unreachable": "O provedor de IA não está respondendo"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Nível de qualidade usado quando a chave de uso livre está ativa. Níveis mais altos custam mais, mas podem ter qualidade superior. Deixe vazio para usar o nível padrão.",
         "title": "Nível de Qualidade da IA para Uso Livre"
+      },
+      "genres": {
+        "description": "Quais formas de jogar este site oferece. O que está desativado não inicia nenhum jogo novo; os jogos já criados permanecem, e as sessões em andamento podem ser continuadas.",
+        "title": "Gêneros"
       },
       "mail": {
         "clearPassword": "Remover senha",
@@ -2671,6 +2676,7 @@
       "over": "Este jogo terminou, então não pode continuar.",
       "paused": "O workshop está pausado. O jogo continuará quando ele for retomado.",
       "stale": "Não é mais possível continuar este jogo.",
+      "switchedOff": "Este site desativou este tipo de jogo, por isso ele não pode ser iniciado.",
       "unknown": "Esta sessão de jogo não existe.",
       "unreachable": "O provedor de IA não está respondendo no momento, portanto o jogo não pode continuar. Tente novamente daqui a alguns minutos."
     },

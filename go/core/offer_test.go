@@ -159,6 +159,30 @@ func TestAGenreTheLimitsLeaveOutGoesToTheNextPayer(t *testing.T) {
 	}
 }
 
+// A key runs a genre by the halves the site offers: a key without live audio
+// cannot run an NPC once its rounds are switched off. With every half off
+// the genre itself is refused, whatever the keys.
+func TestAHalfSwitchedOffDoesNotCount(t *testing.T) {
+	quiet := candidate("openai", "medium", uuid.New())
+	quiet.limits = []limit{{source: "workshop", noAudio: true}}
+
+	if offers, refused := Offers([]Payer{quiet}, RunsGenre(engine.GenreNPC, engine.SubgenreNPCLive)); len(offers) != 1 {
+		t.Errorf("live off: %v, want the key to run the rounds", refused)
+	}
+	offers, refused := Offers([]Payer{quiet}, RunsGenre(engine.GenreNPC, engine.SubgenreNPCRounds))
+	if len(offers) != 0 || problemOf(t, refused) != engine.ProblemGenre {
+		t.Errorf("rounds off: offers %v, refusal %v, want genre", offers, refused)
+	}
+
+	if err := checkOffered(engine.GenreNPC, []engine.Subgenre{engine.SubgenreNPCLive}); err != nil {
+		t.Errorf("one half off: %v", err)
+	}
+	both := []engine.Subgenre{engine.SubgenreNPCLive, engine.SubgenreNPCRounds}
+	if got := problemOf(t, checkOffered(engine.GenreNPC, both)); got != engine.ProblemSwitchedOff {
+		t.Errorf("both halves off: %q, want switched_off", got)
+	}
+}
+
 func platformToggles(t *testing.T, platform string) engine.Toggles {
 	t.Helper()
 	for _, info := range engine.Platforms() {

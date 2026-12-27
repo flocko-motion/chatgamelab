@@ -295,6 +295,16 @@ func (c caller) UpdateSystemSettings(update SettingsUpdate) (SystemSettings, err
 	return decode[SystemSettings](c.api.PatchApiSystemSettingsWithResponse(ctx(), update))
 }
 
+// SwitchHalves switches halves of the genres on or off for new sessions, by
+// their IDs, such as npc-live.
+func (c caller) SwitchHalves(on bool, halves ...string) (SystemSettings, error) {
+	change := make(map[string]bool, len(halves))
+	for _, half := range halves {
+		change[half] = on
+	}
+	return c.UpdateSystemSettings(SettingsUpdate{Halves: &change})
+}
+
 // SendTestMail sends a test mail through the platform's mail settings, and
 // answers how it went.
 func (c caller) SendTestMail(to string) (TestMailResult, error) {

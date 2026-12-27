@@ -1791,6 +1791,7 @@
         "no_plays": "Ciyaaro kama hadhin",
         "paused": "Workshop-ku wuu hakaday",
         "stale": "Mar dambe lama ciyaari karo",
+        "switched_off": "Boggani wuu damiyay noocan ciyaar ah",
         "unknown": "Lama heli karo",
         "unreachable": "Bixiyaha AI-gu kama jawaabayo"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Heerka tayada ee la isticmaalo marka furaha API ee isticmaalka bilaashka ah uu shaqaynayo. Heerarka sare waxay ku kacaan lacag badan laakiin waxay yeelan karaan tayo sare. Madhan ka tag si loo isticmaalo heerka caadiga ah.",
         "title": "Heerka Tayada AI ee Isticmaalka Bilaashka ah"
+      },
+      "genres": {
+        "description": "Siyaabaha ciyaarta ee boggani bixiyo. Waxa la damiyay ciyaar cusub kama bilaabmayso; ciyaaraha hore loo sameeyay way sii jirayaan, fadhiyada socdana waa la sii wadi karaa.",
+        "title": "Noocyada ciyaarta"
       },
       "mail": {
         "clearPassword": "Ka saar erayga sirta ah",
@@ -2671,6 +2676,7 @@
       "over": "Ciyaartani way dhammaatay, sidaas darteed ma sii socon karto.",
       "paused": "Aqoon-is-weydaarsigu wuu hakadanyahay. Ciyaartu way sii socon doontaa marka dib loo bilaabo.",
       "stale": "Ciyaartan mar dambe lama sii wadi karo.",
+      "switchedOff": "Boggani wuu damiyay noocan ciyaar ah, markaa lama bilaabi karo.",
       "unknown": "Kalfadhigan ciyaartu ma jiro.",
       "unreachable": "Bixiyaha AI hadda kama jawaabayo, sidaas darteed ciyaartu ma sii socon karto. Dhowr daqiiqo ka dib mar kale isku day."
     },

@@ -1791,6 +1791,7 @@
         "no_plays": "Inga spel kvar",
         "paused": "Verkstaden är pausad",
         "stale": "Kan inte längre spelas",
+        "switched_off": "Den här webbplatsen har stängt av den här typen av spel",
         "unknown": "Inte tillgängligt",
         "unreachable": "AI-leverantören svarar inte"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Kvalitetsnivå som används när den fria API-nyckeln är aktiv. Högre nivåer kostar mer men kan ge bättre kvalitet. Lämna tomt för att använda standardnivån.",
         "title": "AI-kvalitetsnivå för fri nyckel"
+      },
+      "genres": {
+        "description": "Vilka sätt att spela den här webbplatsen erbjuder. Det som är avstängt startar inget nytt spel; spel som redan har skapats finns kvar, och pågående sessioner kan fortsättas.",
+        "title": "Genrer"
       },
       "mail": {
         "clearPassword": "Ta bort lösenord",
@@ -2671,6 +2676,7 @@
       "over": "Det här spelet är slut och kan inte fortsätta.",
       "paused": "Workshopen är pausad. Spelet fortsätter när den återupptas.",
       "stale": "Det här spelet kan inte längre fortsätta.",
+      "switchedOff": "Den här webbplatsen har stängt av den här typen av spel, så det kan inte startas.",
       "unknown": "Den här spelsessionen finns inte.",
       "unreachable": "AI-leverantören svarar inte just nu, så spelet kan inte fortsätta. Försök igen om några minuter."
     },

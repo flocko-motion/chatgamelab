@@ -100,7 +100,7 @@ func TestTheWishedKeyIsTriedFirst(t *testing.T) {
 // The start panel lists each key that can pay with what it allows, the
 // first as the default.
 func TestPlayOffersListTheKeysThatCanPay(t *testing.T) {
-	got := playOffers(engine.GenreNPC, []core.PayerOffer{payerOffer("a"), payerOffer("b")})
+	got := playOffers(engine.GenreNPC, []core.PayerOffer{payerOffer("a"), payerOffer("b")}, nil)
 	if len(got) != 2 || got[0].Option.Offer != "a" || got[0].KeyName != "a key" || got[0].Source != "workshop" {
 		t.Fatalf("offers %+v", got)
 	}

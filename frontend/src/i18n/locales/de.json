@@ -1553,6 +1553,7 @@
       "unplayable": {
         "no_key": "Kein KI-Schlüssel verfügbar",
         "genre": "Der KI-Schlüssel kann diese Art Spiel nicht spielen",
+        "switched_off": "Diese Art Spiel ist auf dieser Seite ausgeschaltet",
         "no_plays": "Keine Spiele mehr übrig",
         "key_rejected": "Der KI-Schlüssel wurde abgelehnt",
         "no_credit": "Kein KI-Guthaben mehr",
@@ -1637,6 +1638,10 @@
         "unknownKey": "Unbekannter Schlüssel (möglicherweise gelöscht)",
         "untested": "Ungetestet",
         "working": "Funktioniert"
+      },
+      "genres": {
+        "title": "Genres",
+        "description": "Welche Spielweisen diese Seite anbietet. Was ausgeschaltet ist, startet kein neues Spiel; bereits erstellte Spiele bleiben, und laufende Sitzungen können fortgesetzt werden."
       },
       "sessionRetention": {
         "title": "Aufbewahrung von Sitzungen",
@@ -2391,6 +2396,7 @@
     "problems": {
       "noKey": "Für dieses Spiel ist kein API-Schlüssel verfügbar.",
       "genre": "Der verfügbare API-Schlüssel kann diese Art von Spiel nicht ausführen.",
+      "switchedOff": "Diese Art von Spiel ist auf dieser Seite ausgeschaltet und kann nicht gestartet werden.",
       "noPlays": "Für dieses geteilte Spiel sind keine Spielrunden mehr übrig.",
       "keyRejected": "Der KI-Anbieter hat den Schlüssel dieses Spiels abgelehnt, deshalb geht es nicht weiter. Wer das Spiel eingerichtet hat, muss den Schlüssel prüfen.",
       "noCredit": "Leider ist das KI-Guthaben aufgebraucht, deshalb geht das Spiel gerade nicht weiter.",

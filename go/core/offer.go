@@ -169,11 +169,14 @@ func Offers(payers []Payer, fits func(PayerOffer) error) (offers []PayerOffer, r
 	return offers, refused
 }
 
-// RunsGenre fits an offer whose toggles run the genre; an empty genre fits
-// every offer.
-func RunsGenre(genre engine.Genre) func(PayerOffer) error {
+// RunsGenre fits an offer whose toggles run a half of the genre that is not
+// switched off; an empty genre fits every offer.
+func RunsGenre(genre engine.Genre, off ...engine.Subgenre) func(PayerOffer) error {
 	return func(o PayerOffer) error {
-		if genre != "" && !slices.Contains(engine.PlayableGenres(o.Toggles), genre) {
+		runs := func(half engine.Subgenre) bool {
+			return slices.Contains(engine.PlayableSubgenres(o.Toggles), half)
+		}
+		if genre != "" && !slices.ContainsFunc(genre.Offered(off...), runs) {
 			return engine.Refuse(engine.ProblemGenre, fmt.Sprintf("the key on %s cannot run %s", o.Offer.Platform, genre))
 		}
 		return nil

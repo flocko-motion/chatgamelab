@@ -1791,6 +1791,7 @@
         "no_plays": "Nu mai sunt jocuri disponibile",
         "paused": "Atelierul este pus pe pauză",
         "stale": "Nu mai poate fi jucat",
+        "switched_off": "Acest site a dezactivat acest tip de joc",
         "unknown": "Indisponibil",
         "unreachable": "Furnizorul AI nu răspunde"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Nivelul de calitate folosit când este activă cheia API de utilizare liberă. Nivelurile mai mari costă mai mult, dar pot oferi calitate mai bună. Lasă gol pentru a folosi nivelul implicit.",
         "title": "Nivel IA pentru utilizare liberă"
+      },
+      "genres": {
+        "description": "Ce moduri de joc oferă acest site. Ce este dezactivat nu pornește niciun joc nou; jocurile deja create rămân, iar sesiunile în curs pot fi continuate.",
+        "title": "Genuri"
       },
       "mail": {
         "clearPassword": "Elimină parola",
@@ -2671,6 +2676,7 @@
       "over": "Acest joc s-a încheiat, așa că nu poate continua.",
       "paused": "Atelierul este pus pe pauză. Jocul continuă când este reluat.",
       "stale": "Acest joc nu mai poate fi continuat.",
+      "switchedOff": "Acest site a dezactivat acest tip de joc, așa că nu poate fi pornit.",
       "unknown": "Această sesiune de joc nu există.",
       "unreachable": "Furnizorul AI nu răspunde momentan, așa că jocul nu poate continua. Încearcă din nou peste câteva minute."
     },

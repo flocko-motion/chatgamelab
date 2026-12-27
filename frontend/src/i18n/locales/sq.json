@@ -1791,6 +1791,7 @@
         "no_plays": "Nuk ka më lojëra të disponueshme",
         "paused": "Punishtja është në pauzë",
         "stale": "Nuk mund të luhet më",
+        "switched_off": "Ky sajt e ka çaktivizuar këtë lloj loje",
         "unknown": "Nuk është i disponueshëm",
         "unreachable": "Ofruesi i IA-së nuk po përgjigjet"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Niveli i cilësisë kur çelësi API i përdorimit falas është aktiv. Nivelet më të larta kushtojnë më shumë por mund të kenë cilësi më të mirë. Lëreni bosh për të përdorur nivelin parazgjedhje.",
         "title": "Niveli i cilësisë së AI për përdorim falas"
+      },
+      "genres": {
+        "description": "Cilat mënyra të luajturi ofron ky sajt. Ajo që është çaktivizuar nuk nis asnjë lojë të re; lojërat e krijuara tashmë mbeten dhe sesionet në vazhdim mund të vazhdohen.",
+        "title": "Zhanret"
       },
       "mail": {
         "clearPassword": "Hiq fjalëkalimin",
@@ -2671,6 +2676,7 @@
       "over": "Kjo lojë ka përfunduar, ndaj nuk mund të vazhdojë.",
       "paused": "Workshopi është vendosur në pauzë. Loja vazhdon kur të rifillojë.",
       "stale": "Kjo lojë nuk mund të vazhdohet më.",
+      "switchedOff": "Ky sajt e ka çaktivizuar këtë lloj loje, prandaj nuk mund të niset.",
       "unknown": "Kjo seancë loje nuk ekziston.",
       "unreachable": "Ofruesi i IA-së nuk po përgjigjet për momentin, ndaj loja nuk mund të vazhdojë. Provo sërish pas disa minutash."
     },

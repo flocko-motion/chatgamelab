@@ -1791,6 +1791,7 @@
         "no_plays": "Brak dostępnych rozgrywek",
         "paused": "Warsztat jest wstrzymany",
         "stale": "Nie można już grać",
+        "switched_off": "Ta strona wyłączyła ten rodzaj gry",
         "unknown": "Niedostępne",
         "unreachable": "Dostawca AI nie odpowiada"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Poziom jakości używany, gdy aktywny jest klucz do darmowego użycia. Wyższe poziomy kosztują więcej, ale mogą dawać lepszą jakość. Pozostaw puste, aby użyć domyślnego poziomu.",
         "title": "Poziom jakości AI dla klucza darmowego"
+      },
+      "genres": {
+        "description": "Jakie sposoby gry oferuje ta strona. To, co wyłączone, nie rozpoczyna nowej gry; utworzone już gry pozostają, a trwające sesje można kontynuować.",
+        "title": "Gatunki"
       },
       "mail": {
         "clearPassword": "Usuń hasło",
@@ -2671,6 +2676,7 @@
       "over": "Ta gra się skończyła, więc nie może być kontynuowana.",
       "paused": "Warsztaty są wstrzymane. Gra będzie kontynuowana po ich wznowieniu.",
       "stale": "Nie można już kontynuować tej gry.",
+      "switchedOff": "Ta strona wyłączyła ten rodzaj gry, więc nie można jej uruchomić.",
       "unknown": "Ta sesja gry nie istnieje.",
       "unreachable": "Dostawca AI obecnie nie odpowiada, więc nie można kontynuować gry. Spróbuj ponownie za kilka minut."
     },

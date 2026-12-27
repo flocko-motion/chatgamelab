@@ -1827,6 +1827,7 @@ export interface Snapshot {
 }
 
 export interface SubgenreInfo {
+  available: boolean;
   id: Subgenre;
   mode: Mode;
   needs: Toggle[];
@@ -1865,6 +1866,7 @@ export interface SystemSettings {
   promptConstraintU13p?: string;
   promptConstraintU18?: string;
   sessionRetentionHours: number;
+  switchedOffHalves: string[];
 }
 
 export interface TestMailFailure {
@@ -2030,6 +2032,7 @@ export interface UpdateSystemSettingsReq {
   defaultAiQualityTier?: string;
   feedback?: FeedbackSettingsReq;
   freeUseAiQualityTier?: string;
+  halves?: Record<string, boolean>;
   mail?: MailSettingsReq;
   promptConstraintU13?: string;
   promptConstraintU13p?: string;
@@ -4521,7 +4524,7 @@ export class Api<
       }),
 
     /**
-     * @description With the toggles each needs, for the game editor.
+     * @description With the toggles each needs and whether the site offers each half, for the game editor.
      *
      * @name GetApiGenres
      * @summary Lists every genre the engine runs.

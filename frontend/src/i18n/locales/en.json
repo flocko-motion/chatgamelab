@@ -1553,6 +1553,7 @@
       "unplayable": {
         "no_key": "No AI key available",
         "genre": "The AI key cannot run this kind of game",
+        "switched_off": "This site has switched off this kind of game",
         "no_plays": "No plays left",
         "key_rejected": "The AI key was refused",
         "no_credit": "No AI credit left",
@@ -1637,6 +1638,10 @@
         "unknownKey": "Unknown key (may have been deleted)",
         "untested": "Untested",
         "working": "Working"
+      },
+      "genres": {
+        "title": "Genres",
+        "description": "Which ways to play this site offers. What is switched off starts no new game; games already made stay, and sessions under way can be continued."
       },
       "sessionRetention": {
         "title": "Session retention",
@@ -2391,6 +2396,7 @@
     "problems": {
       "noKey": "There is no AI key available to play this game.",
       "genre": "The available AI key cannot run this kind of game.",
+      "switchedOff": "This site has switched off this kind of game, so it cannot be started.",
       "noPlays": "This shared game has no plays left.",
       "keyRejected": "The AI provider refused this game's key, so the game cannot go on. Whoever set up the game needs to check the key.",
       "noCredit": "Sorry, the AI credit is used up, so the game can't go on for now.",

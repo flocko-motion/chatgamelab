@@ -71,8 +71,9 @@ func (s *Session) Options() Options {
 
 // DescribeOffer is an offer as a player sees it, for a game of the genre:
 // the halves it runs, its tiers with the toggles allowed at each and, as a
-// detail, the models behind them, and its default.
-func DescribeOffer(g Genre, offer Offer) OfferOption {
+// detail, the models behind them, and its default. The halves a platform
+// switched off are left out.
+func DescribeOffer(g Genre, offer Offer, off ...Subgenre) OfferOption {
 	entry, _ := catalogueEntry(offer.Platform)
 	option := OfferOption{
 		Offer:    offer.ID,
@@ -81,7 +82,7 @@ func DescribeOffer(g Genre, offer Offer) OfferOption {
 		Default:  normal(offer.Caveats.Default),
 		Halves:   []HalfOption{},
 	}
-	for _, half := range g.Subgenres() {
+	for _, half := range g.Offered(off...) {
 		if runnable(half, offer) {
 			option.Halves = append(option.Halves, HalfOption{Mode: half.Mode(), Needs: orNone(half.Needs())})
 		}

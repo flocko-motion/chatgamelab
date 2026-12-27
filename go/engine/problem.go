@@ -15,6 +15,9 @@ const (
 	ProblemNoKey Problem = "no_key"
 	// ProblemGenre: the available key cannot run the game's genre.
 	ProblemGenre Problem = "genre"
+	// ProblemSwitchedOff: the platform offers no half of the game's genre;
+	// a session that exists goes on.
+	ProblemSwitchedOff Problem = "switched_off"
 	// ProblemNoPlays: the share has no plays left.
 	ProblemNoPlays Problem = "no_plays"
 	// ProblemKeyRejected: the provider refuses the key.
@@ -46,7 +49,7 @@ const (
 // Problems is every problem, the source of the generated TypeScript union.
 func Problems() []Problem {
 	return []Problem{
-		ProblemNoKey, ProblemGenre, ProblemNoPlays, ProblemKeyRejected, ProblemUnreachable,
+		ProblemNoKey, ProblemGenre, ProblemSwitchedOff, ProblemNoPlays, ProblemKeyRejected, ProblemUnreachable,
 		ProblemNoCredit, ProblemStale, ProblemUnknown, ProblemDenied, ProblemPaused, ProblemFailed,
 		ProblemOver, ProblemHostRefused,
 	}

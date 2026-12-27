@@ -209,6 +209,8 @@ with its own needs and its own prompts. A genre may have a single half.
   `live` or `rounds`, where both do. A mode is a wish, never a lock, so a mode
   that does not fit gives way to the half that does. Both fitting and no mode
   plays the genre's first half, live; none fitting is refused with `genre`.
+  The platform may name halves it switched off, which are left out; a genre
+  with every half off is refused with `switched_off`.
 - **The half is fixed for the session**: the spec stores it, and a resumed
   session plays it again. A spec whose genre is a half's name plays that half
   (`npc-live`); a former genre's name stands for its genre (`npc-duo` for

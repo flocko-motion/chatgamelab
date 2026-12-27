@@ -1791,6 +1791,7 @@
         "no_plays": "Ni več razpoložljivih igranj",
         "paused": "Delavnica je začasno ustavljena",
         "stale": "Igre ni več mogoče igrati",
+        "switched_off": "To spletno mesto je izklopilo to vrsto igre",
         "unknown": "Ni na voljo",
         "unreachable": "Ponudnik UI ne odgovarja"
       }
@@ -1920,6 +1921,10 @@
       "freeUseTier": {
         "description": "Kakovostni razred, uporabljen, ko je aktiven ključ API za brezplačno uporabo. Višji razredi so dražji, a lahko bolj kakovostni. Pustite prazno za privzeti razred.",
         "title": "Kakovostni razred AI za brezplačno uporabo"
+      },
+      "genres": {
+        "description": "Katere načine igranja ponuja to spletno mesto. Kar je izklopljeno, ne začne nobene nove igre; že ustvarjene igre ostanejo, seje v teku pa je mogoče nadaljevati.",
+        "title": "Žanri"
       },
       "mail": {
         "clearPassword": "Odstrani geslo",
@@ -2671,6 +2676,7 @@
       "over": "Te igre je konec, zato se ne more nadaljevati.",
       "paused": "Delavnica je začasno ustavljena. Igra se bo nadaljevala, ko jo znova zaženete.",
       "stale": "Te igre ni več mogoče nadaljevati.",
+      "switchedOff": "To spletno mesto je izklopilo to vrsto igre, zato je ni mogoče zagnati.",
       "unknown": "Ta igralna seja ne obstaja.",
       "unreachable": "Ponudnik AI trenutno ne odgovarja, zato se igra ne more nadaljevati. Poskusite znova čez nekaj minut."
     },
