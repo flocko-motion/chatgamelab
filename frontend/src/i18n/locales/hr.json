@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Glas pripovjedača",
-            "voiceStyleHint": "Kako priča zvuči kada se čita naglas."
+            "voiceStyleHint": "Opišite spol, dob, tempo i raspoloženje pripovjedača. Na temelju toga bira se odgovarajući ugrađeni glas koji priču čita onako kako ste je opisali."
           },
           "builtInVoice": "Ugrađeni glas",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Ženski glas",
             "male": "Muški glas"
           },
-          "choicesHint": "Muški, ženski ili bilo koji: govori ugrađeni glas koji odgovara priči. Opis tada određuje tempo i raspoloženje, ali jedva visinu glasa.",
+          "choicesHint": "Muški, ženski ili bilo koji: govori ugrađeni glas koji odgovara priči.",
           "customHint": "Prilagođeni: iz opisa se izrađuje novi glas; visina glasa i zvuk prate tekst.",
           "duo": {
             "voiceStyle": "Glasovi likova",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Glas lika",
-            "voiceStyleHint": "Opišite spol, dob, visinu glasa, tempo i raspoloženje. Što ostavite otvorenim, umjetna inteligencija nadopunjuje iz priče."
+            "voiceStyleHint": "Opišite spol, dob, visinu glasa, tempo i raspoloženje. Što ostavite otvorenim, umjetna inteligencija nadopunjuje iz priče. Glasovi uvijek zvuče kao pravi odrasli ljudi – dječji ili crtani glasovi nisu mogući."
           },
           "errors": {
             "failed": "Glas nije moguće reproducirati. Pokušajte ponovno.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Još nema opisa: igra govori ugrađenim glasom dok ne opišete glas.",
-            "cast": "Kada igra započne, odabire ugrađeni glas odabrane vrste koji najbolje odgovara priči. Opis usmjerava način na koji govori.",
+            "cast": "Kada igra započne, bira se ugrađeni glas odabrane vrste koji najbolje odgovara. Vaš opis zatim određuje tempo i raspoloženje, ali jedva visinu glasa.",
+            "castFromStory": "Kada igra započne, svaki lik dobiva ugrađeni glas odabrane vrste koji mu najbolje odgovara. Bira se prema onome što ste o njemu napisali pod „Likovi”: spol, dob i raspoloženje. Ta dva glasa se razlikuju.",
             "ownVoice": "Vlastiti glas za ovaj opis, izrađen na vašem ključu umjetne inteligencije."
           },
           "stop": "Zaustavi uzorak"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Prvi lik",
-            "firstCharacterHint": "Tko je: osobnost, što želi i kako govori. On ili ona govori prvi.",
+            "firstCharacterHint": "Tko je: osobnost, što želi i kako govori. Navedite i spol i dob; prema njima se bira njegov/njezin glas. On ili ona govori prvi.",
             "firstCharacterPlaceholder": "Greta, mrzovoljna svjetioničarka koja želi da je se ostavi na miru sa svojom svjetiljkom…",
             "gameStart": "Gdje se nalaze i kako počinje?",
             "gameStartHint": "Scena u kojoj se oboje nalaze na početku; iz nje se pišu prve riječi prvog lika.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Tko je svaki od njih i zašto imaju o čemu razgovarati ili se svađati.",
             "scenarioPlaceholder": "Greta, mrzovoljna svjetioničarka…",
             "secondCharacter": "Drugi lik",
-            "secondCharacterHint": "Tko je i zašto njih dvoje imaju o čemu razgovarati ili se svađati.",
+            "secondCharacterHint": "Tko je i zašto njih dvoje imaju o čemu razgovarati ili se svađati. Navedite i spol i dob; prema njima se bira njegov/njezin glas.",
             "secondCharacterPlaceholder": "Otto, previše vedar porezni inspektor koji je došao prebrojiti svaku svijeću…"
           },
           "encounter": {

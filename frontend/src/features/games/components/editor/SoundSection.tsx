@@ -71,7 +71,12 @@ export function SoundSection({ editor, preview }: { editor: GameEditor; preview:
         />
       )}
 
-      {!preview.custom && slots.length > 0 && <HelperText>{t("games.editor.sound.status.cast")}</HelperText>}
+      {/* With no description to write, the voices are picked from the story. */}
+      {!preview.custom && slots.length > 0 && (
+        <HelperText>
+          {t(shows("voiceStyle") ? "games.editor.sound.status.cast" : "games.editor.sound.status.castFromStory")}
+        </HelperText>
+      )}
 
       {preview.custom && (
         <Paper withBorder radius="md" p="md">

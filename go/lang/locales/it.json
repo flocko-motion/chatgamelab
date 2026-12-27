@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "La voce del narratore",
-            "voiceStyleHint": "Il suono della storia quando viene letta ad alta voce."
+            "voiceStyleHint": "Descrivi genere, età, ritmo e atmosfera della voce del narratore. Da questi viene scelta una voce integrata adatta, che legge la storia nel modo che descrivi."
           },
           "builtInVoice": "Voce integrata",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Femminile",
             "male": "Maschile"
           },
-          "choicesHint": "Maschile, femminile o qualsiasi: parla una voce integrata, adatta alla storia. La descrizione determina quindi il ritmo e l'atmosfera, ma quasi mai l'intonazione.",
+          "choicesHint": "Maschile, femminile o qualsiasi: parla una voce integrata, adatta alla storia.",
           "customHint": "Personalizzata: dalla descrizione viene creata una nuova voce; intonazione e suono seguono il testo.",
           "duo": {
             "voiceStyle": "Le voci dei personaggi",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "La voce del personaggio",
-            "voiceStyleHint": "Descrivi genere, età, intonazione, ritmo e atmosfera. Ciò che lasci indefinito, l'IA lo completa a partire dalla storia."
+            "voiceStyleHint": "Descrivi genere, età, intonazione, ritmo e atmosfera. Ciò che lasci indefinito, l'IA lo completa a partire dalla storia. Le voci suonano sempre come adulti veri: non sono possibili voci di bambini o da cartone animato."
           },
           "errors": {
             "failed": "Non è stato possibile riprodurre la voce. Riprova.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Nessuna descrizione: il gioco parla con una voce integrata finché non descrivi la voce.",
-            "cast": "Quando il gioco inizia, sceglie la voce integrata del tipo selezionato che si adatta meglio alla storia. La descrizione determina il modo in cui parla.",
+            "cast": "Quando il gioco inizia, sceglie la voce integrata del tipo selezionato che si adatta meglio. La tua descrizione determina poi il ritmo e l'atmosfera, ma quasi mai l'intonazione.",
+            "castFromStory": "Quando il gioco inizia, ogni personaggio riceve la voce integrata del tipo selezionato che gli si adatta meglio. Viene scelta in base a ciò che scrivi a suo riguardo sotto «Personaggi»: genere, età e atmosfera. Le due voci sono diverse.",
             "ownVoice": "Una voce propria per questa descrizione, creata con la tua chiave IA."
           },
           "stop": "Interrompi l'esempio"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Il primo personaggio",
-            "firstCharacterHint": "Chi è: personalità, cosa vuole, come parla. Parla per primo.",
+            "firstCharacterHint": "Chi è: personalità, cosa vuole, come parla. Indica anche il suo genere e la sua età: da questi viene scelta la sua voce. Parla per primo.",
             "firstCharacterPlaceholder": "Greta, una burbera guardiana del faro che vuole essere lasciata sola con la sua lampada…",
             "gameStart": "Dove si trovano e come inizia la storia?",
             "gameStartHint": "La scena in cui si trovano entrambi all'inizio; le prime parole del primo personaggio vengono scritte a partire da questa situazione.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Chi è ciascuno di loro e perché i due hanno qualcosa da dirsi o da discutere.",
             "scenarioPlaceholder": "Greta, una burbera guardiana del faro…",
             "secondCharacter": "Il secondo personaggio",
-            "secondCharacterHint": "Chi è e perché i due hanno qualcosa da dirsi o da discutere.",
+            "secondCharacterHint": "Chi è e perché i due hanno qualcosa da dirsi o da discutere. Indica anche il suo genere e la sua età: da questi viene scelta la sua voce.",
             "secondCharacterPlaceholder": "Otto, un ispettore fiscale fin troppo allegro venuto a contare ogni candela…"
           },
           "encounter": {

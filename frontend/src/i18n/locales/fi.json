@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Kertojan ääni",
-            "voiceStyleHint": "Miltä tarina kuulostaa ääneen luettuna."
+            "voiceStyleHint": "Kuvaile kertojan sukupuoli, ikä, tahti ja tunnelma. Niiden perusteella valitaan sopiva sisäänrakennettu ääni, ja se lukee tarinan niin kuin kuvailet."
           },
           "builtInVoice": "Sisäänrakennettu ääni",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Naisääni",
             "male": "Miesääni"
           },
-          "choicesHint": "Miesääni, naisääni tai mikä tahansa: tarinaan sopiva sisäänrakennettu ääni puhuu. Kuvaus määrittää sitten tahdin ja tunnelman, mutta tuskin äänenkorkeutta.",
+          "choicesHint": "Miesääni, naisääni tai mikä tahansa: tarinaan sopiva sisäänrakennettu ääni puhuu.",
           "customHint": "Mukautettu: kuvauksesta luodaan uusi ääni; äänenkorkeus ja sointi seuraavat tekstiä.",
           "duo": {
             "voiceStyle": "Hahmojen äänet",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Hahmon ääni",
-            "voiceStyleHint": "Kuvaile sukupuoli, ikä, äänenkorkeus, tahti ja tunnelma. Sen, mitä jätät kertomatta, tekoäly täydentää tarinan perusteella."
+            "voiceStyleHint": "Kuvaile sukupuoli, ikä, äänenkorkeus, tahti ja tunnelma. Sen, mitä jätät kertomatta, tekoäly täydentää tarinan perusteella. Äänet kuulostavat aina aikuisilta – lapsen tai sarjakuvahahmon ääntä ei voi tehdä."
           },
           "errors": {
             "failed": "Ääntä ei voitu toistaa. Yritä uudelleen.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Kuvausta ei vielä ole: peli puhuu sisäänrakennetulla äänellä, kunnes kuvaat äänen.",
-            "cast": "Pelin alkaessa se valitsee valitsemastasi tyypistä tarinaan parhaiten sopivan sisäänrakennetun äänen. Kuvaus ohjaa sitä, miten ääni puhuu.",
+            "cast": "Pelin alkaessa se valitsee valitsemastasi tyypistä parhaiten sopivan sisäänrakennetun äänen. Kuvauksesi määrittää sitten tahdin ja tunnelman, mutta tuskin äänenkorkeutta.",
+            "castFromStory": "Pelin alkaessa jokainen hahmo saa valitsemastasi tyypistä sille parhaiten sopivan sisäänrakennetun äänen. Se valitaan sen perusteella, mitä kirjoitat hahmosta kohdassa ”Hahmot”: sukupuoli, ikä ja tunnelma. Äänet ovat keskenään erilaiset.",
             "ownVoice": "Tälle kuvaukselle on oma ääni, joka on luotu tekoälyavaimellasi."
           },
           "stop": "Pysäytä ääninäyte"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Ensimmäinen hahmo",
-            "firstCharacterHint": "Kuka hän on: persoonallisuus, mitä hän haluaa ja miten hän puhuu. Hän puhuu ensin.",
+            "firstCharacterHint": "Kuka hän on: persoonallisuus, mitä hän haluaa ja miten hän puhuu. Kerro myös sukupuoli ja ikä, joiden perusteella hänen äänensä valitaan. Hän puhuu ensin.",
             "firstCharacterPlaceholder": "Greta, äkäinen majakanvartija, joka haluaa olla rauhassa lamppunsa kanssa…",
             "gameStart": "Missä he ovat ja miten kaikki alkaa?",
             "gameStartHint": "Kohtaus, jossa molemmat ovat pelin alkaessa; ensimmäisen hahmon ensimmäiset sanat kirjoitetaan sen pohjalta.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Keitä he ovat ja miksi heillä on toisilleen jotain sanottavaa tai miksi he väittelevät.",
             "scenarioPlaceholder": "Greta, äkäinen majakanvartija…",
             "secondCharacter": "Toinen hahmo",
-            "secondCharacterHint": "Kuka hän on ja miksi heillä on toisilleen jotain sanottavaa tai miksi he väittelevät.",
+            "secondCharacterHint": "Kuka hän on ja miksi heillä on toisilleen jotain sanottavaa tai miksi he väittelevät. Kerro myös sukupuoli ja ikä, joiden perusteella hänen äänensä valitaan.",
             "secondCharacterPlaceholder": "Otto, aivan liian iloinen verotarkastaja, joka on tullut laskemaan jokaisen kynttilän…"
           },
           "encounter": {

@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "La voix du narrateur",
-            "voiceStyleHint": "La façon dont l’histoire sonne lorsqu’elle est lue à voix haute."
+            "voiceStyleHint": "Décrivez le genre, l'âge, le rythme et l'ambiance du narrateur ou de la narratrice. Une voix intégrée adaptée est choisie à partir de cela, et elle lit l'histoire comme vous le décrivez."
           },
           "builtInVoice": "Voix intégrée",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Féminine",
             "male": "Masculine"
           },
-          "choicesHint": "Masculine, féminine ou quelconque : une voix intégrée parle, celle qui correspond le mieux à l'histoire. La description détermine ensuite le rythme et l'ambiance, mais à peine la hauteur de la voix.",
+          "choicesHint": "Masculine, féminine ou quelconque : une voix intégrée parle, celle qui correspond le mieux à l'histoire.",
           "customHint": "Personnalisée : une nouvelle voix est créée à partir de la description ; la hauteur et le son suivent le texte.",
           "duo": {
             "voiceStyle": "Les voix des personnages",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "La voix du personnage",
-            "voiceStyleHint": "Décrivez le genre, l'âge, la hauteur de la voix, le rythme et l'ambiance. Ce que vous laissez ouvert, l'IA le complète à partir de l'histoire."
+            "voiceStyleHint": "Décrivez le genre, l'âge, la hauteur de la voix, le rythme et l'ambiance. Ce que vous laissez ouvert, l'IA le complète à partir de l'histoire. Les voix sonnent toujours comme celles de véritables adultes – les voix d'enfants ou de dessin animé ne sont pas possibles."
           },
           "errors": {
             "failed": "La voix n’a pas pu être lue. Veuillez réessayer.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Aucune description pour le moment : le jeu utilise une voix intégrée jusqu’à ce que vous décriviez la voix.",
-            "cast": "Au démarrage du jeu, celui-ci sélectionne la voix intégrée du type choisi qui correspond le mieux à l’histoire. La description guide sa façon de parler.",
+            "cast": "Au démarrage du jeu, celui-ci sélectionne la voix intégrée du type choisi qui correspond le mieux à l'histoire. Votre description détermine ensuite le rythme et l'ambiance, mais à peine la hauteur de la voix.",
+            "castFromStory": "Au démarrage du jeu, chaque personnage reçoit la voix intégrée du type choisi qui lui correspond le mieux. Elle est choisie en fonction de ce que vous écrivez sur lui dans « Personnages » : genre, âge et ambiance. Les deux voix sont différentes.",
             "ownVoice": "Une voix propre à cette description, créée avec votre clé d’IA."
           },
           "stop": "Arrêter l’échantillon"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Le premier personnage",
-            "firstCharacterHint": "Qui il ou elle est : personnalité, souhaits, façon de parler. C’est lui ou elle qui parle en premier.",
+            "firstCharacterHint": "Qui il ou elle est : personnalité, ce qu'il ou elle veut, sa façon de parler. Indiquez aussi son genre et son âge ; sa voix en sera choisie. C'est lui ou elle qui parle en premier.",
             "firstCharacterPlaceholder": "Greta, une gardienne de phare grincheuse qui veut qu’on la laisse tranquille avec sa lampe…",
             "gameStart": "Où sont-ils et comment cela commence-t-il ?",
             "gameStartHint": "La scène dans laquelle ils se trouvent au début ; les premiers mots du premier personnage sont écrits à partir de cette situation.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Qui ils sont et pourquoi ils ont quelque chose à se dire ou à se reprocher.",
             "scenarioPlaceholder": "Greta, une gardienne de phare grincheuse…",
             "secondCharacter": "Le deuxième personnage",
-            "secondCharacterHint": "Qui il ou elle est et pourquoi les deux personnages ont quelque chose à se dire ou à se reprocher.",
+            "secondCharacterHint": "Qui il ou elle est, et pourquoi les deux ont quelque chose à se dire ou à se reprocher. Indiquez aussi son genre et son âge ; sa voix en sera choisie.",
             "secondCharacterPlaceholder": "Otto, un inspecteur des impôts beaucoup trop jovial venu compter chaque bougie…"
           },
           "encounter": {

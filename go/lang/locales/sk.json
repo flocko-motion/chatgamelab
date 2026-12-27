@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Hlas rozprávača",
-            "voiceStyleHint": "Ako znie príbeh pri čítaní nahlas."
+            "voiceStyleHint": "Opíšte pohlavie, vek, tempo a náladu rozprávača. Podľa toho sa vyberie vhodný vstavaný hlas, ktorý bude príbeh čítať presne tak, ako ho opíšete."
           },
           "builtInVoice": "Vstavaný hlas",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Ženský",
             "male": "Mužský"
           },
-          "choicesHint": "Mužský, ženský alebo ľubovoľný: hovorí vstavaný hlas, ktorý sa hodí k príbehu. Popis potom určuje tempo a náladu, ale výšku hlasu len málo.",
+          "choicesHint": "Mužský, ženský alebo ľubovoľný: hovorí vstavaný hlas, ktorý sa hodí k príbehu.",
           "customHint": "Vlastný: z popisu sa vytvorí nový hlas; výška hlasu a jeho znenie sa riadia textom.",
           "duo": {
             "voiceStyle": "Hlasy postáv",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Hlas postavy",
-            "voiceStyleHint": "Opíšte pohlavie, vek, výšku hlasu, tempo a náladu. Čo nechávate otvorené, dopĺňa AI z príbehu."
+            "voiceStyleHint": "Opíšte pohlavie, vek, výšku hlasu, tempo a náladu. Čo nechávate otvorené, dopĺňa AI z príbehu. Hlasy vždy znejú ako skutoční dospelí – detské alebo komiksové hlasy nie sú možné."
           },
           "errors": {
             "failed": "Hlas sa nepodarilo prehrať. Skúste to znova.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Zatiaľ bez popisu: hra hovorí vstavaným hlasom, kým hlas nepopíšete.",
-            "cast": "Pri spustení hry vyberie vstavaný hlas zvoleného typu, ktorý sa najlepšie hodí k príbehu. Opis určuje, ako bude hovoriť.",
+            "cast": "Pri spustení hry sa vyberie vstavaný hlas zvoleného typu, ktorý sa najlepšie hodí k príbehu. Váš popis potom určuje tempo a náladu, ale výšku hlasu len málo.",
+            "castFromStory": "Pri spustení hry dostane každá postava vstavaný hlas zvoleného typu, ktorý sa k nej najlepšie hodí. Vyberá sa podľa toho, čo o nej napíšete v časti „Postavy“: pohlavie, vek a nálada. Oba hlasy sú odlišné.",
             "ownVoice": "Vlastný hlas pre tento popis, vytvorený pomocou vášho kľúča AI."
           },
           "stop": "Zastaviť ukážku"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Prvá postava",
-            "firstCharacterHint": "Kto je: osobnosť, čo chce a ako rozpráva. Hovorí ako prvá.",
+            "firstCharacterHint": "Kto je: osobnosť, čo chce a ako rozpráva. Uveďte aj pohlavie a vek; podľa nich sa vyberie jej hlas. Hovorí ako prvá.",
             "firstCharacterPlaceholder": "Greta, mrzutá majáková strážkyňa, ktorá chce mať pri svojej lampe pokoj…",
             "gameStart": "Kde sú a ako sa to začína?",
             "gameStartHint": "Scéna, v ktorej sa obe postavy nachádzajú na začiatku; z nej sa vytvoria prvé slová prvej postavy.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Kto je každá z nich a prečo sa majú o čom rozprávať alebo hádať.",
             "scenarioPlaceholder": "Greta, mrzutá majáková strážkyňa…",
             "secondCharacter": "Druhá postava",
-            "secondCharacterHint": "Kto je a prečo sa tieto dve postavy majú o čom rozprávať alebo hádať.",
+            "secondCharacterHint": "Kto je a prečo sa tieto dve postavy majú o čom rozprávať alebo hádať. Uveďte aj pohlavie a vek; podľa nich sa vyberie jej hlas.",
             "secondCharacterPlaceholder": "Otto, priveľmi veselý daňový kontrolór, ktorý prišiel spočítať každú sviečku…"
           },
           "encounter": {

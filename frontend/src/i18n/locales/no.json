@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Fortellerens stemme",
-            "voiceStyleHint": "Hvordan historien høres ut når den leses høyt."
+            "voiceStyleHint": "Beskriv fortellerens kjønn, alder, tempo og stemning. Ut fra dette velges en passende innebygd stemme, som leser historien slik du beskriver."
           },
           "builtInVoice": "Innebygd stemme",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Kvinnelig",
             "male": "Mannlig"
           },
-          "choicesHint": "Mannlig, kvinnelig eller valgfri: en innebygd stemme snakker, en som passer til historien. Beskrivelsen bestemmer da tempo og stemning, men nesten ikke tonehøyden.",
+          "choicesHint": "Mannlig, kvinnelig eller valgfri: en innebygd stemme snakker, en som passer til historien.",
           "customHint": "Egendefinert: en ny stemme lages ut fra beskrivelsen; tonehøyde og lyd følger teksten.",
           "duo": {
             "voiceStyle": "Figurenes stemmer",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Figurens stemme",
-            "voiceStyleHint": "Beskriv kjønn, alder, tonehøyde, tempo og stemning. Det du lar stå åpent, fyller KI-en inn fra historien."
+            "voiceStyleHint": "Beskriv kjønn, alder, tonehøyde, tempo og stemning. Det du lar stå åpent, fyller KI-en inn fra historien. Stemmer høres alltid ut som ekte voksne – barnestemmer eller tegnefilmstemmer er ikke mulig."
           },
           "errors": {
             "failed": "Stemmen kunne ikke spilles av. Prøv igjen.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Ingen beskrivelse ennå: Spillet snakker med en innebygd stemme til du beskriver stemmen.",
-            "cast": "Når spillet starter, velger det den innebygde stemmen av den valgte typen som passer best til historien. Beskrivelsen styrer hvordan stemmen snakker.",
+            "cast": "Når spillet starter, velger det den innebygde stemmen av den valgte typen som passer best. Beskrivelsen din bestemmer deretter tempo og stemning, men nesten ikke tonehøyden.",
+            "castFromStory": "Når spillet starter, får hver figur den innebygde stemmen av den valgte typen som passer best til dem. Den velges ut fra det du skriver om dem under «Figurer»: kjønn, alder og stemning. De to stemmene er forskjellige.",
             "ownVoice": "En egen stemme for denne beskrivelsen, laget med KI-nøkkelen din."
           },
           "stop": "Stopp prøven"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Den første figuren",
-            "firstCharacterHint": "Hvem de er: personlighet, hva de vil, hvordan de snakker. De snakker først.",
+            "firstCharacterHint": "Hvem de er: personlighet, hva de vil, hvordan de snakker. Oppgi også kjønn og alder; stemmen deres velges ut fra dette. De snakker først.",
             "firstCharacterPlaceholder": "Greta, en gretten fyrvokter som vil være alene med lampen sin …",
             "gameStart": "Hvor er de, og hvordan begynner det?",
             "gameStartHint": "Scenen de begge befinner seg i når spillet begynner; den første figurens første ord skrives ut fra den.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Hvem hver av dem er, og hvorfor de to har noe å snakke eller krangle om.",
             "scenarioPlaceholder": "Greta, en gretten fyrvokter …",
             "secondCharacter": "Den andre figuren",
-            "secondCharacterHint": "Hvem de er, og hvorfor de to har noe å snakke eller krangle om.",
+            "secondCharacterHint": "Hvem de er, og hvorfor de to har noe å snakke eller krangle om. Oppgi også kjønn og alder; stemmen deres velges ut fra dette.",
             "secondCharacterPlaceholder": "Otto, en altfor munter skatteinspektør som har kommet for å telle hvert eneste lys …"
           },
           "encounter": {

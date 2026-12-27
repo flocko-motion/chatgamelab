@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "A voz de quem narra",
-            "voiceStyleHint": "Como a história soa quando é lida em voz alta."
+            "voiceStyleHint": "Descreva o gênero, a idade, o ritmo e o clima de quem narra. Uma voz integrada adequada é escolhida a partir disso e lê a história do jeito que você descreve."
           },
           "builtInVoice": "Voz integrada",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Feminina",
             "male": "Masculina"
           },
-          "choicesHint": "Masculina, feminina ou qualquer: fala uma voz integrada, que combina com a história. A descrição então define o ritmo e o clima, mas quase não o tom.",
+          "choicesHint": "Masculina, feminina ou qualquer: fala uma voz integrada, que combina com a história.",
           "customHint": "Personalizada: uma nova voz é criada a partir da descrição; o tom e o som seguem o texto.",
           "duo": {
             "voiceStyle": "As vozes das personagens",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "A voz da personagem",
-            "voiceStyleHint": "Descreva gênero, idade, tom, ritmo e clima. O que você deixar em aberto, a IA completa a partir da história."
+            "voiceStyleHint": "Descreva gênero, idade, tom, ritmo e clima. O que você deixar em aberto, a IA completa a partir da história. As vozes sempre soam como adultos de verdade – vozes de criança ou de desenho animado não são possíveis."
           },
           "errors": {
             "failed": "Não foi possível reproduzir a voz. Tente novamente.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Ainda não há descrição: o jogo fala com uma voz integrada até que você descreva a voz.",
-            "cast": "Quando o jogo começa, escolhe a voz integrada do tipo selecionado que melhor combina com a história. A descrição orienta a forma como fala.",
+            "cast": "Quando o jogo começa, escolhe a voz integrada do tipo selecionado que melhor combina. A sua descrição define então o ritmo e o clima, mas quase não o tom.",
+            "castFromStory": "Quando o jogo começa, cada personagem recebe a voz integrada do tipo selecionado que melhor combina com ela. A escolha se baseia no que você escreve sobre ela em “Personagens”: gênero, idade e clima. As duas vozes são diferentes.",
             "ownVoice": "Uma voz própria para esta descrição, criada com sua chave de IA."
           },
           "stop": "Parar a amostra"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "A primeira personagem",
-            "firstCharacterHint": "Quem é: personalidade, o que quer e como fala. É a primeira a falar.",
+            "firstCharacterHint": "Quem é: personalidade, o que quer e como fala. Indique também o gênero e a idade; a voz é escolhida a partir deles. É a primeira a falar.",
             "firstCharacterPlaceholder": "Greta, uma faroleira rabugenta que quer que a deixem sozinha com seu lampião…",
             "gameStart": "Onde estão e como começa?",
             "gameStartHint": "A cena em que ambas se encontram no início; as primeiras palavras da primeira personagem são escritas a partir dela.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Quem é cada uma e por que motivo têm algo para conversar ou discutir.",
             "scenarioPlaceholder": "Greta, uma faroleira rabugenta…",
             "secondCharacter": "A segunda personagem",
-            "secondCharacterHint": "Quem é e por que motivo as duas têm algo para conversar ou discutir.",
+            "secondCharacterHint": "Quem é e por que motivo as duas têm algo para conversar ou discutir. Indique também o gênero e a idade; a voz é escolhida a partir deles.",
             "secondCharacterPlaceholder": "Otto, um inspetor fiscal alegre demais que veio contar cada vela…"
           },
           "encounter": {

@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Fortællerens stemme",
-            "voiceStyleHint": "Hvordan historien lyder, når den læses højt."
+            "voiceStyleHint": "Beskriv fortællerens køn, alder, tempo og stemning. Ud fra det vælges en passende indbygget stemme, der læser historien op, sådan som du beskriver den."
           },
           "builtInVoice": "Indbygget stemme",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Kvindelig",
             "male": "Mandlig"
           },
-          "choicesHint": "Mandlig, kvindelig eller vilkårlig: en indbygget stemme taler, én der passer til historien. Beskrivelsen bestemmer derefter tempo og stemning, men næsten ikke tonehøjden.",
+          "choicesHint": "Mandlig, kvindelig eller vilkårlig: en indbygget stemme taler, én der passer til historien.",
           "customHint": "Brugerdefineret: der laves en ny stemme ud fra beskrivelsen; tonehøjde og klang følger teksten.",
           "duo": {
             "voiceStyle": "Figurernes stemmer",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Figurens stemme",
-            "voiceStyleHint": "Beskriv køn, alder, tonehøjde, tempo og stemning. Det, du lader stå åbent, udfylder AI'en ud fra historien."
+            "voiceStyleHint": "Beskriv køn, alder, tonehøjde, tempo og stemning. Det, du lader stå åbent, udfylder AI'en ud fra historien. Stemmer lyder altid som rigtige voksne – børne- eller tegnefilmsstemmer er ikke mulige."
           },
           "errors": {
             "failed": "Stemmen kunne ikke afspilles. Prøv igen.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Ingen beskrivelse endnu: Spillet taler med en indbygget stemme, indtil du beskriver stemmen.",
-            "cast": "Når spillet starter, vælger det den indbyggede stemme af den valgte type, der passer bedst til historien. Beskrivelsen styrer, hvordan den taler.",
+            "cast": "Når spillet starter, vælger det den indbyggede stemme af den valgte type, der passer bedst. Din beskrivelse bestemmer derefter tempo og stemning, men næsten ikke tonehøjden.",
+            "castFromStory": "Når spillet starter, får hver figur den indbyggede stemme af den valgte type, der passer bedst til den. Den vælges ud fra det, du skriver om figuren under “Figurer”: køn, alder og stemning. De to stemmer er forskellige.",
             "ownVoice": "En egen stemme til denne beskrivelse, lavet med din AI-nøgle."
           },
           "stop": "Stop prøven"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Den første figur",
-            "firstCharacterHint": "Hvem figuren er: personlighed, hvad den vil, og hvordan den taler. Den taler først.",
+            "firstCharacterHint": "Hvem figuren er: personlighed, hvad den vil, og hvordan den taler. Angiv også køn og alder; derefter vælges figurens stemme. Den taler først.",
             "firstCharacterPlaceholder": "Greta, en gnavpotte af en fyrpasser, der gerne vil være alene med sin lampe …",
             "gameStart": "Hvor er de, og hvordan begynder det?",
             "gameStartHint": "Scenen, de begge befinder sig i, når spillet starter; den første figurs første ord skrives ud fra den.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Hvem de hver især er, og hvorfor de to har noget at tale eller skændes om.",
             "scenarioPlaceholder": "Greta, en gnavpotte af en fyrpasser …",
             "secondCharacter": "Den anden figur",
-            "secondCharacterHint": "Hvem figuren er, og hvorfor de to har noget at tale eller skændes om.",
+            "secondCharacterHint": "Hvem figuren er, og hvorfor de to har noget at tale eller skændes om. Angiv også køn og alder; derefter vælges figurens stemme.",
             "secondCharacterPlaceholder": "Otto, en alt for munter skatteinspektør, der er kommet for at tælle hvert eneste stearinlys …"
           },
           "encounter": {

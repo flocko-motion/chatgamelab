@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Głos narratora",
-            "voiceStyleHint": "Jak brzmi historia, gdy jest czytana na głos."
+            "voiceStyleHint": "Opisz płeć, wiek, tempo i nastrój głosu narratora. Na tej podstawie zostanie wybrany pasujący wbudowany głos, który odczyta historię zgodnie z twoim opisem."
           },
           "builtInVoice": "Wbudowany głos",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Kobiecy",
             "male": "Męski"
           },
-          "choicesHint": "Męski, kobiecy lub dowolny: przemawia wbudowany głos, dopasowany do historii. Opis ustala wtedy tempo i nastrój, ale prawie nie wpływa na wysokość głosu.",
+          "choicesHint": "Męski, kobiecy lub dowolny: przemawia wbudowany głos, dopasowany do historii.",
           "customHint": "Niestandardowy: na podstawie opisu tworzony jest nowy głos; wysokość i brzmienie głosu wynikają z tekstu.",
           "duo": {
             "voiceStyle": "Głosy postaci",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Głos postaci",
-            "voiceStyleHint": "Opisz płeć, wiek, wysokość głosu, tempo i nastrój. To, co pozostawisz nieokreślone, AI uzupełni na podstawie historii."
+            "voiceStyleHint": "Opisz płeć, wiek, wysokość głosu, tempo i nastrój. To, co pozostawisz nieokreślone, AI uzupełni na podstawie historii. Głosy zawsze brzmią jak prawdziwi dorośli – głosy dziecięce lub kreskówkowe nie są możliwe."
           },
           "errors": {
             "failed": "Nie udało się odtworzyć głosu. Spróbuj ponownie.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Brak opisu: gra korzysta z wbudowanego głosu, dopóki nie opiszesz głosu.",
-            "cast": "Po rozpoczęciu gry wybierze ona spośród wbudowanych głosów wybranego rodzaju ten, który najlepiej pasuje do historii. Opis wpływa na sposób mówienia.",
+            "cast": "Gdy gra się rozpocznie, wybierze spośród wbudowanych głosów wybranego rodzaju ten, który najlepiej pasuje. Twój opis ustala wtedy tempo i nastrój, ale prawie nie wpływa na wysokość głosu.",
+            "castFromStory": "Gdy gra się rozpocznie, każda postać otrzyma wbudowany głos wybranego rodzaju, który najlepiej do niej pasuje. Jest on dobierany na podstawie tego, co napiszesz o niej w zakładce „Postacie”: płeć, wiek i nastrój. Oba głosy się różnią.",
             "ownVoice": "Własny głos dla tego opisu, utworzony za pomocą twojego klucza AI."
           },
           "stop": "Zatrzymaj próbkę"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Pierwsza postać",
-            "firstCharacterHint": "Kim jest: jej osobowość, czego chce i jak mówi. Odzywa się jako pierwsza.",
+            "firstCharacterHint": "Kim jest: jej osobowość, czego chce i jak mówi. Podaj też jej płeć i wiek – na tej podstawie zostanie wybrany jej głos. Odzywa się jako pierwsza.",
             "firstCharacterPlaceholder": "Greta, zrzędliwa latarniczka, która chce w spokoju zajmować się swoją latarnią…",
             "gameStart": "Gdzie są i jak zaczyna się scena?",
             "gameStartHint": "Scena, w której obie postacie znajdują się na początku; na jej podstawie zostaną napisane pierwsze słowa pierwszej postaci.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Kim jest każda z nich i dlaczego mają sobie coś do powiedzenia albo o co się kłócić.",
             "scenarioPlaceholder": "Greta, zrzędliwa latarniczka…",
             "secondCharacter": "Druga postać",
-            "secondCharacterHint": "Kim jest i dlaczego obie postacie mają sobie coś do powiedzenia albo o co się kłócić.",
+            "secondCharacterHint": "Kim jest i dlaczego obie postacie mają sobie coś do powiedzenia albo o co się kłócić. Podaj też jej płeć i wiek – na tej podstawie zostanie wybrany jej głos.",
             "secondCharacterPlaceholder": "Otto, zdecydowanie zbyt wesoły inspektor podatkowy, który przybył policzyć każdą świecę…"
           },
           "encounter": {

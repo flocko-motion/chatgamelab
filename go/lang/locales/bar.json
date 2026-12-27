@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "D Stimm vom Erzähler",
-            "voiceStyleHint": "Wia d Gschicht klingt, wenn sie vorglesn wird."
+            "voiceStyleHint": "Beschreib Gschlecht, Alter, Tempo und Stimmung von da Erzählstimm. Draus werd a passende eingebaute Stimm ausgsucht, und sie liest so vor, wia du's beschreibst."
           },
           "builtInVoice": "Eingebaute Stimm",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Weiblich",
             "male": "Männlich"
           },
-          "choicesHint": "Männlich, weiblich oder wurscht: A eingebaute Stimm redt, de zur Gschicht passt. D Beschreibung bestimmt dann Tempo und Stimmung, oba kaum d Tonhöhe.",
+          "choicesHint": "Männlich, weiblich oder wurscht: A eingebaute Stimm redt, de zur Gschicht passt.",
           "customHint": "Eigene: Aus da Beschreibung wird a neie Stimm gbaut; Tonhöhe und Klang folgn dem Text.",
           "duo": {
             "voiceStyle": "De Stimmen von de Figuren",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "D Stimm von da Figur",
-            "voiceStyleHint": "Beschreib Gschlecht, Alter, Tonhöhe, Tempo und Stimmung. Wos du offen lasst, ergänzt de KI aus da Gschicht."
+            "voiceStyleHint": "Beschreib Gschlecht, Alter, Tonhöhe, Tempo und Stimmung. Wos du offen lasst, ergänzt de KI aus da Gschicht. Stimmen klingen immer wia echte Erwachsene – Kinder- oder Comicstimmen gibt's ned."
           },
           "errors": {
             "failed": "D Stimm hat ned abgspuit wern kenna. Probiers bitte no amoi.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "No koa Beschreibung: Des Spui redt mit ana eingebauten Stimm, bisd d Stimm beschreibst.",
-            "cast": "Beim Start sucht sich des Spiel die eingebaute Stimme von der ausgewählten Art aus, die am besten zur Gschicht passt. Die Beschreibung gibt vor, wie sie redt.",
+            "cast": "Beim Start sucht si des Spui de eingebaute Stimm von da gwählten Art aus, de am besten passt. Dei Beschreibung bestimmt dann Tempo und Stimmung, oba kaum de Tonhöhe.",
+            "castFromStory": "Beim Start kriagt jede Figur de eingebaute Stimm von da gwählten Art, de am besten zu ihr passt. Ausgsucht werd's nach dem, wos du unter „Figurn“ über sie schreibst: Gschlecht, Alter und Stimmung. De zwoa Stimmen san verschieden.",
             "ownVoice": "A eigene Stimm für die Beschreibung, gmacht mit deim KI-Schlüssel."
           },
           "stop": "Hörprob anhalten"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "De erste Figur",
-            "firstCharacterHint": "Wer sie is: Persönlichkeit, wos sie wui, wia sie redt. Sie redt zuerst.",
+            "firstCharacterHint": "Wer sie is: Persönlichkeit, wos sie wui, wia sie redt. Nenn a Gschlecht und Alter, danach werd ihre Stimm ausgsucht. Sie redt zuerst.",
             "firstCharacterPlaceholder": "Greta, a grummelige Leuchtturmwärterin, de mit ihrer Lampe in Ruah glassen werdn wui …",
             "gameStart": "Wo san sie, und wia fangt's o?",
             "gameStartHint": "De Szene, in der de zwoa am Anfang san; daraus werdn de ersten Wort von da ersten Figur gschriebn.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Wer de zwoa san und warum sie einander wos zum Sagn oder zum Streiten ham.",
             "scenarioPlaceholder": "Greta, a grummelige Leuchtturmwärterin …",
             "secondCharacter": "De zweite Figur",
-            "secondCharacterHint": "Wer sie is und warum de zwoa einander wos zum Sagn oder zum Streiten ham.",
+            "secondCharacterHint": "Wer sie is und warum de zwoa einander wos zum Sagn oder zum Streiten ham. Nenn a Gschlecht und Alter, danach werd ihre Stimm ausgsucht.",
             "secondCharacterPlaceholder": "Otto, a vui z'fröhlicher Steuerprüfer, der jede Kerzn zählen wui …"
           },
           "encounter": {

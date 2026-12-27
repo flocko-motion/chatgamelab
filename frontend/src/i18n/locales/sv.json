@@ -890,7 +890,7 @@
         "sound": {
           "adventure": {
             "voiceStyle": "Berättarens röst",
-            "voiceStyleHint": "Hur berättelsen låter när den läses högt."
+            "voiceStyleHint": "Beskriv berättarens kön, ålder, tempo och stämning. En passande inbyggd röst väljs utifrån det och läser berättelsen så som du beskriver."
           },
           "builtInVoice": "Inbyggd röst",
           "choices": {
@@ -899,7 +899,7 @@
             "female": "Kvinnlig",
             "male": "Manlig"
           },
-          "choicesHint": "Manlig, kvinnlig eller valfri: en inbyggd röst talar, en som passar berättelsen. Beskrivningen bestämmer sedan tempo och stämning, men knappast tonhöjden.",
+          "choicesHint": "Manlig, kvinnlig eller valfri: en inbyggd röst talar, en som passar berättelsen.",
           "customHint": "Egen: en ny röst skapas utifrån beskrivningen; tonhöjd och klang följer texten.",
           "duo": {
             "voiceStyle": "Karaktärernas röster",
@@ -907,7 +907,7 @@
           },
           "encounter": {
             "voiceStyle": "Figurens röst",
-            "voiceStyleHint": "Beskriv kön, ålder, tonhöjd, tempo och stämning. Det du lämnar öppet fyller AI:n i utifrån berättelsen."
+            "voiceStyleHint": "Beskriv kön, ålder, tonhöjd, tempo och stämning. Det du lämnar öppet fyller AI:n i utifrån berättelsen. Rösterna låter alltid som riktiga vuxna – barnröster eller tecknade röster går inte."
           },
           "errors": {
             "failed": "Rösten kunde inte spelas upp. Försök igen.",
@@ -933,7 +933,8 @@
           },
           "status": {
             "builtIn": "Ingen beskrivning än: spelet talar med en inbyggd röst tills du beskriver rösten.",
-            "cast": "När spelet startar väljer det den inbyggda rösten av den valda typen som passar berättelsen bäst. Beskrivningen styr hur rösten talar.",
+            "cast": "När spelet startar väljer det den inbyggda rösten av den valda typen som passar bäst. Din beskrivning bestämmer sedan tempo och stämning, men knappast tonhöjden.",
+            "castFromStory": "När spelet startar får varje figur den inbyggda röst av den valda typen som passar hen bäst. Den väljs utifrån det du skriver om figuren under ”Karaktärer”: kön, ålder och stämning. De två rösterna är olika.",
             "ownVoice": "En egen röst för den här beskrivningen, skapad med din AI-nyckel."
           },
           "stop": "Stoppa provet"
@@ -949,7 +950,7 @@
           },
           "duo": {
             "firstCharacter": "Den första karaktären",
-            "firstCharacterHint": "Vem hen är: personlighet, vad hen vill och hur hen pratar. Hen talar först.",
+            "firstCharacterHint": "Vem hen är: personlighet, vad hen vill och hur hen pratar. Ange också kön och ålder, rösten väljs utifrån det. Hen talar först.",
             "firstCharacterPlaceholder": "Greta, en grinig fyrvaktare som vill lämnas ensam med sin lykta …",
             "gameStart": "Var är de och hur börjar det?",
             "gameStartHint": "Scenen där de båda befinner sig när spelet börjar; den första karaktärens första ord skrivs utifrån den.",
@@ -958,7 +959,7 @@
             "scenarioHint": "Vilka de är och varför de har något att prata om eller gräla om.",
             "scenarioPlaceholder": "Greta, en grinig fyrvaktare …",
             "secondCharacter": "Den andra karaktären",
-            "secondCharacterHint": "Vem hen är och varför de båda har något att prata om eller gräla om.",
+            "secondCharacterHint": "Vem hen är och varför de båda har något att prata om eller gräla om. Ange också kön och ålder, rösten väljs utifrån det.",
             "secondCharacterPlaceholder": "Otto, en alldeles för munter skatteinspektör som har kommit för att räkna varje ljus …"
           },
           "encounter": {
