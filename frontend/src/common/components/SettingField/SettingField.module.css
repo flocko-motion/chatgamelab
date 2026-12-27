@@ -39,6 +39,19 @@
   pointer-events: none;
 }
 
+/* Comes out of the switch, radio or chip that was clicked. */
+.markAtControl {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  pointer-events: none;
+  transform: translateY(calc(-100% + 4px));
+}
+
+.markAtControl .saved {
+  transform-origin: bottom left;
+}
+
 /* The field's frame starts at the input; the save row below it is no part. */
 .input {
   position: relative;
@@ -54,6 +67,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
+  white-space: nowrap;
 }
 
 .spinner {
