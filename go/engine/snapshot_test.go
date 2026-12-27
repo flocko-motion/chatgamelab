@@ -37,3 +37,49 @@ func TestRecorderKeepsWholeUtterances(t *testing.T) {
 		t.Errorf("stored = %q, want what the history keeps, in its order", stored)
 	}
 }
+
+// An utterance is kept with the name it opened with, through a discard, and
+// one still open says its name to a page that reloads meanwhile. A name alone
+// is nothing said.
+func TestRecorderKeepsAnUtterancesName(t *testing.T) {
+	r := newRecorder()
+	var stored []SessionEvent
+	record := func(values ...string) {
+		for _, v := range values {
+			stored = append(stored, r.record(SessionEvent{Stream: "text", Value: v})...)
+		}
+	}
+	opening := []SessionEvent{{Stream: "text", Value: TextOpen + "a-1"}}
+
+	record(TextOpen + "a-1")
+	if !reflect.DeepEqual(r.replay(), opening) || conversed(r.replay()) || len(stored) != 0 {
+		t.Errorf("open: history %q, stored %q; want the name in the history only", r.replay(), stored)
+	}
+	record("The bri", TextDiscard, "The bridge sways.", "")
+	want := append(opening, SessionEvent{Stream: "text", Value: "The bridge sways."}, SessionEvent{Stream: "text", Value: ""})
+	if !reflect.DeepEqual(r.replay(), want) || !reflect.DeepEqual(stored, want) {
+		t.Errorf("closed: history %q, stored %q; want %q", r.replay(), stored, want)
+	}
+
+	// One that failed leaves its name to nobody.
+	record(TextOpen+"a-2", TextOpen+"a-3", "On.", "")
+	for _, e := range stored {
+		if e.Value == TextOpen+"a-2" {
+			t.Error("kept the name of an utterance never told")
+		}
+	}
+}
+
+// The history's oldest utterance keeps its name when what came before is let go.
+func TestRecorderTrimsNoNameOffItsUtterance(t *testing.T) {
+	r := newRecorder()
+	for _, v := range []string{TextOpen + "a-1", "The bridge.", ""} {
+		r.record(SessionEvent{Stream: "text", Value: v})
+	}
+	for range historyLimit - 2 {
+		r.record(SessionEvent{Stream: "said", Value: "on"})
+	}
+	if got := r.replay()[0].Value; got != TextOpen+"a-1" {
+		t.Errorf("the history starts with %q", got)
+	}
+}

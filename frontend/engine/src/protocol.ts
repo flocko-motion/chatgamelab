@@ -54,6 +54,22 @@ export const AUDIO_DISCARD_BYTES = 0;
 export const TEXT_REPLACE = "\u001a";
 
 /**
+ * A `text` event whose value starts with this names the utterance that
+ * follows with the rest of the value.
+ */
+export const TEXT_OPEN = "\u0002";
+
+/**
+ * An `image` event's value, as JSON, when the picture belongs to one
+ * utterance: the name that utterance opens with, and the image. Any other
+ * value is the image itself.
+ */
+export interface Picture {
+  readonly name: string;
+  readonly src: string;
+}
+
+/**
  * A block reporting on itself, carried as JSON in a `state` event's value.
  * A block in the turn loop is never finished. A failed call is the block's:
  * an `error` or a `problem` event says what it meant for the game.

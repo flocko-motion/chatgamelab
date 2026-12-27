@@ -94,6 +94,18 @@ func generate() []byte {
 	fmt.Fprintf(&b, "export const TEXT_REPLACE = \"\\u%04x\";\n\n", []rune(engine.TextReplace)[0])
 
 	b.WriteString("/**\n")
+	b.WriteString(" * A `text` event whose value starts with this names the utterance that\n")
+	b.WriteString(" * follows with the rest of the value.\n")
+	b.WriteString(" */\n")
+	fmt.Fprintf(&b, "export const TEXT_OPEN = \"\\u%04x\";\n\n", []rune(engine.TextOpen)[0])
+
+	b.WriteString("/**\n")
+	b.WriteString(" * An `image` event's value, as JSON, when the picture belongs to one\n")
+	b.WriteString(" * utterance: the name that utterance opens with, and the image. Any other\n")
+	b.WriteString(" * value is the image itself.\n")
+	b.WriteString(" */\n")
+	writeInterface(&b, "Picture", reflect.TypeOf(engine.Picture{}))
+	b.WriteString("/**\n")
 	b.WriteString(" * A block reporting on itself, carried as JSON in a `state` event's value.\n")
 	b.WriteString(" * A block in the turn loop is never finished. A failed call is the block's:\n")
 	b.WriteString(" * an `error` or a `problem` event says what it meant for the game.\n")

@@ -2,14 +2,22 @@
 // Ports are keyed to a data type, so one block type can serve many roles.
 package ports
 
-import "time"
-
-import "context"
+import (
+	"context"
+	"strings"
+	"time"
+)
 
 type (
 	AudioChunk []byte
-	ImageData  []byte
 	PropMap    map[string]string
+	// ImageData is a picture, and the name of the text it was made for: the
+	// name that text's utterance opens with (Opening). Empty when it belongs to
+	// none, as a game's standing picture does.
+	ImageData struct {
+		Bytes []byte
+		Name  string
+	}
 	// Injection is text put into a live conversation from the side. Its kind
 	// says how the model takes it.
 	Injection struct {
@@ -38,13 +46,17 @@ type (
 // The stream's markers. A reply ends with PieceClose; PieceDiscard drops the
 // reply still open, as when a broken stream is retried; a piece starting with
 // PieceReplace replaces the open reply's text with the rest of the piece, as
-// when a reply is cleaned up after it streamed.
+// when a reply is cleaned up after it streamed; a piece starting with PieceOpen
+// carries the name of the reply that follows, for what is made for that reply
+// elsewhere, such as its picture.
 const (
 	PieceClose Piece = ""
 	// PieceDiscard is ASCII CAN, "cancel", which no model writes.
 	PieceDiscard Piece = "\x18"
 	// PieceReplace is ASCII SUB, "substitute", which no model writes.
 	PieceReplace Piece = "\x1a"
+	// PieceOpen is ASCII STX, "start of text", which no model writes.
+	PieceOpen Piece = "\x02"
 )
 
 // The kinds of injection, after what a live model does with each.
@@ -69,6 +81,14 @@ func (c AudioChunk) Discard() bool { return len(c) == 0 }
 
 // Replacement is the piece that replaces the open reply's text with text.
 func Replacement(text string) Piece { return PieceReplace + Piece(text) }
+
+// Opening is the piece that names the reply that follows it.
+func Opening(name string) Piece { return PieceOpen + Piece(name) }
+
+// Opens says whether the piece is an Opening, and the name it gives.
+func (p Piece) Opens() (name string, opens bool) {
+	return strings.CutPrefix(string(p), string(PieceOpen))
+}
 
 // Source ports hand out a fresh channel per call: consumers sharing one would steal from each other.
 // SecondaryTextOut exists because a struct satisfies an interface once; split a block needing a third.

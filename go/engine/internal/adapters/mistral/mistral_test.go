@@ -3,6 +3,7 @@ package mistral
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -98,5 +99,20 @@ func TestToolShowsAPicture(t *testing.T) {
 	}
 	if seen.CompletionArgs["response_format"] == nil {
 		t.Error("no response format asked for")
+	}
+}
+
+// A reply cut off partway may come through on a retry.
+func TestToolReplyCutOffMayPass(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Length", "1000")
+		_, _ = w.Write([]byte(`{"outputs":[{"ro`))
+	}))
+	defer srv.Close()
+
+	tool := NewTool(key, "mistral-small-latest")
+	tool.api.base = srv.URL
+	if _, _, err := tool.Query(context.Background(), "judge", "hello"); !errors.Is(err, adapters.ErrTransient) {
+		t.Errorf("err = %v, want one that may pass", err)
 	}
 }

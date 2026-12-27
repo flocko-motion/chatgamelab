@@ -71,8 +71,10 @@ func (c *client) converse(ctx context.Context, key string, req start) (reply, er
 	}
 	defer resp.Body.Close()
 
-	err = json.NewDecoder(resp.Body).Decode(&out)
-	return out, err
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		return out, adapters.Transient("mistral /conversations", err)
+	}
+	return out, nil
 }
 
 func (c *client) do(ctx context.Context, key, method, path string, body []byte) (*http.Response, error) {

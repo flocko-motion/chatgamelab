@@ -100,7 +100,7 @@ func TestAdventureFlow(t *testing.T) {
 		t.Errorf("opening prose %q", opening)
 	}
 	expect(t, props, `{"Health":"[turn 1]"}`)
-	if got := receiveLine(t, streamOf(a, "image"), "the opening's picture"); !strings.HasPrefix(got, "data:image/png;base64,") {
+	if got := receiveLine(t, streamOf(a, "image"), "the opening's picture"); !strings.Contains(got, `"src":"data:image/png;base64,`) {
 		t.Errorf("opening picture %q", got)
 	}
 	// The prose streams as it is spoken; the transcript is the prose.

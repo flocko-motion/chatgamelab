@@ -2,6 +2,7 @@ package engine_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"strings"
 	"sync/atomic"
@@ -498,5 +499,64 @@ func TestSavesOfASessionNeverOverlap(t *testing.T) {
 	}
 	if countStream(store.Events("ordered"), "image") != 1 {
 		t.Error("the gallery image was not stored")
+	}
+}
+
+// Every picture in the history names the utterance it was drawn for, and a
+// resumed session gives no name a second time.
+func TestResumedPicturesNameTheirScene(t *testing.T) {
+	store := &engine.MemoryPersist{}
+	first := launchStored(t, store, engine.SessionSpec{Subgenre: engine.SubgenreAdventureRounds, ID: "pictures"})
+	waitForTurn(t, first, "[story turn 2]")
+	waitForPictures(t, first, 1)
+	first.Close()
+
+	resumed := resume(t, store, "pictures")
+	if err := resumed.Say("I cross the bridge"); err != nil {
+		t.Fatal(err)
+	}
+	waitForTurn(t, resumed, "[story turn 4]")
+	pictures := waitForPictures(t, resumed, 2)
+
+	var names []string
+	for _, e := range resumed.History() {
+		if name, opens := strings.CutPrefix(e.Value, engine.TextOpen); opens && e.Stream == "text" {
+			names = append(names, name)
+		}
+	}
+	if len(names) != 2 || names[0] == names[1] || pictures[0].Name != names[0] || pictures[1].Name != names[1] {
+		t.Errorf("utterances %q, pictures for %q and %q", names, pictures[0].Name, pictures[1].Name)
+	}
+	if text := resumedTranscript(t, resumed); strings.Contains(text, engine.TextOpen) || strings.Count(text, "[Picture]") != 2 {
+		t.Errorf("transcript:\n%s", text)
+	}
+}
+
+func resumedTranscript(t *testing.T, s *engine.Session) string {
+	t.Helper()
+	report, err := s.Report(context.Background(), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return report.Transcript
+}
+
+// waitForPictures waits until the history holds n pictures.
+func waitForPictures(t *testing.T, s *engine.Session, n int) []engine.Picture {
+	t.Helper()
+	for deadline := time.Now().Add(3 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+		var got []engine.Picture
+		for _, e := range s.History() {
+			var p engine.Picture
+			if e.Stream == "image" && json.Unmarshal([]byte(e.Value), &p) == nil {
+				got = append(got, p)
+			}
+		}
+		if len(got) >= n {
+			return got
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("the history holds %d pictures, want %d", len(got), n)
+		}
 	}
 }

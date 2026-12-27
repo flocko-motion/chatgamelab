@@ -6,6 +6,7 @@ import {
   acceptsTypedInput,
   audioState,
   hasStandingImage,
+  isPicture,
   holdsToTalk,
   narration,
   overText,
@@ -132,8 +133,8 @@ export class View {
   #narratives = new Map<number, Painted>();
   #painted: Painted[] = [];
   #fields: Painted[] = [];
-  /** A picture that arrived before the line it illustrates. */
-  #pendingImage: string | null = null;
+  /** The utterances whose card shows their picture. */
+  #illustrated = new Set<number>();
   /** Set once the player has sent a line, until it or a reply comes back. */
   #sent = false;
   /** The bubble standing for a spoken line until what was heard comes back. */
@@ -236,6 +237,7 @@ export class View {
     this.#renderGraph(state);
     this.#renderProps(state);
     this.#renderFeed(state);
+    this.#renderScenes(state);
     this.#renderImage(state);
     this.#renderThinking(state, blocked);
     this.#renderPreparing(state);
@@ -314,7 +316,7 @@ export class View {
     this.#renderedUtterances = 0;
     this.#renderedNotices = 0;
     this.#shownImage = null;
-    this.#pendingImage = null;
+    this.#illustrated.clear();
     this.#pendingLine = null;
     this.#overLine = null;
   }
@@ -416,16 +418,22 @@ export class View {
       return;
     }
 
-    if (!state.image.startsWith("data:") && !state.image.startsWith("http")) {
+    if (!isPicture(state.image)) {
       // A placeholder adapter returns text where a real one returns bytes.
       this.#append(part(element("div", "system-message", state.image), "system-message"));
-      return;
     }
+  }
 
-    // Into the latest card if it has none, else the next: a preparation portrait precedes any line.
-    const last = this.#cards.get(state.utterances.at(-1)?.id ?? -1);
-    if (last && !last.querySelector(".scene-image")) this.#illustrate(last, state.image);
-    else this.#pendingImage = state.image;
+  /** Puts each scene's picture on its card, however long after the text it comes. */
+  #renderScenes(state: PlaybackEngineState): void {
+    if (hasStandingImage(state)) return;
+    for (const { id, picture } of state.utterances) {
+      if (picture === undefined || this.#illustrated.has(id)) continue;
+      const card = this.#cards.get(id);
+      if (!card) continue;
+      this.#illustrate(card, picture);
+      this.#illustrated.add(id);
+    }
   }
 
   /** Puts the session's one picture in the frame that holds it. */
@@ -488,10 +496,6 @@ export class View {
       this.#cards.set(utterance.id, card);
       const narrative = card.querySelector<HTMLElement>(".narrative");
       if (narrative) this.#narratives.set(utterance.id, this.#paint(narrative, "gameMessages", ""));
-      if (this.#pendingImage) {
-        this.#illustrate(card, this.#pendingImage);
-        this.#pendingImage = null;
-      }
       this.#append(card);
     }
     this.#renderedUtterances = state.utterances.length;

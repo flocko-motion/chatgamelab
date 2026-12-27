@@ -104,17 +104,38 @@ func (b *PlayerOutputImage) Start(ctx context.Context) {
 			// Encoded here because the session's stream is text: a sink is
 			// where a picture stops being bytes and becomes something a page
 			// can show.
-			if !b.record(ctx, dataURL(v)) {
+			if !b.record(ctx, picture(v)) {
 				return
 			}
 		}
 	}()
 }
 
+// Picture is a picture that belongs to one utterance, as the stream carries
+// it: the name that utterance opens with, and the image.
+type Picture struct {
+	Name string `json:"name"`
+	Src  string `json:"src"`
+}
+
+// picture is what the stream carries: the image alone, or a Picture as JSON
+// when it has a name.
+func picture(data ports.ImageData) string {
+	src := dataURL(data.Bytes)
+	if data.Name == "" {
+		return src
+	}
+	blob, err := json.Marshal(Picture{Name: data.Name, Src: src})
+	if err != nil {
+		return src
+	}
+	return string(blob)
+}
+
 // dataURL wraps image bytes so a client can display them without a second
 // request. A placeholder adapter that returns text rather than an image is
 // passed through unchanged, so a stub stays readable.
-func dataURL(data ports.ImageData) string {
+func dataURL(data []byte) string {
 	kind := http.DetectContentType(data)
 	if !strings.HasPrefix(kind, "image/") {
 		return string(data)

@@ -56,7 +56,7 @@ func (b *GalleryImage) Start(ctx context.Context) {
 		case len(b.picture) == 0:
 			b.journal.Warn(b.name, "no-picture", "the game has no picture in the gallery")
 		case ctx.Err() == nil:
-			b.out.Send(ports.ImageData(b.picture))
+			b.out.Send(ports.ImageData{Bytes: b.picture})
 			b.mark()
 		}
 

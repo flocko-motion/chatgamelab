@@ -106,7 +106,7 @@ func (t *Tool) query(ctx context.Context, system string, user any, schema *adapt
 		} `json:"usage"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
-		return "", used, err
+		return "", used, adapters.Transient("responses api", err)
 	}
 
 	cached := out.Usage.InputTokensDetails.CachedTokens

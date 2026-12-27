@@ -3,6 +3,7 @@ package openai
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -44,5 +45,19 @@ func TestToolShowsAPicture(t *testing.T) {
 	}
 	if seen["text"] == nil {
 		t.Error("no format asked for")
+	}
+}
+
+// A reply cut off partway may come through on a retry.
+func TestToolReplyCutOffMayPass(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { cutOff(w, `{"output":[{"cont`) }))
+	defer srv.Close()
+	old := ResponsesURL
+	ResponsesURL = srv.URL
+	defer func() { ResponsesURL = old }()
+
+	tool := NewTool(func(context.Context) (string, error) { return "k", nil }, "gpt-test")
+	if _, _, err := tool.Query(context.Background(), "judge", "hello"); !errors.Is(err, adapters.ErrTransient) {
+		t.Errorf("err = %v, want one that may pass", err)
 	}
 }

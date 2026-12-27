@@ -25,6 +25,9 @@ type Image struct {
 	// Backoff is the wait before each retry of a failure that may pass. Set
 	// before Start.
 	Backoff []time.Duration
+	// Series names each picture after its prompt; the zero Series names none.
+	// Set before Start.
+	Series Series
 
 	in    ports.TextInput
 	out   ports.ImageBroadcast
@@ -67,7 +70,7 @@ func (b *Image) Start(ctx context.Context) {
 
 		b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})
 
-		for {
+		for n := 1; ; n++ {
 			select {
 			case <-ctx.Done():
 				return
@@ -92,7 +95,7 @@ func (b *Image) Start(ctx context.Context) {
 					b.fail(&b.state, b.name, prompt, err)
 					continue
 				}
-				b.out.Send(ports.ImageData(data))
+				b.out.Send(ports.ImageData{Bytes: data, Name: b.Series.name(n)})
 				b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})
 			}
 		}

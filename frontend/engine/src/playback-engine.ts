@@ -21,16 +21,18 @@ import {
   ERROR_CODES,
   isSessionEvent,
   TEXT_DISCARD,
+  TEXT_OPEN,
   TEXT_REPLACE,
   type BlockState,
   type ErrorReport,
   type Phase,
+  type Picture,
   type Props,
   type Refusal,
   type SessionEvent,
 } from "./protocol.js";
 import type { Conversation, ToggleName } from "./state.js";
-import { emptyState, explain, overReason, type PlaybackEngineState } from "./state.js";
+import { emptyState, explain, isPicture, overReason, type PlaybackEngineState } from "./state.js";
 import { notice, tierKey, type Notice, type NoticeValue, type TextKey } from "./texts.js";
 import type { Transport, TransportMessage } from "./transport.js";
 import type { Speaker } from "./speaker.js";
@@ -40,6 +42,9 @@ export type Listener = (state: PlaybackEngineState) => void;
 
 /** How many runs the Insights feed keeps; older ones fall off its top. */
 const MAX_RUNS = 200;
+
+/** The streams the feed is made of, whose order is the story's. */
+const CONVERSATION: ReadonlySet<string> = new Set(["text", "text-b", "said", "image"]);
 
 export class PlaybackEngine {
   readonly state: PlaybackEngineState = emptyState();
@@ -51,6 +56,14 @@ export class PlaybackEngine {
   #open: Utterance | null = null;
   /** The second character's utterance still open, where a genre has two. */
   #openPartner: Utterance | null = null;
+  /** The name of the utterance to come, once its opening was heard. */
+  #nextName: string | null = null;
+  /** Pictures that came before the utterance they name. */
+  #early = new Map<string, string>();
+  /** A picture that names no utterance, as in an old session, waiting for the next. */
+  #unnamed: string | null = null;
+  /** The conversation's live events, kept back while a rebuild reads the history they follow; null otherwise. */
+  #meanwhile: SessionEvent[] | null = null;
   /** The player's last line, typed or as heard, given back if the engine drops its turn. */
   #said: string | null = null;
   /** Typed lines sent and not yet back on `said`, oldest first. */
@@ -106,12 +119,46 @@ export class PlaybackEngine {
     this.#open = null;
     this.#openPartner = null;
     this.#nextUtterance = 1;
+    this.#nextName = null;
+    this.#early.clear();
+    this.#unnamed = null;
     // What was heard of a clip still pending comes back with the history.
     this.#typed = [];
     this.#clips = 0;
     this.state.hearing = false;
     this.#notify();
-    await this.restore(session);
+    const meanwhile: SessionEvent[] = [];
+    this.#meanwhile = meanwhile;
+    try {
+      await this.restore(session);
+    } finally {
+      // A rebuild begun since keeps back its own.
+      if (this.#meanwhile === meanwhile) {
+        this.#meanwhile = null;
+        this.#catchUp(meanwhile);
+      }
+    }
+  }
+
+  /** Applies what came during a rebuild, leaving out what the history held already. */
+  #catchUp(events: readonly SessionEvent[]): void {
+    const { utterances } = this.state;
+    const latest = (speaker: Utterance["speaker"]): Utterance | undefined => utterances.filter((u) => u.speaker === speaker).at(-1);
+    const line = latest("player")?.text;
+    // Text without an opening is the end of a reply the page came in the
+    // middle of: one still under way has its name from the history.
+    let told = this.#nextName === null && latest("npc")?.name !== undefined;
+    for (const event of events) {
+      if (event.Stream === "said" && event.Value === line) continue;
+      if (event.Stream === "text") {
+        if (event.Value.startsWith(TEXT_OPEN)) {
+          const name = event.Value.slice(TEXT_OPEN.length);
+          told = utterances.some((u) => u.name === name);
+        }
+        if (told) continue;
+      }
+      this.#apply(event);
+    }
   }
 
   close(): void {
@@ -334,12 +381,17 @@ export class PlaybackEngine {
       return;
     }
     if (!isSessionEvent(parsed)) return;
-    this.#apply(parsed);
+    if (this.#meanwhile && CONVERSATION.has(parsed.Stream)) this.#meanwhile.push(parsed);
+    else this.#apply(parsed);
   }
 
   #apply(event: SessionEvent): void {
     switch (event.Stream) {
       case "text":
+        if (event.Value.startsWith(TEXT_OPEN)) {
+          this.#opening(event.Value.slice(TEXT_OPEN.length));
+          break;
+        }
         // An empty delta closes the utterance, ordered against the text it ends;
         // a discard drops it unfinished, as a broken reply is made again.
         if (event.Value === "") this.#closeOpen();
@@ -373,7 +425,7 @@ export class PlaybackEngine {
         this.#applyProblem(event.Value);
         break;
       case "image":
-        this.state.image = event.Value;
+        this.#applyImage(event.Value);
         break;
       case "props":
         this.state.props = parseProps(event.Value) ?? this.state.props;
@@ -762,8 +814,55 @@ export class PlaybackEngine {
     if (!this.#open) {
       this.#open = { id: this.#nextUtterance++, speaker: "npc", text: "", complete: false };
       this.state.utterances.push(this.#open);
+      if (this.#nextName !== null) {
+        this.#name(this.#open, this.#nextName);
+        this.#nextName = null;
+      } else if (this.#unnamed !== null) {
+        this.#open.picture = this.#unnamed;
+        this.#unnamed = null;
+      }
     }
     this.#open.text += delta;
+  }
+
+  /**
+   * Hears the name of the utterance that follows. One already being told
+   * without a name is the one meant: this page came in its middle, and has the
+   * name from the history.
+   */
+  #opening(name: string): void {
+    if (this.#open && this.#open.name === undefined) this.#name(this.#open, name);
+    else this.#nextName = name;
+  }
+
+  /** Names an utterance, and gives it the picture that came before it. */
+  #name(utterance: Utterance, name: string): void {
+    utterance.name = name;
+    const early = this.#early.get(name);
+    if (early === undefined) return;
+    utterance.picture = early;
+    this.#early.delete(name);
+  }
+
+  /**
+   * Puts a picture to the utterance it names, or keeps it until that one is
+   * told. One that names none is an old session's: it goes to the latest line
+   * if that is the game's and has no picture, else to the next.
+   */
+  #applyImage(value: string): void {
+    const named = parsePicture(value);
+    const src = named?.src ?? value;
+    this.state.image = src;
+    if (!isPicture(src)) return;
+    if (named) {
+      const utterance = this.state.utterances.find((u) => u.name === named.name);
+      if (utterance) utterance.picture = src;
+      else this.#early.set(named.name, src);
+      return;
+    }
+    const last = this.state.utterances.at(-1);
+    if (last?.speaker === "npc" && last.picture === undefined) last.picture = src;
+    else this.#unnamed = src;
   }
 
   /** Replaces the text of the utterance still open, as when a reply was tidied after it streamed. */
@@ -807,6 +906,19 @@ function parseErrorReport(value: string): ErrorReport | null {
   const text = typeof report.text === "string" ? report.text : "";
   if (typeof report.params !== "object" || report.params === null) return { code: report.code, text };
   return { code: report.code, text, params: report.params };
+}
+
+/** Reads an image event's value that names its utterance; null for one that is the image itself. */
+function parsePicture(value: string): Picture | null {
+  if (!value.startsWith("{")) return null;
+  let parsed: Partial<Picture>;
+  try {
+    parsed = JSON.parse(value) as Partial<Picture>;
+  } catch {
+    return null;
+  }
+  if (typeof parsed.name !== "string" || typeof parsed.src !== "string") return null;
+  return { name: parsed.name, src: parsed.src };
 }
 
 /** Reads a props event's value, a JSON object of strings; one that does not read is null. */

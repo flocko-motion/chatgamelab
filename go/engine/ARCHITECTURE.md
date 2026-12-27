@@ -967,7 +967,10 @@ event per message, and sends actions as requests. A genre's wired output
 sinks define its event types. Utterance boundaries travel in-band: on the
 `text` stream an empty value closes the utterance, the discard marker drops
 the one still open, and a value starting with the replace marker replaces its
-text with the rest; on the `audio` stream an empty frame drops the speech
+text with the rest. A value starting with the open marker names the utterance
+that follows, and an `image` value drawn for an utterance is a JSON object of
+that name and the image, so a late picture still finds its scene; any other
+`image` value is the image alone. On the `audio` stream an empty frame drops the speech
 still playing and queued, so a reply made again speaks from its start. A
 `said` value is one whole line of the player's, typed or as heard, which the
 playback-engine draws as the player's bubble. A
@@ -1019,7 +1022,8 @@ said) or is answered at once. Only a close the engine asked for, or the
 model's safety filter, ends the conversation. A session resumed after the game
 had begun opens its gate at once: what it waited for may not run again.
 
-A reloading page rebuilds from the session's topology, state and history.
+A reloading page rebuilds from the session's topology, state and history; what
+is said meanwhile follows once the history stands.
 
 **Every page gets its own copy of the session's events.** A session hands
 each event to every subscriber on a channel of its own, so an old tab and a

@@ -172,6 +172,7 @@ func (b *StreamToolCall) reading(ctx context.Context) {
 				b.queue.push(part{text: held})
 				return
 			}
+			_, opens := p.Opens()
 			switch {
 			case p == ports.PieceClose:
 				// What is held passes as it came: the reply ends here.
@@ -181,6 +182,11 @@ func (b *StreamToolCall) reading(ctx context.Context) {
 			case p == ports.PieceDiscard:
 				held = ""
 				b.queue.mark(p)
+			case opens:
+				// A name, no text to judge.
+				b.queue.push(part{text: held})
+				b.queue.mark(p)
+				held = ""
 			case strings.HasPrefix(string(p), string(ports.PieceReplace)):
 				// The open reply is replaced whole, so its text is judged to
 				// the end and goes on as one piece.

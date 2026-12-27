@@ -178,6 +178,10 @@ func (r *wireRecorder) wire(p ports.Passage) {
 // piece follows a stream's markers: the close finishes the utterance, a
 // discard drops it, a replacement takes its text's place.
 func (r *wireRecorder) piece(key speaking, piece ports.Piece) {
+	if _, opens := piece.Opens(); opens {
+		// A name is not said.
+		return
+	}
 	switch replacement, replaces := strings.CutPrefix(string(piece), string(ports.PieceReplace)); {
 	case piece == ports.PieceClose:
 		r.finish(key, "")

@@ -628,6 +628,11 @@ func NewAdventure(cfg AdventureConfig) (*Wiring, error) {
 	picturePrompt := blocks.NewCompose("image-prompt", imagePrompt(prompts[PromptScene], cfg.Description, cfg.Scenario))
 	image := blocks.NewImage("image", cfg.Image)
 
+	// Both get one text per reply of Outline's, so a picture carries the name
+	// of its scene's prose, whichever is done first.
+	scenes := blocks.NewSeries()
+	expand.Series, image.Series = scenes, scenes
+
 	outText := blocks.NewPlayerOutputStream("out-text", "text")
 	outSaid := blocks.NewPlayerOutputText("out-said", "said")
 	outAudio := blocks.NewPlayerOutputAudio("out-audio", "audio")

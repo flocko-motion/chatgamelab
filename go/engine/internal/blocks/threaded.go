@@ -553,6 +553,11 @@ type Threaded struct {
 	Clean func(string) string
 	// Answers sends the text received as the player's message. Set before Start.
 	Answers bool
+	// Series names each reply on the stream after the text that made the
+	// call; the zero Series names none. Set before Start.
+	Series Series
+	// texts counts the texts received; only the block's goroutine uses it.
+	texts int
 
 	in       ports.TextInput
 	cue      ports.TextInput
@@ -726,6 +731,10 @@ func (b *Threaded) Start(ctx context.Context) {
 			case text, open := <-b.in:
 				if !open {
 					return
+				}
+				b.texts++
+				if name := b.Series.name(b.texts); name != "" {
+					b.stream.Send(ports.Opening(name))
 				}
 				if !b.respond(ctx, text, false) {
 					return
