@@ -738,6 +738,8 @@
         "minutes": "tra {{minutes}} min",
         "save": "Salva feedback",
         "saveFailed": "Non è stato possibile salvare il tuo feedback. Riprova.",
+        "shareHint": "Invia la conversazione fino a questo punto insieme al tuo feedback: ci aiuta a capire che cosa è andato storto.",
+        "shareTitle": "Condividi la tua partita con noi",
         "thanks": "Grazie per il tuo feedback!",
         "title": "Il tuo feedback"
       },

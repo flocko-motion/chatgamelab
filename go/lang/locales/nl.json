@@ -738,6 +738,8 @@
         "minutes": "over {{minutes}} min.",
         "save": "Feedback opslaan",
         "saveFailed": "Je feedback kon niet worden opgeslagen. Probeer het opnieuw.",
+        "shareHint": "Stuur het gesprek tot nu toe mee met je feedback: het helpt ons te ontdekken wat er misging.",
+        "shareTitle": "Deel je spel met ons",
         "thanks": "Bedankt voor je feedback!",
         "title": "Jouw feedback"
       },

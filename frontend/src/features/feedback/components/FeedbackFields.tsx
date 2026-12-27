@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
-import { Checkbox, Group, Stack } from "@mantine/core";
+import { Divider, Group, Stack } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import type { FeedbackTrigger } from "@/api/types";
 import { getErrorText } from "@/common/lib/errorHelpers";
 import { ActionButton } from "@components/buttons";
-import { TextWithLinks } from "@components/TextWithLinks";
 import { ErrorText, HelperText } from "@components/typography";
 import type { FeedbackWriting } from "../hooks/useFeedbackWriting";
 import { AnswerField } from "./AnswerField";
+import { SessionSharing } from "./SessionSharing";
 
 interface FeedbackFieldsProps {
   writing: FeedbackWriting;
@@ -22,7 +22,7 @@ interface FeedbackFieldsProps {
 export function FeedbackFields({ writing, trigger, onSaved, children }: FeedbackFieldsProps) {
   const { t } = useTranslation("common");
   const { form, draft } = writing;
-  const { answers, includeSession, consent } = draft.draft;
+  const { answers } = draft.draft;
   if (!form) return null;
 
   return (
@@ -38,20 +38,8 @@ export function FeedbackFields({ writing, trigger, onSaved, children }: Feedback
         />
       ))}
 
-      <Checkbox
-        label={t("feedback.player.includeSession")}
-        checked={includeSession}
-        onChange={(e) => draft.setIncludeSession(e.currentTarget.checked)}
-      />
-      {includeSession && (
-        <Checkbox
-          ml="xl"
-          label={<TextWithLinks size="sm">{writing.consentText}</TextWithLinks>}
-          description={t("feedback.player.consentNeeded")}
-          checked={consent}
-          onChange={(e) => draft.setConsent(e.currentTarget.checked)}
-        />
-      )}
+      <Divider my="xs" />
+      <SessionSharing writing={writing} />
 
       {draft.problem && (
         <ErrorText>

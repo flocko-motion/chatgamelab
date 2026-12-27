@@ -738,6 +738,8 @@
         "minutes": "pas {{minutes}} min",
         "save": "Ruaj komentet",
         "saveFailed": "Komentet e tua nuk u ruajtën dot. Provo përsëri.",
+        "shareHint": "Dërgo bisedën deri tani bashkë me komentet e tua: na ndihmon të gjejmë çfarë shkoi keq.",
+        "shareTitle": "Ndaje lojën tënde me ne",
         "thanks": "Faleminderit për komentet!",
         "title": "Komentet e tua"
       },

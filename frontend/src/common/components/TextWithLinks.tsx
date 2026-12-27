@@ -1,13 +1,14 @@
 import { Anchor, Text, type TextProps } from '@mantine/core';
 import { Fragment, useMemo } from 'react';
 
-interface TextWithLinksProps extends Omit<TextProps, 'children'> {
+interface TextWithLinksProps extends Omit<TextProps, 'children' | 'style'> {
   children: string;
 }
 
 /**
  * Text component that automatically converts URLs to clickable links.
- * URLs are opened in a new tab with security attributes.
+ * URLs are opened in a new tab with security attributes. A long URL or word
+ * breaks rather than running past the edge.
  */
 export function TextWithLinks({ children, ...textProps }: TextWithLinksProps) {
   const parts = useMemo(() => {
@@ -35,13 +36,8 @@ export function TextWithLinks({ children, ...textProps }: TextWithLinksProps) {
     return segments;
   }, [children]);
 
-  // If no links found, just render plain text
-  if (parts.length === 1 && parts[0].type === 'text') {
-    return <Text {...textProps}>{children}</Text>;
-  }
-
   return (
-    <Text {...textProps}>
+    <Text {...textProps} style={{ overflowWrap: 'anywhere' }}>
       {parts.map((part, index) => (
         <Fragment key={index}>
           {part.type === 'link' ? (

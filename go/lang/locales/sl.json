@@ -738,6 +738,8 @@
         "minutes": "čez {{minutes}} min",
         "save": "Shrani povratne informacije",
         "saveFailed": "Povratnih informacij ni bilo mogoče shraniti. Poskusite znova.",
+        "shareHint": "Skupaj s povratnimi informacijami pošljite dosedanji pogovor: pomaga nam ugotoviti, kaj je šlo narobe.",
+        "shareTitle": "Delite svojo igro z nami",
         "thanks": "Hvala za povratne informacije!",
         "title": "Vaše povratne informacije"
       },

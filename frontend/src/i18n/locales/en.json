@@ -2136,6 +2136,8 @@
       "player": {
         "button": "Feedback",
         "title": "Your feedback",
+        "shareTitle": "Share your game with us",
+        "shareHint": "Send the conversation so far along with your feedback: it helps us find what went wrong.",
         "includeSession": "Include my session",
         "consentNeeded": "The session is only sent along if you agree.",
         "save": "Save feedback",
