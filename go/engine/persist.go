@@ -21,9 +21,9 @@ type Stored struct {
 
 // Persist stores sessions; whoever embeds the engine supplies it. The engine
 // saves a session's state at launch and at checkpoints while it runs, and each
-// event of its history as it happens: text, pictures, status and errors. Live
-// audio, narration, phases and usage reports are never events here; usage is
-// part of the state.
+// event of its history as it happens: text, pictures, status and errors, and
+// beside them the journal's and the recorder's entries. Live audio, narration,
+// phases and usage reports are never events here; usage is part of the state.
 //
 // A store keeps what it is given and reacts to none of it. Offers are never
 // stored: they are live, built from the platform's key cascade for every
@@ -36,18 +36,6 @@ type Persist interface {
 	// LoadHistory is every event saved, oldest first.
 	LoadHistory(ctx context.Context, sessionID string) ([]SessionEvent, error)
 }
-
-// NoopPersist discards everything, for a launcher with nowhere to save to.
-type NoopPersist struct{}
-
-func (NoopPersist) SaveEvent(context.Context, string, SessionEvent) error { return nil }
-func (NoopPersist) SaveState(context.Context, string, Stored) error       { return nil }
-
-func (NoopPersist) LoadState(_ context.Context, id string) (Stored, error) {
-	return Stored{}, unknownSession(id)
-}
-
-func (NoopPersist) LoadHistory(context.Context, string) ([]SessionEvent, error) { return nil, nil }
 
 // MemoryPersist keeps sessions in memory, for tests and a dev launcher: a
 // session resumes from it within one process.

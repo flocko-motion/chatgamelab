@@ -24,16 +24,19 @@ func (s *Session) log(ev SessionEvent) {
 	}
 }
 
-// saveEvent stores one event, the history's or the journal's, one at a time.
-func (s *Session) saveEvent(ctx context.Context, e SessionEvent) {
+// saveEvent stores one event, the history's, the journal's or the
+// recorder's, one at a time.
+func (s *Session) saveEvent(ctx context.Context, e SessionEvent) error {
 	s.saveMu.Lock()
 	err := s.spec.Persist.SaveEvent(ctx, s.spec.ID, e)
 	s.saveMu.Unlock()
 	// A lost event is a problem to see, not to swallow; a journal entry that
-	// could not be stored is not noted again, or a failing store would loop.
-	if err != nil && e.Stream != "journal" {
+	// could not be stored is not noted again, or a failing store would loop,
+	// and the recorder tells of its own lines once.
+	if err != nil && e.Stream != "journal" && e.Stream != streamRecord {
 		s.journal.Warn(JournalSession, "save-failed", e.Stream+": "+err.Error())
 	}
+	return err
 }
 
 // checkpoint asks for the session's state to be saved soon.

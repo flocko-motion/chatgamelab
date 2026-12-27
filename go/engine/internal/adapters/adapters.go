@@ -78,6 +78,19 @@ type LiveConfig struct {
 	// History seeds a fresh session when no fork is possible: both speakers, oldest
 	// first, from the transcript the engine keeps in process memory only.
 	History []Utterance
+
+	// Sending hears each request right before it is sent: whole when it
+	// carries all of the above, else a fork, which inherits it. Nil hears
+	// nothing.
+	Sending func(whole bool)
+}
+
+// Sends tells the listener, if there is one, that a request goes out. Every
+// adapter calls it for every request, as only it knows what it sends.
+func (c LiveConfig) Sends(whole bool) {
+	if c.Sending != nil {
+		c.Sending(whole)
+	}
 }
 
 // Utterance is one thing somebody said, for restoring a conversation.

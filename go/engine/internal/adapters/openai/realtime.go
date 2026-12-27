@@ -144,12 +144,14 @@ func (r *Realtime) ready(ctx context.Context, turn adapters.ThreadTurn) (*realti
 	if s := r.session; s != nil && sameVoice(s) && r.now().Sub(s.opened) < sessionLimit-sessionMargin {
 		switch turn.Continuation.ID {
 		case s.handle(s.turns):
+			turn.Sends(false)
 			return s, nil
 		case s.handle(s.turns - 1):
 			// The last reply was not kept, so it leaves the session.
 			if s.last != nil && s.forget(ctx, s.last) == nil {
 				s.turns--
 				s.last = nil
+				turn.Sends(false)
 				return s, nil
 			}
 		}
@@ -159,6 +161,7 @@ func (r *Realtime) ready(ctx context.Context, turn adapters.ThreadTurn) (*realti
 	if voice == "" {
 		voice = r.voice
 	}
+	turn.Sends(true)
 	s, err := r.open(ctx, voice, turn.System, turn.Summary, turn.Transcript)
 	if err != nil {
 		return nil, err

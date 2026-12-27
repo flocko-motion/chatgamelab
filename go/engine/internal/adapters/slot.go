@@ -3,7 +3,9 @@ package adapters
 import (
 	"context"
 	"errors"
+	"fmt"
 	"sync/atomic"
+	"time"
 )
 
 // The slots hold an adapter that can be set after the graph is built and
@@ -18,6 +20,8 @@ type LiveSlot struct {
 	held atomic.Pointer[Live]
 	// Report hears every error the implementation returns; set before use.
 	Report func(error)
+	// Listen hears every prompt and reply; set before use.
+	Listen Listener
 }
 
 // Set replaces the implementation; the next conversation opens on it.
@@ -28,12 +32,21 @@ func (s *LiveSlot) Open(ctx context.Context, cfg LiveConfig) (LiveConn, error) {
 	if held == nil || *held == nil {
 		return nil, ErrUnset
 	}
+	cfg.Sending = func(whole bool) { s.Listen.prompt(ctx, string(ModelLive), livePrompt(cfg, whole)...) }
+	began := time.Now()
 	conn, err := (*held).Open(ctx, cfg)
 	report(s.Report, err)
-	if err != nil || s.Report == nil {
+	if err != nil {
+		s.Listen.reply(ctx, string(ModelLive), began, "", "", err)
 		return conn, err
 	}
-	return reportingConn{LiveConn: conn, events: reportEvents(conn.Events(), s.Report)}, nil
+	if s.Listen != nil {
+		conn = listeningConn{LiveConn: conn, listen: s.Listen}
+	}
+	if s.Report != nil {
+		conn = reportingConn{LiveConn: conn, events: reportEvents(conn.Events(), s.Report)}
+	}
+	return conn, nil
 }
 
 // reportingConn is a conversation whose errors are reported as they arrive,
@@ -66,6 +79,8 @@ type ToolSlot struct {
 	held atomic.Pointer[Tool]
 	// Report hears every error the implementation returns; set before use.
 	Report func(error)
+	// Listen hears every prompt and reply; set before use.
+	Listen Listener
 }
 
 // Set replaces the implementation; the next query runs on it.
@@ -76,7 +91,10 @@ func (s *ToolSlot) Query(ctx context.Context, system, user string) (string, Usag
 	if held == nil || *held == nil {
 		return "", Usage{}, ErrUnset
 	}
+	s.Listen.prompt(ctx, string(ModelTooling), Part{PartSystem, system}, Part{PartInput, user})
+	began := time.Now()
 	text, used, err := (*held).Query(ctx, system, user)
+	s.Listen.reply(ctx, string(ModelTooling), began, used.Model, text, err)
 	report(s.Report, err)
 	return text, used, err
 }
@@ -92,7 +110,10 @@ func (s *ToolSlot) QuerySchema(ctx context.Context, system, user string, schema 
 	if !ok {
 		return "", Usage{}, errors.New("adapters: this platform's tool answers only in text")
 	}
+	s.Listen.prompt(ctx, string(ModelTooling), Part{PartSystem, system}, schemaPart(&schema), Part{PartInput, user})
+	began := time.Now()
 	text, used, err := structured.QuerySchema(ctx, system, user, schema)
+	s.Listen.reply(ctx, string(ModelTooling), began, used.Model, text, err)
 	report(s.Report, err)
 	return text, used, err
 }
@@ -102,6 +123,8 @@ type ImageSlot struct {
 	held atomic.Pointer[Image]
 	// Report hears every error the implementation returns; set before use.
 	Report func(error)
+	// Listen hears every prompt and reply; set before use.
+	Listen Listener
 }
 
 // Set replaces the implementation; the next picture is made by it.
@@ -112,7 +135,10 @@ func (s *ImageSlot) Generate(ctx context.Context, req ImageRequest) ([]byte, Usa
 	if held == nil || *held == nil {
 		return nil, Usage{}, ErrUnset
 	}
+	s.Listen.prompt(ctx, string(ModelImage), Part{PartInput, req.Prompt})
+	began := time.Now()
 	picture, used, err := (*held).Generate(ctx, req)
+	s.Listen.reply(ctx, string(ModelImage), began, used.Model, fmt.Sprintf("image, %d bytes", len(picture)), err)
 	report(s.Report, err)
 	return picture, used, err
 }
@@ -131,6 +157,8 @@ type ThreadSlot struct {
 	held atomic.Pointer[heldThread]
 	// Report hears every error the implementation returns; set before use.
 	Report func(error)
+	// Listen hears every prompt and reply; set before use.
+	Listen Listener
 }
 
 type heldThread struct {
@@ -161,7 +189,10 @@ func (s *ThreadSlot) Continue(ctx context.Context, turn ThreadTurn) (ThreadReply
 	if turn.Continuation.Offer != held.offer || turn.Continuation.Model != held.thread.Model() {
 		turn.Continuation = Continuation{}
 	}
+	turn.Sending = func(whole bool) { s.Listen.prompt(ctx, string(ModelStory), threadPrompt(turn, whole)...) }
+	began := time.Now()
 	reply, err := held.thread.Continue(ctx, turn)
+	s.Listen.reply(ctx, string(ModelStory), began, held.thread.Model(), reply.Text, err)
 	report(s.Report, err)
 	if err == nil {
 		reply.Continuation.Offer = held.offer
@@ -174,6 +205,8 @@ type HearingSlot struct {
 	held atomic.Pointer[Hearing]
 	// Report hears every error the implementation returns; set before use.
 	Report func(error)
+	// Listen hears every prompt and reply; set before use.
+	Listen Listener
 }
 
 // Set replaces the implementation; the next clip is heard by it.
@@ -184,7 +217,10 @@ func (s *HearingSlot) Hear(ctx context.Context, system string, clip Clip, schema
 	if held == nil || *held == nil {
 		return "", Usage{}, ErrUnset
 	}
+	s.Listen.prompt(ctx, string(ModelHearing), Part{PartSystem, system}, schemaPart(&schema), Part{PartInput, fmt.Sprintf("audio, %d bytes", len(clip))})
+	began := time.Now()
 	reply, used, err := (*held).Hear(ctx, system, clip, schema)
+	s.Listen.reply(ctx, string(ModelHearing), began, used.Model, reply, err)
 	report(s.Report, err)
 	return reply, used, err
 }

@@ -149,6 +149,7 @@ func voiceField(voice string) any {
 // back to seeding a fresh session with the engine's in-memory transcript.
 func (l *Live) create(ctx context.Context, key string, cfg adapters.LiveConfig, voice string) (id, answer string, err error) {
 	if cfg.ResumeFrom != "" {
+		cfg.Sends(false)
 		id, answer, err = l.post(ctx, key, l.sessions+"/"+cfg.ResumeFrom+"/fork", map[string]any{
 			"transport": map[string]any{"type": "webrtc", "sdp": cfg.Offer},
 			// A fork inherits model, instructions and history; few fields may be overridden.
@@ -160,6 +161,7 @@ func (l *Live) create(ctx context.Context, key string, cfg adapters.LiveConfig, 
 		// A missing recording is ordinary, so the fallback runs without reporting.
 	}
 
+	cfg.Sends(true)
 	return l.post(ctx, key, l.sessions, map[string]any{
 		"transport": map[string]any{"type": "webrtc", "sdp": cfg.Offer},
 		"session": session{

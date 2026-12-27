@@ -61,6 +61,7 @@ func (e LiveEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
 	client := r.RemoteAddr
 	s.Note(engine.JournalClient, "attached", "a page's socket from "+client)
 	defer func() { s.Note(engine.JournalClient, "detached", "the socket from "+client) }()
+	defer s.PageAttached(engine.Page{Server: serverURL(r), Device: r.UserAgent()})()
 
 	ctx, cancel := context.WithCancel(r.Context())
 	defer cancel()
@@ -165,6 +166,15 @@ func (e LiveEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
 			}
 		}
 	}
+}
+
+// serverURL is the address the page was loaded from: a browser names it as
+// the socket's origin, which Accept has checked is this server's.
+func serverURL(r *http.Request) string {
+	if origin := r.Header.Get("Origin"); origin != "" {
+		return origin
+	}
+	return r.Host
 }
 
 func wsJSON(ctx context.Context, conn *websocket.Conn, e engine.SessionEvent) error {

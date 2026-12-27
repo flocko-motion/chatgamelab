@@ -157,7 +157,7 @@ func playOffers(g engine.Genre, offers []core.PayerOffer) []PlayOffer {
 // out for it: its first save creates the session and does what the start
 // takes, all in one transaction, so a refused launch leaves nothing behind.
 func launch(ctx context.Context, game *gameFacts, chosen core.PayerOffer, link *core.LinkPlay, start Start, replace bool) (*Created, error) {
-	offer, payer := chosen.Offer, chosen.Payer
+	offer, payer := offerOf(chosen), chosen.Payer
 	if len(start.Prompts) > 0 && !core.MayPresetPrompts(ctx) {
 		return nil, engine.Refuse(engine.ProblemDenied, "only admins, heads and staff adapt a session's prompts")
 	}
@@ -224,7 +224,7 @@ func ResumeSession(ctx context.Context, sessionID uuid.UUID) (*engine.Session, e
 	if err := r.PaidBy(ctx, chosen.Payer); err != nil {
 		return nil, core.PlayRefusal(err)
 	}
-	return engine.Resume(ctx, sessionID.String(), r.Store, []engine.Offer{chosen.Offer}, r.Cover)
+	return engine.Resume(ctx, sessionID.String(), r.Store, []engine.Offer{offerOf(chosen)}, r.Cover)
 }
 
 // payersOf are who may pay for a stored session from here on: the link's
@@ -281,7 +281,14 @@ func BeforeTurn(ctx context.Context, sessionID uuid.UUID, live *engine.Session) 
 			return core.PlayRefusal(err)
 		}
 	}
-	return live.Adapt([]engine.Offer{chosen.Offer})
+	return live.Adapt([]engine.Offer{offerOf(chosen)})
+}
+
+// offerOf is the chosen payer's offer, with its key's name for the session's log.
+func offerOf(chosen core.PayerOffer) engine.Offer {
+	offer := chosen.Offer
+	offer.KeyName = chosen.Payer.KeyName
+	return offer
 }
 
 // gameFacts are what a session's spec is built from.
@@ -362,6 +369,7 @@ func voiceChoices(voices map[string]string) map[string]engine.VoiceChoice {
 // the youth-protection rule resolved for this play.
 func gameSpec(game *gameFacts, language string, rule Rule) engine.SessionSpec {
 	spec := engine.SessionSpec{
+		GameID:      game.ID.String(),
 		Genre:       engine.GenreNamed(game.Genre),
 		Title:       game.Name,
 		Description: game.Description,

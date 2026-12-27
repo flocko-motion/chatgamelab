@@ -283,7 +283,9 @@ func (s *Session) start(settled settlement) {
 // equip puts the settled offer's adapters in the slots the blocks call, and
 // closes those they replace.
 func (s *Session) equip() {
-	kit, err := s.spec.adapters(*s.settled)
+	settled := *s.settled
+	settled.offer.Keys = s.keys.watch(settled.offer.Keys)
+	kit, err := s.spec.adapters(settled)
 	if err != nil {
 		s.post(errorEvent(ErrorReport{Code: ErrorEquipFailed, Text: err.Error()}))
 		return

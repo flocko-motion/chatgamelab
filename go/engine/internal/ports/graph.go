@@ -17,7 +17,9 @@ type Graph struct {
 	// shared is state several blocks share, such as a thread.
 	shared []Shared
 	edges  []Edge
-	pumps  []func(context.Context)
+	pumps  []pump
+	// listener hears every value on every wire; nil: nobody listens.
+	listener func(Passage)
 	// layout is where each block is drawn, by name.
 	layout Layout
 	// journal is handed to every node that notes into it, at Start.
@@ -25,6 +27,24 @@ type Graph struct {
 	// voices are the graph's voices, in the order declared.
 	voices []voice
 }
+
+// pump moves one wire's values once the graph starts; seen hears each value
+// before it is delivered.
+type pump func(ctx context.Context, seen func(any))
+
+// Passage is one value crossing a wire: the sending and the receiving block,
+// and the wire's kind and port.
+type Passage struct {
+	From, To string
+	Kind     Kind
+	Port     string
+	Value    any
+}
+
+// Listen has fn hear every value on every wire, before the receiving block
+// does, so what a value causes is heard after it. Set before Start; fn is
+// called from many goroutines and must not wait.
+func (g *Graph) Listen(fn func(Passage)) { g.listener = fn }
 
 // voice is one voice the graph speaks in: its name and the block that speaks.
 type voice struct {
@@ -91,7 +111,7 @@ func (s *setting) SettingField() string { return s.field }
 // the value already, from its configuration; this only shows where it goes.
 func (g *Graph) Setting(dst any, field, value string) {
 	src := &setting{name: field + ">" + NodeName(dst), field: field}
-	g.connect(src, dst, KindSetting, func(context.Context) {})
+	g.connect(src, dst, KindSetting, func(context.Context, func(any)) {})
 	g.inspector.observe(src, dst, KindSetting, value)
 }
 
@@ -128,11 +148,11 @@ func (g *Graph) track(n any) {
 	g.nodes = append(g.nodes, n)
 }
 
-func (g *Graph) connect(src, dst any, kind Kind, pump func(context.Context)) {
+func (g *Graph) connect(src, dst any, kind Kind, p pump) {
 	g.track(src)
 	g.track(dst)
 	g.edges = append(g.edges, Edge{From: src, To: dst, Kind: kind})
-	g.pumps = append(g.pumps, pump)
+	g.pumps = append(g.pumps, p)
 }
 
 func pumpChan[T any](ctx context.Context, src <-chan T, dst chan<- T, seen func(any)) {
@@ -144,13 +164,13 @@ func pumpChan[T any](ctx context.Context, src <-chan T, dst chan<- T, seen func(
 			if !ok {
 				return
 			}
+			if seen != nil {
+				seen(v)
+			}
 			select {
 			case <-ctx.Done():
 				return
 			case dst <- v:
-			}
-			if seen != nil {
-				seen(v)
 			}
 		}
 	}
@@ -158,22 +178,22 @@ func pumpChan[T any](ctx context.Context, src <-chan T, dst chan<- T, seen func(
 
 func (g *Graph) ConnectAudioOut(src AudioOut, dst AudioIn) {
 	stream := src.AudioOutPort()
-	g.connect(src, dst, KindAudio, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.AudioInPort(), g.watch(src, dst, KindAudio))
+	g.connect(src, dst, KindAudio, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.AudioInPort(), seen)
 	})
 }
 
 func (g *Graph) ConnectTextOut(src TextOut, dst TextIn) {
 	stream := src.TextOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.TextInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.TextInPort(), seen)
 	})
 }
 
 func (g *Graph) ConnectSecondaryTextOut(src SecondaryTextOut, dst TextIn) {
 	stream := src.SecondaryTextOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.TextInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.TextInPort(), seen)
 	})
 }
 
@@ -197,7 +217,7 @@ func (g *Graph) connectField(src StructuredOut, field string, dst any, in chan<-
 	}
 	stream := src.StructuredOutPort()
 	fields := make(chan string)
-	g.connect(src, dst, KindText, func(ctx context.Context) {
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
 		go func() {
 			defer close(fields)
 			for reply := range stream {
@@ -210,7 +230,7 @@ func (g *Graph) connectField(src StructuredOut, field string, dst any, in chan<-
 				}
 			}
 		}()
-		go pumpChan(ctx, fields, in, g.watch(src, dst, KindText))
+		go pumpChan(ctx, fields, in, seen)
 	})
 	g.edges[len(g.edges)-1].Port = field
 }
@@ -245,10 +265,11 @@ func (g *Graph) ConnectFieldToVoice(src StructuredOut, field string, dst VoiceIn
 func (g *Graph) ConnectFailureToVoice(src FailureOut, dst VoiceIn) {
 	stream := src.FailureOutPort()
 	none := make(chan string)
-	g.connect(src, dst, KindFailure, func(ctx context.Context) {
+	g.connect(src, dst, KindFailure, func(ctx context.Context, seen func(any)) {
 		go func() {
 			defer close(none)
-			for range stream {
+			for failure := range stream {
+				seen(failure)
 				select {
 				case none <- "":
 				case <-ctx.Done():
@@ -256,7 +277,8 @@ func (g *Graph) ConnectFailureToVoice(src FailureOut, dst VoiceIn) {
 				}
 			}
 		}()
-		go pumpChan(ctx, none, dst.VoiceInPort(), g.watch(src, dst, KindFailure))
+		// The failure is what crossed, not the empty name made of it.
+		go pumpChan(ctx, none, dst.VoiceInPort(), func(any) {})
 	})
 	g.edges[len(g.edges)-1].Port = "voice"
 }
@@ -265,16 +287,16 @@ func (g *Graph) ConnectFailureToVoice(src FailureOut, dst VoiceIn) {
 // that takes text, such as a sink a client reads it from.
 func (g *Graph) ConnectStructured(src StructuredOut, dst TextIn) {
 	stream := src.StructuredOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.TextInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.TextInPort(), seen)
 	})
 }
 
 // ConnectVoiceOut wires a voice, by id, into the conversation that speaks in it.
 func (g *Graph) ConnectVoiceOut(src TextOut, dst VoiceIn) {
 	stream := src.TextOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.VoiceInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.VoiceInPort(), seen)
 	})
 	g.edges[len(g.edges)-1].Port = "voice"
 }
@@ -283,8 +305,8 @@ func (g *Graph) ConnectVoiceOut(src TextOut, dst VoiceIn) {
 // another's second text input.
 func (g *Graph) ConnectSecondaryToSecondary(src SecondaryTextOut, dst SecondaryTextIn) {
 	stream := src.SecondaryTextOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.SecondaryTextInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.SecondaryTextInPort(), seen)
 	})
 	g.edges[len(g.edges)-1].Port = "secondary"
 }
@@ -292,16 +314,16 @@ func (g *Graph) ConnectSecondaryToSecondary(src SecondaryTextOut, dst SecondaryT
 // ConnectTextOutToSecondary wires text into a block's second text input.
 func (g *Graph) ConnectTextOutToSecondary(src TextOut, dst SecondaryTextIn) {
 	stream := src.TextOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.SecondaryTextInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.SecondaryTextInPort(), seen)
 	})
 }
 
 // ConnectOpening wires the cue that opens the game.
 func (g *Graph) ConnectOpening(src TextOut, dst OpeningIn) {
 	stream := src.TextOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.OpeningInPort(), g.watch(src, dst, KindText))
+	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.OpeningInPort(), seen)
 	})
 }
 
@@ -309,16 +331,16 @@ func (g *Graph) ConnectOpening(src TextOut, dst OpeningIn) {
 // failures whole, such as an error sink or the problem sink.
 func (g *Graph) ConnectFailure(src FailureOut, dst FailureIn) {
 	stream := src.FailureOutPort()
-	g.connect(src, dst, KindFailure, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.FailureInPort(), g.watch(src, dst, KindFailure))
+	g.connect(src, dst, KindFailure, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.FailureInPort(), seen)
 	})
 }
 
 // ConnectStreamOut wires streamed text, which only a block taking a stream accepts.
 func (g *Graph) ConnectStreamOut(src StreamOut, dst StreamIn) {
 	stream := src.StreamOutPort()
-	g.connect(src, dst, KindStream, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.StreamInPort(), g.watch(src, dst, KindStream))
+	g.connect(src, dst, KindStream, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.StreamInPort(), seen)
 	})
 }
 
@@ -333,39 +355,39 @@ func (g *Graph) Share(s Shared) { g.shared = append(g.shared, s) }
 
 func (g *Graph) ConnectImageOut(src ImageOut, dst ImageIn) {
 	stream := src.ImageOutPort()
-	g.connect(src, dst, KindImage, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.ImageInPort(), g.watch(src, dst, KindImage))
+	g.connect(src, dst, KindImage, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.ImageInPort(), seen)
 	})
 }
 
 // ConnectTranscript wires a live conversation's transcript, both speakers.
 func (g *Graph) ConnectTranscript(src TranscriptOut, dst TranscriptIn) {
 	stream := src.TranscriptOutPort()
-	g.connect(src, dst, KindTranscript, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.TranscriptInPort(), g.watch(src, dst, KindTranscript))
+	g.connect(src, dst, KindTranscript, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.TranscriptInPort(), seen)
 	})
 }
 
 // ConnectInjectionOut wires text put into a live conversation from the side.
 func (g *Graph) ConnectInjectionOut(src InjectionOut, dst InjectionIn) {
 	stream := src.InjectionOutPort()
-	g.connect(src, dst, KindInjection, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.InjectionInPort(), g.watch(src, dst, KindInjection))
+	g.connect(src, dst, KindInjection, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.InjectionInPort(), seen)
 	})
 }
 
 // ConnectState wires a block's report on itself, which is how the init stem reaches the gate.
 func (g *Graph) ConnectState(src StateOut, dst StateIn) {
 	stream := src.StateOutPort()
-	g.connect(src, dst, KindState, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.StateInPort(), g.watch(src, dst, KindState))
+	g.connect(src, dst, KindState, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.StateInPort(), seen)
 	})
 }
 
 func (g *Graph) ConnectPropsOut(src PropsOut, dst PropsIn) {
 	stream := src.PropsOutPort()
-	g.connect(src, dst, KindProps, func(ctx context.Context) {
-		go pumpChan(ctx, stream, dst.PropsInPort(), g.watch(src, dst, KindProps))
+	g.connect(src, dst, KindProps, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.PropsInPort(), seen)
 	})
 }
 
@@ -394,11 +416,11 @@ func (g *Graph) Start(ctx context.Context) {
 	}
 	for _, n := range g.nodes {
 		if s, ok := n.(Starter); ok {
-			s.Start(ctx)
+			s.Start(WithNode(ctx, NodeName(n)))
 		}
 	}
-	for _, p := range g.pumps {
-		p(ctx)
+	for i, p := range g.pumps {
+		p(ctx, g.watch(g.edges[i]))
 	}
 }
 
@@ -755,9 +777,29 @@ func (g *Graph) Mermaid() string {
 
 func id(name string) string { return strings.ReplaceAll(name, "-", "_") }
 
-// watch records values passing between two blocks, so a block's output can be inspected.
-func (g *Graph) watch(src, dst any, kind Kind) func(any) {
-	return func(v any) { g.inspector.observe(src, dst, kind, v) }
+// watch hears the values on one wire: for the inspector, and for whoever listens.
+func (g *Graph) watch(e Edge) func(any) {
+	from, to := NodeName(e.From), NodeName(e.To)
+	return func(v any) {
+		g.inspector.observe(e.From, e.To, e.Kind, v)
+		if g.listener != nil {
+			g.listener(Passage{From: from, To: to, Kind: e.Kind, Port: e.Port, Value: v})
+		}
+	}
+}
+
+type nodeKey struct{}
+
+// WithNode names the block a context belongs to. Each block starts under its
+// own name, so whatever it calls can tell who called.
+func WithNode(ctx context.Context, name string) context.Context {
+	return context.WithValue(ctx, nodeKey{}, name)
+}
+
+// NodeOf is the block a context belongs to, "" for none.
+func NodeOf(ctx context.Context) string {
+	name, _ := ctx.Value(nodeKey{}).(string)
+	return name
 }
 
 // ObserveUsage merges every block's spending reports into one stream, by introspection like ObserveStates.

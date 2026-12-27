@@ -63,6 +63,7 @@ func (t *Thread) Continue(ctx context.Context, turn adapters.ThreadTurn) (adapte
 	args := map[string]any{"response_format": responseFormat(turn.Schema)}
 
 	if id := turn.Continuation.ID; id != "" {
+		turn.Sends(false)
 		reply, err := t.call(ctx, key, "/conversations/"+id, map[string]any{
 			"inputs":          []entry{message("user", now)},
 			"completion_args": args,
@@ -94,6 +95,7 @@ func (t *Thread) Continue(ctx context.Context, turn adapters.ThreadTurn) (adapte
 	if turn.System != "" {
 		start["instructions"] = turn.System
 	}
+	turn.Sends(true)
 	return t.call(ctx, key, "/conversations", start, turn)
 }
 

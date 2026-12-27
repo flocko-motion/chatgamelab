@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -168,9 +169,11 @@ func TestThreadReseedsWhenTheResponseIsGone(t *testing.T) {
 	}}
 	th := testThread(fake.serve(t))
 
+	var sends []bool
 	reply, err := th.Continue(context.Background(), adapters.ThreadTurn{
 		System:       "rules",
 		Input:        "next",
+		Sending:      func(whole bool) { sends = append(sends, whole) },
 		Continuation: adapters.Continuation{ID: "resp_old", Model: "gpt-6.1-terra", Made: time.Now()},
 		Transcript:   seedTranscript,
 	})
@@ -181,6 +184,10 @@ func TestThreadReseedsWhenTheResponseIsGone(t *testing.T) {
 		t.Errorf("continuation = %+v", reply.Continuation)
 	}
 	assertSeeded(t, fake.requests[1])
+	// Each request is told as it goes out: the lost thread's turn, then all of it.
+	if !slices.Equal(sends, []bool{false, true}) {
+		t.Errorf("told of requests, whole: %v", sends)
+	}
 }
 
 // A continuation older than OpenAI's retention is not even tried.
