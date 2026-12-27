@@ -715,10 +715,9 @@
         "summary": "Kysymykset: {{questions}} · Palautteet: {{responses}}"
       },
       "player": {
-        "button": "Palaute",
         "consentNeeded": "Tallenna palautteesi hyväksymällä tämä tai poistamalla valinta kohdasta ”{{option}}”.",
         "decline": "En halua",
-        "includeSession": "Liitä mukaan sessioni",
+        "includeSession": "Liitä mukaan yksityiskohtainen loki tästä sessiosta",
         "later": "Kysy myöhemmin:",
         "leaveWithout": "Poistu antamatta palautetta",
         "minutes": "{{minutes}} min kuluttua",
@@ -2178,7 +2177,6 @@
       },
       "title": "Käyttö"
     },
-    "viewGame": "Näytä peli",
     "workshop": {
       "inactive": {
         "description": "Tämä työpaja ei ole tällä hetkellä aktiivinen. Odota, että työpajan vetäjä ottaa sen jälleen käyttöön.",
@@ -2559,7 +2557,6 @@
       "expand": "Laajenna",
       "feed": "Historia",
       "fill": "{{share}} % · {{tokens}} / {{window}} tokenia",
-      "hide": "Piilota AI-näkymä",
       "images": "{{n}} kuvaa",
       "label": "AI-näkymä",
       "lastCarried": "viimeksi kuljetettu",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Napsauta työnkulun lohkoa tai yhteyttä nähdäksesi, mitä se teki.",
       "role": "rooli",
       "settingEmpty": "Peli jättää tämän tyhjäksi.",
-      "show": "Näytä AI-näkymä",
       "snapshotAgree": "Hyväksy ja luo",
       "snapshotConsent": "Hyväksyn, että tähänastinen keskustelu, myös se, mitä olen itse kirjoittanut, sekä tämän istunnon tekniset tiedot tallennetaan pysyvästi, jotta tämän sivuston ylläpitäjä voi selvittää ongelmaa. Vain ylläpitäjä voi lukea ne.",
       "snapshotCreate": "Luo virheenkorjauksen tilannekuva",
@@ -2606,10 +2602,8 @@
       "unknown": "Peli on päättynyt. Voit silti lukea kaiken sanotun ja aloittaa uuden pelin milloin haluat."
     },
     "picture": {
-      "again": "Tee kuvia taas",
       "enlarge": "Suurenna kuva",
       "scene": "Kohtauksen kuva",
-      "stop": "Lopeta uusien kuvien tekeminen",
       "unavailable": "Tällä avaimella ei ole kuvia"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Takaisin",
       "closeFeedback": "Sulje palautelomake",
+      "editGame": "Muokkaa peliä",
       "feedback": "Palaute",
       "input": "Mitä teet?",
       "pictures": "Kuvat",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Muuta kulun ja tietojen kokoa",
       "resizePanels": "Muuta paneelien kokoa",
       "send": "Lähetä",
+      "settings": "Asetukset",
       "theme": "Teema",
-      "title": "Peli · {{siteName}}"
+      "title": "Peli · {{siteName}}",
+      "viewGame": "Näytä peli"
     },
     "settings": {
       "cover": "Gallerian kuva",

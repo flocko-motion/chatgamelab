@@ -1,17 +1,17 @@
 /**
- * Insights: the workings of the game beside it, for every player. The header's
- * toggle opens and closes them, remembered per browser. On a wide screen they
- * are a side panel with the pipeline and the details; on a phone a bottom pane
- * with a feed of the blocks that ran, each opening its details full screen.
- * Which of the two shows is the stylesheet's business, by the screen's width;
- * this only keeps the state both read.
+ * Insights: the workings of the game beside it, for every player. A switch in
+ * the game's Settings opens and closes them, remembered per browser; they start
+ * closed. On a wide screen they are a side panel with the pipeline and the
+ * details; on a phone a bottom pane with a feed of the blocks that ran, each
+ * opening its details full screen. Which of the two shows is the stylesheet's
+ * business, by the screen's width; this only keeps the state both read.
  */
 import type { JournalEntry } from "../client.js";
 import type { PlaybackEngineState } from "../state.js";
 import { blockLabel, text } from "../texts.js";
 
 export interface InsightsElements {
-  toggle: HTMLButtonElement;
+  switch: HTMLButtonElement;
   label: HTMLElement;
   panel: HTMLElement;
   runsTitle: HTMLElement;
@@ -30,9 +30,6 @@ export interface InsightsHandlers {
 
 const REMEMBERED = "engine.insights";
 
-/** Where the side panel stops and the phone's bottom pane begins (styles.css). */
-const PHONE = "(max-width: 47.99rem)";
-
 export class Insights {
   /** The journal entries drawn so far, in order: the journal only grows at its end. */
   #drawn: JournalEntry[] = [];
@@ -46,12 +43,12 @@ export class Insights {
     private readonly elements: InsightsElements,
     private readonly handlers: InsightsHandlers,
   ) {
-    elements.toggle.addEventListener("click", () => this.#setOpen(!this.#open(), true));
+    elements.switch.addEventListener("click", () => this.#setOpen(!this.#open(), true));
     elements.close.addEventListener("click", () => {
       this.#setDetail(false);
       handlers.onClose();
     });
-    this.#setOpen(remembered() ?? !matchMedia(PHONE).matches, false);
+    this.#setOpen(remembered() ?? false, false);
     this.relabel();
   }
 
@@ -59,7 +56,6 @@ export class Insights {
   relabel(): void {
     const { label, runsTitle, close } = this.elements;
     label.textContent = text("insights.label");
-    this.#nameToggle();
     runsTitle.textContent = text("insights.feed");
     close.setAttribute("aria-label", text("insights.close"));
     close.title = text("insights.close");
@@ -155,7 +151,7 @@ export class Insights {
 
   #setOpen(open: boolean, remember: boolean): void {
     document.body.dataset["insights"] = open ? "open" : "closed";
-    this.elements.toggle.setAttribute("aria-pressed", String(open));
+    this.elements.switch.setAttribute("aria-checked", String(open));
     this.elements.panel.hidden = !open;
     if (!open) this.#setDetail(false);
     if (remember) {
@@ -165,14 +161,6 @@ export class Insights {
         // Not remembered: it opens as it did this time on the next visit.
       }
     }
-    this.#nameToggle();
-  }
-
-  /** The toggle says what pressing it does. */
-  #nameToggle(): void {
-    const name = this.#open() ? text("insights.hide") : text("insights.show");
-    this.elements.toggle.title = name;
-    this.elements.toggle.setAttribute("aria-label", name);
   }
 
   /** On a phone, one block's details cover the screen until closed. */

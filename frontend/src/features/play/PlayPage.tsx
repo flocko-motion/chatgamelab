@@ -1,12 +1,9 @@
 import { useState } from "react";
-import { Group, useMantineTheme } from "@mantine/core";
-import { IconMessageCircle } from "@tabler/icons-react";
-import { useTranslation } from "react-i18next";
+import { useMantineTheme } from "@mantine/core";
 import { AppLayout, type AppLayoutProps } from "@/common/components/Layout";
-import { TopBarButton } from "@components/buttons";
 import { PlayerFeedback, type FeedbackDoor } from "@/features/feedback";
-import { ViewGameButton } from "./components/ViewGameButton";
-import { useGameNeedsRoom } from "./hooks/useGameFrame";
+import { RunningGame, type GameDoor } from "./components/RunningGame";
+import { useGameAsksForFeedback, useGameAsksForItself, useGameNeedsRoom } from "./hooks/useGameFrame";
 import { PlaybackHost } from "./PlaybackHost";
 import type { PlaybackTarget } from "./playback";
 
@@ -18,31 +15,20 @@ interface PlayPageProps extends Pick<AppLayoutProps, "navItems"> {
 }
 
 /**
- * A play route's page: the game edge to edge under the top bar, which holds a
- * running session's own actions. Guests get the header with logo, Contact and
- * Language. The game fills the screen, so the phone's tab bar stays away: it
- * would cover the controls.
+ * A play route's page: the game edge to edge under the top bar, which is
+ * global navigation: what concerns the running game is in the game's own bar.
+ * Guests get the header with logo, Contact and Language. The game fills the
+ * screen, so the phone's tab bar stays away: it would cover the controls.
  */
 export function PlayPage({ target, navItems, headerProps, signedIn }: PlayPageProps) {
-  const { t } = useTranslation("common");
   const theme = useMantineTheme();
   const sessionId = target.kind === "session" ? target.id : null;
   const gameNeedsRoom = useGameNeedsRoom(sessionId);
   const [feedback, setFeedback] = useState<FeedbackDoor | null>(null);
+  const [game, setGame] = useState<GameDoor | null>(null);
 
-  const actions = sessionId && (
-    <Group gap="xs" wrap="nowrap">
-      {feedback && (
-        <TopBarButton
-          icon={(size) => <IconMessageCircle size={size} />}
-          label={t("feedback.player.button")}
-          onClick={feedback.open}
-        />
-      )}
-      {/* A running session's game, to look at or edit; not for players who are not signed in. */}
-      {signedIn && <ViewGameButton sessionId={sessionId} />}
-    </Group>
-  );
+  useGameAsksForFeedback(feedback?.open);
+  useGameAsksForItself(game?.open);
 
   return (
     <AppLayout
@@ -52,13 +38,12 @@ export function PlayPage({ target, navItems, headerProps, signedIn }: PlayPagePr
       withContainer={false}
       hideHeader={gameNeedsRoom}
       navItems={signedIn ? navItems : []}
-      headerProps={{
-        ...(signedIn ? { ...headerProps, withoutTabBar: true } : { isSignedOut: true }),
-        pageAction: actions || undefined,
-      }}
+      headerProps={signedIn ? { ...headerProps, withoutTabBar: true } : { isSignedOut: true }}
     >
-      <PlaybackHost target={target} held={!!feedback?.opened} />
+      <PlaybackHost target={target} held={!!feedback?.opened || !!game?.opened} entry={game?.entry ?? null} />
       {sessionId && <PlayerFeedback key={sessionId} sessionId={sessionId} onChange={setFeedback} />}
+      {/* Not for players who are not signed in. */}
+      {sessionId && signedIn && <RunningGame key={sessionId} sessionId={sessionId} onChange={setGame} />}
     </AppLayout>
   );
 }

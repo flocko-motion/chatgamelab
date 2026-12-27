@@ -715,10 +715,9 @@
         "summary": "Vragen: {{questions}} · Inzendingen: {{responses}}"
       },
       "player": {
-        "button": "Feedback",
         "consentNeeded": "Ga akkoord of vink ‘{{option}}’ uit om je feedback op te slaan.",
         "decline": "Ik wil niet",
-        "includeSession": "Mijn sessie meesturen",
+        "includeSession": "Een gedetailleerd logboek van deze sessie meesturen",
         "later": "Vraag het me later:",
         "leaveWithout": "Verlaten zonder feedback",
         "minutes": "over {{minutes}} min.",
@@ -2178,7 +2177,6 @@
       },
       "title": "Gebruik"
     },
-    "viewGame": "Spel bekijken",
     "workshop": {
       "inactive": {
         "description": "Deze workshop is momenteel niet actief. Wacht tot je workshopbegeleider hem weer inschakelt.",
@@ -2559,7 +2557,6 @@
       "expand": "Uitklappen",
       "feed": "Geschiedenis",
       "fill": "{{share}}% · {{tokens}} van {{window}} tokens",
-      "hide": "AI-inzicht verbergen",
       "images": "{{n}} afbeeldingen",
       "label": "AI-inzicht",
       "lastCarried": "laatst gedragen",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Klik op een blok of verbinding in de pijplijn om te lezen wat het heeft gedaan.",
       "role": "rol",
       "settingEmpty": "Het spel laat dit leeg.",
-      "show": "AI-inzicht tonen",
       "snapshotAgree": "Akkoord en maken",
       "snapshotConsent": "Ik ga ermee akkoord dat het gesprek tot nu toe, ook wat ik zelf heb geschreven, en technische details van deze sessie permanent worden opgeslagen, zodat de beheerder van deze site het probleem kan onderzoeken. Alleen de beheerder kan ze lezen.",
       "snapshotCreate": "Debugsnapshot maken",
@@ -2606,10 +2602,8 @@
       "unknown": "Dit spel is afgelopen. Je kunt alles wat er is gezegd blijven lezen en op elk moment een nieuw spel starten."
     },
     "picture": {
-      "again": "Weer afbeeldingen maken",
       "enlarge": "Afbeelding vergroten",
       "scene": "Afbeelding van de scène",
-      "stop": "Geen nieuwe afbeeldingen meer maken",
       "unavailable": "Met deze sleutel zijn er geen afbeeldingen"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Terug",
       "closeFeedback": "Feedbackformulier sluiten",
+      "editGame": "Spel bewerken",
       "feedback": "Feedback",
       "input": "Wat doe je?",
       "pictures": "Afbeeldingen",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Formaat van verloop en details wijzigen",
       "resizePanels": "Formaat van de panelen wijzigen",
       "send": "Versturen",
+      "settings": "Instellingen",
       "theme": "Thema",
-      "title": "Spel · {{siteName}}"
+      "title": "Spel · {{siteName}}",
+      "viewGame": "Spel bekijken"
     },
     "settings": {
       "cover": "Galerijafbeelding",

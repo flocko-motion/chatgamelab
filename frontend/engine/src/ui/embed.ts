@@ -7,34 +7,43 @@
  * stylesheet's site and a verified page's. The contract a host styles
  * against is docs/embedding.md.
  */
-import { handedCSS, stylesheetURL } from "../embed.js";
+import { handedCSS, stylesheetURL, type Framing } from "../embed.js";
 
-/**
- * Whether the page is framed by another website: its parent is on another
- * origin. The platform frames it on its own origin.
- */
-function embeddedElsewhere(): boolean {
-  if (window.parent === window) return false;
+/** What frames the page: the platform does on the page's own origin, another website on its own. */
+export function framing(): Framing {
+  if (window.parent === window) return "none";
   try {
-    return window.parent.location.origin !== window.location.origin;
+    return window.parent.location.origin === window.location.origin ? "platform" : "website";
   } catch {
     // reading a cross-origin parent's address throws
-    return true;
+    return "website";
   }
 }
 
 /**
  * Tells the web app around the page what it cannot see, on its own origin
  * only: `cgl-picture`, whether an enlarged picture wants the whole screen,
- * `cgl-leave`, that the player leaves the game, and `cgl-ready`, that the
- * page hears holds (./hold.ts). Its side is features/play/hooks:
- * useGameFrame.ts and useGameHold.ts.
+ * `cgl-leave`, that the player leaves the game, `cgl-feedback`, that the
+ * player asks for the feedback form, `cgl-game`, for the game in the editor,
+ * and `cgl-ready`, that the page hears it (./hold.ts). Its side is
+ * features/play/hooks: useGameFrame.ts and useTellGame.ts.
  */
 export function tellPlatform(
-  message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" } | { type: "cgl-ready" },
+  message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" | "cgl-ready" },
 ): void {
-  if (window.parent === window || embeddedElsewhere()) return;
+  if (framing() !== "platform") return;
   window.parent.postMessage(message, window.location.origin);
+}
+
+/**
+ * Hears what the platform's page says. Only a parent on the page's own origin
+ * is heard; another website has no say over a game it frames.
+ */
+export function hearPlatform(onMessage: (data: unknown) => void): void {
+  window.addEventListener("message", (event) => {
+    if (window.parent === window || event.source !== window.parent || event.origin !== window.location.origin) return;
+    onMessage(event.data);
+  });
 }
 
 /** Sets the page up for a host website, if one frames it, and applies the host's stylesheet. */
@@ -46,7 +55,7 @@ export function mountEmbed(params: URLSearchParams): void {
     link.href = sheet;
     document.head.append(link);
   }
-  if (!embeddedElsewhere()) return;
+  if (framing() !== "website") return;
   document.body.dataset["embedded"] = "";
   listenForCSS();
   // The loader hands its CSS over once the page says it is ready.

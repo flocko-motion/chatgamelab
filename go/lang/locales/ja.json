@@ -715,10 +715,9 @@
         "summary": "質問：{{questions}} · 回答：{{responses}}"
       },
       "player": {
-        "button": "フィードバック",
         "consentNeeded": "フィードバックを保存するには、同意するか、「{{option}}」のチェックを外してください。",
         "decline": "回答しない",
-        "includeSession": "自分のセッションを添付する",
+        "includeSession": "このセッションの詳細な記録を添付する",
         "later": "あとで聞く：",
         "leaveWithout": "フィードバックせずに離れる",
         "minutes": "{{minutes}}分後",
@@ -2178,7 +2177,6 @@
       },
       "title": "利用状況"
     },
-    "viewGame": "ゲームを表示",
     "workshop": {
       "inactive": {
         "description": "このワークショップは現在有効ではありません。ワークショップの担当者が再び有効にするまでお待ちください。",
@@ -2559,7 +2557,6 @@
       "expand": "展開",
       "feed": "履歴",
       "fill": "{{share}}% · {{tokens}} / {{window}}トークン",
-      "hide": "AIインサイトを隠す",
       "images": "{{n}}枚の画像",
       "label": "AIインサイト",
       "lastCarried": "最後に運んだもの",
@@ -2574,7 +2571,6 @@
       "pickBlock": "パイプライン内のブロックまたは接続線をクリックすると、その処理内容を確認できます。",
       "role": "役割",
       "settingEmpty": "ゲームでは空欄になっています。",
-      "show": "AIインサイトを表示",
       "snapshotAgree": "同意して作成",
       "snapshotConsent": "このサイトの運営者が問題を調べられるように、これまでの会話（自分が書いた内容を含む）と、このセッションの技術的な情報がずっと保存されることに同意します。それらを読めるのは運営者だけです。",
       "snapshotCreate": "デバッグスナップショットを作成",
@@ -2606,10 +2602,8 @@
       "unknown": "このゲームは終了しました。発言内容はすべて引き続き読むことができ、いつでも新しいゲームを開始できます。"
     },
     "picture": {
-      "again": "画像の作成を再開する",
       "enlarge": "画像を拡大",
       "scene": "シーンの画像",
-      "stop": "新しい画像の作成をやめる",
       "unavailable": "このキーでは画像を使えません"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "戻る",
       "closeFeedback": "フィードバックフォームを閉じる",
+      "editGame": "ゲームを編集",
       "feedback": "フィードバック",
       "input": "どうする？",
       "pictures": "画像",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "処理の流れと詳細のサイズを変更",
       "resizePanels": "パネルのサイズを変更",
       "send": "送信",
+      "settings": "設定",
       "theme": "テーマ",
-      "title": "ゲーム · {{siteName}}"
+      "title": "ゲーム · {{siteName}}",
+      "viewGame": "ゲームを表示"
     },
     "settings": {
       "cover": "ギャラリー画像",

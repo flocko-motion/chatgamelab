@@ -9,13 +9,14 @@ import { explain, holdsToTalk, narration } from "../state.js";
 import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
-import { mountEmbed, tellPlatform } from "./embed.js";
-import { offersFeedback, sessionAddress } from "../embed.js";
-import { mountFeedback } from "./feedback.js";
+import { framing, hearPlatform, mountEmbed, tellPlatform } from "./embed.js";
+import { feedbackButton, sessionAddress } from "../embed.js";
+import { gameEntry } from "../game-entry.js";
+import { feedbackLayer, mountFeedback } from "./feedback.js";
 import { mountHold } from "./hold.js";
 import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
-import { HoldToTalk, LiveHold } from "./talk.js";
+import { HoldToTalk, keepSpace, LiveHold } from "./talk.js";
 import { Collapsibles } from "./collapse.js";
 import { mountInsightsSplit, mountSplit } from "./split.js";
 import { View } from "./view.js";
@@ -27,6 +28,7 @@ import { Guardrail } from "./guardrail.js";
 import { Problems } from "./problems.js";
 import { DebugSnapshot } from "./debug-snapshot.js";
 import { PicturesSwitch } from "./pictures.js";
+import { mountSettings } from "./settings.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
 import { PRESETS } from "./theme/presets/index.js";
@@ -214,8 +216,26 @@ const back = required<HTMLButtonElement>("#back");
 back.hidden = !params.has("back");
 back.addEventListener("click", () => tellPlatform({ type: "cgl-leave" }));
 
+mountSettings(required<HTMLButtonElement>("#settings"), required<HTMLElement>("#settings-menu"));
+
+// The game itself, in the web app's editor over it, where the web app offers it.
+const gameEntries = {
+  edit: required<HTMLButtonElement>("#edit-game"),
+  view: required<HTMLButtonElement>("#view-game"),
+};
+for (const button of Object.values(gameEntries)) {
+  button.addEventListener("click", () => tellPlatform({ type: "cgl-game" }));
+  keepSpace(button);
+}
+hearPlatform((message) => {
+  const entry = gameEntry(message);
+  if (!entry) return;
+  gameEntries.edit.hidden = entry !== "edit";
+  gameEntries.view.hidden = entry !== "view";
+});
+
 const insights = new Insights({
-  toggle: required<HTMLButtonElement>("#insights-toggle"),
+  switch: required<HTMLButtonElement>("#insights-switch"),
   label: required<HTMLElement>("#insights-label"),
   panel: required<HTMLElement>("#insights"),
   runsTitle: required<HTMLElement>("#runs-title"),
@@ -228,7 +248,7 @@ const insights = new Insights({
 });
 
 // The game's theme applies once the session says which. Trying the others is
-// for developers: the select shows on a dev server only, as a game's theme
+// for developers: their row shows on a dev server only, as a game's theme
 // comes from the game.
 const themes = required<HTMLSelectElement>("#theme");
 themes.append(...Object.keys(PRESETS).sort().map((name) => new Option(name, name)));
@@ -352,7 +372,7 @@ recover = () => {
 void playback.restore(session).then(async () => {
   const topology = playback.state.topology;
   if (topology?.theme && topology.theme in PRESETS) useTheme(topology.theme);
-  themes.hidden = !topology?.dev;
+  required<HTMLElement>("#theme-row").hidden = !topology?.dev;
   // A developer can let Claude look into this session through the debug
   // relay; it records from here, before the live connection opens.
   let debugging: Debugging | null = null;
@@ -393,22 +413,29 @@ const holdGame = (held: boolean): void => {
   void playback.setHeld(session, held);
 };
 mountHold(holdGame);
-// The platform has a feedback button of its own; a host asks for this one.
-if (offersFeedback(params)) {
+// A game asks for feedback where a form applies: in the web app through its
+// form, elsewhere in a layer of the page's own.
+const feedback = feedbackButton(framing(), params);
+if (feedback) {
   const game = required<HTMLElement>("main");
-  void mountFeedback(
-    {
-      button: required<HTMLButtonElement>("#feedback"),
-      layer: required<HTMLElement>("#feedback-layer"),
-      close: required<HTMLButtonElement>("#feedback-close"),
-    },
-    session,
-    () => document.documentElement.lang,
-    (open) => {
-      game.inert = open;
-      holdGame(open);
-    },
-  );
+  const button = required<HTMLButtonElement>(feedback.place === "bar" ? "#bar-feedback" : "#feedback");
+  const open =
+    feedback.opens === "platform"
+      ? () => tellPlatform({ type: "cgl-feedback" })
+      : feedbackLayer(
+          {
+            button,
+            layer: required<HTMLElement>("#feedback-layer"),
+            close: required<HTMLButtonElement>("#feedback-close"),
+          },
+          session,
+          () => document.documentElement.lang,
+          (opened) => {
+            game.inert = opened;
+            holdGame(opened);
+          },
+        );
+  void mountFeedback(button, session, open);
 }
 
 // One control for the whole conversation, because a live one has two states

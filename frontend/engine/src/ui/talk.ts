@@ -158,6 +158,13 @@ export interface LiveTalkHandlers {
   onHeld(held: boolean): void;
 }
 
+/** Space presses what has the focus within `element`, as everywhere else on the web, rather than talking. */
+export function keepSpace(element: HTMLElement): void {
+  element.addEventListener("keydown", (event) => {
+    if (event.code === "Space") event.stopPropagation();
+  });
+}
+
 /**
  * Push-to-talk in a live conversation: the connection stays open, and the
  * player is heard only while they hold the button, or Space while not typing.

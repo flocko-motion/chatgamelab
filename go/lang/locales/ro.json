@@ -715,10 +715,9 @@
         "summary": "Întrebări: {{questions}} · Răspunsuri: {{responses}}"
       },
       "player": {
-        "button": "Feedback",
         "consentNeeded": "Pentru a salva feedbackul, exprimă-ți acordul sau debifează „{{option}}”.",
         "decline": "Nu vreau",
-        "includeSession": "Include sesiunea mea",
+        "includeSession": "Atașează un jurnal detaliat al acestei sesiuni",
         "later": "Întreabă-mă mai târziu:",
         "leaveWithout": "Ieși fără feedback",
         "minutes": "peste {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Utilizare"
     },
-    "viewGame": "Vezi jocul",
     "workshop": {
       "inactive": {
         "description": "Acest atelier nu este activ momentan. Așteaptă până când coordonatorul atelierului îl reactivează.",
@@ -2559,7 +2557,6 @@
       "expand": "Extinde",
       "feed": "Istoric",
       "fill": "{{share}}% · {{tokens}} din {{window}} tokeni",
-      "hide": "Ascunde Perspectiva AI",
       "images": "{{n}} imagini",
       "label": "Perspectiva AI",
       "lastCarried": "ultimul transportat",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Fă clic pe un bloc sau pe o conexiune din flux pentru a vedea ce a făcut.",
       "role": "rol",
       "settingEmpty": "Jocul lasă acest câmp gol.",
-      "show": "Afișează Perspectiva AI",
       "snapshotAgree": "Accept și creez",
       "snapshotConsent": "Sunt de acord ca conversația de până acum, inclusiv ce am scris eu, și detaliile tehnice ale acestei sesiuni să fie stocate permanent, pentru ca persoana sau organizația care operează acest site să poată investiga problema. Doar aceasta le poate citi.",
       "snapshotCreate": "Creează un instantaneu de depanare",
@@ -2606,10 +2602,8 @@
       "unknown": "Acest joc s-a încheiat. Poți citi în continuare tot ce s-a spus și poți începe un joc nou oricând dorești."
     },
     "picture": {
-      "again": "Creează din nou imagini",
       "enlarge": "Mărește imaginea",
       "scene": "Imaginea scenei",
-      "stop": "Nu mai crea imagini noi",
       "unavailable": "Cu această cheie nu există imagini"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Înapoi",
       "closeFeedback": "Închide formularul de feedback",
+      "editGame": "Editează jocul",
       "feedback": "Feedback",
       "input": "Ce faci?",
       "pictures": "Imagini",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Redimensionează fluxul și detaliile",
       "resizePanels": "Redimensionează panourile",
       "send": "Trimite",
+      "settings": "Setări",
       "theme": "Temă",
-      "title": "Joc · {{siteName}}"
+      "title": "Joc · {{siteName}}",
+      "viewGame": "Vezi jocul"
     },
     "settings": {
       "cover": "Imagine din galerie",

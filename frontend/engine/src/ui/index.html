@@ -6,7 +6,7 @@
     <title></title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body data-insights="closed">
     <main>
       <header class="game-header" data-part="header">
         <button id="back" class="back" type="button" hidden>
@@ -15,17 +15,38 @@
         <div class="game-title">
           <strong id="title" data-part="title">…</strong>
         </div>
-        <div class="game-tools">
-          <button id="pictures" class="tool-toggle" type="button" aria-pressed="true" hidden>
+        <button id="edit-game" class="tool-button icon-when-narrow" type="button" hidden>
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" /></svg>
+          <span class="tool-label"></span>
+        </button>
+        <button id="view-game" class="tool-button icon-when-narrow" type="button" hidden>
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.8" /></svg>
+          <span class="tool-label"></span>
+        </button>
+        <button id="settings" class="tool-button icon-when-narrow" type="button" aria-expanded="false" aria-controls="settings-menu">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.09 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.17-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.91 10H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          <span class="tool-label"></span>
+        </button>
+        <div id="settings-menu" class="settings-menu" hidden>
+          <button id="pictures" class="menu-item" type="button" role="switch" aria-checked="true" hidden>
             <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="M5 17l4.5-4.5 3 3L15 13l4 4" /></svg>
-            <span class="tool-label"></span>
+            <span class="menu-label"></span>
+            <span class="switch-track" aria-hidden="true"></span>
           </button>
-          <select id="theme" hidden></select>
-          <button id="insights-toggle" class="tool-toggle" type="button" aria-pressed="true" aria-controls="insights">
+          <button id="insights-switch" class="menu-item" type="button" role="switch" aria-checked="false" aria-controls="insights">
             <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.2L4.7 18.3A1.8 1.8 0 0 0 6.3 21h11.4a1.8 1.8 0 0 0 1.6-2.7L14 9.2V3M7.4 15h9.2" /></svg>
-            <span id="insights-label" class="tool-label"></span>
+            <span id="insights-label" class="menu-label"></span>
+            <span class="switch-track" aria-hidden="true"></span>
           </button>
+          <label id="theme-row" class="menu-row" hidden>
+            <span class="menu-label"></span>
+            <select id="theme"></select>
+          </label>
         </div>
+        <button id="bar-feedback" class="tool-button" type="button" hidden>
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11h-8L7.5 20v-3.5H4z" /></svg>
+          <span class="tool-label"></span>
+        </button>
       </header>
       <div id="props" class="statusbar" data-part="status" hidden></div>
 
@@ -75,6 +96,7 @@
             </button>
             <button id="feedback" class="bar-button" data-part="feedback" type="button" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11h-8L7.5 20v-3.5H4z" /></svg>
+              <span class="bar-label"></span>
             </button>
             <button id="hold" class="hold-button" data-part="hold" type="button" style="display: none">
               <svg class="hold-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" pathLength="1" /></svg>

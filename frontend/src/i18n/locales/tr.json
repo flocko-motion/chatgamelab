@@ -715,10 +715,9 @@
         "summary": "Sorular: {{questions}} · Yanıtlar: {{responses}}"
       },
       "player": {
-        "button": "Geri bildirim",
         "consentNeeded": "Geri bildirimini kaydetmek için onay ver veya “{{option}}” seçeneğinin işaretini kaldır.",
         "decline": "İstemiyorum",
-        "includeSession": "Oturumumu ekle",
+        "includeSession": "Bu oturumun ayrıntılı kaydını ekle",
         "later": "Daha sonra sor:",
         "leaveWithout": "Geri bildirim vermeden çık",
         "minutes": "{{minutes}} dk sonra",
@@ -2178,7 +2177,6 @@
       },
       "title": "Kullanım"
     },
-    "viewGame": "Oyunu görüntüle",
     "workshop": {
       "inactive": {
         "description": "Bu atölye şu anda etkin değil. Atölye yürütücünüz tekrar etkinleştirene kadar bekleyin.",
@@ -2559,7 +2557,6 @@
       "expand": "Genişlet",
       "feed": "Geçmiş",
       "fill": "%{{share}} · {{tokens}} / {{window}} token",
-      "hide": "Yapay Zekâ İçgörüsünü gizle",
       "images": "{{n}} görsel",
       "label": "Yapay Zekâ İçgörüsü",
       "lastCarried": "en son taşınan",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Ne yaptığını görmek için işlem akışında bir bloğa veya bağlantıya tıkla.",
       "role": "rol",
       "settingEmpty": "Oyun bunu boş bırakıyor.",
-      "show": "Yapay Zekâ İçgörüsünü göster",
       "snapshotAgree": "Kabul et ve oluştur",
       "snapshotConsent": "Bu siteyi işletenlerin sorunu inceleyebilmesi için yazdıklarım dahil şimdiye kadarki konuşmanın ve bu oturumun teknik ayrıntılarının kalıcı olarak saklanmasını kabul ediyorum. Bunları yalnızca siteyi işletenler okuyabilir.",
       "snapshotCreate": "Hata ayıklama anlık görüntüsü oluştur",
@@ -2606,10 +2602,8 @@
       "unknown": "Bu oyun sona erdi. Söylenen her şeyi okumaya devam edebilir ve istediğin zaman yeni bir oyun başlatabilirsin."
     },
     "picture": {
-      "again": "Yeniden resim oluştur",
       "enlarge": "Resmi büyüt",
       "scene": "Sahne resmi",
-      "stop": "Yeni resim oluşturmayı durdur",
       "unavailable": "Bu anahtarla resim yok"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Geri",
       "closeFeedback": "Geri bildirim formunu kapat",
+      "editGame": "Oyunu düzenle",
       "feedback": "Geri bildirim",
       "input": "Ne yapıyorsun?",
       "pictures": "Resimler",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Akışın ve ayrıntıların boyutunu değiştir",
       "resizePanels": "Panellerin boyutunu değiştir",
       "send": "Gönder",
+      "settings": "Ayarlar",
       "theme": "Tema",
-      "title": "Oyun · {{siteName}}"
+      "title": "Oyun · {{siteName}}",
+      "viewGame": "Oyunu görüntüle"
     },
     "settings": {
       "cover": "Galeri görseli",

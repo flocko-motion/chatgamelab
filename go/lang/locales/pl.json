@@ -715,10 +715,9 @@
         "summary": "Pytania: {{questions}} · Odpowiedzi: {{responses}}"
       },
       "player": {
-        "button": "Opinia",
         "consentNeeded": "Aby zapisać opinię, wyraź zgodę lub odznacz „{{option}}”.",
         "decline": "Nie chcę",
-        "includeSession": "Dołącz moją sesję",
+        "includeSession": "Dołącz szczegółowy zapis tej sesji",
         "later": "Zapytaj później:",
         "leaveWithout": "Wyjdź bez opinii",
         "minutes": "za {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Użytkowanie"
     },
-    "viewGame": "Podgląd gry",
     "workshop": {
       "inactive": {
         "description": "Te warsztaty nie są teraz aktywne. Poczekaj, aż osoba prowadząca warsztaty ponownie je włączy.",
@@ -2559,7 +2557,6 @@
       "expand": "Rozwiń",
       "feed": "Historia",
       "fill": "{{share}}% · {{tokens}} z {{window}} tokenów",
-      "hide": "Ukryj wgląd AI",
       "images": "obrazy: {{n}}",
       "label": "Wgląd AI",
       "lastCarried": "ostatnio przeniesiono",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Kliknij blok lub połączenie w potoku, aby zobaczyć, co zrobiło.",
       "role": "rola",
       "settingEmpty": "Gra pozostawia to puste.",
-      "show": "Pokaż wgląd AI",
       "snapshotAgree": "Zgadzam się, utwórz",
       "snapshotConsent": "Zgadzam się, aby dotychczasowa rozmowa, w tym wszystkie moje wypowiedzi, oraz dane techniczne tej sesji zostały na stałe zapisane, żeby operator tej strony mógł zbadać problem. Tylko operator może je przeczytać.",
       "snapshotCreate": "Utwórz migawkę debugowania",
@@ -2606,10 +2602,8 @@
       "unknown": "Ta gra się skończyła. Nadal możesz przeczytać wszystko, co zostało powiedziane, i rozpocząć nową grę, kiedy tylko zechcesz."
     },
     "picture": {
-      "again": "Twórz obrazy ponownie",
       "enlarge": "Powiększ obraz",
       "scene": "Obraz sceny",
-      "stop": "Przestań tworzyć nowe obrazy",
       "unavailable": "Z tym kluczem obrazy nie są dostępne"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Wstecz",
       "closeFeedback": "Zamknij formularz opinii",
+      "editGame": "Edytuj grę",
       "feedback": "Opinia",
       "input": "Co robisz?",
       "pictures": "Obrazy",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Zmień rozmiar przebiegu i szczegółów",
       "resizePanels": "Zmień rozmiar paneli",
       "send": "Wyślij",
+      "settings": "Ustawienia",
       "theme": "Motyw",
-      "title": "Gra · {{siteName}}"
+      "title": "Gra · {{siteName}}",
+      "viewGame": "Podgląd gry"
     },
     "settings": {
       "cover": "Obraz z galerii",

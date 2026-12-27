@@ -715,10 +715,9 @@
         "summary": "Su'aalo: {{questions}} · Jawaabo: {{responses}}"
       },
       "player": {
-        "button": "Ra'yi-celin",
         "consentNeeded": "Si aad u kaydiso ra'yi-celintaada, oggolow ama ka saar calaamadda \"{{option}}\".",
         "decline": "Ma doonayo",
-        "includeSession": "Ku dar kalfadhigayga",
+        "includeSession": "Ku lifaaq diiwaan faahfaahsan oo kalfadhigan ah",
         "later": "Hadhow i weydii:",
         "leaveWithout": "Ka bax ra'yi-celin la'aan",
         "minutes": "{{minutes}} daqiiqo kadib",
@@ -2178,7 +2177,6 @@
       },
       "title": "Isticmaalka"
     },
-    "viewGame": "Daawo ciyaarta",
     "workshop": {
       "inactive": {
         "description": "Aqoon-is-weydaarsigani hadda ma shaqaynayo. Sug ilaa hoggaamiyaha aqoon-is-weydaarsigu mar kale shido.",
@@ -2559,7 +2557,6 @@
       "expand": "Ballaadhi",
       "feed": "Taariikh",
       "fill": "{{share}}% · {{tokens}} oo ka mid ah {{window}} Token",
-      "hide": "Qari Aragtida AI",
       "images": "{{n}} sawir",
       "label": "Aragtida AI",
       "lastCarried": "wixii u dambeeyay ee uu qaaday",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Guji qayb ama xadhig ku jira hab-socodka si aad u akhrido waxa uu sameeyay.",
       "role": "door",
       "settingEmpty": "Ciyaartu tan meel bannaan ayay ka tagtaa.",
-      "show": "Muuji Aragtida AI",
       "snapshotAgree": "Oggolow oo samee",
       "snapshotConsent": "Waan oggolahay in wada hadalka ilaa hadda, oo ay ku jiraan waxaan qoray, iyo faahfaahinta farsamo ee fadhigan si joogto ah loo kaydiyo, si maamulaha degelkan uu dhibaatada u baaro. Maamulaha oo keliya ayaa akhrin kara.",
       "snapshotCreate": "Samee sawir cilad-saarid",
@@ -2606,10 +2602,8 @@
       "unknown": "Ciyaartani way dhammaatay. Weli waad akhriyi kartaa wax kasta oo la sheegay, mar kasta oo aad rabtana ciyaar cusub waad bilaabi kartaa."
     },
     "picture": {
-      "again": "Mar kale samee sawirro",
       "enlarge": "Weyn sawirka",
       "scene": "Sawirka muuqaalka",
-      "stop": "Jooji samaynta sawirro cusub",
       "unavailable": "Sawirro lagama heli karo furahan"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Dib u noqo",
       "closeFeedback": "Xir foomka ra'yi-celinta",
+      "editGame": "Wax ka beddel ciyaarta",
       "feedback": "Ra'yi-celin",
       "input": "Maxaad samaynaysaa?",
       "pictures": "Sawirro",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Beddel cabbirka hab-socodka iyo faahfaahinta",
       "resizePanels": "Beddel cabbirka qaybaha",
       "send": "Dir",
+      "settings": "Dejimaha",
       "theme": "Naqshad",
-      "title": "Ciyaar · {{siteName}}"
+      "title": "Ciyaar · {{siteName}}",
+      "viewGame": "Daawo ciyaarta"
     },
     "settings": {
       "cover": "Sawirka bandhigga",

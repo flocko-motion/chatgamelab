@@ -8,7 +8,9 @@ import { useMediaQuery } from "@mantine/hooks";
 const LOW_SCREEN = "(min-width: 35rem) and (max-height: 30rem) and (pointer: coarse)";
 
 /** What a game's page says to the web app around it (its ui/embed.ts). */
-type GameMessage = { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" };
+type GameMessage = { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" };
+
+const HEARD: readonly GameMessage["type"][] = ["cgl-picture", "cgl-leave", "cgl-feedback", "cgl-game"];
 
 /** Hears the game's page, on this origin and in a frame of this window. */
 function useGameMessages(onMessage: (message: GameMessage) => void): void {
@@ -18,7 +20,7 @@ function useGameMessages(onMessage: (message: GameMessage) => void): void {
       const from = event.source as Window | null;
       if (!from || from === window || from.parent !== window) return;
       const type = (event.data as { type?: unknown } | null)?.type;
-      if (type === "cgl-picture" || type === "cgl-leave") onMessage(event.data as GameMessage);
+      if (HEARD.some((heard) => heard === type)) onMessage(event.data as GameMessage);
     };
     window.addEventListener("message", listen);
     return () => window.removeEventListener("message", listen);
@@ -46,5 +48,19 @@ export function useGameNeedsRoom(sessionId: string | null): boolean {
 export function useLeaveGame(leave: () => void): void {
   useGameMessages((message) => {
     if (message.type === "cgl-leave") leave();
+  });
+}
+
+/** Opens the feedback form when the game's own button asks for it. */
+export function useGameAsksForFeedback(open: (() => void) | undefined): void {
+  useGameMessages((message) => {
+    if (message.type === "cgl-feedback") open?.();
+  });
+}
+
+/** Opens the game in the editor when the game's own button asks for it. */
+export function useGameAsksForItself(open: (() => void) | undefined): void {
+  useGameMessages((message) => {
+    if (message.type === "cgl-game") open?.();
   });
 }

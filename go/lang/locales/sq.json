@@ -715,10 +715,9 @@
         "summary": "Pyetje: {{questions}} · Përgjigje: {{responses}}"
       },
       "player": {
-        "button": "Komente",
         "consentNeeded": "Për të ruajtur komentet, jep pëlqimin ose hiqe shenjën te „{{option}}”.",
         "decline": "Nuk dua",
-        "includeSession": "Përfshi sesionin tim",
+        "includeSession": "Bashkëngjit një regjistër të hollësishëm të këtij sesioni",
         "later": "Më pyet më vonë:",
         "leaveWithout": "Dil pa komente",
         "minutes": "pas {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Përdorimi"
     },
-    "viewGame": "Shiko lojën",
     "workshop": {
       "inactive": {
         "description": "Ky workshop nuk është aktiv për momentin. Prit derisa drejtuesi i workshop-it ta aktivizojë përsëri.",
@@ -2559,7 +2557,6 @@
       "expand": "Zgjero",
       "feed": "Historiku",
       "fill": "{{share}}% · {{tokens}} nga {{window}} tokenë",
-      "hide": "Fshih vështrimin në AI",
       "images": "{{n}} imazhe",
       "label": "Vështrim në AI",
       "lastCarried": "bartur së fundi",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Kliko një bllok ose një lidhje në rrjedhën e procesit për të parë se çfarë bëri.",
       "role": "roli",
       "settingEmpty": "Loja e lë bosh këtë fushë.",
-      "show": "Shfaq vështrimin në AI",
       "snapshotAgree": "Prano dhe krijo",
       "snapshotConsent": "Pajtohem që biseda deri tani, përfshirë atë që kam shkruar unë, dhe të dhënat teknike të këtij sesioni të ruhen përgjithmonë, që operatori i kësaj faqeje të mund ta shqyrtojë problemin. Vetëm operatori mund t'i lexojë ato.",
       "snapshotCreate": "Krijo një pamje diagnostikimi",
@@ -2606,10 +2602,8 @@
       "unknown": "Kjo lojë ka përfunduar. Mund të lexosh ende gjithçka që u tha dhe të nisësh një lojë të re kur të duash."
     },
     "picture": {
-      "again": "Krijo sërish figura",
       "enlarge": "Zmadho figurën",
       "scene": "Figura e skenës",
-      "stop": "Mos krijo më figura të reja",
       "unavailable": "Me këtë çelës nuk ka figura"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Kthehu",
       "closeFeedback": "Mbyll formularin e komenteve",
+      "editGame": "Redakto lojën",
       "feedback": "Komente",
       "input": "Çfarë bën?",
       "pictures": "Figura",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Ndrysho madhësinë e rrjedhës dhe të detajeve",
       "resizePanels": "Ndrysho madhësinë e paneleve",
       "send": "Dërgo",
+      "settings": "Cilësimet",
       "theme": "Tema",
-      "title": "Loja · {{siteName}}"
+      "title": "Loja · {{siteName}}",
+      "viewGame": "Shiko lojën"
     },
     "settings": {
       "cover": "Imazhi i galerisë",

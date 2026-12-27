@@ -80,6 +80,8 @@ body[data-dragging="y"] { cursor: row-resize; }
   pointer-events: none;
 }
 
+.standing-image[hidden] { display: none; }
+
 .standing-image img {
   height: 100%;
   max-width: 100%;

@@ -715,10 +715,9 @@
         "summary": "Otázky: {{questions}} · Odpovede: {{responses}}"
       },
       "player": {
-        "button": "Spätná väzba",
         "consentNeeded": "Ak chcete spätnú väzbu uložiť, vyjadrite súhlas alebo zrušte začiarknutie „{{option}}“.",
         "decline": "Nechcem",
-        "includeSession": "Priložiť moju reláciu",
+        "includeSession": "Priložiť podrobný záznam tejto relácie",
         "later": "Opýtať sa neskôr:",
         "leaveWithout": "Odísť bez spätnej väzby",
         "minutes": "o {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Využitie"
     },
-    "viewGame": "Zobraziť hru",
     "workshop": {
       "inactive": {
         "description": "Tento workshop momentálne nie je aktívny. Počkajte, kým ho vedúci workshopu znova aktivuje.",
@@ -2559,7 +2557,6 @@
       "expand": "Rozbaliť",
       "feed": "História",
       "fill": "{{share}} % · {{tokens}} z {{window}} tokenov",
-      "hide": "Skryť pohľad do AI",
       "images": "obrázky: {{n}}",
       "label": "Pohľad do AI",
       "lastCarried": "naposledy prenesené",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Kliknite na blok alebo spojenie v priebehu a prečítajte si, čo urobil.",
       "role": "rola",
       "settingEmpty": "Hra toto nevypĺňa.",
-      "show": "Zobraziť pohľad do AI",
       "snapshotAgree": "Súhlasiť a vytvoriť",
       "snapshotConsent": "Súhlasím s tým, že sa doterajší rozhovor vrátane všetkého, čo v ňom píšem, a technické údaje o tejto relácii natrvalo uložia, aby prevádzkovateľ tohto webu mohol problém preveriť. Prečítať si ich môže len prevádzkovateľ.",
       "snapshotCreate": "Vytvoriť ladiacu snímku",
@@ -2606,10 +2602,8 @@
       "unknown": "Táto hra sa skončila. Stále si môžete prečítať všetko, čo bolo povedané, a kedykoľvek začať novú hru."
     },
     "picture": {
-      "again": "Znova vytvárať obrázky",
       "enlarge": "Zväčšiť obrázok",
       "scene": "Obrázok scény",
-      "stop": "Prestať vytvárať nové obrázky",
       "unavailable": "S týmto kľúčom nie sú obrázky k dispozícii"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Späť",
       "closeFeedback": "Zavrieť formulár spätnej väzby",
+      "editGame": "Upraviť hru",
       "feedback": "Spätná väzba",
       "input": "Čo urobíš?",
       "pictures": "Obrázky",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Zmeniť veľkosť priebehu a podrobností",
       "resizePanels": "Zmeniť veľkosť panelov",
       "send": "Odoslať",
+      "settings": "Nastavenia",
       "theme": "Vzhľad",
-      "title": "Hra · {{siteName}}"
+      "title": "Hra · {{siteName}}",
+      "viewGame": "Zobraziť hru"
     },
     "settings": {
       "cover": "Obrázok z galérie",

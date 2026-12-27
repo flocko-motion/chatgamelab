@@ -715,10 +715,9 @@
         "summary": "问题：{{questions}} · 答卷：{{responses}}"
       },
       "player": {
-        "button": "反馈",
         "consentNeeded": "要保存反馈，请表示同意，或取消勾选“{{option}}”。",
         "decline": "我不想填写",
-        "includeSession": "附上我的会话",
+        "includeSession": "附上本次会话的详细记录",
         "later": "稍后再问：",
         "leaveWithout": "不反馈直接离开",
         "minutes": "{{minutes}} 分钟后",
@@ -2178,7 +2177,6 @@
       },
       "title": "使用情况"
     },
-    "viewGame": "查看游戏",
     "workshop": {
       "inactive": {
         "description": "这个工作坊目前未启用。请等待工作坊负责人重新开启。",
@@ -2559,7 +2557,6 @@
       "expand": "展开",
       "feed": "历史记录",
       "fill": "{{share}}% · {{tokens}} / {{window}} Token",
-      "hide": "隐藏 AI 洞察",
       "images": "{{n}} 张图片",
       "label": "AI 洞察",
       "lastCarried": "最近传递",
@@ -2574,7 +2571,6 @@
       "pickBlock": "点击流程中的模块或连线，查看它执行了什么操作。",
       "role": "角色",
       "settingEmpty": "游戏未设置此项内容。",
-      "show": "显示 AI 洞察",
       "snapshotAgree": "同意并创建",
       "snapshotConsent": "我同意将到目前为止的对话（包括我写的内容）以及本次会话的技术细节永久保存，以便本网站的运营方调查问题。只有运营方可以阅读这些内容。",
       "snapshotCreate": "创建调试快照",
@@ -2606,10 +2602,8 @@
       "unknown": "此游戏已结束。你仍然可以阅读所有已说过的内容，并随时开始新游戏。"
     },
     "picture": {
-      "again": "重新生成图片",
       "enlarge": "放大图片",
       "scene": "场景图片",
-      "stop": "停止生成新图片",
       "unavailable": "此密钥不支持图片"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "返回",
       "closeFeedback": "关闭反馈表单",
+      "editGame": "编辑游戏",
       "feedback": "反馈",
       "input": "你要做什么？",
       "pictures": "图片",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "调整流程和详情的大小",
       "resizePanels": "调整面板大小",
       "send": "发送",
+      "settings": "设置",
       "theme": "主题",
-      "title": "游戏 · {{siteName}}"
+      "title": "游戏 · {{siteName}}",
+      "viewGame": "查看游戏"
     },
     "settings": {
       "cover": "图库图片",

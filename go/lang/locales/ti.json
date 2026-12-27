@@ -715,10 +715,9 @@
         "summary": "ሕቶታት: {{questions}} · መልስታት: {{responses}}"
       },
       "player": {
-        "button": "ርእይቶ",
         "consentNeeded": "ርእይቶኻ ንምቕማጥ ተሰማማዕ ወይ ነቲ ምልክት ካብ “{{option}}” ኣልግሶ።",
         "decline": "ኣይደልን",
-        "includeSession": "ክፍለ-ግዜይ ምስኡ ስደድ",
+        "includeSession": "ናይዚ ክፍለ-ግዜ ዝርዝር መዝገብ ምስኡ ስደድ",
         "later": "ደሓር ሕተተኒ፦",
         "leaveWithout": "ብዘይ ርእይቶ ውጻእ",
         "minutes": "ድሕሪ {{minutes}} ደቒቕ",
@@ -2178,7 +2177,6 @@
       },
       "title": "ኣጠቓቕማ"
     },
-    "viewGame": "ጸወታ ርአ",
     "workshop": {
       "inactive": {
         "description": "እዚ ዎርክሾፕ ሕጂ ኣይንቀሳቐስን ኣሎ። መራሒ ዎርክሾፕካ እንደገና ክሳብ ዘብርሆ ተጸበ።",
@@ -2559,7 +2557,6 @@
       "expand": "ዘርግሕ",
       "feed": "ታሪኽ",
       "fill": "{{share}}% · {{tokens}} ካብ {{window}} ቶከናት",
-      "hide": "ውሽጢ AI ሓብእ",
       "images": "{{n}} ስእልታት",
       "label": "ውሽጢ AI",
       "lastCarried": "ናይ መወዳእታ ዝተሸከሞ",
@@ -2574,7 +2571,6 @@
       "pickBlock": "ኣብ መስመር ስራሕ ብሎክ ወይ ሽቦ ጠውቕ፣ እንታይ ከም ዝገበረ ንምንባብ።",
       "role": "ተራ",
       "settingEmpty": "እቲ ጸወታ ነዚ ባዶ ይገድፎ።",
-      "show": "ውሽጢ AI ኣርኢ",
       "snapshotAgree": "ተሰማማዕን ፍጠርን",
       "snapshotConsent": "እቲ ክሳብ ሕጂ ዝተገብረ ዝርርብ፣ ኣነ ዝጸሓፍክዎ እውን ሓዊሱ፣ ከምኡ'ውን ቴክኒካዊ ዝርዝራት ናይዚ ክፍለ ግዜ ንቀጻሊ ክዕቀብ እሰማማዕ፣ ኣካያዲ ናይዚ ድሕረ-ገጽ ነቲ ጸገም ምእንቲ ክምርምሮ። እቲ ኣካያዲ ጥራይ ከንብቦ ይኽእል።",
       "snapshotCreate": "ቅጽበታዊ ስእሊ ምእራም ጌጋታት ፍጠር",
@@ -2606,10 +2602,8 @@
       "unknown": "እዚ ጸወታ ተወዲኡ። ኩሉ ዝተባህለ ክትንብብን መዓስ እውን ሓድሽ ጸወታ ክትጅምርን ትኽእል።"
     },
     "picture": {
-      "again": "ደጊምካ ስእልታት ስራሕ",
       "enlarge": "ስእሊ ኣግፍሕ",
       "scene": "ስእሊ ትርኢት",
-      "stop": "ሓደሽቲ ስእልታት ምስራሕ ደው ኣብል",
       "unavailable": "በዚ መፍትሕ ስእልታት የለዉን"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "ተመለስ",
       "closeFeedback": "ቅጥዒ ርእይቶ ዕጸው",
+      "editGame": "ጸወታ ኣርም",
       "feedback": "ርእይቶ",
       "input": "እንታይ ትገብር?",
       "pictures": "ስእልታት",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "ዓቐን መስርሕን ዝርዝራትን ቀይር",
       "resizePanels": "ዓቐን ክፍልታት ቀይር",
       "send": "ልኣኽ",
+      "settings": "ቅንብሮም",
       "theme": "ቅዲ",
-      "title": "ጸወታ · {{siteName}}"
+      "title": "ጸወታ · {{siteName}}",
+      "viewGame": "ጸወታ ርአ"
     },
     "settings": {
       "cover": "ስእሊ ጋለሪ",

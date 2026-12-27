@@ -715,10 +715,9 @@
         "summary": "Perguntas: {{questions}} · Respostas: {{responses}}"
       },
       "player": {
-        "button": "Feedback",
         "consentNeeded": "Para salvar seu feedback, concorde ou desmarque “{{option}}”.",
         "decline": "Não quero",
-        "includeSession": "Incluir minha sessão",
+        "includeSession": "Anexar um registro detalhado desta sessão",
         "later": "Perguntar mais tarde:",
         "leaveWithout": "Sair sem dar feedback",
         "minutes": "em {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Uso"
     },
-    "viewGame": "Ver jogo",
     "workshop": {
       "inactive": {
         "description": "Esta oficina não está ativa no momento. Aguarde até que o responsável pela oficina a ative novamente.",
@@ -2559,7 +2557,6 @@
       "expand": "Expandir",
       "feed": "Histórico",
       "fill": "{{share}}% · {{tokens}} de {{window}} tokens",
-      "hide": "Ocultar Visão da IA",
       "images": "{{n}} imagens",
       "label": "Visão da IA",
       "lastCarried": "último transportado",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Clique em um bloco ou conexão do fluxo para ver o que ele fez.",
       "role": "papel",
       "settingEmpty": "O jogo deixa isso vazio.",
-      "show": "Mostrar Visão da IA",
       "snapshotAgree": "Concordar e criar",
       "snapshotConsent": "Concordo que a conversa até agora, incluindo o que eu escrevi, e detalhes técnicos desta sessão sejam armazenados permanentemente, para que a pessoa ou entidade que opera este site possa investigar o problema. Somente ela pode lê-los.",
       "snapshotCreate": "Criar snapshot de depuração",
@@ -2606,10 +2602,8 @@
       "unknown": "Este jogo terminou. Você ainda pode ler tudo o que foi dito e iniciar um novo jogo quando quiser."
     },
     "picture": {
-      "again": "Voltar a criar imagens",
       "enlarge": "Ampliar a imagem",
       "scene": "Imagem da cena",
-      "stop": "Deixar de criar novas imagens",
       "unavailable": "Com esta chave não há imagens"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Voltar",
       "closeFeedback": "Fechar o formulário de feedback",
+      "editGame": "Editar jogo",
       "feedback": "Feedback",
       "input": "O que você faz?",
       "pictures": "Imagens",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Redimensionar o fluxo e os detalhes",
       "resizePanels": "Redimensionar os painéis",
       "send": "Enviar",
+      "settings": "Configurações",
       "theme": "Tema",
-      "title": "Jogo · {{siteName}}"
+      "title": "Jogo · {{siteName}}",
+      "viewGame": "Ver jogo"
     },
     "settings": {
       "cover": "Imagem da galeria",

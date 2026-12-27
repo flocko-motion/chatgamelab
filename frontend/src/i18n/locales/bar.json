@@ -715,10 +715,9 @@
         "summary": "Fragen: {{questions}} · Antwortn: {{responses}}"
       },
       "player": {
-        "button": "Feedback",
         "consentNeeded": "Zum Feedback speichan stimm zua oda duas Hackal bei „{{option}}“ weg.",
         "decline": "I mog ned",
-        "includeSession": "Mei Session mitschicka",
+        "includeSession": "Ausführlichs Protokoll vo dera Session mitschicka",
         "later": "Später frogn:",
         "leaveWithout": "Ohne Feedback geh",
         "minutes": "in {{minutes}} Min.",
@@ -2178,7 +2177,6 @@
       },
       "title": "Nutzung"
     },
-    "viewGame": "Spui anschaugn",
     "workshop": {
       "inactive": {
         "description": "Der Workshop is grad ned aktiv. Wart, bis dei Workshop-Leitung ihn wieder einschaltet.",
@@ -2559,7 +2557,6 @@
       "expand": "Aufklappen",
       "feed": "Verlauf",
       "fill": "{{share}} % · {{tokens}} vo {{window}} Tokens",
-      "hide": "KI-Einblick ausblendn",
       "images": "{{n}} Buidl",
       "label": "KI-Einblick",
       "lastCarried": "zletzt trogn",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Klick im Ablauf auf an Baustein oder a Verbindung, damitst siehst, wos dort passiert is.",
       "role": "Roin",
       "settingEmpty": "Des Spui lasst des leer.",
-      "show": "KI-Einblick zoagn",
       "snapshotAgree": "Zuastimma und erstelln",
       "snapshotConsent": "I bin einverstanden, dass des bisherige Gspräch, aa des, wos i gschriebn hob, und technische Details vo dera Sitzung dauerhaft gspeichert wern, damit da Betreiber vo dera Website dem Problem nachgeh ko. Nur da Betreiber ko des lesn.",
       "snapshotCreate": "Debug-Snapshot erstelln",
@@ -2606,10 +2602,8 @@
       "unknown": "Des Spui is aus. Du kannst ois, wos gsagt worn is, weiterhin nachlesen und jederzeit a neis Spui anfangen."
     },
     "picture": {
-      "again": "Wieda Buidl macha",
       "enlarge": "Buidl vagrößern",
       "scene": "Szenenbuidl",
-      "stop": "Koane neichn Buidl mehr macha",
       "unavailable": "Mit dem Schlüssl gibt's koane Buidl"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Zruck",
       "closeFeedback": "Feedback-Formular zuamacha",
+      "editGame": "Spui bearbeiten",
       "feedback": "Feedback",
       "input": "Wos duast?",
       "pictures": "Buidl",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Größ vom Oblauf und de Details ändern",
       "resizePanels": "Größ vo de Bereiche ändern",
       "send": "Schicka",
+      "settings": "Einstellungen",
       "theme": "Design",
-      "title": "Spui · {{siteName}}"
+      "title": "Spui · {{siteName}}",
+      "viewGame": "Spui anschaugn"
     },
     "settings": {
       "cover": "Galeriebild",

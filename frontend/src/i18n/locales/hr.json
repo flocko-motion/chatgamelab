@@ -715,10 +715,9 @@
         "summary": "Pitanja: {{questions}} · Odgovori: {{responses}}"
       },
       "player": {
-        "button": "Povratne informacije",
         "consentNeeded": "Da biste spremili povratne informacije, pristanite ili uklonite kvačicu kod „{{option}}”.",
         "decline": "Ne želim",
-        "includeSession": "Uključi moju sesiju",
+        "includeSession": "Priloži detaljan zapisnik ove sesije",
         "later": "Pitaj me kasnije:",
         "leaveWithout": "Napusti bez povratnih informacija",
         "minutes": "za {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Korištenje"
     },
-    "viewGame": "Prikaži igru",
     "workshop": {
       "inactive": {
         "description": "Ova radionica trenutačno nije aktivna. Pričekajte da je voditelj radionice ponovno uključi.",
@@ -2559,7 +2557,6 @@
       "expand": "Proširi",
       "feed": "Povijest",
       "fill": "{{share}} % · {{tokens}} od {{window}} tokena",
-      "hide": "Sakrij uvid u AI",
       "images": "{{n}} slika",
       "label": "Uvid u AI",
       "lastCarried": "zadnje preneseno",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Kliknite na blok ili vezu u tijeku rada kako biste vidjeli što je učinio.",
       "role": "uloga",
       "settingEmpty": "Igra ovo ostavlja praznim.",
-      "show": "Prikaži uvid u AI",
       "snapshotAgree": "Pristani i izradi",
       "snapshotConsent": "Pristajem na to da se dosadašnji razgovor, uključujući sve moje poruke, i tehnički podaci o ovoj sesiji trajno pohrane kako bi operator ove web-stranice mogao istražiti problem. Samo ih operator može čitati.",
       "snapshotCreate": "Izradi snimku za otklanjanje pogrešaka",
@@ -2606,10 +2602,8 @@
       "unknown": "Ova je igra završena. I dalje možete pročitati sve što je rečeno i započeti novu igru kad god želite."
     },
     "picture": {
-      "again": "Ponovno izrađuj slike",
       "enlarge": "Povećaj sliku",
       "scene": "Slika scene",
-      "stop": "Prestani izrađivati nove slike",
       "unavailable": "S ovim ključem nema slika"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Natrag",
       "closeFeedback": "Zatvori obrazac za povratne informacije",
+      "editGame": "Uredi igru",
       "feedback": "Povratne informacije",
       "input": "Što radite?",
       "pictures": "Slike",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Promijeni veličinu tijeka i pojedinosti",
       "resizePanels": "Promijeni veličinu ploča",
       "send": "Pošalji",
+      "settings": "Postavke",
       "theme": "Tema",
-      "title": "Igra · {{siteName}}"
+      "title": "Igra · {{siteName}}",
+      "viewGame": "Prikaži igru"
     },
     "settings": {
       "cover": "Slika iz galerije",

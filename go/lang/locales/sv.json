@@ -715,10 +715,9 @@
         "summary": "Frågor: {{questions}} · Inskickade svar: {{responses}}"
       },
       "player": {
-        "button": "Feedback",
         "consentNeeded": "För att spara din feedback behöver du godkänna detta eller avmarkera ”{{option}}”.",
         "decline": "Jag vill inte",
-        "includeSession": "Skicka med min session",
+        "includeSession": "Bifoga en detaljerad logg över den här sessionen",
         "later": "Fråga mig senare:",
         "leaveWithout": "Lämna utan feedback",
         "minutes": "om {{minutes}} min",
@@ -2178,7 +2177,6 @@
       },
       "title": "Användning"
     },
-    "viewGame": "Visa spel",
     "workshop": {
       "inactive": {
         "description": "Den här workshopen är inte aktiv just nu. Vänta tills din workshopledare aktiverar den igen.",
@@ -2559,7 +2557,6 @@
       "expand": "Fäll ut",
       "feed": "Historik",
       "fill": "{{share}} % · {{tokens}} av {{window}} token",
-      "hide": "Dölj AI-insikt",
       "images": "{{n}} bilder",
       "label": "AI-insikt",
       "lastCarried": "senast buret",
@@ -2574,7 +2571,6 @@
       "pickBlock": "Klicka på ett block eller en ledning i flödet för att se vad det gjorde.",
       "role": "roll",
       "settingEmpty": "Spelet lämnar detta tomt.",
-      "show": "Visa AI-insikt",
       "snapshotAgree": "Godkänn och skapa",
       "snapshotConsent": "Jag godkänner att samtalet hittills, även det jag själv har skrivit, och tekniska detaljer om den här sessionen sparas permanent, så att den som driver den här webbplatsen kan undersöka problemet. Bara den som driver webbplatsen kan läsa dem.",
       "snapshotCreate": "Skapa felsökningsögonblicksbild",
@@ -2606,10 +2602,8 @@
       "unknown": "Det här spelet är slut. Du kan fortfarande läsa allt som sades och starta ett nytt spel när du vill."
     },
     "picture": {
-      "again": "Skapa bilder igen",
       "enlarge": "Förstora bilden",
       "scene": "Scenbild",
-      "stop": "Sluta skapa nya bilder",
       "unavailable": "Med den här nyckeln finns inga bilder"
     },
     "pipeline": {
@@ -2684,6 +2678,7 @@
     "screen": {
       "back": "Tillbaka",
       "closeFeedback": "Stäng feedbackformuläret",
+      "editGame": "Redigera spel",
       "feedback": "Feedback",
       "input": "Vad gör du?",
       "pictures": "Bilder",
@@ -2691,8 +2686,10 @@
       "resizeInsights": "Ändra storlek på flödet och detaljerna",
       "resizePanels": "Ändra storlek på panelerna",
       "send": "Skicka",
+      "settings": "Inställningar",
       "theme": "Tema",
-      "title": "Spel · {{siteName}}"
+      "title": "Spel · {{siteName}}",
+      "viewGame": "Visa spel"
     },
     "settings": {
       "cover": "Galleribild",

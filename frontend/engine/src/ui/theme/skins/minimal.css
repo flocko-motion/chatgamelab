@@ -34,7 +34,13 @@ main[data-preset="minimal"] .game-title strong {
   letter-spacing: -0.01em;
 }
 
-main[data-preset="minimal"] .game-tools select {
+/* The bar's glass has nothing to blur behind its menu, so the menu is solid. */
+main[data-preset="minimal"] .settings-menu {
+  background: #fbfbfd;
+  border-color: var(--skin-hairline);
+}
+
+main[data-preset="minimal"] .menu-row select {
   border: 0;
   background: rgba(0, 0, 0, 0.05);
   border-radius: 7px;
