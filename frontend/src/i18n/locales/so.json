@@ -2657,6 +2657,7 @@
       "connecting": "Relay: ma shaqaynayo"
     },
     "screen": {
+      "back": "Dib u noqo",
       "input": "Maxaad samaynaysaa?",
       "pictures": "Sawirro",
       "pipeline": "hab-socod",

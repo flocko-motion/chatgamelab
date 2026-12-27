@@ -2657,6 +2657,7 @@
       "connecting": "릴레이: 실행 중이 아님"
     },
     "screen": {
+      "back": "뒤로",
       "input": "무엇을 할까?",
       "pictures": "그림",
       "pipeline": "처리 흐름",

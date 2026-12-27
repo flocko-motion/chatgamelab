@@ -24,11 +24,13 @@ export function engineRoot(): URL {
 /**
  * The playback-engine's address for a session the web app has opened, in the
  * player's language. Push-to-talk travels through this browser's memory
- * (`lib/remembered.ts`), which a link's `?ptt=` sets.
+ * (`lib/remembered.ts`), which a link's `?ptt=` sets. With `back`, the page
+ * offers a way out where the top bar is hidden.
  */
-export function playbackURL(sessionId: string, language: string): string {
+export function playbackURL(sessionId: string, language: string, back: boolean): string {
   const url = new URL("playback-engine/", engineRoot());
   url.searchParams.set("session", sessionId);
   url.searchParams.set("lang", language);
+  if (back) url.searchParams.set("back", "1");
   return url.toString();
 }

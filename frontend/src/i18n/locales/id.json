@@ -2657,6 +2657,7 @@
       "connecting": "Relay: tidak berjalan"
     },
     "screen": {
+      "back": "Kembali",
       "input": "Apa yang kamu lakukan?",
       "pictures": "Gambar",
       "pipeline": "alur",

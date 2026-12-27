@@ -9,7 +9,7 @@ import { explain, holdsToTalk, narration } from "../state.js";
 import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
-import { mountEmbed } from "./embed.js";
+import { mountEmbed, tellPlatform } from "./embed.js";
 import { sessionAddress } from "../embed.js";
 import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
@@ -192,7 +192,14 @@ const view = new View({
     tabs.select("usage");
   },
   onEdgeClick: (from, to, kind) => pick(() => details.showEdge(from, to, kind)),
+  onEnlarged: (open) => tellPlatform({ type: "cgl-picture", open }),
 });
+
+// The way out of the game, for a player the web app has somewhere to take
+// (`?back`); it shows where the web app hides its own bar (low.css).
+const back = required<HTMLButtonElement>("#back");
+back.hidden = !params.has("back");
+back.addEventListener("click", () => tellPlatform({ type: "cgl-leave" }));
 
 const insights = new Insights({
   toggle: required<HTMLButtonElement>("#insights-toggle"),

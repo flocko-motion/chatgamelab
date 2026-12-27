@@ -2657,6 +2657,7 @@
       "connecting": "Relay: nie działa"
     },
     "screen": {
+      "back": "Wstecz",
       "input": "Co robisz?",
       "pictures": "Obrazy",
       "pipeline": "przebieg",

@@ -2657,6 +2657,7 @@
       "connecting": "Релеј: није покренут"
     },
     "screen": {
+      "back": "Назад",
       "input": "Шта радиш?",
       "pictures": "Слике",
       "pipeline": "ток",

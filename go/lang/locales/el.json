@@ -2657,6 +2657,7 @@
       "connecting": "Relay: δεν εκτελείται"
     },
     "screen": {
+      "back": "Πίσω",
       "input": "Τι κάνεις;",
       "pictures": "Εικόνες",
       "pipeline": "ροή",

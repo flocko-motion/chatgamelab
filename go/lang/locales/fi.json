@@ -2657,6 +2657,7 @@
       "connecting": "Relay: ei käynnissä"
     },
     "screen": {
+      "back": "Takaisin",
       "input": "Mitä teet?",
       "pictures": "Kuvat",
       "pipeline": "kulku",

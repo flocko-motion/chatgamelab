@@ -2657,6 +2657,7 @@
       "connecting": "Relay: kjører ikke"
     },
     "screen": {
+      "back": "Tilbake",
       "input": "Hva gjør du?",
       "pictures": "Bilder",
       "pipeline": "forløp",

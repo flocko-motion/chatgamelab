@@ -2657,6 +2657,7 @@
       "connecting": "Relay: lafft ned"
     },
     "screen": {
+      "back": "Zruck",
       "input": "Wos duast?",
       "pictures": "Buidl",
       "pipeline": "Oblauf",

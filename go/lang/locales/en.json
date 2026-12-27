@@ -2433,6 +2433,7 @@
       "again": "Make pictures again"
     },
     "screen": {
+      "back": "Back",
       "pictures": "Pictures",
       "title": "Game · {{siteName}}",
       "theme": "Theme",

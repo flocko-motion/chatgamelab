@@ -19,6 +19,8 @@ export interface AppLayoutProps {
   background?: string;
   transparentFooter?: boolean;
   darkMode?: boolean;
+  /** Gives the page the header's room too; the header keeps its state for when it returns. */
+  hideHeader?: boolean;
 }
 
 const HEADER_HEIGHT = { base: 60, sm: 80 } as const;
@@ -39,18 +41,19 @@ export function AppLayout({
   background = "#ffffff",
   transparentFooter = false,
   darkMode = false,
+  hideHeader = false,
 }: AppLayoutProps) {
   const { isMobile } = useResponsiveDesign();
   const isAuthenticated = variant === "authenticated";
 
   return (
     <AppShell
-      header={isAuthenticated ? { height: HEADER_HEIGHT } : undefined}
+      header={isAuthenticated ? { height: HEADER_HEIGHT, collapsed: hideHeader } : undefined}
       footer={darkMode ? undefined : { height: { base: 0, sm: FOOTER_HEIGHT.sm } }}
       padding={darkMode ? 0 : { base: "sm", sm: "md" }}
       style={{
         background,
-        minHeight: "100vh",
+        minHeight: "100dvh",
       }}
     >
       {isAuthenticated && <AppHeader navItems={navItems} {...headerProps} />}
@@ -58,7 +61,9 @@ export function AppLayout({
       <AppShell.Main
         pt={
           isAuthenticated
-            ? darkMode
+            ? hideHeader
+              ? 0
+              : darkMode
               ? { base: HEADER_HEIGHT.base, sm: HEADER_HEIGHT.sm }
               : { base: HEADER_HEIGHT.base + 10, sm: HEADER_HEIGHT.sm + 20 }
             : { base: "sm", sm: "md" }
@@ -69,7 +74,7 @@ export function AppLayout({
             ? {
                 display: "flex",
                 flexDirection: "column",
-                height: "100vh",
+                height: "100dvh",
                 overflow: "hidden",
               }
             : undefined
