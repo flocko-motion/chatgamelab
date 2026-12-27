@@ -555,6 +555,13 @@
     "back": "Wstecz",
     "cancel": "Anuluj",
     "close": "Zamknij",
+    "connection": {
+      "retry": "Spróbuj ponownie",
+      "stillAway": "Nadal nie można połączyć się z serwerem.",
+      "title": "Brak połączenia z serwerem",
+      "unavailable": "Serwer w tej chwili nie odpowiada.",
+      "unreachable": "Nie można połączyć się z serwerem. Sprawdź połączenie z internetem."
+    },
     "copyGame": "Skopiuj grę",
     "copyVersion": "Kopiuj wersję",
     "costs": {

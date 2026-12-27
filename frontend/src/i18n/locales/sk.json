@@ -555,6 +555,13 @@
     "back": "Späť",
     "cancel": "Zrušiť",
     "close": "Zavrieť",
+    "connection": {
+      "retry": "Skúsiť znova",
+      "stillAway": "Server je stále nedostupný.",
+      "title": "Žiadne pripojenie k serveru",
+      "unavailable": "Server momentálne neodpovedá.",
+      "unreachable": "Server nie je dostupný. Skontrolujte pripojenie na internet."
+    },
     "copyGame": "Kopírovať hru",
     "copyVersion": "Kopírovať verziu",
     "costs": {

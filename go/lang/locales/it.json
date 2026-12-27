@@ -555,6 +555,13 @@
     "back": "Indietro",
     "cancel": "Annulla",
     "close": "Chiudi",
+    "connection": {
+      "retry": "Riprova",
+      "stillAway": "Il server è ancora irraggiungibile.",
+      "title": "Nessuna connessione al server",
+      "unavailable": "Il server al momento non risponde.",
+      "unreachable": "Impossibile raggiungere il server. Controlla la tua connessione a Internet."
+    },
     "copyGame": "Copia gioco",
     "copyVersion": "Copia versione",
     "costs": {

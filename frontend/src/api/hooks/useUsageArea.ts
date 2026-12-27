@@ -1,7 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
-import type { Error as ApiError, UsageCounts, UsagePeopleResp } from "../generated/api.gen";
+import type { UsageCounts, UsagePeopleResp } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /**
  * An area of the usage page and its period: the whole site without ids, an

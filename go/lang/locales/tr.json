@@ -555,6 +555,13 @@
     "back": "Geri",
     "cancel": "İptal",
     "close": "Kapat",
+    "connection": {
+      "retry": "Tekrar dene",
+      "stillAway": "Sunucuya hâlâ ulaşılamıyor.",
+      "title": "Sunucuya bağlantı yok",
+      "unavailable": "Sunucu şu anda yanıt vermiyor.",
+      "unreachable": "Sunucuya ulaşılamıyor. Lütfen internet bağlantınızı kontrol edin."
+    },
     "copyGame": "Oyunu Kopyala",
     "copyVersion": "Sürümü kopyala",
     "costs": {

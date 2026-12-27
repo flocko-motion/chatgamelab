@@ -249,7 +249,8 @@ alongside the game itself:
 = The platform
 
 The platform is the website around the games: where people sign in, write games,
-run workshops and play.
+run workshops and play. While the server can't be reached, it waits, and then
+carries on where it was.
 
 == Roles
 

@@ -1,4 +1,4 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
 import { apiLogger } from "@/config/logger";
@@ -6,7 +6,6 @@ import { queryKeys } from "../queryKeys";
 import type {
   UserView,
   UserStatsView,
-  Error as ApiError,
   UserSecretsView,
   UpdateMyTextReq,
   UpdateUserReq,
@@ -14,6 +13,7 @@ import type {
   UserFilter,
   UserSort,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import type { TextChoice } from "./usePlay";
 import { useEntityList, type List, type ListPreset } from "../lists";
 

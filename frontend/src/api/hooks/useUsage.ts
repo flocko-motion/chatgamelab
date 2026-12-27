@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
-import type { Error as ApiError, UsageGroup, UsagePurpose, UsageSum } from "../generated/api.gen";
+import type { UsageGroup, UsagePurpose, UsageSum } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /**
  * What the usage query sums: every field narrows it, `groupBy` splits the

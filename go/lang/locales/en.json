@@ -214,6 +214,13 @@
     }
   },
   "common": {
+    "connection": {
+      "title": "No connection to the server",
+      "unreachable": "The server can't be reached. Check your internet connection.",
+      "unavailable": "The server isn't responding right now.",
+      "stillAway": "The server still can't be reached.",
+      "retry": "Retry"
+    },
     "actions": "Actions",
     "admin": {
       "verifiedPages": {

@@ -6,6 +6,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { Auth0Provider } from "@auth0/auth0-react";
 import { ErrorBoundary } from "@/common/components/ErrorBoundary";
+import { ConnectionOverlay } from "@/common/components/ConnectionOverlay";
 import { GlobalErrorModal } from "@/common/components/GlobalErrorModal";
 
 import { mantineTheme } from "../config/mantineTheme";
@@ -44,6 +45,7 @@ export function AppProviders() {
       <SignInProvider>
         <MantineProvider theme={mantineTheme} forceColorScheme="light">
           <ErrorBoundary>
+            <ConnectionOverlay />
             <ModalsProvider>
               <Notifications />
               <GlobalErrorModal />

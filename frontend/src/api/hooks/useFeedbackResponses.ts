@@ -1,17 +1,17 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { ErrorCodes, extractErrorCode } from "@/common/types/errorCodes";
 import { handleApiError } from "@/config/queryClient";
-import { api } from "../client/api";
-import { rawRequest } from "../client/raw";
+import { api } from "../generated/api.gen";
+import { clientFetch } from "../generated/connection.gen";
 import { queryKeys } from "../queryKeys";
 import type {
-  Error as ApiError,
   FeedbackResponseChoicesView,
   FeedbackResponseDetailView,
   FeedbackResponsesDeletedResp,
   FeedbackResponseSort,
   FeedbackResponseView,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { listParams, useEntityList, type List, type ListPreset } from "../lists";
 
 /** An order of the response list (the server's enum). */
@@ -119,7 +119,7 @@ export function useExportFeedback() {
     mutationFn: ({ filter = [], search }) => {
       const query = new URLSearchParams(filter.map((f) => ["filter", f]));
       if (search) query.set("search", search);
-      return rawRequest(`/api/feedback/responses/zip?${query}`).then((r) => r.blob());
+      return clientFetch(`/api/feedback/responses/zip?${query}`).then((r) => r.blob());
     },
     onError: handleApiError,
   });

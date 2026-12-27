@@ -261,6 +261,24 @@ That floor is enforced automatically.
   settings beside starting and continuing, and the session's creation
   refuses adapted prompts to anyone else.
 
+### The API client carries calls through a lost connection (#627)
+
+- **schemaf's generated client owns the connection.** It holds a call while
+  the server is away and sends it again, a write under one idempotency key,
+  so the server runs it once. Every call goes through it, file uploads and
+  downloads included (`clientFetch`); nothing in the web app calls `fetch`.
+- **TanStack Query neither retries nor pauses for the network.** It repeats a
+  query once after a server error, and never a mutation: a repeat would be a
+  new call with a new key.
+- **One overlay follows the connection's state**, a modal `<dialog>`, so the
+  browser itself freezes the page behind it, the game's frame included, and
+  the page stays mounted.
+- **Stored answers live in the server's memory**: a write interrupted by a
+  restart may run again.
+- **What still fails is typed** (`ApiError`, `ServerError`,
+  `ConnectionLostError`); `errorCodeOf` is the one place that turns it into
+  the code whose text the user reads.
+
 ### Node-built code is built where Go compiles it (#652)
 
 - **Node-built code that Go embeds is frontend code.** The playback-engine's

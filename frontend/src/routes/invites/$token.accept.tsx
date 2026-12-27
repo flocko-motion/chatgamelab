@@ -24,7 +24,7 @@ import { useAuth, rememberGuestCode } from "@/providers/AuthProvider";
 import { ROUTES } from "@/common/routes/routes";
 import { ErrorCodes } from "@/common/types/errorCodes";
 import { buildShareUrl } from "@/common/lib/url";
-import type { AcceptInviteResp, InviteCardView } from "@/api/types";
+import { ApiError, ServerError, type AcceptInviteResp, type InviteCardView } from "@/api/types";
 import { markWorkshopModeEntered } from "@/features/my-workshop/lib/infoModal";
 import { SiteLogo } from "@components/SiteLogo";
 
@@ -64,12 +64,6 @@ function InvitePageLayout({
   );
 }
 
-/** The status and error body of a failed API call; no status for a network failure. */
-function failure(err: unknown): { status?: number; body: { code?: string; error?: string } } {
-  const res = err as { status?: number; error?: { code?: string; error?: string } } | null;
-  return { status: res?.status, body: res?.error ?? {} };
-}
-
 interface InviteDetails {
   id: string;
   workshopId?: string;
@@ -104,22 +98,19 @@ function AcceptInvitePage() {
   const [error, setError] = useState<string | null>(null);
   const [isAccepting, setIsAccepting] = useState(false);
 
-  // status >= 500 carries a raw English server sentence; never show that to a
+  // A server error carries a raw English server sentence; never show that to a
   // Guest, who may be a teenager on a phone.
-  const acceptErrorMessage = (
-    errorData: { code?: string; error?: string },
-    status?: number,
-  ) => {
-    if (errorData.code === ErrorCodes.TOKEN_LOCKED) {
+  const acceptErrorMessage = (refusal: ApiError) => {
+    if (refusal.code === ErrorCodes.TOKEN_LOCKED) {
       return t("invites.errors.tokenLocked");
     }
-    if (errorData.code === ErrorCodes.GUEST_STAYS) {
+    if (refusal.code === ErrorCodes.GUEST_STAYS) {
       return t("invites.errors.guestStays");
     }
-    if (status !== undefined && status >= 500) {
+    if (refusal instanceof ServerError) {
       return t("invites.errors.acceptFailed");
     }
-    return errorData.error || t("invites.errors.acceptFailed");
+    return refusal.message || t("invites.errors.acceptFailed");
   };
 
   // Get current workshop info if user is a Guest
@@ -136,13 +127,12 @@ function AcceptInvitePage() {
         try {
           data = await fetchInvite(token);
         } catch (err) {
-          const { status, body } = failure(err);
-          if (status === undefined) throw err;
-          if (body.code === ErrorCodes.TOKEN_LOCKED) {
+          if (!(err instanceof ApiError)) throw err;
+          if (err.code === ErrorCodes.TOKEN_LOCKED) {
             setError(t("invites.errors.tokenLocked"));
-          } else if (status === 404) {
+          } else if (err.status === 404) {
             setError(t("invites.errors.notFound"));
-          } else if (body.code === "invite_expired") {
+          } else if (err.code === "invite_expired") {
             setError(t("invites.errors.expired"));
           } else {
             setError(t("invites.errors.loadFailed"));
@@ -218,15 +208,14 @@ function AcceptInvitePage() {
       try {
         result = await acceptInvite(token);
       } catch (err) {
-        const { status, body } = failure(err);
-        if (status === undefined) throw err;
+        if (!(err instanceof ApiError)) throw err;
         // Being recognised makes a new answer possible: "you are already in this
         // workshop". That is not a failure - send them where they wanted to go.
-        if (body.code === ErrorCodes.CONFLICT) {
+        if (err.code === ErrorCodes.CONFLICT) {
           navigate({ to: ROUTES.MY_WORKSHOP as "/" });
           return;
         }
-        setError(acceptErrorMessage(body, status));
+        setError(acceptErrorMessage(err));
         setState("error");
         return;
       }
@@ -313,9 +302,8 @@ function AcceptInvitePage() {
         try {
           await acceptInvite(token);
         } catch (err) {
-          const { status, body } = failure(err);
-          if (status === undefined) throw err;
-          setError(acceptErrorMessage(body, status));
+          if (!(err instanceof ApiError)) throw err;
+          setError(acceptErrorMessage(err));
           setState("error");
           return;
         }

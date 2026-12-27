@@ -1,10 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
 import type {
   CreateInstitutionReq,
-  Error as ApiError,
   MemberSort,
   OrganisationFilter,
   OrganisationSort,
@@ -12,6 +11,7 @@ import type {
   UpdateInstitutionReq,
   UserView,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListPreset } from "../lists";
 
 /** A filter of the organisation list (the server's enum): `recentlyRegistered` keeps those registered in the last two weeks. */

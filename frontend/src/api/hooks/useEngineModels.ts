@@ -1,16 +1,16 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
 import { queryKeys } from "../queryKeys";
 import type {
   AssignEngineModelReq,
   EngineModelsResp,
-  Error as ApiError,
   ProbeEngineModelReq,
   ProbeEngineModelResp,
   ResetEngineModelsReq,
   SetEngineModelEntryReq,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /** The engine's models and model table, per platform (admin only). */
 export function useEngineModels() {

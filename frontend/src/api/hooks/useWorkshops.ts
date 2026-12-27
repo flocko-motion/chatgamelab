@@ -1,5 +1,5 @@
-import { api } from "../client/api";
-import { rawRequest } from "../client/raw";
+import { api } from "../generated/api.gen";
+import { clientFetch } from "../generated/connection.gen";
 import {
   useQuery,
   useMutation,
@@ -7,7 +7,6 @@ import {
 } from "@tanstack/react-query";
 import { queryKeys } from "../queryKeys";
 import type {
-  Error as ApiError,
   PublicWorkshopPage,
   PublicWorkshopLink,
   ParticipantSort,
@@ -18,6 +17,7 @@ import type {
   WorkshopSort,
   WorkshopView,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListPreset } from "../lists";
 
 /** One workshop, or null without an id; `useParticipants` shares the query. */
@@ -376,7 +376,7 @@ export function usePublicWorkshop(slug: string) {
 export function usePublicWorkshopGameFile() {
   return useMutation<Blob, ApiError, { slug: string; gameId: string }>({
     mutationFn: ({ slug, gameId }) =>
-      rawRequest(`/api/public/workshops/${encodeURIComponent(slug)}/games/${gameId}/cgl`).then((r) => r.blob()),
+      clientFetch(`/api/public/workshops/${encodeURIComponent(slug)}/games/${gameId}/cgl`).then((r) => r.blob()),
     retry: false,
   });
 }

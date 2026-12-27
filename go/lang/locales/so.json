@@ -555,6 +555,13 @@
     "back": "Dib u noqo",
     "cancel": "Jooji",
     "close": "Xir",
+    "connection": {
+      "retry": "Isku day mar kale",
+      "stillAway": "Weli lama gaadhi karo server-ka.",
+      "title": "Lama xiriiri karo server-ka",
+      "unavailable": "Server-ku hadda ma jawaabayo.",
+      "unreachable": "Lama gaadhi karo server-ka. Fadlan hubi xiriirkaaga internetka."
+    },
     "copyGame": "Nuqul Ciyaarta",
     "copyVersion": "Koobiyee nooca",
     "costs": {

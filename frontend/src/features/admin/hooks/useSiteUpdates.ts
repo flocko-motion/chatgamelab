@@ -10,6 +10,7 @@ import {
   useRequestUpgrade,
   useUpdates,
   type CheckMark,
+  type CheckRefused,
 } from "@/api/hooks";
 
 // The run host takes one check a minute.
@@ -51,9 +52,9 @@ export function useSiteUpdates() {
     checkRunning(state) || check.isPending || (checkAwaited !== null && !checkHandled(state, checkAwaited));
 
   // When a check is taken again: a minute after the last one finished, or
-  // when the run host's Retry-After says.
+  // after a refusal.
   const [retryAt, setRetryAt] = useState<number | null>(null);
-  const [refused, setRefused] = useState<"check_running" | "check_too_soon" | null>(null);
+  const [refused, setRefused] = useState<CheckRefused | null>(null);
   const lastFinished = state?.check?.finished ? Date.parse(state.check.finished) : NaN;
   const nextCheckAt = Math.max(
     Number.isFinite(lastFinished) ? lastFinished + CHECK_INTERVAL_MS : 0,
@@ -78,9 +79,9 @@ export function useSiteUpdates() {
       onError: (error) => {
         const r = checkRefused(error);
         if (!r) return;
-        setRefused(r.code);
+        setRefused(r);
         setNow(Date.now());
-        setRetryAt(Date.now() + (r.retryAfter ?? CHECK_INTERVAL_MS / 1000) * 1000);
+        setRetryAt(Date.now() + CHECK_INTERVAL_MS);
       },
     });
   };

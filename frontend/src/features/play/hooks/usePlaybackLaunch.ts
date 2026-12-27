@@ -11,7 +11,7 @@ import {
   type PlayTarget,
   type StartWishes,
 } from "@/api/hooks";
-import type { PlayOptionsResp } from "@/api/types";
+import { ApiError, type PlayOptionsResp } from "@/api/types";
 import {
   blocksContinue,
   problemFromError,
@@ -143,7 +143,7 @@ export function usePlaybackLaunch(
         toSession(id, true);
         return null;
       } catch (thrown) {
-        return { kind: "refused", problem: await problemFromError(thrown), when: "start" };
+        return { kind: "refused", problem: problemFromError(thrown), when: "start" };
       }
     },
     [create, language, toSession],
@@ -155,7 +155,7 @@ export function usePlaybackLaunch(
       try {
         return { kind: "ready", what, options: await fetchPlayOptions(what) };
       } catch (thrown) {
-        return { kind: "refused", problem: await problemFromError(thrown), when: "start" };
+        return { kind: "refused", problem: problemFromError(thrown), when: "start" };
       }
     },
     [fetchPlayOptions],
@@ -193,10 +193,10 @@ export function usePlaybackLaunch(
     async function launchGame(id: string): Promise<void> {
       const [next, session] = await Promise.all([
         toStart({ game: id }),
-        fetchGameSession(id).catch(async (thrown): Promise<LaunchView> => ({
+        fetchGameSession(id).catch((thrown): LaunchView => ({
           // Not known is not none: a new game would replace a session unasked.
           kind: "refused",
-          problem: await problemFromError(thrown),
+          problem: problemFromError(thrown),
           when: "start",
         })),
         // The panel shows the game: read by now, it comes up whole.
@@ -224,7 +224,7 @@ export function usePlaybackLaunch(
         // A token that opens nothing is not found: the link is not (any more) playable.
         show({
           kind: "refused",
-          problem: thrown instanceof Response ? "denied" : "offline",
+          problem: thrown instanceof ApiError ? "denied" : "offline",
           when: "start",
         });
         return;

@@ -1,8 +1,7 @@
 import i18n from "../../i18n";
 import {
   ErrorCodes,
-  extractErrorCode,
-  extractRawErrorCode,
+  errorCodeOf,
   isKnownErrorCode,
   type ErrorCode,
 } from "../types/errorCodes";
@@ -260,37 +259,9 @@ export function translateErrorCode(code: string): TranslatedError {
   };
 }
 
-/**
- * Translate an API error object to user-friendly text.
- * Automatically extracts the error code from the error object.
- */
+/** Translate a failed call's error to user-friendly text. */
 export function translateError(error: unknown): TranslatedError {
-  const knownCode = extractErrorCode(error);
-  const rawCode = extractRawErrorCode(error);
-
-  if (knownCode) {
-    return translateErrorCode(knownCode);
-  }
-
-  if (rawCode) {
-    // Unknown code - show generic with hint
-    return {
-      title: i18n.t("errors:titles.error"),
-      message: `${i18n.t("errors:generic")} (${rawCode})`,
-      color: "red",
-      code: rawCode,
-      isKnown: false,
-    };
-  }
-
-  // No error code at all
-  return {
-    title: i18n.t("errors:titles.error"),
-    message: i18n.t("errors:generic"),
-    color: "red",
-    code: null,
-    isKnown: false,
-  };
+  return translateErrorCode(errorCodeOf(error));
 }
 
 /**

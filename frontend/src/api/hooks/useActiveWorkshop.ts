@@ -1,7 +1,8 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "../queryKeys";
-import type { GetCurrentUserResp, Error as ApiError } from "../generated/api.gen";
+import type { GetCurrentUserResp } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 // Mutation key for deduplication
 const MUTATION_KEY = ["setActiveWorkshop"] as const;

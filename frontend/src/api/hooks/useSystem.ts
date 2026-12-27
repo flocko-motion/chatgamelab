@@ -1,4 +1,4 @@
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
 import { queryKeys } from "../queryKeys";
@@ -7,13 +7,13 @@ import type {
   PlatformInfo,
   ThemeInfo,
   SystemSettings,
-  Error as ApiError,
   GetVersionResp,
   UpdateSystemSettingsReq,
   SendTestMailResp,
   SystemConstraintsResp,
   SchemafUpdateState,
 } from "../generated/api.gen";
+import { ApiError } from "../generated/connection.gen";
 
 // Platforms hook (requires authentication)
 export function usePlatforms() {
@@ -190,8 +190,8 @@ export function checkHandled(state: SchemafUpdateState | undefined, mark: CheckM
  * The site's running version, the versions it may upgrade to and the state of
  * the last upgrade and check. Polled while an upgrade or a check runs, and
  * while the upgrade to `awaiting` or the check asked for at `checkAwaited` is
- * not handled yet: the server restarts during an upgrade, so failed polls are
- * expected then.
+ * not handled yet: the server restarts during an upgrade, and the client holds
+ * the poll until it is back.
  */
 export function useUpdates(awaiting: string | null = null, checkAwaited: CheckMark | null = null) {
   return useQuery<SchemafUpdateState, ApiError>({
@@ -204,25 +204,16 @@ export function useUpdates(awaiting: string | null = null, checkAwaited: CheckMa
         (checkAwaited !== null && !checkHandled(data, checkAwaited));
       return waiting || upgradeRunning(data) || checkRunning(data) ? UPDATES_POLL_MS : false;
     },
-    retry: awaiting !== null ? true : 3,
   });
 }
 
-/** The run host refused a check for now: one runs, or the last is too recent. */
-export interface CheckRefused {
-  code: "check_running" | "check_too_soon";
-  /** Seconds until a check is taken again, from the answer's Retry-After. */
-  retryAfter?: number;
-}
+/** Why the run host refused a check for now: one runs, or the last is too recent. */
+export type CheckRefused = "check_running" | "check_too_soon";
 
-/** A refused check, out of the error a check request failed with; null for any other error. */
+/** Why a check request was refused, out of the error it failed with; null for any other error. */
 export function checkRefused(error: unknown): CheckRefused | null {
-  if (!error || typeof error !== "object") return null;
-  const r = error as { error?: { code?: string }; headers?: Headers };
-  const code = r.error?.code;
-  if (code !== "check_running" && code !== "check_too_soon") return null;
-  const seconds = Number(r.headers?.get?.("Retry-After"));
-  return { code, retryAfter: Number.isFinite(seconds) && seconds > 0 ? seconds : undefined };
+  if (!(error instanceof ApiError)) return null;
+  return error.code === "check_running" || error.code === "check_too_soon" ? error.code : null;
 }
 
 /**

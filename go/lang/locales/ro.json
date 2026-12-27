@@ -555,6 +555,13 @@
     "back": "Înapoi",
     "cancel": "Anulează",
     "close": "Închide",
+    "connection": {
+      "retry": "Încearcă din nou",
+      "stillAway": "Serverul tot nu poate fi accesat.",
+      "title": "Nicio conexiune la server",
+      "unavailable": "Serverul nu răspunde momentan.",
+      "unreachable": "Serverul nu poate fi accesat. Verifică-ți conexiunea la internet."
+    },
     "copyGame": "Copiază jocul",
     "copyVersion": "Copiază versiunea",
     "costs": {

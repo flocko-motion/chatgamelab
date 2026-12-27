@@ -555,6 +555,13 @@
     "back": "Takaisin",
     "cancel": "Peruuta",
     "close": "Sulje",
+    "connection": {
+      "retry": "Yritä uudelleen",
+      "stillAway": "Palvelimeen ei vieläkään saada yhteyttä.",
+      "title": "Ei yhteyttä palvelimeen",
+      "unavailable": "Palvelin ei vastaa juuri nyt.",
+      "unreachable": "Palvelimeen ei saada yhteyttä. Tarkista internetyhteytesi."
+    },
     "copyGame": "Kopioi peli",
     "copyVersion": "Kopioi versio",
     "costs": {

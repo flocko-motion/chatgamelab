@@ -1,3 +1,5 @@
+import { ApiError, ConnectionLostError, ServerError } from "@/api/types";
+
 /**
  * Centralized backend error codes.
  * These match the error codes defined in the Go backend.
@@ -71,74 +73,43 @@ export function isKnownErrorCode(code: string): code is ErrorCode {
   return Object.values(ErrorCodes).includes(code as ErrorCode);
 }
 
-/**
- * Extract error code from various error shapes.
- * Handles API client HttpResponse.error, direct error objects, and nested patterns.
- * Note: HttpResponse extends fetch Response which has a `type` property (e.g., "cors")
- * that we must NOT use - we only want the API error's code/type.
- */
-export function extractErrorCode(error: unknown): ErrorCode | null {
-  if (!error || typeof error !== "object") return null;
-
-  // API client HttpResponse pattern: { error: { code, message, type } }
-  // This is the primary pattern for API errors
-  if ("error" in error && error.error && typeof error.error === "object") {
-    const nested = error.error as Record<string, unknown>;
-    if ("code" in nested && typeof nested.code === "string") {
-      return isKnownErrorCode(nested.code) ? nested.code : null;
-    }
-    if ("type" in nested && typeof nested.type === "string") {
-      return isKnownErrorCode(nested.type) ? nested.type : null;
-    }
-  }
-
-  // Direct code property (for plain error objects, not HttpResponse)
-  if ("code" in error && typeof error.code === "string") {
-    return isKnownErrorCode(error.code) ? error.code : null;
-  }
-
-  // Skip direct `type` property - HttpResponse.type is "cors"/"basic" etc, not an error code
-
-  return null;
-}
-
-/**
- * Extract any error code string from an error, even if not known.
- * Used for including unknown codes in fallback messages.
- * Note: Skips Response.type which can be "cors"/"basic" etc.
- */
+/** The code the API answered a failed call with, known to the web app or not; null for any other error. */
 export function extractRawErrorCode(error: unknown): string | null {
-  if (!error || typeof error !== "object") return null;
+  return (error instanceof ApiError && error.code) || null;
+}
 
-  // API client HttpResponse pattern: { error: { code, message, type } }
-  if ("error" in error && error.error && typeof error.error === "object") {
-    const nested = error.error as Record<string, unknown>;
-    if ("code" in nested && typeof nested.code === "string") {
-      return nested.code;
-    }
-    if ("type" in nested && typeof nested.type === "string") {
-      return nested.type;
-    }
-  }
+/** The code the API answered a failed call with, if the web app knows it. */
+export function extractErrorCode(error: unknown): ErrorCode | null {
+  const code = extractRawErrorCode(error);
+  return code !== null && isKnownErrorCode(code) ? code : null;
+}
 
-  // Direct code property only (skip type - Response.type is "cors" etc)
-  if ("code" in error && typeof error.code === "string") {
-    return error.code;
-  }
+/** What an answer without a code of its own says, by its status. */
+const STATUS_CODES: Readonly<Record<number, ErrorCode>> = {
+  401: ErrorCodes.UNAUTHORIZED,
+  403: ErrorCodes.FORBIDDEN,
+  404: ErrorCodes.NOT_FOUND,
+  422: ErrorCodes.VALIDATION,
+};
 
-  return null;
+/**
+ * The code that says what to tell the user about any error: the API's own
+ * where it has a text, else the kind of failure. An unknown code stays as it
+ * is, for the generic text to name.
+ */
+export function errorCodeOf(error: unknown): string {
+  if (error instanceof ConnectionLostError) return ErrorCodes.NETWORK_ERROR;
+  if (!(error instanceof ApiError)) return ErrorCodes.GENERIC;
+  const known = extractErrorCode(error);
+  if (known && known !== ErrorCodes.GENERIC) return known;
+  if (error instanceof ServerError) return ErrorCodes.SERVER_ERROR;
+  return error.code || STATUS_CODES[error.status] || ErrorCodes.GENERIC;
 }
 
 /**
- * The message of an API refusal ({ error: { error, code } }), as the server
- * wrote it: for detail beside a translated text, never as the text itself.
+ * The message of an API refusal, as the server wrote it: for detail beside a
+ * translated text, never as the text itself.
  */
 export function extractRawErrorMessage(error: unknown): string | null {
-  if (!error || typeof error !== "object" || !("error" in error)) return null;
-  const nested = (error as { error?: unknown }).error;
-  if (nested && typeof nested === "object" && "error" in nested) {
-    const message = (nested as { error?: unknown }).error;
-    return typeof message === "string" ? message : null;
-  }
-  return null;
+  return (error instanceof ApiError && error.message) || null;
 }

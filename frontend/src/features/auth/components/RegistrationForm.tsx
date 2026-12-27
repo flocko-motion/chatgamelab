@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { useDebouncedValue } from '@mantine/hooks';
 import { authLogger } from '@/config/logger';
 import { checkName } from '@/api/hooks';
+import { ErrorCodes, extractRawErrorCode } from '@/common/types/errorCodes';
 import { takeReturnTo } from '@/common/lib/returnTo';
 
 import { useAuth, type RegistrationData } from '@/providers/AuthProvider';
@@ -124,8 +125,7 @@ export function RegistrationForm({ registrationData, onCancel }: RegistrationFor
     } catch (error: unknown) {
       authLogger.error('Registration failed', { error });
       // Check for profane_name error code from backend
-      const apiError = error as { error?: { code?: string } };
-      if (apiError?.error?.code === 'profane_name') {
+      if (extractRawErrorCode(error) === ErrorCodes.PROFANE_NAME) {
         setError('name', {
           type: 'manual',
           message: t('errors:nameProfane'),

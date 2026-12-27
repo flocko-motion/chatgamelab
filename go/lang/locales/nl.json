@@ -555,6 +555,13 @@
     "back": "Terug",
     "cancel": "Annuleren",
     "close": "Sluiten",
+    "connection": {
+      "retry": "Opnieuw proberen",
+      "stillAway": "De server is nog steeds niet bereikbaar.",
+      "title": "Geen verbinding met de server",
+      "unavailable": "De server reageert op dit moment niet.",
+      "unreachable": "De server is niet bereikbaar. Controleer je internetverbinding."
+    },
     "copyGame": "Game kopiëren",
     "copyVersion": "Versie kopiëren",
     "costs": {

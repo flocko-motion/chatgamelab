@@ -214,6 +214,13 @@
     }
   },
   "common": {
+    "connection": {
+      "title": "Keine Verbindung zum Server",
+      "unreachable": "Der Server ist nicht erreichbar. Prüfe deine Internetverbindung.",
+      "unavailable": "Der Server antwortet gerade nicht.",
+      "stillAway": "Der Server ist noch immer nicht erreichbar.",
+      "retry": "Erneut versuchen"
+    },
     "actions": "Aktionen",
     "admin": {
       "verifiedPages": {

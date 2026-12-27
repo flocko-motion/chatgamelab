@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "../client/api";
+import { api } from "../generated/api.gen";
 import { queryKeys } from "../queryKeys";
-import type { Error as ApiError, GameEmbedView, SetGameEmbedReq } from "../generated/api.gen";
+import type { GameEmbedView, SetGameEmbedReq } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 
 /**
  * A game's embed link: its token, whether it is on, who may frame it and

@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "build:go": "node engine/build.mjs",
     "engine:avatar": "node engine/avatar.mjs",
-    "engine:test": "esbuild engine/src/*.test.ts --bundle --platform=node --format=esm --outdir=engine/.test --out-extension:.js=.mjs --log-level=warning && node --test \"engine/.test/*.test.mjs\"",
+    "engine:test": "esbuild engine/src/*.test.ts --bundle --platform=node --format=esm --outdir=engine/.test --out-extension:.js=.mjs --log-level=warning && node --test \"engine/.test/*.test.mjs\" && npm test",
+    "test": "vitest run",
     "engine:typecheck": "tsc -p engine --noEmit"
   },
   "dependencies": {
@@ -84,6 +85,7 @@
     "@fontsource/unifrakturmaguntia": "^5.3.0",
     "@fontsource/vt323": "^5.3.0",
     "@tanstack/router-plugin": "^1.145.2",
+    "@testing-library/react": "^16.3.3",
     "@tsparticles/basic": "^4.6.0",
     "@tsparticles/effect-shadow": "^4.6.0",
     "@tsparticles/engine": "^4.6.0",
@@ -112,13 +114,15 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "jsdom": "^31.3.0",
     "postcss": "^8.5.6",
     "postcss-preset-mantine": "^1.18.0",
     "stylelint": "^18.3.0",
     "swagger-typescript-api": "^13.2.7",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
-    "vite": "npm:rolldown-vite@7.3.0"
+    "vite": "npm:rolldown-vite@7.3.0",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.3.0"

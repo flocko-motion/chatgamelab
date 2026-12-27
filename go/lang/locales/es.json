@@ -555,6 +555,13 @@
     "back": "Volver",
     "cancel": "Cancelar",
     "close": "Cerrar",
+    "connection": {
+      "retry": "Reintentar",
+      "stillAway": "Sigue sin poderse conectar con el servidor.",
+      "title": "Sin conexión con el servidor",
+      "unavailable": "El servidor no responde en este momento.",
+      "unreachable": "No se puede conectar con el servidor. Verifica tu conexión a internet."
+    },
     "copyGame": "Copiar juego",
     "copyVersion": "Copiar versión",
     "costs": {

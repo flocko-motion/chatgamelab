@@ -6,6 +6,8 @@
  * `common.play.unplayable.<code>`.
  */
 
+import { ApiError } from "@/api/types";
+
 /** Each problem with the key of its explanation in the playbackEngine namespace. */
 const PROBLEM_TEXT = {
   no_key: "problems.noKey",
@@ -64,29 +66,9 @@ export function heldBack(subject: { readonly playability?: string }, hasSession:
 }
 
 /**
- * What a failed call to the engine says: its problem, from the error body
- * the generated client throws the response with, or "offline" when nothing
- * answered.
+ * What a failed call to the engine says: its problem, by the code it answered,
+ * or "offline" when nothing answered.
  */
-export async function problemFromError(
-  thrown: unknown,
-): Promise<Problem | "offline"> {
-  if (!(thrown instanceof Response)) return "offline";
-  let body = (thrown as Response & { error?: unknown }).error;
-  if (!hasCode(body)) {
-    try {
-      body = await thrown.clone().json();
-    } catch {
-      // Not JSON: something other than the engine answered.
-    }
-  }
-  return hasCode(body) ? problemOf(body.code) : "failed";
-}
-
-function hasCode(value: unknown): value is { code: string } {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    typeof (value as { code?: unknown }).code === "string"
-  );
+export function problemFromError(thrown: unknown): Problem | "offline" {
+  return thrown instanceof ApiError ? problemOf(thrown.code) : "offline";
 }

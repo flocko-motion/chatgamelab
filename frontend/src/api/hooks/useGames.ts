@@ -1,6 +1,6 @@
 import { useCallback } from "react";
-import { api } from "../client/api";
-import { rawRequest } from "../client/raw";
+import { api } from "../generated/api.gen";
+import { clientFetch } from "../generated/connection.gen";
 import {
   keepPreviousData,
   useMutation,
@@ -16,7 +16,6 @@ import type {
   GameView,
   GameViewPage,
   UpdateGameReq,
-  Error as ApiError,
   GameFilter,
   GameSort,
   CreateGameReq,
@@ -31,6 +30,7 @@ import type {
   VoiceSampleReq,
   VoiceSampleResp,
 } from "../generated/api.gen";
+import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListParams, type ListPreset } from "../lists";
 
 // Games hooks
@@ -247,7 +247,7 @@ export function useDeleteGame() {
 /** A game as a .cgl file: its YAML and its cover. */
 export function useExportGameFile() {
   return useMutation<Blob, ApiError, string>({
-    mutationFn: (id) => rawRequest(`/api/games/${id}/cgl`).then((response) => response.blob()),
+    mutationFn: (id) => clientFetch(`/api/games/${id}/cgl`).then((response) => response.blob()),
     onError: handleApiError,
   });
 }
@@ -263,7 +263,7 @@ export function useImportGameCover() {
 
   return useMutation<GameView, ApiError, { id: string; picture: Blob; signature: string }>({
     mutationFn: ({ id, picture, signature }) =>
-      rawRequest(`/api/games/${id}/cover`, {
+      clientFetch(`/api/games/${id}/cover`, {
         method: "PUT",
         headers: {
           "Content-Type": picture.type || "application/octet-stream",
