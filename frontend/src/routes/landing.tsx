@@ -3,7 +3,7 @@ import { Stack, Center, Container, Group, Box } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { ActionButton } from "@components/buttons";
-import { BodyText } from "@components/typography";
+import { EmphasisText } from "@components/typography";
 import { LanguageSwitcher } from "@components/LanguageSwitcher";
 import { IconRocket, IconLogin, IconKeyboard } from "@tabler/icons-react";
 import { SiteLogo } from "@components/SiteLogo";
@@ -41,19 +41,19 @@ function LandingPage() {
         <Stack gap="xl" py="md" mt="-sm">
           <Group justify="space-between" align="center">
             <Box />
-            <LanguageSwitcher size="sm" variant="subtle" />
+            <LanguageSwitcher variant="subtle" />
           </Group>
 
           <Center>
             <Stack gap="xl" align="center" ta="center" maw={800}>
               <SiteLogo layout="stacked" size={{ base: 110, sm: 150, lg: 190 }} />
 
-              <BodyText size="xl">
+              <EmphasisText>
                 {t(
                   "home.splashDescription",
                   "An educational platform for creating and playing AI-powered text-adventure games. Perfect for teachers, students, and creative storytellers.",
                 )}
-              </BodyText>
+              </EmphasisText>
 
               <Group gap="md" justify="center">
                 <ActionButton

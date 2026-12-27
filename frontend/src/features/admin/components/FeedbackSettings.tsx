@@ -1,6 +1,7 @@
 import { Group, Loader, Stack, Textarea } from "@mantine/core";
 import { IconForms, IconMessageCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import { SettingChoice, SettingField } from "@components/SettingField";
 import { FeedbackForms, FeedbackFormSelect, SITE_FORM_LIST } from "@/features/feedback";
 import { FEEDBACK_TEXTS, useActiveFeedbackForm, useFeedbackText, type FeedbackText } from "../hooks/useFeedbackSettings";
@@ -23,26 +24,28 @@ export function FeedbackSettings() {
 
   return (
     <Stack gap="lg">
-      <SettingsCard
-        icon={<IconMessageCircle size={20} />}
-        title={t("serverSettings.feedback.title")}
-        description={t("serverSettings.feedback.description")}
-      >
-        <SettingChoice stored={activeForm.formId} onSave={activeForm.save}>
-          {(formId, pick) => (
-            <FeedbackFormSelect
-              label={t("serverSettings.feedback.activeForm")}
-              description={t("serverSettings.feedback.activeFormHint")}
-              filter="site"
-              value={formId}
-              onChange={pick}
-            />
-          )}
-        </SettingChoice>
-        {FEEDBACK_TEXTS.map((key) => (
-          <FeedbackTextField key={key} name={key} stored={state.settings?.feedback?.[key] ?? ""} />
-        ))}
-      </SettingsCard>
+      <FieldSize compact>
+        <SettingsCard
+          icon={<IconMessageCircle size={20} />}
+          title={t("serverSettings.feedback.title")}
+          description={t("serverSettings.feedback.description")}
+        >
+          <SettingChoice stored={activeForm.formId} onSave={activeForm.save}>
+            {(formId, pick) => (
+              <FeedbackFormSelect
+                label={t("serverSettings.feedback.activeForm")}
+                description={t("serverSettings.feedback.activeFormHint")}
+                filter="site"
+                value={formId}
+                onChange={pick}
+              />
+            )}
+          </SettingChoice>
+          {FEEDBACK_TEXTS.map((key) => (
+            <FeedbackTextField key={key} name={key} stored={state.settings?.feedback?.[key] ?? ""} />
+          ))}
+        </SettingsCard>
+      </FieldSize>
 
       <SettingsCard
         icon={<IconForms size={20} />}
@@ -68,7 +71,6 @@ function FeedbackTextField({ name, stored }: { name: FeedbackText; stored: strin
           description={t(`serverSettings.feedback.${name}Hint`)}
           placeholder={defaultText}
           onChange={(e) => setting.change(e.currentTarget.value)}
-          size="sm"
           autosize
           minRows={2}
         />

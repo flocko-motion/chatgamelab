@@ -1,4 +1,5 @@
 import { Stack, Textarea } from "@mantine/core";
+import { FieldSize } from "@components/FieldSize";
 import { SettingField } from "@components/SettingField";
 import { useSetting } from "@/common/hooks/useSettings";
 import { RuleSuggestions } from "./RuleSuggestions";
@@ -27,21 +28,22 @@ export function RuleEditor({ saved, onSave, label, description, placeholder, inh
 
   return (
     <Stack gap="sm">
-      <SettingField setting={rule}>
-        {(input) => (
-          <Textarea
-            {...input}
-            label={label}
-            description={description}
-            placeholder={placeholder}
-            size="sm"
-            minRows={3}
-            autosize
-            maxLength={MAX_LENGTH}
-            onChange={(event) => rule.change(event.currentTarget.value)}
-          />
-        )}
-      </SettingField>
+      <FieldSize compact>
+        <SettingField setting={rule}>
+          {(input) => (
+            <Textarea
+              {...input}
+              label={label}
+              description={description}
+              placeholder={placeholder}
+              minRows={3}
+              autosize
+              maxLength={MAX_LENGTH}
+              onChange={(event) => rule.change(event.currentTarget.value)}
+            />
+          )}
+        </SettingField>
+      </FieldSize>
       <RuleSuggestions value={rule.value} onPick={rule.change} inheritLabel={inheritLabel} disabled={rule.saving} />
     </Stack>
   );

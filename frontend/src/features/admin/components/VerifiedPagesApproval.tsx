@@ -26,7 +26,7 @@ export function VerifiedPagesApproval() {
   );
   const address = (page: VerifiedPageView) => (
     <Stack gap={0} className={classes.page}>
-      <BodyText size="sm">{page.pageUrl}</BodyText>
+      <BodyText>{page.pageUrl}</BodyText>
       <HelperText>{t("admin.verifiedPages.callback", { url: page.callbackUrl })}</HelperText>
     </Stack>
   );

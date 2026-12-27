@@ -20,7 +20,7 @@ export function MembersList({ state }: { state: MembersTabState }) {
 
   const nameWithMe = (member: UserView, strong = false) => (
     <Group gap="xs" wrap="nowrap" style={{ minWidth: 0 }}>
-      <BodyText size="sm" fw={strong ? 600 : undefined}>
+      <BodyText fw={strong ? 600 : undefined}>
         {member.name}
       </BodyText>
       {state.isCurrentUser(member) && (

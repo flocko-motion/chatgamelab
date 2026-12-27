@@ -2,10 +2,11 @@
 id: semantic-components
 applies_to:
   - "frontend/src/**/*.tsx"
+  - "frontend/src/**/*.css"
 excludes:
   - "frontend/src/common/components/buttons/**"
   - "frontend/src/common/components/typography/**"
-trigger: "renders a button, a heading or text, or sets a colour or a style"
+trigger: "renders a button, a heading or text, or sets a font size, a colour or a style"
 ---
 
 # Choose components by intent
@@ -32,6 +33,32 @@ fits, add a semantic component there rather than styling a raw Mantine
 <ActionButton>Get started</ActionButton>
 <SectionTitle accent>Settings</SectionTitle>
 <HelperText>Enter your email</HelperText>
+```
+
+## Font sizes
+
+A font size is decided once, too: the scale in the theme
+(`config/mantineTheme.ts`), one size per typography component, one size for
+all form fields. A feature never sets its own.
+
+- **Text:** the component for the intent has the size. If the size looks
+  wrong, the component is the wrong one. A link in it takes its size with
+  `<Anchor inherit>`.
+- **Form fields:** no `size`. An area that is compact as a whole is wrapped
+  in `<FieldSize compact>` (a settings page, a toolbar) or
+  `<FieldSize inline>` (a table row).
+- **CSS modules:** `font-size` is a theme variable.
+
+ESLint (`npm run lint`) and Stylelint (`npm run lint:css`) check this. An
+exception is display text that scales with the logo, a cover or the window, or
+the one field a page is there for; its disable comment says why.
+
+```css
+/* Bad */
+font-size: 13px;
+
+/* Good */
+font-size: var(--mantine-font-size-xs);
 ```
 
 ## Colours

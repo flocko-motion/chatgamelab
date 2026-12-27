@@ -1348,10 +1348,6 @@
       "no": "Jo",
       "yes": "Po"
     },
-    "languageSwitcher": {
-      "wipHint": "Më shumë gjuhë janë në zhvillim. Vetëm anglisht dhe gjermanisht janë të disponueshme tani.",
-      "wipLabel": "Në punë"
-    },
     "leaveConfirm": "Jeni i sigurt që doni të largoheni nga \"{{name}}\"?",
     "leaveOrganization": "Lër organizatën",
     "leaveTitle": "Lër organizatën",

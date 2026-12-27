@@ -25,7 +25,7 @@ export function OrganisationDeclarationCard() {
     <Card withBorder padding="lg" radius="md">
       <Stack gap="sm">
         <CardTitle>{t("myOrganization.declaration.title")}</CardTitle>
-        <BodyText size="sm">
+        <BodyText>
           {t("myOrganization.declaration.consented", {
             version: w.status.consentedVersion,
             date: formatDate(w.status.consentedAt, i18n.language),
@@ -46,7 +46,7 @@ export function OrganisationDeclarationCard() {
       </Modal>
       <Modal opened={w.confirming} onClose={w.close} title={t("myOrganization.declaration.withdrawTitle")}>
         <Stack gap="md">
-          <BodyText size="sm">{t("myOrganization.declaration.withdrawConfirm")}</BodyText>
+          <BodyText>{t("myOrganization.declaration.withdrawConfirm")}</BodyText>
           {w.failed && (
             <Alert color="red" icon={<IconAlertCircle size={16} />}>
               {t("myOrganization.declaration.withdrawFailed")}

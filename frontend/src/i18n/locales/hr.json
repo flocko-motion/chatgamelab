@@ -1348,10 +1348,6 @@
       "no": "Ne",
       "yes": "Da"
     },
-    "languageSwitcher": {
-      "wipHint": "Više jezika je u izradi. Trenutačno su dostupni samo engleski i njemački.",
-      "wipLabel": "U izradi"
-    },
     "leaveConfirm": "Jeste li sigurni da želite napustiti \"{{name}}\"?",
     "leaveOrganization": "Napusti organizaciju",
     "leaveTitle": "Napusti organizaciju",

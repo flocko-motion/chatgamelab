@@ -6,8 +6,6 @@ import {
   Center,
   Loader,
   Alert,
-  Title,
-  Text,
   Group,
 } from "@mantine/core";
 import {
@@ -17,6 +15,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, type ReactNode } from "react";
+import { HelperText, LeadText, SectionTitle } from "@components/typography";
 import { ActionButton } from "@/common/components/buttons/ActionButton";
 import { TextButton } from "@/common/components/buttons/TextButton";
 import { LanguageSwitcher } from "@/common/components/LanguageSwitcher";
@@ -48,16 +47,16 @@ function InvitePageLayout({
       <Stack gap="xl" align="center">
         {showLanguageSwitcher && (
           <Group justify="flex-end" w="100%">
-            <LanguageSwitcher size="sm" variant="subtle" />
+            <LanguageSwitcher variant="subtle" />
           </Group>
         )}
         {children}
         {showBranding && (
           <Stack gap="sm" align="center" ta="center" mt="md">
             <SiteLogo layout="stacked" size={{ base: 110, sm: 150, lg: 190 }} />
-            <Text size="sm" c="dimmed" maw={400}>
+            <HelperText c="dimmed" maw={400}>
               {t("home.splashDescription")}
-            </Text>
+            </HelperText>
           </Stack>
         )}
       </Stack>
@@ -289,12 +288,12 @@ function AcceptInvitePage() {
         <Card shadow="sm" padding="xl" radius="md" withBorder w="100%">
           <Stack align="center" gap="md">
             <IconCheck size={48} color="var(--mantine-color-green-6)" />
-            <Title order={2} ta="center">
+            <SectionTitle c="inherit" ta="center">
               {t("invites.success.title")}
-            </Title>
-            <Text ta="center" c="dimmed">
+            </SectionTitle>
+            <LeadText ta="center" c="dimmed">
               {t("invites.success.message")}
-            </Text>
+            </LeadText>
             <Loader size="sm" />
           </Stack>
         </Card>
@@ -334,15 +333,15 @@ function AcceptInvitePage() {
       <InvitePageLayout showBranding={false} showLanguageSwitcher={false}>
         <Card shadow="sm" padding="xl" radius="md" withBorder w="100%">
           <Stack gap="lg">
-            <Title order={2} ta="center">
+            <SectionTitle c="inherit" ta="center">
               {t("invites.alreadyMember.title")}
-            </Title>
+            </SectionTitle>
 
-            <Text ta="center" c="dimmed">
+            <LeadText ta="center" c="dimmed">
               {t("invites.alreadyMember.message", {
                 workshop: invite?.workshopName,
               })}
-            </Text>
+            </LeadText>
 
             <Group justify="center" gap="md">
               <TextButton onClick={() => navigate({ to: "/" })}>
@@ -366,21 +365,21 @@ function AcceptInvitePage() {
     <InvitePageLayout>
       <Card shadow="sm" padding="xl" radius="md" withBorder w="100%">
         <Stack gap="lg">
-          <Title order={2} ta="center">
+          <SectionTitle c="inherit" ta="center">
             {invite?.workshopName
               ? t("invites.accept.titleWithWorkshop", {
                   workshop: invite.workshopName,
                 })
               : t("invites.accept.title")}
-          </Title>
+          </SectionTitle>
 
-          <Text ta="center" c="dimmed">
+          <LeadText ta="center" c="dimmed">
             {invite?.institutionName
               ? t("invites.accept.inviteMessage", {
                   organization: invite.institutionName,
                 })
               : t("invites.accept.inviteMessageSimple")}
-          </Text>
+          </LeadText>
 
           <ActionButton
             onClick={handleAccept}

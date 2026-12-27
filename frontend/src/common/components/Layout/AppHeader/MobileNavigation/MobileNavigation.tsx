@@ -4,7 +4,6 @@ import {
   Divider,
   Group,
   UnstyledButton,
-  Text,
   useMantineTheme,
 } from "@mantine/core";
 import { useBranding } from "@/providers/branding";
@@ -17,6 +16,7 @@ import {
   IconKey,
   IconMail,
 } from "@tabler/icons-react";
+import { FinePrint, ItemText, LeadText } from "@components/typography";
 import { LanguageSwitcher } from "../../../LanguageSwitcher";
 import { VersionDisplay } from "../../../VersionDisplay";
 import type { NavItem } from "../types";
@@ -87,9 +87,8 @@ export function MobileNavigation({
             // Parent items with children are rendered as non-clickable headers
             if (isParentWithChildren) {
               return (
-                <Text
+                <FinePrint
                   key={index}
-                  size="xs"
                   fw={600}
                   c="dimmed"
                   px="md"
@@ -98,7 +97,7 @@ export function MobileNavigation({
                   style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}
                 >
                   {item.label}
-                </Text>
+                </FinePrint>
               );
             }
 
@@ -130,9 +129,11 @@ export function MobileNavigation({
                 }}
               >
                 {item.icon}
-                <Text size={isChild ? "sm" : "md"} fw={500}>
-                  {item.label}
-                </Text>
+                {isChild ? (
+                  <ItemText fw={500}>{item.label}</ItemText>
+                ) : (
+                  <LeadText c="inherit" fw={500}>{item.label}</LeadText>
+                )}
               </UnstyledButton>
             );
           })}
@@ -160,9 +161,9 @@ export function MobileNavigation({
             }}
           >
             <IconMail size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.contact")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
           )}
 
@@ -182,9 +183,9 @@ export function MobileNavigation({
             }}
           >
             <IconUser size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.profile")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
 
           <UnstyledButton
@@ -203,9 +204,9 @@ export function MobileNavigation({
             }}
           >
             <IconSettings size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("settings")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
 
           <UnstyledButton
@@ -224,9 +225,9 @@ export function MobileNavigation({
             }}
           >
             <IconKey size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.apiKeys")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
 
           <UnstyledButton
@@ -242,9 +243,9 @@ export function MobileNavigation({
             }}
           >
             <IconLogout size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.logout")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Stack>
 
@@ -252,7 +253,7 @@ export function MobileNavigation({
 
         <Group px="lg" justify="space-between">
           <VersionDisplay darkMode />
-          <LanguageSwitcher size="sm" variant="compact" />
+          <LanguageSwitcher variant="compact" />
         </Group>
       </Box>
     </Box>

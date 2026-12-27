@@ -1348,10 +1348,6 @@
       "no": "Tidak",
       "yes": "Ya"
     },
-    "languageSwitcher": {
-      "wipHint": "Lebih banyak bahasa sedang dalam proses. Saat ini hanya bahasa Inggris dan Jerman yang tersedia.",
-      "wipLabel": "Sedang dikerjakan"
-    },
     "leaveConfirm": "Apakah Anda yakin ingin meninggalkan \"{{name}}\"?",
     "leaveOrganization": "Tinggalkan Organisasi",
     "leaveTitle": "Tinggalkan Organisasi",

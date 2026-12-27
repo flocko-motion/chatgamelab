@@ -1348,10 +1348,6 @@
       "no": "Na",
       "yes": "Ja"
     },
-    "languageSwitcher": {
-      "wipHint": "Weitere Sprachen san in Arbeit. Momentan gibt's nua Englisch und Deutsch.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Bist da sicha, dassd \"{{name}}\" verlaffa mogst?",
     "leaveOrganization": "Organisation verlaffa",
     "leaveTitle": "Organisation verlaffa",

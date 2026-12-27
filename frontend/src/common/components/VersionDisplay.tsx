@@ -1,5 +1,6 @@
-import { CopyButton, Text, UnstyledButton } from '@mantine/core';
+import { CopyButton, UnstyledButton } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
+import { ItemText } from '@components/typography';
 import { useVersion } from '../../api/hooks';
 
 interface VersionDisplayProps {
@@ -17,9 +18,9 @@ export function VersionDisplay({ darkMode = false }: VersionDisplayProps) {
     <CopyButton value={version}>
       {({ copied, copy }) => (
         <UnstyledButton onClick={copy} title={t('copyVersion')} aria-label={`${t('copyVersion')}: ${version}`}>
-          <Text size="sm" c={darkMode ? 'gray.6' : 'dimmed'} span aria-live="polite">
+          <ItemText c={darkMode ? 'gray.6' : 'dimmed'} span aria-live="polite">
             {copied ? t('share.copied') : version}
-          </Text>
+          </ItemText>
         </UnstyledButton>
       )}
     </CopyButton>

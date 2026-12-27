@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { Center, Loader, Text, Button, Stack } from '@mantine/core';
+import { Center, Loader, Button, Stack } from '@mantine/core';
+import { HelperText, StatusText } from '@components/typography';
 import { ROUTES } from '@/common/routes/routes';
 import { authLogger } from '@/config/logger';
 import { peekReturnTo } from '@/common/lib/returnTo';
@@ -46,7 +47,7 @@ function Auth0Callback() {
       <Center h="100vh">
         <div style={{ textAlign: 'center' }}>
           <Loader size="lg" mb="md" />
-          <Text size="lg">Completing authentication...</Text>
+          <StatusText>Completing authentication...</StatusText>
         </div>
       </Center>
     );
@@ -61,12 +62,12 @@ function Auth0Callback() {
     return (
       <Center h="100vh">
         <Stack align="center" gap="md">
-          <Text size="lg" c="red">
+          <StatusText c="red">
             Authentication failed
-          </Text>
-          <Text size="sm" c="dimmed" maw={400} ta="center">
+          </StatusText>
+          <HelperText c="dimmed" maw={400} ta="center">
             {displayError}
-          </Text>
+          </HelperText>
           <Button
             variant="outline"
             onClick={() => navigate({ to: ROUTES.AUTH_LOGIN })}

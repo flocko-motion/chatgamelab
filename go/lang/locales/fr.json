@@ -1348,10 +1348,6 @@
       "no": "Non",
       "yes": "Oui"
     },
-    "languageSwitcher": {
-      "wipHint": "D’autres langues sont en cours de préparation. Seuls l’anglais et l’allemand sont disponibles pour l’instant.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Voulez-vous vraiment quitter « {{name}} » ?",
     "leaveOrganization": "Quitter l’organisation",
     "leaveTitle": "Quitter l’organisation",

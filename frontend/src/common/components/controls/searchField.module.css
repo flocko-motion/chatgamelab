@@ -1,0 +1,4 @@
+/* A search field is as high as the toolbar's other fields, its text 16px: below that iOS zooms into it. */
+.input {
+  font-size: var(--mantine-font-size-md);
+}

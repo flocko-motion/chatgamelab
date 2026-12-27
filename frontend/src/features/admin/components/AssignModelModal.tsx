@@ -4,7 +4,7 @@ import { IconCircleCheck, IconCircleX, IconPlayerPlay } from "@tabler/icons-reac
 import { useTranslation } from "react-i18next";
 import { ActionButton, CancelButton, GenericButtonWithText, TextButton } from "@components/buttons";
 import { ChangedField } from "@components/SettingField";
-import { BodyText, HelperText, Label } from "@components/typography";
+import { BodyText, Label, FinePrint } from "@components/typography";
 import { getAiQualityTierLabel } from "@/common/lib/aiQualityTier";
 import { formatEuros } from "@/common/lib/formatters";
 import type { EngineModelsPlatform } from "@/api/types";
@@ -36,7 +36,7 @@ export function AssignModelModal({
     <Modal opened={!!draft} onClose={close} title={t("serverSettings.models.assign.title")} centered>
       {draft && slot && platform && (
         <Stack gap="sm">
-          <BodyText size="sm">
+          <BodyText>
             {t("serverSettings.models.assign.where", {
               task: t(`serverSettings.models.types.${slot.type}`),
               tier: getAiQualityTierLabel(t, slot.tier),
@@ -113,11 +113,11 @@ function AssignForm({
               data={IMAGE_QUALITIES.map((q) => ({ value: q, label: t(`serverSettings.models.quality.${q}`) }))}
             />
           </ChangedField>
-          <HelperText size="xs">
+          <FinePrint>
             {t("serverSettings.models.assign.qualityHint", {
               quality: t(`serverSettings.models.quality.${slot.defaultQuality ?? "low"}`),
             })}
-          </HelperText>
+          </FinePrint>
         </Stack>
       )}
 
@@ -133,31 +133,31 @@ function AssignForm({
             {t("serverSettings.models.probe.button")}
           </GenericButtonWithText>
         ) : (
-          <HelperText size="xs">{t("serverSettings.models.probe.none")}</HelperText>
+          <FinePrint>{t("serverSettings.models.probe.none")}</FinePrint>
         )}
         {result &&
           (result.answers ? (
             <Group gap={4}>
               <IconCircleCheck size={16} color="var(--mantine-color-green-6)" />
-              <HelperText size="xs" c="green">
+              <FinePrint c="green">
                 {result.priced
                   ? t("serverSettings.models.probe.answers", { cost: formatEuros(result.costEur, i18n.language) })
                   : t("serverSettings.models.probe.answersUnpriced")}
-              </HelperText>
+              </FinePrint>
             </Group>
           ) : (
             <Group gap={4} wrap="nowrap">
               <IconCircleX size={16} color="var(--mantine-color-red-6)" />
-              <HelperText size="xs" c="red">
+              <FinePrint c="red">
                 {t("serverSettings.models.probe.failed", { message: result.message ?? "" })}
-              </HelperText>
+              </FinePrint>
             </Group>
           ))}
       </Group>
 
       {page.assignError !== null && (
         <Alert color="red" title={t("serverSettings.models.refused")}>
-          <BodyText size="sm">{page.assignError}</BodyText>
+          <BodyText>{page.assignError}</BodyText>
         </Alert>
       )}
 

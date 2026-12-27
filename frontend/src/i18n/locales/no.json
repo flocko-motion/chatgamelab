@@ -1348,10 +1348,6 @@
       "no": "Nei",
       "yes": "Ja"
     },
-    "languageSwitcher": {
-      "wipHint": "Flere språk er under arbeid. Bare engelsk og tysk er tilgjengelig akkurat nå.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Er du sikker på at du vil forlate \"{{name}}\"?",
     "leaveOrganization": "Forlat organisasjon",
     "leaveTitle": "Forlat organisasjon",

@@ -1,7 +1,7 @@
-import { Stack, Group, TextInput, Text, Paper } from "@mantine/core";
+import { Stack, Group, TextInput, Paper } from "@mantine/core";
 import { IconPlus } from "@tabler/icons-react";
 import { TextButton, DeleteIconButton } from "@components/buttons";
-import { HelperText } from "@components/typography";
+import { HelperText, FinePrint, ItemText } from "@components/typography";
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
 import { lockedUnless } from "../lib/locked";
@@ -87,20 +87,20 @@ export function StatusFieldsEditor({
 
   return (
     <Stack gap="xs">
-      <Text size="sm" fw={500}>
+      <ItemText fw={500}>
         {t("games.editFields.statusFields")}
-      </Text>
+      </ItemText>
 
-      <Text size="xs" c="dimmed">
+      <FinePrint c="dimmed">
         {t("games.editFields.statusFieldsHint")}
-      </Text>
+      </FinePrint>
 
       <Stack gap="xs">
         {fields.length === 0 ? (
           <Paper p="sm" withBorder>
-            <Text size="sm" c="dimmed" ta="center">
+            <HelperText c="dimmed" ta="center">
               {t("games.statusFieldsEditor.noFields")}
-            </Text>
+            </HelperText>
           </Paper>
         ) : (
           fields.map((field, index) => (

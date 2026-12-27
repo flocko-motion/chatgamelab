@@ -54,7 +54,6 @@ export function FilterSegmentedControl<T extends string = string>({
 
   return (
     <SegmentedControl
-      size="sm"
       value={value}
       onChange={(v) => onChange(v as T)}
       data={options}

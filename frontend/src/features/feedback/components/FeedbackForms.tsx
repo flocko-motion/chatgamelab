@@ -143,7 +143,7 @@ function DeleteFormModal({ deletion }: { deletion: FeedbackFormsPageState["delet
   return (
     <Modal opened={!!form} onClose={deletion.close} title={t("feedback.forms.deleteTitle")}>
       <Stack gap="md">
-        <BodyText size="sm">{t("feedback.forms.deleteConfirm", { name: form?.name ?? "" })}</BodyText>
+        <BodyText>{t("feedback.forms.deleteConfirm", { name: form?.name ?? "" })}</BodyText>
         {deletion.failed ? (
           <ErrorText>{t("feedback.forms.loadError")}</ErrorText>
         ) : responseCount === undefined ? (

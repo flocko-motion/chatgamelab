@@ -22,7 +22,7 @@ import type { UserListSort } from "@/api/hooks";
 import type { UserView } from "@/api/types";
 import { ListTable, type ListColumn } from "@components/ListTable";
 import { ActionButton, DangerButton, GenericIconButton, TextButton } from "@components/buttons";
-import { BodyText, HelperText, PageTitle } from "@components/typography";
+import { BodyText, HelperText, PageTitle, LeadText } from "@components/typography";
 import { ChangedField } from "@components/SettingField";
 import { getRoleColor, useTranslateRole } from "@/common/lib/roles";
 import { formatDate } from "@/common/lib/formatters";
@@ -59,7 +59,7 @@ export function UserManagement() {
       {inSignUp(user) ? (
         <HelperText>{t("admin.users.signUpInProgress")}</HelperText>
       ) : (
-        <BodyText size="sm" fw={500}>
+        <BodyText fw={500}>
           {user.name}
         </BodyText>
       )}
@@ -93,7 +93,7 @@ export function UserManagement() {
       header: t("admin.users.organization"),
       sortBy: "organisation",
       visibleFrom: "lg",
-      render: (user) => <BodyText size="sm">{user.role?.institution?.name || "-"}</BodyText>,
+      render: (user) => <BodyText>{user.role?.institution?.name || "-"}</BodyText>,
     },
     joined: {
       key: "joined",
@@ -159,7 +159,7 @@ export function UserManagement() {
         title={t("admin.users.deleteTitle")}
       >
         <Stack gap="md">
-          <BodyText>{t("admin.users.deleteConfirm", { name: state.deleteModal.user?.name })}</BodyText>
+          <LeadText>{t("admin.users.deleteConfirm", { name: state.deleteModal.user?.name })}</LeadText>
           <ConfirmRow
             onCancel={state.deleteModal.close}
             onConfirm={state.deleteModal.confirm}
@@ -177,12 +177,12 @@ export function UserManagement() {
         title={t("admin.users.promoteTitle")}
       >
         <Stack gap="md">
-          <BodyText>
+          <LeadText>
             {t("admin.users.promoteConfirm", {
               name: state.promoteModal.user?.name,
               email: state.promoteModal.user?.email || t("admin.users.noEmail"),
             })}
-          </BodyText>
+          </LeadText>
           <Alert color="yellow" icon={<IconAlertCircle size={16} />}>
             {t("admin.users.promoteWarning")}
           </Alert>
@@ -202,12 +202,12 @@ export function UserManagement() {
         title={t("admin.users.removeAdminTitle")}
       >
         <Stack gap="md">
-          <BodyText>
+          <LeadText>
             {t("admin.users.removeAdminConfirm", {
               name: state.removeAdminModal.user?.name,
               email: state.removeAdminModal.user?.email || t("admin.users.noEmail"),
             })}
-          </BodyText>
+          </LeadText>
           <Alert color="orange" icon={<IconAlertCircle size={16} />}>
             {t("admin.users.removeAdminWarning")}
           </Alert>

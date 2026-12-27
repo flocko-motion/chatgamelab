@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { Modal, Stack, Text, Group, ActionIcon, Alert } from "@mantine/core";
+import { Modal, Stack, Group, ActionIcon, Alert, UnstyledButton } from "@mantine/core";
 import { IconAlertCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { HelperText, LeadText } from "@components/typography";
 import { useDialogAbove } from "@/common/hooks/useUnsavedChanges";
 
 export interface ConfirmationModalProps {
@@ -38,7 +39,7 @@ export function ConfirmationModal({
   return (
     <Modal opened={opened} onClose={onClose} title={title}>
       <Stack gap="md">
-        <Text>{message}</Text>
+        <LeadText c="inherit">{message}</LeadText>
         {warning && (
           <Alert color={warningColor} icon={<IconAlertCircle size={16} />}>
             {warning}
@@ -50,14 +51,9 @@ export function ConfirmationModal({
           </Alert>
         )}
         <Group justify="flex-end">
-          <Text
-            size="sm"
-            c="dimmed"
-            style={{ cursor: "pointer" }}
-            onClick={onClose}
-          >
-            {t("cancel")}
-          </Text>
+          <UnstyledButton onClick={onClose}>
+            <HelperText component="span" c="dimmed">{t("cancel")}</HelperText>
+          </UnstyledButton>
           <ActionIcon
             color={confirmColor}
             variant="filled"

@@ -1,7 +1,8 @@
-import { Modal, Stack, Text, Button, Group, ThemeIcon } from '@mantine/core';
+import { Modal, Stack, Button, Group, ThemeIcon } from '@mantine/core';
 import { IconAlertTriangle, IconX } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { FinePrint, LeadText } from '@components/typography';
 import { translateError, translateErrorCode } from '../lib/errorHelpers';
 import { TextWithLinks } from './TextWithLinks';
 import type { ErrorCode } from '../types/errorCodes';
@@ -77,7 +78,7 @@ export function ErrorModal({
           <ThemeIcon color={color} variant="light" size="sm">
             <IconAlertTriangle size={14} />
           </ThemeIcon>
-          <Text fw={600}>{displayTitle}</Text>
+          <LeadText c="inherit" fw={600}>{displayTitle}</LeadText>
         </Group>
       }
       centered
@@ -85,21 +86,21 @@ export function ErrorModal({
       zIndex={300}
     >
       <Stack gap="md">
-        <TextWithLinks size="sm" c="dimmed">
+        <TextWithLinks c="dimmed">
           {displayMessage}
         </TextWithLinks>
 
         {translated?.code && (
-          <Text size="xs" c="dimmed" ff="monospace">
+          <FinePrint c="dimmed" ff="monospace">
             ERROR_CODE: {translated.code}
-          </Text>
+          </FinePrint>
         )}
 
         <Group justify="space-between" align="flex-end">
           {timestamp && (
-            <Text size="xs" c="dimmed" ff="monospace">
+            <FinePrint c="dimmed" ff="monospace">
               {timestamp}
-            </Text>
+            </FinePrint>
           )}
         </Group>
 

@@ -1,6 +1,7 @@
 import { ActionIcon, Menu, MultiSelect, Tooltip } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { IconCategory, IconCheck } from '@tabler/icons-react';
+import { FieldSize } from '@components/FieldSize';
 
 export interface FilterMultiSelectOption<T extends string = string> {
   value: T;
@@ -80,24 +81,25 @@ export function FilterMultiSelect<T extends string = string>({
   }
 
   return (
-    <MultiSelect
-      size="sm"
-      w={220}
-      data={options}
-      value={[...picked]}
-      onChange={(next) => {
-        // One change at a time: the option added or removed.
-        const added = next.find((v) => !picked.includes(v as T));
-        const removed = picked.find((v) => !next.includes(v));
-        if (next.length === 0 && picked.length > 1) onClear();
-        else if (added) onToggle(added as T);
-        else if (removed) onToggle(removed);
-      }}
-      aria-label={label}
-      placeholder={picked.length === 0 ? label : undefined}
-      clearable
-      clearButtonProps={{ 'aria-label': clearLabel }}
-      comboboxProps={{ position: 'bottom-start' }}
-    />
+    <FieldSize compact>
+      <MultiSelect
+        w={220}
+        data={options}
+        value={[...picked]}
+        onChange={(next) => {
+          // One change at a time: the option added or removed.
+          const added = next.find((v) => !picked.includes(v as T));
+          const removed = picked.find((v) => !next.includes(v));
+          if (next.length === 0 && picked.length > 1) onClear();
+          else if (added) onToggle(added as T);
+          else if (removed) onToggle(removed);
+        }}
+        aria-label={label}
+        placeholder={picked.length === 0 ? label : undefined}
+        clearable
+        clearButtonProps={{ 'aria-label': clearLabel }}
+        comboboxProps={{ position: 'bottom-start' }}
+      />
+    </FieldSize>
   );
 }

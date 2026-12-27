@@ -1,6 +1,7 @@
-import { Alert, Stack, Text } from '@mantine/core';
+import { Alert, Stack } from '@mantine/core';
 import { IconInfoCircle } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
+import { ItemText } from '@components/typography';
 
 /**
  * InfoCard - Informational alert card for explanations and tips
@@ -35,8 +36,8 @@ export function InfoCard({ title, children, icon }: InfoCardProps) {
       variant="light"
     >
       <Stack gap="xs">
-        {title && <Text fw={600} size="sm">{title}</Text>}
-        <Text size="sm">{children}</Text>
+        {title && <ItemText fw={600}>{title}</ItemText>}
+        <ItemText>{children}</ItemText>
       </Stack>
     </Alert>
   );

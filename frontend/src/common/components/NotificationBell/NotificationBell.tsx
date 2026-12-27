@@ -24,7 +24,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { ActionButton, CancelButton, DangerButton, TextButton } from "@components/buttons";
-import { BodyText, HelperText } from "@components/typography";
+import { BodyText, HelperText, FinePrint, LeadText } from "@components/typography";
 import type { InviteCardView, NotificationType, NotificationView } from "@/api/types";
 import { useTranslateRole } from "@/common/lib/roles";
 import { formatRelativeTime } from "@/common/lib/formatters";
@@ -128,7 +128,7 @@ export function NotificationBell() {
 
       <Modal opened={!!bell.declining} onClose={bell.cancelDecline} title={t("notifications.declineTitle")} size="sm">
         <Stack gap="md">
-          <BodyText>{t("notifications.declineConfirm")}</BodyText>
+          <LeadText>{t("notifications.declineConfirm")}</LeadText>
           <Group justify="flex-end" gap="xs">
             <CancelButton onClick={bell.cancelDecline}>{t("cancel")}</CancelButton>
             <DangerButton onClick={bell.confirmDecline} loading={bell.decliningPending}>
@@ -155,14 +155,14 @@ function NotificationEntry({
     <UnstyledButton className={classes.entry} onClick={() => onOpen(n)}>
       <TypeIcon size={20} color={color} style={{ flexShrink: 0, marginTop: 2 }} />
       <Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
-        <BodyText size="sm">{t(`notifications.types.${n.type}`, { count: n.count, ...budget })}</BodyText>
+        <BodyText>{t(`notifications.types.${n.type}`, { count: n.count, ...budget })}</BodyText>
         {budget && (
           <>
-            <HelperText size="xs">{t(`notifications.budget.${n.type}`, budget)}</HelperText>
-            <HelperText size="xs">{t("notifications.budget.estimated")}</HelperText>
+            <FinePrint>{t(`notifications.budget.${n.type}`, budget)}</FinePrint>
+            <FinePrint>{t("notifications.budget.estimated")}</FinePrint>
           </>
         )}
-        <HelperText size="xs">{formatRelativeTime(n.at, i18n.language)}</HelperText>
+        <FinePrint>{formatRelativeTime(n.at, i18n.language)}</FinePrint>
       </Stack>
     </UnstyledButton>
   );
@@ -187,16 +187,16 @@ function InviteEntry({
       <Stack gap="xs">
         <Group justify="space-between" align="flex-start" wrap="nowrap">
           <Stack gap={2}>
-            <BodyText size="sm" fw={500}>
+            <BodyText fw={500}>
               {workshop ? t("notifications.workshopInvite") : t("notifications.inviteToJoin")}
             </BodyText>
-            <BodyText size="sm" fw={600}>
+            <BodyText fw={600}>
               {target}
             </BodyText>
           </Stack>
           {!workshop && <Badge variant="light">{translateRole(invite.role)}</Badge>}
         </Group>
-        <HelperText size="sm">
+        <HelperText>
           {workshop
             ? t("notifications.workshopInviteDescription")
             : t("notifications.inviteDescription", { role: translateRole(invite.role) })}

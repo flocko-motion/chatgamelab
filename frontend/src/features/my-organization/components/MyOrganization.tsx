@@ -193,11 +193,11 @@ export function MyOrganization({ autoCreateWorkshop, tab: urlTab }: MyOrganizati
                                 : siteConstraints.promptConstraintU18;
                           return (
                             <Stack key={bucket} gap={2}>
-                              <BodyText size="sm" fw={500}>
+                              <BodyText fw={500}>
                                 {t(`myOrganization.promptConstraintsFallback${bucket}`)}
                               </BodyText>
                               {value ? (
-                                <BodyText size="sm">{value}</BodyText>
+                                <BodyText>{value}</BodyText>
                               ) : (
                                 <HelperText>{t('myOrganization.promptConstraintsFallbackEmpty')}</HelperText>
                               )}

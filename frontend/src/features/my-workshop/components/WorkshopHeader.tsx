@@ -1,6 +1,5 @@
 import {
   Group,
-  Text,
   Badge,
   HoverCard,
   Stack,
@@ -19,7 +18,7 @@ import {
 import { useState } from "react";
 import { useDisclosure } from "@mantine/hooks";
 import { useTranslation } from "react-i18next";
-import { PageTitle } from "@components/typography";
+import { PageTitle, HelperText, ItemText } from "@components/typography";
 import { FullscreenQrOverlay, PublicPageQrOverlay } from "@components/share";
 import {
   useWorkshop,
@@ -116,11 +115,11 @@ export function WorkshopHeader({
                   ) : (
                     <IconPlayerPause size={18} />
                   )}
-                  <Text size="sm" fw={500} c={isPaused ? "white" : undefined}>
+                  <ItemText fw={500} c={isPaused ? "white" : undefined}>
                     {isPaused
                       ? tCommon("myOrganization.workshops.unpause")
                       : tCommon("myOrganization.workshops.isPaused")}
-                  </Text>
+                  </ItemText>
                 </Group>
               )}
             </ActionIcon>
@@ -146,20 +145,19 @@ export function WorkshopHeader({
               </Badge>
             </HoverCard.Target>
             <HoverCard.Dropdown>
-              <Text size="sm" fw={600} mb={4}>
+              <ItemText fw={600} mb={4}>
                 {t("members.title")}
-              </Text>
+              </ItemText>
               <Divider mb="xs" />
               {memberCount === 0 ? (
-                <Text size="sm" c="dimmed">
+                <HelperText c="dimmed">
                   {t("members.empty")}
-                </Text>
+                </HelperText>
               ) : (
                 <Stack gap={4} mah={240} style={{ overflowY: "auto" }}>
                   {participants.map((p) => (
                     <Group key={p.id} gap="xs" justify="space-between">
-                      <Text
-                        size="sm"
+                      <ItemText
                         lineClamp={1}
                         style={{
                           flex: 1,
@@ -168,7 +166,7 @@ export function WorkshopHeader({
                         }}
                       >
                         {p.name}
-                      </Text>
+                      </ItemText>
                       <Badge
                         size="xs"
                         variant={p.permanent === false ? "outline" : "light"}
@@ -187,9 +185,9 @@ export function WorkshopHeader({
       {(organizationName || showMembers || publicSlug || workshop?.mayReadUsage) && (
         <Group gap="xs" align="center">
           {organizationName && (
-            <Text size="sm" c="dimmed">
+            <HelperText c="dimmed">
               {t("organizator", { name: organizationName })}
-            </Text>
+            </HelperText>
           )}
           {showMembers && workshopId && (
             <Tooltip label={t("showInviteLink")}>

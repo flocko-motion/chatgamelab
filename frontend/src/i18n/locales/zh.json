@@ -1348,10 +1348,6 @@
       "no": "否",
       "yes": "是"
     },
-    "languageSwitcher": {
-      "wipHint": "更多语言正在制作中，目前仅提供英语和德语。",
-      "wipLabel": "开发中"
-    },
     "leaveConfirm": "确定要离开“{{name}}”吗？",
     "leaveOrganization": "离开组织",
     "leaveTitle": "离开组织",

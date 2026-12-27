@@ -1,7 +1,7 @@
 import { Box, Center, Divider, Loader, Paper, Stack } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { ActionButton, PlayGameButton, TextButton } from "@components/buttons";
-import { BodyText, CardTitle, HelperText } from "@components/typography";
+import { CardTitle, HelperText, LeadText } from "@components/typography";
 import { problemText } from "@/common/lib/playability";
 import type { PlayOffer } from "@/api/types";
 import type { StartWishes } from "@/api/hooks";
@@ -72,7 +72,7 @@ export function LaunchPanel({
   if (view.kind === "resumable") {
     return (
       <Panel game={game} title={t("play.launch.inProgress")}>
-        <BodyText>{t(view.startAnew ? "play.launch.inProgressHint" : "play.launch.noPlaysLeft")}</BodyText>
+        <LeadText>{t(view.startAnew ? "play.launch.inProgressHint" : "play.launch.noPlaysLeft")}</LeadText>
         <Stack gap="xs" align="stretch">
           <PlayGameButton size="md" onClick={() => onContinue(view.id)}>
             {t("play.launch.continue")}
@@ -105,7 +105,7 @@ export function LaunchPanel({
           : t("play.launch.cannotOpen")
       }
     >
-      <BodyText>{reason}</BodyText>
+      <LeadText>{reason}</LeadText>
       {RETRYABLE.includes(view.problem) && (
         <ActionButton onClick={onTryAgain}>
           {t("play.launch.tryAgain")}
@@ -140,7 +140,7 @@ function StartPanel({
 
   return (
     <Panel game={game} title={halves.length > 1 ? t("play.launch.chooseMode") : t("play.start.title")}>
-      {halves.length > 1 && <BodyText>{t("play.launch.chooseModeHint")}</BodyText>}
+      {halves.length > 1 && <LeadText>{t("play.launch.chooseModeHint")}</LeadText>}
       <Stack gap="xs" align="stretch">
         {halves.length > 1 ? (
           halves.map((half) => (

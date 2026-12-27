@@ -30,7 +30,7 @@ import {
   PlusIconButton,
   TextButton,
 } from "@components/buttons";
-import { BodyText, CardTitle, HelperText, PageTitle } from "@components/typography";
+import { BodyText, CardTitle, HelperText, PageTitle, LeadText } from "@components/typography";
 import { ChangedField } from "@components/SettingField";
 import { useResponsiveDesign } from "@/common/hooks/useResponsiveDesign";
 import {
@@ -77,7 +77,7 @@ export function OrganizationsManagement() {
       sortBy: "name",
       render: (org) => (
         <Stack gap={0}>
-          <BodyText size="sm" fw={500}>
+          <BodyText fw={500}>
             {org.name}
           </BodyText>
           {operatorAndCity(org) && <HelperText>{operatorAndCity(org)}</HelperText>}
@@ -88,7 +88,7 @@ export function OrganizationsManagement() {
       key: "heads",
       header: t("admin.organizations.heads"),
       visibleFrom: "md",
-      render: (org) => <BodyText size="sm">{headNames(org) || "–"}</BodyText>,
+      render: (org) => <BodyText>{headNames(org) || "–"}</BodyText>,
     },
     status: {
       key: "status",
@@ -113,12 +113,12 @@ export function OrganizationsManagement() {
     <Card withBorder padding="sm" radius="md">
       <Stack gap="xs">
         <Group justify="space-between" wrap="nowrap">
-          <BodyText fw={600}>{org.name}</BodyText>
+          <LeadText fw={600}>{org.name}</LeadText>
           {membersBadge(org, "sm")}
         </Group>
         {operatorAndCity(org) && <HelperText>{operatorAndCity(org)}</HelperText>}
         {headNames(org) && (
-          <BodyText size="sm">
+          <BodyText>
             {t("admin.organizations.heads")}: {headNames(org)}
           </BodyText>
         )}
@@ -305,9 +305,9 @@ export function OrganizationsManagement() {
         title={t("admin.organizations.deleteTitle")}
       >
         <Stack gap="md">
-          <BodyText>
+          <LeadText>
             {t("admin.organizations.deleteConfirm", { name: deleteModal.org?.name })}
-          </BodyText>
+          </LeadText>
           <Group justify="flex-end">
             <TextButton onClick={deleteModal.close}>{t("cancel")}</TextButton>
             <DangerButton onClick={deleteModal.confirm} loading={deleteModal.loading}>

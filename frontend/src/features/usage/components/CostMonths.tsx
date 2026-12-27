@@ -39,11 +39,11 @@ export function CostMonths({ months, loading, failed, onSelect }: CostMonthsProp
               >
                 <Group justify="space-between" wrap="nowrap" gap="sm">
                   <Box className={classes.name}>
-                    <BodyText size="sm" fw={m.selected ? 700 : 400}>
+                    <BodyText fw={m.selected ? 700 : 400}>
                       {m.label}
                     </BodyText>
                   </Box>
-                  {m.sum ? <CostAmount sum={m.sum} /> : <BodyText size="sm">–</BodyText>}
+                  {m.sum ? <CostAmount sum={m.sum} /> : <BodyText>–</BodyText>}
                 </Group>
                 <Progress value={m.share} size="sm" color="accent" mt={4} aria-hidden />
               </UnstyledButton>

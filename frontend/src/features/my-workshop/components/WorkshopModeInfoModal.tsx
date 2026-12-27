@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Modal, Stack, Text, Checkbox, Button, Alert } from "@mantine/core";
+import { Modal, Stack, Checkbox, Button, Alert } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { ItemText } from "@components/typography";
 import { dismissInfoModal } from "../lib/infoModal";
 
 interface WorkshopModeInfoModalProps {
@@ -37,7 +38,7 @@ export function WorkshopModeInfoModal({
       size="md"
     >
       <Stack gap="md">
-        <Text size="sm">{t("infoModal.body")}</Text>
+        <ItemText>{t("infoModal.body")}</ItemText>
 
         {isHeadOrStaff && (
           <Alert

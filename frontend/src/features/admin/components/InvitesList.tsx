@@ -52,7 +52,7 @@ export function InvitesList({ institutionId, showInstitutionColumn = false }: In
   const requestRevoke = (invite: InviteCardView) =>
     modals.openConfirmModal({
       title: t("admin.invites.revokeConfirm.title"),
-      children: <BodyText size="sm">{t("admin.invites.revokeConfirm.message")}</BodyText>,
+      children: <BodyText>{t("admin.invites.revokeConfirm.message")}</BodyText>,
       labels: { confirm: t("admin.invites.revokeConfirm.confirm"), cancel: t("cancel") },
       confirmProps: { color: "red" },
       onConfirm: () => state.revoke(invite),
@@ -77,14 +77,14 @@ export function InvitesList({ institutionId, showInstitutionColumn = false }: In
       key: "organisation",
       header: t("admin.invites.organization"),
       sortBy: "organisation",
-      render: (invite) => <BodyText size="sm">{invite.institutionName || "-"}</BodyText>,
+      render: (invite) => <BodyText>{invite.institutionName || "-"}</BodyText>,
     },
     role: {
       key: "role",
       header: t("admin.invites.role"),
       sortBy: "role",
       render: (invite) => (
-        <BodyText size="sm" fw={600}>
+        <BodyText fw={600}>
           {translateRole(invite.role)}
         </BodyText>
       ),
@@ -92,7 +92,7 @@ export function InvitesList({ institutionId, showInstitutionColumn = false }: In
     invited: {
       key: "invited",
       header: t("admin.invites.invitedEmail"),
-      render: (invite) => <BodyText size="sm">{invited(invite)}</BodyText>,
+      render: (invite) => <BodyText>{invited(invite)}</BodyText>,
     },
     status: {
       key: "status",
@@ -108,7 +108,7 @@ export function InvitesList({ institutionId, showInstitutionColumn = false }: In
       sortBy: "modifiedAt",
       visibleFrom: "md",
       width: 120,
-      render: (invite) => <BodyText size="sm">{date(invite)}</BodyText>,
+      render: (invite) => <BodyText>{date(invite)}</BodyText>,
     },
     actions: {
       key: "actions",
@@ -123,7 +123,7 @@ export function InvitesList({ institutionId, showInstitutionColumn = false }: In
     <Card withBorder padding="sm" radius="md">
       <Stack gap="xs">
         <Group justify="space-between" wrap="nowrap">
-          <BodyText size="sm" fw={600}>
+          <BodyText fw={600}>
             {invited(invite)}
           </BodyText>
           <Badge size="sm" color={statusColor(invite.status)}>

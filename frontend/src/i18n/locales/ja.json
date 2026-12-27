@@ -1348,10 +1348,6 @@
       "no": "いいえ",
       "yes": "はい"
     },
-    "languageSwitcher": {
-      "wipHint": "他の言語は作業中です。現在は英語とドイツ語のみ利用できます。",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "「{{name}}」を退出してもよろしいですか？",
     "leaveOrganization": "組織を退出",
     "leaveTitle": "組織を退出",

@@ -108,7 +108,6 @@ export function QuestionEditor({ number, question, actions }: QuestionEditorProp
 
         <ChangedField changed={actions.changed("remember")} choice>
           <Switch
-            size="sm"
             label={t("feedback.editor.remember")}
             description={t("feedback.editor.rememberHint")}
             checked={question.remember}

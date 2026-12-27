@@ -46,7 +46,7 @@ export function WorkshopInviteModals({ invites }: { invites: WorkshopInvites }) 
                 <HelperText>{t("myOrganization.workshops.inviteCreatedAt")}</HelperText>
                 <Group gap="xs">
                   <IconCalendar size={14} />
-                  <BodyText size="sm">{createdAt.toLocaleDateString()}</BodyText>
+                  <BodyText>{createdAt.toLocaleDateString()}</BodyText>
                 </Group>
               </Stack>
             )}
@@ -55,7 +55,7 @@ export function WorkshopInviteModals({ invites }: { invites: WorkshopInvites }) 
                 <HelperText>{t("myOrganization.workshops.inviteExpiresAt")}</HelperText>
                 <Group gap="xs">
                   <IconClock size={14} />
-                  <BodyText size="sm">{expiresAt.toLocaleDateString()}</BodyText>
+                  <BodyText>{expiresAt.toLocaleDateString()}</BodyText>
                 </Group>
               </Stack>
             )}

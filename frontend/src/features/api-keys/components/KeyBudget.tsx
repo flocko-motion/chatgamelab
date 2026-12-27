@@ -82,7 +82,7 @@ export function KeyBudgetModal({
       size="md"
     >
       <Stack gap="md">
-        <BodyText size="sm">{t("apiKeys.budget.modal.description")}</BodyText>
+        <BodyText>{t("apiKeys.budget.modal.description")}</BodyText>
         <ChangedField changed={modal.economy.changed}>
           <TextInput
             label={t("apiKeys.budget.modal.economy")}
@@ -114,7 +114,7 @@ export function KeyBudgetModal({
         {summary && (
           <Stack gap={4}>
             <Group gap="xs">
-              <BodyText size="sm">{t("apiKeys.budget.spentThisMonth", { spent: summary.spent })}</BodyText>
+              <BodyText>{t("apiKeys.budget.spentThisMonth", { spent: summary.spent })}</BodyText>
               {summary.hasBudget && (
                 <Badge size="sm" variant="light" color={stateColor[summary.state]}>
                   {t(`apiKeys.budget.state.${summary.state}`)}

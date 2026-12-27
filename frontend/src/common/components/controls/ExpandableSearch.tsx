@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { TextInput, ActionIcon } from '@mantine/core';
 import { IconSearch, IconX } from '@tabler/icons-react';
+import { FieldSize } from '@components/FieldSize';
+import classes from './searchField.module.css';
 
 export interface ExpandableSearchProps {
   value: string;
@@ -41,23 +43,24 @@ export function ExpandableSearch({ value, onChange, placeholder }: ExpandableSea
       minWidth: 0,
     }}>
       {expanded && (
-        <TextInput
-          ref={inputRef}
-          value={value}
-          onChange={(e) => onChange(e.currentTarget.value)}
-          placeholder={placeholder}
-          size="sm"
-          styles={{ input: { fontSize: 16 } }}
-          style={{ flex: 1, minWidth: 0 }}
-          onBlur={handleBlur}
-          rightSection={
-            value ? (
-              <ActionIcon size="xs" variant="subtle" onClick={() => onChange('')}>
-                <IconX size={14} />
-              </ActionIcon>
-            ) : null
-          }
-        />
+        <FieldSize compact>
+          <TextInput
+            ref={inputRef}
+            value={value}
+            onChange={(e) => onChange(e.currentTarget.value)}
+            placeholder={placeholder}
+            classNames={classes}
+            style={{ flex: 1, minWidth: 0 }}
+            onBlur={handleBlur}
+            rightSection={
+              value ? (
+                <ActionIcon size="xs" variant="subtle" onClick={() => onChange('')}>
+                  <IconX size={14} />
+                </ActionIcon>
+              ) : null
+            }
+          />
+        </FieldSize>
       )}
       <ActionIcon
         variant={expanded || value ? 'light' : 'subtle'}

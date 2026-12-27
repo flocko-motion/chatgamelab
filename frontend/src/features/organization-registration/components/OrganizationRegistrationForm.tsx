@@ -185,13 +185,13 @@ export function OrganizationRegistrationForm({
               />
               <Checkbox
                 label={
-                  <BodyText size="sm" component="span">
+                  <BodyText component="span">
                     {t("registerPage.agreePrefix")}{" "}
-                    <Anchor href={branding.termsUrl} target="_blank" rel="noopener noreferrer" size="sm">
+                    <Anchor href={branding.termsUrl} target="_blank" rel="noopener noreferrer" inherit>
                       {t("registerPage.termsOfService")}
                     </Anchor>{" "}
                     {t("registerPage.agreeSuffix")}{" "}
-                    <Anchor href={branding.privacyUrl} target="_blank" rel="noopener noreferrer" size="sm">
+                    <Anchor href={branding.privacyUrl} target="_blank" rel="noopener noreferrer" inherit>
                       {t("registerPage.privacyPolicy")}
                     </Anchor>
                     {t("registerPage.agreeSuffix2") && ` ${t("registerPage.agreeSuffix2")}`}

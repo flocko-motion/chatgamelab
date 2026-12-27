@@ -6,7 +6,6 @@ import {
   Card,
   Group,
   Stack,
-  Text,
   TextInput,
   Textarea,
 } from "@mantine/core";
@@ -18,7 +17,9 @@ import {
   IconWorld,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FinePrint, ItemText } from "@components/typography";
 import type { WorkshopView } from "@/api/types";
+import { FieldSize } from "@components/FieldSize";
 import { SettingField, SettingSwitch } from "@components/SettingField";
 import { PublicPageQrOverlay } from "@components/share";
 import { buildShareUrl } from "@/common/lib/url";
@@ -58,20 +59,20 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
       <Stack gap="sm">
         <Group gap="xs">
           <IconWorld size={16} color="var(--mantine-color-blue-7)" />
-          <Text size="sm" fw={600} c="blue.8">
+          <ItemText fw={600} c="blue.8">
             {t("myOrganization.publicPage.title")}
-          </Text>
+          </ItemText>
         </Group>
-        <Text size="xs" c="dimmed">
+        <FinePrint c="dimmed">
           {t("myOrganization.publicPage.description")}
-        </Text>
+        </FinePrint>
         <Alert
           color="yellow"
           variant="light"
           icon={<IconAlertTriangle size={16} />}
           p="xs"
         >
-          <Text size="xs">{t("games.privacyHint")}</Text>
+          <FinePrint c="inherit">{t("games.privacyHint")}</FinePrint>
         </Alert>
 
         <SettingSwitch
@@ -81,44 +82,44 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
           onSave={(on) => onSave({ public: on })}
         />
 
-        <SettingField setting={address} onSave={confirmation.request}>
-          {(input) => (
-            <TextInput
-              {...input}
-              size="sm"
-              label={t("myOrganization.publicPage.link")}
-              description={t("myOrganization.publicPage.linkHint")}
-              inputWrapperOrder={["label", "input", "description", "error"]}
-              leftSection={
-                <Text size="xs" c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
-                  {PUBLIC_WORKSHOP_PREFIX}
-                </Text>
-              }
-              leftSectionWidth={32}
-              maxLength={PUBLIC_SLUG_MAX_LENGTH}
-              onChange={(e) => address.change(e.currentTarget.value)}
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-            />
-          )}
-        </SettingField>
+        <FieldSize compact>
+          <SettingField setting={address} onSave={confirmation.request}>
+            {(input) => (
+              <TextInput
+                {...input}
+                label={t("myOrganization.publicPage.link")}
+                description={t("myOrganization.publicPage.linkHint")}
+                inputWrapperOrder={["label", "input", "description", "error"]}
+                leftSection={
+                  <FinePrint c="dimmed" pl={8} style={{ whiteSpace: "nowrap" }}>
+                    {PUBLIC_WORKSHOP_PREFIX}
+                  </FinePrint>
+                }
+                leftSectionWidth={32}
+                maxLength={PUBLIC_SLUG_MAX_LENGTH}
+                onChange={(e) => address.change(e.currentTarget.value)}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+              />
+            )}
+          </SettingField>
 
-        <SettingField setting={description}>
-          {(input) => (
-            <Textarea
-              {...input}
-              size="sm"
-              label={t("myOrganization.publicPage.text")}
-              description={t("myOrganization.publicPage.textHint")}
-              minRows={3}
-              maxRows={10}
-              autosize
-              maxLength={PUBLIC_DESCRIPTION_MAX_LENGTH}
-              onChange={(e) => description.change(e.currentTarget.value)}
-            />
-          )}
-        </SettingField>
+          <SettingField setting={description}>
+            {(input) => (
+              <Textarea
+                {...input}
+                label={t("myOrganization.publicPage.text")}
+                description={t("myOrganization.publicPage.textHint")}
+                minRows={3}
+                maxRows={10}
+                autosize
+                maxLength={PUBLIC_DESCRIPTION_MAX_LENGTH}
+                onChange={(e) => description.change(e.currentTarget.value)}
+              />
+            )}
+          </SettingField>
+        </FieldSize>
 
         <PublicPageLinksEditor
           links={workshop.publicLinks ?? []}
@@ -137,18 +138,20 @@ export function PublicPageSettings({ workshop, onSave }: PublicPageSettingsProps
             {t("myOrganization.publicPage.showLink")}
           </Button>
           {workshop.public && savedSlug && (
-            <Anchor href={url} target="_blank" rel="noopener" size="xs">
-              <Group gap={4}>
-                <IconExternalLink size={14} />
-                {t("myOrganization.publicPage.open")}
-              </Group>
-            </Anchor>
+            <FinePrint component="span">
+              <Anchor href={url} target="_blank" rel="noopener" inherit>
+                <Group gap={4}>
+                  <IconExternalLink size={14} />
+                  {t("myOrganization.publicPage.open")}
+                </Group>
+              </Anchor>
+            </FinePrint>
           )}
         </Group>
         {!workshop.public && (
-          <Text size="xs" c="dimmed">
+          <FinePrint c="dimmed">
             {t("myOrganization.publicPage.offHint")}
-          </Text>
+          </FinePrint>
         )}
       </Stack>
 

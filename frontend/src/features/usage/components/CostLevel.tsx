@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Box, Collapse, Group, Loader, Stack, UnstyledButton } from "@mantine/core";
 import { IconChevronDown, IconChevronRight } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
-import { BodyText, ErrorText, HelperText } from "@components/typography";
+import { BodyText, ErrorText, HelperText, FinePrint } from "@components/typography";
 import type { UsageQuery } from "@/api/hooks";
 import type { UsageGroup } from "@/api/types";
 import { useCostClasses, useCostLevel, type CostRow } from "../hooks/useCostSum";
@@ -40,7 +40,7 @@ export function CostLevel({ filter, month, levels }: CostLevelProps) {
 
   return (
     <Stack gap={2}>
-      <HelperText size="xs">{t(`costs.levels.${group}`)}</HelperText>
+      <FinePrint>{t(`costs.levels.${group}`)}</FinePrint>
       {level.rows.map((row) => (
         <Box key={row.key}>
           <CostRowLine row={row} opened={open.has(row.key)} onToggle={() => toggle(row.key)} />
@@ -71,7 +71,7 @@ function CostRowLine({ row, opened, onToggle }: { row: CostRow; opened: boolean;
           <Box w={16} />
         )}
         <Stack gap={0} className={classes.name}>
-          <BodyText size="sm">{row.name}</BodyText>
+          <BodyText>{row.name}</BodyText>
           <PlayCounts sum={row.sum} />
         </Stack>
       </Group>
@@ -96,10 +96,10 @@ export function CostClasses({ filter, month }: { filter: UsageQuery; month: stri
   if (split.rows.length === 0) return null;
   return (
     <Stack gap={2}>
-      <HelperText size="xs">{t("costs.levels.modelClass")}</HelperText>
+      <FinePrint>{t("costs.levels.modelClass")}</FinePrint>
       {split.rows.map((row) => (
         <Group key={row.key} justify="space-between" wrap="nowrap" gap="sm" px="sm">
-          <BodyText size="sm">{row.name}</BodyText>
+          <BodyText>{row.name}</BodyText>
           <CostAmount sum={row.sum} />
         </Group>
       ))}

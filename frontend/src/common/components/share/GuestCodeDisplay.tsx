@@ -3,11 +3,13 @@ import {
   CopyButton,
   Group,
   Stack,
+  // eslint-disable-next-line no-restricted-imports -- the code grows with the screen, to be photographed
   Text,
   Tooltip,
 } from "@mantine/core";
 import { IconCheck, IconCopy } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { HelperText, ItemText } from "@components/typography";
 
 import { QrCode } from "./QrCode";
 import { buildShareUrl } from "@/common/lib/url";
@@ -44,6 +46,7 @@ export function GuestCodeDisplay({
             ff="monospace"
             fw={700}
             style={{
+              // eslint-disable-next-line no-restricted-syntax -- the code grows with the screen, to be photographed
               fontSize: "clamp(1.3rem, 4vw, 2rem)",
               // break-word, not break-all: a break inside a word makes the code
               // unreadable in a photo.
@@ -54,14 +57,9 @@ export function GuestCodeDisplay({
           </Text>
         )}
         <Group gap="xs" wrap="nowrap">
-          <Text
-            size="sm"
-            ff="monospace"
-            c="dimmed"
-            style={{ wordBreak: "break-all" }}
-          >
+          <HelperText ff="monospace" c="dimmed" style={{ wordBreak: "break-all" }}>
             {url}
-          </Text>
+          </HelperText>
           <CopyButton value={url}>
             {({ copied, copy }) => (
               <Tooltip label={copied ? t("share.copied") : t("share.copyLink")}>
@@ -77,7 +75,7 @@ export function GuestCodeDisplay({
             )}
           </CopyButton>
         </Group>
-        {hint && <Text size="sm">{hint}</Text>}
+        {hint && <ItemText>{hint}</ItemText>}
       </Stack>
     </Group>
   );

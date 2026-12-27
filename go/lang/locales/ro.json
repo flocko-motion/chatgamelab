@@ -1348,10 +1348,6 @@
       "no": "Nu",
       "yes": "Da"
     },
-    "languageSwitcher": {
-      "wipHint": "Mai multe limbi sunt în lucru. Momentan sunt disponibile doar engleza și germana.",
-      "wipLabel": "ÎN LUCRU"
-    },
     "leaveConfirm": "Sigur vrei să părăsești „{{name}}”?",
     "leaveOrganization": "Părăsește organizația",
     "leaveTitle": "Părăsește organizația",

@@ -1,6 +1,7 @@
-import { Overlay, Center, Stack, Title, Text } from "@mantine/core";
+import { Overlay, Center, Stack } from "@mantine/core";
 import { IconPlayerPause } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { LeadText, SectionTitle } from "@components/typography";
 
 /**
  * Full-area overlay shown when a workshop is paused by head/staff.
@@ -16,12 +17,12 @@ export function WorkshopPausedOverlay() {
       <Center h="100%">
         <Stack align="center" gap="md" p="xl">
           <IconPlayerPause size={48} color="var(--mantine-color-gray-4)" />
-          <Title order={2} c="white" ta="center">
+          <SectionTitle c="white" ta="center">
             {t("paused.title")}
-          </Title>
-          <Text c="gray.4" ta="center" maw={400}>
+          </SectionTitle>
+          <LeadText c="gray.4" ta="center" maw={400}>
             {t("paused.description")}
-          </Text>
+          </LeadText>
         </Stack>
       </Center>
     </Overlay>

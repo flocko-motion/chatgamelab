@@ -5,7 +5,6 @@ import {
   Card,
   Group,
   Stack,
-  Text,
   TextInput,
   Tooltip,
 } from "@mantine/core";
@@ -17,6 +16,8 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FinePrint, ItemText } from "@components/typography";
+import { FieldSize } from "@components/FieldSize";
 import { ChangedField } from "@components/SettingField";
 import type { PublicWorkshopLink } from "@/api/types";
 import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
@@ -68,85 +69,84 @@ export function PublicPageLinksEditor({
   return (
     <Stack gap="xs">
       <div>
-        <Text size="sm" fw={500}>
+        <ItemText fw={500}>
           {t("myOrganization.publicPage.links.title")}
-        </Text>
-        <Text size="xs" c="dimmed">
+        </ItemText>
+        <FinePrint c="dimmed">
           {t("myOrganization.publicPage.links.hint")}
-        </Text>
+        </FinePrint>
       </div>
 
       {rows.map((row, index) => (
         <Card key={index} padding="xs" radius="sm" withBorder>
-          <Stack gap="xs">
-            <Group gap="xs" wrap="nowrap" align="flex-end">
-              <ChangedField changed={changed(index, "title")} grow>
+          <FieldSize inline>
+            <Stack gap="xs">
+              <Group gap="xs" wrap="nowrap" align="flex-end">
+                <ChangedField changed={changed(index, "title")} grow>
+                  <TextInput
+                    label={t("myOrganization.publicPage.links.linkTitle")}
+                    value={row.title ?? ""}
+                    onChange={(e) => edit(index, { title: e.currentTarget.value })}
+                  />
+                </ChangedField>
+                <Tooltip label={t("myOrganization.publicPage.links.up")}>
+                  <ActionIcon
+                    variant="subtle"
+                    size="sm"
+                    disabled={index === 0}
+                    onClick={() => move(index, index - 1)}
+                    aria-label={t("myOrganization.publicPage.links.up")}
+                  >
+                    <IconArrowUp size={14} />
+                  </ActionIcon>
+                </Tooltip>
+                <Tooltip label={t("myOrganization.publicPage.links.down")}>
+                  <ActionIcon
+                    variant="subtle"
+                    size="sm"
+                    disabled={index === rows.length - 1}
+                    onClick={() => move(index, index + 1)}
+                    aria-label={t("myOrganization.publicPage.links.down")}
+                  >
+                    <IconArrowDown size={14} />
+                  </ActionIcon>
+                </Tooltip>
+                <Tooltip label={t("myOrganization.publicPage.links.remove")}>
+                  <ActionIcon
+                    variant="subtle"
+                    color="red"
+                    size="sm"
+                    onClick={() => setRows(rows.filter((_, i) => i !== index))}
+                    aria-label={t("myOrganization.publicPage.links.remove")}
+                  >
+                    <IconTrash size={14} />
+                  </ActionIcon>
+                </Tooltip>
+              </Group>
+              <ChangedField changed={changed(index, "url")}>
                 <TextInput
-                  size="xs"
-                  label={t("myOrganization.publicPage.links.linkTitle")}
-                  value={row.title ?? ""}
-                  onChange={(e) => edit(index, { title: e.currentTarget.value })}
+                  label={t("myOrganization.publicPage.links.url")}
+                  placeholder="https://"
+                  value={row.url ?? ""}
+                  onChange={(e) => edit(index, { url: e.currentTarget.value })}
                 />
               </ChangedField>
-              <Tooltip label={t("myOrganization.publicPage.links.up")}>
-                <ActionIcon
-                  variant="subtle"
-                  size="sm"
-                  disabled={index === 0}
-                  onClick={() => move(index, index - 1)}
-                  aria-label={t("myOrganization.publicPage.links.up")}
-                >
-                  <IconArrowUp size={14} />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t("myOrganization.publicPage.links.down")}>
-                <ActionIcon
-                  variant="subtle"
-                  size="sm"
-                  disabled={index === rows.length - 1}
-                  onClick={() => move(index, index + 1)}
-                  aria-label={t("myOrganization.publicPage.links.down")}
-                >
-                  <IconArrowDown size={14} />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t("myOrganization.publicPage.links.remove")}>
-                <ActionIcon
-                  variant="subtle"
-                  color="red"
-                  size="sm"
-                  onClick={() => setRows(rows.filter((_, i) => i !== index))}
-                  aria-label={t("myOrganization.publicPage.links.remove")}
-                >
-                  <IconTrash size={14} />
-                </ActionIcon>
-              </Tooltip>
-            </Group>
-            <ChangedField changed={changed(index, "url")}>
-              <TextInput
-                size="xs"
-                label={t("myOrganization.publicPage.links.url")}
-                placeholder="https://"
-                value={row.url ?? ""}
-                onChange={(e) => edit(index, { url: e.currentTarget.value })}
-              />
-            </ChangedField>
-            <ChangedField changed={changed(index, "description")}>
-              <TextInput
-                size="xs"
-                label={t("myOrganization.publicPage.links.linkDescription")}
-                value={row.description ?? ""}
-                onChange={(e) => edit(index, { description: e.currentTarget.value })}
-              />
-            </ChangedField>
-          </Stack>
+              <ChangedField changed={changed(index, "description")}>
+                <TextInput
+                  label={t("myOrganization.publicPage.links.linkDescription")}
+                  value={row.description ?? ""}
+                  onChange={(e) => edit(index, { description: e.currentTarget.value })}
+                />
+              </ChangedField>
+            </Stack>
+          </FieldSize>
         </Card>
       ))}
 
       {error && (
-        <Text size="xs" c="red">
+        <FinePrint c="red">
           {error}
-        </Text>
+        </FinePrint>
       )}
 
       <Group gap="xs">

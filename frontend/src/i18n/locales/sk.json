@@ -1348,10 +1348,6 @@
       "no": "Nie",
       "yes": "Áno"
     },
-    "languageSwitcher": {
-      "wipHint": "Ďalšie jazyky sú vo vývoji. Momentálne je dostupná iba angličtina a nemčina.",
-      "wipLabel": "Rozpracované"
-    },
     "leaveConfirm": "Naozaj chcete opustiť „{{name}}“?",
     "leaveOrganization": "Opustiť organizáciu",
     "leaveTitle": "Opustiť organizáciu",

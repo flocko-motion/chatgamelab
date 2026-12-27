@@ -10,6 +10,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import type { ParticipantListSort } from "@/api/hooks";
 import type { WorkshopParticipantView } from "@/api/types";
 import { ListTable, type ListColumn } from "@components/ListTable";
@@ -35,19 +36,20 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
   const unnamed = t("myOrganization.workshops.unnamedParticipant");
 
   const nameInput = (
-    <TextInput
-      size="xs"
-      value={edit.name}
-      onChange={(e) => edit.setName(e.currentTarget.value)}
-      aria-label={t("myOrganization.workshops.participantName")}
-      placeholder={t("myOrganization.workshops.participantName")}
-      style={{ flex: 1 }}
-      autoFocus
-      onKeyDown={(e) => {
-        if (e.key === "Enter") edit.save();
-        if (e.key === "Escape") edit.cancel();
-      }}
-    />
+    <FieldSize inline>
+      <TextInput
+        value={edit.name}
+        onChange={(e) => edit.setName(e.currentTarget.value)}
+        aria-label={t("myOrganization.workshops.participantName")}
+        placeholder={t("myOrganization.workshops.participantName")}
+        style={{ flex: 1 }}
+        autoFocus
+        onKeyDown={(e) => {
+          if (e.key === "Enter") edit.save();
+          if (e.key === "Escape") edit.cancel();
+        }}
+      />
+    </FieldSize>
   );
 
   const actions = (participant: WorkshopParticipantView) =>
@@ -117,7 +119,7 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
         ) : (
           <Group gap="xs" wrap="nowrap">
             <IconUser size={14} color="var(--mantine-color-gray-6)" />
-            <BodyText size="sm">{p.name || unnamed}</BodyText>
+            <BodyText>{p.name || unnamed}</BodyText>
           </Group>
         ),
     },
@@ -131,7 +133,7 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
       key: "games",
       header: t("myOrganization.workshops.games"),
       sortBy: "gamesCount",
-      render: (p) => <BodyText size="sm">{p.gamesCount || 0}</BodyText>,
+      render: (p) => <BodyText>{p.gamesCount || 0}</BodyText>,
     },
     {
       key: "actions",
@@ -153,7 +155,7 @@ export function ParticipantsList({ workshopId }: { workshopId: string }) {
               nameInput
             ) : (
               <Stack gap={2} style={{ minWidth: 0 }}>
-                <BodyText size="sm" fw={500}>
+                <BodyText fw={500}>
                   {p.name || unnamed}
                 </BodyText>
                 <Group gap="sm">

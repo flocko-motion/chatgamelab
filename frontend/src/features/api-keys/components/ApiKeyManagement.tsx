@@ -11,6 +11,7 @@ import {
   IconRefresh,
   IconWallet,
 } from "@tabler/icons-react";
+import { FieldSize } from "@components/FieldSize";
 import {
   ActionButton,
   DangerButton,
@@ -20,7 +21,7 @@ import {
 } from "@components/buttons";
 import { InfoCard } from "@components/cards";
 import { ListTable, type ListColumn } from "@components/ListTable";
-import { BodyText, HelperText, Label, PageTitle } from "@components/typography";
+import { BodyText, HelperText, Label, PageTitle, LeadText } from "@components/typography";
 import { SettingChoice } from "@components/SettingField";
 import { HelpLink } from "@components/HelpLink";
 import type { OwnApiKey, OwnKeyListSort } from "@/api/hooks";
@@ -96,7 +97,7 @@ export function ApiKeyManagement() {
     const platform = state.platformOf(item.key.platform);
     return (
       <Group gap={6} wrap="nowrap">
-        <BodyText size="sm">{platform?.name ?? item.key.platform}</BodyText>
+        <BodyText>{platform?.name ?? item.key.platform}</BodyText>
         {platform && !platform.supported && (
           <Tooltip label={t("apiKeys.unsupportedPlatform.hint")} multiline w={260} withArrow>
             <Badge size="xs" color="red" variant="light">
@@ -153,7 +154,7 @@ export function ApiKeyManagement() {
       render: (item) => (
         <Stack gap={2}>
           <Group gap={6} wrap="nowrap">
-            <BodyText size="sm" fw={item.key.isDefault ? 700 : 500}>
+            <BodyText fw={item.key.isDefault ? 700 : 500}>
               {keyName(item)}
             </BodyText>
             {keyTail(item.key.keyShortened)}
@@ -203,7 +204,7 @@ export function ApiKeyManagement() {
           {defaultToggle(item)}
           <Stack gap={2} style={{ minWidth: 0 }}>
             <Group gap={6} wrap="nowrap">
-              <BodyText size="sm" fw={item.key.isDefault ? 700 : 500}>
+              <BodyText fw={item.key.isDefault ? 700 : 500}>
                 {keyName(item)}
               </BodyText>
               {keyTail(item.key.keyShortened)}
@@ -269,7 +270,7 @@ export function ApiKeyManagement() {
             {defaultKey ? (
               <>
                 <Group gap={6} wrap="nowrap">
-                  <BodyText size="sm" fw={700}>
+                  <BodyText fw={700}>
                     {defaultKey.name || t("apiKeys.unnamed")}
                   </BodyText>
                   {keyTail(defaultKey.keyShortened)}
@@ -297,17 +298,18 @@ export function ApiKeyManagement() {
         <Stack gap="sm">
           <Label uppercase>{t("aiQualityTier.label")}</Label>
           <HelperText>{t("apiKeys.aiQualityTier.description")}</HelperText>
-          <SettingChoice stored={normalizeAiQualityTier(qualityTier.value)} onSave={qualityTier.save} width={300}>
-            {(tier, pick) => (
-              <Select
-                data={getAiQualityTierOptions(t, { includeEmpty: true, platform: qualityTier.platform })}
-                aria-label={t("apiKeys.aiQualityTier.label")}
-                value={tier}
-                onChange={(value) => pick(value ?? "")}
-                size="sm"
-              />
-            )}
-          </SettingChoice>
+          <FieldSize compact>
+            <SettingChoice stored={normalizeAiQualityTier(qualityTier.value)} onSave={qualityTier.save} width={300}>
+              {(tier, pick) => (
+                <Select
+                  data={getAiQualityTierOptions(t, { includeEmpty: true, platform: qualityTier.platform })}
+                  aria-label={t("apiKeys.aiQualityTier.label")}
+                  value={tier}
+                  onChange={(value) => pick(value ?? "")}
+                />
+              )}
+            </SettingChoice>
+          </FieldSize>
           <HelperText>{t("aiQualityTier.newSessionsOnly")}</HelperText>
         </Stack>
       </Card>
@@ -355,11 +357,11 @@ export function ApiKeyManagement() {
         size="sm"
       >
         <Stack gap="md">
-          <BodyText>
+          <LeadText>
             {t("apiKeys.deleteModal.message", {
               name: deleteModal.item ? keyName(deleteModal.item) : t("apiKeys.unnamed"),
             })}
-          </BodyText>
+          </LeadText>
           <Alert icon={<IconAlertCircle size={16} />} color="red" variant="light">
             {t("apiKeys.deleteModal.warning")}
           </Alert>

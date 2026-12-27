@@ -1,6 +1,7 @@
 import { NumberInput } from "@mantine/core";
 import { IconClockHour4 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import { SettingField } from "@components/SettingField";
 import { useSetting } from "@/common/hooks/useSettings";
 import type { ServerSettingsState } from "../hooks/useServerSettings";
@@ -18,27 +19,28 @@ export function SessionRetentionSettings({ state }: { state: ServerSettingsState
   });
 
   return (
-    <SettingsCard
-      icon={<IconClockHour4 size={20} />}
-      title={t("serverSettings.sessionRetention.title")}
-      description={t("serverSettings.sessionRetention.description")}
-    >
-      <SettingField setting={hours} width={160}>
-        {(input) => (
-          <NumberInput
-            {...input}
-            label={t("serverSettings.sessionRetention.label")}
-            description={t("serverSettings.sessionRetention.hint")}
-            min={0}
-            step={1}
-            allowDecimal={false}
-            allowNegative={false}
-            onChange={hours.change}
-            size="sm"
-            inputWrapperOrder={["label", "input", "description", "error"]}
-          />
-        )}
-      </SettingField>
-    </SettingsCard>
+    <FieldSize compact>
+      <SettingsCard
+        icon={<IconClockHour4 size={20} />}
+        title={t("serverSettings.sessionRetention.title")}
+        description={t("serverSettings.sessionRetention.description")}
+      >
+        <SettingField setting={hours} width={160}>
+          {(input) => (
+            <NumberInput
+              {...input}
+              label={t("serverSettings.sessionRetention.label")}
+              description={t("serverSettings.sessionRetention.hint")}
+              min={0}
+              step={1}
+              allowDecimal={false}
+              allowNegative={false}
+              onChange={hours.change}
+              inputWrapperOrder={["label", "input", "description", "error"]}
+            />
+          )}
+        </SettingField>
+      </SettingsCard>
+    </FieldSize>
   );
 }

@@ -17,7 +17,7 @@ export function SessionSharing({ writing }: { writing: FeedbackWriting }) {
   return (
     <Stack gap="md" className={classes.block} role="group" aria-labelledby={titleId}>
       <Stack gap={4}>
-        <Input.Label id={titleId} labelElement="div" size="md">
+        <Input.Label id={titleId} labelElement="div">
           {t("feedback.player.shareTitle")}
         </Input.Label>
         <HelperText c="gray.7">{t("feedback.player.shareHint")}</HelperText>
@@ -30,7 +30,7 @@ export function SessionSharing({ writing }: { writing: FeedbackWriting }) {
       {includeSession && (
         <Checkbox
           ml={{ base: 0, sm: "xl" }}
-          label={<TextWithLinks size="sm">{consentText}</TextWithLinks>}
+          label={<TextWithLinks>{consentText}</TextWithLinks>}
           description={draft.consentMissing ? undefined : consentNeeded}
           error={draft.consentMissing && consentNeeded}
           checked={consent}

@@ -63,7 +63,6 @@ export function SettingSwitch({ label, description, color, stored, onSave }: Set
     <SettingChoice stored={stored} onSave={onSave}>
       {(on, pick) => (
         <Switch
-          size="sm"
           label={label}
           description={description}
           color={color}

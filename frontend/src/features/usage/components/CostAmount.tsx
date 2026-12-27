@@ -14,7 +14,7 @@ export function CostAmount({ sum }: { sum: UsageSum }) {
   const { i18n } = useTranslation("common");
   return (
     <span className={classes.amount}>
-      <BodyText size="sm" fw={600} component="span">
+      <BodyText fw={600} component="span">
         {sum.costEur === undefined ? "–" : formatEstimate(sum.costEur, sum.priced, i18n.language)}
       </BodyText>
     </span>

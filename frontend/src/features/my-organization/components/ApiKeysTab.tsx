@@ -1,6 +1,7 @@
 import { Alert, Badge, Card, Group, Modal, SegmentedControl, Select, Stack, Tooltip } from "@mantine/core";
 import { IconInfoCircle, IconKey, IconPlus } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import type { OrganisationKeyListSort } from "@/api/hooks";
 import type { KeyShareView } from "@/api/types";
 import { ListTable, type ListColumn } from "@components/ListTable";
@@ -52,7 +53,7 @@ export function ApiKeysTab({
           <Group gap="xs" wrap="nowrap" style={{ minWidth: 0, flex: 1 }}>
             <IconKey size={16} style={{ flexShrink: 0 }} />
             <Stack gap={0} style={{ minWidth: 0 }}>
-              <BodyText size="sm" fw={500}>
+              <BodyText fw={500}>
                 {share.apiKey?.name || t("unnamed")}
               </BodyText>
               <Group gap={4}>
@@ -98,7 +99,7 @@ export function ApiKeysTab({
         title={t("myOrganization.apiKeys.aboutTitle")}
         color="cyan"
       >
-        <BodyText size="sm">{t("myOrganization.apiKeys.aboutDescription")}</BodyText>
+        <BodyText>{t("myOrganization.apiKeys.aboutDescription")}</BodyText>
       </Alert>
 
       <ListTable
@@ -131,31 +132,32 @@ export function ApiKeysTab({
           </Group>
           <HelperText>{t("myOrganization.apiKeys.freeUseKey.description")}</HelperText>
 
-          <SettingChoice stored={freeUse.shareId ?? null} onSave={freeUse.save} width={400}>
-            {(value, pick) =>
-              freeUse.shareId ? (
-                <Group gap="sm" wrap="wrap">
-                  <Badge color="cyan" variant="light" size="lg">
-                    {freeUse.share?.apiKey?.name || t("myOrganization.apiKeys.freeUseKey.unknownKey")}
-                    {freeUse.share?.apiKey?.platform &&
-                      ` (${state.platformName(freeUse.share.apiKey.platform)})`}
-                  </Badge>
-                  <DangerButton variant="outline" size="xs" onClick={() => pick(null)}>
-                    {t("myOrganization.apiKeys.freeUseKey.remove")}
-                  </DangerButton>
-                </Group>
-              ) : (
-                <Select
-                  placeholder={t("myOrganization.apiKeys.freeUseKey.selectPlaceholder")}
-                  aria-label={t("myOrganization.apiKeys.freeUseKey.title")}
-                  data={freeUse.options}
-                  value={value}
-                  onChange={(id) => id && pick(id)}
-                  size="sm"
-                />
-              )
-            }
-          </SettingChoice>
+          <FieldSize compact>
+            <SettingChoice stored={freeUse.shareId ?? null} onSave={freeUse.save} width={400}>
+              {(value, pick) =>
+                freeUse.shareId ? (
+                  <Group gap="sm" wrap="wrap">
+                    <Badge color="cyan" variant="light" size="lg">
+                      {freeUse.share?.apiKey?.name || t("myOrganization.apiKeys.freeUseKey.unknownKey")}
+                      {freeUse.share?.apiKey?.platform &&
+                        ` (${state.platformName(freeUse.share.apiKey.platform)})`}
+                    </Badge>
+                    <DangerButton variant="outline" size="xs" onClick={() => pick(null)}>
+                      {t("myOrganization.apiKeys.freeUseKey.remove")}
+                    </DangerButton>
+                  </Group>
+                ) : (
+                  <Select
+                    placeholder={t("myOrganization.apiKeys.freeUseKey.selectPlaceholder")}
+                    aria-label={t("myOrganization.apiKeys.freeUseKey.title")}
+                    data={freeUse.options}
+                    value={value}
+                    onChange={(id) => id && pick(id)}
+                  />
+                )
+              }
+            </SettingChoice>
+          </FieldSize>
         </Stack>
       </Card>
 
@@ -236,7 +238,7 @@ function useOrgKeyColumns(state: OrgApiKeysTabState): Record<OrgKeyColumnKey, Or
       render: (share) => (
         <Group gap="xs" wrap="nowrap">
           <IconKey size={16} />
-          <BodyText size="sm">{share.apiKey?.name || t("unnamed")}</BodyText>
+          <BodyText>{share.apiKey?.name || t("unnamed")}</BodyText>
         </Group>
       ),
     },
@@ -244,7 +246,7 @@ function useOrgKeyColumns(state: OrgApiKeysTabState): Record<OrgKeyColumnKey, Or
       key: "owner",
       header: t("myOrganization.apiKeys.owner"),
       sortBy: "owner",
-      render: (share) => <BodyText size="sm">{share.apiKey?.userName}</BodyText>,
+      render: (share) => <BodyText>{share.apiKey?.userName}</BodyText>,
     },
     platform: {
       key: "platform",
@@ -252,7 +254,7 @@ function useOrgKeyColumns(state: OrgApiKeysTabState): Record<OrgKeyColumnKey, Or
       sortBy: "platform",
       visibleFrom: "sm",
       render: (share) => (
-        <BodyText size="sm">{state.platformName(share.apiKey?.platform)}</BodyText>
+        <BodyText>{state.platformName(share.apiKey?.platform)}</BodyText>
       ),
     },
     actions: {

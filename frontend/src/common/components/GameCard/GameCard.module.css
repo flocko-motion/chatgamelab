@@ -206,7 +206,7 @@
 .body h3 {
   font-family: var(--mantine-font-family-headings);
   font-weight: 800;
-  font-size: 19px;
+  font-size: var(--mantine-font-size-lg);
   letter-spacing: -0.01em;
 }
 
@@ -342,7 +342,7 @@
 }
 
 .card[data-compact] .body h3 {
-  font-size: 16px;
+  font-size: var(--mantine-font-size-md);
 }
 
 .card[data-compact] .playText {

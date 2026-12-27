@@ -3,7 +3,7 @@ import { useBranding } from "@/providers/branding";
 import { IconLock } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { ActionButton } from "@components/buttons";
-import { BodyText, SectionTitle } from "@components/typography";
+import { BodyText, SectionTitle, LeadText } from "@components/typography";
 
 interface OrganisationSuspendedMessageProps {
   /** Suspended for want of a consent, which a head gives; otherwise by an admin. */
@@ -21,10 +21,10 @@ export function OrganisationSuspendedMessage({ consentWanted, onLogout }: Organi
         <Stack align="center" gap="lg" ta="center">
           <IconLock size={64} color="var(--mantine-color-orange-5)" />
           <SectionTitle>{t("organisationSuspended.title")}</SectionTitle>
-          <BodyText c="dimmed">
+          <LeadText c="dimmed">
             {consentWanted ? t("organisationSuspended.consentWanted") : t("organisationSuspended.byAdmin")}
-          </BodyText>
-          <BodyText size="sm">
+          </LeadText>
+          <BodyText>
             {t("organisationSuspended.contact")}{" "}
             <Anchor href={`mailto:${branding.supportEmail}`}>{branding.supportEmail}</Anchor>
           </BodyText>

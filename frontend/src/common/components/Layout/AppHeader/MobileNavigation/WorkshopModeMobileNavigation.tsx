@@ -4,13 +4,13 @@ import {
   Divider,
   Group,
   UnstyledButton,
-  Text,
   useMantineTheme,
 } from "@mantine/core";
 import { useBranding } from "@/providers/branding";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../../../providers/AuthProvider";
 import { IconLogout, IconMail } from "@tabler/icons-react";
+import { FinePrint, ItemText, LeadText } from "@components/typography";
 import { LanguageSwitcher } from "../../../LanguageSwitcher";
 import { VersionDisplay } from "../../../VersionDisplay";
 import type { NavItem } from "../types";
@@ -73,9 +73,9 @@ export function WorkshopModeMobileNavigation({
               }}
             >
               {item.icon}
-              <Text size="md" fw={500}>
+              <LeadText c="inherit" fw={500}>
                 {item.label}
-              </Text>
+              </LeadText>
             </UnstyledButton>
           ))}
         </Stack>
@@ -88,22 +88,22 @@ export function WorkshopModeMobileNavigation({
         <Stack gap="xs" px="md" py="sm">
           {workshopName && (
             <Group gap="xs">
-              <Text size="xs" c="dimmed">
+              <FinePrint c="dimmed">
                 {t("header.workshop")}:
-              </Text>
-              <Text size="sm" fw={500} c={theme.other.layout.text}>
+              </FinePrint>
+              <ItemText fw={500} c={theme.other.layout.text}>
                 {workshopName}
-              </Text>
+              </ItemText>
             </Group>
           )}
           {organizationName && (
             <Group gap="xs">
-              <Text size="xs" c="dimmed">
+              <FinePrint c="dimmed">
                 {t("header.organization")}:
-              </Text>
-              <Text size="sm" fw={500} c={theme.other.layout.text}>
+              </FinePrint>
+              <ItemText fw={500} c={theme.other.layout.text}>
                 {organizationName}
-              </Text>
+              </ItemText>
             </Group>
           )}
         </Stack>
@@ -129,9 +129,9 @@ export function WorkshopModeMobileNavigation({
             }}
           >
             <IconMail size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.contact")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
           )}
 
@@ -149,9 +149,9 @@ export function WorkshopModeMobileNavigation({
             }}
           >
             <IconLogout size={18} />
-            <Text size="sm" fw={500}>
+            <ItemText fw={500}>
               {t("header.leaveWorkshopMode")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Stack>
 
@@ -159,7 +159,7 @@ export function WorkshopModeMobileNavigation({
 
         <Group px="lg" justify="space-between">
           <VersionDisplay darkMode />
-          <LanguageSwitcher size="sm" variant="compact" />
+          <LanguageSwitcher variant="compact" />
         </Group>
       </Box>
     </Box>

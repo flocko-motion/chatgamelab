@@ -1,7 +1,8 @@
-import { Anchor, Text, type TextProps } from '@mantine/core';
+import { Anchor } from '@mantine/core';
 import { Fragment, useMemo } from 'react';
+import { ItemText, type SizedTextProps } from '@components/typography';
 
-interface TextWithLinksProps extends Omit<TextProps, 'children' | 'style'> {
+interface TextWithLinksProps extends Omit<SizedTextProps, 'children' | 'style'> {
   children: string;
 }
 
@@ -37,7 +38,7 @@ export function TextWithLinks({ children, ...textProps }: TextWithLinksProps) {
   }, [children]);
 
   return (
-    <Text {...textProps} style={{ overflowWrap: 'anywhere' }}>
+    <ItemText {...textProps} style={{ overflowWrap: 'anywhere' }}>
       {parts.map((part, index) => (
         <Fragment key={index}>
           {part.type === 'link' ? (
@@ -49,6 +50,6 @@ export function TextWithLinks({ children, ...textProps }: TextWithLinksProps) {
           )}
         </Fragment>
       ))}
-    </Text>
+    </ItemText>
   );
 }

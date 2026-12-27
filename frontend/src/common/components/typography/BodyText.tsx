@@ -1,46 +1,20 @@
 import { Text } from '@mantine/core';
-import type { ReactNode } from 'react';
+import type { SizedTextProps } from './types';
 
 /**
- * BodyText - Standard body/paragraph text
- * 
+ * BodyText - the text of a page: paragraphs, descriptions, list and table cells
+ *
  * USE WHEN:
- * - Main content paragraphs
- * - Descriptions
- * - Any primary readable content
- * 
+ * - Anything a user reads that is no heading, label, hint or error
+ *
  * DO NOT USE FOR:
- * - Headings (use PageTitle, SectionTitle, CardTitle)
- * - Labels (use Label)
+ * - The opening text of a page or dialog (use LeadText)
+ * - Text that takes the colour of what it sits in (use ItemText)
  * - Helper/muted text (use HelperText)
- * - Errors (use ErrorText)
- * 
+ *
  * @example
  * <BodyText>An educational platform for creating AI-powered games.</BodyText>
- * <BodyText size="lg">Larger body text for hero sections.</BodyText>
  */
-
-export interface BodyTextProps {
-  children: ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-  fw?: number;
-  c?: string;
-  component?: 'span' | 'p' | 'div';
-  /** At most this many lines, cut with an ellipsis. */
-  lineClamp?: number;
-}
-
-export function BodyText({ children, size = 'md', fw, c, component, lineClamp }: BodyTextProps) {
-  if (component === 'span') {
-    return (
-      <Text size={size} c={c || "gray.7"} lh={1.6} fw={fw} lineClamp={lineClamp} component="span">
-        {children}
-      </Text>
-    );
-  }
-  return (
-    <Text size={size} c={c || "gray.7"} lh={1.6} fw={fw} lineClamp={lineClamp}>
-      {children}
-    </Text>
-  );
+export function BodyText({ c = 'gray.7', ...props }: SizedTextProps) {
+  return <Text c={c} lh={1.6} {...props} size="sm" />;
 }

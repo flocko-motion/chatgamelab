@@ -1,7 +1,6 @@
 import {
   Group,
   UnstyledButton,
-  Text,
   Tooltip,
 } from "@mantine/core";
 import { useBranding } from "@/providers/branding";
@@ -14,6 +13,7 @@ import {
   IconKey,
   IconMail,
 } from "@tabler/icons-react";
+import { ItemText } from "@components/typography";
 import { LanguageSwitcher } from "../../LanguageSwitcher";
 import { DropdownMenu } from "../../DropdownMenu";
 import navClasses from "./DesktopNavigation.module.css";
@@ -68,13 +68,13 @@ export function UserActions({
             className={navClasses.navButton}
           >
             <IconMail size={18} />
-            <Text size="sm" fw={600}>
+            <ItemText fw={600}>
               {t("header.contact")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Tooltip>
         )}
-        <LanguageSwitcher size="sm" variant="compact" />
+        <LanguageSwitcher variant="compact" />
       </Group>
     );
   }
@@ -128,13 +128,13 @@ export function UserActions({
             className={navClasses.navButton}
           >
             <IconLogout size={18} />
-            <Text size="sm" fw={600}>
+            <ItemText fw={600}>
               {t("header.leaveWorkshopMode")}
-            </Text>
+            </ItemText>
           </UnstyledButton>
         </Tooltip>
         <NotificationBell />
-        <LanguageSwitcher size="sm" variant="compact" />
+        <LanguageSwitcher variant="compact" />
         <DropdownMenu
           trigger={userAvatar}
           items={userMenuItems}
@@ -148,7 +148,7 @@ export function UserActions({
   if (isGuest) {
     return (
       <Group gap="sm" wrap="nowrap">
-        <LanguageSwitcher size="sm" variant="compact" />
+        <LanguageSwitcher variant="compact" />
         <GuestUserMenu
           workshopName={backendUser?.role?.workshop?.name}
           organizationName={backendUser?.role?.institution?.name}
@@ -160,7 +160,7 @@ export function UserActions({
   return (
     <Group gap="sm" wrap="nowrap">
       <NotificationBell />
-      <LanguageSwitcher size="sm" variant="compact" />
+      <LanguageSwitcher variant="compact" />
       <DropdownMenu
         trigger={userAvatar}
         items={userMenuItems}

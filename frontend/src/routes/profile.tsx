@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { Stack, Title } from '@mantine/core';
+import { Stack } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
+import { PageTitle } from '@components/typography';
 
 import { ProfileView } from '@/features/profile';
 
@@ -13,7 +14,7 @@ function ProfilePage() {
 
   return (
     <Stack gap="xl">
-      <Title order={1}>{t('profile.title')}</Title>
+      <PageTitle c="inherit">{t('profile.title')}</PageTitle>
       <ProfileView />
     </Stack>
   );

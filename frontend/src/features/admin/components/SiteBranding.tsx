@@ -2,6 +2,7 @@ import { ActionIcon, Badge, Divider, Loader, SimpleGrid, Stack, TextInput, Toolt
 import { IconArrowBackUp, IconBrush } from "@tabler/icons-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
+import { FieldSize } from "@components/FieldSize";
 import { useSite } from "@/api/hooks";
 import { SettingField } from "@components/SettingField";
 import { Label } from "@components/typography";
@@ -14,29 +15,31 @@ export function SiteBranding() {
   const { isLoading } = useSite();
 
   return (
-    <SettingsCard
-      icon={<IconBrush size={20} />}
-      title={t("serverSettings.branding.title")}
-      description={t("serverSettings.branding.description")}
-    >
-      {isLoading ? (
-        <Loader size="sm" />
-      ) : (
-        BRANDING_GROUPS.map((group, i) => (
-          <Fragment key={group.id}>
-            {i > 0 && <Divider />}
-            <Stack gap="sm">
-              <Label>{t(`serverSettings.branding.groups.${group.id}`)}</Label>
-              <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" verticalSpacing="sm">
-                {group.fields.map((field) => (
-                  <BrandingInput key={field} field={field} />
-                ))}
-              </SimpleGrid>
-            </Stack>
-          </Fragment>
-        ))
-      )}
-    </SettingsCard>
+    <FieldSize compact>
+      <SettingsCard
+        icon={<IconBrush size={20} />}
+        title={t("serverSettings.branding.title")}
+        description={t("serverSettings.branding.description")}
+      >
+        {isLoading ? (
+          <Loader size="sm" />
+        ) : (
+          BRANDING_GROUPS.map((group, i) => (
+            <Fragment key={group.id}>
+              {i > 0 && <Divider />}
+              <Stack gap="sm">
+                <Label>{t(`serverSettings.branding.groups.${group.id}`)}</Label>
+                <SimpleGrid cols={{ base: 1, md: 2 }} spacing="md" verticalSpacing="sm">
+                  {group.fields.map((field) => (
+                    <BrandingInput key={field} field={field} />
+                  ))}
+                </SimpleGrid>
+              </Stack>
+            </Fragment>
+          ))
+        )}
+      </SettingsCard>
+    </FieldSize>
   );
 }
 
@@ -62,7 +65,6 @@ function BrandingInput({ field }: { field: BrandingField }) {
           }
           placeholder={t("serverSettings.branding.hidden")}
           type={field === "supportEmail" ? "email" : field.endsWith("Url") ? "url" : "text"}
-          size="sm"
           onChange={(e) => setting.change(e.currentTarget.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") e.currentTarget.blur();

@@ -24,7 +24,7 @@ export function SiteUpdates() {
   const confirmUpgrade = (version: string) =>
     modals.openConfirmModal({
       title: t("serverSettings.updates.upgradeTo", { version }),
-      children: <BodyText size="sm">{t("serverSettings.updates.upgradeConfirm", { version })}</BodyText>,
+      children: <BodyText>{t("serverSettings.updates.upgradeConfirm", { version })}</BodyText>,
       labels: { confirm: t("serverSettings.updates.upgrade"), cancel: t("cancel") },
       onConfirm: () => updates.requestUpgrade(version),
     });
@@ -43,7 +43,7 @@ export function SiteUpdates() {
           <>
             <Group gap="xs">
               <Label>{t("serverSettings.updates.running")}</Label>
-              <BodyText size="sm">{updates.running || t("serverSettings.updates.noVersion")}</BodyText>
+              <BodyText>{updates.running || t("serverSettings.updates.noVersion")}</BodyText>
               {updates.busy && <Loader size="xs" />}
             </Group>
             {mode && (
@@ -104,7 +104,7 @@ export function SiteUpdates() {
                   </Group>
                   {release.notes && (
                     <Box style={{ whiteSpace: "pre-wrap" }}>
-                      <BodyText size="sm">{release.notes}</BodyText>
+                      <BodyText>{release.notes}</BodyText>
                     </Box>
                   )}
                 </Stack>

@@ -56,7 +56,7 @@ export function DeclarationConsentPage({
       <Card shadow="md" padding="xl" radius="md" withBorder>
         <Stack gap="md">
           <SectionTitle>{t("organizationRegistration.consentPage.title")}</SectionTitle>
-          <BodyText size="sm">
+          <BodyText>
             {t(introKey(p.status), { name: p.organisationName, version: p.declaration.declaration.version })}
           </BodyText>
           <HelperText>{t("organizationRegistration.consentPage.oneHeadIsEnough")}</HelperText>

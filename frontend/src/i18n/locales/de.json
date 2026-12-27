@@ -1156,10 +1156,6 @@
       "no": "Nein",
       "yes": "Ja"
     },
-    "languageSwitcher": {
-      "wipHint": "Weitere Sprachen sind noch in Arbeit. Aktuell sind nur Englisch und Deutsch verfügbar.",
-      "wipLabel": "WIP"
-    },
     "leaveConfirm": "Möchtest du \"{{name}}\" wirklich verlassen?",
     "leaveOrganization": "Organisation verlassen",
     "leaveTitle": "Organisation verlassen",

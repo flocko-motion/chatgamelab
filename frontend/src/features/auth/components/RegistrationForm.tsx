@@ -9,13 +9,12 @@ import {
   Card,
   Container,
   Stack,
-  Text,
   TextInput,
   Loader,
   Radio,
 } from '@mantine/core';
 import { ActionButton, TextButton } from '@components/buttons';
-import { SectionTitle, HelperText } from '@components/typography';
+import { SectionTitle, HelperText, ErrorText } from '@components/typography';
 import { IconUser, IconMail, IconCheck, IconX, IconAlertCircle } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { useDebouncedValue } from '@mantine/hooks';
@@ -238,9 +237,9 @@ export function RegistrationForm({ registrationData, onCancel }: RegistrationFor
               )}
 
               {submitError && (
-                <Text c="red" size="sm" ta="center">
+                <ErrorText ta="center">
                   {submitError}
-                </Text>
+                </ErrorText>
               )}
 
               <Stack gap="xs" mt="md">

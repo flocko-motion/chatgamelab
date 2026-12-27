@@ -1348,10 +1348,6 @@
       "no": "Não",
       "yes": "Sim"
     },
-    "languageSwitcher": {
-      "wipHint": "Mais idiomas estão em desenvolvimento. Apenas inglês e alemão estão disponíveis no momento.",
-      "wipLabel": "EM PROG."
-    },
     "leaveConfirm": "Tem certeza de que deseja sair de \"{{name}}\"?",
     "leaveOrganization": "Sair da Organização",
     "leaveTitle": "Sair da Organização",

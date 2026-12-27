@@ -70,7 +70,7 @@ export function WorkshopsTab({ institutionId, institutionName, autoCreate }: Wor
         <Stack gap="xs">
           <Group justify="space-between" wrap="nowrap" gap="sm">
             <Stack gap={2} style={{ minWidth: 0 }}>
-              <BodyText size="sm" fw={500}>
+              <BodyText fw={500}>
                 {w.name}
               </BodyText>
               <Group gap="xs">
@@ -232,7 +232,7 @@ function useWorkshopColumns(
       header: t("myOrganization.workshops.nameLabel"),
       sortBy: "name",
       render: (w) => (
-        <BodyText size="sm" fw={500}>
+        <BodyText fw={500}>
           {w.name}
         </BodyText>
       ),

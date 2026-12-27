@@ -74,7 +74,7 @@ function RegisterComponent() {
   return (
     <Container size="xs" py="xl" maw={480}>
       <Group justify="flex-end" mb="md">
-        <LanguageSwitcher size="sm" variant="subtle" />
+        <LanguageSwitcher variant="subtle" />
       </Group>
 
       {/* Step 1: Choose registration type */}
@@ -85,7 +85,7 @@ function RegisterComponent() {
               <SectionTitle>
                 {t("registerPage.title", "Create Your Account")}
               </SectionTitle>
-              <BodyText size="sm">
+              <BodyText>
                 {t("registerPage.chooseType")}
               </BodyText>
             </Stack>
@@ -112,7 +112,7 @@ function RegisterComponent() {
               {t("registerPage.alreadyHaveAccount", "Already have an account?")}{" "}
               <Anchor
                 component="button"
-                size="sm"
+                inherit
                 onClick={() => router.navigate({ to: ROUTES.AUTH_LOGIN })}
               >
                 {t("registerPage.loginLink", "Log in")}
@@ -135,7 +135,7 @@ function RegisterComponent() {
               <SectionTitle>
                 {t("registerPage.title", "Create Your Account")}
               </SectionTitle>
-              <BodyText size="sm">
+              <BodyText>
                 {t(
                   "registerPage.description",
                   "We use Auth0 as our authentication provider to manage user accounts. You will be redirected to Auth0 to create your account, then returned here to complete your profile.",
@@ -147,13 +147,13 @@ function RegisterComponent() {
 
             <Checkbox
               label={
-                <BodyText size="sm" component="span">
+                <BodyText component="span">
                   {t("registerPage.agreePrefix", "I agree to the")}{" "}
                   <Anchor
                     href={branding.termsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    size="sm"
+                    inherit
                   >
                     {t("registerPage.termsOfService", "Terms of Service")}
                   </Anchor>{" "}
@@ -162,7 +162,7 @@ function RegisterComponent() {
                     href={branding.privacyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    size="sm"
+                    inherit
                   >
                     {t("registerPage.privacyPolicy", "Privacy Policy")}
                   </Anchor>
@@ -209,9 +209,9 @@ function RegisterComponent() {
                 color="var(--mantine-color-blue-6)"
               />
               <SectionTitle>{t("registerPage.organizationTitle")}</SectionTitle>
-              <BodyText size="sm">{t("registerPage.organizationIntro")}</BodyText>
+              <BodyText>{t("registerPage.organizationIntro")}</BodyText>
             </Stack>
-            <List size="sm" spacing="xs" type="ordered">
+            <List spacing="xs" type="ordered">
               <List.Item>{t("registerPage.organizationStep1")}</List.Item>
               <List.Item>{t("registerPage.organizationStep2")}</List.Item>
               <List.Item>{t("registerPage.organizationStep3")}</List.Item>
@@ -220,7 +220,7 @@ function RegisterComponent() {
               {t("registerPage.organizationExistingAccount")}{" "}
               <Anchor
                 component="button"
-                size="sm"
+                inherit
                 onClick={() => router.navigate({ to: ROUTES.AUTH_LOGIN })}
               >
                 {t("registerPage.loginLink", "Log in")}

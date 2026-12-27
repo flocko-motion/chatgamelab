@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { ActionIcon, Badge, Group, Loader, Stack, Table, Text, Tooltip, UnstyledButton } from "@mantine/core";
+import { ActionIcon, Badge, Group, Loader, Stack, Table, Tooltip, UnstyledButton } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconAlertTriangle, IconArrowBackUp, IconCpu, IconPencil, IconPlus, IconTable } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { TextButton } from "@components/buttons";
-import { BodyText, HelperText, Label } from "@components/typography";
+import { BodyText, Label, FinePrint, ItemText } from "@components/typography";
 import { getAiQualityTierLabel } from "@/common/lib/aiQualityTier";
 import type { EngineModelsPlatform, ModelSlotView, ModelTableRowView } from "@/api/types";
 import {
@@ -93,7 +93,7 @@ function ResetAll({ page, platform, what }: { page: EngineModelsPage; platform: 
   const ask = () =>
     modals.openConfirmModal({
       title: t(`serverSettings.models.resetAll.${what}.title`, { platform: platform.name }),
-      children: <Text size="sm">{t(`serverSettings.models.resetAll.${what}.message`)}</Text>,
+      children: <ItemText>{t(`serverSettings.models.resetAll.${what}.message`)}</ItemText>,
       labels: { confirm: t("serverSettings.models.resetAll.confirm"), cancel: t("cancel") },
       onConfirm: () => void page.resetAll(platform.id, what).catch(() => undefined),
     });
@@ -157,7 +157,7 @@ function Assignments({
             <Label>{t(`serverSettings.models.types.${type}`)}</Label>
             {TIERS.map((tier) => (
               <Group key={tier} gap="xs" wrap="nowrap" justify="space-between">
-                <HelperText size="xs">{getAiQualityTierLabel(t, tier)}</HelperText>
+                <FinePrint>{getAiQualityTierLabel(t, tier)}</FinePrint>
                 {cell(page.slot(platform, tier, type))}
               </Group>
             ))}
@@ -265,7 +265,7 @@ function ModelTable({
                 </Badge>
               )}
             </Group>
-            <HelperText size="xs">
+            <FinePrint>
               {t("serverSettings.models.table.takes")} <Changed on={changed.takes}>{media(row.facts.in)}</Changed>
               {" · "}
               {t("serverSettings.models.table.makes")} <Changed on={changed.makes}>{media(row.facts.out)}</Changed>
@@ -277,13 +277,13 @@ function ModelTable({
                   </Changed>
                 </>
               ) : null}
-            </HelperText>
-            <BodyText size="sm">
+            </FinePrint>
+            <BodyText>
               <PriceLine price={row.facts.price} changed={changed.price} />
             </BodyText>
-            <HelperText size="xs">
+            <FinePrint>
               {t("serverSettings.models.table.read", { date: row.facts.read, source: row.facts.source })}
-            </HelperText>
+            </FinePrint>
           </Stack>
           {platform.configurable && (
             <Tooltip label={t("serverSettings.models.table.edit")} withArrow>

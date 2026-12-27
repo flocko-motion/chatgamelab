@@ -17,7 +17,7 @@ export function DeclarationReminder() {
   return (
     <Alert color="orange" icon={<IconFileText size={16} />}>
       {t("myOrganization.declaration.newVersion", { version: status.currentVersion })}{" "}
-      <Anchor component={Link} to={ROUTES.MY_ORGANIZATION} size="sm">
+      <Anchor component={Link} to={ROUTES.MY_ORGANIZATION} inherit>
         {t("myOrganization.declaration.goAgree")}
       </Anchor>
     </Alert>

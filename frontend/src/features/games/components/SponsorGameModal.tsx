@@ -2,7 +2,6 @@ import {
   Modal,
   Stack,
   Group,
-  Text,
   Select,
   Alert,
   Badge,
@@ -16,6 +15,7 @@ import {
 import { useMediaQuery } from "@mantine/hooks";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { FinePrint, HelperText, ItemText } from "@components/typography";
 import { ActionButton, CancelButton, DangerButton } from "@components/buttons";
 import { useApiKeys, useInstitutionApiKeys, useSponsorGame, useRemoveGameSponsor } from "@/api/hooks";
 import { useAuth } from "@/providers/AuthProvider";
@@ -134,7 +134,7 @@ export function SponsorGameModal({
         {isSponsored && step === "select" && (
           <Alert icon={<IconCheck size={16} />} color="green" variant="light">
             <Stack gap="xs">
-              <Text size="sm">{t("games.sponsor.currentlySponsored")}</Text>
+              <ItemText>{t("games.sponsor.currentlySponsored")}</ItemText>
               <DangerButton
                 onClick={handleRemoveSponsor}
                 loading={removeSponsor.isPending}
@@ -147,14 +147,14 @@ export function SponsorGameModal({
 
         {step === "select" && (
           <>
-            <Text size="sm" c="dimmed">
+            <HelperText c="dimmed">
               {t("games.sponsor.description")}
-            </Text>
+            </HelperText>
 
             {keysLoading ? (
-              <Text size="sm" c="dimmed">
+              <HelperText c="dimmed">
                 {t("games.sponsor.loadingKeys")}
-              </Text>
+              </HelperText>
             ) : eligibleKeys.length === 0 ? (
               <Alert
                 icon={<IconAlertCircle size={16} />}
@@ -200,29 +200,29 @@ export function SponsorGameModal({
 
             <Stack gap="xs">
               <Group gap="xs">
-                <Text size="sm" fw={600}>
+                <ItemText fw={600}>
                   {t("games.sponsor.gameName")}
-                </Text>
-                <Text size="sm">{game?.name}</Text>
+                </ItemText>
+                <ItemText>{game?.name}</ItemText>
               </Group>
               <Group gap="xs">
-                <Text size="sm" fw={600}>
+                <ItemText fw={600}>
                   {t("games.sponsor.apiKey")}
-                </Text>
-                <Text size="sm">{selectedShare.apiKey?.name}</Text>
+                </ItemText>
+                <ItemText>{selectedShare.apiKey?.name}</ItemText>
                 <Badge size="sm" variant="light">
                   {selectedShare.apiKey?.platform}
                 </Badge>
               </Group>
             </Stack>
 
-            <Text size="sm" c="dimmed">
+            <HelperText c="dimmed">
               {t("games.sponsor.confirmNote")}
-            </Text>
+            </HelperText>
 
-            <Text size="xs" c="dimmed" fs="italic">
+            <FinePrint c="dimmed" fs="italic">
               {t("aiQualityTier.newSessionsOnly")}
-            </Text>
+            </FinePrint>
 
             <Group justify="flex-end" mt="md" gap="sm">
               <CancelButton onClick={handleBack}>
