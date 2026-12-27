@@ -6,7 +6,6 @@ import { emptyState } from "./state.js";
 
 const context = {
   version: "2.0.0-dev.26",
-  address: "https://example.org/sessions/s1",
   browser: "Test/1.0",
   view: "844×339",
   now: new Date("2026-12-26T12:00:00Z"),
@@ -14,7 +13,7 @@ const context = {
 const entry = (source: string, level: string, kind: string, detail: string): JournalEntry =>
   ({ time: "2026-12-26T11:59:00Z", source, level, kind, detail }) as JournalEntry;
 
-test("the debug info names the version, the session, the choices and the problems", () => {
+test("the debug info names the version, the game, the choices and the problems", () => {
   const state = emptyState();
   state.topology = { name: "adventure", title: "The Lake", language: "de", nodes: [], edges: [] } as unknown as Topology;
   state.settled = {
@@ -27,7 +26,7 @@ test("the debug info names the version, the session, the choices and the problem
   ];
   const info = debugInfo(state, context);
   assert.match(info, /^Version: 2\.0\.0-dev\.26$/m);
-  assert.match(info, /^Session: https:\/\/example\.org\/sessions\/s1$/m);
+  assert.match(info, /^Game: The Lake$/m);
   assert.match(info, /^AI: openai, tier medium$/m);
   assert.match(info, /^On: images, audio-out$/m);
   assert.match(info, /outline call-failed: bad_reply: status is not in the schema$/m);

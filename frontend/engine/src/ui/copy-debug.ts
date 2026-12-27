@@ -17,7 +17,7 @@ export class CopyDebug {
   constructor(
     private readonly button: HTMLButtonElement,
     private readonly fallback: HTMLTextAreaElement,
-    private readonly session: SessionRef,
+    session: SessionRef,
     private readonly state: () => PlaybackEngineState,
   ) {
     // Asked ahead: a browser copies only right after the press, not after a wait.
@@ -36,7 +36,6 @@ export class CopyDebug {
   async #copy(): Promise<void> {
     const info = debugInfo(this.state(), {
       version: this.#version,
-      address: new URL(`/sessions/${encodeURIComponent(this.session.id)}`, location.origin).href,
       browser: navigator.userAgent,
       view: `${innerWidth}×${innerHeight} of ${screen.width}×${screen.height}`,
       now: new Date(),

@@ -1,9 +1,10 @@
 /**
- * What a player hands on when something went wrong: which version, session
+ * What a player hands on when something went wrong: which version, game
  * and device, and the latest problems, as plain text to paste into a report.
  * It is written in English for whoever reads the report, and holds nothing of
  * the story or what the player said: an entry of the journal that repeats
- * those is reduced to its code.
+ * those is reduced to its code. The session's address stays out too: whoever
+ * holds a share-link guest's can play on as them.
  */
 import type { JournalEntry } from "./client.js";
 import type { PlaybackEngineState } from "./state.js";
@@ -17,8 +18,6 @@ const DETAIL = 300;
 export interface DebugContext {
   /** The release the server runs, if it said. */
   readonly version: string | undefined;
-  /** The session's address on the platform. */
-  readonly address: string;
   readonly browser: string;
   /** The page's size and the screen's, in points. */
   readonly view: string;
@@ -30,7 +29,6 @@ export function debugInfo(state: PlaybackEngineState, context: DebugContext): st
   const lines = [
     `Version: ${context.version ?? "unknown"}`,
     `Time: ${context.now.toISOString()}`,
-    `Session: ${context.address}`,
     `Game: ${topology?.title ?? "unknown"}`,
     `Genre: ${topology?.name ?? "unknown"}`,
     `Language: ${topology?.language ?? "unknown"}`,
