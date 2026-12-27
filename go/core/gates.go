@@ -341,6 +341,85 @@ func mayApproveVerifiedPages(ctx context.Context) bool {
 	return granted(ctx, rules.Manage, rules.VerifiedPage, rules.Everywhere)
 }
 
+// listFeedbackFormsGates opens V2FeedbackForms for a list: the rows by
+// {List, FeedbackForm}.
+func listFeedbackFormsGates(ctx context.Context) db.V2FeedbackFormsParams {
+	p := feedbackFormGates(ctx)
+	p.CardOrganisation = granted(ctx, rules.List, rules.FeedbackForm, rules.OfOwnOrganisation)
+	p.CardEverywhere = granted(ctx, rules.List, rules.FeedbackForm, rules.Everywhere)
+	return p
+}
+
+// readFeedbackFormGates opens V2FeedbackForms for one form: the row by
+// {Read, FeedbackForm}.
+func readFeedbackFormGates(ctx context.Context, id uuid.UUID) db.V2FeedbackFormsParams {
+	p := feedbackFormGates(ctx)
+	p.ID = uuid.NullUUID{UUID: id, Valid: true}
+	p.CardOrganisation = granted(ctx, rules.Read, rules.FeedbackForm, rules.OfOwnOrganisation)
+	p.CardEverywhere = granted(ctx, rules.Read, rules.FeedbackForm, rules.Everywhere)
+	return p
+}
+
+// feedbackFormGates opens what list and read share: the actions on a form.
+func feedbackFormGates(ctx context.Context) db.V2FeedbackFormsParams {
+	return db.V2FeedbackFormsParams{
+		OwnOrganisation:    ownOrganisation(ctx),
+		EditOrganisation:   granted(ctx, rules.Edit, rules.FeedbackForm, rules.OfOwnOrganisation),
+		EditSite:           granted(ctx, rules.Edit, rules.FeedbackForm, rules.OfSite),
+		DeleteOrganisation: granted(ctx, rules.Delete, rules.FeedbackForm, rules.OfOwnOrganisation),
+		DeleteSite:         granted(ctx, rules.Delete, rules.FeedbackForm, rules.OfSite),
+	}
+}
+
+// newFeedbackFormOwner is whose a form the caller creates is: their
+// organisation's, or the site's (nil); false: they may create none.
+func newFeedbackFormOwner(ctx context.Context) (*uuid.UUID, bool) {
+	if own := from(ctx).Organisation(); own != nil && granted(ctx, rules.Create, rules.FeedbackForm, rules.OfOwnOrganisation) {
+		return own, true
+	}
+	return nil, granted(ctx, rules.Create, rules.FeedbackForm, rules.OfSite)
+}
+
+// listFeedbackResponsesGates opens V2FeedbackResponses for a list: the rows
+// by {List, FeedbackResponse}.
+func listFeedbackResponsesGates(ctx context.Context) db.V2FeedbackResponsesParams {
+	p := feedbackResponseGates(ctx)
+	p.CardOrganisation = granted(ctx, rules.List, rules.FeedbackResponse, rules.OfOwnOrganisation)
+	p.CardEverywhere = granted(ctx, rules.List, rules.FeedbackResponse, rules.Everywhere)
+	return p
+}
+
+// readFeedbackResponseGates opens V2FeedbackResponses for one response: the
+// row by {Read, FeedbackResponse}.
+func readFeedbackResponseGates(ctx context.Context, id uuid.UUID) db.V2FeedbackResponsesParams {
+	p := feedbackResponseGates(ctx)
+	p.ID = uuid.NullUUID{UUID: id, Valid: true}
+	p.CardOrganisation = granted(ctx, rules.Read, rules.FeedbackResponse, rules.OfOwnOrganisation)
+	p.CardEverywhere = granted(ctx, rules.Read, rules.FeedbackResponse, rules.Everywhere)
+	return p
+}
+
+// feedbackResponseGates opens what list and read share: deleting a response.
+func feedbackResponseGates(ctx context.Context) db.V2FeedbackResponsesParams {
+	return db.V2FeedbackResponsesParams{
+		OwnOrganisation:    ownOrganisation(ctx),
+		Forms:              []uuid.UUID{},
+		Workshops:          []uuid.UUID{},
+		DeleteOrganisation: granted(ctx, rules.Delete, rules.FeedbackResponse, rules.OfOwnOrganisation),
+		DeleteEverywhere:   granted(ctx, rules.Delete, rules.FeedbackResponse, rules.Everywhere),
+	}
+}
+
+// mayGiveFeedback: in a session of player's, by its id if a share link made
+// that player a guest, else as the player: {Create, FeedbackResponse}.
+func mayGiveFeedback(ctx context.Context, player uuid.UUID, linkGuest bool) bool {
+	if linkGuest {
+		return granted(ctx, rules.Create, rules.FeedbackResponse, rules.ViaGuestSessionID)
+	}
+	me := account(ctx)
+	return me.Valid && me.UUID == player && granted(ctx, rules.Create, rules.FeedbackResponse, rules.Own)
+}
+
 // listInvitesGates opens V2Invites for a list: the rows by {List, Invite}
 // and {List, HeadInvite}.
 func listInvitesGates(ctx context.Context) (db.V2InvitesParams, error) {

@@ -160,6 +160,10 @@ func (UpdateWorkshopEndpoint) Handle(ctx context.Context, req UpdateWorkshopReq)
 	if err != nil {
 		return WorkshopResp{}, err
 	}
+	form, err := clearableID(req.FeedbackFormID, "Invalid feedback form ID")
+	if err != nil {
+		return WorkshopResp{}, err
+	}
 	return wire.WorkshopViewOf(core.UpdateWorkshop(ctx, id, core.WorkshopChanges{
 		Name:              req.Name,
 		Active:            req.Active,
@@ -176,6 +180,7 @@ func (UpdateWorkshopEndpoint) Handle(ctx context.Context, req UpdateWorkshopReq)
 		PromptConstraint:  req.PromptConstraints,
 		PublicDescription: req.PublicDescription,
 		PublicLinks:       req.PublicLinks,
+		FeedbackForm:      form,
 	}))
 }
 
@@ -199,6 +204,9 @@ type UpdateWorkshopReq struct {
 	PromptConstraints *string                   `json:"promptConstraints,omitempty"`
 	PublicDescription *string                   `json:"publicDescription,omitempty"`
 	PublicLinks       *[]obj.PublicWorkshopLink `json:"publicLinks,omitempty"`
+	// FeedbackFormID is the form its sessions give feedback with, one of its
+	// organisation's; empty: none.
+	FeedbackFormID *string `json:"feedbackFormId,omitempty"`
 }
 
 // DeleteWorkshopEndpoint deletes a workshop with its guests; its other games
@@ -314,4 +322,20 @@ func optionalID(raw *string, msg string) (*uuid.UUID, error) {
 		return nil, err
 	}
 	return &id, nil
+}
+
+// clearableID is an id a change may set or clear: nil when it was not sent,
+// not valid when it was sent empty.
+func clearableID(raw *string, msg string) (*uuid.NullUUID, error) {
+	if raw == nil {
+		return nil, nil
+	}
+	id, err := optionalID(raw, msg)
+	if err != nil {
+		return nil, err
+	}
+	if id == nil {
+		return &uuid.NullUUID{}, nil
+	}
+	return &uuid.NullUUID{UUID: *id, Valid: true}, nil
 }

@@ -49,6 +49,9 @@ type WorkshopView struct {
 	DefaultApiKeyShareID *uuid.UUID               `json:"defaultApiKeyShareId,omitempty"`
 	PublicDescription    *string                  `json:"publicDescription,omitempty"`
 	PublicLinks          []obj.PublicWorkshopLink `json:"publicLinks,omitempty"`
+	// FeedbackFormID is the form its sessions give feedback with; absent:
+	// the site's, if there is one.
+	FeedbackFormID *uuid.UUID `json:"feedbackFormId,omitempty"`
 
 	// HasParticipants: the caller sees who is in the workshop.
 	HasParticipants bool                      `json:"hasParticipants"`
@@ -163,6 +166,7 @@ func workshopView(w *core.WorkshopCard) WorkshopView {
 		v.DefaultApiKeyShareID = s.KeyShare()
 		v.PublicDescription = s.PublicDescription()
 		v.PublicLinks = s.PublicLinks()
+		v.FeedbackFormID = s.FeedbackForm()
 	}
 	for _, p := range w.Participants() {
 		v.Participants = append(v.Participants, participantView(w.ID(), p))

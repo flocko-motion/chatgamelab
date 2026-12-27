@@ -86,6 +86,14 @@ type SiteSettings struct {
 	// keeps every session.
 	SessionRetentionHours int
 	Mail                  MailSettings
+	Feedback              SiteFeedback
+}
+
+// SiteFeedback is the active site form, which applies wherever a session's
+// workshop names none, and the texts beside every form.
+type SiteFeedback struct {
+	Form *uuid.UUID // nil: none
+	FeedbackTexts
 }
 
 // MailSettings are the mail server mails go through, as the admin sees
@@ -135,6 +143,10 @@ func siteSettings(ctx context.Context) (*SiteSettings, error) {
 			Host: s.SmtpHost, Port: int(s.SmtpPort), User: s.SmtpUser, From: s.SmtpFrom,
 			PasswordSet: s.SmtpPasswordSet, ConsentCopyEmail: s.ConsentCopyEmail,
 		},
+		Feedback: SiteFeedback{
+			Form:          ptrUUID(s.FeedbackFormID),
+			FeedbackTexts: FeedbackTexts{PrivacyNote: s.FeedbackPrivacyNote, ConsentText: s.FeedbackConsentText},
+		},
 	}
 	if s.FreeUseApiKeyShareID.Valid {
 		if k, err := q.V2PayerShare(ctx, s.FreeUseApiKeyShareID.UUID); err == nil {
@@ -160,6 +172,41 @@ type SiteSettingsChange struct {
 	SessionRetentionHours *int
 
 	Mail *MailChange
+
+	Feedback SiteFeedbackChange
+}
+
+// SiteFeedbackChange is what changes of the site's feedback; a nil field
+// stays. The form is one of the site's own, not valid for none; an empty
+// text is the default again.
+type SiteFeedbackChange struct {
+	Form        *uuid.NullUUID
+	PrivacyNote *string
+	ConsentText *string
+}
+
+// store writes the change over what the settings hold.
+func (c SiteFeedbackChange) store(ctx context.Context, q *db.Queries) error {
+	if c == (SiteFeedbackChange{}) {
+		return nil
+	}
+	s, err := q.V2GetSystemSettings(ctx)
+	if err != nil {
+		return err
+	}
+	p := db.V2UpdateSiteFeedbackParams{
+		FormID: s.FeedbackFormID, PrivacyNote: s.FeedbackPrivacyNote, ConsentText: s.FeedbackConsentText,
+	}
+	if c.Form != nil {
+		p.FormID = *c.Form
+	}
+	if c.PrivacyNote != nil {
+		p.PrivacyNote = strings.TrimSpace(*c.PrivacyNote)
+	}
+	if c.ConsentText != nil {
+		p.ConsentText = strings.TrimSpace(*c.ConsentText)
+	}
+	return q.V2UpdateSiteFeedback(ctx, p)
 }
 
 // MailChange is the mail server as it is to be, all its fields at once but
@@ -219,7 +266,15 @@ func EditSiteSettings(ctx context.Context, c SiteSettingsChange) (*SiteSettings,
 		}
 		c.Mail = &m
 	}
+	if f := c.Feedback.Form; f != nil && f.Valid {
+		if err := checkFeedbackFormOf(ctx, f.UUID, nil); err != nil {
+			return nil, err
+		}
+	}
 	err := store.InTx(ctx, func(q *db.Queries) error {
+		if err := c.Feedback.store(ctx, q); err != nil {
+			return err
+		}
 		if c.DefaultTier != nil {
 			if err := q.V2UpdateDefaultAiQualityTier(ctx, *c.DefaultTier); err != nil {
 				return err

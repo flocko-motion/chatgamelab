@@ -102,6 +102,8 @@ type WorkshopChanges struct {
 	PromptConstraint  *string // "": none
 	PublicDescription *string // "": none
 	PublicLinks       *[]obj.PublicWorkshopLink
+	// FeedbackForm is a form of the workshop's organisation; not valid: none.
+	FeedbackForm *uuid.NullUUID
 }
 
 // UpdateWorkshop changes a workshop as the caller asks and returns it as
@@ -144,6 +146,11 @@ func UpdateWorkshop(ctx context.Context, id uuid.UUID, ch WorkshopChanges) (*Wor
 			return nil, err
 		}
 	}
+	if next.feedbackForm.Valid && next.feedbackForm != w.row.feedbackForm {
+		if err := checkFeedbackFormOf(ctx, next.feedbackForm.UUID, &w.row.organisationID); err != nil {
+			return nil, err
+		}
+	}
 	links, err := marshalPublicLinks(next.publicLinks)
 	if err != nil {
 		return nil, err
@@ -165,6 +172,7 @@ func UpdateWorkshop(ctx context.Context, id uuid.UUID, ch WorkshopChanges) (*Wor
 		PromptConstraints:          sqlString(next.promptConstraint),
 		PublicDescription:          sqlString(next.publicDescription),
 		PublicLinks:                links,
+		FeedbackFormID:             next.feedbackForm,
 		ModifiedBy:                 account(ctx).UUID,
 	})
 	if err := slugTakenOr(err); err != nil {
@@ -270,6 +278,7 @@ func (ch WorkshopChanges) applySettings(row *workshopRow) (bool, error) {
 			row.publicLinks, changed = links, true
 		}
 	}
+	set(&row.feedbackForm, ch.FeedbackForm, &changed)
 	return changed, nil
 }
 

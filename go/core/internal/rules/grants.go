@@ -146,8 +146,16 @@ const (
 	Membership Entity = "membership"
 	// Site is the running platform itself, such as restarting the server.
 	Site Entity = "site"
-	// SiteSettings are the site's settings: its rules, tiers, free-use key and
-	// session retention.
+	// FeedbackForm is a form players give feedback with: its questions and
+	// when it opens. An organisation's, or the site's.
+	FeedbackForm Entity = "feedback form"
+	// FeedbackResponse is what a player answered in one session, and the
+	// session as text if they shared it; never who the player is. Creating it
+	// is the player's whole side of it: seeing the form that applies to their
+	// session, answering it, and seeing and changing those answers.
+	FeedbackResponse Entity = "feedback response"
+	// SiteSettings are the site's settings: its rules, tiers, free-use key,
+	// session retention and active feedback form.
 	SiteSettings Entity = "site settings"
 	// SiteRules are the site's youth-protection rules per age group.
 	SiteRules Entity = "site rules"
@@ -163,9 +171,10 @@ type Relation string
 const (
 	Everywhere Relation = "everywhere"
 	Public     Relation = "public"
-	Active     Relation = "active"  // switched on, e.g. a workshop that is running
-	Current    Relation = "current" // the one the caller is in, e.g. their current workshop
-	Own        Relation = "own"     // created by the caller
+	Active     Relation = "active"      // switched on, e.g. a workshop that is running
+	Current    Relation = "current"     // the one the caller is in, e.g. their current workshop
+	Own        Relation = "own"         // created by the caller
+	OfSite     Relation = "of the site" // the site's own, no organisation's
 
 	OfCurrentWorkshop Relation = "of current workshop" // the workshop the caller is in
 	OfOwnOrganisation Relation = "of own organisation" // belongs to the caller's organisation, e.g. a member, a guest in one of its workshops, a game of one of its workshops or by its head or staff

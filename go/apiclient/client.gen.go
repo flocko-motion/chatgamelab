@@ -89,6 +89,111 @@ func (e EventType) Valid() bool {
 	}
 }
 
+// Defines values for FeedbackFormFilter.
+const (
+	FeedbackFormFilterSite FeedbackFormFilter = "site"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackFormFilter enum.
+func (e FeedbackFormFilter) Valid() bool {
+	switch e {
+	case FeedbackFormFilterSite:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackFormSort.
+const (
+	FeedbackFormSortCreatedAt     FeedbackFormSort = "createdAt"
+	FeedbackFormSortModifiedAt    FeedbackFormSort = "modifiedAt"
+	FeedbackFormSortName          FeedbackFormSort = "name"
+	FeedbackFormSortResponseCount FeedbackFormSort = "responseCount"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackFormSort enum.
+func (e FeedbackFormSort) Valid() bool {
+	switch e {
+	case FeedbackFormSortCreatedAt:
+		return true
+	case FeedbackFormSortModifiedAt:
+		return true
+	case FeedbackFormSortName:
+		return true
+	case FeedbackFormSortResponseCount:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackQuestionKind.
+const (
+	FeedbackQuestionKindMultiple FeedbackQuestionKind = "multiple"
+	FeedbackQuestionKindSingle   FeedbackQuestionKind = "single"
+	FeedbackQuestionKindText     FeedbackQuestionKind = "text"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackQuestionKind enum.
+func (e FeedbackQuestionKind) Valid() bool {
+	switch e {
+	case FeedbackQuestionKindMultiple:
+		return true
+	case FeedbackQuestionKindSingle:
+		return true
+	case FeedbackQuestionKindText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackResponseSort.
+const (
+	FeedbackResponseSortCreatedAt FeedbackResponseSort = "createdAt"
+	FeedbackResponseSortForm      FeedbackResponseSort = "form"
+	FeedbackResponseSortGame      FeedbackResponseSort = "game"
+	FeedbackResponseSortWorkshop  FeedbackResponseSort = "workshop"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackResponseSort enum.
+func (e FeedbackResponseSort) Valid() bool {
+	switch e {
+	case FeedbackResponseSortCreatedAt:
+		return true
+	case FeedbackResponseSortForm:
+		return true
+	case FeedbackResponseSortGame:
+		return true
+	case FeedbackResponseSortWorkshop:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeedbackTrigger.
+const (
+	FeedbackTriggerButton  FeedbackTrigger = "button"
+	FeedbackTriggerLeaving FeedbackTrigger = "leaving"
+	FeedbackTriggerTimer   FeedbackTrigger = "timer"
+)
+
+// Valid indicates whether the value is a known member of the FeedbackTrigger enum.
+func (e FeedbackTrigger) Valid() bool {
+	switch e {
+	case FeedbackTriggerButton:
+		return true
+	case FeedbackTriggerLeaving:
+		return true
+	case FeedbackTriggerTimer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GameField.
 const (
 	GameFieldGameStart    GameField = "gameStart"
@@ -1253,6 +1358,14 @@ type CreateApiKeyReq struct {
 	Platform string `json:"platform"`
 }
 
+// CreateFeedbackFormReq defines model for CreateFeedbackFormReq.
+type CreateFeedbackFormReq struct {
+	LeaveTrigger bool                  `json:"leaveTrigger"`
+	Name         string                `json:"name"`
+	Questions    []FeedbackQuestionReq `json:"questions"`
+	TimerMinutes *int                  `json:"timerMinutes,omitempty"`
+}
+
 // CreateGameReq defines model for CreateGameReq.
 type CreateGameReq struct {
 	Css                    *string            `json:"css,omitempty"`
@@ -1423,6 +1536,130 @@ type EventType string
 type FavouriteResp struct {
 	Favourite bool `json:"favourite"`
 }
+
+// FeedbackAnswerReq defines model for FeedbackAnswerReq.
+type FeedbackAnswerReq struct {
+	QuestionId openapi_types.UUID `json:"questionId"`
+	Values     []string           `json:"values"`
+}
+
+// FeedbackAnswerView defines model for FeedbackAnswerView.
+type FeedbackAnswerView struct {
+	Kind       FeedbackQuestionKind `json:"kind"`
+	Question   string               `json:"question"`
+	QuestionId openapi_types.UUID   `json:"questionId"`
+	Values     []string             `json:"values"`
+}
+
+// FeedbackFormFilter defines model for FeedbackFormFilter.
+type FeedbackFormFilter string
+
+// FeedbackFormSort defines model for FeedbackFormSort.
+type FeedbackFormSort string
+
+// FeedbackFormView defines model for FeedbackFormView.
+type FeedbackFormView struct {
+	CreatedAt     time.Time              `json:"createdAt"`
+	Id            openapi_types.UUID     `json:"id"`
+	Institution   *NamedRef              `json:"institution,omitempty"`
+	LeaveTrigger  bool                   `json:"leaveTrigger"`
+	MayDelete     bool                   `json:"mayDelete"`
+	MayEdit       bool                   `json:"mayEdit"`
+	ModifiedAt    time.Time              `json:"modifiedAt"`
+	Name          string                 `json:"name"`
+	Questions     []FeedbackQuestionView `json:"questions"`
+	ResponseCount int                    `json:"responseCount"`
+	TimerMinutes  int                    `json:"timerMinutes"`
+}
+
+// FeedbackFormViewPage defines model for FeedbackFormViewPage.
+type FeedbackFormViewPage struct {
+	Items []FeedbackFormView `json:"items"`
+	Total int                `json:"total"`
+}
+
+// FeedbackQuestionKind defines model for FeedbackQuestionKind.
+type FeedbackQuestionKind string
+
+// FeedbackQuestionReq defines model for FeedbackQuestionReq.
+type FeedbackQuestionReq struct {
+	Id       *openapi_types.UUID  `json:"id,omitempty"`
+	Kind     FeedbackQuestionKind `json:"kind"`
+	Options  *[]string            `json:"options,omitempty"`
+	Remember *bool                `json:"remember,omitempty"`
+	Text     string               `json:"text"`
+}
+
+// FeedbackQuestionView defines model for FeedbackQuestionView.
+type FeedbackQuestionView struct {
+	Id       openapi_types.UUID   `json:"id"`
+	Kind     FeedbackQuestionKind `json:"kind"`
+	Options  []string             `json:"options"`
+	Remember bool                 `json:"remember"`
+	Text     string               `json:"text"`
+}
+
+// FeedbackResponseDetailView defines model for FeedbackResponseDetailView.
+type FeedbackResponseDetailView struct {
+	Answers       []FeedbackAnswerView `json:"answers"`
+	CreatedAt     time.Time            `json:"createdAt"`
+	Form          NamedRef             `json:"form"`
+	Game          NamedRef             `json:"game"`
+	Id            openapi_types.UUID   `json:"id"`
+	Institution   *NamedRef            `json:"institution,omitempty"`
+	Log           *string              `json:"log,omitempty"`
+	MayDelete     bool                 `json:"mayDelete"`
+	ModifiedAt    time.Time            `json:"modifiedAt"`
+	SessionShared bool                 `json:"sessionShared"`
+	Transcript    *string              `json:"transcript,omitempty"`
+	Trigger       FeedbackTrigger      `json:"trigger"`
+	Workshop      *NamedRef            `json:"workshop,omitempty"`
+}
+
+// FeedbackResponseSort defines model for FeedbackResponseSort.
+type FeedbackResponseSort string
+
+// FeedbackResponseView defines model for FeedbackResponseView.
+type FeedbackResponseView struct {
+	CreatedAt     time.Time          `json:"createdAt"`
+	Form          NamedRef           `json:"form"`
+	Game          NamedRef           `json:"game"`
+	Id            openapi_types.UUID `json:"id"`
+	Institution   *NamedRef          `json:"institution,omitempty"`
+	MayDelete     bool               `json:"mayDelete"`
+	ModifiedAt    time.Time          `json:"modifiedAt"`
+	SessionShared bool               `json:"sessionShared"`
+	Trigger       FeedbackTrigger    `json:"trigger"`
+	Workshop      *NamedRef          `json:"workshop,omitempty"`
+}
+
+// FeedbackResponseViewPage defines model for FeedbackResponseViewPage.
+type FeedbackResponseViewPage struct {
+	Items []FeedbackResponseView `json:"items"`
+	Total int                    `json:"total"`
+}
+
+// FeedbackResponsesDeletedResp defines model for FeedbackResponsesDeletedResp.
+type FeedbackResponsesDeletedResp struct {
+	Deleted int `json:"deleted"`
+}
+
+// FeedbackSettings defines model for FeedbackSettings.
+type FeedbackSettings struct {
+	ConsentText string              `json:"consentText"`
+	FormId      *openapi_types.UUID `json:"formId,omitempty"`
+	PrivacyNote string              `json:"privacyNote"`
+}
+
+// FeedbackSettingsReq defines model for FeedbackSettingsReq.
+type FeedbackSettingsReq struct {
+	ConsentText *string `json:"consentText,omitempty"`
+	FormId      *string `json:"formId,omitempty"`
+	PrivacyNote *string `json:"privacyNote,omitempty"`
+}
+
+// FeedbackTrigger defines model for FeedbackTrigger.
+type FeedbackTrigger string
 
 // FlowchartResponse defines model for FlowchartResponse.
 type FlowchartResponse struct {
@@ -1633,6 +1870,15 @@ type GetCurrentUserResp struct {
 // GetVersionResp defines model for GetVersionResp.
 type GetVersionResp struct {
 	Version string `json:"version"`
+}
+
+// GivenFeedbackView defines model for GivenFeedbackView.
+type GivenFeedbackView struct {
+	Answers       []FeedbackAnswerView `json:"answers"`
+	CreatedAt     time.Time            `json:"createdAt"`
+	FormId        openapi_types.UUID   `json:"formId"`
+	ModifiedAt    time.Time            `json:"modifiedAt"`
+	SessionShared bool                 `json:"sessionShared"`
 }
 
 // GraphResponse defines model for GraphResponse.
@@ -2244,6 +2490,15 @@ type PlayOptionsResp struct {
 	Offers []PlayOffer `json:"offers"`
 }
 
+// PlayerFeedbackFormView defines model for PlayerFeedbackFormView.
+type PlayerFeedbackFormView struct {
+	Id           openapi_types.UUID     `json:"id"`
+	LeaveTrigger bool                   `json:"leaveTrigger"`
+	Name         string                 `json:"name"`
+	Questions    []FeedbackQuestionView `json:"questions"`
+	TimerMinutes int                    `json:"timerMinutes"`
+}
+
 // Preference defines model for Preference.
 type Preference struct {
 	Offer    *string  `json:"offer,omitempty"`
@@ -2362,6 +2617,12 @@ type Sample struct {
 	Value string    `json:"value"`
 }
 
+// SaveSessionFeedbackReq defines model for SaveSessionFeedbackReq.
+type SaveSessionFeedbackReq struct {
+	Answers []FeedbackAnswerReq `json:"answers"`
+	Trigger FeedbackTrigger     `json:"trigger"`
+}
+
 // SchemafAuth0LoginRequest defines model for SchemafAuth0LoginRequest.
 type SchemafAuth0LoginRequest struct {
 	IdToken string `json:"id_token"`
@@ -2465,6 +2726,14 @@ type SessionDeletedResp struct {
 type SessionEvent struct {
 	Stream string `json:"Stream"`
 	Value  string `json:"Value"`
+}
+
+// SessionFeedbackView defines model for SessionFeedbackView.
+type SessionFeedbackView struct {
+	ConsentText string                  `json:"consentText"`
+	Form        *PlayerFeedbackFormView `json:"form,omitempty"`
+	PrivacyNote string                  `json:"privacyNote"`
+	Response    *GivenFeedbackView      `json:"response,omitempty"`
 }
 
 // SessionView defines model for SessionView.
@@ -2623,6 +2892,7 @@ type SystemConstraintsResp struct {
 type SystemSettings struct {
 	CreatedAt                *time.Time          `json:"createdAt,omitempty"`
 	DefaultAiQualityTier     string              `json:"defaultAiQualityTier"`
+	Feedback                 FeedbackSettings    `json:"feedback"`
 	FreeUseAiQualityTier     *string             `json:"freeUseAiQualityTier,omitempty"`
 	FreeUseApiKeyId          *openapi_types.UUID `json:"freeUseApiKeyId,omitempty"`
 	FreeUseApiKeyName        *string             `json:"freeUseApiKeyName,omitempty"`
@@ -2726,6 +2996,14 @@ type UpdateApiKeyReq struct {
 	Name string `json:"name"`
 }
 
+// UpdateFeedbackFormReq defines model for UpdateFeedbackFormReq.
+type UpdateFeedbackFormReq struct {
+	LeaveTrigger bool                  `json:"leaveTrigger"`
+	Name         string                `json:"name"`
+	Questions    []FeedbackQuestionReq `json:"questions"`
+	TimerMinutes *int                  `json:"timerMinutes,omitempty"`
+}
+
 // UpdateGameReq defines model for UpdateGameReq.
 type UpdateGameReq struct {
 	Css                    *string            `json:"css,omitempty"`
@@ -2786,13 +3064,14 @@ type UpdateSiteBrandingReq struct {
 
 // UpdateSystemSettingsReq defines model for UpdateSystemSettingsReq.
 type UpdateSystemSettingsReq struct {
-	DefaultAiQualityTier  *string          `json:"defaultAiQualityTier,omitempty"`
-	FreeUseAiQualityTier  *string          `json:"freeUseAiQualityTier,omitempty"`
-	Mail                  *MailSettingsReq `json:"mail,omitempty"`
-	PromptConstraintU13   *string          `json:"promptConstraintU13,omitempty"`
-	PromptConstraintU13p  *string          `json:"promptConstraintU13p,omitempty"`
-	PromptConstraintU18   *string          `json:"promptConstraintU18,omitempty"`
-	SessionRetentionHours *int             `json:"sessionRetentionHours,omitempty"`
+	DefaultAiQualityTier  *string              `json:"defaultAiQualityTier,omitempty"`
+	Feedback              *FeedbackSettingsReq `json:"feedback,omitempty"`
+	FreeUseAiQualityTier  *string              `json:"freeUseAiQualityTier,omitempty"`
+	Mail                  *MailSettingsReq     `json:"mail,omitempty"`
+	PromptConstraintU13   *string              `json:"promptConstraintU13,omitempty"`
+	PromptConstraintU13p  *string              `json:"promptConstraintU13p,omitempty"`
+	PromptConstraintU18   *string              `json:"promptConstraintU18,omitempty"`
+	SessionRetentionHours *int                 `json:"sessionRetentionHours,omitempty"`
 }
 
 // UpdateUserReq defines model for UpdateUserReq.
@@ -2819,6 +3098,7 @@ type UpdateWorkshopReq struct {
 	AllowedTiers               *[]string             `json:"allowedTiers,omitempty"`
 	AllowsAudio                *bool                 `json:"allowsAudio,omitempty"`
 	AllowsImages               *bool                 `json:"allowsImages,omitempty"`
+	FeedbackFormId             *string               `json:"feedbackFormId,omitempty"`
 	IsPaused                   *bool                 `json:"isPaused,omitempty"`
 	Name                       *string               `json:"name,omitempty"`
 	PromptConstraints          *string               `json:"promptConstraints,omitempty"`
@@ -3247,6 +3527,7 @@ type WorkshopView struct {
 	AllowsAudio                bool                      `json:"allowsAudio"`
 	AllowsImages               bool                      `json:"allowsImages"`
 	DefaultApiKeyShareId       *openapi_types.UUID       `json:"defaultApiKeyShareId,omitempty"`
+	FeedbackFormId             *openapi_types.UUID       `json:"feedbackFormId,omitempty"`
 	HasParticipants            bool                      `json:"hasParticipants"`
 	HasSettings                bool                      `json:"hasSettings"`
 	Id                         openapi_types.UUID        `json:"id"`
@@ -3309,6 +3590,32 @@ type GetApiAuthCheckNameParams struct {
 
 // PostApiAuthProviderLoginJSONBody defines parameters for PostApiAuthProviderLogin.
 type PostApiAuthProviderLoginJSONBody map[string]interface{}
+
+// GetApiFeedbackFormsParams defines parameters for GetApiFeedbackForms.
+type GetApiFeedbackFormsParams struct {
+	Filter  *[]FeedbackFormFilter `form:"filter,omitempty" json:"filter,omitempty"`
+	Search  *string               `form:"search,omitempty" json:"search,omitempty"`
+	SortBy  *FeedbackFormSort     `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+	SortDir *SortDir              `form:"sortDir,omitempty" json:"sortDir,omitempty"`
+	Limit   *int                  `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset  *int                  `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// DeleteApiFeedbackResponsesParams defines parameters for DeleteApiFeedbackResponses.
+type DeleteApiFeedbackResponsesParams struct {
+	Filter *[]string `form:"filter,omitempty" json:"filter,omitempty"`
+	Search *string   `form:"search,omitempty" json:"search,omitempty"`
+}
+
+// GetApiFeedbackResponsesParams defines parameters for GetApiFeedbackResponses.
+type GetApiFeedbackResponsesParams struct {
+	Filter  *[]string             `form:"filter,omitempty" json:"filter,omitempty"`
+	Search  *string               `form:"search,omitempty" json:"search,omitempty"`
+	SortBy  *FeedbackResponseSort `form:"sortBy,omitempty" json:"sortBy,omitempty"`
+	SortDir *SortDir              `form:"sortDir,omitempty" json:"sortDir,omitempty"`
+	Limit   *int                  `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset  *int                  `form:"offset,omitempty" json:"offset,omitempty"`
+}
 
 // GetApiGamesParams defines parameters for GetApiGames.
 type GetApiGamesParams struct {
@@ -3508,6 +3815,12 @@ type PutApiEngineSessionsIdPromptsNameJSONRequestBody = PromptEditRequest
 // PostApiEngineSessionsIdTogglesJSONRequestBody defines body for PostApiEngineSessionsIdToggles for application/json ContentType.
 type PostApiEngineSessionsIdTogglesJSONRequestBody = ToggleRequest
 
+// PostApiFeedbackFormsJSONRequestBody defines body for PostApiFeedbackForms for application/json ContentType.
+type PostApiFeedbackFormsJSONRequestBody = CreateFeedbackFormReq
+
+// PutApiFeedbackFormsIdJSONRequestBody defines body for PutApiFeedbackFormsId for application/json ContentType.
+type PutApiFeedbackFormsIdJSONRequestBody = UpdateFeedbackFormReq
+
 // PostApiGamesNewJSONRequestBody defines body for PostApiGamesNew for application/json ContentType.
 type PostApiGamesNewJSONRequestBody = CreateGameReq
 
@@ -3567,6 +3880,9 @@ type PostApiInvitesWorkshopEmailJSONRequestBody = CreateWorkshopEmailInviteReq
 
 // PostApiNotificationsAcknowledgeJSONRequestBody defines body for PostApiNotificationsAcknowledge for application/json ContentType.
 type PostApiNotificationsAcknowledgeJSONRequestBody = AcknowledgeNotificationReq
+
+// PutApiSessionsIdFeedbackJSONRequestBody defines body for PutApiSessionsIdFeedback for application/json ContentType.
+type PutApiSessionsIdFeedbackJSONRequestBody = SaveSessionFeedbackReq
 
 // PutApiSystemEngineModelsAssignmentJSONRequestBody defines body for PutApiSystemEngineModelsAssignment for application/json ContentType.
 type PutApiSystemEngineModelsAssignmentJSONRequestBody = AssignEngineModelReq
@@ -4346,6 +4662,93 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/errors/{id} (the `GetApiErrorsId` operationId).
 	GetApiErrorsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiFeedbackForms Lists a page of the feedback forms the caller
+	//
+	// may list, and the total: a head or staff their organisation's, an admin
+	// every one.
+	//
+	// Corresponds with GET /api/feedback/forms (the `GetApiFeedbackForms` operationId).
+	GetApiFeedbackForms(ctx context.Context, params *GetApiFeedbackFormsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiFeedbackFormsWithBody Creates a feedback form: a head's or staff's
+	//
+	// is their organisation's, an admin's the site's.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+	PostApiFeedbackFormsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiFeedbackForms Creates a feedback form: a head's or staff's
+	//
+	// is their organisation's, an admin's the site's.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+	PostApiFeedbackForms(ctx context.Context, body PostApiFeedbackFormsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiFeedbackFormsId Deletes a feedback form with its responses; a
+	//
+	// workshop or site that used it uses none.
+	//
+	// Corresponds with DELETE /api/feedback/forms/{id} (the `DeleteApiFeedbackFormsId` operationId).
+	DeleteApiFeedbackFormsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiFeedbackFormsId Returns a feedback form the caller may read;
+	//
+	// others get 404.
+	//
+	// Corresponds with GET /api/feedback/forms/{id} (the `GetApiFeedbackFormsId` operationId).
+	GetApiFeedbackFormsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiFeedbackFormsIdWithBody Replaces what a feedback form holds: a
+	//
+	// question left out is gone. Responses keep the questions as they were.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+	PutApiFeedbackFormsIdWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiFeedbackFormsId Replaces what a feedback form holds: a
+	//
+	// question left out is gone. Responses keep the questions as they were.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+	PutApiFeedbackFormsId(ctx context.Context, id string, body PutApiFeedbackFormsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiFeedbackResponses Deletes every feedback response the list
+	//
+	// shows for the same filter and search, of those the caller may delete.
+	// Without either it is refused (400).
+	//
+	// Corresponds with DELETE /api/feedback/responses (the `DeleteApiFeedbackResponses` operationId).
+	DeleteApiFeedbackResponses(ctx context.Context, params *DeleteApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiFeedbackResponses Lists a page of the feedback responses the
+	//
+	// caller may list, and the total: a head or staff those to their
+	// organisation's forms, an admin every one.
+	//
+	// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
+	GetApiFeedbackResponses(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiFeedbackResponsesId Deletes one feedback response.
+	//
+	// Corresponds with DELETE /api/feedback/responses/{id} (the `DeleteApiFeedbackResponsesId` operationId).
+	DeleteApiFeedbackResponsesId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiFeedbackResponsesId Returns one feedback response the caller may
+	//
+	// read, with its answers and the session as text where it was shared; others
+	// get 404.
+	//
+	// Corresponds with GET /api/feedback/responses/{id} (the `GetApiFeedbackResponsesId` operationId).
+	GetApiFeedbackResponsesId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiGames Lists a page of the games the caller can see, and the
 	//
@@ -5261,6 +5664,41 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /api/sessions/{id} (the `DeleteApiSessionsId` operationId).
 	DeleteApiSessionsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiSessionsIdFeedback Returns what the player of a session needs to
+	//
+	// give feedback: the form that applies, if any, the texts beside it, and
+	// the response they gave already.
+	//
+	// For the account that plays the session, or, for a share link's guest,
+	// whoever has the session's id; for others the session does not exist (404).
+	//
+	// Corresponds with GET /api/sessions/{id}/feedback (the `GetApiSessionsIdFeedback` operationId).
+	GetApiSessionsIdFeedback(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSessionsIdFeedbackWithBody Saves the player's response to the form that
+	//
+	// applies to their session, replacing the one they gave before.
+	//
+	// Every answer is optional. Answers to a form edited meanwhile are refused
+	// (409, feedback_form_changed): read the session's feedback again.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+	PutApiSessionsIdFeedbackWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiSessionsIdFeedback Saves the player's response to the form that
+	//
+	// applies to their session, replacing the one they gave before.
+	//
+	// Every answer is optional. Answers to a form edited meanwhile are refused
+	// (409, feedback_form_changed): read the session's feedback again.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+	PutApiSessionsIdFeedback(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiSite Returns how the site presents itself.
 	//
@@ -7405,6 +7843,203 @@ func (c *Client) GetApiErrorsId(ctx context.Context, id string, reqEditors ...Re
 	return c.Client.Do(req)
 }
 
+// GetApiFeedbackForms Lists a page of the feedback forms the caller
+//
+// may list, and the total: a head or staff their organisation's, an admin
+// every one.
+//
+// Corresponds with GET /api/feedback/forms (the `GetApiFeedbackForms` operationId).
+func (c *Client) GetApiFeedbackForms(ctx context.Context, params *GetApiFeedbackFormsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiFeedbackFormsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiFeedbackFormsWithBody Creates a feedback form: a head's or staff's
+//
+// is their organisation's, an admin's the site's.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+func (c *Client) PostApiFeedbackFormsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiFeedbackFormsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiFeedbackForms Creates a feedback form: a head's or staff's
+//
+// is their organisation's, an admin's the site's.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+func (c *Client) PostApiFeedbackForms(ctx context.Context, body PostApiFeedbackFormsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiFeedbackFormsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiFeedbackFormsId Deletes a feedback form with its responses; a
+//
+// workshop or site that used it uses none.
+//
+// Corresponds with DELETE /api/feedback/forms/{id} (the `DeleteApiFeedbackFormsId` operationId).
+func (c *Client) DeleteApiFeedbackFormsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiFeedbackFormsIdRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiFeedbackFormsId Returns a feedback form the caller may read;
+//
+// others get 404.
+//
+// Corresponds with GET /api/feedback/forms/{id} (the `GetApiFeedbackFormsId` operationId).
+func (c *Client) GetApiFeedbackFormsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiFeedbackFormsIdRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiFeedbackFormsIdWithBody Replaces what a feedback form holds: a
+//
+// question left out is gone. Responses keep the questions as they were.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+func (c *Client) PutApiFeedbackFormsIdWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiFeedbackFormsIdRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiFeedbackFormsId Replaces what a feedback form holds: a
+//
+// question left out is gone. Responses keep the questions as they were.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+func (c *Client) PutApiFeedbackFormsId(ctx context.Context, id string, body PutApiFeedbackFormsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiFeedbackFormsIdRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiFeedbackResponses Deletes every feedback response the list
+//
+// shows for the same filter and search, of those the caller may delete.
+// Without either it is refused (400).
+//
+// Corresponds with DELETE /api/feedback/responses (the `DeleteApiFeedbackResponses` operationId).
+func (c *Client) DeleteApiFeedbackResponses(ctx context.Context, params *DeleteApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiFeedbackResponsesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiFeedbackResponses Lists a page of the feedback responses the
+//
+// caller may list, and the total: a head or staff those to their
+// organisation's forms, an admin every one.
+//
+// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
+func (c *Client) GetApiFeedbackResponses(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiFeedbackResponsesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiFeedbackResponsesId Deletes one feedback response.
+//
+// Corresponds with DELETE /api/feedback/responses/{id} (the `DeleteApiFeedbackResponsesId` operationId).
+func (c *Client) DeleteApiFeedbackResponsesId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiFeedbackResponsesIdRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiFeedbackResponsesId Returns one feedback response the caller may
+//
+// read, with its answers and the session as text where it was shared; others
+// get 404.
+//
+// Corresponds with GET /api/feedback/responses/{id} (the `GetApiFeedbackResponsesId` operationId).
+func (c *Client) GetApiFeedbackResponsesId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiFeedbackResponsesIdRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiGames Lists a page of the games the caller can see, and the
 //
 // total. It narrows what the caller may see, never widens it; the order uses
@@ -9240,6 +9875,71 @@ func (c *Client) GetApiSessions(ctx context.Context, params *GetApiSessionsParam
 // Corresponds with DELETE /api/sessions/{id} (the `DeleteApiSessionsId` operationId).
 func (c *Client) DeleteApiSessionsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteApiSessionsIdRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiSessionsIdFeedback Returns what the player of a session needs to
+//
+// give feedback: the form that applies, if any, the texts beside it, and
+// the response they gave already.
+//
+// For the account that plays the session, or, for a share link's guest,
+// whoever has the session's id; for others the session does not exist (404).
+//
+// Corresponds with GET /api/sessions/{id}/feedback (the `GetApiSessionsIdFeedback` operationId).
+func (c *Client) GetApiSessionsIdFeedback(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiSessionsIdFeedbackRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSessionsIdFeedbackWithBody Saves the player's response to the form that
+//
+// applies to their session, replacing the one they gave before.
+//
+// Every answer is optional. Answers to a form edited meanwhile are refused
+// (409, feedback_form_changed): read the session's feedback again.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+func (c *Client) PutApiSessionsIdFeedbackWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSessionsIdFeedbackRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PutApiSessionsIdFeedback Saves the player's response to the form that
+//
+// applies to their session, replacing the one they gave before.
+//
+// Every answer is optional. Answers to a form edited meanwhile are refused
+// (409, feedback_form_changed): read the session's feedback again.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+func (c *Client) PutApiSessionsIdFeedback(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiSessionsIdFeedbackRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -12836,6 +13536,523 @@ func NewGetApiErrorsIdRequest(server string, id string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetApiFeedbackFormsRequest constructs an http.Request for the GetApiFeedbackForms method
+func NewGetApiFeedbackFormsRequest(server string, params *GetApiFeedbackFormsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/forms")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Filter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter", *params.Filter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortBy", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDir != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortDir", *params.SortDir, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiFeedbackFormsRequest calls the generic PostApiFeedbackForms builder with application/json body
+func NewPostApiFeedbackFormsRequest(server string, body PostApiFeedbackFormsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiFeedbackFormsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiFeedbackFormsRequestWithBody constructs an http.Request for the PostApiFeedbackForms method, with any body, and a specified content type
+func NewPostApiFeedbackFormsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/forms")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiFeedbackFormsIdRequest constructs an http.Request for the DeleteApiFeedbackFormsId method
+func NewDeleteApiFeedbackFormsIdRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/forms/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiFeedbackFormsIdRequest constructs an http.Request for the GetApiFeedbackFormsId method
+func NewGetApiFeedbackFormsIdRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/forms/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutApiFeedbackFormsIdRequest calls the generic PutApiFeedbackFormsId builder with application/json body
+func NewPutApiFeedbackFormsIdRequest(server string, id string, body PutApiFeedbackFormsIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiFeedbackFormsIdRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPutApiFeedbackFormsIdRequestWithBody constructs an http.Request for the PutApiFeedbackFormsId method, with any body, and a specified content type
+func NewPutApiFeedbackFormsIdRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/forms/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiFeedbackResponsesRequest constructs an http.Request for the DeleteApiFeedbackResponses method
+func NewDeleteApiFeedbackResponsesRequest(server string, params *DeleteApiFeedbackResponsesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/responses")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Filter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter", *params.Filter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiFeedbackResponsesRequest constructs an http.Request for the GetApiFeedbackResponses method
+func NewGetApiFeedbackResponsesRequest(server string, params *GetApiFeedbackResponsesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/responses")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Filter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter", *params.Filter, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortBy", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortDir != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortDir", *params.SortDir, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteApiFeedbackResponsesIdRequest constructs an http.Request for the DeleteApiFeedbackResponsesId method
+func NewDeleteApiFeedbackResponsesIdRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/responses/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiFeedbackResponsesIdRequest constructs an http.Request for the GetApiFeedbackResponsesId method
+func NewGetApiFeedbackResponsesIdRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/feedback/responses/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiGamesRequest constructs an http.Request for the GetApiGames method
 func NewGetApiGamesRequest(server string, params *GetApiGamesParams) (*http.Request, error) {
 	var err error
@@ -16009,6 +17226,87 @@ func NewDeleteApiSessionsIdRequest(server string, id string) (*http.Request, err
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetApiSessionsIdFeedbackRequest constructs an http.Request for the GetApiSessionsIdFeedback method
+func NewGetApiSessionsIdFeedbackRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/sessions/%s/feedback", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPutApiSessionsIdFeedbackRequest calls the generic PutApiSessionsIdFeedback builder with application/json body
+func NewPutApiSessionsIdFeedbackRequest(server string, id string, body PutApiSessionsIdFeedbackJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiSessionsIdFeedbackRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPutApiSessionsIdFeedbackRequestWithBody constructs an http.Request for the PutApiSessionsIdFeedback method, with any body, and a specified content type
+func NewPutApiSessionsIdFeedbackRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/sessions/%s/feedback", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -19235,6 +20533,107 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/errors/{id} (the `GetApiErrorsId` operationId).
 	GetApiErrorsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiErrorsIdResponse, error)
 
+	// GetApiFeedbackFormsWithResponse Lists a page of the feedback forms the caller
+	//
+	// may list, and the total: a head or staff their organisation's, an admin
+	// every one.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/feedback/forms (the `GetApiFeedbackForms` operationId).
+	GetApiFeedbackFormsWithResponse(ctx context.Context, params *GetApiFeedbackFormsParams, reqEditors ...RequestEditorFn) (*GetApiFeedbackFormsResponse, error)
+
+	// PostApiFeedbackFormsWithBodyWithResponse Creates a feedback form: a head's or staff's
+	//
+	// is their organisation's, an admin's the site's.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+	PostApiFeedbackFormsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiFeedbackFormsResponse, error)
+
+	// PostApiFeedbackFormsWithResponse Creates a feedback form: a head's or staff's
+	//
+	// is their organisation's, an admin's the site's.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+	PostApiFeedbackFormsWithResponse(ctx context.Context, body PostApiFeedbackFormsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiFeedbackFormsResponse, error)
+
+	// DeleteApiFeedbackFormsIdWithResponse Deletes a feedback form with its responses; a
+	//
+	// workshop or site that used it uses none.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/feedback/forms/{id} (the `DeleteApiFeedbackFormsId` operationId).
+	DeleteApiFeedbackFormsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiFeedbackFormsIdResponse, error)
+
+	// GetApiFeedbackFormsIdWithResponse Returns a feedback form the caller may read;
+	//
+	// others get 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/feedback/forms/{id} (the `GetApiFeedbackFormsId` operationId).
+	GetApiFeedbackFormsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiFeedbackFormsIdResponse, error)
+
+	// PutApiFeedbackFormsIdWithBodyWithResponse Replaces what a feedback form holds: a
+	//
+	// question left out is gone. Responses keep the questions as they were.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+	PutApiFeedbackFormsIdWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiFeedbackFormsIdResponse, error)
+
+	// PutApiFeedbackFormsIdWithResponse Replaces what a feedback form holds: a
+	//
+	// question left out is gone. Responses keep the questions as they were.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+	PutApiFeedbackFormsIdWithResponse(ctx context.Context, id string, body PutApiFeedbackFormsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiFeedbackFormsIdResponse, error)
+
+	// DeleteApiFeedbackResponsesWithResponse Deletes every feedback response the list
+	//
+	// shows for the same filter and search, of those the caller may delete.
+	// Without either it is refused (400).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/feedback/responses (the `DeleteApiFeedbackResponses` operationId).
+	DeleteApiFeedbackResponsesWithResponse(ctx context.Context, params *DeleteApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*DeleteApiFeedbackResponsesResponse, error)
+
+	// GetApiFeedbackResponsesWithResponse Lists a page of the feedback responses the
+	//
+	// caller may list, and the total: a head or staff those to their
+	// organisation's forms, an admin every one.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
+	GetApiFeedbackResponsesWithResponse(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesResponse, error)
+
+	// DeleteApiFeedbackResponsesIdWithResponse Deletes one feedback response.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/feedback/responses/{id} (the `DeleteApiFeedbackResponsesId` operationId).
+	DeleteApiFeedbackResponsesIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiFeedbackResponsesIdResponse, error)
+
+	// GetApiFeedbackResponsesIdWithResponse Returns one feedback response the caller may
+	//
+	// read, with its answers and the session as text where it was shared; others
+	// get 404.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/feedback/responses/{id} (the `GetApiFeedbackResponsesId` operationId).
+	GetApiFeedbackResponsesIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesIdResponse, error)
+
 	// GetApiGamesWithResponse Lists a page of the games the caller can see, and the
 	//
 	// total. It narrows what the caller may see, never widens it; the order uses
@@ -20255,6 +21654,43 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /api/sessions/{id} (the `DeleteApiSessionsId` operationId).
 	DeleteApiSessionsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiSessionsIdResponse, error)
+
+	// GetApiSessionsIdFeedbackWithResponse Returns what the player of a session needs to
+	//
+	// give feedback: the form that applies, if any, the texts beside it, and
+	// the response they gave already.
+	//
+	// For the account that plays the session, or, for a share link's guest,
+	// whoever has the session's id; for others the session does not exist (404).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/sessions/{id}/feedback (the `GetApiSessionsIdFeedback` operationId).
+	GetApiSessionsIdFeedbackWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiSessionsIdFeedbackResponse, error)
+
+	// PutApiSessionsIdFeedbackWithBodyWithResponse Saves the player's response to the form that
+	//
+	// applies to their session, replacing the one they gave before.
+	//
+	// Every answer is optional. Answers to a form edited meanwhile are refused
+	// (409, feedback_form_changed): read the session's feedback again.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+	PutApiSessionsIdFeedbackWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSessionsIdFeedbackResponse, error)
+
+	// PutApiSessionsIdFeedbackWithResponse Saves the player's response to the form that
+	//
+	// applies to their session, replacing the one they gave before.
+	//
+	// Every answer is optional. Answers to a form edited meanwhile are refused
+	// (409, feedback_form_changed): read the session's feedback again.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+	PutApiSessionsIdFeedbackWithResponse(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSessionsIdFeedbackResponse, error)
 
 	// GetApiSiteWithResponse Returns how the site presents itself.
 	//
@@ -23379,6 +24815,438 @@ func (r GetApiErrorsIdResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetApiErrorsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiFeedbackFormsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackFormViewPage
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiFeedbackFormsResponse) GetJSON200() *FeedbackFormViewPage {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiFeedbackFormsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiFeedbackFormsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiFeedbackFormsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiFeedbackFormsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiFeedbackFormsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiFeedbackFormsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackFormView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiFeedbackFormsResponse) GetJSON200() *FeedbackFormView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiFeedbackFormsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiFeedbackFormsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiFeedbackFormsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiFeedbackFormsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiFeedbackFormsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiFeedbackFormsIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MessageResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteApiFeedbackFormsIdResponse) GetJSON200() *MessageResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteApiFeedbackFormsIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiFeedbackFormsIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiFeedbackFormsIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiFeedbackFormsIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiFeedbackFormsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiFeedbackFormsIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackFormView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiFeedbackFormsIdResponse) GetJSON200() *FeedbackFormView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiFeedbackFormsIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiFeedbackFormsIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiFeedbackFormsIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiFeedbackFormsIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiFeedbackFormsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiFeedbackFormsIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackFormView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiFeedbackFormsIdResponse) GetJSON200() *FeedbackFormView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiFeedbackFormsIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiFeedbackFormsIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiFeedbackFormsIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiFeedbackFormsIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiFeedbackFormsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiFeedbackResponsesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackResponsesDeletedResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteApiFeedbackResponsesResponse) GetJSON200() *FeedbackResponsesDeletedResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteApiFeedbackResponsesResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiFeedbackResponsesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiFeedbackResponsesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiFeedbackResponsesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiFeedbackResponsesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiFeedbackResponsesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackResponseViewPage
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiFeedbackResponsesResponse) GetJSON200() *FeedbackResponseViewPage {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiFeedbackResponsesResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiFeedbackResponsesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiFeedbackResponsesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiFeedbackResponsesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiFeedbackResponsesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiFeedbackResponsesIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackResponsesDeletedResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteApiFeedbackResponsesIdResponse) GetJSON200() *FeedbackResponsesDeletedResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteApiFeedbackResponsesIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiFeedbackResponsesIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiFeedbackResponsesIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiFeedbackResponsesIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiFeedbackResponsesIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiFeedbackResponsesIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeedbackResponseDetailView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiFeedbackResponsesIdResponse) GetJSON200() *FeedbackResponseDetailView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiFeedbackResponsesIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiFeedbackResponsesIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiFeedbackResponsesIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiFeedbackResponsesIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiFeedbackResponsesIdResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -26876,6 +28744,102 @@ func (r DeleteApiSessionsIdResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DeleteApiSessionsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiSessionsIdFeedbackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SessionFeedbackView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiSessionsIdFeedbackResponse) GetJSON200() *SessionFeedbackView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiSessionsIdFeedbackResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiSessionsIdFeedbackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiSessionsIdFeedbackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiSessionsIdFeedbackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiSessionsIdFeedbackResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PutApiSessionsIdFeedbackResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SessionFeedbackView
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiSessionsIdFeedbackResponse) GetJSON200() *SessionFeedbackView {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PutApiSessionsIdFeedbackResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PutApiSessionsIdFeedbackResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PutApiSessionsIdFeedbackResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutApiSessionsIdFeedbackResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PutApiSessionsIdFeedbackResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -30470,6 +32434,173 @@ func (c *ClientWithResponses) GetApiErrorsIdWithResponse(ctx context.Context, id
 	return ParseGetApiErrorsIdResponse(rsp)
 }
 
+// GetApiFeedbackFormsWithResponse Lists a page of the feedback forms the caller
+//
+// may list, and the total: a head or staff their organisation's, an admin
+// every one.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/feedback/forms (the `GetApiFeedbackForms` operationId).
+func (c *ClientWithResponses) GetApiFeedbackFormsWithResponse(ctx context.Context, params *GetApiFeedbackFormsParams, reqEditors ...RequestEditorFn) (*GetApiFeedbackFormsResponse, error) {
+	rsp, err := c.GetApiFeedbackForms(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiFeedbackFormsResponse(rsp)
+}
+
+// PostApiFeedbackFormsWithBodyWithResponse Creates a feedback form: a head's or staff's
+//
+// is their organisation's, an admin's the site's.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+func (c *ClientWithResponses) PostApiFeedbackFormsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiFeedbackFormsResponse, error) {
+	rsp, err := c.PostApiFeedbackFormsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiFeedbackFormsResponse(rsp)
+}
+
+// PostApiFeedbackFormsWithResponse Creates a feedback form: a head's or staff's
+//
+// is their organisation's, an admin's the site's.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/feedback/forms (the `PostApiFeedbackForms` operationId).
+func (c *ClientWithResponses) PostApiFeedbackFormsWithResponse(ctx context.Context, body PostApiFeedbackFormsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiFeedbackFormsResponse, error) {
+	rsp, err := c.PostApiFeedbackForms(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiFeedbackFormsResponse(rsp)
+}
+
+// DeleteApiFeedbackFormsIdWithResponse Deletes a feedback form with its responses; a
+//
+// workshop or site that used it uses none.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/feedback/forms/{id} (the `DeleteApiFeedbackFormsId` operationId).
+func (c *ClientWithResponses) DeleteApiFeedbackFormsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiFeedbackFormsIdResponse, error) {
+	rsp, err := c.DeleteApiFeedbackFormsId(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiFeedbackFormsIdResponse(rsp)
+}
+
+// GetApiFeedbackFormsIdWithResponse Returns a feedback form the caller may read;
+//
+// others get 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/feedback/forms/{id} (the `GetApiFeedbackFormsId` operationId).
+func (c *ClientWithResponses) GetApiFeedbackFormsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiFeedbackFormsIdResponse, error) {
+	rsp, err := c.GetApiFeedbackFormsId(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiFeedbackFormsIdResponse(rsp)
+}
+
+// PutApiFeedbackFormsIdWithBodyWithResponse Replaces what a feedback form holds: a
+//
+// question left out is gone. Responses keep the questions as they were.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+func (c *ClientWithResponses) PutApiFeedbackFormsIdWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiFeedbackFormsIdResponse, error) {
+	rsp, err := c.PutApiFeedbackFormsIdWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiFeedbackFormsIdResponse(rsp)
+}
+
+// PutApiFeedbackFormsIdWithResponse Replaces what a feedback form holds: a
+//
+// question left out is gone. Responses keep the questions as they were.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/feedback/forms/{id} (the `PutApiFeedbackFormsId` operationId).
+func (c *ClientWithResponses) PutApiFeedbackFormsIdWithResponse(ctx context.Context, id string, body PutApiFeedbackFormsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiFeedbackFormsIdResponse, error) {
+	rsp, err := c.PutApiFeedbackFormsId(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiFeedbackFormsIdResponse(rsp)
+}
+
+// DeleteApiFeedbackResponsesWithResponse Deletes every feedback response the list
+//
+// shows for the same filter and search, of those the caller may delete.
+// Without either it is refused (400).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/feedback/responses (the `DeleteApiFeedbackResponses` operationId).
+func (c *ClientWithResponses) DeleteApiFeedbackResponsesWithResponse(ctx context.Context, params *DeleteApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*DeleteApiFeedbackResponsesResponse, error) {
+	rsp, err := c.DeleteApiFeedbackResponses(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiFeedbackResponsesResponse(rsp)
+}
+
+// GetApiFeedbackResponsesWithResponse Lists a page of the feedback responses the
+//
+// caller may list, and the total: a head or staff those to their
+// organisation's forms, an admin every one.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/feedback/responses (the `GetApiFeedbackResponses` operationId).
+func (c *ClientWithResponses) GetApiFeedbackResponsesWithResponse(ctx context.Context, params *GetApiFeedbackResponsesParams, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesResponse, error) {
+	rsp, err := c.GetApiFeedbackResponses(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiFeedbackResponsesResponse(rsp)
+}
+
+// DeleteApiFeedbackResponsesIdWithResponse Deletes one feedback response.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/feedback/responses/{id} (the `DeleteApiFeedbackResponsesId` operationId).
+func (c *ClientWithResponses) DeleteApiFeedbackResponsesIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiFeedbackResponsesIdResponse, error) {
+	rsp, err := c.DeleteApiFeedbackResponsesId(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiFeedbackResponsesIdResponse(rsp)
+}
+
+// GetApiFeedbackResponsesIdWithResponse Returns one feedback response the caller may
+//
+// read, with its answers and the session as text where it was shared; others
+// get 404.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/feedback/responses/{id} (the `GetApiFeedbackResponsesId` operationId).
+func (c *ClientWithResponses) GetApiFeedbackResponsesIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiFeedbackResponsesIdResponse, error) {
+	rsp, err := c.GetApiFeedbackResponsesId(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiFeedbackResponsesIdResponse(rsp)
+}
+
 // GetApiGamesWithResponse Lists a page of the games the caller can see, and the
 //
 // total. It narrows what the caller may see, never widens it; the order uses
@@ -32047,6 +34178,61 @@ func (c *ClientWithResponses) DeleteApiSessionsIdWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseDeleteApiSessionsIdResponse(rsp)
+}
+
+// GetApiSessionsIdFeedbackWithResponse Returns what the player of a session needs to
+//
+// give feedback: the form that applies, if any, the texts beside it, and
+// the response they gave already.
+//
+// For the account that plays the session, or, for a share link's guest,
+// whoever has the session's id; for others the session does not exist (404).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/sessions/{id}/feedback (the `GetApiSessionsIdFeedback` operationId).
+func (c *ClientWithResponses) GetApiSessionsIdFeedbackWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiSessionsIdFeedbackResponse, error) {
+	rsp, err := c.GetApiSessionsIdFeedback(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiSessionsIdFeedbackResponse(rsp)
+}
+
+// PutApiSessionsIdFeedbackWithBodyWithResponse Saves the player's response to the form that
+//
+// applies to their session, replacing the one they gave before.
+//
+// Every answer is optional. Answers to a form edited meanwhile are refused
+// (409, feedback_form_changed): read the session's feedback again.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+func (c *ClientWithResponses) PutApiSessionsIdFeedbackWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiSessionsIdFeedbackResponse, error) {
+	rsp, err := c.PutApiSessionsIdFeedbackWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSessionsIdFeedbackResponse(rsp)
+}
+
+// PutApiSessionsIdFeedbackWithResponse Saves the player's response to the form that
+//
+// applies to their session, replacing the one they gave before.
+//
+// Every answer is optional. Answers to a form edited meanwhile are refused
+// (409, feedback_form_changed): read the session's feedback again.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/sessions/{id}/feedback (the `PutApiSessionsIdFeedback` operationId).
+func (c *ClientWithResponses) PutApiSessionsIdFeedbackWithResponse(ctx context.Context, id string, body PutApiSessionsIdFeedbackJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiSessionsIdFeedbackResponse, error) {
+	rsp, err := c.PutApiSessionsIdFeedback(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutApiSessionsIdFeedbackResponse(rsp)
 }
 
 // GetApiSiteWithResponse Returns how the site presents itself.
@@ -34916,6 +37102,303 @@ func ParseGetApiErrorsIdResponse(rsp *http.Response) (*GetApiErrorsIdResponse, e
 	return response, nil
 }
 
+// ParseGetApiFeedbackFormsResponse parses an HTTP response from a GetApiFeedbackFormsWithResponse call
+func ParseGetApiFeedbackFormsResponse(rsp *http.Response) (*GetApiFeedbackFormsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiFeedbackFormsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackFormViewPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiFeedbackFormsResponse parses an HTTP response from a PostApiFeedbackFormsWithResponse call
+func ParsePostApiFeedbackFormsResponse(rsp *http.Response) (*PostApiFeedbackFormsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiFeedbackFormsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackFormView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiFeedbackFormsIdResponse parses an HTTP response from a DeleteApiFeedbackFormsIdWithResponse call
+func ParseDeleteApiFeedbackFormsIdResponse(rsp *http.Response) (*DeleteApiFeedbackFormsIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiFeedbackFormsIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MessageResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiFeedbackFormsIdResponse parses an HTTP response from a GetApiFeedbackFormsIdWithResponse call
+func ParseGetApiFeedbackFormsIdResponse(rsp *http.Response) (*GetApiFeedbackFormsIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiFeedbackFormsIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackFormView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiFeedbackFormsIdResponse parses an HTTP response from a PutApiFeedbackFormsIdWithResponse call
+func ParsePutApiFeedbackFormsIdResponse(rsp *http.Response) (*PutApiFeedbackFormsIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiFeedbackFormsIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackFormView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiFeedbackResponsesResponse parses an HTTP response from a DeleteApiFeedbackResponsesWithResponse call
+func ParseDeleteApiFeedbackResponsesResponse(rsp *http.Response) (*DeleteApiFeedbackResponsesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiFeedbackResponsesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackResponsesDeletedResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiFeedbackResponsesResponse parses an HTTP response from a GetApiFeedbackResponsesWithResponse call
+func ParseGetApiFeedbackResponsesResponse(rsp *http.Response) (*GetApiFeedbackResponsesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiFeedbackResponsesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackResponseViewPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiFeedbackResponsesIdResponse parses an HTTP response from a DeleteApiFeedbackResponsesIdWithResponse call
+func ParseDeleteApiFeedbackResponsesIdResponse(rsp *http.Response) (*DeleteApiFeedbackResponsesIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiFeedbackResponsesIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackResponsesDeletedResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiFeedbackResponsesIdResponse parses an HTTP response from a GetApiFeedbackResponsesIdWithResponse call
+func ParseGetApiFeedbackResponsesIdResponse(rsp *http.Response) (*GetApiFeedbackResponsesIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiFeedbackResponsesIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeedbackResponseDetailView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiGamesResponse parses an HTTP response from a GetApiGamesWithResponse call
 func ParseGetApiGamesResponse(rsp *http.Response) (*GetApiGamesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -37313,6 +39796,72 @@ func ParseDeleteApiSessionsIdResponse(rsp *http.Response) (*DeleteApiSessionsIdR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SessionDeletedResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiSessionsIdFeedbackResponse parses an HTTP response from a GetApiSessionsIdFeedbackWithResponse call
+func ParseGetApiSessionsIdFeedbackResponse(rsp *http.Response) (*GetApiSessionsIdFeedbackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiSessionsIdFeedbackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SessionFeedbackView
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutApiSessionsIdFeedbackResponse parses an HTTP response from a PutApiSessionsIdFeedbackWithResponse call
+func ParsePutApiSessionsIdFeedbackResponse(rsp *http.Response) (*PutApiSessionsIdFeedbackResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutApiSessionsIdFeedbackResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SessionFeedbackView
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

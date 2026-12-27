@@ -66,7 +66,10 @@ SELECT
   smtp_user,
   smtp_from,
   consent_copy_email,
-  (smtp_password <> '')::bool AS smtp_password_set
+  (smtp_password <> '')::bool AS smtp_password_set,
+  feedback_form_id,
+  feedback_privacy_note,
+  feedback_consent_text
 FROM system_settings
 LIMIT 1
 `
@@ -89,6 +92,9 @@ type V2GetSystemSettingsRow struct {
 	SmtpFrom              string          `json:"smtp_from"`
 	ConsentCopyEmail      string          `json:"consent_copy_email"`
 	SmtpPasswordSet       bool            `json:"smtp_password_set"`
+	FeedbackFormID        uuid.NullUUID   `json:"feedback_form_id"`
+	FeedbackPrivacyNote   string          `json:"feedback_privacy_note"`
+	FeedbackConsentText   string          `json:"feedback_consent_text"`
 }
 
 func (q *Queries) V2GetSystemSettings(ctx context.Context) (V2GetSystemSettingsRow, error) {
@@ -112,6 +118,9 @@ func (q *Queries) V2GetSystemSettings(ctx context.Context) (V2GetSystemSettingsR
 		&i.SmtpFrom,
 		&i.ConsentCopyEmail,
 		&i.SmtpPasswordSet,
+		&i.FeedbackFormID,
+		&i.FeedbackPrivacyNote,
+		&i.FeedbackConsentText,
 	)
 	return i, err
 }
@@ -301,5 +310,27 @@ SET
 // Stores what the admin changed of the site's branding (#573).
 func (q *Queries) V2UpdateSiteBranding(ctx context.Context, branding json.RawMessage) error {
 	_, err := q.db.ExecContext(ctx, v2UpdateSiteBranding, branding)
+	return err
+}
+
+const v2UpdateSiteFeedback = `-- name: V2UpdateSiteFeedback :exec
+UPDATE system_settings
+SET
+  feedback_form_id = $1::uuid,
+  feedback_privacy_note = $2,
+  feedback_consent_text = $3,
+  modified_at = now()
+`
+
+type V2UpdateSiteFeedbackParams struct {
+	FormID      uuid.NullUUID `json:"form_id"`
+	PrivacyNote string        `json:"privacy_note"`
+	ConsentText string        `json:"consent_text"`
+}
+
+// The active site form (NULL: none), and the texts beside every form; empty
+// for the web app's default (#703).
+func (q *Queries) V2UpdateSiteFeedback(ctx context.Context, arg V2UpdateSiteFeedbackParams) error {
+	_, err := q.db.ExecContext(ctx, v2UpdateSiteFeedback, arg.FormID, arg.PrivacyNote, arg.ConsentText)
 	return err
 }

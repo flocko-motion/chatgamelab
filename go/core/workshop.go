@@ -90,6 +90,7 @@ func workshopCardOf(ctx context.Context, r db.V2WorkshopsRow) (*WorkshopCard, er
 			keyShare:          ptrUUID(r.DefaultApiKeyShareID),
 			publicDescription: nullString(r.PublicDescription),
 			publicLinks:       unmarshalPublicLinks(r.PublicLinks),
+			feedbackForm:      r.FeedbackFormID,
 		},
 		mayReadSettings:       r.MayReadSettings,
 		mayListParticipants:   r.MayListParticipants,
@@ -148,6 +149,7 @@ type workshopRow struct {
 	keyShare          *uuid.UUID
 	publicDescription *string
 	publicLinks       []obj.PublicWorkshopLink
+	feedbackForm      uuid.NullUUID
 }
 
 // WorkshopCard is what a workshop is to those in it. It holds the full row,
@@ -245,6 +247,10 @@ func (s *WorkshopSettings) PublicDescription() *string { return s.card.row.publi
 
 // PublicLinks are the further reading on its public page.
 func (s *WorkshopSettings) PublicLinks() []obj.PublicWorkshopLink { return s.card.row.publicLinks }
+
+// FeedbackForm is the form its sessions give feedback with, one of its
+// organisation's; nil: the site's, if there is one.
+func (s *WorkshopSettings) FeedbackForm() *uuid.UUID { return ptrUUID(s.card.row.feedbackForm) }
 
 // WorkshopParticipant is someone in a workshop: a guest of it, its creator,
 // or a member of its organisation working in it.

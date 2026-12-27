@@ -104,6 +104,33 @@ type EngineModelFact struct {
 	ModifiedBy uuid.NullUUID   `json:"modified_by"`
 }
 
+type FeedbackForm struct {
+	ID            uuid.UUID       `json:"id"`
+	InstitutionID uuid.NullUUID   `json:"institution_id"`
+	Name          string          `json:"name"`
+	Questions     json.RawMessage `json:"questions"`
+	TimerMinutes  int32           `json:"timer_minutes"`
+	LeaveTrigger  bool            `json:"leave_trigger"`
+	CreatedAt     time.Time       `json:"created_at"`
+	ModifiedAt    time.Time       `json:"modified_at"`
+}
+
+type FeedbackResponse struct {
+	SessionID    uuid.UUID       `json:"session_id"`
+	ID           uuid.UUID       `json:"id"`
+	FormID       uuid.UUID       `json:"form_id"`
+	GameID       uuid.UUID       `json:"game_id"`
+	GameName     string          `json:"game_name"`
+	WorkshopID   uuid.NullUUID   `json:"workshop_id"`
+	WorkshopName sql.NullString  `json:"workshop_name"`
+	Trigger      string          `json:"trigger"`
+	Answers      json.RawMessage `json:"answers"`
+	Transcript   sql.NullString  `json:"transcript"`
+	Log          sql.NullString  `json:"log"`
+	CreatedAt    time.Time       `json:"created_at"`
+	ModifiedAt   time.Time       `json:"modified_at"`
+}
+
 type Game struct {
 	ID                           uuid.UUID       `json:"id"`
 	CreatedBy                    uuid.NullUUID   `json:"created_by"`
@@ -268,6 +295,9 @@ type SystemSetting struct {
 	ConsentCopyEmail      string          `json:"consent_copy_email"`
 	FreeUseApiKeyShareID  uuid.NullUUID   `json:"free_use_api_key_share_id"`
 	ActivitySince         time.Time       `json:"activity_since"`
+	FeedbackFormID        uuid.NullUUID   `json:"feedback_form_id"`
+	FeedbackPrivacyNote   string          `json:"feedback_privacy_note"`
+	FeedbackConsentText   string          `json:"feedback_consent_text"`
 }
 
 type Usage struct {
@@ -394,4 +424,5 @@ type Workshop struct {
 	AllowedTiers               []string              `json:"allowed_tiers"`
 	AllowsImages               bool                  `json:"allows_images"`
 	AllowsAudio                bool                  `json:"allows_audio"`
+	FeedbackFormID             uuid.NullUUID         `json:"feedback_form_id"`
 }

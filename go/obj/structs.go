@@ -113,6 +113,18 @@ type SystemSettings struct {
 	FreeUseApiKeyWorking  *bool      `json:"freeUseApiKeyWorking,omitempty"`
 	// Mail is the mail server mails go through.
 	Mail MailSettings `json:"mail"`
+	// Feedback is the site's feedback form and the texts beside every form.
+	Feedback FeedbackSettings `json:"feedback"`
+}
+
+// FeedbackSettings are the active site form, which applies wherever a
+// session's workshop names none, and the texts beside every form.
+type FeedbackSettings struct {
+	FormID *uuid.UUID `json:"formId,omitempty"` // absent: none
+	// PrivacyNote and ConsentText are empty for the web app's translated
+	// default.
+	PrivacyNote string `json:"privacyNote"`
+	ConsentText string `json:"consentText"`
 }
 
 // MailSettings are the mail server mails go through; its password shows

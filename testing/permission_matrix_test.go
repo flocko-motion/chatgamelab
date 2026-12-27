@@ -526,6 +526,90 @@ func (s *PermissionMatrixTestSuite) TestVerifiedPages() {
 	})
 }
 
+// Feedback (#703): an organisation's head and staff share its forms and the
+// responses to them, the admins the site's; the admin reads every form and
+// response, but changes no organisation's form. A response is given, and
+// read back, by the session's player alone.
+func (s *PermissionMatrixTestSuite) TestFeedback() {
+	w := s.w
+	admin, headA := w.by["admin"], w.by["headA"]
+	draft := func() testutil.FeedbackFormDraft {
+		return testutil.FeedbackFormDraft{Name: testutil.Unique("Umfrage"), Questions: []testutil.FeedbackQuestion{testutil.AskText("Wie war es?")}}
+	}
+	formOfA := func() string { return Must(headA.CreateFeedbackForm(draft())).Id.String() }
+	formOfSite := func() string { return Must(admin.CreateFeedbackForm(draft())).Id.String() }
+	read := func(c *testutil.UserClient, id string) error { _, err := c.GetFeedbackForm(id); return err }
+	edit := func(c *testutil.UserClient, id string) error { _, err := c.UpdateFeedbackForm(id, draft()); return err }
+	del := func(c *testutil.UserClient, id string) error { return c.DeleteFeedbackForm(id) }
+
+	// workshop A gives feedback with a form of A, everyone else with the site's
+	a, site := Must(headA.CreateFeedbackForm(draft())), Must(admin.CreateFeedbackForm(draft()))
+	Must(headA.UseFeedbackFormInWorkshop(w.wsA, a.Id.String()))
+	Must(admin.UseFeedbackFormOnSite(site.Id.String()))
+	defer func() {
+		Must(headA.UseFeedbackFormInWorkshop(w.wsA, ""))
+		Must(admin.UseFeedbackFormOnSite(""))
+	}()
+	responseTo := func(form testutil.FeedbackForm, player, session string) func() string {
+		return func() string {
+			Must(w.by[player].GiveFeedback(session, testutil.Answer(form, 0, "Gut")))
+			return Must(admin.ListFeedbackResponses(testutil.OfForm(form)))[0].Id.String()
+		}
+	}
+	toA, toSite := responseTo(a, "guestA", w.sGuestA), responseTo(site, "indiv", w.sIndiv)
+	open := func(c *testutil.UserClient, id string) error { _, err := c.GetFeedbackResponse(id); return err }
+	remove := func(c *testutil.UserClient, id string) error { return c.DeleteFeedbackResponse(id) }
+	lists := func(form testutil.FeedbackForm) func(*testutil.UserClient, string) error {
+		return func(c *testutil.UserClient, _ string) error {
+			return testutil.NothingListed(c.ListFeedbackResponses(testutil.OfForm(form)))
+		}
+	}
+	seeForm := func(session string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { _, err := c.SessionFeedback(session); return err }
+	}
+	give := func(session string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { _, err := c.GiveFeedback(session); return err }
+	}
+	s.check([]cell{
+		{"create a feedback form", []string{"admin", "headA", "staffA", "headB"},
+			func(c *testutil.UserClient) error { _, err := c.CreateFeedbackForm(draft()); return err }},
+		{"read a form of A", []string{"admin", "headA", "staffA"}, fresh(formOfA, read)},
+		{"change it", []string{"headA", "staffA"}, fresh(formOfA, edit)},
+		{"delete it", []string{"headA", "staffA"}, fresh(formOfA, del)},
+		{"read a form of the site", []string{"admin"}, fresh(formOfSite, read)},
+		{"change it", []string{"admin"}, fresh(formOfSite, edit)},
+		{"delete it", []string{"admin"}, fresh(formOfSite, del)},
+		{"make a form the site's", []string{"admin"},
+			func(c *testutil.UserClient) error { _, err := c.UseFeedbackFormOnSite(site.Id.String()); return err }},
+
+		{"list the responses to a form of A", []string{"admin", "headA", "staffA"}, fresh(toA, lists(a))},
+		{"read one", []string{"admin", "headA", "staffA"}, fresh(toA, open)},
+		{"delete one", []string{"admin", "headA", "staffA"}, fresh(toA, remove)},
+		{"list the responses to a form of the site", []string{"admin"}, fresh(toSite, lists(site))},
+		{"read one", []string{"admin"}, fresh(toSite, open)},
+		{"delete one", []string{"admin"}, fresh(toSite, remove)},
+
+		{"see a guest's feedback in workshop A", []string{"guestA"}, seeForm(w.sGuestA)},
+		{"give it", []string{"guestA"}, give(w.sGuestA)},
+		{"see an individual's feedback", []string{"indiv"}, seeForm(w.sIndiv)},
+		{"give it", []string{"indiv"}, give(w.sIndiv)},
+		// a share-link guest's is opened by the session's id: whoever holds it
+		{"see a share-link guest's feedback", roles, seeForm(w.sLink)},
+		{"give it", roles, give(w.sLink)},
+
+		// last, as it takes workshop A's form away: setting the form it has
+		// already changes nothing, and so refuses no one
+		{"use a form in workshop A", []string{"admin", "headA", "staffA"},
+			fresh(func() string {
+				Must(headA.UseFeedbackFormInWorkshop(w.wsA, ""))
+				return a.Id.String()
+			}, func(c *testutil.UserClient, id string) error {
+				_, err := c.UseFeedbackFormInWorkshop(w.wsA, id)
+				return err
+			})},
+	})
+}
+
 // A workshop's public page is the one place where someone not signed in
 // reads public games, download included: the workshop published them. A
 // game it does not show is not there for anyone.

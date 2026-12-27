@@ -16,6 +16,9 @@ func SiteSettingsOf(s *core.SiteSettings) obj.SystemSettings {
 			Host: s.Mail.Host, Port: s.Mail.Port, User: s.Mail.User, From: s.Mail.From,
 			PasswordSet: s.Mail.PasswordSet, ConsentCopyEmail: s.Mail.ConsentCopyEmail,
 		},
+		Feedback: obj.FeedbackSettings{
+			FormID: s.Feedback.Form, PrivacyNote: s.Feedback.PrivacyNote, ConsentText: s.Feedback.ConsentText,
+		},
 	}
 	d := core.DefaultSiteRules()
 	v.PromptConstraintDefaults = obj.SiteRuleTexts{U13: *d.U13, U13p: *d.U13p, U18: *d.U18}

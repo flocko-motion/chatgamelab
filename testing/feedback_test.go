@@ -1,0 +1,412 @@
+package testing
+
+import (
+	"strings"
+	"testing"
+
+	"cgl/testing/testutil"
+
+	"github.com/stretchr/testify/suite"
+)
+
+// FeedbackTestSuite checks feedback (#703): the forms of an organisation and
+// of the site, which one applies to a session, the one response a player
+// gives in it, and what outlives what.
+type FeedbackTestSuite struct {
+	testutil.BaseSuite
+}
+
+func TestFeedbackSuite(t *testing.T) {
+	s := &FeedbackTestSuite{}
+	s.SuiteName = "Feedback"
+	suite.Run(t, s)
+}
+
+// feedbackWorld is an organisation with a workshop its key pays for, a guest
+// in it, and a game of the guest's.
+type feedbackWorld struct {
+	org, workshop, game, share string
+	head, staff, guest         *testutil.UserClient
+}
+
+func (s *FeedbackTestSuite) world() feedbackWorld {
+	admin := s.DevUser()
+	w := feedbackWorld{org: Must(admin.CreateInstitution(testutil.Unique("Feedback"))).Id.String()}
+	member := func(role string) *testutil.UserClient {
+		u := s.CreateUser(testutil.Unique(role))
+		Must(u.AcceptInvite(Must(admin.InviteToInstitution(w.org, role, u.ID)).Id.String()))
+		return u
+	}
+	w.head, w.staff = member("head"), member("staff")
+	w.workshop = Must(w.head.CreateWorkshop(w.org, testutil.Unique("Werkstatt"))).Id.String()
+	key := Must(w.head.AddApiKey(testutil.Unique("mock-feedback"), "Feedback key", "mock")).Id.String()
+	w.share = Must(w.head.ShareApiKeyWithInstitution(key, w.org)).Id.String()
+	Must(w.head.SetWorkshopApiKey(w.workshop, &w.share))
+	w.guest = Must(s.JoinWorkshop(*Must(w.head.CreateWorkshopInvite(w.workshop)).InviteToken))
+	w.game = Must(w.guest.UploadGame("alien-first-contact")).Id.String()
+	return w
+}
+
+// survey is a form with a question of each kind.
+func survey() testutil.FeedbackFormDraft {
+	return testutil.FeedbackFormDraft{
+		Name: testutil.Unique("Umfrage"),
+		Questions: []testutil.FeedbackQuestion{
+			testutil.AskText("Wie war es?"),
+			testutil.Remembered(testutil.AskOneOf("Wie alt bist du?", "unter 14", "14 oder älter")),
+			testutil.AskAnyOf("Was mochtest du?", "Bilder", "Text", "Ton"),
+		},
+	}
+}
+
+// workshopForm is a new form of the organisation's, used in the workshop.
+func (s *FeedbackTestSuite) workshopForm(w feedbackWorld) testutil.FeedbackForm {
+	form := Must(w.head.CreateFeedbackForm(survey()))
+	Must(w.head.UseFeedbackFormInWorkshop(w.workshop, form.Id.String()))
+	return form
+}
+
+// siteForm is a new site form, active until the test ends.
+func (s *FeedbackTestSuite) siteForm() testutil.FeedbackForm {
+	admin := s.DevUser()
+	form := Must(admin.CreateFeedbackForm(survey()))
+	Must(admin.UseFeedbackFormOnSite(form.Id.String()))
+	s.T().Cleanup(func() { Must(admin.UseFeedbackFormOnSite("")) })
+	return form
+}
+
+// An organisation's forms are shared: staff change what the head wrote. A
+// question kept keeps its id.
+func (s *FeedbackTestSuite) TestHeadAndStaffShareTheirForms() {
+	w := s.world()
+	form := Must(w.head.CreateFeedbackForm(survey()))
+	s.Equal(3, form.TimerMinutes, "the default timer")
+	s.Require().NotNil(form.Institution)
+	s.Equal(w.org, form.Institution.Id.String())
+	s.True(form.Questions[1].Remember)
+
+	five := 5
+	changed := Must(w.staff.UpdateFeedbackForm(form.Id.String(), testutil.FeedbackFormDraft{
+		Name: "Neu", TimerMinutes: &five, LeaveTrigger: true,
+		Questions: []testutil.FeedbackQuestion{testutil.Kept(form, 1), testutil.AskText("Und sonst?")},
+	}))
+	s.Equal("Neu", changed.Name)
+	s.Equal(5, changed.TimerMinutes)
+	s.True(changed.LeaveTrigger)
+	s.Require().Len(changed.Questions, 2)
+	s.Equal(form.Questions[1].Id, changed.Questions[0].Id)
+
+	s.Len(Must(w.staff.ListFeedbackForms()), 1)
+	s.Empty(Must(w.staff.ListFeedbackForms("site")))
+	MustSucceed(w.staff.DeleteFeedbackForm(form.Id.String()))
+	s.Empty(Must(w.head.ListFeedbackForms()))
+}
+
+func (s *FeedbackTestSuite) TestAFormIsCheckedAsItIsWritten() {
+	w := s.world()
+	refused := func(why string, change func(d *testutil.FeedbackFormDraft)) {
+		d := survey()
+		change(&d)
+		_, err := w.head.CreateFeedbackForm(d)
+		s.Invalid(err, why)
+	}
+	zero := 0
+	refused("no name", func(d *testutil.FeedbackFormDraft) { d.Name = " " })
+	refused("no minutes", func(d *testutil.FeedbackFormDraft) { d.TimerMinutes = &zero })
+	refused("no wording", func(d *testutil.FeedbackFormDraft) { d.Questions[0].Text = "" })
+	refused("an unknown kind", func(d *testutil.FeedbackFormDraft) { d.Questions[0].Kind = "smiley" })
+	refused("one option", func(d *testutil.FeedbackFormDraft) { d.Questions[1] = testutil.AskOneOf("?", "ja") })
+	refused("an option twice", func(d *testutil.FeedbackFormDraft) { d.Questions[1] = testutil.AskOneOf("?", "ja", "ja") })
+	refused("another form's question", func(d *testutil.FeedbackFormDraft) {
+		d.Questions[0] = testutil.Kept(Must(w.head.CreateFeedbackForm(survey())), 0)
+	})
+}
+
+// A workshop uses its own organisation's forms, the site its own.
+func (s *FeedbackTestSuite) TestAFormIsUsedOnlyWhereItBelongs() {
+	admin, w, other := s.DevUser(), s.world(), s.world()
+	theirs := Must(other.head.CreateFeedbackForm(survey())).Id.String()
+	sites := Must(admin.CreateFeedbackForm(survey())).Id.String()
+
+	_, err := w.head.UseFeedbackFormInWorkshop(w.workshop, theirs)
+	s.NotFound(err, "another organisation's form")
+	_, err = admin.UseFeedbackFormInWorkshop(w.workshop, theirs)
+	s.Invalid(err, "another organisation's form, by the admin")
+	_, err = admin.UseFeedbackFormInWorkshop(w.workshop, sites)
+	s.Invalid(err, "the site's form")
+	_, err = admin.UseFeedbackFormOnSite(theirs)
+	s.Invalid(err, "an organisation's form on the site")
+
+	form := s.workshopForm(w).Id
+	s.Equal(form, *Must(w.head.GetWorkshop(w.workshop)).FeedbackFormId)
+	s.Nil(Must(w.guest.GetWorkshop(w.workshop)).FeedbackFormId, "the workshop's settings are not its guests'")
+	s.Nil(Must(w.head.UseFeedbackFormInWorkshop(w.workshop, "")).FeedbackFormId)
+}
+
+// The workshop's form applies first, then the site's; without either there
+// is no feedback.
+func (s *FeedbackTestSuite) TestWhichFormAppliesInAWorkshop() {
+	w := s.world()
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	s.Nil(Must(w.guest.SessionFeedback(session)).Form)
+	_, err := w.guest.GiveFeedback(session)
+	s.NotFound(err, "no form applies")
+
+	site := s.siteForm()
+	s.Equal(site.Id, Must(w.guest.SessionFeedback(session)).Form.Id)
+
+	form := s.workshopForm(w)
+	s.Equal(form.Id, Must(w.guest.SessionFeedback(session)).Form.Id)
+}
+
+// Through a share link, the shared game's workshop decides, also where the
+// link is no workshop's.
+func (s *FeedbackTestSuite) TestWhichFormAppliesThroughAShareLink() {
+	w := s.world()
+	site, form := s.siteForm(), s.workshopForm(w)
+
+	link := Must(w.head.CreateGameShare(w.game, w.share, nil))
+	session := Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+	s.Equal(form.Id, Must(s.Public().SessionFeedback(session)).Form.Id)
+
+	own := Must(w.head.UploadGame("alien-first-contact")).Id.String()
+	link = Must(w.head.CreateGameShare(own, w.share, nil))
+	session = Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+	s.Equal(site.Id, Must(s.Public().SessionFeedback(session)).Form.Id, "a game of no workshop")
+}
+
+// One response per session: giving it again replaces it. It holds each
+// question as it was worded, and what is empty is left out.
+func (s *FeedbackTestSuite) TestAPlayerGivesOneResponseAndChangesIt() {
+	w := s.world()
+	form := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	s.Nil(Must(w.guest.SessionFeedback(session)).Response)
+
+	Must(w.guest.GiveFeedbackBy("timer", session, testutil.Answer(form, 0, "Gut"), testutil.Answer(form, 1)))
+	given := Must(w.guest.GiveFeedbackBy("leaving", session,
+		testutil.Answer(form, 2, "Bilder", "Ton"), testutil.Answer(form, 0, " Sehr gut ")))
+	s.Require().NotNil(given.Response)
+	s.Len(given.Response.Answers, 2)
+
+	responses := Must(w.staff.ListFeedbackResponses())
+	s.Require().Len(responses, 1)
+	s.EqualValues("leaving", responses[0].Trigger)
+	s.Equal(w.game, responses[0].Game.Id.String())
+	s.Equal(w.workshop, responses[0].Workshop.Id.String())
+	s.False(responses[0].SessionShared)
+
+	edited := survey()
+	edited.Questions = []testutil.FeedbackQuestion{testutil.Kept(form, 0)}
+	edited.Questions[0].Text = "Ganz anders gefragt?"
+	Must(w.head.UpdateFeedbackForm(form.Id.String(), edited))
+	response := Must(w.head.GetFeedbackResponse(responses[0].Id.String()))
+	s.Equal("Wie war es?", response.Answers[0].Question)
+	s.Equal([]string{"Sehr gut"}, response.Answers[0].Values)
+	s.Equal([]string{"Bilder", "Ton"}, response.Answers[1].Values)
+
+	_, err := w.guest.GiveFeedback(session, testutil.Answer(form, 2, "Bilder"))
+	s.Refused(err, testutil.CodeFeedbackFormChanged, "the question is gone")
+}
+
+func (s *FeedbackTestSuite) TestAnswersFitTheirQuestions() {
+	w := s.world()
+	form := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+
+	_, err := w.guest.GiveFeedback(session, testutil.Answer(form, 1, "unter 14", "14 oder älter"))
+	s.Invalid(err, "two answers to a single choice")
+	_, err = w.guest.GiveFeedback(session, testutil.Answer(form, 1, "100"))
+	s.Refused(err, testutil.CodeFeedbackFormChanged, "no option of the question")
+	_, err = w.guest.GiveFeedback(session, testutil.Answer(form, 0, "a"), testutil.Answer(form, 0, "b"))
+	s.Invalid(err, "a question answered twice")
+	_, err = w.guest.GiveFeedback(session, testutil.Answer(form, 0, strings.Repeat("a", 10001)))
+	s.Invalid(err, "too long")
+	_, err = w.guest.GiveFeedbackBy("guardian", session)
+	s.Invalid(err, "an unknown trigger")
+	Must(w.guest.GiveFeedback(session))
+}
+
+// A workshop paused at its end still takes feedback; a suspended
+// organisation takes none.
+func (s *FeedbackTestSuite) TestPausedTakesFeedbackSuspendedNone() {
+	w := s.world()
+	s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	link := Must(w.head.CreateGameShare(w.game, w.share, nil))
+	shared := Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+
+	Must(w.head.EditWorkshop(w.workshop, func(u *testutil.WorkshopUpdate) { u.IsPaused = true }))
+	Must(w.guest.GiveFeedback(session))
+
+	Must(s.DevUser().SuspendInstitution(w.org, "Test"))
+	_, err := w.guest.GiveFeedback(session)
+	s.NotFound(err, "the guest's session")
+	_, err = s.Public().GiveFeedback(shared)
+	s.Forbidden(err, "the share link's session")
+}
+
+// Someone else's organisation may pay for a shared game: suspended, its
+// sessions take no feedback either, as they no longer play.
+func (s *FeedbackTestSuite) TestASuspendedPayerTakesNoFeedback() {
+	w, payer := s.world(), s.world()
+	s.workshopForm(w)
+	Must(w.head.SetGamePublic(w.game, true))
+	link := Must(payer.head.CreateGameShare(w.game, payer.share, nil))
+	session := Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+	Must(s.Public().GiveFeedback(session))
+
+	Must(s.DevUser().SuspendInstitution(payer.org, "Test"))
+	_, err := s.Public().GiveFeedback(session)
+	s.Forbidden(err)
+}
+
+// A response stays with the form it was given with, whatever the workshop
+// uses by now: changing it never moves it to other readers.
+func (s *FeedbackTestSuite) TestAChangedResponseKeepsItsForm() {
+	w := s.world()
+	first := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedback(session, testutil.Answer(first, 0, "Gut")))
+
+	s.siteForm()
+	Must(w.head.UseFeedbackFormInWorkshop(w.workshop, ""))
+	s.Equal(first.Id, Must(w.guest.SessionFeedback(session)).Form.Id)
+	Must(w.guest.GiveFeedback(session, testutil.Answer(first, 0, "Besser")))
+
+	responses := Must(w.head.ListFeedbackResponses())
+	s.Require().Len(responses, 1)
+	s.Equal(first.Id, responses[0].Form.Id)
+	s.Equal(w.workshop, responses[0].Workshop.Id.String())
+}
+
+// Deleting the active site form leaves the site without one.
+func (s *FeedbackTestSuite) TestTheActiveSiteFormIsDeleted() {
+	admin, w := s.DevUser(), s.world()
+	form := s.siteForm()
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedback(session))
+
+	MustSucceed(admin.DeleteFeedbackForm(form.Id.String()))
+	s.Nil(Must(admin.GetSystemSettings()).Feedback.FormId)
+	s.Nil(Must(w.guest.SessionFeedback(session)).Form)
+	s.Empty(Must(admin.ListFeedbackResponses(testutil.OfForm(form))))
+}
+
+// What a response names is gone, and it stays.
+func (s *FeedbackTestSuite) TestAResponseOutlivesSessionGameAccountAndWorkshop() {
+	w := s.world()
+	form := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedback(session, testutil.Answer(form, 0, "Gut")))
+	id := Must(w.head.ListFeedbackResponses())[0].Id.String()
+	name := Must(w.head.GetWorkshop(w.workshop)).Name
+
+	MustSucceed(w.guest.DeleteSession(session))
+	_, err := w.guest.SessionFeedback(session)
+	s.NotFound(err, "without its session, the player no longer sees it")
+	s.Equal("Gut", Must(w.head.GetFeedbackResponse(id)).Answers[0].Values[0])
+
+	MustSucceed(w.head.DeleteWorkshop(w.workshop)) // with its guest and the guest's game
+	s.False(s.AccountStored(w.guest.ID))
+	response := Must(w.head.GetFeedbackResponse(id))
+	s.Equal(name, response.Workshop.Name)
+	s.NotEmpty(response.Game.Name)
+}
+
+// Deleting a form takes its responses along, and whatever used it uses none.
+func (s *FeedbackTestSuite) TestAFormTakesItsResponsesAlong() {
+	w := s.world()
+	form := s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedback(session))
+	s.Equal(1, Must(w.head.GetFeedbackForm(form.Id.String())).ResponseCount)
+
+	MustSucceed(w.head.DeleteFeedbackForm(form.Id.String()))
+	s.Empty(Must(w.head.ListFeedbackResponses()))
+	s.Nil(Must(w.head.GetWorkshop(w.workshop)).FeedbackFormId)
+	s.Nil(Must(w.guest.SessionFeedback(session)).Form)
+}
+
+func (s *FeedbackTestSuite) TestAnOrganisationTakesItsFormsAndResponsesAlong() {
+	admin, w := s.DevUser(), s.world()
+	form := s.workshopForm(w)
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(w.game)))))
+	s.Len(Must(admin.ListFeedbackResponses(testutil.OfForm(form))), 1)
+
+	MustSucceed(admin.DeleteInstitution(w.org))
+	_, err := admin.GetFeedbackForm(form.Id.String())
+	s.NotFound(err)
+	s.Empty(Must(admin.ListFeedbackResponses(testutil.OfForm(form))))
+}
+
+// The responses narrow by form and workshop, and what the filter shows is
+// deleted together.
+func (s *FeedbackTestSuite) TestResponsesAreFilteredAndDeletedTogether() {
+	w := s.world()
+	first := s.workshopForm(w)
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(w.game)))))
+	second := s.workshopForm(w)
+	otherGame := Must(w.guest.UploadGame("alien-first-contact")).Id.String()
+	Must(w.guest.GiveFeedback(Must(w.guest.CreateSession(testutil.ForGame(otherGame)))))
+
+	s.Len(Must(w.head.ListFeedbackResponses()), 2)
+	s.Len(Must(w.head.ListFeedbackResponses(testutil.OfForm(first))), 1)
+	s.Len(Must(w.head.ListFeedbackResponses(testutil.OfWorkshop(w.workshop))), 2)
+	s.Empty(Must(w.head.ListFeedbackResponses(testutil.OfForm(first), testutil.OfForm(second))))
+	page := Must(w.head.ListFeedbackResponsesPage(testutil.ListQuery{Limit: 1}))
+	s.Len(page.Items, 1)
+	s.Equal(2, page.Total)
+	_, err := w.head.ListFeedbackResponses("form:nonsense")
+	s.Invalid(err)
+	_, err = w.head.DeleteFeedbackResponses("form:nonsense")
+	s.Invalid(err, "an unknown filter deletes nothing")
+	_, err = w.head.DeleteFeedbackResponses()
+	s.Invalid(err, "no filter, which would be all of them")
+
+	s.Equal(1, Must(w.head.DeleteFeedbackResponses(testutil.OfForm(first))))
+	left := Must(w.head.ListFeedbackResponses())
+	s.Require().Len(left, 1)
+	s.Equal(second.Id, left[0].Form.Id)
+	MustSucceed(w.staff.DeleteFeedbackResponse(left[0].Id.String()))
+	s.Empty(Must(w.head.ListFeedbackResponses()))
+}
+
+// A shared session is part of its response; saving again without sharing
+// takes it back.
+func (s *FeedbackTestSuite) TestASharedSessionComesWithItsResponse() {
+	w := s.world()
+	s.workshopForm(w)
+	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
+	Must(w.guest.GiveFeedback(session))
+	id := Must(w.head.ListFeedbackResponses())[0].Id.String()
+	s.NotEqual(session, id, "a response does not give its session away")
+
+	s.SessionWasShared(session, "Hallo", "block a: Hallo")
+	s.True(Must(w.head.ListFeedbackResponses())[0].SessionShared)
+	response := Must(w.head.GetFeedbackResponse(id))
+	s.Equal("Hallo", *response.Transcript)
+	s.Equal("block a: Hallo", *response.Log)
+
+	Must(w.guest.GiveFeedback(session))
+	response = Must(w.head.GetFeedbackResponse(id))
+	s.False(response.SessionShared)
+	s.Nil(response.Transcript)
+	s.Nil(response.Log)
+}
+
+// The admin sets the texts beside every form; the player gets them.
+func (s *FeedbackTestSuite) TestTheSitesTextsStandBesideEveryForm() {
+	admin, w := s.DevUser(), s.world()
+	note, consent, empty := "Bitte keine Namen.", "Ich bin einverstanden.", ""
+	s.Empty(Must(admin.GetSystemSettings()).Feedback.PrivacyNote)
+	Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{Feedback: &testutil.FeedbackSettings{PrivacyNote: &note, ConsentText: &consent}}))
+	feedback := Must(w.guest.SessionFeedback(Must(w.guest.CreateSession(testutil.ForGame(w.game)))))
+	s.Equal(note, feedback.PrivacyNote)
+	s.Equal(consent, feedback.ConsentText)
+
+	settings := Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{Feedback: &testutil.FeedbackSettings{PrivacyNote: &empty}}))
+	s.Empty(settings.Feedback.PrivacyNote)
+	s.Equal(consent, settings.Feedback.ConsentText, "what is not sent stays")
+	Must(admin.UpdateSystemSettings(testutil.SettingsUpdate{Feedback: &testutil.FeedbackSettings{ConsentText: &empty}}))
+}
