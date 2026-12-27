@@ -66,7 +66,8 @@ set, written by hand.
   block taking the stream gets each piece. Adventure's Expand streams the
   player's text, so the prose appears as it is written; while narration is on
   its turns are spoken, and the audio reaches the player beside the text, as
-  it comes.
+  it comes. A spoken reply's first frame is the discard: the reply before is
+  read on until then, and stops where the new voice starts.
 - **A wire can take one field of a structured reply** (`ConnectField`): a
   tool call with a schema answers JSON, and each wire from it names the field
   it carries, a text as it is, a tree as JSON, so one reply feeds several
@@ -1025,7 +1026,10 @@ each event to every subscriber on a channel of its own, so an old tab and a
 reloaded one never take events from each other, and it never waits: an event
 nobody subscribes to is only kept in the history, and a subscriber a whole
 buffer behind is cut off, its socket closed, rather than skipped over. A page
-cut off reconnects and rebuilds. Whoever owns a thing times it out:
+cut off reconnects and rebuilds. The history holds no speech, so speech made
+before the first page's socket opens waits in the hub: that socket gets it
+first, and a later one, as after a reload, does not. Whoever owns a thing times
+it out:
 
 - a page's socket on the server is pinged, and closed when a ping goes
   unanswered, which unsubscribes it;

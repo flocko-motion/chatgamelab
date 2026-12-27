@@ -15,6 +15,7 @@ import {
   unplayable,
   type Problem,
 } from "@/common/lib/playability";
+import { openGameSound } from "../lib/gameSound";
 import { rememberLinkChoices } from "../lib/remembered";
 import { shareSessions } from "../lib/shareSessions";
 import type { PlaybackTarget } from "../playback";
@@ -240,7 +241,10 @@ export function usePlaybackLaunch(
 
   return {
     view,
-    continueSession: toSession,
+    continueSession: (id: string) => {
+      openGameSound();
+      toSession(id);
+    },
     /** Starting anew goes through the start panel, as every new game does. */
     startAnew: () => {
       setView({ kind: "working", text: "opening" });
@@ -250,18 +254,25 @@ export function usePlaybackLaunch(
     /** Starts the game from the start panel, with what the player picked. */
     play: (wishes: StartWishes) => {
       if (view.kind !== "ready") return;
+      if (speaksInTurns(wishes)) openGameSound();
       const what: NewSession = { ...view.what, ...wishes };
       setView({ kind: "working", text: "starting" });
       void start(what).then((refused) => refused && setView(refused));
     },
     /** Starts the game with its prompts adapted, from the advanced settings. */
     startWithPrompts: (prompts: Record<string, string>, wishes: StartWishes) => {
+      if (speaksInTurns(wishes)) openGameSound();
       setView({ kind: "working", text: "starting" });
       void start({ game: target.id, prompts, ...wishes }).then(
         (refused) => refused && setView(refused),
       );
     },
   };
+}
+
+/** Whether the replies may be read aloud: a live conversation brings its own sound. */
+function speaksInTurns(wishes: StartWishes): boolean {
+  return wishes.mode !== "live" && wishes.wish?.sound !== false;
 }
 
 /**

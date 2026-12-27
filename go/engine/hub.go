@@ -24,7 +24,14 @@ type hub struct {
 	first *subscriber
 	// alone is when the last socket left, or the session began; zero while
 	// one is subscribed.
-	alone  time.Time
+	alone time.Time
+	// unheard is the speech made before the first socket, which would
+	// otherwise be lost: the opening is often spoken before a phone has the
+	// page open, and the history keeps no audio. The first socket gets it and
+	// nobody after, so a reload never hears it again.
+	unheard []SessionEvent
+	// met says a socket has subscribed, so speech is no longer kept.
+	met    bool
 	closed bool
 }
 
@@ -45,11 +52,16 @@ func newHub(now time.Time) *hub {
 func (h *hub) subscribe() (<-chan SessionEvent, func()) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	sub := &subscriber{ch: make(chan SessionEvent, subscriberBuffer), socket: true}
+	// Room for what it missed on top of what it may fall behind.
+	sub := &subscriber{ch: make(chan SessionEvent, subscriberBuffer+len(h.unheard)), socket: true}
 	if h.closed {
 		close(sub.ch)
 		return sub.ch, func() {}
 	}
+	for _, ev := range h.unheard {
+		sub.ch <- ev
+	}
+	h.unheard, h.met = nil, true
 	h.dropLocked(h.first)
 	h.subs[sub] = struct{}{}
 	h.alone = time.Time{}
@@ -84,10 +96,23 @@ func (h *hub) sockets() int {
 	return n
 }
 
+// keepLocked holds speech for the first socket; a discard drops what is held,
+// as it does on a page.
+func (h *hub) keepLocked(ev SessionEvent) {
+	switch {
+	case h.met || h.closed || ev.Stream != "audio":
+	case ev.Value == AudioDiscard:
+		h.unheard = nil
+	default:
+		h.unheard = append(h.unheard, ev)
+	}
+}
+
 // publish hands an event to every subscriber, without waiting on any.
 func (h *hub) publish(ev SessionEvent) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	h.keepLocked(ev)
 	for sub := range h.subs {
 		select {
 		case sub.ch <- ev:
@@ -111,6 +136,7 @@ func (h *hub) close() {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.closed = true
+	h.unheard = nil
 	for sub := range h.subs {
 		delete(h.subs, sub)
 		close(sub.ch)

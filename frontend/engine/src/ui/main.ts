@@ -11,7 +11,7 @@ import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
 import { mountEmbed } from "./embed.js";
 import { sessionAddress } from "../embed.js";
-import { AudioIO } from "./audio.js";
+import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
 import { HoldToTalk, LiveHold } from "./talk.js";
 import { Collapsibles } from "./collapse.js";
@@ -84,7 +84,13 @@ let recover = (): void => {};
 
 // The speaker plays a spoken reply's audio as it arrives over the session's
 // connection, as an Adventure's narration does; it also records push-to-talk.
-const audio = new AudioIO(new URL("./mic-worklet.js", import.meta.url).href);
+const audio = new AudioIO(new URL("./mic-worklet.js", import.meta.url).href, handedContext());
+// Sound may only start with a touch, and any will do. A live conversation has
+// its own connection for sound, so there is nothing to wake.
+for (const touch of ["touchend", "click", "keydown"]) {
+  document.addEventListener(touch, () => narration(playback.state) && audio.wake(), { capture: true, passive: true });
+}
+window.addEventListener("pagehide", () => audio.release());
 // Tapped, so a dev server's debug recorder sees every frame; on any other
 // server nobody listens.
 const transport = new TappedTransport(new WebSocketTransport(liveURL(session, location.origin), () => recover()));
