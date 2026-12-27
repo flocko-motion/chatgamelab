@@ -1370,6 +1370,8 @@
       "clearFilters": "Temizle",
       "clearPicks": "Tümünü göster",
       "clearSearch": "Aramayı temizle",
+      "dateFrom": "Başlangıç",
+      "dateTo": "Bitiş",
       "filter": "Filtre",
       "hideDetails": "Ayrıntıları gizle",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "Yapay zekâ ve anahtarlar",
         "branding": "Marka görünümü",
-        "feedback": "Geri bildirim",
         "general": "Genel",
         "mail": "E-posta",
         "models": "Yapay zekâ modelleri",

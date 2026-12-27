@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert, Container, Group, Loader, Stack, Tabs } from "@mantine/core";
-import { IconAlertCircle, IconBrush, IconCpu, IconMail, IconMessageCircle, IconRefresh, IconShieldLock, IconSparkles } from "@tabler/icons-react";
+import { IconAlertCircle, IconBrush, IconCpu, IconMail, IconRefresh, IconShieldLock, IconSparkles } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { PageTitle } from "@components/typography";
 import { useAuth } from "@/providers/AuthProvider";
@@ -13,7 +13,6 @@ import { SiteBranding } from "./SiteBranding";
 import { MailSettings } from "./MailSettings";
 import { AiSettings } from "./AiSettings";
 import { YouthProtectionSettings } from "./YouthProtectionSettings";
-import { FeedbackSettings } from "./FeedbackSettings";
 import { EngineModels } from "./EngineModels";
 
 /** The site's settings, for the admin, one topic per tab. */
@@ -62,9 +61,6 @@ export function ServerSettings() {
             <Tabs.Tab value="youth" leftSection={<IconShieldLock size={16} />}>
               {t("serverSettings.tabs.youthProtection")}
             </Tabs.Tab>
-            <Tabs.Tab value="feedback" leftSection={<IconMessageCircle size={16} />}>
-              {t("serverSettings.tabs.feedback")}
-            </Tabs.Tab>
           </Tabs.List>
 
           <Tabs.Panel value="general" pt="lg">
@@ -87,9 +83,6 @@ export function ServerSettings() {
           </Tabs.Panel>
           <Tabs.Panel value="youth" pt="lg">
             {state.loading ? <Centered /> : <YouthProtectionSettings state={state} />}
-          </Tabs.Panel>
-          <Tabs.Panel value="feedback" pt="lg">
-            {state.loading ? <Centered /> : <FeedbackSettings state={state} />}
           </Tabs.Panel>
         </Tabs>
       </Stack>

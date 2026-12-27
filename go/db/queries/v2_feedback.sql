@@ -110,6 +110,8 @@ WHERE (sqlc.narg(id)::uuid IS NULL OR r.id = sqlc.narg(id)::uuid)
   AND (cardinality(@forms::uuid[]) = 0 OR (r.form_id IS NOT NULL AND r.form_id = ALL(@forms::uuid[])))
   AND (NOT @only_snapshots::bool OR r.form_id IS NULL)
   AND (cardinality(@workshops::uuid[]) = 0 OR (r.workshop_id IS NOT NULL AND r.workshop_id = ALL(@workshops::uuid[])))
+  AND (sqlc.narg(given_from)::timestamptz IS NULL OR r.created_at >= sqlc.narg(given_from)::timestamptz)
+  AND (sqlc.narg(given_before)::timestamptz IS NULL OR r.created_at < sqlc.narg(given_before)::timestamptz)
   -- gate
   AND (  (@card_organisation::bool AND f.institution_id = sqlc.narg(own_organisation)::uuid)
       OR  @card_everywhere::bool )

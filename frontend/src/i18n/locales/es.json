@@ -1370,6 +1370,8 @@
       "clearFilters": "Borrar",
       "clearPicks": "Mostrar todos",
       "clearSearch": "Borrar búsqueda",
+      "dateFrom": "Desde",
+      "dateTo": "Hasta",
       "filter": "Filtrar",
       "hideDetails": "Ocultar detalles",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "IA y claves",
         "branding": "Identidad visual",
-        "feedback": "Opiniones",
         "general": "General",
         "mail": "Correo",
         "models": "Modelos de IA",

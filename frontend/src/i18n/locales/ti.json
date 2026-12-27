@@ -1370,6 +1370,8 @@
       "clearFilters": "ኣጽርዮ",
       "clearPicks": "ኩሉ ኣርእይ",
       "clearSearch": "ምድላይ ኣጽርይ",
+      "dateFrom": "ካብ",
+      "dateTo": "ክሳብ",
       "filter": "ማጣሪያ",
       "hideDetails": "ዝርዝር ሓብእ",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AIን መፍትሕታትን",
         "branding": "መልክዕ",
-        "feedback": "ርእይቶ",
         "general": "ሓፈሻዊ",
         "mail": "መልእኽቲ",
         "models": "ሞዴላት AI",

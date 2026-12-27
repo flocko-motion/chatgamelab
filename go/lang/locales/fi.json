@@ -1370,6 +1370,8 @@
       "clearFilters": "Tyhjennä",
       "clearPicks": "Näytä kaikki",
       "clearSearch": "Tyhjennä haku",
+      "dateFrom": "Alkaen",
+      "dateTo": "Asti",
       "filter": "Suodatin",
       "hideDetails": "Piilota tiedot",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "Tekoäly ja avaimet",
         "branding": "Brändäys",
-        "feedback": "Palaute",
         "general": "Yleiset",
         "mail": "Sähköposti",
         "models": "Tekoälymallit",

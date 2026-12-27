@@ -194,9 +194,11 @@ WHERE ($4::uuid IS NULL OR r.id = $4::uuid)
   AND (cardinality($5::uuid[]) = 0 OR (r.form_id IS NOT NULL AND r.form_id = ALL($5::uuid[])))
   AND (NOT $6::bool OR r.form_id IS NULL)
   AND (cardinality($7::uuid[]) = 0 OR (r.workshop_id IS NOT NULL AND r.workshop_id = ALL($7::uuid[])))
+  AND ($8::timestamptz IS NULL OR r.created_at >= $8::timestamptz)
+  AND ($9::timestamptz IS NULL OR r.created_at < $9::timestamptz)
   -- gate
-  AND (  ($8::bool AND f.institution_id = $2::uuid)
-      OR  $9::bool )
+  AND (  ($10::bool AND f.institution_id = $2::uuid)
+      OR  $11::bool )
 ORDER BY r.created_at DESC, r.id
 `
 
@@ -208,6 +210,8 @@ type V2FeedbackResponsesParams struct {
 	Forms              []uuid.UUID   `json:"forms"`
 	OnlySnapshots      bool          `json:"only_snapshots"`
 	Workshops          []uuid.UUID   `json:"workshops"`
+	GivenFrom          sql.NullTime  `json:"given_from"`
+	GivenBefore        sql.NullTime  `json:"given_before"`
 	CardOrganisation   bool          `json:"card_organisation"`
 	CardEverywhere     bool          `json:"card_everywhere"`
 }
@@ -243,6 +247,8 @@ func (q *Queries) V2FeedbackResponses(ctx context.Context, arg V2FeedbackRespons
 		pq.Array(arg.Forms),
 		arg.OnlySnapshots,
 		pq.Array(arg.Workshops),
+		arg.GivenFrom,
+		arg.GivenBefore,
 		arg.CardOrganisation,
 		arg.CardEverywhere,
 	)

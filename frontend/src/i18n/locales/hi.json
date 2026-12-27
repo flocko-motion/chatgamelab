@@ -1370,6 +1370,8 @@
       "clearFilters": "हटाएँ",
       "clearPicks": "सभी दिखाएँ",
       "clearSearch": "खोज साफ़ करें",
+      "dateFrom": "से",
+      "dateTo": "तक",
       "filter": "फ़िल्टर",
       "hideDetails": "विवरण छिपाएँ",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI और कुंजियां",
         "branding": "ब्रांडिंग",
-        "feedback": "फ़ीडबैक",
         "general": "सामान्य",
         "mail": "ईमेल",
         "models": "AI मॉडल",

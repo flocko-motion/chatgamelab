@@ -1370,6 +1370,8 @@
       "clearFilters": "Șterge",
       "clearPicks": "Afișează tot",
       "clearSearch": "Șterge căutarea",
+      "dateFrom": "De la",
+      "dateTo": "Până la",
       "filter": "Filtru",
       "hideDetails": "Ascunde detaliile",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI și chei",
         "branding": "Aspect",
-        "feedback": "Feedback",
         "general": "General",
         "mail": "E-mail",
         "models": "Modele IA",

@@ -1370,6 +1370,8 @@
       "clearFilters": "Vymazať",
       "clearPicks": "Zobraziť všetko",
       "clearSearch": "Vymazať vyhľadávanie",
+      "dateFrom": "Od",
+      "dateTo": "Do",
       "filter": "Filter",
       "hideDetails": "Skryť podrobnosti",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI a kľúče",
         "branding": "Vzhľad",
-        "feedback": "Spätná väzba",
         "general": "Všeobecné",
         "mail": "E-mail",
         "models": "Modely AI",

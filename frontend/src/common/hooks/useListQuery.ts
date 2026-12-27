@@ -4,6 +4,8 @@ import { useDebouncedCallback } from "@mantine/hooks";
 import {
   DEFAULT_PAGE_SIZE,
   PAGE_SIZES,
+  dayOf,
+  type DateRange,
   type ListQuery,
   type ListSearch,
   type SortDir,
@@ -16,6 +18,8 @@ export interface UseListQueryOptions<F extends string, S extends string, O exten
   only?: readonly O[];
   /** The multi-filter's options, none picked by default. */
   picks?: readonly O[];
+  /** The list narrows to a date range, open by default. */
+  dateRange?: boolean;
   /** The orders the list knows. */
   sorts: readonly S[];
   defaultSort: { by: S; dir: SortDir };
@@ -44,6 +48,8 @@ export interface ListQueryControls<
   clearPicks(): void;
   /** Picks exactly these multi-filter options; none is the same as clearPicks. */
   setPicks(picks: readonly O[]): void;
+  /** Changes the ends of the date range that are named; undefined opens one. */
+  setDateRange: (range: DateRange) => void;
   setSort: (by: S, dir: SortDir) => void;
   /** Sorts by a column, or flips the direction if it is sorted by it already. */
   toggleSort: (by: S) => void;
@@ -56,8 +62,8 @@ const SEARCH_DEBOUNCE_MS = 300;
 const NO_TOGGLES: readonly never[] = [];
 
 /**
- * Holds a server-side list's query: filter, toggles, picks, search, order and page.
- * Changing the filter, a toggle, a pick, search, order or page size goes back to
+ * Holds a server-side list's query: filter, toggles, picks, date range, search, order and page.
+ * Changing the filter, a toggle, a pick, the date range, search, order or page size goes back to
  * the first page. Values
  * the list doesn't know (an old link, a hand-edited URL) fall back to the
  * defaults, so the server is never asked for them.
@@ -69,6 +75,7 @@ export function useListQuery<F extends string, S extends string, O extends strin
     filters,
     only: toggles = NO_TOGGLES,
     picks = NO_TOGGLES,
+    dateRange = false,
     sorts,
     defaultSort,
     inUrl = true,
@@ -106,6 +113,8 @@ export function useListQuery<F extends string, S extends string, O extends strin
     () => picks.filter((p) => pickKey.split(",").includes(p)),
     [picks, pickKey],
   );
+  const from = dateRange ? dayOf(raw.from) : undefined;
+  const to = dateRange ? dayOf(raw.to) : undefined;
   const sortBy = sorts.includes(raw.sort as S) ? (raw.sort as S) : defaultSort.by;
   const sortDir = raw.dir ?? (raw.sort ? "asc" : defaultSort.dir);
   const pageSize = (PAGE_SIZES as readonly number[]).includes(raw.size ?? 0)
@@ -135,8 +144,8 @@ export function useListQuery<F extends string, S extends string, O extends strin
   );
 
   const query = useMemo(
-    () => ({ filter, only, picked, search, sortBy, sortDir, page, pageSize }),
-    [filter, only, picked, search, sortBy, sortDir, page, pageSize],
+    () => ({ filter, only, picked, from, to, search, sortBy, sortDir, page, pageSize }),
+    [filter, only, picked, from, to, search, sortBy, sortDir, page, pageSize],
   );
 
   // Defaults stay out of the URL, so a plain URL is the default list.
@@ -165,6 +174,10 @@ export function useListQuery<F extends string, S extends string, O extends strin
   const setPicks = useCallback(
     (picks: readonly O[]) =>
       update({ pick: picks.length > 0 ? picks.join(",") : undefined, page: undefined }),
+    [update],
+  );
+  const setDateRange = useCallback(
+    (range: DateRange) => update({ ...range, page: undefined }, true),
     [update],
   );
   const setSort = useCallback(
@@ -204,6 +217,7 @@ export function useListQuery<F extends string, S extends string, O extends strin
     togglePick,
     clearPicks,
     setPicks,
+    setDateRange,
     setSort,
     toggleSort,
     setPage,

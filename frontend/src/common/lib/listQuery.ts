@@ -6,11 +6,17 @@
 
 export type SortDir = "asc" | "desc";
 
+/** A first and a last day, as YYYY-MM-DD in the user's time; none leaves that end open. */
+export interface DateRange {
+  from?: string;
+  to?: string;
+}
+
 export interface ListQuery<
   F extends string = string,
   S extends string = string,
   O extends string = string,
-> {
+> extends DateRange {
   filter: F;
   /** Toggles that each narrow the list on top of the filter, e.g. favorites. */
   only: O[];
@@ -49,7 +55,7 @@ export function pageCount(total: number, pageSize: number): number {
  * The list query as it sits in the URL. Every key is optional: a missing key
  * means the list's default, so a plain URL shows the default list.
  */
-export interface ListSearch {
+export interface ListSearch extends DateRange {
   filter?: string;
   /** The toggles that are on, comma-separated. */
   only?: string;
@@ -60,6 +66,20 @@ export interface ListSearch {
   dir?: SortDir;
   page?: number;
   size?: number;
+}
+
+/** A YYYY-MM-DD day, or undefined for what is none (a year still being typed, a hand-edited URL). */
+export function dayOf(value: unknown): string | undefined {
+  if (typeof value !== "string" || !/^[12]\d{3}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const day = new Date(`${value}T00:00:00Z`);
+  // A day its month does not have rolls over into the next.
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(value) ? value : undefined;
+}
+
+/** When a day begins in the user's time, or the day `after` days later. */
+export function startOfDay(day: string, after = 0): Date {
+  const [year, month, date] = day.split("-").map(Number);
+  return new Date(year, month - 1, date + after);
 }
 
 /**
@@ -78,6 +98,8 @@ export function validateListSearch(search: Record<string, unknown>): ListSearch 
     filter: text(search.filter),
     only: text(search.only),
     pick: text(search.pick),
+    from: dayOf(search.from),
+    to: dayOf(search.to),
     q: text(search.q),
     sort: text(search.sort),
     dir: search.dir === "asc" || search.dir === "desc" ? search.dir : undefined,

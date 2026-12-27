@@ -1370,6 +1370,8 @@
       "clearFilters": "Ryd",
       "clearPicks": "Vis alle",
       "clearSearch": "Ryd søgning",
+      "dateFrom": "Fra",
+      "dateTo": "Til",
       "filter": "Filter",
       "hideDetails": "Skjul detaljer",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI og nøgler",
         "branding": "Branding",
-        "feedback": "Feedback",
         "general": "Generelt",
         "mail": "E-mail",
         "models": "AI-modeller",

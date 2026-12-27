@@ -34,7 +34,8 @@ const SORTS = [
 ];
 
 /**
- * The response list: by form and by workshop, those there are responses for.
+ * The response list: by form and by workshop, those there are responses for,
+ * and by the time of the response.
  * Everyone's forms are told apart by their organisation. Debug snapshots have
  * no form and stand first among the forms.
  */
@@ -67,6 +68,7 @@ export function feedbackListPreset(
         })),
       },
     ],
+    dateRange: true,
     sorts: SORTS,
     defaultSort: { by: "createdAt", dir: "desc" },
   };

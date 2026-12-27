@@ -5,7 +5,7 @@ import { ROUTES } from "@/common/routes/routes";
 import { hasExternalHomepage, getHomepageUrl } from "@/common/lib/url";
 import { useAuth } from "@/providers/AuthProvider";
 
-export const Route = createFileRoute(ROUTES.HOME)({
+export const Route = createFileRoute("/")({
   component: HomeRouter,
 });
 

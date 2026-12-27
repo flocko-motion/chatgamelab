@@ -9,65 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as ProfileRouteImport } from './routes/profile'
-import { Route as LandingRouteImport } from './routes/landing'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ApiKeysRouteImport } from './routes/api-keys'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as UsageIndexRouteImport } from './routes/usage/index'
-import { Route as SessionsIndexRouteImport } from './routes/sessions/index'
-import { Route as PlayIndexRouteImport } from './routes/play/index'
-import { Route as MyWorkshopIndexRouteImport } from './routes/my-workshop/index'
-import { Route as MyOrganizationIndexRouteImport } from './routes/my-organization/index'
-import { Route as MyGamesIndexRouteImport } from './routes/my-games/index'
-import { Route as GamesIndexRouteImport } from './routes/games/index'
-import { Route as CreationsIndexRouteImport } from './routes/creations/index'
+import { Route as ApiKeysRouteImport } from './routes/api-keys'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LandingRouteImport } from './routes/landing'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as CodeIndexRouteImport } from './routes/code/index'
-import { Route as WSlugRouteImport } from './routes/w/$slug'
-import { Route as SessionsSessionIdRouteImport } from './routes/sessions/$sessionId'
-import { Route as PlayTokenRouteImport } from './routes/play/$token'
-import { Route as MyWorkshopSettingsRouteImport } from './routes/my-workshop/settings'
-import { Route as MyGamesCreateRouteImport } from './routes/my-games/create'
-import { Route as MyGamesGameIdRouteImport } from './routes/my-games/$gameId'
-import { Route as GamesCreateRouteImport } from './routes/games/create'
-import { Route as CreationsCreateRouteImport } from './routes/creations/create'
-import { Route as CreationsGameIdRouteImport } from './routes/creations/$gameId'
 import { Route as CodeCodeRouteImport } from './routes/code/$code'
-import { Route as GamesGameIdIndexRouteImport } from './routes/games/$gameId/index'
-import { Route as AuthRegisterIndexRouteImport } from './routes/auth/register/index'
-import { Route as AuthLoginIndexRouteImport } from './routes/auth/login/index'
-import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
-import { Route as AdminServerSettingsIndexRouteImport } from './routes/admin/server-settings/index'
-import { Route as AdminOrganizationsIndexRouteImport } from './routes/admin/organizations/index'
+import { Route as CreationsIndexRouteImport } from './routes/creations/index'
+import { Route as CreationsGameIdRouteImport } from './routes/creations/$gameId'
+import { Route as CreationsCreateRouteImport } from './routes/creations/create'
+import { Route as GamesIndexRouteImport } from './routes/games/index'
+import { Route as GamesCreateRouteImport } from './routes/games/create'
+import { Route as MyGamesIndexRouteImport } from './routes/my-games/index'
+import { Route as MyGamesGameIdRouteImport } from './routes/my-games/$gameId'
+import { Route as MyGamesCreateRouteImport } from './routes/my-games/create'
+import { Route as MyOrganizationIndexRouteImport } from './routes/my-organization/index'
+import { Route as MyWorkshopIndexRouteImport } from './routes/my-workshop/index'
+import { Route as MyWorkshopSettingsRouteImport } from './routes/my-workshop/settings'
+import { Route as PlayIndexRouteImport } from './routes/play/index'
+import { Route as PlayTokenRouteImport } from './routes/play/$token'
+import { Route as SessionsIndexRouteImport } from './routes/sessions/index'
+import { Route as SessionsSessionIdRouteImport } from './routes/sessions/$sessionId'
+import { Route as UsageIndexRouteImport } from './routes/usage/index'
+import { Route as WSlugRouteImport } from './routes/w/$slug'
 import { Route as AdminFeedbackIndexRouteImport } from './routes/admin/feedback/index'
-import { Route as SessionsSessionIdFeedbackRouteImport } from './routes/sessions/$sessionId_.feedback'
-import { Route as InvitesParticipantTokenRouteImport } from './routes/invites/participant.$token'
-import { Route as InvitesGuestTokenRouteImport } from './routes/invites/guest.$token'
-import { Route as InvitesTokenAcceptRouteImport } from './routes/invites/$token.accept'
+import { Route as AdminOrganizationsIndexRouteImport } from './routes/admin/organizations/index'
+import { Route as AdminServerSettingsIndexRouteImport } from './routes/admin/server-settings/index'
+import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
+import { Route as AuthLoginIndexRouteImport } from './routes/auth/login/index'
+import { Route as AuthRegisterIndexRouteImport } from './routes/auth/register/index'
+import { Route as GamesGameIdIndexRouteImport } from './routes/games/$gameId/index'
 import { Route as GamesGameIdPlayRouteImport } from './routes/games/$gameId/play'
-import { Route as GamesGameIdPlayAdvancedRouteImport } from './routes/games/$gameId/play.advanced'
-import { Route as AuthLogoutAuth0CallbackRouteImport } from './routes/auth/logout/auth0/callback'
+import { Route as InvitesTokenAcceptRouteImport } from './routes/invites/$token.accept'
+import { Route as InvitesGuestTokenRouteImport } from './routes/invites/guest.$token'
+import { Route as InvitesParticipantTokenRouteImport } from './routes/invites/participant.$token'
+import { Route as SessionsSessionIdFeedbackRouteImport } from './routes/sessions/$sessionId_.feedback'
 import { Route as AuthLoginAuth0CallbackRouteImport } from './routes/auth/login/auth0/callback'
+import { Route as AuthLogoutAuth0CallbackRouteImport } from './routes/auth/logout/auth0/callback'
+import { Route as GamesGameIdPlayAdvancedRouteImport } from './routes/games/$gameId/play.advanced'
 
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LandingRoute = LandingRouteImport.update({
-  id: '/landing',
-  path: '/landing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiKeysRoute = ApiKeysRouteImport.update({
@@ -75,49 +60,24 @@ const ApiKeysRoute = ApiKeysRouteImport.update({
   path: '/api-keys',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsageIndexRoute = UsageIndexRouteImport.update({
-  id: '/usage/',
-  path: '/usage/',
+const LandingRoute = LandingRouteImport.update({
+  id: '/landing',
+  path: '/landing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SessionsIndexRoute = SessionsIndexRouteImport.update({
-  id: '/sessions/',
-  path: '/sessions/',
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlayIndexRoute = PlayIndexRouteImport.update({
-  id: '/play/',
-  path: '/play/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyWorkshopIndexRoute = MyWorkshopIndexRouteImport.update({
-  id: '/my-workshop/',
-  path: '/my-workshop/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyOrganizationIndexRoute = MyOrganizationIndexRouteImport.update({
-  id: '/my-organization/',
-  path: '/my-organization/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyGamesIndexRoute = MyGamesIndexRouteImport.update({
-  id: '/my-games/',
-  path: '/my-games/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesIndexRoute = GamesIndexRouteImport.update({
-  id: '/games/',
-  path: '/games/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CreationsIndexRoute = CreationsIndexRouteImport.update({
-  id: '/creations/',
-  path: '/creations/',
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CodeIndexRoute = CodeIndexRouteImport.update({
@@ -125,44 +85,14 @@ const CodeIndexRoute = CodeIndexRouteImport.update({
   path: '/code/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WSlugRoute = WSlugRouteImport.update({
-  id: '/w/$slug',
-  path: '/w/$slug',
+const CodeCodeRoute = CodeCodeRouteImport.update({
+  id: '/code/$code',
+  path: '/code/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SessionsSessionIdRoute = SessionsSessionIdRouteImport.update({
-  id: '/sessions/$sessionId',
-  path: '/sessions/$sessionId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlayTokenRoute = PlayTokenRouteImport.update({
-  id: '/play/$token',
-  path: '/play/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyWorkshopSettingsRoute = MyWorkshopSettingsRouteImport.update({
-  id: '/my-workshop/settings',
-  path: '/my-workshop/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyGamesCreateRoute = MyGamesCreateRouteImport.update({
-  id: '/my-games/create',
-  path: '/my-games/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyGamesGameIdRoute = MyGamesGameIdRouteImport.update({
-  id: '/my-games/$gameId',
-  path: '/my-games/$gameId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesCreateRoute = GamesCreateRouteImport.update({
-  id: '/games/create',
-  path: '/games/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CreationsCreateRoute = CreationsCreateRouteImport.update({
-  id: '/creations/create',
-  path: '/creations/create',
+const CreationsIndexRoute = CreationsIndexRouteImport.update({
+  id: '/creations/',
+  path: '/creations/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CreationsGameIdRoute = CreationsGameIdRouteImport.update({
@@ -170,29 +100,89 @@ const CreationsGameIdRoute = CreationsGameIdRouteImport.update({
   path: '/creations/$gameId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CodeCodeRoute = CodeCodeRouteImport.update({
-  id: '/code/$code',
-  path: '/code/$code',
+const CreationsCreateRoute = CreationsCreateRouteImport.update({
+  id: '/creations/create',
+  path: '/creations/create',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GamesGameIdIndexRoute = GamesGameIdIndexRouteImport.update({
-  id: '/games/$gameId/',
-  path: '/games/$gameId/',
+const GamesIndexRoute = GamesIndexRouteImport.update({
+  id: '/games/',
+  path: '/games/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRegisterIndexRoute = AuthRegisterIndexRouteImport.update({
-  id: '/auth/register/',
-  path: '/auth/register/',
+const GamesCreateRoute = GamesCreateRouteImport.update({
+  id: '/games/create',
+  path: '/games/create',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
-  id: '/auth/login/',
-  path: '/auth/login/',
+const MyGamesIndexRoute = MyGamesIndexRouteImport.update({
+  id: '/my-games/',
+  path: '/my-games/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
-  id: '/admin/users/',
-  path: '/admin/users/',
+const MyGamesGameIdRoute = MyGamesGameIdRouteImport.update({
+  id: '/my-games/$gameId',
+  path: '/my-games/$gameId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyGamesCreateRoute = MyGamesCreateRouteImport.update({
+  id: '/my-games/create',
+  path: '/my-games/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyOrganizationIndexRoute = MyOrganizationIndexRouteImport.update({
+  id: '/my-organization/',
+  path: '/my-organization/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyWorkshopIndexRoute = MyWorkshopIndexRouteImport.update({
+  id: '/my-workshop/',
+  path: '/my-workshop/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyWorkshopSettingsRoute = MyWorkshopSettingsRouteImport.update({
+  id: '/my-workshop/settings',
+  path: '/my-workshop/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayIndexRoute = PlayIndexRouteImport.update({
+  id: '/play/',
+  path: '/play/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayTokenRoute = PlayTokenRouteImport.update({
+  id: '/play/$token',
+  path: '/play/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsIndexRoute = SessionsIndexRouteImport.update({
+  id: '/sessions/',
+  path: '/sessions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsSessionIdRoute = SessionsSessionIdRouteImport.update({
+  id: '/sessions/$sessionId',
+  path: '/sessions/$sessionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsageIndexRoute = UsageIndexRouteImport.update({
+  id: '/usage/',
+  path: '/usage/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WSlugRoute = WSlugRouteImport.update({
+  id: '/w/$slug',
+  path: '/w/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminFeedbackIndexRoute = AdminFeedbackIndexRouteImport.update({
+  id: '/admin/feedback/',
+  path: '/admin/feedback/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOrganizationsIndexRoute = AdminOrganizationsIndexRouteImport.update({
+  id: '/admin/organizations/',
+  path: '/admin/organizations/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminServerSettingsIndexRoute =
@@ -201,14 +191,44 @@ const AdminServerSettingsIndexRoute =
     path: '/admin/server-settings/',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AdminOrganizationsIndexRoute = AdminOrganizationsIndexRouteImport.update({
-  id: '/admin/organizations/',
-  path: '/admin/organizations/',
+const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
+  id: '/admin/users/',
+  path: '/admin/users/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminFeedbackIndexRoute = AdminFeedbackIndexRouteImport.update({
-  id: '/admin/feedback/',
-  path: '/admin/feedback/',
+const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
+  id: '/auth/login/',
+  path: '/auth/login/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRegisterIndexRoute = AuthRegisterIndexRouteImport.update({
+  id: '/auth/register/',
+  path: '/auth/register/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesGameIdIndexRoute = GamesGameIdIndexRouteImport.update({
+  id: '/games/$gameId/',
+  path: '/games/$gameId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesGameIdPlayRoute = GamesGameIdPlayRouteImport.update({
+  id: '/games/$gameId/play',
+  path: '/games/$gameId/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvitesTokenAcceptRoute = InvitesTokenAcceptRouteImport.update({
+  id: '/invites/$token/accept',
+  path: '/invites/$token/accept',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvitesGuestTokenRoute = InvitesGuestTokenRouteImport.update({
+  id: '/invites/guest/$token',
+  path: '/invites/guest/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvitesParticipantTokenRoute = InvitesParticipantTokenRouteImport.update({
+  id: '/invites/participant/$token',
+  path: '/invites/participant/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SessionsSessionIdFeedbackRoute =
@@ -217,40 +237,20 @@ const SessionsSessionIdFeedbackRoute =
     path: '/sessions/$sessionId/feedback',
     getParentRoute: () => rootRouteImport,
   } as any)
-const InvitesParticipantTokenRoute = InvitesParticipantTokenRouteImport.update({
-  id: '/invites/participant/$token',
-  path: '/invites/participant/$token',
+const AuthLoginAuth0CallbackRoute = AuthLoginAuth0CallbackRouteImport.update({
+  id: '/auth/login/auth0/callback',
+  path: '/auth/login/auth0/callback',
   getParentRoute: () => rootRouteImport,
-} as any)
-const InvitesGuestTokenRoute = InvitesGuestTokenRouteImport.update({
-  id: '/invites/guest/$token',
-  path: '/invites/guest/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InvitesTokenAcceptRoute = InvitesTokenAcceptRouteImport.update({
-  id: '/invites/$token/accept',
-  path: '/invites/$token/accept',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesGameIdPlayRoute = GamesGameIdPlayRouteImport.update({
-  id: '/games/$gameId/play',
-  path: '/games/$gameId/play',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GamesGameIdPlayAdvancedRoute = GamesGameIdPlayAdvancedRouteImport.update({
-  id: '/advanced',
-  path: '/advanced',
-  getParentRoute: () => GamesGameIdPlayRoute,
 } as any)
 const AuthLogoutAuth0CallbackRoute = AuthLogoutAuth0CallbackRouteImport.update({
   id: '/auth/logout/auth0/callback',
   path: '/auth/logout/auth0/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthLoginAuth0CallbackRoute = AuthLoginAuth0CallbackRouteImport.update({
-  id: '/auth/login/auth0/callback',
-  path: '/auth/login/auth0/callback',
-  getParentRoute: () => rootRouteImport,
+const GamesGameIdPlayAdvancedRoute = GamesGameIdPlayAdvancedRouteImport.update({
+  id: '/advanced',
+  path: '/advanced',
+  getParentRoute: () => GamesGameIdPlayRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -270,27 +270,27 @@ export interface FileRoutesByFullPath {
   '/play/$token': typeof PlayTokenRoute
   '/sessions/$sessionId': typeof SessionsSessionIdRoute
   '/w/$slug': typeof WSlugRoute
-  '/code': typeof CodeIndexRoute
-  '/creations': typeof CreationsIndexRoute
-  '/games': typeof GamesIndexRoute
-  '/my-games': typeof MyGamesIndexRoute
-  '/my-organization': typeof MyOrganizationIndexRoute
-  '/my-workshop': typeof MyWorkshopIndexRoute
-  '/play': typeof PlayIndexRoute
-  '/sessions': typeof SessionsIndexRoute
-  '/usage': typeof UsageIndexRoute
+  '/code/': typeof CodeIndexRoute
+  '/creations/': typeof CreationsIndexRoute
+  '/games/': typeof GamesIndexRoute
+  '/my-games/': typeof MyGamesIndexRoute
+  '/my-organization/': typeof MyOrganizationIndexRoute
+  '/my-workshop/': typeof MyWorkshopIndexRoute
+  '/play/': typeof PlayIndexRoute
+  '/sessions/': typeof SessionsIndexRoute
+  '/usage/': typeof UsageIndexRoute
   '/games/$gameId/play': typeof GamesGameIdPlayRouteWithChildren
   '/invites/$token/accept': typeof InvitesTokenAcceptRoute
   '/invites/guest/$token': typeof InvitesGuestTokenRoute
   '/invites/participant/$token': typeof InvitesParticipantTokenRoute
   '/sessions/$sessionId/feedback': typeof SessionsSessionIdFeedbackRoute
-  '/admin/feedback': typeof AdminFeedbackIndexRoute
-  '/admin/organizations': typeof AdminOrganizationsIndexRoute
-  '/admin/server-settings': typeof AdminServerSettingsIndexRoute
-  '/admin/users': typeof AdminUsersIndexRoute
-  '/auth/login': typeof AuthLoginIndexRoute
-  '/auth/register': typeof AuthRegisterIndexRoute
-  '/games/$gameId': typeof GamesGameIdIndexRoute
+  '/admin/feedback/': typeof AdminFeedbackIndexRoute
+  '/admin/organizations/': typeof AdminOrganizationsIndexRoute
+  '/admin/server-settings/': typeof AdminServerSettingsIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/auth/login/': typeof AuthLoginIndexRoute
+  '/auth/register/': typeof AuthRegisterIndexRoute
+  '/games/$gameId/': typeof GamesGameIdIndexRoute
   '/auth/login/auth0/callback': typeof AuthLoginAuth0CallbackRoute
   '/auth/logout/auth0/callback': typeof AuthLogoutAuth0CallbackRoute
   '/games/$gameId/play/advanced': typeof GamesGameIdPlayAdvancedRoute
@@ -399,27 +399,27 @@ export interface FileRouteTypes {
     | '/play/$token'
     | '/sessions/$sessionId'
     | '/w/$slug'
-    | '/code'
-    | '/creations'
-    | '/games'
-    | '/my-games'
-    | '/my-organization'
-    | '/my-workshop'
-    | '/play'
-    | '/sessions'
-    | '/usage'
+    | '/code/'
+    | '/creations/'
+    | '/games/'
+    | '/my-games/'
+    | '/my-organization/'
+    | '/my-workshop/'
+    | '/play/'
+    | '/sessions/'
+    | '/usage/'
     | '/games/$gameId/play'
     | '/invites/$token/accept'
     | '/invites/guest/$token'
     | '/invites/participant/$token'
     | '/sessions/$sessionId/feedback'
-    | '/admin/feedback'
-    | '/admin/organizations'
-    | '/admin/server-settings'
-    | '/admin/users'
-    | '/auth/login'
-    | '/auth/register'
-    | '/games/$gameId'
+    | '/admin/feedback/'
+    | '/admin/organizations/'
+    | '/admin/server-settings/'
+    | '/admin/users/'
+    | '/auth/login/'
+    | '/auth/register/'
+    | '/games/$gameId/'
     | '/auth/login/auth0/callback'
     | '/auth/logout/auth0/callback'
     | '/games/$gameId/play/advanced'
@@ -553,32 +553,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/landing': {
-      id: '/landing'
-      path: '/landing'
-      fullPath: '/landing'
-      preLoaderRoute: typeof LandingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api-keys': {
@@ -588,137 +567,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiKeysRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/usage/': {
-      id: '/usage/'
-      path: '/usage'
-      fullPath: '/usage'
-      preLoaderRoute: typeof UsageIndexRouteImport
+    '/landing': {
+      id: '/landing'
+      path: '/landing'
+      fullPath: '/landing'
+      preLoaderRoute: typeof LandingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sessions/': {
-      id: '/sessions/'
-      path: '/sessions'
-      fullPath: '/sessions'
-      preLoaderRoute: typeof SessionsIndexRouteImport
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/play/': {
-      id: '/play/'
-      path: '/play'
-      fullPath: '/play'
-      preLoaderRoute: typeof PlayIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-workshop/': {
-      id: '/my-workshop/'
-      path: '/my-workshop'
-      fullPath: '/my-workshop'
-      preLoaderRoute: typeof MyWorkshopIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-organization/': {
-      id: '/my-organization/'
-      path: '/my-organization'
-      fullPath: '/my-organization'
-      preLoaderRoute: typeof MyOrganizationIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-games/': {
-      id: '/my-games/'
-      path: '/my-games'
-      fullPath: '/my-games'
-      preLoaderRoute: typeof MyGamesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games/': {
-      id: '/games/'
-      path: '/games'
-      fullPath: '/games'
-      preLoaderRoute: typeof GamesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creations/': {
-      id: '/creations/'
-      path: '/creations'
-      fullPath: '/creations'
-      preLoaderRoute: typeof CreationsIndexRouteImport
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/code/': {
       id: '/code/'
       path: '/code'
-      fullPath: '/code'
+      fullPath: '/code/'
       preLoaderRoute: typeof CodeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/w/$slug': {
-      id: '/w/$slug'
-      path: '/w/$slug'
-      fullPath: '/w/$slug'
-      preLoaderRoute: typeof WSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sessions/$sessionId': {
-      id: '/sessions/$sessionId'
-      path: '/sessions/$sessionId'
-      fullPath: '/sessions/$sessionId'
-      preLoaderRoute: typeof SessionsSessionIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/play/$token': {
-      id: '/play/$token'
-      path: '/play/$token'
-      fullPath: '/play/$token'
-      preLoaderRoute: typeof PlayTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-workshop/settings': {
-      id: '/my-workshop/settings'
-      path: '/my-workshop/settings'
-      fullPath: '/my-workshop/settings'
-      preLoaderRoute: typeof MyWorkshopSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-games/create': {
-      id: '/my-games/create'
-      path: '/my-games/create'
-      fullPath: '/my-games/create'
-      preLoaderRoute: typeof MyGamesCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-games/$gameId': {
-      id: '/my-games/$gameId'
-      path: '/my-games/$gameId'
-      fullPath: '/my-games/$gameId'
-      preLoaderRoute: typeof MyGamesGameIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/games/create': {
-      id: '/games/create'
-      path: '/games/create'
-      fullPath: '/games/create'
-      preLoaderRoute: typeof GamesCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creations/create': {
-      id: '/creations/create'
-      path: '/creations/create'
-      fullPath: '/creations/create'
-      preLoaderRoute: typeof CreationsCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/creations/$gameId': {
-      id: '/creations/$gameId'
-      path: '/creations/$gameId'
-      fullPath: '/creations/$gameId'
-      preLoaderRoute: typeof CreationsGameIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/code/$code': {
@@ -728,81 +609,172 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CodeCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/games/$gameId/': {
-      id: '/games/$gameId/'
-      path: '/games/$gameId'
-      fullPath: '/games/$gameId'
-      preLoaderRoute: typeof GamesGameIdIndexRouteImport
+    '/creations/': {
+      id: '/creations/'
+      path: '/creations'
+      fullPath: '/creations/'
+      preLoaderRoute: typeof CreationsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/register/': {
-      id: '/auth/register/'
-      path: '/auth/register'
-      fullPath: '/auth/register'
-      preLoaderRoute: typeof AuthRegisterIndexRouteImport
+    '/creations/$gameId': {
+      id: '/creations/$gameId'
+      path: '/creations/$gameId'
+      fullPath: '/creations/$gameId'
+      preLoaderRoute: typeof CreationsGameIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/login/': {
-      id: '/auth/login/'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginIndexRouteImport
+    '/creations/create': {
+      id: '/creations/create'
+      path: '/creations/create'
+      fullPath: '/creations/create'
+      preLoaderRoute: typeof CreationsCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/users/': {
-      id: '/admin/users/'
-      path: '/admin/users'
-      fullPath: '/admin/users'
-      preLoaderRoute: typeof AdminUsersIndexRouteImport
+    '/games/': {
+      id: '/games/'
+      path: '/games'
+      fullPath: '/games/'
+      preLoaderRoute: typeof GamesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/server-settings/': {
-      id: '/admin/server-settings/'
-      path: '/admin/server-settings'
-      fullPath: '/admin/server-settings'
-      preLoaderRoute: typeof AdminServerSettingsIndexRouteImport
+    '/games/create': {
+      id: '/games/create'
+      path: '/games/create'
+      fullPath: '/games/create'
+      preLoaderRoute: typeof GamesCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/organizations/': {
-      id: '/admin/organizations/'
-      path: '/admin/organizations'
-      fullPath: '/admin/organizations'
-      preLoaderRoute: typeof AdminOrganizationsIndexRouteImport
+    '/my-games/': {
+      id: '/my-games/'
+      path: '/my-games'
+      fullPath: '/my-games/'
+      preLoaderRoute: typeof MyGamesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-games/$gameId': {
+      id: '/my-games/$gameId'
+      path: '/my-games/$gameId'
+      fullPath: '/my-games/$gameId'
+      preLoaderRoute: typeof MyGamesGameIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-games/create': {
+      id: '/my-games/create'
+      path: '/my-games/create'
+      fullPath: '/my-games/create'
+      preLoaderRoute: typeof MyGamesCreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-organization/': {
+      id: '/my-organization/'
+      path: '/my-organization'
+      fullPath: '/my-organization/'
+      preLoaderRoute: typeof MyOrganizationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-workshop/': {
+      id: '/my-workshop/'
+      path: '/my-workshop'
+      fullPath: '/my-workshop/'
+      preLoaderRoute: typeof MyWorkshopIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-workshop/settings': {
+      id: '/my-workshop/settings'
+      path: '/my-workshop/settings'
+      fullPath: '/my-workshop/settings'
+      preLoaderRoute: typeof MyWorkshopSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play/': {
+      id: '/play/'
+      path: '/play'
+      fullPath: '/play/'
+      preLoaderRoute: typeof PlayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play/$token': {
+      id: '/play/$token'
+      path: '/play/$token'
+      fullPath: '/play/$token'
+      preLoaderRoute: typeof PlayTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/': {
+      id: '/sessions/'
+      path: '/sessions'
+      fullPath: '/sessions/'
+      preLoaderRoute: typeof SessionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$sessionId': {
+      id: '/sessions/$sessionId'
+      path: '/sessions/$sessionId'
+      fullPath: '/sessions/$sessionId'
+      preLoaderRoute: typeof SessionsSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/usage/': {
+      id: '/usage/'
+      path: '/usage'
+      fullPath: '/usage/'
+      preLoaderRoute: typeof UsageIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/w/$slug': {
+      id: '/w/$slug'
+      path: '/w/$slug'
+      fullPath: '/w/$slug'
+      preLoaderRoute: typeof WSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/feedback/': {
       id: '/admin/feedback/'
       path: '/admin/feedback'
-      fullPath: '/admin/feedback'
+      fullPath: '/admin/feedback/'
       preLoaderRoute: typeof AdminFeedbackIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sessions/$sessionId_/feedback': {
-      id: '/sessions/$sessionId_/feedback'
-      path: '/sessions/$sessionId/feedback'
-      fullPath: '/sessions/$sessionId/feedback'
-      preLoaderRoute: typeof SessionsSessionIdFeedbackRouteImport
+    '/admin/organizations/': {
+      id: '/admin/organizations/'
+      path: '/admin/organizations'
+      fullPath: '/admin/organizations/'
+      preLoaderRoute: typeof AdminOrganizationsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/invites/participant/$token': {
-      id: '/invites/participant/$token'
-      path: '/invites/participant/$token'
-      fullPath: '/invites/participant/$token'
-      preLoaderRoute: typeof InvitesParticipantTokenRouteImport
+    '/admin/server-settings/': {
+      id: '/admin/server-settings/'
+      path: '/admin/server-settings'
+      fullPath: '/admin/server-settings/'
+      preLoaderRoute: typeof AdminServerSettingsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/invites/guest/$token': {
-      id: '/invites/guest/$token'
-      path: '/invites/guest/$token'
-      fullPath: '/invites/guest/$token'
-      preLoaderRoute: typeof InvitesGuestTokenRouteImport
+    '/admin/users/': {
+      id: '/admin/users/'
+      path: '/admin/users'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AdminUsersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/invites/$token/accept': {
-      id: '/invites/$token/accept'
-      path: '/invites/$token/accept'
-      fullPath: '/invites/$token/accept'
-      preLoaderRoute: typeof InvitesTokenAcceptRouteImport
+    '/auth/login/': {
+      id: '/auth/login/'
+      path: '/auth/login'
+      fullPath: '/auth/login/'
+      preLoaderRoute: typeof AuthLoginIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/register/': {
+      id: '/auth/register/'
+      path: '/auth/register'
+      fullPath: '/auth/register/'
+      preLoaderRoute: typeof AuthRegisterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/$gameId/': {
+      id: '/games/$gameId/'
+      path: '/games/$gameId'
+      fullPath: '/games/$gameId/'
+      preLoaderRoute: typeof GamesGameIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/games/$gameId/play': {
@@ -812,18 +784,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamesGameIdPlayRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/games/$gameId/play/advanced': {
-      id: '/games/$gameId/play/advanced'
-      path: '/advanced'
-      fullPath: '/games/$gameId/play/advanced'
-      preLoaderRoute: typeof GamesGameIdPlayAdvancedRouteImport
-      parentRoute: typeof GamesGameIdPlayRoute
+    '/invites/$token/accept': {
+      id: '/invites/$token/accept'
+      path: '/invites/$token/accept'
+      fullPath: '/invites/$token/accept'
+      preLoaderRoute: typeof InvitesTokenAcceptRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/auth/logout/auth0/callback': {
-      id: '/auth/logout/auth0/callback'
-      path: '/auth/logout/auth0/callback'
-      fullPath: '/auth/logout/auth0/callback'
-      preLoaderRoute: typeof AuthLogoutAuth0CallbackRouteImport
+    '/invites/guest/$token': {
+      id: '/invites/guest/$token'
+      path: '/invites/guest/$token'
+      fullPath: '/invites/guest/$token'
+      preLoaderRoute: typeof InvitesGuestTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invites/participant/$token': {
+      id: '/invites/participant/$token'
+      path: '/invites/participant/$token'
+      fullPath: '/invites/participant/$token'
+      preLoaderRoute: typeof InvitesParticipantTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$sessionId_/feedback': {
+      id: '/sessions/$sessionId_/feedback'
+      path: '/sessions/$sessionId/feedback'
+      fullPath: '/sessions/$sessionId/feedback'
+      preLoaderRoute: typeof SessionsSessionIdFeedbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/login/auth0/callback': {
@@ -832,6 +818,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/login/auth0/callback'
       preLoaderRoute: typeof AuthLoginAuth0CallbackRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/auth/logout/auth0/callback': {
+      id: '/auth/logout/auth0/callback'
+      path: '/auth/logout/auth0/callback'
+      fullPath: '/auth/logout/auth0/callback'
+      preLoaderRoute: typeof AuthLogoutAuth0CallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/$gameId/play/advanced': {
+      id: '/games/$gameId/play/advanced'
+      path: '/advanced'
+      fullPath: '/games/$gameId/play/advanced'
+      preLoaderRoute: typeof GamesGameIdPlayAdvancedRouteImport
+      parentRoute: typeof GamesGameIdPlayRoute
     }
   }
 }

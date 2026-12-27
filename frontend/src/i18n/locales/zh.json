@@ -1370,6 +1370,8 @@
       "clearFilters": "清除",
       "clearPicks": "显示全部",
       "clearSearch": "清除搜索",
+      "dateFrom": "开始日期",
+      "dateTo": "结束日期",
       "filter": "筛选",
       "hideDetails": "隐藏详情",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "AI 和密钥",
         "branding": "品牌设置",
-        "feedback": "反馈",
         "general": "常规",
         "mail": "邮件",
         "models": "AI 模型",

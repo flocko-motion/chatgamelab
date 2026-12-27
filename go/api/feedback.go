@@ -132,8 +132,9 @@ type FeedbackAnswerReq struct {
 }
 
 // FeedbackResponseFilter narrows the responses to one form ("form:<id>"), one
-// workshop ("workshop:<id>") or the debug snapshots ("snapshots"); a response
-// matches every filter given.
+// workshop ("workshop:<id>"), the debug snapshots ("snapshots") or a time they
+// were first given in ("from:<time>", that time included, and "before:<time>",
+// both RFC 3339); a response matches every filter given.
 type FeedbackResponseFilter string
 
 // FeedbackResponseSort orders the responses; the default is createdAt,

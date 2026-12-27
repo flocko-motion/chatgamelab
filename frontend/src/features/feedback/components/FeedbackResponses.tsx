@@ -26,7 +26,7 @@ type FeedbackColumn = ListColumn<FeedbackResponseView, FeedbackResponseListSort>
 
 /**
  * The feedback responses the caller may read, an admin's with the debug
- * snapshots: filtered by form and workshop, each opening as text, deleted
+ * snapshots: filtered by form, workshop and time, each opening as text, deleted
  * singly or as filtered, and downloaded.
  */
 export function FeedbackResponses({ scope }: { scope: FeedbackListScope }) {

@@ -1370,6 +1370,8 @@
       "clearFilters": "Nullstill",
       "clearPicks": "Vis alle",
       "clearSearch": "Tøm søket",
+      "dateFrom": "Fra",
+      "dateTo": "Til",
       "filter": "Filter",
       "hideDetails": "Skjul detaljer",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "KI og nøkler",
         "branding": "Profilering",
-        "feedback": "Tilbakemeldinger",
         "general": "Generelt",
         "mail": "E-post",
         "models": "KI-modeller",

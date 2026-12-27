@@ -1370,6 +1370,8 @@
       "clearFilters": "پاکول",
       "clearPicks": "ټولې وښایئ",
       "clearSearch": "لټون پاکول",
+      "dateFrom": "له",
+      "dateTo": "تر",
       "filter": "فلټر",
       "hideDetails": "جزئیات پټول",
       "pagination": {
@@ -2065,7 +2067,6 @@
       "tabs": {
         "ai": "مصنوعي ځیرکتیا او کیلي",
         "branding": "بڼه",
-        "feedback": "نظرونه",
         "general": "عمومي",
         "mail": "بریښنالیک",
         "models": "د مصنوعي ځیرکتیا ماډلونه",

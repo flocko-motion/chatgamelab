@@ -376,12 +376,15 @@ func loadFeedbackResponses(ctx context.Context, p db.V2FeedbackResponsesParams) 
 const (
 	feedbackByForm     = "form:"
 	feedbackByWorkshop = "workshop:"
+	feedbackFrom       = "from:"
+	feedbackBefore     = "before:"
 	feedbackSnapshots  = "snapshots"
 )
 
 // FeedbackResponses is the list of the responses the caller may list:
-// {List, FeedbackResponse}. "form:<id>", "workshop:<id>" and "snapshots", the
-// debug snapshots, narrow it.
+// {List, FeedbackResponse}. "form:<id>", "workshop:<id>", "snapshots", the
+// debug snapshots, and the time they were given, "from:<time>" (that time
+// included) and "before:<time>" in RFC 3339, narrow it.
 var FeedbackResponses Lister[*FeedbackResponse] = feedbackResponses{}
 
 type feedbackResponses struct{}
@@ -389,7 +392,7 @@ type feedbackResponses struct{}
 func (feedbackResponses) Spec() ListSpec {
 	return ListSpec{
 		Filters:        []string{feedbackSnapshots},
-		FilterFamilies: []string{feedbackByForm, feedbackByWorkshop},
+		FilterFamilies: []string{feedbackByForm, feedbackByWorkshop, feedbackFrom, feedbackBefore},
 		Sorts:          []string{"createdAt", "form", "workshop", "game"},
 		DefaultSort:    "createdAt",
 		DefaultDir:     "desc",
@@ -404,11 +407,26 @@ func (feedbackResponses) Query(ctx context.Context, q ListQuery) (Page[*Feedback
 			continue
 		}
 		family, raw, _ := strings.Cut(f, ":")
+		family += ":"
+		if family == feedbackFrom || family == feedbackBefore {
+			t, err := time.Parse(time.RFC3339, raw)
+			if err != nil {
+				return Page[*FeedbackResponse]{}, refuse("the filter %q names no time in RFC 3339", f)
+			}
+			// Filters combine: of several, the narrowest holds.
+			if family == feedbackFrom && (!p.GivenFrom.Valid || t.After(p.GivenFrom.Time)) {
+				p.GivenFrom = sql.NullTime{Time: t, Valid: true}
+			}
+			if family == feedbackBefore && (!p.GivenBefore.Valid || t.Before(p.GivenBefore.Time)) {
+				p.GivenBefore = sql.NullTime{Time: t, Valid: true}
+			}
+			continue
+		}
 		id, err := uuid.Parse(raw)
 		if err != nil {
 			return Page[*FeedbackResponse]{}, refuse("the filter %q names no id", f)
 		}
-		if family+":" == feedbackByForm {
+		if family == feedbackByForm {
 			p.Forms = append(p.Forms, id)
 		} else {
 			p.Workshops = append(p.Workshops, id)
