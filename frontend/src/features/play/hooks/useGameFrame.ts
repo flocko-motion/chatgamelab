@@ -32,12 +32,14 @@ function useGameMessages(onMessage: (message: GameMessage) => void): void {
  */
 export function useGameNeedsRoom(sessionId: string | null): boolean {
   const low = useMediaQuery(LOW_SCREEN) ?? false;
-  // The session whose picture is open, so another one starts with the bar.
-  const [enlarged, setEnlarged] = useState<string | null>(null);
+  const [enlarged, setEnlarged] = useState(false);
   useGameMessages((message) => {
-    if (message.type === "cgl-picture") setEnlarged(message.open ? sessionId : null);
+    if (message.type === "cgl-picture") setEnlarged(message.open);
   });
-  return sessionId !== null && (low || enlarged === sessionId);
+  // A game's page that goes away takes its picture along without a word, so
+  // every session, the same one opened again too, starts with the bar.
+  useEffect(() => () => setEnlarged(false), [sessionId]);
+  return sessionId !== null && (low || enlarged);
 }
 
 /** Leaves the game when its own back arrow is pressed. */
