@@ -522,9 +522,8 @@ Erasing a user removes their sessions along with their account.
 A session's usage outlives the session, its game, its key and its player's
 account.
 
-A players feedback given during a session also outlives the session. It's  
-stored anonymized (omitting player identification) together with a detailled 
-log of the session. 
+A player's feedback on a session also outlives it. It is stored without their
+account and, if they agree, with a detailed log of the session.
 
 == Open questions
 

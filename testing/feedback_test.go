@@ -380,7 +380,7 @@ func (s *FeedbackTestSuite) TestASharedSessionComesWithItsResponse() {
 	session := Must(w.guest.CreateSession(testutil.ForGame(w.game)))
 	Must(w.guest.GiveFeedback(session))
 	id := Must(w.head.ListFeedbackResponses())[0].Id.String()
-	s.NotEqual(session, id, "a response does not give its session away")
+	s.Equal(testutil.PublicSessionID(session), id, "a response does not give its session away")
 
 	s.SessionWasShared(session, "Hallo", "block a: Hallo")
 	s.True(Must(w.head.ListFeedbackResponses())[0].SessionShared)

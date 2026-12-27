@@ -6,7 +6,6 @@ package core
 
 import (
 	"context"
-	"crypto/sha256"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -19,21 +18,17 @@ import (
 	"cgl/db"
 	"cgl/log"
 
+	"engine"
+
 	"github.com/google/uuid"
 )
 
 // A response is what a player answered in one session (#703). It holds no
 // account, and outlives the session, the game, the workshop and the account;
-// it goes with its form, or when whoever reads it deletes it.
-
-// publicSessionID is the id a response is known by: a hash of its session's,
-// which names the session but does not open it. The session's own id never
-// leaves the core with a response: a share-link guest's session is open to
-// whoever holds it. The session's transcript and log name the same hash
-// (#704).
-func publicSessionID(session uuid.UUID) uuid.UUID {
-	return uuid.NewHash(sha256.New(), uuid.Nil, session[:], 8)
-}
+// it goes with its form, or when whoever reads it deletes it. It is known by
+// engine.PublicSessionID, as the session's transcript and log are: the
+// session's own id never leaves the core with a response, since a share-link
+// guest's session is open to whoever holds it.
 
 // maxFeedbackAnswer is the longest a text answer may be, in characters.
 const maxFeedbackAnswer = 10000
@@ -203,8 +198,12 @@ func SaveFeedback(ctx context.Context, session uuid.UUID, d FeedbackDraft) (*Ses
 	if err != nil {
 		return nil, err
 	}
+	id, err := uuid.Parse(engine.PublicSessionID(session.String()))
+	if err != nil {
+		return nil, err
+	}
 	p := db.V2SaveFeedbackParams{
-		SessionID: session, ID: publicSessionID(session), FormID: s.form.ID, GameID: s.row.GameID, GameName: s.row.GameName,
+		SessionID: session, ID: id, FormID: s.form.ID, GameID: s.row.GameID, GameName: s.row.GameName,
 		WorkshopID: s.row.WorkshopID, WorkshopName: s.row.WorkshopName, Trigger: string(d.Trigger), Answers: raw,
 	}
 	if d.Shared != nil {

@@ -5,6 +5,7 @@
 package testutil
 
 import (
+	"crypto/sha256"
 	"fmt"
 
 	"cgl/apiclient"
@@ -185,6 +186,13 @@ func (c caller) DeleteFeedbackResponses(filters ...string) (int, error) {
 	resp, err := decode[apiclient.FeedbackResponsesDeletedResp](c.api.DeleteApiFeedbackResponsesWithResponse(ctx(),
 		&apiclient.DeleteApiFeedbackResponsesParams{Filter: nonEmpty(filters)}))
 	return resp.Deleted, err
+}
+
+// PublicSessionID is the hash a session is known by to those who may not
+// play it, computed here on its own rather than by the engine's function.
+func PublicSessionID(sessionID string) string {
+	id := uuid.MustParse(sessionID)
+	return uuid.NewHash(sha256.New(), uuid.Nil, id[:], 8).String()
 }
 
 // SessionWasShared writes a transcript and a log into a session's response,
