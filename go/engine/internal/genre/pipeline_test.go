@@ -42,7 +42,7 @@ func TestPipelines(t *testing.T) {
 				// the cue, Expand its second on the opening prompt. Then the
 				// player's action: Outline's third, Expand's fourth.
 				"text":  {"[story turn 2] NARRATE the opening scene", "[story turn 4] NARRATE the outline"},
-				"image": {"data:image/png;base64,", "data:image/png;base64,"},
+				"image": {`{"name":"`, `{"name":"`},
 				// Expand's turns are spoken; any audio frame is a start.
 				"audio": {"", ""},
 				"props": {`{"Health":"Good"}`, `{"Health":"[turn 1]"}`, `{"Health":"[turn 3]"}`},
@@ -144,6 +144,9 @@ func utterances(pieces chan string) chan string {
 			case string(ports.PieceDiscard):
 				open.Reset()
 			default:
+				if strings.HasPrefix(piece, string(ports.PieceOpen)) {
+					continue
+				}
 				open.WriteString(piece)
 			}
 		}

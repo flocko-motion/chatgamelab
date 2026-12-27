@@ -106,6 +106,9 @@ func (j *sinkJournal) note(value string) {
 	switch j.stream {
 	case "audio":
 	case "text", "text-b", "said":
+		if _, opens := ports.Piece(value).Opens(); opens {
+			return
+		}
 		if value != "" {
 			j.open.WriteString(value)
 			return
@@ -115,10 +118,19 @@ func (j *sinkJournal) note(value string) {
 			j.open.Reset()
 		}
 	case "image":
-		j.s.journal.Note(JournalSession, "image", fmt.Sprintf("a picture of %d bytes", len(value)))
+		j.s.journal.Note(JournalSession, "image", pictureNote(value))
 	case "error":
 		j.s.journal.Warn(JournalSession, "error", value)
 	default:
 		j.s.journal.Note(JournalSession, j.stream, value)
 	}
+}
+
+// pictureNote says a picture by its size, and the utterance it was made for.
+func pictureNote(value string) string {
+	var p Picture
+	if json.Unmarshal([]byte(value), &p) != nil || p.Name == "" {
+		return fmt.Sprintf("a picture of %d bytes", len(value))
+	}
+	return fmt.Sprintf("a picture of %d bytes for utterance %s", len(p.Src), p.Name)
 }

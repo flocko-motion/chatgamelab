@@ -63,11 +63,13 @@ export class DebugRecorder {
     return [...this.#entries.slice(this.#next), ...this.#entries.slice(0, this.#next)];
   }
 
-  /** The picture is said by its size: its data URL would bury everything else. */
+  /** Pictures are said by their size: their data URLs would bury everything else. */
   snapshot(playback: PlaybackEngine): Snapshot {
     const state = playback.state;
-    const image = state.image === null ? null : `[picture, ${state.image.length} characters]`;
-    return { state: { ...state, image }, buffer: this.entries() };
+    const sized = (src: string): string => `[picture, ${src.length} characters]`;
+    const image = state.image === null ? null : sized(state.image);
+    const utterances = state.utterances.map((u) => (u.picture === undefined ? u : { ...u, picture: sized(u.picture) }));
+    return { state: { ...state, image, utterances }, buffer: this.entries() };
   }
 
   #frame(kind: Direction, data: TransportMessage): void {

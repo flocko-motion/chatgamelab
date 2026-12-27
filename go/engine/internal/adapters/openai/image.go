@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"time"
@@ -86,14 +87,14 @@ func (i *Image) Generate(ctx context.Context, ask adapters.ImageRequest) ([]byte
 		} `json:"usage"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
-		return nil, used, err
+		return nil, used, adapters.Transient("images api", err)
 	}
 	used.InputTokens = out.Usage.InputTokens
 	used.OutputTokens = out.Usage.OutputTokens
 	used.Images = int64(len(out.Data))
 
 	if len(out.Data) == 0 || out.Data[0].B64JSON == "" {
-		return nil, used, fmt.Errorf("images api: empty response")
+		return nil, used, adapters.Transient("images api", errors.New("no picture in the reply"))
 	}
 	image, err := base64.StdEncoding.DecodeString(out.Data[0].B64JSON)
 	return image, used, err

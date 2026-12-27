@@ -572,3 +572,141 @@ test("a game without a conversation is held and let go without a word", async ()
   assert.equal(playback.state.paused, false);
   assert.equal(playback.state.problem, null);
 });
+
+/** What each of the game's utterances shows: its text and its picture. */
+function scenes(playback: PlaybackEngine): [string, string | undefined][] {
+  return playback.state.utterances.filter((u) => u.speaker === "npc").map((u) => [u.text, u.picture]);
+}
+
+/** One whole reply on the text stream, opening with a name unless it is of an old session. */
+function reply(text: string, name?: string): string[] {
+  return [...(name ? [event("text", `\u0002${name}`)] : []), event("text", text), event("text", "")];
+}
+
+function picture(name: string, src: string): string {
+  return event("image", JSON.stringify({ name, src }));
+}
+
+function played(...events: string[]): PlaybackEngine {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+  for (const e of events) transport.receive(e);
+  return playback;
+}
+
+const ONE = "data:image/png;base64,b25l";
+const TWO = "data:image/png;base64,dHdv";
+
+test("a picture that comes after the player has acted goes to the scene it was drawn for", () => {
+  const acted = [...reply("The bridge.", "a-1"), event("said", "I cross")];
+  const beforeTheNext = played(...acted, picture("a-1", ONE), ...reply("The far side.", "a-2"), picture("a-2", TWO));
+  const afterTheNext = played(...acted, ...reply("The far side.", "a-2"), picture("a-1", ONE), picture("a-2", TWO));
+
+  for (const playback of [beforeTheNext, afterTheNext]) {
+    assert.deepEqual(scenes(playback), [["The bridge.", ONE], ["The far side.", TWO]]);
+  }
+});
+
+test("a picture that comes before its scene's text waits for that scene", () => {
+  const playback = played(...reply("The bridge.", "a-1"), picture("a-2", TWO));
+  assert.deepEqual(scenes(playback), [["The bridge.", undefined]]);
+
+  const told = played(...reply("The bridge.", "a-1"), picture("a-2", TWO), event("said", "I cross"), ...reply("The far side.", "a-2"));
+  assert.deepEqual(scenes(told), [["The bridge.", undefined], ["The far side.", TWO]]);
+});
+
+test("a scene without a picture, and a picture without a scene, shift no other", () => {
+  const playback = played(
+    ...reply("The bridge.", "a-1"),
+    event("error", JSON.stringify({ code: "image_failed", text: "" })),
+    // The turn failed before its text: its picture has no scene.
+    event("text", "\u0002a-2"),
+    picture("a-2", ONE),
+    ...reply("The far side.", "a-3"),
+    picture("a-3", TWO),
+  );
+  assert.deepEqual(scenes(playback), [["The bridge.", undefined], ["The far side.", TWO]]);
+});
+
+test("a reply made again keeps its picture, and its name is no text", () => {
+  const playback = played(
+    event("text", "\u0002a-1"),
+    event("text", "The bri"),
+    picture("a-1", ONE),
+    event("text", "\u0018"),
+    event("text", "The bridge."),
+    event("text", ""),
+  );
+  assert.deepEqual(scenes(playback), [["The bridge.", ONE]]);
+});
+
+test("a name heard late, from the history, names the scene already being told", () => {
+  const playback = played(event("text", "The bri"), event("text", "\u0002a-1"), event("text", "dge."), picture("a-1", ONE));
+  assert.deepEqual(scenes(playback), [["The bridge.", ONE]]);
+});
+
+test("the pictures of an old session, which name no scene, go where they always went", () => {
+  const playback = played(
+    // Before any line: the next one's. After its line: that line's. Once that has one: the next.
+    event("image", ONE),
+    ...reply("The bridge."),
+    event("image", TWO),
+    ...reply("The far side."),
+    ...reply("The road."),
+    event("image", ONE),
+    // The session goes on, and its pictures name their scenes.
+    event("image", TWO),
+    ...reply("The town.", "a-1"),
+    picture("a-1", ONE),
+  );
+  assert.deepEqual(scenes(playback), [
+    ["The bridge.", ONE],
+    ["The far side.", TWO],
+    ["The road.", ONE],
+    ["The town.", ONE],
+  ]);
+  assert.equal(playback.state.image, ONE);
+});
+
+/** Reloads a page whose engine sends live events while its history is on the way. */
+async function reloaded(history: string[], live: string[], after: string[] = []): Promise<PlaybackEngine> {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+  const client = {
+    getApiEngineSessionsIdTopology: async () => ({ data: { nodes: [], edges: [] } }),
+    getApiEngineSessionsIdState: async () => ({ data: { phases: {}, props: {}, started: true } }),
+    getApiEngineSessionsIdOptions: async () => ({ data: {} }),
+    getApiEngineSessionsIdHistory: async () => {
+      for (const e of live) transport.receive(e);
+      return { data: history.map((e) => JSON.parse(e) as unknown) };
+    },
+    getApiEngineSessionsIdJournal: async () => ({ data: [] }),
+  };
+  await playback.rebuild({ client, id: "s1" } as unknown as Parameters<typeof playback.rebuild>[0]);
+  for (const e of after) transport.receive(e);
+  return playback;
+}
+
+test("a scene that starts while the page reloads stands after the history, with its own picture", async () => {
+  const told = [...reply("The bridge.", "a-1"), picture("a-1", ONE), event("said", "I cross")];
+  const begun = event("text", "\u0002a-2");
+  const rest = [event("text", "side."), event("text", ""), picture("a-2", TWO)];
+  const want = [["The bridge.", ONE], ["The far side.", TWO]];
+
+  // Its start is in the history read, or came after it.
+  assert.deepEqual(scenes(await reloaded([...told, begun], [begun, event("text", "The far ")], rest)), want);
+  assert.deepEqual(scenes(await reloaded(told, [begun, event("text", "The far ")], rest)), want);
+});
+
+test("what the history holds already is not told again by the events that came meanwhile", async () => {
+  const history = [...reply("The bridge.", "a-1"), event("said", "I cross"), ...reply("The far side.", "a-2")];
+  const want = [["The bridge.", undefined], ["The far side.", TWO]];
+
+  const whole = await reloaded(history, [event("said", "I cross"), ...reply("The far side.", "a-2"), picture("a-2", TWO)]);
+  assert.deepEqual(scenes(whole), want);
+  assert.equal(whole.state.utterances.length, 3);
+  // The page came in its middle.
+  assert.deepEqual(scenes(await reloaded(history, [event("text", "side."), event("text", ""), picture("a-2", TWO)])), want);
+});

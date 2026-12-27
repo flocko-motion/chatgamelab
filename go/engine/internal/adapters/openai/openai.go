@@ -17,10 +17,11 @@ import (
 	"engine/internal/adapters"
 )
 
-const (
-	liveSessionsURL = "https://api.openai.com/v1/live/sessions"
-	imagesURL       = "https://api.openai.com/v1/images/generations"
-)
+const liveSessionsURL = "https://api.openai.com/v1/live/sessions"
+
+// imagesURL is where a picture is asked for; a variable so a test can point it
+// at a fake.
+var imagesURL = "https://api.openai.com/v1/images/generations"
 
 // ResponsesURL is where every GPT call but the live ones goes; a variable so a
 // test can point it at a fake.

@@ -6,6 +6,8 @@ import (
 	"maps"
 	"slices"
 	"strings"
+
+	"engine/internal/ports"
 )
 
 // errorTold is what the transcript says for an error the player was told of.
@@ -44,6 +46,9 @@ func transcriptText(spec SessionSpec, events []SessionEvent, open []SessionEvent
 	line := func(e SessionEvent, end string) {
 		switch e.Stream {
 		case "text":
+			if _, opens := ports.Piece(e.Value).Opens(); opens {
+				return
+			}
 			say(first, e.Value, end)
 		case "text-b":
 			say(second, e.Value, end)

@@ -100,6 +100,9 @@ func Describe(value any) string {
 		case PieceDiscard:
 			return "(discard the open reply)"
 		}
+		if name, opens := typed.Opens(); opens {
+			return "(open reply " + name + ")"
+		}
 		return string(typed)
 	case Injection:
 		return string(typed.Kind) + ": " + typed.Text
@@ -108,7 +111,7 @@ func Describe(value any) string {
 	case AudioChunk:
 		return fmt.Sprintf("audio, %d bytes", len(typed))
 	case ImageData:
-		return fmt.Sprintf("image, %d bytes", len(typed))
+		return fmt.Sprintf("image, %d bytes", len(typed.Bytes))
 	case PropMap:
 		return fmt.Sprint(map[string]string(typed))
 	case State:

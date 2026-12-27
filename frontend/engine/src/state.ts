@@ -26,6 +26,10 @@ export interface Utterance {
    */
   readonly seat?: "b";
   text: string;
+  /** What the engine calls it, by which a picture says whose it is; unset in an old session. */
+  name?: string;
+  /** The picture drawn for it, once there is one. */
+  picture?: string;
   /** Set once the utterance is known to be finished. */
   complete: boolean;
 }
@@ -55,7 +59,7 @@ export interface PlaybackEngineState {
   statusLabels: Record<string, string>;
   /** The two characters' names, where a genre has two, once they are cast. */
   cast: { a: string; b: string } | null;
-  /** The session's portrait, once it exists. */
+  /** The latest picture: the session's portrait where it has one. Which scene a picture belongs to, its utterance says. */
   image: string | null;
   /** Audio chunks received; a headless run asserts on the count, not the sound. */
   audioChunks: number;
@@ -275,6 +279,11 @@ export function audioState(state: PlaybackEngineState): AudioState | null {
   if (state.paused) return "paused";
   if (state.voice === "live") return "live";
   return null;
+}
+
+/** Whether an image event's value can be shown; a placeholder adapter sends words where a real one sends a picture. */
+export function isPicture(src: string): boolean {
+  return src.startsWith("data:") || src.startsWith("http");
 }
 
 /** Whether one picture stands for the session rather than for a moment in it. */

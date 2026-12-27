@@ -4,6 +4,7 @@ import (
 	"strings"
 	"sync"
 
+	"engine/internal/blocks"
 	"engine/internal/ports"
 )
 
@@ -15,6 +16,14 @@ var AudioDiscard = string(ports.AudioDiscard)
 
 // TextReplace starts a value that replaces the open utterance's text.
 const TextReplace = string(ports.PieceReplace)
+
+// TextOpen starts a value that names the utterance that follows; an image
+// event for that utterance carries the same name (Picture).
+const TextOpen = string(ports.PieceOpen)
+
+// Picture is the value of an image event that belongs to one utterance, as
+// JSON. Any other image event's value is the image itself.
+type Picture = blocks.Picture
 
 // Snapshot is everything a client needs to rebuild its view without having
 // watched the session happen — which is what a page reload is.
@@ -63,6 +72,8 @@ type recorder struct {
 	// openPartner the second character's, where a genre has two.
 	open        strings.Builder
 	openPartner strings.Builder
+	// name is what the utterance on the text stream opened with, until it closes.
+	name string
 
 	// over is why the game ended, kept apart and replayed last: a line still
 	// on its way when the game ended belongs before it.
@@ -95,7 +106,7 @@ func newRecorder() *recorder {
 }
 
 // record keeps a history event and returns what it kept, to store in order.
-// Text is kept as one event per finished utterance, then the close.
+// Text is kept as one event per finished utterance, its name before it and the close after.
 func (r *recorder) record(e SessionEvent) []SessionEvent {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -113,6 +124,10 @@ func (r *recorder) record(e SessionEvent) []SessionEvent {
 		if e.Stream == "text-b" {
 			open = &r.openPartner
 		}
+		if name, opens := ports.Piece(e.Value).Opens(); opens && e.Stream == "text" {
+			r.name = name
+			return nil
+		}
 		if replacement, ok := strings.CutPrefix(e.Value, TextReplace); ok {
 			open.Reset()
 			open.WriteString(replacement)
@@ -127,6 +142,10 @@ func (r *recorder) record(e SessionEvent) []SessionEvent {
 				return nil
 			}
 			kept = []SessionEvent{{Stream: e.Stream, Value: open.String()}, e}
+			if e.Stream == "text" && r.name != "" {
+				kept = append([]SessionEvent{{Stream: "text", Value: TextOpen + r.name}}, kept...)
+				r.name = ""
+			}
 			open.Reset()
 		default:
 			open.WriteString(e.Value)
@@ -165,9 +184,15 @@ func (r *recorder) restore(history []SessionEvent) {
 // trim keeps the newest events. A conversation long enough to hit the limit
 // has lost nothing a player would scroll back to. Called with mu held.
 func (r *recorder) trim() {
-	if len(r.history) > historyLimit {
-		r.history = r.history[len(r.history)-historyLimit:]
+	cut := len(r.history) - historyLimit
+	if cut <= 0 {
+		return
 	}
+	// The oldest utterance keeps its name, or its picture would not find it.
+	if _, opens := ports.Piece(r.history[cut-1].Value).Opens(); opens {
+		cut--
+	}
+	r.history = r.history[cut:]
 }
 
 // unfinished is the text still streaming, which the player sees already.
@@ -222,7 +247,12 @@ func (r *recorder) replay() []SessionEvent {
 	// Empty rather than nil: a session nobody has spoken in yet still has a
 	// history, and it is an empty one. A nil slice encodes as JSON null, which
 	// a client iterating what it was handed cannot read.
-	out := append(make([]SessionEvent, 0, len(r.history)+1), r.history...)
+	out := append(make([]SessionEvent, 0, len(r.history)+2), r.history...)
+	if r.name != "" {
+		// The page gets the rest of the utterance under way live; its name
+		// went out before the page was there.
+		out = append(out, SessionEvent{Stream: "text", Value: TextOpen + r.name})
+	}
 	if r.over != nil {
 		out = append(out, *r.over)
 	}
@@ -233,6 +263,9 @@ func (r *recorder) replay() []SessionEvent {
 // game had begun, since nobody speaks before the gate opens.
 func conversed(history []SessionEvent) bool {
 	for _, e := range history {
+		if _, opens := ports.Piece(e.Value).Opens(); opens {
+			continue
+		}
 		if (e.Stream == "text" || e.Stream == "text-b" || e.Stream == "said") && e.Value != "" {
 			return true
 		}

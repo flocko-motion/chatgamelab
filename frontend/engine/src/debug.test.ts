@@ -147,3 +147,15 @@ test("a result that is no JSON comes back readable", async () => {
   const result = await evaluate("const a = { buf: new ArrayBuffer(8), m: new Map([[1, 2]]) }; a.self = a; return a", {});
   assert.deepEqual(result, { value: { buf: "ArrayBuffer(8)", m: [[1, 2]], self: "[circular]" } });
 });
+
+test("a snapshot says every picture by its size", () => {
+  const { engine, playback, recorder } = recordedSession();
+  const src = `data:image/png;base64,${"A".repeat(500)}`;
+  engine.receive(event("text", "\u0002a-1"));
+  engine.receive(event("text", "The bridge creaks."));
+  engine.receive(event("image", JSON.stringify({ name: "a-1", src })));
+
+  const { state } = recorder.snapshot(playback);
+  assert.ok(!JSON.stringify(state).includes(src));
+  assert.equal(playback.state.utterances[0]?.picture, src, "the session keeps the picture itself");
+});
