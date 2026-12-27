@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Χρησιμοποιείται ως προεπιλογή ο κανόνας προστασίας ανηλίκων του οργανισμού: {{constraint}}",
         "promptConstraintsFallbackSite": "Χρησιμοποιείται ως προεπιλογή ο κανόνας προστασίας ανηλίκων του ιστότοπου",
         "promptConstraintsHint": "Πρόσθετες οδηγίες ΤΝ για όλες τις συνεδρίες σε αυτό το εργαστήριο.",
+        "promptConstraintsInherit": "Χρήση του κανόνα του οργανισμού",
         "promptConstraintsLabel": "Κανόνας προστασίας ανηλίκων",
         "promptConstraintsPlaceholder": "π.χ. Κράτησε την ιστορία κατάλληλη για την ηλικία και απόφυγε το βίαιο περιεχόμενο.",
         "removeParticipant": "Αφαίρεση συμμετέχοντα",

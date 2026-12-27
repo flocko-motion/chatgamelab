@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Organisasjonens regel for ungdomsvern brukes som standard: {{constraint}}",
         "promptConstraintsFallbackSite": "Nettstedets regel for ungdomsvern brukes som standard",
         "promptConstraintsHint": "Ekstra KI-instruksjoner for alle økter i denne workshopen.",
+        "promptConstraintsInherit": "Bruk organisasjonens regel",
         "promptConstraintsLabel": "Regel for ungdomsvern",
         "promptConstraintsPlaceholder": "f.eks. Hold historien passende for alder og unngå voldelig innhold.",
         "removeParticipant": "Fjern deltaker",

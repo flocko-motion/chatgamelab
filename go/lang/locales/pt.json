@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Usando como padrão a regra de proteção de menores da organização: {{constraint}}",
         "promptConstraintsFallbackSite": "Usando como padrão a regra de proteção de menores do site",
         "promptConstraintsHint": "Instruções adicionais de IA para todas as sessões neste workshop.",
+        "promptConstraintsInherit": "Usar a regra da organização",
         "promptConstraintsLabel": "Regra de proteção de menores",
         "promptConstraintsPlaceholder": "ex.: mantenha a história apropriada para a idade e evite conteúdo violento.",
         "removeParticipant": "Remover participante",

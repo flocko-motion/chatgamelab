@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Oletuksena käytetään organisaation nuorisosuojasääntöä: {{constraint}}",
         "promptConstraintsFallbackSite": "Oletuksena käytetään sivuston nuorisosuojasääntöä",
         "promptConstraintsHint": "Lisäohjeet tekoälylle kaikkiin tämän työpajan istuntoihin.",
+        "promptConstraintsInherit": "Käytä organisaation sääntöä",
         "promptConstraintsLabel": "Nuorisosuojasääntö",
         "promptConstraintsPlaceholder": "esim. pidä tarina ikätasolle sopivana ja vältä väkivaltaista sisältöä.",
         "removeParticipant": "Poista osallistuja",

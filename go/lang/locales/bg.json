@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Правилото за защита на децата на организацията се използва по подразбиране: {{constraint}}",
         "promptConstraintsFallbackSite": "Правилото за защита на децата на сайта се използва по подразбиране",
         "promptConstraintsHint": "Допълнителни инструкции за ИИ за всички сесии в тази работилница.",
+        "promptConstraintsInherit": "Използване на правилото на организацията",
         "promptConstraintsLabel": "Правило за защита на децата",
         "promptConstraintsPlaceholder": "напр. Поддържайте историята подходяща за възрастта и избягвайте насилствено съдържание.",
         "removeParticipant": "Премахни участника",

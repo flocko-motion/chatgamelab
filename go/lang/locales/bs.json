@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Pravilo zaštite maloljetnika organizacije koristi se kao zadano: {{constraint}}",
         "promptConstraintsFallbackSite": "Pravilo zaštite maloljetnika web-stranice koristi se kao zadano",
         "promptConstraintsHint": "Dodatne AI instrukcije za sve sesije u ovoj radionici.",
+        "promptConstraintsInherit": "Koristi pravilo organizacije",
         "promptConstraintsLabel": "Pravilo zaštite maloljetnika",
         "promptConstraintsPlaceholder": "npr. Neka priča bude primjerena uzrastu i izbjegavajte nasilni sadržaj.",
         "removeParticipant": "Ukloni učesnika",

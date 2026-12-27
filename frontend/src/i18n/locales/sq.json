@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Si parazgjedhje përdoret rregulli i organizatës për mbrojtjen e të rinjve: {{constraint}}",
         "promptConstraintsFallbackSite": "Si parazgjedhje përdoret rregulli i faqes për mbrojtjen e të rinjve",
         "promptConstraintsHint": "Udhëzime shtesë të AI për të gjitha sesionet në këtë punëtori.",
+        "promptConstraintsInherit": "Përdor rregullin e organizatës",
         "promptConstraintsLabel": "Rregulli për mbrojtjen e të rinjve",
         "promptConstraintsPlaceholder": "p.sh. Mbaje historinë të përshtatshme për moshën dhe shmang përmbajtjen e dhunshme.",
         "removeParticipant": "Hiq pjesëmarrësin",

@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "De jeugd­beschermingsregel van de organisatie wordt als standaard gebruikt: {{constraint}}",
         "promptConstraintsFallbackSite": "De jeugd­beschermingsregel van de website wordt als standaard gebruikt",
         "promptConstraintsHint": "Aanvullende AI-instructies voor alle sessies in deze workshop.",
+        "promptConstraintsInherit": "Regel van de organisatie gebruiken",
         "promptConstraintsLabel": "Jeugd­beschermingsregel",
         "promptConstraintsPlaceholder": "bijv. Houd het verhaal geschikt voor de leeftijd en vermijd gewelddadige inhoud.",
         "removeParticipant": "Deelnemer verwijderen",

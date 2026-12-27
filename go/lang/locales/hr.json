@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Kao zadano koristi se pravilo zaštite mladih organizacije: {{constraint}}",
         "promptConstraintsFallbackSite": "Kao zadano koristi se pravilo zaštite mladih web-stranice",
         "promptConstraintsHint": "Dodatne AI upute za sve sesije u ovoj radionici.",
+        "promptConstraintsInherit": "Koristi pravilo organizacije",
         "promptConstraintsLabel": "Pravilo zaštite mladih",
         "promptConstraintsPlaceholder": "npr. Neka priča bude primjerena dobi i izbjegavaj nasilni sadržaj.",
         "removeParticipant": "Ukloni sudionika",

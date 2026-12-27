@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Jako ustawienie domyślne używane są zasady ochrony młodzieży organizacji: {{constraint}}",
         "promptConstraintsFallbackSite": "Jako ustawienie domyślne używane są zasady ochrony młodzieży witryny",
         "promptConstraintsHint": "Dodatkowe instrukcje AI dla wszystkich sesji w tym warsztacie.",
+        "promptConstraintsInherit": "Użyj zasad organizacji",
         "promptConstraintsLabel": "Zasady ochrony młodzieży",
         "promptConstraintsPlaceholder": "np. Utrzymuj historię odpowiednią dla wieku i unikaj treści brutalnych.",
         "removeParticipant": "Usuń uczestnika",

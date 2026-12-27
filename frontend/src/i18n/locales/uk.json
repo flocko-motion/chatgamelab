@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Як стандарт використовується правило захисту дітей і молоді організації: {{constraint}}",
         "promptConstraintsFallbackSite": "Як стандарт використовується правило захисту дітей і молоді сайту",
         "promptConstraintsHint": "Додаткові інструкції для ШІ для всіх сеансів у цьому воркшопі.",
+        "promptConstraintsInherit": "Використовувати правило організації",
         "promptConstraintsLabel": "Правило захисту дітей і молоді",
         "promptConstraintsPlaceholder": "наприклад, зробіть історію відповідною за віком і уникайте насильницького контенту.",
         "removeParticipant": "Видалити учасника",

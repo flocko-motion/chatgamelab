@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Viene utilizzata come impostazione predefinita la regola di tutela dei minori dell'organizzazione: {{constraint}}",
         "promptConstraintsFallbackSite": "Viene utilizzata come impostazione predefinita la regola di tutela dei minori del sito",
         "promptConstraintsHint": "Istruzioni IA aggiuntive per tutte le sessioni in questo laboratorio.",
+        "promptConstraintsInherit": "Usa la regola dell'organizzazione",
         "promptConstraintsLabel": "Regola di tutela dei minori",
         "promptConstraintsPlaceholder": "es. Mantieni la storia adatta all'età ed evita contenuti violenti.",
         "removeParticipant": "Rimuovi partecipante",

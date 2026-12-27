@@ -1,18 +1,12 @@
-import { Alert, Chip, Group, Stack, Textarea } from "@mantine/core";
+import { Alert, Stack, Textarea } from "@mantine/core";
 import { IconInfoCircle } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { BodyText, CardTitle } from "@components/typography";
+import { RuleSuggestions } from "@components/YouthProtectionRule";
 import type { DeclarationResp } from "@/api/types";
 
-/** The label of a suggestion, worded so organisations of children find theirs. */
-function suggestionLabelKey(minAge: number): string {
-  if (minAge >= 18) return "organizationRegistration.youthProtection.suggestionAdults";
-  if (minAge >= 14) return "organizationRegistration.youthProtection.suggestionTeens";
-  return "organizationRegistration.youthProtection.suggestionChildren";
-}
-
 interface YouthProtectionFieldProps {
-  /** The declaration's answer: the suggestions, the 13+ default and the longest restriction. */
+  /** The declaration's answer, for the longest restriction. */
   declaration: DeclarationResp;
   value: string;
   onChange: (value: string) => void;
@@ -32,15 +26,6 @@ export function YouthProtectionField({ declaration, value, onChange, showErrors,
   const { t } = useTranslation("auth");
   const max = declaration.maxPromptConstraintLength;
   const length = value.trim().length;
-  const suggestions = [
-    ...(declaration.defaultPromptConstraint
-      ? [{ text: declaration.defaultPromptConstraint, label: t("organizationRegistration.youthProtection.defaultOption") }]
-      : []),
-    ...declaration.youthProtectionSuggestions.map((s) => ({
-      text: s.text,
-      label: t(suggestionLabelKey(s.minAge), { age: s.minAge }),
-    })),
-  ];
 
   let error: string | undefined;
   if (showErrors && length === 0) error = t("organizationRegistration.errors.required");
@@ -50,16 +35,7 @@ export function YouthProtectionField({ declaration, value, onChange, showErrors,
     <Stack gap="sm">
       <CardTitle>{t("organizationRegistration.youthProtection.title")}</CardTitle>
       <BodyText size="sm">{intro ?? t("organizationRegistration.youthProtection.intro")}</BodyText>
-      <BodyText size="sm" fw={500}>
-        {t("organizationRegistration.youthProtection.suggestionsLabel")}
-      </BodyText>
-      <Group gap="xs">
-        {suggestions.map((s) => (
-          <Chip key={s.label} size="xs" checked={value === s.text} onChange={() => onChange(s.text)}>
-            {s.label}
-          </Chip>
-        ))}
-      </Group>
+      <RuleSuggestions value={value} onPick={onChange} />
       <Textarea
         label={t("organizationRegistration.youthProtection.fieldLabel")}
         value={value}

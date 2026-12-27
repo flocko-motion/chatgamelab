@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "使用组织的青少年保护规则作为默认规则：{{constraint}}",
         "promptConstraintsFallbackSite": "使用网站的青少年保护规则作为默认规则",
         "promptConstraintsHint": "此工作坊中所有会话的额外 AI 指令。",
+        "promptConstraintsInherit": "使用组织的规则",
         "promptConstraintsLabel": "青少年保护规则",
         "promptConstraintsPlaceholder": "例如：保持故事适合相应年龄，避免暴力内容。",
         "removeParticipant": "移除参与者",

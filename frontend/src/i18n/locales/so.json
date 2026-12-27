@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Xeerka ilaalinta carruurta ee ururka ayaa loo adeegsanayaa mid caadi ah: {{constraint}}",
         "promptConstraintsFallbackSite": "Xeerka ilaalinta carruurta ee goobta ayaa loo adeegsanayaa mid caadi ah",
         "promptConstraintsHint": "Tilmaamo AI oo dheeraad ah oo loogu talagalay fadhi kasta oo aqoon-is-weydaarsigan ah.",
+        "promptConstraintsInherit": "Isticmaal xeerka ururka",
         "promptConstraintsLabel": "Xeerka ilaalinta carruurta",
         "promptConstraintsPlaceholder": "tusaale ahaan. Ka dhig sheekada mid ku habboon carruurta oo ka fogow waxyaabaha rabshadaha ah.",
         "removeParticipant": "Ka saar kaqaybgalaha",

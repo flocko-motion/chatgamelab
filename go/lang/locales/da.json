@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "Organisationens ungdomsbeskyttelsesregel bruges som standard: {{constraint}}",
         "promptConstraintsFallbackSite": "Webstedets ungdomsbeskyttelsesregel bruges som standard",
         "promptConstraintsHint": "Yderligere AI-instruktioner for alle sessioner i denne workshop.",
+        "promptConstraintsInherit": "Brug organisationens regel",
         "promptConstraintsLabel": "Ungdomsbeskyttelsesregel",
         "promptConstraintsPlaceholder": "f.eks. Sørg for, at historien er alderssvarende og undgå voldeligt indhold.",
         "removeParticipant": "Fjern deltager",

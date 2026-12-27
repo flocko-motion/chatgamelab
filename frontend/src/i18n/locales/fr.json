@@ -1624,6 +1624,7 @@
         "promptConstraintsFallbackOrg": "La règle de protection des mineurs de l’organisation est utilisée par défaut : {{constraint}}",
         "promptConstraintsFallbackSite": "La règle de protection des mineurs du site est utilisée par défaut",
         "promptConstraintsHint": "Instructions IA supplémentaires pour toutes les sessions de cet atelier.",
+        "promptConstraintsInherit": "Utiliser la règle de l’organisation",
         "promptConstraintsLabel": "Règle de protection des mineurs",
         "promptConstraintsPlaceholder": "p. ex., Veillez à ce que l’histoire soit adaptée à l’âge et évitez le contenu violent.",
         "removeParticipant": "Retirer le participant",

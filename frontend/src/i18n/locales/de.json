@@ -1399,6 +1399,7 @@
         "promptConstraintsFallbackOrg": "Die Jugendschutz-Regel der Organisation wird als Standard verwendet: {{constraint}}",
         "promptConstraintsFallbackSite": "Die Jugendschutz-Regel der Website wird als Standard verwendet",
         "promptConstraintsHint": "Zusätzliche KI-Anweisungen, die für alle Sitzungen in diesem Workshop gelten.",
+        "promptConstraintsInherit": "Regel der Organisation übernehmen",
         "promptConstraintsLabel": "Jugendschutz-Regel",
         "promptConstraintsPlaceholder": "z.B. Halte die Geschichte altersgerecht und vermeide gewalttätige Inhalte.",
         "removeParticipant": "Teilnehmer entfernen",
