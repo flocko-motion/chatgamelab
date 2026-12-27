@@ -393,7 +393,6 @@
       "serverDefault": "Dejinta Server-ka"
     },
     "allGames": {
-      "continue": "Ciyaar",
       "copyConfirm": {
         "confirm": "Nuqul Ciyaarta",
         "message": "Tani waxay abuuri doontaa nuqul ka mid ah \"{{name}}\" ciyaarahaaga.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Muuji kuwa la jecel yahay oo keliya",
       "play": "Ciyaar",
       "reportGame": "Sheeg ciyaarta",
-      "restart": "Dib u bilow",
-      "resumeChoice": {
-        "advanced": "Dejimo horumarsan",
-        "continue": "Sii wad",
-        "message": "Waxaad hore u bilowday \"{{game}}\". Ma ka sii wadaysaa halkii aad ku joojisay, mise mid cusub ayaad bilaabaysaa? Bilaabista cusub waxay beddelaysaa kulankii hore.",
-        "startNew": "Mid cusub bilow",
-        "title": "Ma sii waddaa mise mid cusub ayaad bilaabaysaa?"
-      },
-      "startChoice": {
-        "message": "Ku bilow \"{{game}}\" sida loo dhisay, ama marka hore la qabso tilmaamaha uu ku bilaabmayo.",
-        "start": "Bilow",
-        "title": "Ciyaarta ma la bilaabaa?"
-      },
       "title": "Ciyaaraha",
       "unfavorite": "Ka saar kuwa aad jeceshahay",
       "workshop": "Aqoon-is-weydaarsi / Urur"
@@ -1403,11 +1389,6 @@
         "all": "Dhammaan",
         "favorites": "Kuwo la jecel yahay"
       },
-      "restartConfirm": {
-        "confirm": "Dib u bilow",
-        "message": "Ma hubtaa inaad rabto inaad dib u bilowdo \"{{game}}\"? Horumarkaaga hadda wuu lumin doonaa.",
-        "title": "Dib u bilow ciyaarta"
-      },
       "title": "Ciyaarayda"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Ciyaarayga",
         "public": "Guud"
       },
+      "intro": {
+        "aiNotice": "Qoraallada, sawirrada iyo codadka waxaa sameeya AI, waxaana ku jiri kara khaladaad.",
+        "howItWorks": {
+          "adventure": "Waxaad qortaa waxa aad samaynayso, AI-guna sheekada ayuu sii wadaa. Ma jiro dhammaad go'an.",
+          "discussion": "Laba jilaa oo uu AI-gu jilayo ayaa wada sheekaysanaya. Dhegayso, ama ku biir wada hadalka.",
+          "npc": "Waxaad la hadlaysaa jilaa uu AI-gu jilayo. Ma jiro dhammaad go'an."
+        },
+        "madeBy": "Waxaa sameeyay {{organisation}}",
+        "madeInWorkshop": "Waxaa lagu sameeyay workshop ay qabatay {{organisation}}"
+      },
       "launch": {
         "backToGames": "Ku noqo ciyaaraha",
         "cannotOpen": "Ciyaartan lama sii wadi karo",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Si toos ah ula hadal dabeecadda, ama u ciyaara wareegyo adigoo wax qoraya ama hadlaya.",
         "continue": "Sii wad",
         "inProgress": "Waxaad haysataa ciyaar socota",
-        "inProgressHint": "Halka aad kaga tagtay ka sii wad, ama bilowga dib uga bilow.",
+        "inProgressHint": "Halka aad kaga tagtay ka sii wad, ama dib u bilow. Dib u bilowgu wuxuu beddelayaa ciyaartaadii hore.",
         "live": "Si toos ah u hadal",
         "noPlaysLeft": "Xiriiriyahan wax ciyaaro ah kama harin, sidaas darteed ciyaarta dib looma bilaabi karo.",
         "offline": "Lama gaadhi karo server-ka ciyaarta.",
@@ -1768,7 +1759,8 @@
       "playNow": "Hadda Ciyaar",
       "selectGameTitle": "Dooro Ciyaar",
       "start": {
-        "details": "Hagaaji dejimaha",
+        "changePrompts": "Beddel tilmaamaha",
+        "details": "Dejimaha",
         "hideDetails": "Qari dejimaha",
         "images": "Sawirro",
         "key": "Waxaa bixiya",

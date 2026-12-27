@@ -70,6 +70,12 @@ func (GameCoverEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error
 	if err != nil {
 		return err
 	}
+	return writeCover(w, r, cover)
+}
+
+// writeCover answers a raw endpoint with a cover picture, cached for good
+// where the request names its version (?v=).
+func writeCover(w http.ResponseWriter, r *http.Request, cover *core.GameCover) error {
 	w.Header().Set("Content-Type", http.DetectContentType(cover.Image))
 	w.Header().Set("Content-Length", strconv.Itoa(len(cover.Image)))
 	if r.URL.Query().Get("v") != "" {
@@ -77,6 +83,6 @@ func (GameCoverEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error
 	} else {
 		w.Header().Set("Cache-Control", "private, no-cache")
 	}
-	_, err = w.Write(cover.Image)
+	_, err := w.Write(cover.Image)
 	return err
 }

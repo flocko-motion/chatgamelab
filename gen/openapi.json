@@ -2045,6 +2045,9 @@
           "isFavorite": {
             "type": "boolean"
           },
+          "madeBy": {
+            "$ref": "#/components/schemas/MadeBy"
+          },
           "mayCopy": {
             "type": "boolean"
           },
@@ -2374,12 +2377,22 @@
       },
       "GuestGameInfoResp": {
         "properties": {
+          "coverAt": {
+            "format": "date-time",
+            "type": "string"
+          },
           "description": {
             "type": "string"
           },
           "gameId": {
             "format": "uuid",
             "type": "string"
+          },
+          "genre": {
+            "type": "string"
+          },
+          "madeBy": {
+            "$ref": "#/components/schemas/MadeBy"
           },
           "name": {
             "type": "string"
@@ -2398,6 +2411,7 @@
           "gameId",
           "public",
           "name",
+          "genre",
           "playability"
         ],
         "type": "object"
@@ -2901,6 +2915,21 @@
           "error"
         ],
         "type": "string"
+      },
+      "MadeBy": {
+        "properties": {
+          "inWorkshop": {
+            "type": "boolean"
+          },
+          "organisation": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "organisation",
+          "inWorkshop"
+        ],
+        "type": "object"
       },
       "MailSettings": {
         "properties": {
@@ -13662,9 +13691,41 @@
         "summary": "Lists the engine's AI platforms."
       }
     },
+    "/api/play/{token}/cover": {
+      "get": {
+        "description": "to whoever holds the link: 404 for a token that opens nothing or a game\nwithout a cover. Cached as GameCoverEndpoint's is. Counts towards the token\nlock, as it looks up a share token.",
+        "operationId": "getApiPlayTokenCover",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "summary": "Serves the cover of the game a share token plays,"
+      }
+    },
     "/api/play/{token}/info": {
       "get": {
-        "description": "welcome screen: its name, description and how many plays are left.",
+        "description": "welcome screen: what its card shows and how many plays are left.",
         "operationId": "getApiPlayTokenInfo",
         "parameters": [
           {

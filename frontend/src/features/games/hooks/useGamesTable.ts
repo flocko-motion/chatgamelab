@@ -117,7 +117,7 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
 
   // ── Playing and favourites ──────────────────────────────────────────────
   const { sessionsLoading, getSessionState } = useGameSessionState();
-  const { playGame, continueGame, restartGame, openGame } = useGameNavigation();
+  const { playGame } = useGameNavigation();
   const { isFavorite, toggleFavorite } = useFavoriteState();
 
   // ── Viewing, editing, copying and sponsoring one game ─────────────────
@@ -237,9 +237,6 @@ export function useGamesTable(options: UseGamesTableOptions, { fileInputRef }: U
     toggleFavorite,
     getSessionState,
     playGame,
-    openGame,
-    continueGame,
-    restartGame,
     /**
      * Opens a game in the editor as itself: to change when the caller may, to
      * look at otherwise, with a copy of their own a button away.

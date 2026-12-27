@@ -393,7 +393,6 @@
       "serverDefault": "サーバーデフォルト"
     },
     "allGames": {
-      "continue": "プレイ",
       "copyConfirm": {
         "confirm": "ゲームをコピー",
         "message": "「{{name}}」を自分のゲームにコピーします。",
@@ -426,19 +425,6 @@
       "onlyFavorites": "お気に入りのみ表示",
       "play": "プレイ",
       "reportGame": "ゲームを報告",
-      "restart": "リスタート",
-      "resumeChoice": {
-        "advanced": "詳細設定",
-        "continue": "続ける",
-        "message": "「{{game}}」はすでに始めています。前回の続きから再開しますか、それとも最初から始めますか？最初から始めると、以前のセッションは置き換えられます。",
-        "startNew": "最初から始める",
-        "title": "続けますか、それとも最初から始めますか？"
-      },
-      "startChoice": {
-        "message": "「{{game}}」を作成時のまま開始するか、開始時のプロンプトを先に調整してください。",
-        "start": "開始",
-        "title": "ゲームを開始しますか？"
-      },
       "title": "ゲーム",
       "unfavorite": "お気に入りから削除",
       "workshop": "ワークショップ／組織"
@@ -1403,11 +1389,6 @@
         "all": "すべて",
         "favorites": "お気に入り"
       },
-      "restartConfirm": {
-        "confirm": "リスタート",
-        "message": "本当に「{{game}}」をリスタートしますか？現在の進行状況は失われます。",
-        "title": "ゲームをリスタート"
-      },
       "title": "自分のゲーム"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "自分のゲーム",
         "public": "公開"
       },
+      "intro": {
+        "aiNotice": "文章、画像、音声はAIが作成しており、間違いを含むことがあります。",
+        "howItWorks": {
+          "adventure": "あなたが行動を書くと、AIが物語の続きを語ります。決まった結末はありません。",
+          "discussion": "AIが演じる2人のキャラクターが会話します。会話を聞くことも、加わることもできます。",
+          "npc": "AIが演じるキャラクターと会話します。決まった結末はありません。"
+        },
+        "madeBy": "制作：{{organisation}}",
+        "madeInWorkshop": "{{organisation}}のワークショップで制作"
+      },
       "launch": {
         "backToGames": "ゲームに戻る",
         "cannotOpen": "このゲームは続行できません",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "キャラクターとライブで話すか、文字入力または音声で交代しながら話します。",
         "continue": "続ける",
         "inProgress": "進行中のゲームがあります",
-        "inProgressHint": "中断したところから続けるか、最初からやり直してください。",
+        "inProgressHint": "中断したところから続けるか、最初から始めてください。最初から始めると、以前のゲームは置き換えられます。",
         "live": "ライブで話す",
         "noPlaysLeft": "このリンクのプレイ回数が残っていないため、ゲームを新しく開始できません。",
         "offline": "ゲームサーバーに接続できません。",
@@ -1768,7 +1759,8 @@
       "playNow": "今すぐプレイ",
       "selectGameTitle": "ゲームを選択",
       "start": {
-        "details": "設定を調整",
+        "changePrompts": "プロンプトを変更",
+        "details": "設定",
         "hideDetails": "設定を隠す",
         "images": "画像",
         "key": "支払い元",

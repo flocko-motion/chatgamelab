@@ -393,7 +393,6 @@
       "serverDefault": "Serverstandaard"
     },
     "allGames": {
-      "continue": "Spelen",
       "copyConfirm": {
         "confirm": "Game kopiëren",
         "message": "Dit maakt een kopie van \"{{name}}\" in jouw games.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Alleen favorieten weergeven",
       "play": "Spelen",
       "reportGame": "Game rapporteren",
-      "restart": "Opnieuw starten",
-      "resumeChoice": {
-        "advanced": "Geavanceerde instellingen",
-        "continue": "Doorgaan",
-        "message": "Je bent al begonnen met \"{{game}}\". Ga je verder waar je gebleven was, of begin je opnieuw? Opnieuw beginnen vervangt je eerdere sessie.",
-        "startNew": "Opnieuw beginnen",
-        "title": "Doorgaan of opnieuw beginnen?"
-      },
-      "startChoice": {
-        "message": "Start \"{{game}}\" zoals het is gemaakt, of pas eerst de prompts aan waarmee het start.",
-        "start": "Starten",
-        "title": "Spel starten?"
-      },
       "title": "Spellen",
       "unfavorite": "Verwijderen uit favorieten",
       "workshop": "Workshop / Organisatie"
@@ -1403,11 +1389,6 @@
         "all": "Alle",
         "favorites": "Favorieten"
       },
-      "restartConfirm": {
-        "confirm": "Opnieuw starten",
-        "message": "Weet je zeker dat je \"{{game}}\" opnieuw wilt starten? Je huidige voortgang gaat verloren.",
-        "title": "Spel opnieuw starten"
-      },
       "title": "Mijn games"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Mijn games",
         "public": "Openbaar"
       },
+      "intro": {
+        "aiNotice": "Teksten, afbeeldingen en stemmen worden door AI gemaakt en kunnen fouten bevatten.",
+        "howItWorks": {
+          "adventure": "Je schrijft wat je doet, en de AI vertelt het verhaal verder. Er is geen vast einde.",
+          "discussion": "Twee personages die de AI speelt, praten met elkaar. Luister mee of neem deel aan het gesprek.",
+          "npc": "Je praat met een personage dat de AI speelt. Er is geen vast einde."
+        },
+        "madeBy": "Gemaakt door {{organisation}}",
+        "madeInWorkshop": "Gemaakt in een workshop van {{organisation}}"
+      },
       "launch": {
         "backToGames": "Terug naar de spellen",
         "cannotOpen": "Dit spel kan niet doorgaan",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Praat live met het personage, of speel om de beurt door te typen of te spreken.",
         "continue": "Doorgaan",
         "inProgress": "Je hebt een spel dat nog bezig is",
-        "inProgressHint": "Ga verder waar je was gebleven, of begin opnieuw vanaf het begin.",
+        "inProgressHint": "Ga verder waar je was gebleven, of begin opnieuw. Opnieuw beginnen vervangt je eerdere spel.",
         "live": "Live praten",
         "noPlaysLeft": "Deze link heeft geen speelbeurten meer over, dus het spel kan niet opnieuw beginnen.",
         "offline": "Kan de spelserver niet bereiken.",
@@ -1768,7 +1759,8 @@
       "playNow": "Nu spelen",
       "selectGameTitle": "Kies een game",
       "start": {
-        "details": "Instellingen aanpassen",
+        "changePrompts": "Prompts wijzigen",
+        "details": "Instellingen",
         "hideDetails": "Instellingen verbergen",
         "images": "Afbeeldingen",
         "key": "Betaald door",

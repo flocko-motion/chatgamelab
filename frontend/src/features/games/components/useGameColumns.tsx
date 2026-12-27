@@ -8,7 +8,7 @@ import { GenericIconButton } from "@components/buttons";
 import type { GameColumnKey } from "../lib/gameListPresets";
 import { gameListDate } from "../lib";
 import type { GamesTableState } from "../hooks/useGamesTable";
-import { GamePlayButtons } from "./GamePlayButtons";
+import { GamePlayButton } from "./GamePlayButton";
 import { WorkshopBadges } from "./WorkshopBadges";
 import { GameBadges, GameNameCell, VisibilityBadge } from "./GameListCells";
 
@@ -127,22 +127,10 @@ export function useGameColumns(state: GamesTableState): GameColumn[] {
       width: 280,
       interactive: true,
       render: (game) => {
-        const { hasSession, session } = state.getSessionState(game);
+        const { hasSession } = state.getSessionState(game);
         return (
           <div style={{ width: 140 }}>
-              <GamePlayButtons
-                game={game}
-                hasSession={hasSession}
-                session={session}
-                onPlay={(game) => state.openGame(game, undefined, true)}
-                onContinue={state.continueGame}
-                onRestart={state.restartGame}
-                labels={{
-                  play: t("allGames.play"),
-                  continue: t("allGames.continue"),
-                  restart: t("allGames.restart"),
-                }}
-              />
+            <GamePlayButton game={game} hasSession={hasSession} onPlay={() => state.playGame(game)} />
           </div>
         );
       },

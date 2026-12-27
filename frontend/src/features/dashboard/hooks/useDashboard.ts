@@ -37,7 +37,7 @@ export function useDashboard() {
   const { data: stats } = useUserStats();
   const { data: sessions = [], isLoading: sessionsLoading } = useUserSessions();
   const { sessionMap } = useGameSessionMap();
-  const { openGame } = useGameNavigation();
+  const { playGame } = useGameNavigation();
   const addFavorite = useAddFavorite();
   const removeFavorite = useRemoveFavorite();
 
@@ -51,20 +51,14 @@ export function useDashboard() {
   // Only the count matters: how many public games the platform has.
   const publicGames = useGamePage({ filters: ["public"], limit: 1 });
 
-  /** A game of someone else: continue the caller's session of it, or start one. */
-  const play = (game: Pick<GameView, "id">) => {
-    const session = sessionMap.get(game.id);
-    navigate({ to: (session?.id ? `/sessions/${session.id}` : `/games/${game.id}/play`) as "/" });
-  };
-
   /**
-   * What a game's tile does, as in the game list: a click opens it (start,
-   * or continue the caller's session of it), Edit opens it in the editor,
+   * What a game's tile does, as in the game list: a click opens its
+   * play page, Edit opens it in the editor,
    * the star marks a favourite. The server's flags say what the caller may.
    */
   const card = {
     session: (game: GameView) => sessionMap.get(game.id),
-    open: (game: GameView, canStartNew: boolean) => openGame(game, sessionMap.get(game.id), canStartNew),
+    open: playGame,
     edit: (game: GameView) => navigate({ to: "/games/$gameId", params: { gameId: game.id } }),
     mayEdit: (game: GameView) => game.mayEditCard || game.mayEditContent || game.mayEditSettings,
     isOwner: (game: GameView) => !!user?.id && game.creatorId === user.id,
@@ -94,7 +88,7 @@ export function useDashboard() {
       createAbout: (about: string) =>
         navigate({ to: ROUTES.GAME_CREATE as "/", search: about.trim() ? { about: about.trim() } : {} }),
       session: (session: SessionView) => navigate({ to: `/sessions/${session.id}` as "/" }),
-      play,
+      play: playGame,
       gallery: () => navigate({ to: ROUTES.ALL_GAMES as "/" }),
       ownGames: () => navigate({ to: ROUTES.ALL_GAMES as "/", search: { only: "own" } }),
       workshop: async (id: string, name: string) => {

@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
   useCreateSession,
+  useFetchGame,
+  useFetchGameSession,
   useFetchPlayOffers,
   useFetchShareInfo,
   useOpenSession,
@@ -11,6 +13,7 @@ import {
 } from "@/api/hooks";
 import type { PlayOffer } from "@/api/types";
 import {
+  blocksContinue,
   problemFromError,
   unplayable,
   type Problem,
@@ -43,12 +46,17 @@ export type LaunchView =
   | {
       readonly kind: "resumable";
       readonly id: string;
-      /** Whether the link still has plays for a new session. */
+      /** The session was opened to offer it; continuing does not open it again. */
+      readonly opened: boolean;
+      /** Whether a new session can start: a share link may have no plays left. */
       readonly startAnew: boolean;
       /** Whether starting anew counts against the link's plays. */
       readonly usesPlay: boolean;
     }
   | { readonly kind: "playing"; readonly id: string };
+
+/** Refusals trying again may get past: the server or the provider was away. */
+export const RETRYABLE: ReadonlyArray<Problem | "offline"> = ["offline", "unreachable", "failed"];
 
 /** Refusals that say a remembered session is gone for good, so a share link forgets it. */
 const GONE: ReadonlyArray<Problem> = ["unknown", "denied", "stale"];
@@ -56,9 +64,10 @@ const GONE: ReadonlyArray<Problem> = ["unknown", "denied", "stale"];
 /**
  * Comes to a session for a play route, on the platform: a game or a share
  * link gets the start panel, then a new session, which the address then
- * names; a session is
- * opened before the playback-engine shows it, so a refusal is the
- * platform's to say. A share link's guest is offered to continue the
+ * names; a session is opened before the playback-engine shows it, so a
+ * refusal is the platform's to say. A game the player has a session of
+ * offers to continue it or start anew; where it cannot start anew, it goes
+ * straight on. A share link's guest is offered to continue the
  * session this browser played through the link: continuing takes no play,
  * so it works without plays left; starting anew is offered only while there
  * are. Waits while auth is loading.
@@ -77,11 +86,13 @@ export function usePlaybackLaunch(
   const { mutateAsync: open } = useOpenSession();
   const fetchShareInfo = useFetchShareInfo();
   const fetchPlayOffers = useFetchPlayOffers();
+  const fetchGameSession = useFetchGameSession();
+  const fetchGame = useFetchGame();
   // Bumped to run the launch again, as Try again does.
   const [attempt, setAttempt] = useState(0);
   // What the launch came to, for the target and attempt it ran for; until
   // then the panel says it is under way.
-  const key = `${target.kind}:${target.id}:${attempt}`;
+  const key = `${target.kind}:${target.id}:${advanced}:${attempt}`;
   const [shown, setShown] = useState<{ key: string; view: LaunchView } | null>(
     null,
   );
@@ -92,15 +103,25 @@ export function usePlaybackLaunch(
           kind: "working",
           text: target.kind === "game" ? "starting" : "opening",
         };
+  // An answer that comes once the page shows another target is dropped.
+  const current = useRef(key);
+  useEffect(() => {
+    current.current = key;
+  }, [key]);
   const setView = useCallback(
-    (next: LaunchView) => setShown({ key, view: next }),
+    (next: LaunchView) => {
+      if (current.current === key) setShown({ key, view: next });
+    },
     [key],
   );
 
-  /** Goes to a session the web app now has: the address names it, so a reload reopens it. */
+  /**
+   * Goes to a session: the address names it, so a reload reopens it. One the
+   * web app already has open (created or opened just now) is not opened again.
+   */
   const toSession = useCallback(
-    (id: string) => {
-      justOpened.add(id);
+    (id: string, opened: boolean) => {
+      if (opened) justOpened.add(id);
       navigate({
         to: "/sessions/$sessionId",
         params: { sessionId: id },
@@ -119,7 +140,7 @@ export function usePlaybackLaunch(
       try {
         const id = await create({ what, language });
         if ("share" in what) shareSessions.remember(what.share, id);
-        toSession(id);
+        toSession(id, true);
         return null;
       } catch (thrown) {
         return { kind: "refused", problem: await problemFromError(thrown), when: "start" };
@@ -169,6 +190,32 @@ export function usePlaybackLaunch(
       );
     }
 
+    async function launchGame(id: string): Promise<void> {
+      const [next, session] = await Promise.all([
+        toStart({ game: id }),
+        fetchGameSession(id).catch(async (thrown): Promise<LaunchView> => ({
+          // Not known is not none: a new game would replace a session unasked.
+          kind: "refused",
+          problem: await problemFromError(thrown),
+          when: "start",
+        })),
+        // The panel shows the game: read by now, it comes up whole.
+        fetchGame(id).catch(() => undefined),
+      ]);
+      if (cancelled) return;
+      if (!session) {
+        show(next);
+      } else if ("kind" in session) {
+        show(next.kind === "refused" ? next : session);
+      } else if (next.kind !== "refused") {
+        show({ kind: "resumable", id: session.id, opened: false, startAnew: true, usesPlay: false });
+      } else if (next.problem === "offline" || RETRYABLE.includes(next.problem) || blocksContinue(next.problem)) {
+        show(next);
+      } else {
+        toSession(session.id, false);
+      }
+    }
+
     async function launchShare(token: string): Promise<void> {
       let info;
       try {
@@ -192,6 +239,7 @@ export function usePlaybackLaunch(
           show({
             kind: "resumable",
             id: remembered,
+            opened: true,
             startAnew: !startRefused,
             usesPlay: info.remaining != null,
           });
@@ -215,7 +263,7 @@ export function usePlaybackLaunch(
       case "game":
         // With advanced settings, the session starts once the prompts are set.
         if (advanced) show({ kind: "advanced", game: target.id });
-        else void toStart({ game: target.id }).then(show);
+        else void launchGame(target.id);
         break;
       case "session":
         void launchSession(target.id);
@@ -236,6 +284,9 @@ export function usePlaybackLaunch(
     toStart,
     open,
     fetchShareInfo,
+    fetchGameSession,
+    fetchGame,
+    toSession,
     setView,
   ]);
 
@@ -243,12 +294,12 @@ export function usePlaybackLaunch(
     view,
     continueSession: (id: string) => {
       openGameSound();
-      toSession(id);
+      toSession(id, view.kind === "resumable" && view.opened);
     },
     /** Starting anew goes through the start panel, as every new game does. */
     startAnew: () => {
       setView({ kind: "working", text: "opening" });
-      void toStart({ share: target.id }).then(setView);
+      void toStart(target.kind === "share" ? { share: target.id } : { game: target.id }).then(setView);
     },
     tryAgain: () => setAttempt((n) => n + 1),
     /** Starts the game from the start panel, with what the player picked. */

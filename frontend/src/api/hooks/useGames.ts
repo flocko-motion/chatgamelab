@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { api } from "../client/api";
 import { rawRequest } from "../client/raw";
 import {
@@ -120,11 +121,14 @@ export function useGame(id: string | undefined) {
  */
 export function useFetchGame() {
   const queryClient = useQueryClient();
-  return (id: string) =>
-    queryClient.fetchQuery<GameView>({
-      queryKey: queryKeys.game(id),
-      queryFn: () => api.getApiGamesId(id).then((response) => response.data),
-    });
+  return useCallback(
+    (id: string) =>
+      queryClient.fetchQuery<GameView>({
+        queryKey: queryKeys.game(id),
+        queryFn: () => api.getApiGamesId(id).then((response) => response.data),
+      }),
+    [queryClient],
+  );
 }
 
 /**

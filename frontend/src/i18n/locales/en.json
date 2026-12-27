@@ -427,21 +427,7 @@
       "title": "Games",
       "unfavorite": "Remove from favorites",
       "onlyFavorites": "Show only favorites",
-      "workshop": "Workshop / Org",
-      "continue": "Play",
-      "restart": "Restart",
-      "startChoice": {
-        "title": "Start the game?",
-        "message": "Start \"{{game}}\" as it is built, or adapt the prompts it starts with first.",
-        "start": "Start"
-      },
-      "resumeChoice": {
-        "title": "Continue or start anew?",
-        "message": "You have already started \"{{game}}\". Continue where you left off, or start anew? Starting anew replaces your earlier session.",
-        "continue": "Continue",
-        "advanced": "Advanced settings",
-        "startNew": "Start anew"
-      }
+      "workshop": "Workshop / Org"
     },
     "apiKeys": {
       "aboutSection": {
@@ -1213,12 +1199,7 @@
         "all": "All",
         "favorites": "Favorites"
       },
-      "title": "My Games",
-      "restartConfirm": {
-        "confirm": "Restart",
-        "message": "Are you sure you want to restart \"{{game}}\"? Your current progress will be lost.",
-        "title": "Restart Game"
-      }
+      "title": "My Games"
     },
     "myOrganization": {
       "verifiedPages": {
@@ -1560,7 +1541,7 @@
         "cannotOpen": "This game cannot go on",
         "offline": "Cannot reach the game server.",
         "inProgress": "You have a game in progress",
-        "inProgressHint": "Carry on where you left off, or start again from the beginning.",
+        "inProgressHint": "Carry on where you left off, or start anew. Starting anew replaces your earlier game.",
         "continue": "Continue",
         "startAnew": "Start anew",
         "startAnewUsesPlay": "Starting anew uses one of this link's plays.",
@@ -1588,8 +1569,9 @@
       "start": {
         "title": "Ready to play?",
         "play": "Play",
-        "details": "Adjust settings",
+        "details": "Settings",
         "hideDetails": "Hide settings",
+        "changePrompts": "Change prompts",
         "key": "Paid by",
         "tier": "Quality",
         "images": "Pictures",
@@ -1604,6 +1586,16 @@
           "system_free_use": "Free use",
           "private_share": "Shared with you"
         }
+      },
+      "intro": {
+        "madeInWorkshop": "Made in a workshop of {{organisation}}",
+        "madeBy": "Made by {{organisation}}",
+        "howItWorks": {
+          "adventure": "You write what you do, and the AI tells the story on. There is no fixed end.",
+          "npc": "You talk with a character played by the AI. There is no fixed end.",
+          "discussion": "Two characters played by the AI talk with each other. Listen in, or join the conversation."
+        },
+        "aiNotice": "Texts, pictures and voices are made by AI and can contain mistakes."
       }
     },
     "profile": "Profile",

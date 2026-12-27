@@ -314,6 +314,15 @@ func (c caller) GuestGetGameInfo(shareToken string) (GuestGameInfo, error) {
 	return decode[GuestGameInfo](c.api.GetApiPlayTokenInfoWithResponse(ctx(), shareToken))
 }
 
+// GuestGetCover is the cover of the game a share link plays.
+func (c caller) GuestGetCover(shareToken string) ([]byte, error) {
+	r, err := c.api.GetApiPlayTokenCoverWithResponse(ctx(), shareToken)
+	if err := done(r, err); err != nil {
+		return nil, err
+	}
+	return r.Body, nil
+}
+
 // --- Voices ---
 
 // VoiceSample has the voice made for a voice set to custom say its sample,

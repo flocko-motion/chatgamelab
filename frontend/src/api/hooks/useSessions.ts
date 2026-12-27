@@ -1,5 +1,5 @@
 import { api } from "../client/api";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { handleApiError } from "@/config/queryClient";
 import { queryKeys } from "../queryKeys";
@@ -41,6 +41,27 @@ export function useSessionGame(sessionId: string): string | undefined {
     refetchOnMount: "always",
   });
   return sessions?.find((session) => session.id === sessionId)?.gameId;
+}
+
+/**
+ * Reads the caller's latest session of a game, if they have one, fresh on
+ * every call: starting anew replaces it. It asks for the game's own sessions,
+ * as the caller's list holds only their most recent. Throws as the generated
+ * client does.
+ */
+export function useFetchGameSession() {
+  const queryClient = useQueryClient();
+  return useCallback(
+    async (gameId: string): Promise<SessionView | undefined> => {
+      const sessions = await queryClient.fetchQuery<SessionView[]>({
+        queryKey: queryKeys.gameSessionsForGame(gameId),
+        queryFn: () => api.getApiGamesIdSessions(gameId).then((response) => response.data),
+        staleTime: 0,
+      });
+      return sessions[0];
+    },
+    [queryClient],
+  );
 }
 
 // Hook to get a map of gameId -> session for quick lookup

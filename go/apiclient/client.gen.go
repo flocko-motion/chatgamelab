@@ -1831,6 +1831,7 @@ type GameView struct {
 	Id                           openapi_types.UUID  `json:"id"`
 	ImageStyle                   *string             `json:"imageStyle,omitempty"`
 	IsFavorite                   bool                `json:"isFavorite"`
+	MadeBy                       *MadeBy             `json:"madeBy,omitempty"`
 	MayCopy                      bool                `json:"mayCopy"`
 	MayDelete                    bool                `json:"mayDelete"`
 	MayEditCard                  bool                `json:"mayEditCard"`
@@ -1932,8 +1933,11 @@ type GuardrailSource struct {
 
 // GuestGameInfoResp defines model for GuestGameInfoResp.
 type GuestGameInfoResp struct {
+	CoverAt     *time.Time         `json:"coverAt,omitempty"`
 	Description *string            `json:"description,omitempty"`
 	GameId      openapi_types.UUID `json:"gameId"`
+	Genre       string             `json:"genre"`
+	MadeBy      *MadeBy            `json:"madeBy,omitempty"`
 	Name        string             `json:"name"`
 	Playability string             `json:"playability"`
 	Public      bool               `json:"public"`
@@ -2107,6 +2111,12 @@ type Language struct {
 
 // Level defines model for Level.
 type Level string
+
+// MadeBy defines model for MadeBy.
+type MadeBy struct {
+	InWorkshop   bool   `json:"inWorkshop"`
+	Organisation string `json:"organisation"`
+}
 
 // MailSettings defines model for MailSettings.
 type MailSettings struct {
@@ -5645,9 +5655,18 @@ type ClientInterface interface {
 	// Corresponds with GET /api/platforms (the `GetApiPlatforms` operationId).
 	GetApiPlatforms(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetApiPlayTokenCover Serves the cover of the game a share token plays,
+	//
+	// to whoever holds the link: 404 for a token that opens nothing or a game
+	// without a cover. Cached as GameCoverEndpoint's is. Counts towards the token
+	// lock, as it looks up a share token.
+	//
+	// Corresponds with GET /api/play/{token}/cover (the `GetApiPlayTokenCover` operationId).
+	GetApiPlayTokenCover(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetApiPlayTokenInfo Returns the game a share token plays, for the
 	//
-	// welcome screen: its name, description and how many plays are left.
+	// welcome screen: what its card shows and how many plays are left.
 	//
 	// Corresponds with GET /api/play/{token}/info (the `GetApiPlayTokenInfo` operationId).
 	GetApiPlayTokenInfo(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -9837,9 +9856,28 @@ func (c *Client) GetApiPlatforms(ctx context.Context, reqEditors ...RequestEdito
 	return c.Client.Do(req)
 }
 
+// GetApiPlayTokenCover Serves the cover of the game a share token plays,
+//
+// to whoever holds the link: 404 for a token that opens nothing or a game
+// without a cover. Cached as GameCoverEndpoint's is. Counts towards the token
+// lock, as it looks up a share token.
+//
+// Corresponds with GET /api/play/{token}/cover (the `GetApiPlayTokenCover` operationId).
+func (c *Client) GetApiPlayTokenCover(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiPlayTokenCoverRequest(c.Server, token)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiPlayTokenInfo Returns the game a share token plays, for the
 //
-// welcome screen: its name, description and how many plays are left.
+// welcome screen: what its card shows and how many plays are left.
 //
 // Corresponds with GET /api/play/{token}/info (the `GetApiPlayTokenInfo` operationId).
 func (c *Client) GetApiPlayTokenInfo(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -17096,6 +17134,40 @@ func NewGetApiPlatformsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetApiPlayTokenCoverRequest constructs an http.Request for the GetApiPlayTokenCover method
+func NewGetApiPlayTokenCoverRequest(server string, token string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/play/%s/cover", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiPlayTokenInfoRequest constructs an http.Request for the GetApiPlayTokenInfo method
 func NewGetApiPlayTokenInfoRequest(server string, token string) (*http.Request, error) {
 	var err error
@@ -21835,9 +21907,20 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/platforms (the `GetApiPlatforms` operationId).
 	GetApiPlatformsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiPlatformsResponse, error)
 
+	// GetApiPlayTokenCoverWithResponse Serves the cover of the game a share token plays,
+	//
+	// to whoever holds the link: 404 for a token that opens nothing or a game
+	// without a cover. Cached as GameCoverEndpoint's is. Counts towards the token
+	// lock, as it looks up a share token.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/play/{token}/cover (the `GetApiPlayTokenCover` operationId).
+	GetApiPlayTokenCoverWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*GetApiPlayTokenCoverResponse, error)
+
 	// GetApiPlayTokenInfoWithResponse Returns the game a share token plays, for the
 	//
-	// welcome screen: its name, description and how many plays are left.
+	// welcome screen: what its card shows and how many plays are left.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -28693,6 +28776,47 @@ func (r GetApiPlatformsResponse) ContentType() string {
 	return ""
 }
 
+type GetApiPlayTokenCoverResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiPlayTokenCoverResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiPlayTokenCoverResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiPlayTokenCoverResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiPlayTokenCoverResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiPlayTokenCoverResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetApiPlayTokenInfoResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -34503,9 +34627,26 @@ func (c *ClientWithResponses) GetApiPlatformsWithResponse(ctx context.Context, r
 	return ParseGetApiPlatformsResponse(rsp)
 }
 
+// GetApiPlayTokenCoverWithResponse Serves the cover of the game a share token plays,
+//
+// to whoever holds the link: 404 for a token that opens nothing or a game
+// without a cover. Cached as GameCoverEndpoint's is. Counts towards the token
+// lock, as it looks up a share token.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/play/{token}/cover (the `GetApiPlayTokenCover` operationId).
+func (c *ClientWithResponses) GetApiPlayTokenCoverWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*GetApiPlayTokenCoverResponse, error) {
+	rsp, err := c.GetApiPlayTokenCover(ctx, token, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiPlayTokenCoverResponse(rsp)
+}
+
 // GetApiPlayTokenInfoWithResponse Returns the game a share token plays, for the
 //
-// welcome screen: its name, description and how many plays are left.
+// welcome screen: what its card shows and how many plays are left.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -40051,6 +40192,35 @@ func ParseGetApiPlatformsResponse(rsp *http.Response) (*GetApiPlatformsResponse,
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiPlayTokenCoverResponse parses an HTTP response from a GetApiPlayTokenCoverWithResponse call
+func ParseGetApiPlayTokenCoverResponse(rsp *http.Response) (*GetApiPlayTokenCoverResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiPlayTokenCoverResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error

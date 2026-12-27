@@ -26,18 +26,20 @@ export interface BodyTextProps {
   fw?: number;
   c?: string;
   component?: 'span' | 'p' | 'div';
+  /** At most this many lines, cut with an ellipsis. */
+  lineClamp?: number;
 }
 
-export function BodyText({ children, size = 'md', fw, c, component }: BodyTextProps) {
+export function BodyText({ children, size = 'md', fw, c, component, lineClamp }: BodyTextProps) {
   if (component === 'span') {
     return (
-      <Text size={size} c={c || "gray.7"} lh={1.6} fw={fw} component="span">
+      <Text size={size} c={c || "gray.7"} lh={1.6} fw={fw} lineClamp={lineClamp} component="span">
         {children}
       </Text>
     );
   }
   return (
-    <Text size={size} c={c || "gray.7"} lh={1.6} fw={fw}>
+    <Text size={size} c={c || "gray.7"} lh={1.6} fw={fw} lineClamp={lineClamp}>
       {children}
     </Text>
   );

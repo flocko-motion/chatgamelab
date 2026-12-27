@@ -160,6 +160,7 @@ type gameRow struct {
 	createdAt   time.Time
 	modifiedAt  time.Time
 	coverAt     *time.Time // when its cover was made; nil: none yet
+	madeBy      *MadeBy    // where it was made; nil: by an individual
 
 	// content
 	scenario     string
@@ -196,6 +197,7 @@ func gameRowFrom(ctx context.Context, r db.V2GameCardsRow) gameRow {
 		createdAt:   r.CreatedAt,
 		modifiedAt:  r.ModifiedAt,
 		coverAt:     nullTime(r.CoverAt),
+		madeBy:      madeByOf(r),
 
 		scenario:     r.SystemMessageScenario,
 		gameStart:    r.SystemMessageGameStart,
@@ -229,6 +231,23 @@ func gameOrganisationOf(ctx context.Context, r db.V2GameCardsRow) *uuid.UUID {
 	default:
 		return ptrUUID(r.CreatorOrganisationID)
 	}
+}
+
+// MadeBy is where a game was made, as its card says it: the organisation,
+// and whether one of its workshops. Which workshop stays in the settings: its
+// name can point to a group of minors.
+type MadeBy struct {
+	Organisation string
+	InWorkshop   bool
+}
+
+// madeByOf is where a game was made, the same for every caller; nil for an
+// individual's game.
+func madeByOf(r db.V2GameCardsRow) *MadeBy {
+	if !r.MadeByOrganisation.Valid {
+		return nil
+	}
+	return &MadeBy{Organisation: r.MadeByOrganisation.String, InWorkshop: r.WorkshopOrganisationID.Valid}
 }
 
 // GameCard is a game's card: what lists show and what is played. It holds the
@@ -268,6 +287,9 @@ func (g *GameCard) ModifiedAt() time.Time { return g.row.modifiedAt }
 // CoverAt is when the game's cover was made, nil while it has none. The
 // picture itself is ReadGameCover's.
 func (g *GameCard) CoverAt() *time.Time { return g.row.coverAt }
+
+// MadeBy is where the game was made, nil for an individual's game.
+func (g *GameCard) MadeBy() *MadeBy { return g.row.madeBy }
 
 // MayEditCard says whether the caller may change the game's card:
 // {Edit, GameCard}.

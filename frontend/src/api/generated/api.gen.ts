@@ -805,6 +805,7 @@ export interface GameView {
   id: string;
   imageStyle?: string;
   isFavorite: boolean;
+  madeBy?: MadeBy;
   mayCopy: boolean;
   mayDelete: boolean;
   mayEditCard: boolean;
@@ -899,9 +900,13 @@ export interface GuardrailSource {
 }
 
 export interface GuestGameInfoResp {
+  /** @format date-time */
+  coverAt?: string;
   description?: string;
   /** @format uuid */
   gameId: string;
+  genre: string;
+  madeBy?: MadeBy;
   name: string;
   playability: string;
   public: boolean;
@@ -1073,6 +1078,11 @@ export interface KeyShareViewPage {
 export interface Language {
   iso: string;
   label: string;
+}
+
+export interface MadeBy {
+  inWorkshop: boolean;
+  organisation: string;
 }
 
 export interface MailSettings {
@@ -5129,7 +5139,21 @@ export class Api<
       }),
 
     /**
-     * @description welcome screen: its name, description and how many plays are left.
+     * @description to whoever holds the link: 404 for a token that opens nothing or a game without a cover. Cached as GameCoverEndpoint's is. Counts towards the token lock, as it looks up a share token.
+     *
+     * @name GetApiPlayTokenCover
+     * @summary Serves the cover of the game a share token plays,
+     * @request GET:/api/play/{token}/cover
+     */
+    getApiPlayTokenCover: (token: string, params: RequestParams = {}) =>
+      this.request<void, Error>({
+        path: `/api/play/${token}/cover`,
+        method: "GET",
+        ...params,
+      }),
+
+    /**
+     * @description welcome screen: what its card shows and how many plays are left.
      *
      * @name GetApiPlayTokenInfo
      * @summary Returns the game a share token plays, for the

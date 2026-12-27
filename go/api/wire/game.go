@@ -30,6 +30,9 @@ type GameView struct {
 	Public      bool      `json:"public"`
 	PlayCount   int       `json:"playCount"`
 	CloneCount  int       `json:"cloneCount"`
+	// MadeBy is the organisation the game was made in; absent for an
+	// individual's game.
+	MadeBy *MadeBy `json:"madeBy,omitempty"`
 	// CoverAt is when the game's cover was made; absent while it has none.
 	// The picture is GET /api/games/{id}/cover, with ?v= this time to bust
 	// caches when it changes.
@@ -85,6 +88,22 @@ type GameView struct {
 	OriginallyCreatedBy          *uuid.UUID `json:"originallyCreatedBy,omitempty"`
 }
 
+// MadeBy is where a game was made, as anyone who may see its card reads it:
+// the organisation, and whether one of its workshops, which goes unnamed.
+type MadeBy struct {
+	Organisation string `json:"organisation"`
+	InWorkshop   bool   `json:"inWorkshop"`
+}
+
+// MadeByOf converts where a card's game was made; nil for an individual's.
+func MadeByOf(card *core.GameCard) *MadeBy {
+	by := card.MadeBy()
+	if by == nil {
+		return nil
+	}
+	return &MadeBy{Organisation: by.Organisation, InWorkshop: by.InWorkshop}
+}
+
 // GameMeta is when a game was made and changed, and by whom when the caller
 // sees its settings.
 type GameMeta struct {
@@ -132,6 +151,7 @@ func gameView(card *core.GameCard, refusal error, mayPreset bool) GameView {
 		Public:          card.Public(),
 		PlayCount:       card.PlayCount(),
 		CloneCount:      card.CloneCount(),
+		MadeBy:          MadeByOf(card),
 		CoverAt:         card.CoverAt(),
 		MayEditCard:     card.MayEditCard(),
 		MayEditContent:  card.MayEditContent(),

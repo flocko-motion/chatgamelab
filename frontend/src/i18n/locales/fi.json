@@ -393,7 +393,6 @@
       "serverDefault": "Palvelimen oletus"
     },
     "allGames": {
-      "continue": "Pelaa",
       "copyConfirm": {
         "confirm": "Kopioi peli",
         "message": "Tämä luo kopion pelistä \"{{name}}\" omiin peleihisi.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Näytä vain suosikit",
       "play": "Pelaa",
       "reportGame": "Ilmoita peli",
-      "restart": "Käynnistä uudelleen",
-      "resumeChoice": {
-        "advanced": "Lisäasetukset",
-        "continue": "Jatka",
-        "message": "Olet jo aloittanut pelin ”{{game}}”. Jatketaanko siitä, mihin jäit, vai aloitetaanko alusta? Alusta aloittaminen korvaa aiemman istuntosi.",
-        "startNew": "Aloita alusta",
-        "title": "Jatketaanko vai aloitetaanko alusta?"
-      },
-      "startChoice": {
-        "message": "Käynnistä peli ”{{game}}” sellaisenaan tai muokkaa ensin sen aloituskehotteita.",
-        "start": "Käynnistä",
-        "title": "Käynnistetäänkö peli?"
-      },
       "title": "Pelit",
       "unfavorite": "Poista suosikeista",
       "workshop": "Työpaja / Org"
@@ -1403,11 +1389,6 @@
         "all": "Kaikki",
         "favorites": "Suosikit"
       },
-      "restartConfirm": {
-        "confirm": "Käynnistä uudelleen",
-        "message": "Haluatko varmasti käynnistää pelin \"{{game}}\" uudelleen? Nykyinen edistymisesi menetetään.",
-        "title": "Käynnistä peli uudelleen"
-      },
       "title": "Omat pelini"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Omat pelit",
         "public": "Julkiset"
       },
+      "intro": {
+        "aiNotice": "Tekstit, kuvat ja äänet ovat tekoälyn tekemiä, ja niissä voi olla virheitä.",
+        "howItWorks": {
+          "adventure": "Kirjoitat, mitä teet, ja tekoäly jatkaa tarinaa. Pelillä ei ole määrättyä loppua.",
+          "discussion": "Kaksi tekoälyn esittämää hahmoa keskustelee keskenään. Kuuntele tai osallistu keskusteluun.",
+          "npc": "Keskustelet hahmon kanssa, jota tekoäly esittää. Pelillä ei ole määrättyä loppua."
+        },
+        "madeBy": "Tekijä: {{organisation}}",
+        "madeInWorkshop": "Tehty työpajassa, järjestäjä: {{organisation}}"
+      },
       "launch": {
         "backToGames": "Takaisin peleihin",
         "cannotOpen": "Tämä peli ei voi jatkua",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Keskustele hahmon kanssa reaaliaikaisesti tai vuorotellen kirjoittamalla tai puhumalla.",
         "continue": "Jatka",
         "inProgress": "Sinulla on peli kesken",
-        "inProgressHint": "Jatka siitä, mihin jäit, tai aloita alusta.",
+        "inProgressHint": "Jatka siitä, mihin jäit, tai aloita alusta. Alusta aloittaminen korvaa aiemman pelisi.",
         "live": "Keskustele reaaliaikaisesti",
         "noPlaysLeft": "Tällä linkillä ei ole pelikertoja jäljellä, joten peliä ei voi aloittaa uudelleen.",
         "offline": "Pelipalvelimeen ei saada yhteyttä.",
@@ -1768,7 +1759,8 @@
       "playNow": "Pelaa nyt",
       "selectGameTitle": "Valitse peli",
       "start": {
-        "details": "Muokkaa asetuksia",
+        "changePrompts": "Muuta kehotteita",
+        "details": "Asetukset",
         "hideDetails": "Piilota asetukset",
         "images": "Kuvat",
         "key": "Maksaja",

@@ -1,10 +1,9 @@
 import { useCallback } from "react";
 import { useGameSessionMap } from "@/api/hooks";
-import type { Game, SessionView } from "@/api/types";
+import type { Game } from "@/api/types";
 
 export interface GameSessionState {
   hasSession: boolean;
-  session: SessionView | undefined;
 }
 
 /**
@@ -16,9 +15,8 @@ export function useGameSessionState() {
 
   const getSessionState = useCallback(
     (game: Pick<Game, "id">): GameSessionState => {
-      if (!game.id) return { hasSession: false, session: undefined };
-      const session = sessionMap.get(game.id);
-      return { hasSession: !!session, session };
+      if (!game.id) return { hasSession: false };
+      return { hasSession: sessionMap.has(game.id) };
     },
     [sessionMap],
   );

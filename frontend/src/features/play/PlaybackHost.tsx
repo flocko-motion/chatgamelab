@@ -7,6 +7,7 @@ import { LaunchPanel } from "./components/LaunchPanel";
 import { useLeaveGame } from "./hooks/useGameFrame";
 import { useGameHold } from "./hooks/useGameHold";
 import { usePlaybackLaunch } from "./hooks/usePlaybackLaunch";
+import { usePlayedGame } from "./hooks/usePlayedGame";
 import { playbackURL, type PlaybackTarget } from "./playback";
 
 interface PlaybackHostProps {
@@ -25,6 +26,7 @@ export function PlaybackHost({ target, held }: PlaybackHostProps) {
   const navigate = useNavigate();
   const { isLoading, isAuthenticated } = useAuth();
   const launch = usePlaybackLaunch(target, i18n.language, !isLoading);
+  const game = usePlayedGame(target, !isLoading);
   const { view } = launch;
   const leave = () => navigate({ to: "/games" });
   useLeaveGame(leave);
@@ -52,10 +54,12 @@ export function PlaybackHost({ target, held }: PlaybackHostProps) {
   return (
     <LaunchPanel
       view={view}
+      game={game}
       onContinue={launch.continueSession}
       onStartAnew={launch.startAnew}
       onTryAgain={launch.tryAgain}
       onPlay={launch.play}
+      onChangePrompts={() => navigate({ to: "/games/$gameId/play/advanced", params: { gameId: target.id } })}
       onBack={back}
     />
   );

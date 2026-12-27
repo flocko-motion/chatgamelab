@@ -393,7 +393,6 @@
       "serverDefault": "Serverstandard"
     },
     "allGames": {
-      "continue": "Spela",
       "copyConfirm": {
         "confirm": "Kopiera spel",
         "message": "Detta skapar en kopia av \"{{name}}\" i dina spel.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Visa endast favoriter",
       "play": "Spela",
       "reportGame": "Anmäl spel",
-      "restart": "Starta om",
-      "resumeChoice": {
-        "advanced": "Avancerade inställningar",
-        "continue": "Fortsätt spela",
-        "message": "Du har redan börjat med \"{{game}}\". Vill du fortsätta där du slutade eller börja om? Om du börjar om ersätts din tidigare session.",
-        "startNew": "Börja om",
-        "title": "Fortsätta spela eller börja om?"
-      },
-      "startChoice": {
-        "message": "Starta \"{{game}}\" som det är byggt, eller anpassa först de prompter som det startar med.",
-        "start": "Starta",
-        "title": "Starta spelet?"
-      },
       "title": "Spel",
       "unfavorite": "Ta bort från favoriter",
       "workshop": "Workshop / Org"
@@ -1403,11 +1389,6 @@
         "all": "Alla",
         "favorites": "Favoriter"
       },
-      "restartConfirm": {
-        "confirm": "Starta om",
-        "message": "Är du säker på att du vill starta om \"{{game}}\"? Dina nuvarande framsteg går förlorade.",
-        "title": "Starta om spel"
-      },
       "title": "Mina spel"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Mina spel",
         "public": "Publika"
       },
+      "intro": {
+        "aiNotice": "Texter, bilder och röster skapas av AI och kan innehålla fel.",
+        "howItWorks": {
+          "adventure": "Du skriver vad du gör och AI:n berättar historien vidare. Det finns inget bestämt slut.",
+          "discussion": "Två karaktärer som AI:n spelar pratar med varandra. Lyssna eller delta i samtalet.",
+          "npc": "Du pratar med en karaktär som AI:n spelar. Det finns inget bestämt slut."
+        },
+        "madeBy": "Skapat av {{organisation}}",
+        "madeInWorkshop": "Skapat i en verkstad hos {{organisation}}"
+      },
       "launch": {
         "backToGames": "Tillbaka till spelen",
         "cannotOpen": "Det här spelet kan inte fortsätta",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Prata live med karaktären eller turas om genom att skriva eller prata.",
         "continue": "Fortsätt",
         "inProgress": "Du har ett pågående spel",
-        "inProgressHint": "Fortsätt där du slutade eller börja om från början.",
+        "inProgressHint": "Fortsätt där du slutade eller börja om. Om du börjar om ersätts ditt tidigare spel.",
         "live": "Prata live",
         "noPlaysLeft": "Den här länken har inga spel kvar, så spelet kan inte startas om.",
         "offline": "Det går inte att nå spelservern.",
@@ -1768,7 +1759,8 @@
       "playNow": "Spela nu",
       "selectGameTitle": "Välj ett spel",
       "start": {
-        "details": "Justera inställningar",
+        "changePrompts": "Ändra prompter",
+        "details": "Inställningar",
         "hideDetails": "Dölj inställningar",
         "images": "Bilder",
         "key": "Betalas av",

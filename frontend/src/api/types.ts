@@ -46,6 +46,7 @@ export type {
   InviteCardView,
   InviteView,
   KeyShareView,
+  MadeBy,
   NotificationType,
   BudgetState,
   NotificationView,

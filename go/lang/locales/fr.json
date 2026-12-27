@@ -393,7 +393,6 @@
       "serverDefault": "Par défaut du serveur"
     },
     "allGames": {
-      "continue": "Jouer",
       "copyConfirm": {
         "confirm": "Copier le jeu",
         "message": "Cela créera une copie de « {{name}} » dans vos jeux.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Afficher uniquement les favoris",
       "play": "Jouer",
       "reportGame": "Signaler le jeu",
-      "restart": "Recommencer",
-      "resumeChoice": {
-        "advanced": "Paramètres avancés",
-        "continue": "Continuer",
-        "message": "Vous avez déjà commencé « {{game}} ». Voulez-vous reprendre là où vous vous êtes arrêté·e ou recommencer ? Recommencer remplacera votre session précédente.",
-        "startNew": "Recommencer",
-        "title": "Continuer ou recommencer ?"
-      },
-      "startChoice": {
-        "message": "Lancez « {{game}} » tel qu’il a été conçu, ou adaptez d’abord les instructions avec lesquelles il démarre.",
-        "start": "Démarrer",
-        "title": "Démarrer le jeu ?"
-      },
       "title": "Jeux",
       "unfavorite": "Retirer des favoris",
       "workshop": "Atelier / Org."
@@ -1403,11 +1389,6 @@
         "all": "Tous",
         "favorites": "Favoris"
       },
-      "restartConfirm": {
-        "confirm": "Recommencer",
-        "message": "Voulez-vous vraiment recommencer « {{game}} » ? Votre progression actuelle sera perdue.",
-        "title": "Recommencer la partie"
-      },
       "title": "Mes jeux"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Mes jeux",
         "public": "Public"
       },
+      "intro": {
+        "aiNotice": "Les textes, les images et les voix sont créés par une IA et peuvent contenir des erreurs.",
+        "howItWorks": {
+          "adventure": "Vous écrivez ce que vous faites, et l'IA poursuit l'histoire. Il n'y a pas de fin fixe.",
+          "discussion": "Deux personnages joués par l'IA se parlent. Écoutez-les ou rejoignez la conversation.",
+          "npc": "Vous parlez avec un personnage joué par l'IA. Il n'y a pas de fin fixe."
+        },
+        "madeBy": "Créé par {{organisation}}",
+        "madeInWorkshop": "Créé dans un atelier de {{organisation}}"
+      },
       "launch": {
         "backToGames": "Retour aux jeux",
         "cannotOpen": "Ce jeu ne peut pas continuer",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Parlez en direct avec le personnage, ou jouez à tour de rôle, en écrivant ou en parlant.",
         "continue": "Continuer",
         "inProgress": "Vous avez une partie en cours",
-        "inProgressHint": "Reprenez là où vous vous êtes arrêté, ou recommencez depuis le début.",
+        "inProgressHint": "Reprenez là où vous vous êtes arrêté·e, ou recommencez. Recommencer remplace votre partie précédente.",
         "live": "Parler en direct",
         "noPlaysLeft": "Ce lien n'a plus de parties disponibles, le jeu ne peut donc pas recommencer.",
         "offline": "Impossible de joindre le serveur de jeu.",
@@ -1768,7 +1759,8 @@
       "playNow": "Jouer maintenant",
       "selectGameTitle": "Choisissez un jeu",
       "start": {
-        "details": "Ajuster les paramètres",
+        "changePrompts": "Modifier les instructions",
+        "details": "Paramètres",
         "hideDetails": "Masquer les paramètres",
         "images": "Images",
         "key": "Payé par",

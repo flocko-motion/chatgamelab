@@ -393,7 +393,6 @@
       "serverDefault": "Zadano na poslužitelju"
     },
     "allGames": {
-      "continue": "Igraj",
       "copyConfirm": {
         "confirm": "Kopiraj igru",
         "message": "Ovo će stvoriti kopiju igre \"{{name}}\" u vašim igrama.",
@@ -426,19 +425,6 @@
       "onlyFavorites": "Prikaži samo omiljene",
       "play": "Igraj",
       "reportGame": "Prijavi igru",
-      "restart": "Ponovno pokreni",
-      "resumeChoice": {
-        "advanced": "Napredne postavke",
-        "continue": "Nastavi",
-        "message": "Već ste započeli igru „{{game}}“. Želite li nastaviti tamo gdje ste stali ili početi ispočetka? Početak ispočetka zamijenit će vašu prethodnu sesiju.",
-        "startNew": "Počni ispočetka",
-        "title": "Nastaviti ili početi ispočetka?"
-      },
-      "startChoice": {
-        "message": "Pokrenite igru „{{game}}“ onako kako je izrađena ili najprije prilagodite upute s kojima se pokreće.",
-        "start": "Pokreni",
-        "title": "Pokrenuti igru?"
-      },
       "title": "Igre",
       "unfavorite": "Ukloni iz favorita",
       "workshop": "Radionica / organizacija"
@@ -1403,11 +1389,6 @@
         "all": "Sve",
         "favorites": "Favoriti"
       },
-      "restartConfirm": {
-        "confirm": "Ponovno pokreni",
-        "message": "Jeste li sigurni da želite ponovno pokrenuti igru \"{{game}}\"? Vaš trenutni napredak bit će izgubljen.",
-        "title": "Ponovno pokretanje igre"
-      },
       "title": "Moje igre"
     },
     "myOrganization": {
@@ -1744,6 +1725,16 @@
         "own": "Moje igre",
         "public": "Javne"
       },
+      "intro": {
+        "aiNotice": "Tekstove, slike i glasove stvara AI i mogu sadržavati pogreške.",
+        "howItWorks": {
+          "adventure": "Pišete što radite, a AI nastavlja priču. Nema određenog kraja.",
+          "discussion": "Dva lika koje glumi AI razgovaraju. Slušajte ih ili se uključite u razgovor.",
+          "npc": "Razgovarate s likom kojeg glumi AI. Nema određenog kraja."
+        },
+        "madeBy": "Autor: {{organisation}}",
+        "madeInWorkshop": "Nastalo u radionici organizacije {{organisation}}"
+      },
       "launch": {
         "backToGames": "Natrag na igre",
         "cannotOpen": "Igra se ne može nastaviti",
@@ -1752,7 +1743,7 @@
         "chooseModeHint": "Razgovarajte s likom uživo ili igrajte naizmjenično, tipkanjem ili govorom.",
         "continue": "Nastavi",
         "inProgress": "Imate igru u tijeku",
-        "inProgressHint": "Nastavite tamo gdje ste stali ili počnite ispočetka.",
+        "inProgressHint": "Nastavite tamo gdje ste stali ili počnite ispočetka. Početak ispočetka zamjenjuje vašu prethodnu igru.",
         "live": "Razgovaraj uživo",
         "noPlaysLeft": "Ova poveznica više nema dostupnih igranja pa se igra ne može ponovno pokrenuti.",
         "offline": "Nije moguće povezati se s poslužiteljem igre.",
@@ -1768,7 +1759,8 @@
       "playNow": "Igraj sada",
       "selectGameTitle": "Odaberi igru",
       "start": {
-        "details": "Prilagodi postavke",
+        "changePrompts": "Promijeni upute",
+        "details": "Postavke",
         "hideDetails": "Sakrij postavke",
         "images": "Slike",
         "key": "Plaća",
