@@ -385,7 +385,7 @@ director listens and does nothing. It fits any live pipeline.
   conversation falls quiet, and the live session's idle close pauses the game.
   The player's next words end it.
 - **It thinks aloud and directs by prefix.** It runs on the tier's tooling
-  model, fast and without reasoning, one call at a time, on a log of its own:
+  model at low reasoning effort, one call at a time, on a log of its own:
   the transcript, the notices, what the player injected and its own earlier
   replies, the newest kept when the log grows long, because a character
   softens across several exchanges. What it writes is its monologue, kept on
@@ -402,6 +402,23 @@ director listens and does nothing. It fits any live pipeline.
   knowledge the character may use without saying it now; and *speech*, a line
   the character says in its own words. On GPT-Live they are the session's
   instructions, thinking and commentary, each up to 500 tokens.
+- **It answers the character's requests.** A live model hands over what it
+  cannot say at once and waits: a *request*, on a port of its own (GPT-Live's
+  delegation, a word that stays in the adapter). A request does not say what
+  it is about, and can come before the player's words are transcribed. So the
+  observer lets the transcript settle for a moment, then works the answer out
+  from the conversation in a call of its own, beside the beat. The answer is a
+  speech that quotes the request's id. The model writes notes first: the
+  language, what the character keeps back, the calculation. Only what it
+  marks as the answer is sent, so the notes never reach the player.
+  Meanwhile the watch holds back, as what it sends could contradict the
+  answer; a rules reminder still goes in.
+- **A request never stalls the conversation.** Unanswered after seven
+  seconds, or at once where nothing is wired to answer, as in NPC-Duo, the
+  live session answers it itself: the character says it cannot find that out
+  and carries on. That too is speech, as background would not be said, and
+  the character waits to speak. The live session sends each request again
+  once it is settled, with the answer, who gave it and the wait.
 - **It carries the rules where a call cannot.** In Adventure the
   youth-protection rule goes with each call; a live conversation has no
   calls to attach it to, so the director does it: when it marks the rules
@@ -421,7 +438,9 @@ director listens and does nothing. It fits any live pipeline.
   selected: whether it is thinking and for how long, how long ago each side
   spoke, what waits in the pool and for the model, directions in a row, its
   figures (fragments, beats, lines, late fragments and how late, notices,
-  calls and their time, what it sent and dropped), and its log. The beat can
+  calls and their time, what it sent and dropped, requests), and its log. A
+  request is one entry there: what the player last said, the answer, who gave
+  it and how long the character waited. The beat can
   be changed during play on a dev server.
 
 The scenario and the guardrail reach the model through separate channels of the
@@ -1176,7 +1195,8 @@ session end to end with the headless playback-engine.
   idle close and resume, cost reporting.
 - The observer: both sides of the transcript with their timing, the pool on
   its beat, silence notices, its log and model calls on the tooling model,
-  directions and background by prefix within their limit, injections typed
+  directions and background by prefix within their limit, the character's
+  requests answered, with the fallback, injections typed
   by the player passed on and logged, its state in insights.
 - The HTTP transport, the standalone launcher, and the headless playback-engine with its
   insights view.
@@ -1222,6 +1242,6 @@ session end to end with the headless playback-engine.
 - **Re-attaching to a live conversation** after a platform restart.
 - **Locking down the browser's data channel** to the commands the playback-engine needs.
 - **A veto block**, once the spec settles whether a turn can be rejected.
-- **Delegation** — a backend model beside the live conversation, where
-  outline-and-expand could run behind a voice. Fixed at session creation, and
+- **A story behind a voice** — outline-and-expand as the backend model of a
+  live conversation, in place of the observer's short answers. Fixed at session creation, and
   billed on top of the voice minutes.

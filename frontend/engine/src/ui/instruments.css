@@ -614,6 +614,8 @@ aside h2 {
 .observer-entry.direction,
 .observer-entry.background { border-left-color: var(--accent, var(--gray-7)); background: color-mix(in srgb, var(--gray-5) 12%, transparent); }
 .observer-entry.silence { border-left-color: var(--gray-5); color: var(--dim); }
+.observer-entry.request { border-left-color: #7c3aed; background: color-mix(in srgb, #7c3aed 8%, transparent); }
+.request-answer::before { content: "→ "; }
 .observer-entry.injection { border-left-color: #0891b2; }
 .observer-entry.dropped,
 .observer-entry.error { border-left-color: #d97706; }

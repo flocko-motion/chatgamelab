@@ -8,6 +8,7 @@ import type {
   BlockPrompt,
   EdgeDetail,
   NodeDetail,
+  ObserverRequest,
   ObserverState,
   Sample,
   SessionRef,
@@ -594,6 +595,9 @@ const ENTRY_TEXTS: Record<string, TextKey> = {
   conversation: "director.entryConversation",
   rules: "director.entryRules",
   absent: "director.entryAbsent",
+  request: "director.entryRequest",
+  held: "director.entryHeld",
+  speech: "director.entrySpeech",
 };
 
 /** Who an entry names: a speaker, or the kind of a hand-made injection. */
@@ -610,6 +614,22 @@ function table(rows: [string, string][]): HTMLElement {
   for (const [k, v] of rows) list.append(text("span", "k", k), text("span", "v", v));
   return list;
 }
+
+/** A request of the character's: the player's words, the answer it was given, who gave it and the wait. */
+function requestLines(request: ObserverRequest): HTMLElement[] {
+  const lines = [text("span", "sample-value", request.question || "…")];
+  if (request.answer) lines.push(text("span", "sample-value request-answer", request.answer));
+  const by = REQUEST_TEXTS[request.by];
+  if (by) lines.push(text("span", "sample-kind", filled(by, { s: seconds(request.waitedMs) })));
+  return lines;
+}
+
+/** How a request ended, by who answered it; one still open says nothing. */
+const REQUEST_TEXTS: Record<string, TextKey> = {
+  observer: "director.requestAnswered",
+  fallback: "director.requestFellBack",
+  nobody: "director.requestUnanswered",
+};
 
 /**
  * Where an observer stands: what it is doing, how long each side has been
@@ -628,11 +648,13 @@ function drawObserver(pane: HTMLElement, state: ObserverState): void {
     table([
       [
         said("director.doing"),
-        state.thinking
-          ? filled("director.thinking", { s: seconds(state.thinkingForMs) })
-          : state.standingDown
-            ? filled("director.standingDown", { s: seconds(state.absentMs) })
-            : said("director.listening"),
+        state.helping
+          ? said("director.helping")
+          : state.thinking
+            ? filled("director.thinking", { s: seconds(state.thinkingForMs) })
+            : state.standingDown
+              ? filled("director.standingDown", { s: seconds(state.absentMs) })
+              : said("director.listening"),
       ],
       [said("director.characterSpoke"), ago(state.characterAgoMs)],
       [said("director.playerSpoke"), ago(state.playerAgoMs)],
@@ -657,6 +679,10 @@ function drawObserver(pane: HTMLElement, state: ObserverState): void {
       [said("director.calls"), f.errors ? `${calls} · ${filled("director.failed", { n: f.errors })}` : calls],
       [said("director.sent"), filled("director.sentValue", { d: f.directions, b: f.backgrounds })],
       [said("director.reminders"), String(f.reminders)],
+      [
+        said("director.requests"),
+        filled("director.requestsValue", { n: f.requests, answered: f.answered, fellBack: f.fellBack }),
+      ],
       [said("director.dropped"), filled("director.droppedValue", { n: f.dropped })],
       [said("director.injected"), String(f.injected)],
     ]),
@@ -672,7 +698,9 @@ function drawObserver(pane: HTMLElement, state: ObserverState): void {
     const head = [clock(entry.at), ENTRY_TEXTS[entry.kind] ? said(ENTRY_TEXTS[entry.kind]!) : entry.kind];
     if (entry.speaker) head.push(entrySpeaker(entry.speaker));
     if (entry.late) head.push(said("director.lateMark"));
-    row.append(text("span", "sample-kind", head.join(" · ")), text("span", "sample-value", entry.text));
+    row.append(text("span", "sample-kind", head.join(" · ")));
+    if (entry.request) row.append(...requestLines(entry.request));
+    else row.append(text("span", "sample-value", entry.text));
     log.append(row);
   }
   if (!state.log?.length) log.append(text("p", "meta", said("director.empty")));

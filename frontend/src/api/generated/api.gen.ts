@@ -1241,16 +1241,19 @@ export interface ObserverEntry {
   at: string;
   kind: string;
   late?: boolean;
+  request?: ObserverRequest;
   speaker?: string;
   text: string;
 }
 
 export interface ObserverFigures {
+  answered: number;
   backgrounds: number;
   calls: number;
   directions: number;
   dropped: number;
   errors: number;
+  fellBack: number;
   flushes: number;
   fragments: number;
   injected: number;
@@ -1260,7 +1263,15 @@ export interface ObserverFigures {
   lines: number;
   quiet: number;
   reminders: number;
+  requests: number;
   silenceNotices: number;
+}
+
+export interface ObserverRequest {
+  answer: string;
+  by: string;
+  question: string;
+  waitedMs: number;
 }
 
 export interface ObserverState {
@@ -1271,6 +1282,7 @@ export interface ObserverState {
   figures: ObserverFigures;
   gapMs: number;
   held?: string;
+  helping: boolean;
   inARow: number;
   inARowLimit: number;
   log: ObserverEntry[];

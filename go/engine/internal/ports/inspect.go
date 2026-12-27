@@ -107,6 +107,9 @@ func Describe(value any) string {
 	case Injection:
 		return string(typed.Kind) + ": " + typed.Text
 	case Request:
+		if typed.By != "" {
+			return fmt.Sprintf("answered by %s after %.1f s: %s", typed.By, typed.Waited.Seconds(), typed.Answer)
+		}
 		return "the character asks for help (" + typed.ID + ")"
 	case Fragment:
 		return typed.Speaker + ": " + typed.Text

@@ -240,6 +240,7 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	observer := blocks.NewObserver("observer", blocks.ObserverConfig{
 		Tool:          cfg.Tool,
 		Brief:         directorBrief(prompts[PromptDirector], cfg.Scenario, cfg.Guardrail, cfg.Language),
+		Effort:        adapters.EffortLow,
 		RequestEffort: adapters.EffortLow,
 		RequestBrief:  requestBrief(cfg.Scenario, cfg.Guardrail, cfg.Language),
 		// The rules at risk reach the character whole, as its own knowledge.

@@ -2332,20 +2332,23 @@ type NotificationsResp struct {
 
 // ObserverEntry defines model for ObserverEntry.
 type ObserverEntry struct {
-	At      time.Time `json:"at"`
-	Kind    string    `json:"kind"`
-	Late    *bool     `json:"late,omitempty"`
-	Speaker *string   `json:"speaker,omitempty"`
-	Text    string    `json:"text"`
+	At      time.Time        `json:"at"`
+	Kind    string           `json:"kind"`
+	Late    *bool            `json:"late,omitempty"`
+	Request *ObserverRequest `json:"request,omitempty"`
+	Speaker *string          `json:"speaker,omitempty"`
+	Text    string           `json:"text"`
 }
 
 // ObserverFigures defines model for ObserverFigures.
 type ObserverFigures struct {
+	Answered       int `json:"answered"`
 	Backgrounds    int `json:"backgrounds"`
 	Calls          int `json:"calls"`
 	Directions     int `json:"directions"`
 	Dropped        int `json:"dropped"`
 	Errors         int `json:"errors"`
+	FellBack       int `json:"fellBack"`
 	Flushes        int `json:"flushes"`
 	Fragments      int `json:"fragments"`
 	Injected       int `json:"injected"`
@@ -2355,7 +2358,16 @@ type ObserverFigures struct {
 	Lines          int `json:"lines"`
 	Quiet          int `json:"quiet"`
 	Reminders      int `json:"reminders"`
+	Requests       int `json:"requests"`
 	SilenceNotices int `json:"silenceNotices"`
+}
+
+// ObserverRequest defines model for ObserverRequest.
+type ObserverRequest struct {
+	Answer   string `json:"answer"`
+	By       string `json:"by"`
+	Question string `json:"question"`
+	WaitedMs int    `json:"waitedMs"`
 }
 
 // ObserverState defines model for ObserverState.
@@ -2367,6 +2379,7 @@ type ObserverState struct {
 	Figures        ObserverFigures `json:"figures"`
 	GapMs          int             `json:"gapMs"`
 	Held           *string         `json:"held,omitempty"`
+	Helping        bool            `json:"helping"`
 	InARow         int             `json:"inARow"`
 	InARowLimit    int             `json:"inARowLimit"`
 	Log            []ObserverEntry `json:"log"`

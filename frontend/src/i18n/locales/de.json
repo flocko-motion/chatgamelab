@@ -2662,7 +2662,16 @@
       "quietReplies": "nichts zu tun",
       "gap": "Aufrufe höchstens alle",
       "reminders": "an die Regeln erinnert",
-      "entryRules": "Regeln gesendet"
+      "entryRules": "Regeln gesendet",
+      "helping": "hilft der Figur",
+      "requests": "Bitten um Hilfe",
+      "requestsValue": "{{n}} · {{answered}} beantwortet · {{fellBack}} zu spät",
+      "entryRequest": "Figur fragt die Regie",
+      "entryHeld": "Anweisung wartet auf eine Pause",
+      "entrySpeech": "Sprechtext gesendet",
+      "requestAnswered": "von der Regie beantwortet nach {{s}}",
+      "requestFellBack": "keine Antwort rechtzeitig · nach {{s}} ohne Regie weitergemacht",
+      "requestUnanswered": "das Gespräch endete vorher"
     },
     "relay": {
       "connecting": "Relay: läuft nicht",

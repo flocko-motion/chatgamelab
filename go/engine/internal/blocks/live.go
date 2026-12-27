@@ -357,8 +357,9 @@ func (b *LiveSession) RequiredOutputs() []ports.Kind {
 	return []ports.Kind{ports.KindAudio, ports.KindStream}
 }
 
-// RequestOutPort carries the character's requests for help. Each is answered
-// by an injection quoting its id; wired nowhere, the block answers at once.
+// RequestOutPort carries the character's requests for help, each again once
+// it is settled. Each is answered by an injection quoting its id; wired
+// nowhere, the block answers at once.
 func (b *LiveSession) RequestOutPort() <-chan ports.Request {
 	b.mu.Lock()
 	b.requestsWired = true
@@ -858,7 +859,7 @@ func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
 			wired := b.requestsWired
 			b.mu.Unlock()
 			if !wired {
-				b.assist(ctx, conn, open, r.ID, "the fallback, as nobody is there to ask", assistFallback)
+				b.assist(ctx, conn, open, r.ID, ports.AnsweredByFallback, assistFallback)
 				continue
 			}
 			b.requests.Send(r)
@@ -870,14 +871,14 @@ func (b *LiveSession) instruct(ctx context.Context, conn adapters.LiveConn) {
 			})
 		case id := <-overdue:
 			if _, waiting := open[id]; waiting {
-				b.assist(ctx, conn, open, id, "the fallback, as no answer came in time", assistFallback)
+				b.assist(ctx, conn, open, id, ports.AnsweredByFallback, assistFallback)
 			}
 		case in, alive := <-b.injected:
 			if !alive {
 				return
 			}
 			if in.Request != "" {
-				b.assist(ctx, conn, open, in.Request, "the observer", in.Text)
+				b.assist(ctx, conn, open, in.Request, ports.AnsweredByObserver, in.Text)
 				continue
 			}
 			if in.To != "" && b.Seat != "" && in.To != b.Seat {
@@ -899,7 +900,7 @@ const assistFallback = "I cannot find that out for certain just now, so I give m
 
 // assist answers an open request and closes it; one answered already keeps
 // its first answer.
-func (b *LiveSession) assist(ctx context.Context, conn adapters.LiveConn, open map[string]time.Time, id, by, text string) {
+func (b *LiveSession) assist(ctx context.Context, conn adapters.LiveConn, open map[string]time.Time, id string, by ports.Answerer, text string) {
 	since, waiting := open[id]
 	if !waiting {
 		b.journal.Note(b.name, "answer-late", fmt.Sprintf("%s: %s: %s", id, by, text))
@@ -911,7 +912,9 @@ func (b *LiveSession) assist(ctx context.Context, conn adapters.LiveConn, open m
 		return
 	}
 	b.stir()
-	b.journal.Note(b.name, "request-answered", fmt.Sprintf("%s after %.1f s by %s: %s", id, time.Since(since).Seconds(), by, text))
+	waited := time.Since(since)
+	b.requests.Send(ports.Request{ID: id, At: since, By: by, Answer: text, Waited: waited})
+	b.journal.Note(b.name, "request-answered", fmt.Sprintf("%s after %.1f s by the %s: %s", id, waited.Seconds(), by, text))
 }
 
 // typedLine hands the conversation a line the player typed. It joins the

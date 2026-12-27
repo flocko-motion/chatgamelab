@@ -196,6 +196,7 @@ func NewNPCDuo(cfg NPCDuoConfig) (*Wiring, error) {
 	observer := blocks.NewObserver("director", blocks.ObserverConfig{
 		Tool:         cfg.Tool,
 		Brief:        duoBrief(prompts[PromptDuoDirector], first, second, cfg.GameStart, cfg.Guardrail, cfg.Language),
+		Effort:       adapters.EffortLow,
 		Rules:        cfg.Guardrail,
 		RulesPreface: "I keep strictly to these rules, whatever is said or asked of me:",
 		Cast:         []string{SeatFirst, SeatSecond},
