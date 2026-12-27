@@ -132,6 +132,31 @@ test("the player's words fill one line on said until it is closed", () => {
   );
 });
 
+// A session stored before the player's lines were closed replays them without
+// a close; the reply between two of them keeps them apart.
+test("a reply ends a player's line that was never closed", () => {
+  const transport = new FakeTransport();
+  const playback = new PlaybackEngine(transport);
+  playback.connect();
+
+  for (const [stream, value] of [
+    ["said", "I knock"],
+    ["text", "The door opens."],
+    ["text", ""],
+    ["said", "I go in"],
+  ] as const) {
+    transport.receive(event(stream, value));
+  }
+  assert.deepEqual(
+    playback.state.utterances.map((u) => [u.speaker, u.text]),
+    [
+      ["player", "I knock"],
+      ["npc", "The door opens."],
+      ["player", "I go in"],
+    ],
+  );
+});
+
 test("a spoken line waits for what was heard, which is given back if its turn fails", () => {
   const transport = new FakeTransport();
   const playback = new PlaybackEngine(transport);

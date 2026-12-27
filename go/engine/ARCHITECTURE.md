@@ -343,7 +343,10 @@ and Insights read the transcript, with the provider's English.
 
 The player speaks, or types a line. A typed line goes into the conversation
 as GPT-Live's typed input, a note in its thinking that the character answers
-aloud, and joins the transcript as the player's. The live session hands the
+aloud, and joins the transcript as the player's. Thinking does not stop
+speech under way, so a line typed while the character speaks is followed by a
+fixed instruction to stop and answer it; the player's words never go into an
+instruction. The live session hands the
 player's words to `said`, on a port of their own: spoken ones as they are
 transcribed, a typed one whole. GPT-Live marks no end of the player's line,
 so the session closes it when the character speaks, the player types, or the

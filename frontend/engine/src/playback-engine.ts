@@ -422,7 +422,11 @@ export class PlaybackEngine {
         if (event.Value === "") this.#closeOpen();
         else if (event.Value === TEXT_DISCARD) this.#discard();
         else if (event.Value.startsWith(TEXT_REPLACE)) this.#replace(event.Value.slice(TEXT_REPLACE.length));
-        else this.#extend(event.Value);
+        else {
+          // A reply ends the player's line, which a history kept before lines were closed leaves open.
+          this.#closeSaying();
+          this.#extend(event.Value);
+        }
         // Something answered, so a fault reported earlier has passed.
         this.state.fault = null;
         break;
@@ -734,6 +738,12 @@ export class PlaybackEngine {
     this.state.hearing = this.#clips > 0;
   }
 
+  /** Ends the player's line still filling in, if there is one. */
+  #closeSaying(): void {
+    if (this.#saying) this.#saying.complete = true;
+    this.#saying = null;
+  }
+
   /**
    * A line of the player's, typed or as the engine heard it, filling in like
    * the character's and closed by an empty delta: a typed line and one heard
@@ -745,8 +755,7 @@ export class PlaybackEngine {
    */
   #applySaid(delta: string): void {
     if (delta === "") {
-      if (this.#saying) this.#saying.complete = true;
-      this.#saying = null;
+      this.#closeSaying();
       return;
     }
     if (this.#saying) {

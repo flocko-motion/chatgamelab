@@ -218,7 +218,7 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	outText := blocks.NewPlayerOutputStream("out-text", "text")
 	// The player's lines, spoken ones as they are transcribed and typed ones
 	// whole, so the player sees what the character took in.
-	outSaid := blocks.NewPlayerOutputText("out-said", "said")
+	outSaid := blocks.NewPlayerOutputStream("out-said", "said")
 	// The character's sounds, named in English in the transcript, reach the
 	// player in the game's language; the director reads them as they came.
 	sounds := newCharacterSounds(cfg.Tool, prompts, cfg.Language, "sounds")

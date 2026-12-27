@@ -125,7 +125,7 @@ func (c *liveConn) SayAloud(_ context.Context, text string) error {
 }
 
 // Typed is answered at once, marked so a test can tell it from the script.
-func (c *liveConn) Typed(_ context.Context, text string) error {
+func (c *liveConn) Typed(_ context.Context, text string, _ bool) error {
 	c.say("(answers the typed line: " + text + ")")
 	return nil
 }

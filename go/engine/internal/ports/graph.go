@@ -198,11 +198,11 @@ func (g *Graph) ConnectSecondaryTextOut(src SecondaryTextOut, dst TextIn) {
 }
 
 // ConnectPlayerLines wires the player's words, as a conversation understood
-// them, into a block's text input.
-func (g *Graph) ConnectPlayerLines(src PlayerLinesOut, dst TextIn) {
+// them, into a block that takes streamed text.
+func (g *Graph) ConnectPlayerLines(src PlayerLinesOut, dst StreamIn) {
 	stream := src.PlayerLinesOutPort()
-	g.connect(src, dst, KindText, func(ctx context.Context, seen func(any)) {
-		go pumpChan(ctx, stream, dst.TextInPort(), seen)
+	g.connect(src, dst, KindStream, func(ctx context.Context, seen func(any)) {
+		go pumpChan(ctx, stream, dst.StreamInPort(), seen)
 	})
 }
 

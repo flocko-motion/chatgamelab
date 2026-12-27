@@ -168,7 +168,7 @@ The player talks with one character, live or in rounds.
 
 ==== NPC-Live
 
-The player talks by voice with one character, and may type a line instead.
+The player talks by voice with one character.
 
 - *The player sees the game first.* The game's picture from the gallery
   appears at once, then the character speaks first: its opening words are
@@ -176,18 +176,13 @@ The player talks by voice with one character, and may type a line instead.
 - *The character holds its line.* It stays in character through a long
   conversation and keeps to what the scenario says it must not concede. When it
   starts to drift or give way, it is pulled back.
-- *The conversation is a transcript* of both sides. The character's lines
-  lead; the player's own words appear quieter, filling in as they speak, so
-  they see what was understood. A switch beside push-to-talk hides them, as
-  on a screen the whole class sees; the browser remembers the choice.
+- *The conversation is a transcript* of both sides; the player can hide their
+  own words.
 - *An idle conversation pauses* once the player has said nothing for a while.
   The player resumes it
   with one press, and the character carries on where it left off. Reloading the
   page carries on too, and so does a dropped connection, by itself.
-- *The player speaks, or types.* A keyboard button opens a text field in
-  the bar; a typed line shows as the player's, and the character answers it
-  aloud. The microphone is shut while the field is open. A player without a
-  microphone plays by typing, with the field open from the start.
+- *The player speaks or types*, so playing needs no microphone.
 - *Push-to-talk is the player's choice*, for a loud room: the character then
   hears the player only while they hold to talk, and speaking up interrupts it
   as always. The browser remembers the choice, and the game's link can set it,

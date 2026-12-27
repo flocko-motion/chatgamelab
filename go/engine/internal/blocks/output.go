@@ -42,8 +42,7 @@ func (r *recorder) record(ctx context.Context, v string) bool {
 	}
 }
 
-// PlayerOutputText puts text on a stream that fills in: deltas, an empty
-// string closing each line.
+// PlayerOutputText is the text sink for whole texts, one a value.
 type PlayerOutputText struct {
 	recorder
 	in ports.TextInput
@@ -55,8 +54,8 @@ func NewPlayerOutputText(name, stream string) *PlayerOutputText {
 	return &PlayerOutputText{recorder: newRecorder(name, stream), in: make(ports.TextInput, 64)}
 }
 
-// NewPlayerOutputLines takes whole lines and closes each, so a source that
-// sends lines feeds a stream that fills in.
+// NewPlayerOutputLines takes whole lines and closes each, for a stream that
+// fills in where another genre's source streams its lines.
 func NewPlayerOutputLines(name, stream string) *PlayerOutputText {
 	b := NewPlayerOutputText(name, stream)
 	b.lines = true

@@ -56,7 +56,10 @@ func (c *scriptedConn) SayAloud(_ context.Context, text string) error {
 	c.calls <- "say: " + text
 	return nil
 }
-func (c *scriptedConn) Typed(_ context.Context, text string) error {
+func (c *scriptedConn) Typed(_ context.Context, text string, speaking bool) error {
+	if speaking {
+		text += " (cutting in)"
+	}
 	c.calls <- "typed: " + text
 	return nil
 }

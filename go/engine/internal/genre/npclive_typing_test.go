@@ -87,6 +87,37 @@ func TestNPCLiveShowsWhatThePlayerSaid(t *testing.T) {
 	}
 }
 
+// A line typed while the character speaks cuts in; one typed into a silence
+// has nothing to cut into.
+func TestNPCLiveTypedLineCutsIn(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+
+	live := newScriptedLive()
+	w := hangupWiring(t, live)
+	said := streamOf(w, "said")
+	invites := w.Live.Invitations()
+	w.Graph.Start(ctx)
+	nextInvitation(t, invites)
+	connect(t, ctx, w)
+	c := nextConversation(t, live)
+
+	w.Say("hello")
+	awaitCall(t, c, "typed: hello")
+	next(t, said)
+	next(t, said)
+
+	c.events <- adapters.LiveEvent{Kind: adapters.EventText, Speaker: adapters.SpeakerPlayer, Text: "Well"}
+	next(t, said)
+	c.events <- adapters.LiveEvent{Kind: adapters.EventText, Speaker: adapters.SpeakerCharacter, Text: "As I was"}
+	// The player's line closes just before the character counts as speaking.
+	next(t, said)
+	c.events <- adapters.LiveEvent{Kind: adapters.EventText, Speaker: adapters.SpeakerPlayer, Text: "wait"}
+	next(t, said)
+	w.Say("stop")
+	awaitCall(t, c, "typed: stop (cutting in)")
+}
+
 // awaitCall waits until the conversation is told call, past whatever else it was told.
 func awaitCall(t *testing.T, c *scriptedConn, call string) {
 	t.Helper()

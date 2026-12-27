@@ -70,10 +70,9 @@ type recorder struct {
 	// reloaded page would be neither useful nor cheap.
 	history []SessionEvent
 
-	// open is the utterance still streaming, kept whole once closed;
-	// openPartner the second character's, where a genre has two.
-	open        strings.Builder
-	openPartner strings.Builder
+	// open is the utterance still streaming on each of spokenStreams, kept
+	// whole once closed.
+	open map[string]*strings.Builder
 	// name is what the utterance on the text stream opened with, until it closes.
 	name string
 
@@ -81,6 +80,10 @@ type recorder struct {
 	// on its way when the game ended belongs before it.
 	over *SessionEvent
 }
+
+// spokenStreams are the streams whose utterances fill in piece by piece, in
+// the order one still open is told: the player's line comes before the reply.
+var spokenStreams = []string{"said", "text", "text-b"}
 
 // historyStreams is what a reload needs to redraw the conversation.
 var historyStreams = map[string]bool{
@@ -104,7 +107,11 @@ var historyStreams = map[string]bool{
 const historyLimit = 2000
 
 func newRecorder() *recorder {
-	return &recorder{phases: map[string]string{}, props: map[string]string{}}
+	open := make(map[string]*strings.Builder, len(spokenStreams))
+	for _, stream := range spokenStreams {
+		open[stream] = &strings.Builder{}
+	}
+	return &recorder{phases: map[string]string{}, props: map[string]string{}, open: open}
 }
 
 // record keeps a history event and returns what it kept, to store in order.
@@ -121,11 +128,7 @@ func (r *recorder) record(e SessionEvent) []SessionEvent {
 		return []SessionEvent{e}
 	}
 	kept := []SessionEvent{e}
-	if e.Stream == "text" || e.Stream == "text-b" {
-		open := &r.open
-		if e.Stream == "text-b" {
-			open = &r.openPartner
-		}
+	if open, spoken := r.open[e.Stream]; spoken {
 		if name, opens := ports.Piece(e.Value).Opens(); opens && e.Stream == "text" {
 			r.name = name
 			return nil
@@ -140,22 +143,37 @@ func (r *recorder) record(e SessionEvent) []SessionEvent {
 			open.Reset()
 			return nil
 		case "":
-			if open.Len() == 0 {
-				return nil
-			}
-			kept = []SessionEvent{{Stream: e.Stream, Value: open.String()}, e}
-			if e.Stream == "text" && r.name != "" {
-				kept = append([]SessionEvent{{Stream: "text", Value: TextOpen + r.name}}, kept...)
-				r.name = ""
-			}
-			open.Reset()
+			kept = r.finish(e.Stream)
 		default:
+			kept = nil
+			if e.Stream == "said" && open.Len() == 0 {
+				// The player's line ends the reply before it, as on the page, so
+				// the history tells the conversation in the order it was had.
+				kept = append(r.finish("text"), r.finish("text-b")...)
+			}
 			open.WriteString(e.Value)
-			return nil
 		}
 	}
 	r.history = append(r.history, kept...)
 	r.trim()
+	return kept
+}
+
+// finish ends the utterance open on a stream and returns it as the history
+// keeps it: its name, its text, the close. Nothing open is nothing kept.
+// Called with mu held.
+func (r *recorder) finish(stream string) []SessionEvent {
+	open := r.open[stream]
+	if open.Len() == 0 {
+		return nil
+	}
+	var kept []SessionEvent
+	if stream == "text" && r.name != "" {
+		kept = append(kept, SessionEvent{Stream: stream, Value: TextOpen + r.name})
+		r.name = ""
+	}
+	kept = append(kept, SessionEvent{Stream: stream, Value: open.String()}, SessionEvent{Stream: stream})
+	open.Reset()
 	return kept
 }
 
@@ -202,9 +220,9 @@ func (r *recorder) unfinished() []SessionEvent {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	var out []SessionEvent
-	for _, e := range []SessionEvent{{Stream: "text", Value: r.open.String()}, {Stream: "text-b", Value: r.openPartner.String()}} {
-		if e.Value != "" {
-			out = append(out, e)
+	for _, stream := range spokenStreams {
+		if text := r.open[stream].String(); text != "" {
+			out = append(out, SessionEvent{Stream: stream, Value: text})
 		}
 	}
 	return out
