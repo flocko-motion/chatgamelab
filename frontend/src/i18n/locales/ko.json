@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "이 사이트에서 제공하는 플레이 방식입니다. 꺼진 방식으로는 새 게임이 시작되지 않습니다. 이미 만든 게임은 그대로 남고, 진행 중인 세션은 계속할 수 있습니다.",
+        "extras": {
+          "avatar": "아바타(실험적)"
+        },
         "title": "장르"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "워크숍 설정"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "닫는 속도",
+      "head": "머리",
+      "jawGain": "작은 소리에서의 턱",
+      "jawMax": "턱을 벌리는 최대 정도",
+      "leadMs": "음성 지연(ms)",
+      "openRate": "여는 속도",
+      "reset": "초기화",
+      "scale": "입술 움직임 세기",
+      "softness": "모양 섞기",
+      "title": "아바타의 입술"
+    },
     "blocks": {
       "adapted-style": "스타일",
       "cast": "목소리 배정",
@@ -2526,6 +2541,7 @@
       "waiting": "응답을 기다리는 중"
     },
     "display": {
+      "avatar": "아바타(실험적)",
       "conversation": "표시",
       "dialogue": "대화",
       "subtitles": "자막"

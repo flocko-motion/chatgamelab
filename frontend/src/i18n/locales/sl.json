@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Katere načine igranja ponuja to spletno mesto. Kar je izklopljeno, ne začne nobene nove igre; že ustvarjene igre ostanejo, seje v teku pa je mogoče nadaljevati.",
+        "extras": {
+          "avatar": "Avatar (poskusno)"
+        },
         "title": "Žanri"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Nastavitve delavnice"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Hitrost zapiranja",
+      "head": "Glava",
+      "jawGain": "Čeljust pri tihih zvokih",
+      "jawMax": "Največje odprtje čeljusti",
+      "leadMs": "Zakasnitev glasu (ms)",
+      "openRate": "Hitrost odpiranja",
+      "reset": "Ponastavi",
+      "scale": "Moč gibanja ustnic",
+      "softness": "Prelivanje oblik",
+      "title": "Ustnice avatarja"
+    },
     "blocks": {
       "adapted-style": "Slog",
       "cast": "Dodeli glasove",
@@ -2526,6 +2541,7 @@
       "waiting": "čaka na odziv"
     },
     "display": {
+      "avatar": "Avatar (poskusno)",
       "conversation": "Prikaz",
       "dialogue": "Dialog",
       "subtitles": "Podnapisi"

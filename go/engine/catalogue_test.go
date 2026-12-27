@@ -151,14 +151,14 @@ func TestPickSubgenreLeavesOutHalvesSwitchedOff(t *testing.T) {
 // Every half stays listed, as existing games need its details; one switched
 // off is marked, and the genre needs what its other half does.
 func TestGenreListMarksHalvesSwitchedOff(t *testing.T) {
-	for _, info := range GenreList() {
+	for _, info := range GenreList(nil) {
 		for _, half := range info.Subgenres {
 			if !half.Available {
 				t.Errorf("%s is not available with nothing switched off", half.ID)
 			}
 		}
 	}
-	for _, info := range GenreList(SubgenreNPCRounds, SubgenreDiscussionLive) {
+	for _, info := range GenreList(Switches{"npc-rounds": false, "discussion-live": false}) {
 		switch info.ID {
 		case GenreNPC:
 			if len(info.Subgenres) != 2 || !info.Subgenres[0].Available || info.Subgenres[1].Available {
@@ -343,7 +343,7 @@ func TestCatalogueProblemsFindsEachFault(t *testing.T) {
 // drawn in; an Adventure has all of them, and its narrator a voice.
 func TestGenresNameTheirFields(t *testing.T) {
 	fields := map[Genre][]GameField{}
-	for _, g := range GenreList() {
+	for _, g := range GenreList(nil) {
 		fields[g.ID] = g.Fields
 	}
 	npc := fields[GenreNPC]
@@ -361,7 +361,7 @@ func TestGenresNameTheirFields(t *testing.T) {
 // GET genres lists each genre with its halves, the toggles each needs and
 // its prompts; a genre needs what all its halves need.
 func TestGenreListShowsThePairs(t *testing.T) {
-	list := GenreList()
+	list := GenreList(nil)
 	var npc *GenreInfo
 	for i := range list {
 		if list[i].ID == GenreNPC {
@@ -408,7 +408,7 @@ func TestGenresNameTheirVoiceSlots(t *testing.T) {
 		GenreNPC:        {{Name: "character", Choices: own}},
 		GenreDiscussion: {{Name: "a", Choices: builtin}, {Name: "b", Choices: builtin}},
 	}
-	for _, info := range GenreList() {
+	for _, info := range GenreList(nil) {
 		if !reflect.DeepEqual(info.VoiceSlots, want[info.ID]) {
 			t.Errorf("%s voice slots = %+v, want %+v", info.ID, info.VoiceSlots, want[info.ID])
 		}

@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "このサイトで提供する遊び方です。オフにしたものでは新しいゲームを開始できません。作成済みのゲームは残り、進行中のセッションは続けられます。",
+        "extras": {
+          "avatar": "アバター（試験的）"
+        },
         "title": "ジャンル"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "ワークショップ設定"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "閉じる速さ",
+      "head": "頭部",
+      "jawGain": "小さな音でのあごの動き",
+      "jawMax": "あごの最大の開き",
+      "leadMs": "声の遅れ（ミリ秒）",
+      "openRate": "開く速さ",
+      "reset": "リセット",
+      "scale": "唇の動きの強さ",
+      "softness": "形のなめらかさ",
+      "title": "アバターの唇"
+    },
     "blocks": {
       "adapted-style": "スタイル",
       "cast": "声を割り当てる",
@@ -2526,6 +2541,7 @@
       "waiting": "応答待ち"
     },
     "display": {
+      "avatar": "アバター（試験的）",
       "conversation": "表示",
       "dialogue": "会話",
       "subtitles": "字幕"

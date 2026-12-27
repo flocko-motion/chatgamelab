@@ -1,6 +1,7 @@
 package testing
 
 import (
+	"slices"
 	"testing"
 
 	"cgl/testing/testutil"
@@ -9,8 +10,9 @@ import (
 )
 
 // GenreSwitchesTestSuite checks what the site offers of the genres (#738):
-// the admin switches each half, live or rounds, on and off. Off, nothing new
-// starts in it, and nothing that exists is lost.
+// the admin switches each half, live or rounds, on and off, and each extra of
+// a half, such as the avatar (#745). Off, nothing new starts in it, and
+// nothing that exists is lost.
 type GenreSwitchesTestSuite struct {
 	testutil.BaseSuite
 }
@@ -21,14 +23,28 @@ func TestGenreSwitchesSuite(t *testing.T) {
 	suite.Run(t, s)
 }
 
-// Every half is on again after a test, as the tests share the site.
+// Every switch is back at its default after a test, as the tests share the
+// site.
 func (s *GenreSwitchesTestSuite) TearDownTest() {
-	s.switchHalves(true, "adventure-rounds", "npc-live", "npc-rounds", "discussion-live")
+	s.switches(true, "adventure-rounds", "npc-live", "npc-rounds", "discussion-live")
+	s.switches(false, "npc-live.avatar")
 }
 
-func (s *GenreSwitchesTestSuite) switchHalves(on bool, halves ...string) testutil.SystemSettings {
+func (s *GenreSwitchesTestSuite) switches(on bool, ids ...string) testutil.SystemSettings {
 	s.T().Helper()
-	return Must(s.DevUser().SwitchHalves(on, halves...))
+	return Must(s.DevUser().Switch(on, ids...))
+}
+
+// off is the switches that are off in the settings, in order.
+func off(settings testutil.SystemSettings) []string {
+	ids := []string{}
+	for id, on := range settings.Switches {
+		if !on {
+			ids = append(ids, id)
+		}
+	}
+	slices.Sort(ids)
+	return ids
 }
 
 // player is a fresh player with a key that runs every genre, and a game of
@@ -56,26 +72,26 @@ func (s *GenreSwitchesTestSuite) offered(user *testutil.UserClient) []string {
 
 // A site offers every half until its admin switches one off, which leaves
 // the others as they are.
-func (s *GenreSwitchesTestSuite) TestEverythingIsOnUntilTheAdminSwitchesItOff() {
+func (s *GenreSwitchesTestSuite) TestEveryHalfIsOnUntilTheAdminSwitchesItOff() {
 	user, _ := s.player()
-	s.Empty(Must(s.DevUser().GetSystemSettings()).SwitchedOffHalves)
+	s.Equal([]string{"npc-live.avatar"}, off(Must(s.DevUser().GetSystemSettings())), "an experimental extra is off")
 	s.Equal([]string{"adventure-rounds", "npc-live", "npc-rounds", "discussion-live"}, s.offered(user))
 
-	s.switchHalves(false, "npc-live")
-	s.ElementsMatch([]string{"npc-live", "discussion-live"}, s.switchHalves(false, "discussion-live").SwitchedOffHalves)
+	s.switches(false, "npc-live")
+	s.Equal([]string{"discussion-live", "npc-live", "npc-live.avatar"}, off(s.switches(false, "discussion-live")))
 	s.Equal([]string{"adventure-rounds", "npc-rounds"}, s.offered(user))
 
-	s.Equal([]string{"discussion-live"}, s.switchHalves(true, "npc-live").SwitchedOffHalves)
+	s.Equal([]string{"discussion-live", "npc-live.avatar"}, off(s.switches(true, "npc-live")))
 }
 
-// Only the admin switches, and only halves there are.
+// Only the admin switches, and only what the genres have.
 func (s *GenreSwitchesTestSuite) TestOnlyTheAdminSwitches() {
 	user, _ := s.player()
-	_, err := user.SwitchHalves(false, "npc-live")
+	_, err := user.Switch(false, "npc-live")
 	s.Forbidden(err)
-	_, err = s.DevUser().SwitchHalves(false, "npc-live", "chess-live")
+	_, err = s.DevUser().Switch(false, "npc-live", "chess-live")
 	s.Refused(err, testutil.CodeValidation)
-	s.Empty(Must(s.DevUser().GetSystemSettings()).SwitchedOffHalves, "all or none")
+	s.Equal([]string{"npc-live.avatar"}, off(Must(s.DevUser().GetSystemSettings())), "all or none")
 }
 
 // With one half off, a game plays in the other: the start panel has no
@@ -83,7 +99,7 @@ func (s *GenreSwitchesTestSuite) TestOnlyTheAdminSwitches() {
 func (s *GenreSwitchesTestSuite) TestWithOneHalfOffAGamePlaysInTheOther() {
 	user, game := s.player()
 	for off, other := range map[string]string{"live": "rounds", "rounds": "live"} {
-		s.switchHalves(false, "npc-"+off)
+		s.switches(false, "npc-"+off)
 
 		s.Equal(testutil.Playable, Must(user.ReadGame(game)).Playability)
 		halves := Must(user.GamePlayOptions(game)).Offers[0].Option.Halves
@@ -94,7 +110,7 @@ func (s *GenreSwitchesTestSuite) TestWithOneHalfOffAGamePlaysInTheOther() {
 			id := Must(user.CreateSession(testutil.ForGame(game).InMode(asked)))
 			s.Equal("npc-"+other, Must(user.SessionTopology(id)).Name, "asked for %q", asked)
 		}
-		s.switchHalves(true, "npc-"+off)
+		s.switches(true, "npc-"+off)
 	}
 }
 
@@ -104,7 +120,7 @@ func (s *GenreSwitchesTestSuite) TestAGameOfAGenreSwitchedOffStaysButDoesNotStar
 	user, game := s.player()
 	key := Must(user.AddApiKey(testutil.Unique("mock-share"), "Share key", "mock"))
 	link := Must(user.CreateGameShare(game, key.Id.String(), nil)).Token
-	s.switchHalves(false, "npc-live", "npc-rounds")
+	s.switches(false, "npc-live", "npc-rounds")
 
 	s.Equal(testutil.CodeSwitchedOff, Must(user.ReadGame(game)).Playability)
 	// A game file carries its genre; it is stored as ever.
@@ -129,7 +145,7 @@ func (s *GenreSwitchesTestSuite) TestTheSwitchIsTheReasonEvenWithoutAKey() {
 	game := Must(user.UploadGame("bridge-troll")).Id.String()
 	s.Equal(testutil.CodeNoKey, Must(user.ReadGame(game)).Playability)
 
-	s.switchHalves(false, "npc-live", "npc-rounds")
+	s.switches(false, "npc-live", "npc-rounds")
 	s.Equal(testutil.CodeSwitchedOff, Must(user.ReadGame(game)).Playability)
 }
 
@@ -139,10 +155,33 @@ func (s *GenreSwitchesTestSuite) TestASessionGoesOnInAHalfSwitchedOffSince() {
 	user, game := s.player()
 	id := Must(user.CreateSession(testutil.ForGame(game).InMode("rounds")))
 	Must(user.SettledState(id))
-	s.switchHalves(false, "npc-live", "npc-rounds")
+	s.switches(false, "npc-live", "npc-rounds")
 
 	s.NoError(user.Say(id, "Good evening, troll."))
 	s.RestartBackend()
 	s.Equal("npc-rounds", Must(user.SessionTopology(id)).Name)
 	s.NoError(user.Say(id, "Are you still there?"))
+}
+
+// The avatar is one more way to show a live conversation, for sessions that
+// start while it is on; one under way keeps what it started with.
+func (s *GenreSwitchesTestSuite) TestTheAvatarIsOfferedOnlyWhileItIsOn() {
+	user, game := s.player()
+	displays := func(id string) []string {
+		s.T().Helper()
+		options := Must(user.SessionTopology(id)).Display
+		s.Require().NotNil(options)
+		s.Require().Len(*options, 1)
+		return (*options)[0].Values
+	}
+	start := func() string { return Must(user.CreateSession(testutil.ForGame(game).InMode("live"))) }
+
+	s.Equal([]string{"subtitles", "dialogue"}, displays(start()))
+	s.switches(true, "npc-live.avatar")
+	with := start()
+	s.Equal([]string{"subtitles", "dialogue", "avatar"}, displays(with))
+
+	s.switches(false, "npc-live.avatar")
+	s.RestartBackend()
+	s.Equal([]string{"subtitles", "dialogue", "avatar"}, displays(with))
 }

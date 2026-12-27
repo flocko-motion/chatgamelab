@@ -93,7 +93,7 @@ func TestBlockDetailListsItsPrompts(t *testing.T) {
 // Each half of a genre lists its own prompts by name, as a launch that
 // adapts them needs them.
 func TestGenresListTheirPrompts(t *testing.T) {
-	for _, info := range engine.GenreList() {
+	for _, info := range engine.GenreList(nil) {
 		for _, half := range info.Subgenres {
 			if len(half.Prompts) == 0 {
 				t.Errorf("%s lists no prompts", half.ID)

@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Které způsoby hraní tento web nabízí. Co je vypnuté, v tom nezačne žádná nová hra; již vytvořené hry zůstanou a v rozehraných relacích lze pokračovat.",
+        "extras": {
+          "avatar": "Avatar (experimentální)"
+        },
         "title": "Žánry"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Nastavení workshopu"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Rychlost zavírání",
+      "head": "Hlava",
+      "jawGain": "Čelist při tichých zvucích",
+      "jawMax": "Největší otevření čelisti",
+      "leadMs": "Zpoždění hlasu (ms)",
+      "openRate": "Rychlost otevírání",
+      "reset": "Obnovit výchozí",
+      "scale": "Síla pohybu rtů",
+      "softness": "Prolínání tvarů",
+      "title": "Rty avatara"
+    },
     "blocks": {
       "adapted-style": "Styl",
       "cast": "Obsadit hlasy",
@@ -2526,6 +2541,7 @@
       "waiting": "čeká na režii"
     },
     "display": {
+      "avatar": "Avatar (experimentální)",
       "conversation": "Zobrazení",
       "dialogue": "Dialog",
       "subtitles": "Titulky"

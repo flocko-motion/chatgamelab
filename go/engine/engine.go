@@ -164,6 +164,10 @@ type SessionSpec struct {
 	// and the theme keep the game's names. A name without one shows as it is.
 	StatusLabels map[string]string `json:"statusLabels,omitempty"`
 
+	// Extras are the names of the half's extras this session has, such as
+	// ExtraAvatar, as the platform's switches stood when it started.
+	Extras []string `json:"extras,omitempty"`
+
 	// InitPrompt is the game's starting message. NPC-Live's gate sends it once
 	// preparation is done, so the character speaks first; Adventure's System
 	// Message carries it as how the game starts.
@@ -1318,6 +1322,7 @@ func (s *Session) wire(spec SessionSpec, platform Platform) (*genre.Wiring, erro
 			InitPrompt:     spec.initPrompt(),
 			PromptOverride: spec.PromptOverride,
 			IdleAfter:      spec.idleAfter(),
+			Avatar:         slices.Contains(spec.Extras, ExtraAvatar),
 		})
 	case SubgenreNPCRounds:
 		return genre.NewNPCRounds(genre.NPCRoundsConfig{

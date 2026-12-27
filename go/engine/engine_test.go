@@ -623,20 +623,26 @@ func TestTheTopologyNamesTheTogglesItSwitches(t *testing.T) {
 }
 
 // A genre's display options reach the client in order, since the first value is
-// the default; a genre without any names none.
+// the default; a genre without any names none, and an extra adds its own only
+// where the session has it.
 func TestTheTopologyNamesTheGenresDisplayOptions(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	for genre, want := range map[engine.Subgenre]string{
-		engine.SubgenreAdventureRounds: "[]",
-		engine.SubgenreNPCLive:         "[{conversation [subtitles dialogue]}]",
+	for _, tc := range []struct {
+		genre  engine.Subgenre
+		extras []string
+		want   string
+	}{
+		{engine.SubgenreAdventureRounds, nil, "[]"},
+		{engine.SubgenreNPCLive, nil, "[{conversation [subtitles dialogue]}]"},
+		{engine.SubgenreNPCLive, []string{engine.ExtraAvatar}, "[{conversation [subtitles dialogue avatar]}]"},
 	} {
-		s, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: genre, Scenario: "A bridge."}, mockOffers())
+		s, err := engine.Launch(ctx, engine.SessionSpec{Subgenre: tc.genre, Extras: tc.extras, Scenario: "A bridge."}, mockOffers())
 		if err != nil {
 			t.Fatal(err)
 		}
-		if got := fmt.Sprint(s.Topology().Display); got != want {
-			t.Errorf("%s offers %s, want %s", genre, got, want)
+		if got := fmt.Sprint(s.Topology().Display); got != tc.want {
+			t.Errorf("%s with %v offers %s, want %s", tc.genre, tc.extras, got, tc.want)
 		}
 		s.Close()
 	}

@@ -12,7 +12,7 @@ func SiteSettingsOf(s *core.SiteSettings) obj.SystemSettings {
 		DefaultAiQualityTier: s.DefaultTier, FreeUseAiQualityTier: s.FreeUseTier,
 		PromptConstraintU13: s.Rules.U13, PromptConstraintU13p: s.Rules.U13p, PromptConstraintU18: s.Rules.U18,
 		SessionRetentionHours: s.SessionRetentionHours,
-		SwitchedOffHalves:     s.SwitchedOffHalves,
+		Switches:              s.Switches.All(),
 		Mail: obj.MailSettings{
 			Host: s.Mail.Host, Port: s.Mail.Port, User: s.Mail.User, From: s.Mail.From,
 			PasswordSet: s.Mail.PasswordSet, ConsentCopyEmail: s.Mail.ConsentCopyEmail,

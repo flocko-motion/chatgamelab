@@ -47,8 +47,8 @@ export function useServerSettings() {
     /** How long a session not played is kept, in hours; 0: for good. */
     retentionHours: (settings?.sessionRetentionHours ?? 48) as number | string,
     saveRetentionHours: (hours: number | string) => update.mutateAsync({ sessionRetentionHours: Number(hours) }),
-    /** Switches a half of a genre on or off for new sessions. */
-    saveHalf: (id: string, on: boolean) => update.mutateAsync({ halves: { [id]: on } }),
+    /** Sets a switch of the genres, a half's or an extra's, for new sessions. */
+    saveSwitch: (id: string, on: boolean) => update.mutateAsync({ switches: { [id]: on } }),
     settings,
     keyOptions,
     hasFreeUseKey: !!settings?.freeUseApiKeyId,

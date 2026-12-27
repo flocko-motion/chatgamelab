@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Koje načine igranja nudi ova stranica. Ono što je isključeno ne pokreće novu igru; već napravljene igre ostaju, a započete sesije mogu se nastaviti.",
+        "extras": {
+          "avatar": "Avatar (eksperimentalno)"
+        },
         "title": "Žanrovi"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Postavke radionice"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Brzina zatvaranja",
+      "head": "Glava",
+      "jawGain": "Vilica pri tihim zvukovima",
+      "jawMax": "Najveće otvaranje vilice",
+      "leadMs": "Kašnjenje glasa (ms)",
+      "openRate": "Brzina otvaranja",
+      "reset": "Vrati na zadano",
+      "scale": "Jačina usana",
+      "softness": "Stapanje oblika",
+      "title": "Usne avatara"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Dodijeli glasove",
@@ -2526,6 +2541,7 @@
       "waiting": "čeka na to"
     },
     "display": {
+      "avatar": "Avatar (eksperimentalno)",
       "conversation": "Prikaz",
       "dialogue": "Dijalog",
       "subtitles": "Titlovi"

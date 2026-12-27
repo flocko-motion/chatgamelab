@@ -3,10 +3,10 @@ package core
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"math"
 	netmail "net/mail"
-	"slices"
 	"strings"
 	"time"
 
@@ -88,32 +88,37 @@ type SiteSettings struct {
 	// SessionRetentionHours is how long a session not played is kept; 0
 	// keeps every session.
 	SessionRetentionHours int
-	// SwitchedOffHalves are the halves of the genres the site offers no new
-	// session of, by ID; every other half is on.
-	SwitchedOffHalves []string
-	Mail              MailSettings
-	Feedback          SiteFeedback
+	// Switches are the genres' switches: which halves, and which extras of
+	// them, new sessions may have.
+	Switches engine.Switches
+	Mail     MailSettings
+	Feedback SiteFeedback
 }
 
-// SwitchedOffHalves are the halves of the genres the site offers no new
-// session of: for everyone signed in, as the genres they choose from.
-func SwitchedOffHalves(ctx context.Context) ([]engine.Subgenre, error) {
+// GenreSwitches are the genres' switches as the site has them: for everyone
+// signed in, as the genres they choose from.
+func GenreSwitches(ctx context.Context) (engine.Switches, error) {
 	if err := RequireSignedIn(ctx); err != nil {
 		return nil, err
 	}
-	return switchedOffHalves(ctx)
+	return genreSwitches(ctx)
 }
 
-func switchedOffHalves(ctx context.Context) ([]engine.Subgenre, error) {
-	ids, err := store.Queries().V2SwitchedOffHalves(ctx)
+func genreSwitches(ctx context.Context) (engine.Switches, error) {
+	stored, err := store.Queries().V2GenreSwitches(ctx)
 	if err != nil {
 		return nil, err
 	}
-	off := make([]engine.Subgenre, 0, len(ids))
-	for _, id := range ids {
-		off = append(off, engine.Subgenre(id))
+	return switchesOf(stored)
+}
+
+// switchesOf reads the switches the admin set; the others keep their default.
+func switchesOf(stored json.RawMessage) (engine.Switches, error) {
+	var set engine.Switches
+	if err := json.Unmarshal(stored, &set); err != nil {
+		return nil, err
 	}
-	return off, nil
+	return set, nil
 }
 
 // SiteFeedback is the active site form, which applies wherever a session's
@@ -161,12 +166,16 @@ func siteSettings(ctx context.Context) (*SiteSettings, error) {
 	if err != nil {
 		return nil, err
 	}
+	switches, err := switchesOf(s.GenreSwitches)
+	if err != nil {
+		return nil, err
+	}
 	settings := &SiteSettings{
 		ID: s.ID, CreatedAt: s.CreatedAt, ModifiedAt: s.ModifiedAt,
 		DefaultTier: s.DefaultAiQualityTier, FreeUseTier: nullString(s.FreeUseAiQualityTier),
 		Rules:                 siteRulesOf(s),
 		SessionRetentionHours: int(s.SessionRetentionHours),
-		SwitchedOffHalves:     s.SwitchedOffHalves,
+		Switches:              switches,
 		Mail: MailSettings{
 			Host: s.SmtpHost, Port: int(s.SmtpPort), User: s.SmtpUser, From: s.SmtpFrom,
 			PasswordSet: s.SmtpPasswordSet, ConsentCopyEmail: s.ConsentCopyEmail,
@@ -199,9 +208,8 @@ type SiteSettingsChange struct {
 
 	SessionRetentionHours *int
 
-	// Halves switches halves of the genres on or off, by ID; one not named
-	// stays.
-	Halves map[string]bool
+	// Switches sets switches of the genres, by ID; one not named stays.
+	Switches engine.Switches
 
 	Mail *MailChange
 
@@ -291,10 +299,8 @@ func EditSiteSettings(ctx context.Context, c SiteSettingsChange) (*SiteSettings,
 	if h := c.SessionRetentionHours; h != nil && (*h < 0 || *h > math.MaxInt32) {
 		return nil, refuse("the session retention is whole hours, 0 or more")
 	}
-	for id := range c.Halves {
-		if !slices.Contains(engine.Subgenres(), engine.Subgenre(id)) {
-			return nil, refuse("a half switched on or off is one the engine runs")
-		}
+	if !c.Switches.Known() {
+		return nil, refuse("a switch is one the genres have")
 	}
 	if c.Mail != nil {
 		m, err := c.Mail.validate()
@@ -322,8 +328,8 @@ func EditSiteSettings(ctx context.Context, c SiteSettingsChange) (*SiteSettings,
 				return err
 			}
 		}
-		for id, on := range c.Halves {
-			if err := q.V2SwitchHalf(ctx, db.V2SwitchHalfParams{Half: id, IsOn: on}); err != nil {
+		for id, on := range c.Switches {
+			if err := q.V2SetGenreSwitch(ctx, db.V2SetGenreSwitchParams{Switch: id, IsOn: on}); err != nil {
 				return err
 			}
 		}

@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Hvilke måder at spille på dette websted tilbyder. Det, der er slået fra, starter ingen nye spil; spil, der allerede er lavet, bliver, og igangværende sessioner kan fortsættes.",
+        "extras": {
+          "avatar": "Avatar (eksperimentel)"
+        },
         "title": "Genrer"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Workshopindstillinger"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Lukkehastighed",
+      "head": "Hoved",
+      "jawGain": "Kæbe ved svage lyde",
+      "jawMax": "Kæbens største åbning",
+      "leadMs": "Stemmens forsinkelse (ms)",
+      "openRate": "Åbningshastighed",
+      "reset": "Nulstil",
+      "scale": "Læbernes styrke",
+      "softness": "Blanding af former",
+      "title": "Avatarens læber"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Besæt stemmer",
@@ -2526,6 +2541,7 @@
       "waiting": "venter på det"
     },
     "display": {
+      "avatar": "Avatar (eksperimentel)",
       "conversation": "Visning",
       "dialogue": "Dialog",
       "subtitles": "Undertekster"

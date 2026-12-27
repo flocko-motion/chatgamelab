@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Cilat mënyra të luajturi ofron ky sajt. Ajo që është çaktivizuar nuk nis asnjë lojë të re; lojërat e krijuara tashmë mbeten dhe sesionet në vazhdim mund të vazhdohen.",
+        "extras": {
+          "avatar": "Avatar (eksperimental)"
+        },
         "title": "Zhanret"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Cilësimet e punëtorisë"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Shpejtësia e mbylljes",
+      "head": "Koka",
+      "jawGain": "Nofulla te tingujt e ulët",
+      "jawMax": "Hapja më e madhe e nofullës",
+      "leadMs": "Vonesa e zërit (ms)",
+      "openRate": "Shpejtësia e hapjes",
+      "reset": "Rivendos",
+      "scale": "Forca e buzëve",
+      "softness": "Shkrirja e formave",
+      "title": "Buzët e avatarit"
+    },
     "blocks": {
       "adapted-style": "Stili",
       "cast": "Cakto zërat",
@@ -2526,6 +2541,7 @@
       "waiting": "po pret për të"
     },
     "display": {
+      "avatar": "Avatar (eksperimental)",
       "conversation": "Shfaqja",
       "dialogue": "Dialog",
       "subtitles": "Titra"

@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Hvilke måter å spille på dette nettstedet tilbyr. Det som er slått av, starter ingen nye spill; spill som allerede er laget, blir værende, og pågående økter kan fortsettes.",
+        "extras": {
+          "avatar": "Avatar (eksperimentell)"
+        },
         "title": "Sjangre"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Workshop-innstillinger"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Lukkehastighet",
+      "head": "Hode",
+      "jawGain": "Kjeve ved svake lyder",
+      "jawMax": "Kjevens største åpning",
+      "leadMs": "Stemmens forsinkelse (ms)",
+      "openRate": "Åpningshastighet",
+      "reset": "Tilbakestill",
+      "scale": "Leppenes styrke",
+      "softness": "Blanding av former",
+      "title": "Avatarens lepper"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Besett stemmer",
@@ -2526,6 +2541,7 @@
       "waiting": "venter på det"
     },
     "display": {
+      "avatar": "Avatar (eksperimentell)",
       "conversation": "Visning",
       "dialogue": "Dialog",
       "subtitles": "Undertekster"

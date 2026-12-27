@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Jakie sposoby gry oferuje ta strona. To, co wyłączone, nie rozpoczyna nowej gry; utworzone już gry pozostają, a trwające sesje można kontynuować.",
+        "extras": {
+          "avatar": "Awatar (eksperymentalny)"
+        },
         "title": "Gatunki"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Ustawienia warsztatu"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Szybkość zamykania",
+      "head": "Głowa",
+      "jawGain": "Szczęka przy cichych dźwiękach",
+      "jawMax": "Największe otwarcie szczęki",
+      "leadMs": "Opóźnienie głosu (ms)",
+      "openRate": "Szybkość otwierania",
+      "reset": "Przywróć domyślne",
+      "scale": "Siła ruchu ust",
+      "softness": "Przenikanie kształtów",
+      "title": "Usta awatara"
+    },
     "blocks": {
       "adapted-style": "Styl",
       "cast": "Obsada głosowa",
@@ -2526,6 +2541,7 @@
       "waiting": "czeka na reżyserię"
     },
     "display": {
+      "avatar": "Awatar (eksperymentalny)",
       "conversation": "Wyświetlanie",
       "dialogue": "Dialog",
       "subtitles": "Napisy"

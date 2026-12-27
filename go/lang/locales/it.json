@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Quali modi di giocare offre questo sito. Ciò che è disattivato non avvia nuovi giochi; i giochi già creati restano e le sessioni in corso possono essere continuate.",
+        "extras": {
+          "avatar": "Avatar (sperimentale)"
+        },
         "title": "Generi"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Impostazioni workshop"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Velocità di chiusura",
+      "head": "Testa",
+      "jawGain": "Mascella con i suoni deboli",
+      "jawMax": "Apertura massima della mascella",
+      "leadMs": "Ritardo della voce (ms)",
+      "openRate": "Velocità di apertura",
+      "reset": "Ripristina",
+      "scale": "Intensità delle labbra",
+      "softness": "Fusione delle forme",
+      "title": "Labbra dell’avatar"
+    },
     "blocks": {
       "adapted-style": "Stile",
       "cast": "Assegna le voci",
@@ -2526,6 +2541,7 @@
       "waiting": "in attesa"
     },
     "display": {
+      "avatar": "Avatar (sperimentale)",
       "conversation": "Visualizzazione",
       "dialogue": "Dialogo",
       "subtitles": "Sottotitoli"

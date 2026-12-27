@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Vilka sätt att spela den här webbplatsen erbjuder. Det som är avstängt startar inget nytt spel; spel som redan har skapats finns kvar, och pågående sessioner kan fortsättas.",
+        "extras": {
+          "avatar": "Avatar (experimentell)"
+        },
         "title": "Genrer"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Workshopinställningar"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Stängningshastighet",
+      "head": "Huvud",
+      "jawGain": "Käken vid svaga ljud",
+      "jawMax": "Käkens största öppning",
+      "leadMs": "Röstens fördröjning (ms)",
+      "openRate": "Öppningshastighet",
+      "reset": "Återställ",
+      "scale": "Läpparnas styrka",
+      "softness": "Blandning av former",
+      "title": "Avatarens läppar"
+    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Besätt röster",
@@ -2526,6 +2541,7 @@
       "waiting": "väntar på det"
     },
     "display": {
+      "avatar": "Avatar (experimentell)",
       "conversation": "Visning",
       "dialogue": "Dialog",
       "subtitles": "Undertexter"

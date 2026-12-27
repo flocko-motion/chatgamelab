@@ -12,6 +12,10 @@ import (
 
 // NPCLiveConfig is what the wiring needs from a session spec, already resolved.
 type NPCLiveConfig struct {
+	// Avatar offers a head that speaks the character's lines as one more way
+	// to show the conversation (#745).
+	Avatar bool
+
 	Live adapters.Live
 	// Tool writes the character's first words before the game opens.
 	Tool adapters.Tool
@@ -367,7 +371,7 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 		// One picture, kept in view for the whole conversation.
 		Imagery: ports.ImageryStanding,
 		// Hardly anyone reads a chat along while talking.
-		Display: []ports.DisplayOption{{Name: "conversation", Values: []string{"subtitles", "dialogue"}}},
+		Display: []ports.DisplayOption{{Name: "conversation", Values: conversationDisplays(cfg.Avatar)}},
 	}
 	sounds.settlePrompt(w)
 
@@ -498,4 +502,14 @@ func requestBrief(scenario, guardrail, language string) string {
 func VoiceBrief(style, scenario, language string, voices []adapters.BuiltinVoice) (system, message string, schema *adapters.Schema) {
 	cast := castable(voices, VoiceCustom, language)
 	return voiceBriefPrompt + voiceBriefTail(cast, language, scenario, VoiceCustom), voiceNote(style), voiceBriefSchema(cast)
+}
+
+// conversationDisplays are the ways to show the conversation, the first being
+// the default.
+func conversationDisplays(avatar bool) []string {
+	displays := []string{"subtitles", "dialogue"}
+	if avatar {
+		displays = append(displays, "avatar")
+	}
+	return displays
 }

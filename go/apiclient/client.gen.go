@@ -1590,6 +1590,13 @@ type Error struct {
 // EventType defines model for EventType.
 type EventType string
 
+// Extra defines model for Extra.
+type Extra struct {
+	Available bool   `json:"available"`
+	Id        string `json:"id"`
+	Name      string `json:"name"`
+}
+
 // FavouriteResp defines model for FavouriteResp.
 type FavouriteResp struct {
 	Favourite bool `json:"favourite"`
@@ -2996,6 +3003,7 @@ type Subgenre string
 // SubgenreInfo defines model for SubgenreInfo.
 type SubgenreInfo struct {
 	Available  bool          `json:"available"`
+	Extras     []Extra       `json:"extras"`
 	Id         Subgenre      `json:"id"`
 	Mode       Mode          `json:"mode"`
 	Needs      []Toggle      `json:"needs"`
@@ -3033,7 +3041,7 @@ type SystemSettings struct {
 	PromptConstraintU13p     *string             `json:"promptConstraintU13p,omitempty"`
 	PromptConstraintU18      *string             `json:"promptConstraintU18,omitempty"`
 	SessionRetentionHours    int                 `json:"sessionRetentionHours"`
-	SwitchedOffHalves        []string            `json:"switchedOffHalves"`
+	Switches                 map[string]bool     `json:"switches"`
 }
 
 // TestMailFailure defines model for TestMailFailure.
@@ -3232,12 +3240,12 @@ type UpdateSystemSettingsReq struct {
 	DefaultAiQualityTier  *string              `json:"defaultAiQualityTier,omitempty"`
 	Feedback              *FeedbackSettingsReq `json:"feedback,omitempty"`
 	FreeUseAiQualityTier  *string              `json:"freeUseAiQualityTier,omitempty"`
-	Halves                *map[string]bool     `json:"halves,omitempty"`
 	Mail                  *MailSettingsReq     `json:"mail,omitempty"`
 	PromptConstraintU13   *string              `json:"promptConstraintU13,omitempty"`
 	PromptConstraintU13p  *string              `json:"promptConstraintU13p,omitempty"`
 	PromptConstraintU18   *string              `json:"promptConstraintU18,omitempty"`
 	SessionRetentionHours *int                 `json:"sessionRetentionHours,omitempty"`
+	Switches              *map[string]bool     `json:"switches,omitempty"`
 }
 
 // UpdateUserReq defines model for UpdateUserReq.

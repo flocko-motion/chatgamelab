@@ -32,6 +32,8 @@ import { PicturesSwitch } from "./pictures.js";
 import { TellingLists } from "./telling.js";
 import { DisplayRows } from "./display.js";
 import { Subtitles } from "./subtitles.js";
+import { Avatar } from "./avatar.js";
+import { AvatarTuning } from "./avatar-tuning.js";
 import { mountSettings } from "./settings.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -120,6 +122,7 @@ const voice = new SeatedVoice(
   session,
   (): readonly string[] | undefined => playback.state.topology?.seats,
   (found) => view.setNoMicrophone(!found),
+  (stream) => avatar.hear(stream),
 );
 const playback: PlaybackEngine = new PlaybackEngine(transport, voice, audio);
 
@@ -301,9 +304,26 @@ const telling = new TellingLists(
 const embedded = document.body.hasAttribute("data-embedded");
 const display = new DisplayRows(required<HTMLElement>("#display-options"), preferences, () => {
   subtitles.render(playback.state, showsSubtitles());
+  avatar.render(playback.state, showsAvatar());
 });
 const subtitles = new Subtitles(required<HTMLElement>("main"), required<HTMLElement>("#subtitles"));
-const showsSubtitles = (): boolean => !embedded && display.value("conversation") === "subtitles";
+const showsAvatar = (): boolean => !embedded && display.value("conversation") === "avatar";
+// The avatar has the subtitles over it, as the picture has.
+const showsSubtitles = (): boolean => showsAvatar() || (!embedded && display.value("conversation") === "subtitles");
+// Experimental (#745): a head that speaks the character's lines.
+const avatar = new Avatar(
+  required<HTMLElement>("main"),
+  required<HTMLElement>("#avatar"),
+  () => tuning.head,
+  () => tuning.values,
+  (on) => voice.setMuted(on),
+);
+const tuning = new AvatarTuning(
+  required<HTMLElement>("#avatar-tuning"),
+  preferences,
+  () => avatar.tune(),
+  () => avatar.swap(),
+);
 
 /** A remembered yes or no, or nothing for a choice never made in this browser. */
 function remembered(key: string): boolean | undefined {
@@ -396,6 +416,7 @@ playback.subscribe((state) => {
   view.render(state);
   display.render(state);
   subtitles.render(state, showsSubtitles());
+  avatar.render(state, showsAvatar());
   const now = narration(state);
   if (now !== narrating) {
     narrating = now;

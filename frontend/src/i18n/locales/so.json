@@ -1924,6 +1924,9 @@
       },
       "genres": {
         "description": "Siyaabaha ciyaarta ee boggani bixiyo. Waxa la damiyay ciyaar cusub kama bilaabmayso; ciyaaraha hore loo sameeyay way sii jirayaan, fadhiyada socdana waa la sii wadi karaa.",
+        "extras": {
+          "avatar": "Avatar (tijaabo ah)"
+        },
         "title": "Noocyada ciyaarta"
       },
       "mail": {
@@ -2431,6 +2434,18 @@
     "workshopSettings": "Dejinta Workshop"
   },
   "playbackEngine": {
+    "avatar": {
+      "closeRate": "Xawaaraha xiritaanka",
+      "head": "Madaxa",
+      "jawGain": "Daanka marka codku hooseeyo",
+      "jawMax": "Furitaanka ugu badan ee daanka",
+      "leadMs": "Dib-u-dhaca codka (ms)",
+      "openRate": "Xawaaraha furitaanka",
+      "reset": "Dib u deji",
+      "scale": "Xoogga bushimaha",
+      "softness": "Isku-darka qaababka",
+      "title": "Bushimaha avatar-ka"
+    },
     "blocks": {
       "adapted-style": "Qaab",
       "cast": "U qoondee codadka",
@@ -2526,6 +2541,7 @@
       "waiting": "wuu sugayaa"
     },
     "display": {
+      "avatar": "Avatar (tijaabo ah)",
       "conversation": "Muujinta",
       "dialogue": "Wada-hadal",
       "subtitles": "Qoraal-hoosaad"

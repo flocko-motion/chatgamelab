@@ -535,6 +535,12 @@ export interface Error {
   id?: string;
 }
 
+export interface Extra {
+  available: boolean;
+  id: string;
+  name: string;
+}
+
 export interface FavouriteResp {
   favourite: boolean;
 }
@@ -1828,6 +1834,7 @@ export interface Snapshot {
 
 export interface SubgenreInfo {
   available: boolean;
+  extras: Extra[];
   id: Subgenre;
   mode: Mode;
   needs: Toggle[];
@@ -1866,7 +1873,7 @@ export interface SystemSettings {
   promptConstraintU13p?: string;
   promptConstraintU18?: string;
   sessionRetentionHours: number;
-  switchedOffHalves: string[];
+  switches: Record<string, boolean>;
 }
 
 export interface TestMailFailure {
@@ -2032,12 +2039,12 @@ export interface UpdateSystemSettingsReq {
   defaultAiQualityTier?: string;
   feedback?: FeedbackSettingsReq;
   freeUseAiQualityTier?: string;
-  halves?: Record<string, boolean>;
   mail?: MailSettingsReq;
   promptConstraintU13?: string;
   promptConstraintU13p?: string;
   promptConstraintU18?: string;
   sessionRetentionHours?: number;
+  switches?: Record<string, boolean>;
 }
 
 export interface UpdateUserReq {

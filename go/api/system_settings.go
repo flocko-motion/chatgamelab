@@ -85,7 +85,7 @@ func (UpdateSystemSettingsEndpoint) Handle(ctx context.Context, req UpdateSystem
 		DefaultTier: req.DefaultAiQualityTier, FreeUseTier: req.FreeUseAiQualityTier,
 		U13: req.PromptConstraintU13, U13p: req.PromptConstraintU13p, U18: req.PromptConstraintU18,
 		SessionRetentionHours: req.SessionRetentionHours,
-		Halves:                req.Halves,
+		Switches:              req.Switches,
 		Mail:                  mailChange(req.Mail),
 		Feedback:              feedback,
 	}))
@@ -132,9 +132,10 @@ type UpdateSystemSettingsReq struct {
 	// SessionRetentionHours is how long a session not played is kept, in
 	// hours; 0 keeps every session.
 	SessionRetentionHours *int `json:"sessionRetentionHours"`
-	// Halves switches halves of the genres on (true) or off (false) for new
-	// sessions, by their IDs, such as npc-live; a half not named stays.
-	Halves map[string]bool `json:"halves,omitempty"`
+	// Switches sets switches of the genres on (true) or off (false) for new
+	// sessions, by their IDs: a half's, such as npc-live, or an extra's, such
+	// as npc-live.avatar. One not named stays.
+	Switches map[string]bool `json:"switches,omitempty"`
 	// Mail is the mail server; absent: it stays.
 	Mail *MailSettingsReq `json:"mail"`
 	// Feedback is the site's feedback; absent: it stays.
