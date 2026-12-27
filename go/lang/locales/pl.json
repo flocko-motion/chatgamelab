@@ -2177,7 +2177,6 @@
       },
       "title": "Użytkowanie"
     },
-    "viewGame": "Podgląd gry",
     "workshop": {
       "inactive": {
         "description": "Te warsztaty nie są teraz aktywne. Poczekaj, aż osoba prowadząca warsztaty ponownie je włączy.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Wstecz",
       "closeFeedback": "Zamknij formularz opinii",
+      "editGame": "Edytuj grę",
       "feedback": "Opinia",
       "input": "Co robisz?",
       "pictures": "Obrazy",
@@ -2688,7 +2688,8 @@
       "send": "Wyślij",
       "settings": "Ustawienia",
       "theme": "Motyw",
-      "title": "Gra · {{siteName}}"
+      "title": "Gra · {{siteName}}",
+      "viewGame": "Podgląd gry"
     },
     "settings": {
       "cover": "Obraz z galerii",

@@ -2177,7 +2177,6 @@
       },
       "title": "Brug"
     },
-    "viewGame": "Vis spil",
     "workshop": {
       "inactive": {
         "description": "Denne workshop er ikke aktiv lige nu. Vent, indtil din workshopleder aktiverer den igen.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Tilbage",
       "closeFeedback": "Luk feedbackformularen",
+      "editGame": "Redigér spil",
       "feedback": "Feedback",
       "input": "Hvad gør du?",
       "pictures": "Billeder",
@@ -2688,7 +2688,8 @@
       "send": "Send",
       "settings": "Indstillinger",
       "theme": "Design",
-      "title": "Spil · {{siteName}}"
+      "title": "Spil · {{siteName}}",
+      "viewGame": "Vis spil"
     },
     "settings": {
       "cover": "Galleri-billede",

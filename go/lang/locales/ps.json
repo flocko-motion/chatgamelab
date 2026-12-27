@@ -2177,7 +2177,6 @@
       },
       "title": "کارونه"
     },
-    "viewGame": "لوبه وګورئ",
     "workshop": {
       "inactive": {
         "description": "دا ورکشاپ اوس فعال نه دی. تر هغه انتظار وکړئ چې د ورکشاپ مشر یې بیا فعال کړي.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "شاته",
       "closeFeedback": "د نظر فورمه وتړئ",
+      "editGame": "لوبه سمول",
       "feedback": "نظر",
       "input": "ته څه کوې؟",
       "pictures": "انځورونه",
@@ -2688,7 +2688,8 @@
       "send": "ولېږه",
       "settings": "ترتیبات",
       "theme": "بڼه",
-      "title": "لوبه · {{siteName}}"
+      "title": "لوبه · {{siteName}}",
+      "viewGame": "لوبه وګورئ"
     },
     "settings": {
       "cover": "د ګالري انځور",

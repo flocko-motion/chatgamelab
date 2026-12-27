@@ -2177,7 +2177,6 @@
       },
       "title": "Korištenje"
     },
-    "viewGame": "Prikaži igru",
     "workshop": {
       "inactive": {
         "description": "Ova radionica trenutačno nije aktivna. Pričekajte da je voditelj radionice ponovno uključi.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Natrag",
       "closeFeedback": "Zatvori obrazac za povratne informacije",
+      "editGame": "Uredi igru",
       "feedback": "Povratne informacije",
       "input": "Što radite?",
       "pictures": "Slike",
@@ -2688,7 +2688,8 @@
       "send": "Pošalji",
       "settings": "Postavke",
       "theme": "Tema",
-      "title": "Igra · {{siteName}}"
+      "title": "Igra · {{siteName}}",
+      "viewGame": "Prikaži igru"
     },
     "settings": {
       "cover": "Slika iz galerije",

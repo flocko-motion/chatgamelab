@@ -38,7 +38,6 @@ export function AppHeader({
   workshopName,
   onExitWorkshopMode,
   withoutTabBar = false,
-  pageAction,
 }: AppHeaderProps) {
   const [mobileNavOpened, { open: openMobileNav, close: closeMobileNav }] =
     useDisclosure(false);
@@ -52,8 +51,6 @@ export function AppHeader({
   const { ref: measureNavRef, width: navWidth } = useElementSize();
   const { ref: measureLogoRef, width: logoWidth } = useElementSize();
   const { ref: measureActionsRef, width: actionsWidth } = useElementSize();
-  // The page's action is measured where it stands: its width is the same on both layouts.
-  const { ref: pageActionRef, width: pageActionWidth } = useElementSize();
 
   // With left-aligned layout, we only need to check if total content fits
   const contentOverflows = (() => {
@@ -67,8 +64,7 @@ export function AppHeader({
 
     const padding = 32; // p="md" = 16px * 2
     const gap = 16; // gap="md" between left and right sections
-    const pageActionSpace = pageActionWidth > 0 ? pageActionWidth + 12 : 0; // gap="sm" before it
-    const totalWidth = logoWidth + navWidth + actionsWidth + pageActionSpace + gap + padding;
+    const totalWidth = logoWidth + navWidth + actionsWidth + gap + padding;
 
     return totalWidth > headerWidth;
   })();
@@ -174,8 +170,6 @@ export function AppHeader({
 
           {/* Right section */}
           <Group gap="sm" align="center" wrap="nowrap" style={{ flexShrink: 0 }}>
-            {pageAction && <Box ref={pageActionRef}>{pageAction}</Box>}
-
             {/* Desktop: Full user actions, or always inline when signed out */}
             {(!forceMobile || isSignedOut) && (
               <UserActions

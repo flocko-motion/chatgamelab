@@ -1,8 +1,8 @@
 /**
  * The platform's page holds the game while something of its own lies over it,
- * such as a feedback form: a live conversation is let go meanwhile and picked
+ * such as a feedback form or the editor: a live conversation is let go meanwhile and picked
  * up afterwards. Headless; ui/hold.ts listens for it. The page's side is
- * frontend/src/features/play/hooks/useGameHold.ts.
+ * frontend/src/features/play/hooks/useTellGame.ts.
  */
 
 /** Whether a message from the page around the game holds it or lets it go; null when it says neither. */

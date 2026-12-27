@@ -2177,7 +2177,6 @@
       },
       "title": "使用情况"
     },
-    "viewGame": "查看游戏",
     "workshop": {
       "inactive": {
         "description": "这个工作坊目前未启用。请等待工作坊负责人重新开启。",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "返回",
       "closeFeedback": "关闭反馈表单",
+      "editGame": "编辑游戏",
       "feedback": "反馈",
       "input": "你要做什么？",
       "pictures": "图片",
@@ -2688,7 +2688,8 @@
       "send": "发送",
       "settings": "设置",
       "theme": "主题",
-      "title": "游戏 · {{siteName}}"
+      "title": "游戏 · {{siteName}}",
+      "viewGame": "查看游戏"
     },
     "settings": {
       "cover": "图库图片",

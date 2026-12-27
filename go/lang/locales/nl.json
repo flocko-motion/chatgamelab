@@ -2177,7 +2177,6 @@
       },
       "title": "Gebruik"
     },
-    "viewGame": "Spel bekijken",
     "workshop": {
       "inactive": {
         "description": "Deze workshop is momenteel niet actief. Wacht tot je workshopbegeleider hem weer inschakelt.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Terug",
       "closeFeedback": "Feedbackformulier sluiten",
+      "editGame": "Spel bewerken",
       "feedback": "Feedback",
       "input": "Wat doe je?",
       "pictures": "Afbeeldingen",
@@ -2688,7 +2688,8 @@
       "send": "Versturen",
       "settings": "Instellingen",
       "theme": "Thema",
-      "title": "Spel · {{siteName}}"
+      "title": "Spel · {{siteName}}",
+      "viewGame": "Spel bekijken"
     },
     "settings": {
       "cover": "Galerijafbeelding",

@@ -2177,7 +2177,6 @@
       },
       "title": "利用状況"
     },
-    "viewGame": "ゲームを表示",
     "workshop": {
       "inactive": {
         "description": "このワークショップは現在有効ではありません。ワークショップの担当者が再び有効にするまでお待ちください。",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "戻る",
       "closeFeedback": "フィードバックフォームを閉じる",
+      "editGame": "ゲームを編集",
       "feedback": "フィードバック",
       "input": "どうする？",
       "pictures": "画像",
@@ -2688,7 +2688,8 @@
       "send": "送信",
       "settings": "設定",
       "theme": "テーマ",
-      "title": "ゲーム · {{siteName}}"
+      "title": "ゲーム · {{siteName}}",
+      "viewGame": "ゲームを表示"
     },
     "settings": {
       "cover": "ギャラリー画像",

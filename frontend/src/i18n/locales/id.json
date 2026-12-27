@@ -2177,7 +2177,6 @@
       },
       "title": "Penggunaan"
     },
-    "viewGame": "Lihat gim",
     "workshop": {
       "inactive": {
         "description": "Workshop ini sedang tidak aktif. Tunggu sampai pemimpin workshop Anda mengaktifkannya kembali.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Kembali",
       "closeFeedback": "Tutup formulir masukan",
+      "editGame": "Edit game",
       "feedback": "Masukan",
       "input": "Apa yang kamu lakukan?",
       "pictures": "Gambar",
@@ -2688,7 +2688,8 @@
       "send": "Kirim",
       "settings": "Pengaturan",
       "theme": "Tema",
-      "title": "Permainan · {{siteName}}"
+      "title": "Permainan · {{siteName}}",
+      "viewGame": "Lihat game"
     },
     "settings": {
       "cover": "Gambar galeri",

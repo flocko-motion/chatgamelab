@@ -2177,7 +2177,6 @@
       },
       "title": "Využitie"
     },
-    "viewGame": "Zobraziť hru",
     "workshop": {
       "inactive": {
         "description": "Tento workshop momentálne nie je aktívny. Počkajte, kým ho vedúci workshopu znova aktivuje.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Späť",
       "closeFeedback": "Zavrieť formulár spätnej väzby",
+      "editGame": "Upraviť hru",
       "feedback": "Spätná väzba",
       "input": "Čo urobíš?",
       "pictures": "Obrázky",
@@ -2688,7 +2688,8 @@
       "send": "Odoslať",
       "settings": "Nastavenia",
       "theme": "Vzhľad",
-      "title": "Hra · {{siteName}}"
+      "title": "Hra · {{siteName}}",
+      "viewGame": "Zobraziť hru"
     },
     "settings": {
       "cover": "Obrázok z galérie",

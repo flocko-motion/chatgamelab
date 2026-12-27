@@ -9,13 +9,14 @@ import { explain, holdsToTalk, narration } from "../state.js";
 import { notice, said, text, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
-import { framing, mountEmbed, tellPlatform } from "./embed.js";
+import { framing, hearPlatform, mountEmbed, tellPlatform } from "./embed.js";
 import { feedbackButton, sessionAddress } from "../embed.js";
+import { gameEntry } from "../game-entry.js";
 import { feedbackLayer, mountFeedback } from "./feedback.js";
 import { mountHold } from "./hold.js";
 import { AudioIO, handedContext } from "./audio.js";
 import { SeatedVoice } from "./voice.js";
-import { HoldToTalk, LiveHold } from "./talk.js";
+import { HoldToTalk, keepSpace, LiveHold } from "./talk.js";
 import { Collapsibles } from "./collapse.js";
 import { mountInsightsSplit, mountSplit } from "./split.js";
 import { View } from "./view.js";
@@ -216,6 +217,22 @@ back.hidden = !params.has("back");
 back.addEventListener("click", () => tellPlatform({ type: "cgl-leave" }));
 
 mountSettings(required<HTMLButtonElement>("#settings"), required<HTMLElement>("#settings-menu"));
+
+// The game itself, in the web app's editor over it, where the web app offers it.
+const gameEntries = {
+  edit: required<HTMLButtonElement>("#edit-game"),
+  view: required<HTMLButtonElement>("#view-game"),
+};
+for (const button of Object.values(gameEntries)) {
+  button.addEventListener("click", () => tellPlatform({ type: "cgl-game" }));
+  keepSpace(button);
+}
+hearPlatform((message) => {
+  const entry = gameEntry(message);
+  if (!entry) return;
+  gameEntries.edit.hidden = entry !== "edit";
+  gameEntries.view.hidden = entry !== "view";
+});
 
 const insights = new Insights({
   switch: required<HTMLButtonElement>("#insights-switch"),

@@ -1885,7 +1885,6 @@
       "role-desc": "Role (Z-A)"
     },
     "unnamed": "Unnamed",
-    "viewGame": "View game",
     "workshop": {
       "inactive": {
         "title": "Workshop is not active",
@@ -2457,7 +2456,9 @@
       "send": "Send",
       "resizePanels": "Resize the panels",
       "resizeInsights": "Resize the pipeline and the details",
-      "settings": "Settings"
+      "settings": "Settings",
+      "editGame": "Edit game",
+      "viewGame": "View game"
     },
     "tiers": {
       "low": "Economy",

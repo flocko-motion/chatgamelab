@@ -2177,7 +2177,6 @@
       },
       "title": "ኣጠቓቕማ"
     },
-    "viewGame": "ጸወታ ርአ",
     "workshop": {
       "inactive": {
         "description": "እዚ ዎርክሾፕ ሕጂ ኣይንቀሳቐስን ኣሎ። መራሒ ዎርክሾፕካ እንደገና ክሳብ ዘብርሆ ተጸበ።",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "ተመለስ",
       "closeFeedback": "ቅጥዒ ርእይቶ ዕጸው",
+      "editGame": "ጸወታ ኣርም",
       "feedback": "ርእይቶ",
       "input": "እንታይ ትገብር?",
       "pictures": "ስእልታት",
@@ -2688,7 +2688,8 @@
       "send": "ልኣኽ",
       "settings": "ቅንብሮም",
       "theme": "ቅዲ",
-      "title": "ጸወታ · {{siteName}}"
+      "title": "ጸወታ · {{siteName}}",
+      "viewGame": "ጸወታ ርአ"
     },
     "settings": {
       "cover": "ስእሊ ጋለሪ",

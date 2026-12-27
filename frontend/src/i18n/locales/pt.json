@@ -2177,7 +2177,6 @@
       },
       "title": "Uso"
     },
-    "viewGame": "Ver jogo",
     "workshop": {
       "inactive": {
         "description": "Esta oficina não está ativa no momento. Aguarde até que o responsável pela oficina a ative novamente.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Voltar",
       "closeFeedback": "Fechar o formulário de feedback",
+      "editGame": "Editar jogo",
       "feedback": "Feedback",
       "input": "O que você faz?",
       "pictures": "Imagens",
@@ -2688,7 +2688,8 @@
       "send": "Enviar",
       "settings": "Configurações",
       "theme": "Tema",
-      "title": "Jogo · {{siteName}}"
+      "title": "Jogo · {{siteName}}",
+      "viewGame": "Ver jogo"
     },
     "settings": {
       "cover": "Imagem da galeria",

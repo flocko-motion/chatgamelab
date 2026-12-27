@@ -2177,7 +2177,6 @@
       },
       "title": "Bruk"
     },
-    "viewGame": "Vis spill",
     "workshop": {
       "inactive": {
         "description": "Denne workshopen er ikke aktiv akkurat nå. Vent til workshop-lederen din slår den på igjen.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Tilbake",
       "closeFeedback": "Lukk tilbakemeldingsskjemaet",
+      "editGame": "Rediger spill",
       "feedback": "Tilbakemelding",
       "input": "Hva gjør du?",
       "pictures": "Bilder",
@@ -2688,7 +2688,8 @@
       "send": "Send",
       "settings": "Innstillinger",
       "theme": "Tema",
-      "title": "Spill · {{siteName}}"
+      "title": "Spill · {{siteName}}",
+      "viewGame": "Vis spill"
     },
     "settings": {
       "cover": "Galleribilde",

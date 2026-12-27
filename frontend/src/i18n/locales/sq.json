@@ -2177,7 +2177,6 @@
       },
       "title": "Përdorimi"
     },
-    "viewGame": "Shiko lojën",
     "workshop": {
       "inactive": {
         "description": "Ky workshop nuk është aktiv për momentin. Prit derisa drejtuesi i workshop-it ta aktivizojë përsëri.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Kthehu",
       "closeFeedback": "Mbyll formularin e komenteve",
+      "editGame": "Redakto lojën",
       "feedback": "Komente",
       "input": "Çfarë bën?",
       "pictures": "Figura",
@@ -2688,7 +2688,8 @@
       "send": "Dërgo",
       "settings": "Cilësimet",
       "theme": "Tema",
-      "title": "Loja · {{siteName}}"
+      "title": "Loja · {{siteName}}",
+      "viewGame": "Shiko lojën"
     },
     "settings": {
       "cover": "Imazhi i galerisë",

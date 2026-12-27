@@ -1091,6 +1091,11 @@ wants to own when things render.
   page around the frame, on its own origin only, which opens its form and
   holds the game. Without the web app around it, the game lays the web app's
   feedback page over itself and holds itself meanwhile.
+- **What concerns the running game is in its own bar**, beside the web app's
+  top bar, which is global navigation. The web app says with `cgl-game-entry`
+  whether the player may edit the game or only view it, and the bar has a
+  button for that; a press sends `cgl-game`, and the web app opens its editor over
+  the game and holds it. Without word from the web app there is no button.
 - **Framed by another website it is just the game.** A parent on another
   origin marks the page `body[data-embedded]`: no header, no Insights, and a
   layout by the frame's size alone, in CSS (controls only, the conversation,

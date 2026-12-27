@@ -2177,7 +2177,6 @@
       },
       "title": "Isticmaalka"
     },
-    "viewGame": "Daawo ciyaarta",
     "workshop": {
       "inactive": {
         "description": "Aqoon-is-weydaarsigani hadda ma shaqaynayo. Sug ilaa hoggaamiyaha aqoon-is-weydaarsigu mar kale shido.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Dib u noqo",
       "closeFeedback": "Xir foomka ra'yi-celinta",
+      "editGame": "Wax ka beddel ciyaarta",
       "feedback": "Ra'yi-celin",
       "input": "Maxaad samaynaysaa?",
       "pictures": "Sawirro",
@@ -2688,7 +2688,8 @@
       "send": "Dir",
       "settings": "Dejimaha",
       "theme": "Naqshad",
-      "title": "Ciyaar · {{siteName}}"
+      "title": "Ciyaar · {{siteName}}",
+      "viewGame": "Daawo ciyaarta"
     },
     "settings": {
       "cover": "Sawirka bandhigga",

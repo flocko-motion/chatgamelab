@@ -1,11 +1,10 @@
 /**
  * Insights: the workings of the game beside it, for every player. A switch in
- * the game's Settings opens and closes them, remembered per browser. On a wide
- * screen they are a side panel with the pipeline and the details; on a phone a
- * bottom pane with a feed of the blocks that ran, each opening its details
- * full screen.
- * Which of the two shows is the stylesheet's business, by the screen's width;
- * this only keeps the state both read.
+ * the game's Settings opens and closes them, remembered per browser; they start
+ * closed. On a wide screen they are a side panel with the pipeline and the
+ * details; on a phone a bottom pane with a feed of the blocks that ran, each
+ * opening its details full screen. Which of the two shows is the stylesheet's
+ * business, by the screen's width; this only keeps the state both read.
  */
 import type { JournalEntry } from "../client.js";
 import type { PlaybackEngineState } from "../state.js";
@@ -31,9 +30,6 @@ export interface InsightsHandlers {
 
 const REMEMBERED = "engine.insights";
 
-/** Where the side panel stops and the phone's bottom pane begins (styles.css). */
-const PHONE = "(max-width: 47.99rem)";
-
 export class Insights {
   /** The journal entries drawn so far, in order: the journal only grows at its end. */
   #drawn: JournalEntry[] = [];
@@ -52,7 +48,7 @@ export class Insights {
       this.#setDetail(false);
       handlers.onClose();
     });
-    this.#setOpen(remembered() ?? !matchMedia(PHONE).matches, false);
+    this.#setOpen(remembered() ?? false, false);
     this.relabel();
   }
 

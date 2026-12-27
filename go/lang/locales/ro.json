@@ -2177,7 +2177,6 @@
       },
       "title": "Utilizare"
     },
-    "viewGame": "Vezi jocul",
     "workshop": {
       "inactive": {
         "description": "Acest atelier nu este activ momentan. Așteaptă până când coordonatorul atelierului îl reactivează.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Înapoi",
       "closeFeedback": "Închide formularul de feedback",
+      "editGame": "Editează jocul",
       "feedback": "Feedback",
       "input": "Ce faci?",
       "pictures": "Imagini",
@@ -2688,7 +2688,8 @@
       "send": "Trimite",
       "settings": "Setări",
       "theme": "Temă",
-      "title": "Joc · {{siteName}}"
+      "title": "Joc · {{siteName}}",
+      "viewGame": "Vezi jocul"
     },
     "settings": {
       "cover": "Imagine din galerie",

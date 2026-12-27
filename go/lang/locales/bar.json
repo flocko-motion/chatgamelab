@@ -2177,7 +2177,6 @@
       },
       "title": "Nutzung"
     },
-    "viewGame": "Spui anschaugn",
     "workshop": {
       "inactive": {
         "description": "Der Workshop is grad ned aktiv. Wart, bis dei Workshop-Leitung ihn wieder einschaltet.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Zruck",
       "closeFeedback": "Feedback-Formular zuamacha",
+      "editGame": "Spui bearbeiten",
       "feedback": "Feedback",
       "input": "Wos duast?",
       "pictures": "Buidl",
@@ -2688,7 +2688,8 @@
       "send": "Schicka",
       "settings": "Einstellungen",
       "theme": "Design",
-      "title": "Spui · {{siteName}}"
+      "title": "Spui · {{siteName}}",
+      "viewGame": "Spui anschaugn"
     },
     "settings": {
       "cover": "Galeriebild",

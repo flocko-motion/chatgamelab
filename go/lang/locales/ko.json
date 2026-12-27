@@ -2177,7 +2177,6 @@
       },
       "title": "이용 현황"
     },
-    "viewGame": "게임 보기",
     "workshop": {
       "inactive": {
         "description": "이 워크숍은 현재 활성화되어 있지 않습니다. 워크숍 진행자가 다시 활성화할 때까지 기다리세요.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "뒤로",
       "closeFeedback": "피드백 양식 닫기",
+      "editGame": "게임 편집",
       "feedback": "피드백",
       "input": "무엇을 할까?",
       "pictures": "그림",
@@ -2688,7 +2688,8 @@
       "send": "보내기",
       "settings": "설정",
       "theme": "테마",
-      "title": "게임 · {{siteName}}"
+      "title": "게임 · {{siteName}}",
+      "viewGame": "게임 보기"
     },
     "settings": {
       "cover": "갤러리 이미지",

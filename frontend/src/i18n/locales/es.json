@@ -2177,7 +2177,6 @@
       },
       "title": "Uso"
     },
-    "viewGame": "Ver juego",
     "workshop": {
       "inactive": {
         "description": "Este taller no está activo en este momento. Espera a que la persona responsable del taller lo vuelva a activar.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Volver",
       "closeFeedback": "Cerrar el formulario de opiniones",
+      "editGame": "Editar juego",
       "feedback": "Opiniones",
       "input": "¿Qué haces?",
       "pictures": "Imágenes",
@@ -2688,7 +2688,8 @@
       "send": "Enviar",
       "settings": "Configuración",
       "theme": "Tema",
-      "title": "Juego · {{siteName}}"
+      "title": "Juego · {{siteName}}",
+      "viewGame": "Ver juego"
     },
     "settings": {
       "cover": "Imagen de galería",

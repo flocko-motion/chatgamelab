@@ -24,15 +24,26 @@ export function framing(): Framing {
  * Tells the web app around the page what it cannot see, on its own origin
  * only: `cgl-picture`, whether an enlarged picture wants the whole screen,
  * `cgl-leave`, that the player leaves the game, `cgl-feedback`, that the
- * player asks for the feedback form, and `cgl-ready`, that the page hears
- * holds (./hold.ts). Its side is features/play/hooks: useGameFrame.ts and
- * useGameHold.ts.
+ * player asks for the feedback form, `cgl-game`, for the game in the editor,
+ * and `cgl-ready`, that the page hears it (./hold.ts). Its side is
+ * features/play/hooks: useGameFrame.ts and useTellGame.ts.
  */
 export function tellPlatform(
-  message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" | "cgl-feedback" | "cgl-ready" },
+  message: { type: "cgl-picture"; open: boolean } | { type: "cgl-leave" | "cgl-feedback" | "cgl-game" | "cgl-ready" },
 ): void {
   if (framing() !== "platform") return;
   window.parent.postMessage(message, window.location.origin);
+}
+
+/**
+ * Hears what the platform's page says. Only a parent on the page's own origin
+ * is heard; another website has no say over a game it frames.
+ */
+export function hearPlatform(onMessage: (data: unknown) => void): void {
+  window.addEventListener("message", (event) => {
+    if (window.parent === window || event.source !== window.parent || event.origin !== window.location.origin) return;
+    onMessage(event.data);
+  });
 }
 
 /** Sets the page up for a host website, if one frames it, and applies the host's stylesheet. */

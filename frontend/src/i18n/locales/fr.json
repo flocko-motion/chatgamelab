@@ -2177,7 +2177,6 @@
       },
       "title": "Utilisation"
     },
-    "viewGame": "Voir le jeu",
     "workshop": {
       "inactive": {
         "description": "Cet atelier n’est pas actif pour le moment. Attendez que la personne responsable de votre atelier le réactive.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Retour",
       "closeFeedback": "Fermer le formulaire d’avis",
+      "editGame": "Modifier le jeu",
       "feedback": "Avis",
       "input": "Que faites-vous ?",
       "pictures": "Images",
@@ -2688,7 +2688,8 @@
       "send": "Envoyer",
       "settings": "Paramètres",
       "theme": "Thème",
-      "title": "Jeu · {{siteName}}"
+      "title": "Jeu · {{siteName}}",
+      "viewGame": "Voir le jeu"
     },
     "settings": {
       "cover": "Image de galerie",

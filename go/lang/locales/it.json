@@ -2177,7 +2177,6 @@
       },
       "title": "Utilizzo"
     },
-    "viewGame": "Visualizza gioco",
     "workshop": {
       "inactive": {
         "description": "Questo workshop non è attivo al momento. Aspetta che la persona che lo conduce lo riattivi.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Indietro",
       "closeFeedback": "Chiudi il modulo di feedback",
+      "editGame": "Modifica gioco",
       "feedback": "Feedback",
       "input": "Cosa fai?",
       "pictures": "Immagini",
@@ -2688,7 +2688,8 @@
       "send": "Invia",
       "settings": "Impostazioni",
       "theme": "Tema",
-      "title": "Gioco · {{siteName}}"
+      "title": "Gioco · {{siteName}}",
+      "viewGame": "Visualizza gioco"
     },
     "settings": {
       "cover": "Immagine della galleria",

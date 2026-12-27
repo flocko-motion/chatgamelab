@@ -2177,7 +2177,6 @@
       },
       "title": "Användning"
     },
-    "viewGame": "Visa spel",
     "workshop": {
       "inactive": {
         "description": "Den här workshopen är inte aktiv just nu. Vänta tills din workshopledare aktiverar den igen.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Tillbaka",
       "closeFeedback": "Stäng feedbackformuläret",
+      "editGame": "Redigera spel",
       "feedback": "Feedback",
       "input": "Vad gör du?",
       "pictures": "Bilder",
@@ -2688,7 +2688,8 @@
       "send": "Skicka",
       "settings": "Inställningar",
       "theme": "Tema",
-      "title": "Spel · {{siteName}}"
+      "title": "Spel · {{siteName}}",
+      "viewGame": "Visa spel"
     },
     "settings": {
       "cover": "Galleribild",

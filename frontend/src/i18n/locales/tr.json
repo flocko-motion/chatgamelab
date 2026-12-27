@@ -2177,7 +2177,6 @@
       },
       "title": "Kullanım"
     },
-    "viewGame": "Oyunu görüntüle",
     "workshop": {
       "inactive": {
         "description": "Bu atölye şu anda etkin değil. Atölye yürütücünüz tekrar etkinleştirene kadar bekleyin.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Geri",
       "closeFeedback": "Geri bildirim formunu kapat",
+      "editGame": "Oyunu düzenle",
       "feedback": "Geri bildirim",
       "input": "Ne yapıyorsun?",
       "pictures": "Resimler",
@@ -2688,7 +2688,8 @@
       "send": "Gönder",
       "settings": "Ayarlar",
       "theme": "Tema",
-      "title": "Oyun · {{siteName}}"
+      "title": "Oyun · {{siteName}}",
+      "viewGame": "Oyunu görüntüle"
     },
     "settings": {
       "cover": "Galeri görseli",

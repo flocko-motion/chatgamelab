@@ -1885,7 +1885,6 @@
       "role-desc": "Rolle (Z-A)"
     },
     "unnamed": "Unbenannt",
-    "viewGame": "Spiel ansehen",
     "workshop": {
       "inactive": {
         "title": "Workshop ist nicht aktiv",
@@ -2457,7 +2456,9 @@
       "send": "Senden",
       "resizePanels": "Größe der Bereiche ändern",
       "resizeInsights": "Größe von Ablauf und Details ändern",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "editGame": "Spiel bearbeiten",
+      "viewGame": "Spiel ansehen"
     },
     "tiers": {
       "low": "Sparsam",

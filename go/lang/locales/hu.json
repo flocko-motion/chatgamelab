@@ -2177,7 +2177,6 @@
       },
       "title": "Használat"
     },
-    "viewGame": "Játék megtekintése",
     "workshop": {
       "inactive": {
         "description": "Ez a workshop jelenleg nem aktív. Várj, amíg a workshop vezetője újra bekapcsolja.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Vissza",
       "closeFeedback": "Visszajelzési űrlap bezárása",
+      "editGame": "Játék szerkesztése",
       "feedback": "Visszajelzés",
       "input": "Mit teszel?",
       "pictures": "Képek",
@@ -2688,7 +2688,8 @@
       "send": "Küldés",
       "settings": "Beállítások",
       "theme": "Téma",
-      "title": "Játék · {{siteName}}"
+      "title": "Játék · {{siteName}}",
+      "viewGame": "Játék megtekintése"
     },
     "settings": {
       "cover": "Galériakép",

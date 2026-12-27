@@ -2177,7 +2177,6 @@
       },
       "title": "Käyttö"
     },
-    "viewGame": "Näytä peli",
     "workshop": {
       "inactive": {
         "description": "Tämä työpaja ei ole tällä hetkellä aktiivinen. Odota, että työpajan vetäjä ottaa sen jälleen käyttöön.",
@@ -2679,6 +2678,7 @@
     "screen": {
       "back": "Takaisin",
       "closeFeedback": "Sulje palautelomake",
+      "editGame": "Muokkaa peliä",
       "feedback": "Palaute",
       "input": "Mitä teet?",
       "pictures": "Kuvat",
@@ -2688,7 +2688,8 @@
       "send": "Lähetä",
       "settings": "Asetukset",
       "theme": "Teema",
-      "title": "Peli · {{siteName}}"
+      "title": "Peli · {{siteName}}",
+      "viewGame": "Näytä peli"
     },
     "settings": {
       "cover": "Gallerian kuva",
