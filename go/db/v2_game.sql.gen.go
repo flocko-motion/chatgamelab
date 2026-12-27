@@ -15,6 +15,16 @@ import (
 	"github.com/lib/pq"
 )
 
+const v2ClearAvatarCreator = `-- name: V2ClearAvatarCreator :exec
+UPDATE game_avatar SET created_by = NULL WHERE created_by = $1
+`
+
+// Heads someone uploaded stay with their games when the account goes.
+func (q *Queries) V2ClearAvatarCreator(ctx context.Context, userID uuid.NullUUID) error {
+	_, err := q.db.ExecContext(ctx, v2ClearAvatarCreator, userID)
+	return err
+}
+
 const v2ClearCoverCreator = `-- name: V2ClearCoverCreator :exec
 UPDATE game_cover SET created_by = NULL WHERE created_by = $1
 `
@@ -103,6 +113,16 @@ func (q *Queries) V2DeleteFavoritesByGameID(ctx context.Context, gameID uuid.UUI
 	return err
 }
 
+const v2DeleteGameAvatars = `-- name: V2DeleteGameAvatars :exec
+DELETE FROM game_avatar WHERE game_id = $1
+`
+
+// A game's heads go with the game, when it goes for good.
+func (q *Queries) V2DeleteGameAvatars(ctx context.Context, gameID uuid.UUID) error {
+	_, err := q.db.ExecContext(ctx, v2DeleteGameAvatars, gameID)
+	return err
+}
+
 const v2DeleteGameCover = `-- name: V2DeleteGameCover :exec
 DELETE FROM game_cover WHERE game_id = $1
 `
@@ -120,6 +140,24 @@ DELETE FROM game_tag WHERE game_id = $1
 func (q *Queries) V2DeleteGameTagsByGameID(ctx context.Context, gameID uuid.UUID) error {
 	_, err := q.db.ExecContext(ctx, v2DeleteGameTagsByGameID, gameID)
 	return err
+}
+
+const v2GameAvatar = `-- name: V2GameAvatar :one
+SELECT head FROM game_avatar WHERE game_id = $1::uuid AND character = $2::text
+`
+
+type V2GameAvatarParams struct {
+	GameID    uuid.UUID `json:"game_id"`
+	Character string    `json:"character"`
+}
+
+// One character's head; core/game_avatar.go has checked that the caller may
+// read the game's card.
+func (q *Queries) V2GameAvatar(ctx context.Context, arg V2GameAvatarParams) ([]byte, error) {
+	row := q.db.QueryRowContext(ctx, v2GameAvatar, arg.GameID, arg.Character)
+	var head []byte
+	err := row.Scan(&head)
+	return head, err
 }
 
 const v2GameCards = `-- name: V2GameCards :many
@@ -154,33 +192,36 @@ SELECT g.id, g.created_by, g.created_at, g.modified_by, g.modified_at, g.name, g
   OR ($22::bool AND o.of_own_organisation)
   OR  $23::bool, false)::bool                    AS may_edit_settings,
   COALESCE(
-     ($24::bool                   AND g.created_by     = $3::uuid)
-  OR ($25::bool AND w.institution_id = $26::uuid)
-  OR  $27::bool, false)::bool                         AS may_delete,
+     ($24::bool   AND o.of_own_organisation)
+  OR  $25::bool, false)::bool                      AS may_edit_avatar,
   COALESCE(
-     ($28::bool       AND g.public)
-  OR ($29::bool          AND g.created_by     = $3::uuid)
-  OR ($30::bool     AND g.workshop_id    = $5::uuid)
-  OR ($31::bool AND o.of_own_organisation)
-  OR ($32::bool    AND g.id = (
+     ($26::bool                   AND g.created_by     = $3::uuid)
+  OR ($27::bool AND w.institution_id = $28::uuid)
+  OR  $29::bool, false)::bool                         AS may_delete,
+  COALESCE(
+     ($30::bool       AND g.public)
+  OR ($31::bool          AND g.created_by     = $3::uuid)
+  OR ($32::bool     AND g.workshop_id    = $5::uuid)
+  OR ($33::bool AND o.of_own_organisation)
+  OR ($34::bool    AND g.id = (
         SELECT gs.game_id FROM game_share gs WHERE gs.token = $8::text AND gs.enabled))
-  OR  $33::bool, false)::bool                             AS may_copy,
+  OR  $35::bool, false)::bool                             AS may_copy,
   COALESCE(
-     ($34::bool       AND g.public)
-  OR ($35::bool          AND g.created_by = $3::uuid)
-  OR ($36::bool AND o.of_own_organisation), false)::bool AS may_share,
+     ($36::bool       AND g.public)
+  OR ($37::bool          AND g.created_by = $3::uuid)
+  OR ($38::bool AND o.of_own_organisation), false)::bool AS may_share,
   COALESCE(
-     ($37::bool          AND g.created_by     = $3::uuid)
-  OR ($38::bool AND o.of_own_organisation)
-  OR  $39::bool, false)::bool                         AS may_publish,
+     ($39::bool          AND g.created_by     = $3::uuid)
+  OR ($40::bool AND o.of_own_organisation)
+  OR  $41::bool, false)::bool                         AS may_publish,
   COALESCE(
-     ($40::bool       AND g.public)
-  OR ($41::bool          AND g.created_by     = $3::uuid)
-  OR ($42::bool     AND g.workshop_id    = $5::uuid)
-  OR ($43::bool AND o.of_own_organisation)
-  OR ($44::bool    AND g.id = (
+     ($42::bool       AND g.public)
+  OR ($43::bool          AND g.created_by     = $3::uuid)
+  OR ($44::bool     AND g.workshop_id    = $5::uuid)
+  OR ($45::bool AND o.of_own_organisation)
+  OR ($46::bool    AND g.id = (
         SELECT gs.game_id FROM game_share gs WHERE gs.token = $8::text AND gs.enabled))
-  OR  $45::bool, false)::bool                             AS may_play,
+  OR  $47::bool, false)::bool                             AS may_play,
   -- the caller's own mark, no right: false for a guest
   EXISTS (SELECT 1 FROM user_favourite_game f
           WHERE f.game_id = g.id AND f.user_id = $3::uuid)  AS is_favorite,
@@ -204,51 +245,51 @@ LEFT JOIN user_role cr ON cr.id = (
   LIMIT 1
 )
 CROSS JOIN LATERAL (
-  SELECT COALESCE(w.institution_id  = $26::uuid
-               OR cr.institution_id = $26::uuid, false)::bool AS of_own_organisation
+  SELECT COALESCE(w.institution_id  = $28::uuid
+               OR cr.institution_id = $28::uuid, false)::bool AS of_own_organisation
 ) o
 LEFT JOIN institution mo ON mo.id = COALESCE(w.institution_id, cr.institution_id) AND mo.deleted_at IS NULL
 LEFT JOIN game_cover gc ON gc.game_id = g.id   -- when its cover was made, not the picture
 WHERE g.deleted_at IS NULL
-  AND ($46::uuid IS NULL OR g.id = $46::uuid)
+  AND ($48::uuid IS NULL OR g.id = $48::uuid)
   -- gate
-  AND (  ($47::bool           AND g.public)
-      OR ($48::bool              AND g.created_by     = $3::uuid)
-      OR ($49::bool AND g.public
+  AND (  ($49::bool           AND g.public)
+      OR ($50::bool              AND g.created_by     = $3::uuid)
+      OR ($51::bool AND g.public
                                        AND g.workshop_id IS DISTINCT FROM $5::uuid)
-      OR ($50::bool  AND g.workshop_id    = $5::uuid
+      OR ($52::bool  AND g.workshop_id    = $5::uuid
                                        AND g.created_by     = $3::uuid)
-      OR ($51::bool         AND g.workshop_id    = $5::uuid)
-      OR ($52::bool     AND o.of_own_organisation)
-      OR ($53::bool        AND g.id = (
+      OR ($53::bool         AND g.workshop_id    = $5::uuid)
+      OR ($54::bool     AND o.of_own_organisation)
+      OR ($55::bool        AND g.id = (
             SELECT gs.game_id FROM game_share gs WHERE gs.token = $8::text AND gs.enabled))
-      OR  $54::bool )
+      OR  $56::bool )
   -- wishes
-  AND (NOT $55::bool          OR g.created_by = $3::uuid)
-  AND (NOT $56::bool OR o.of_own_organisation)
-  AND (NOT $57::bool       OR g.created_by IS DISTINCT FROM $3::uuid)
-  AND (NOT $58::bool       OR g.public)
-  AND (NOT $59::bool    OR EXISTS (
+  AND (NOT $57::bool          OR g.created_by = $3::uuid)
+  AND (NOT $58::bool OR o.of_own_organisation)
+  AND (NOT $59::bool       OR g.created_by IS DISTINCT FROM $3::uuid)
+  AND (NOT $60::bool       OR g.public)
+  AND (NOT $61::bool    OR EXISTS (
         SELECT 1 FROM user_favourite_game f
         WHERE f.game_id = g.id AND f.user_id = $3::uuid))
-  AND (NOT $60::bool    OR g.public_sponsored_api_key_share_id IS NOT NULL)
-  AND (COALESCE(cardinality($61::text[]), 0) = 0 OR g.genre = ANY($61::text[]))
-  AND ($62::text = ''        OR lower(g.name) LIKE '%' || lower($62::text) || '%')
+  AND (NOT $62::bool    OR g.public_sponsored_api_key_share_id IS NOT NULL)
+  AND (COALESCE(cardinality($63::text[]), 0) = 0 OR g.genre = ANY($63::text[]))
+  AND ($64::text = ''        OR lower(g.name) LIKE '%' || lower($64::text) || '%')
 ORDER BY
-  CASE WHEN $63::text = 'name'       AND $64::bool     THEN lower(g.name) END DESC,
-  CASE WHEN $63::text = 'name'       AND NOT $64::bool THEN lower(g.name) END ASC,
-  CASE WHEN $63::text = 'modifiedAt' AND $64::bool     THEN g.modified_at END DESC,
-  CASE WHEN $63::text = 'modifiedAt' AND NOT $64::bool THEN g.modified_at END ASC,
-  CASE WHEN $63::text = 'playCount'  AND $64::bool     THEN g.play_count END DESC,
-  CASE WHEN $63::text = 'playCount'  AND NOT $64::bool THEN g.play_count END ASC,
-  CASE WHEN $63::text = 'visibility' AND $64::bool     THEN g.public END DESC,
-  CASE WHEN $63::text = 'visibility' AND NOT $64::bool THEN g.public END ASC,
-  CASE WHEN $63::text = 'creator'    AND $64::bool     THEN lower(cu.name) END DESC,
-  CASE WHEN $63::text = 'creator'    AND NOT $64::bool THEN lower(cu.name) END ASC,
-  CASE WHEN $63::text = 'createdAt'  AND NOT $64::bool THEN g.created_at END ASC,
+  CASE WHEN $65::text = 'name'       AND $66::bool     THEN lower(g.name) END DESC,
+  CASE WHEN $65::text = 'name'       AND NOT $66::bool THEN lower(g.name) END ASC,
+  CASE WHEN $65::text = 'modifiedAt' AND $66::bool     THEN g.modified_at END DESC,
+  CASE WHEN $65::text = 'modifiedAt' AND NOT $66::bool THEN g.modified_at END ASC,
+  CASE WHEN $65::text = 'playCount'  AND $66::bool     THEN g.play_count END DESC,
+  CASE WHEN $65::text = 'playCount'  AND NOT $66::bool THEN g.play_count END ASC,
+  CASE WHEN $65::text = 'visibility' AND $66::bool     THEN g.public END DESC,
+  CASE WHEN $65::text = 'visibility' AND NOT $66::bool THEN g.public END ASC,
+  CASE WHEN $65::text = 'creator'    AND $66::bool     THEN lower(cu.name) END DESC,
+  CASE WHEN $65::text = 'creator'    AND NOT $66::bool THEN lower(cu.name) END ASC,
+  CASE WHEN $65::text = 'createdAt'  AND NOT $66::bool THEN g.created_at END ASC,
   g.created_at DESC,
   g.id
-LIMIT $66::int OFFSET $65::int
+LIMIT $68::int OFFSET $67::int
 `
 
 type V2GameCardsParams struct {
@@ -275,6 +316,8 @@ type V2GameCardsParams struct {
 	EditSettingsOwn            bool           `json:"edit_settings_own"`
 	EditSettingsOrganisation   bool           `json:"edit_settings_organisation"`
 	EditSettingsEverywhere     bool           `json:"edit_settings_everywhere"`
+	EditAvatarOrganisation     bool           `json:"edit_avatar_organisation"`
+	EditAvatarEverywhere       bool           `json:"edit_avatar_everywhere"`
 	DeleteOwn                  bool           `json:"delete_own"`
 	DeleteOrganisationWorkshop bool           `json:"delete_organisation_workshop"`
 	OwnOrganisation            uuid.NullUUID  `json:"own_organisation"`
@@ -353,6 +396,7 @@ type V2GameCardsRow struct {
 	MayEditCard                  bool            `json:"may_edit_card"`
 	MayEditContent               bool            `json:"may_edit_content"`
 	MayEditSettings              bool            `json:"may_edit_settings"`
+	MayEditAvatar                bool            `json:"may_edit_avatar"`
 	MayDelete                    bool            `json:"may_delete"`
 	MayCopy                      bool            `json:"may_copy"`
 	MayShare                     bool            `json:"may_share"`
@@ -415,6 +459,8 @@ func (q *Queries) V2GameCards(ctx context.Context, arg V2GameCardsParams) ([]V2G
 		arg.EditSettingsOwn,
 		arg.EditSettingsOrganisation,
 		arg.EditSettingsEverywhere,
+		arg.EditAvatarOrganisation,
+		arg.EditAvatarEverywhere,
 		arg.DeleteOwn,
 		arg.DeleteOrganisationWorkshop,
 		arg.OwnOrganisation,
@@ -499,6 +545,7 @@ func (q *Queries) V2GameCards(ctx context.Context, arg V2GameCardsParams) ([]V2G
 			&i.MayEditCard,
 			&i.MayEditContent,
 			&i.MayEditSettings,
+			&i.MayEditAvatar,
 			&i.MayDelete,
 			&i.MayCopy,
 			&i.MayShare,
@@ -614,6 +661,22 @@ func (q *Queries) V2MarkFavorite(ctx context.Context, arg V2MarkFavoriteParams) 
 	return err
 }
 
+const v2RemoveGameAvatar = `-- name: V2RemoveGameAvatar :exec
+DELETE FROM game_avatar WHERE game_id = $1::uuid AND character = $2::text
+`
+
+type V2RemoveGameAvatarParams struct {
+	GameID    uuid.UUID `json:"game_id"`
+	Character string    `json:"character"`
+}
+
+// Takes one character's head away; core/game_avatar.go has checked that the
+// caller may change the game's avatars.
+func (q *Queries) V2RemoveGameAvatar(ctx context.Context, arg V2RemoveGameAvatarParams) error {
+	_, err := q.db.ExecContext(ctx, v2RemoveGameAvatar, arg.GameID, arg.Character)
+	return err
+}
+
 const v2SeedGameHistory = `-- name: V2SeedGameHistory :exec
 
 UPDATE game SET created_at = $2, modified_at = $3, play_count = $4 WHERE id = $1
@@ -635,6 +698,32 @@ func (q *Queries) V2SeedGameHistory(ctx context.Context, arg V2SeedGameHistoryPa
 		arg.CreatedAt,
 		arg.ModifiedAt,
 		arg.PlayCount,
+	)
+	return err
+}
+
+const v2SetGameAvatar = `-- name: V2SetGameAvatar :exec
+INSERT INTO game_avatar (game_id, character, head, created_by, created_at)
+VALUES ($1::uuid, $2::text, $3::bytea, $4::uuid, now())
+ON CONFLICT (game_id, character) DO UPDATE SET
+  head = EXCLUDED.head, created_by = EXCLUDED.created_by, created_at = now()
+`
+
+type V2SetGameAvatarParams struct {
+	GameID    uuid.UUID `json:"game_id"`
+	Character string    `json:"character"`
+	Head      []byte    `json:"head"`
+	CreatedBy uuid.UUID `json:"created_by"`
+}
+
+// Stores a character's head, replacing the one it had; core/game_avatar.go
+// has checked that the caller may change the game's avatars.
+func (q *Queries) V2SetGameAvatar(ctx context.Context, arg V2SetGameAvatarParams) error {
+	_, err := q.db.ExecContext(ctx, v2SetGameAvatar,
+		arg.GameID,
+		arg.Character,
+		arg.Head,
+		arg.CreatedBy,
 	)
 	return err
 }

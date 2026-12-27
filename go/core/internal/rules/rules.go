@@ -70,6 +70,7 @@ var Rules = map[Role]Grants{
 			{Edit, GameContent, Everywhere},
 			{Read, GameSettings, Everywhere},
 			{Edit, GameSettings, Everywhere},
+			{Edit, GameAvatar, Everywhere}, // uploading heads: admin, head and staff only, no one on a game merely their own
 			{Delete, GameCard, Everywhere},
 			{Play, GameCard, Everywhere},    // with their own money: they read every game already
 			{Edit, SessionPrompts, Own},     // adapting the prompts of a session they start, as an experiment
@@ -175,6 +176,7 @@ var Rules = map[Role]Grants{
 			{Edit, GameCard, OfOwnOrganisation},
 			{Edit, GameContent, OfOwnOrganisation},
 			{Edit, GameSettings, OfOwnOrganisation},
+			{Edit, GameAvatar, OfOwnOrganisation}, // uploading heads: not their designers' right
 			{Publish, GameCard, OfOwnOrganisation},
 			{Play, GameCard, OfOwnOrganisation},
 			{Share, GameCard, OfOwnOrganisation}, // embedding included
@@ -289,6 +291,7 @@ var Rules = map[Role]Grants{
 			{Edit, GameCard, OfOwnOrganisation},
 			{Edit, GameContent, OfOwnOrganisation},
 			{Edit, GameSettings, OfOwnOrganisation},
+			{Edit, GameAvatar, OfOwnOrganisation}, // uploading heads: not their designers' right
 			{Publish, GameCard, OfOwnOrganisation},
 			{Play, GameCard, OfOwnOrganisation},
 			{Share, GameCard, OfOwnOrganisation}, // embedding included

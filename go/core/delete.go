@@ -41,6 +41,9 @@ func deleteGameRows(ctx context.Context, q *db.Queries, id uuid.UUID, forGood bo
 		if err := q.V2DeleteGameCover(ctx, id); err != nil {
 			return err
 		}
+		if err := q.V2DeleteGameAvatars(ctx, id); err != nil {
+			return err
+		}
 		return q.V2HardDeleteGame(ctx, id)
 	}
 	return q.V2SoftDeleteGame(ctx, id)
@@ -92,6 +95,7 @@ func deleteAccount(ctx context.Context, user uuid.UUID) error {
 			func() error { return q.V2ClearInvitesAcceptedBy(ctx, id) },
 			func() error { return q.V2ClearOriginalCreator(ctx, id) },
 			func() error { return q.V2ClearCoverCreator(ctx, id) },
+			func() error { return q.V2ClearAvatarCreator(ctx, id) },
 			func() error { return q.V2DeleteAccount(ctx, user) },
 		} {
 			if err := step(); err != nil {

@@ -32,6 +32,7 @@ var openEndpoints = map[string]schemafapi.AuthLevel{
 
 	// public pages and guests playing through a share link
 	"GET /api/play/{token}/cover":                      schemafapi.AuthNone,
+	"GET /api/play/{token}/avatars/{character}":        schemafapi.AuthNone, // the heads of its characters
 	"GET /api/play/{token}/info":                       schemafapi.AuthNone,
 	"GET /api/play/{token}/options":                    schemafapi.AuthNone,
 	"GET /api/public/workshops/{slug}":                 schemafapi.AuthNone,
