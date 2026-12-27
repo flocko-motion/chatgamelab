@@ -4,9 +4,11 @@
  */
 import { tsParticles, type Container, type Engine, type ISourceOptions } from "@tsparticles/engine";
 import { loadBasic } from "@tsparticles/basic";
+import { loadShadowEffect } from "@tsparticles/effect-shadow";
 import { loadParticlesLinksInteraction } from "@tsparticles/interaction-particles-links";
 import { loadEmittersPlugin } from "@tsparticles/plugin-emitters";
 import { loadEmittersShapeSquare } from "@tsparticles/plugin-emitters-shape-square";
+import { loadInteractivityPlugin } from "@tsparticles/plugin-interactivity";
 import { loadPolygonShape } from "@tsparticles/shape-polygon";
 import { loadSquareShape } from "@tsparticles/shape-square";
 import { loadStarShape } from "@tsparticles/shape-star";
@@ -29,19 +31,22 @@ let mounted = 0;
  */
 function prepare(engine: Engine): Promise<void> {
   ready ??= (async () => {
-    await loadSquareShape(engine, false);
-    await loadPolygonShape(engine, false);
-    await loadStarShape(engine, false);
-    await loadTextShape(engine, false);
-    await loadRotateUpdater(engine, false);
-    await loadLifeUpdater(engine, false);
-    await loadTiltUpdater(engine, false);
-    await loadTwinkleUpdater(engine, false);
-    await loadWobbleUpdater(engine, false);
-    await loadParticlesLinksInteraction(engine, false);
-    await loadEmittersPlugin(engine, false);
+    await loadSquareShape(engine);
+    await loadPolygonShape(engine);
+    await loadStarShape(engine);
+    await loadTextShape(engine);
+    await loadRotateUpdater(engine);
+    await loadLifeUpdater(engine);
+    await loadTiltUpdater(engine);
+    await loadTwinkleUpdater(engine);
+    await loadWobbleUpdater(engine);
+    await loadShadowEffect(engine);
+    // The links and the emitters build on it, so it comes before them.
+    await loadInteractivityPlugin(engine);
+    await loadParticlesLinksInteraction(engine);
+    await loadEmittersPlugin(engine);
     // The emitters' default shape; hyperspace scatters its births across it.
-    await loadEmittersShapeSquare(engine, false);
+    await loadEmittersShapeSquare(engine);
     await loadBasic(engine);
   })();
   return ready;
@@ -61,7 +66,8 @@ export async function startParticles(
   const container = await tsParticles.load({
     id: `bg-particles-${++mounted}`,
     element: host,
-    options: CONFIGS[animation],
+    // Without hdr: false, a wide-gamut screen shows the colours more saturated than the theme's.
+    options: { ...CONFIGS[animation], hdr: false },
   });
   if (cancelled()) {
     container?.destroy();
@@ -77,7 +83,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 180, density: { enable: true } },
-      color: { value: ["#ffffff", "#f8fafc", "#e2e8f0", "#f1f5f9"] },
+      paint: { color: { value: ["#ffffff", "#f8fafc", "#e2e8f0", "#f1f5f9"] } },
       shape: { type: "circle" },
       opacity: {
         value: { min: 0.2, max: 0.9 },
@@ -102,7 +108,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 40, density: { enable: true } },
-      color: { value: ["#67e8f9", "#a5f3fc", "#cffafe", "#22d3ee"] },
+      paint: { color: { value: ["#67e8f9", "#a5f3fc", "#cffafe", "#22d3ee"] } },
       shape: { type: "circle" },
       opacity: { value: { min: 0.3, max: 0.7 } },
       size: { value: { min: 6, max: 16 } },
@@ -124,7 +130,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 35, density: { enable: true } },
-      color: { value: ["#fef08a", "#fde047", "#facc15", "#fbbf24"] },
+      paint: { color: { value: ["#fef08a", "#fde047", "#facc15", "#fbbf24"] } },
       shape: { type: "circle" },
       opacity: {
         value: { min: 0.3, max: 0.9 },
@@ -149,7 +155,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 100, density: { enable: true } },
-      color: { value: ["#ffffff", "#f0f9ff", "#e0f2fe"] },
+      paint: { color: { value: ["#ffffff", "#f0f9ff", "#e0f2fe"] } },
       shape: { type: "circle" },
       opacity: { value: { min: 0.5, max: 0.9 } },
       size: { value: { min: 2, max: 6 } },
@@ -173,7 +179,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 250, density: { enable: true } },
-      color: { value: "#00ff00" },
+      paint: { color: { value: "#00ff00" } },
       shape: {
         type: "text",
         options: {
@@ -214,7 +220,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 45, density: { enable: true } },
-      color: { value: ["#ea580c", "#f97316", "#fb923c", "#fed7aa"] },
+      paint: { color: { value: ["#ea580c", "#f97316", "#fb923c", "#fed7aa"] } },
       shape: { type: "circle" },
       opacity: {
         value: { min: 0.2, max: 0.9 },
@@ -250,8 +256,10 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
           enable: true,
         },
       },
-      color: {
-        value: ["#ffffff", "#e0e7ff", "#c7d2fe", "#a5b4fc", "#818cf8"],
+      paint: {
+        color: {
+          value: ["#ffffff", "#e0e7ff", "#c7d2fe", "#a5b4fc", "#818cf8"],
+        },
       },
       shape: {
         type: "circle",
@@ -301,7 +309,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 50, density: { enable: true } },
-      color: { value: ["#10b981", "#34d399", "#6ee7b7", "#a7f3d0", "#d1fae5"] },
+      paint: { color: { value: ["#10b981", "#34d399", "#6ee7b7", "#a7f3d0", "#d1fae5"] } },
       shape: { type: "star" },
       opacity: {
         value: { min: 0.3, max: 1 },
@@ -333,7 +341,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 25, density: { enable: true } },
-      color: { value: ["#f43f5e", "#fb7185", "#fda4af", "#fecdd3"] },
+      paint: { color: { value: ["#f43f5e", "#fb7185", "#fda4af", "#fecdd3"] } },
       shape: {
         type: "text",
         options: {
@@ -373,7 +381,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 80, density: { enable: true } },
-      color: { value: ["#ff0000", "#00ff00", "#0000ff", "#ff00ff", "#00ffff"] },
+      paint: { color: { value: ["#ff0000", "#00ff00", "#0000ff", "#ff00ff", "#00ffff"] } },
       shape: { type: "square" },
       opacity: {
         value: { min: 0.2, max: 0.8 },
@@ -401,7 +409,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 60, density: { enable: true } },
-      color: { value: ["#06b6d4", "#22d3ee", "#67e8f9", "#a5f3fc"] },
+      paint: { color: { value: ["#06b6d4", "#22d3ee", "#67e8f9", "#a5f3fc"] } },
       shape: { type: "circle" },
       opacity: { value: { min: 0.4, max: 0.9 } },
       size: { value: { min: 2, max: 4 } },
@@ -430,15 +438,17 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 30, density: { enable: true } },
-      color: {
-        value: [
-          "#16a34a",
-          "#22c55e",
-          "#4ade80",
-          "#86efac",
-          "#a16207",
-          "#ca8a04",
-        ],
+      paint: {
+        color: {
+          value: [
+            "#16a34a",
+            "#22c55e",
+            "#4ade80",
+            "#86efac",
+            "#a16207",
+            "#ca8a04",
+          ],
+        },
       },
       shape: {
         type: "text",
@@ -452,7 +462,8 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
         },
       },
       opacity: { value: { min: 0.6, max: 0.9 } },
-      size: { value: { min: 14, max: 20 } },
+      // tsParticles divides a text's size by its length, and an emoji's length is 2.
+      size: { value: { min: 28, max: 40 } },
       move: {
         enable: true,
         speed: { min: 0.5, max: 1.5 },
@@ -470,15 +481,17 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 40, density: { enable: true } },
-      color: {
-        value: [
-          "#8b5cf6",
-          "#a78bfa",
-          "#c4b5fd",
-          "#06b6d4",
-          "#22d3ee",
-          "#f472b6",
-        ],
+      paint: {
+        color: {
+          value: [
+            "#8b5cf6",
+            "#a78bfa",
+            "#c4b5fd",
+            "#06b6d4",
+            "#22d3ee",
+            "#f472b6",
+          ],
+        },
       },
       shape: {
         type: ["triangle", "square", "polygon"],
@@ -516,16 +529,18 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 40, density: { enable: true } },
-      color: {
-        value: [
-          "#f472b6",
-          "#fb923c",
-          "#facc15",
-          "#4ade80",
-          "#60a5fa",
-          "#a78bfa",
-          "#f87171",
-        ],
+      paint: {
+        color: {
+          value: [
+            "#f472b6",
+            "#fb923c",
+            "#facc15",
+            "#4ade80",
+            "#60a5fa",
+            "#a78bfa",
+            "#f87171",
+          ],
+        },
       },
       shape: {
         type: ["circle", "square", "triangle"],
@@ -618,18 +633,20 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     ],
     particles: {
       number: { value: 0 },
-      color: {
-        value: [
-          "#f472b6",
-          "#fb923c",
-          "#facc15",
-          "#4ade80",
-          "#60a5fa",
-          "#a78bfa",
-          "#f87171",
-          "#e879f9",
-          "#34d399",
-        ],
+      paint: {
+        color: {
+          value: [
+            "#f472b6",
+            "#fb923c",
+            "#facc15",
+            "#4ade80",
+            "#60a5fa",
+            "#a78bfa",
+            "#f87171",
+            "#e879f9",
+            "#34d399",
+          ],
+        },
       },
       shape: {
         type: ["circle", "square", "triangle"],
@@ -679,7 +696,7 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
     fpsLimit: 60,
     particles: {
       number: { value: 60, density: { enable: true } },
-      color: { value: ["#4ade80", "#86efac", "#22c55e", "#bbf7d0"] },
+      paint: { color: { value: ["#4ade80", "#86efac", "#22c55e", "#bbf7d0"] } },
       shape: { type: "circle" },
       opacity: {
         value: { min: 0.15, max: 0.9 },
@@ -707,10 +724,11 @@ const CONFIGS: Record<ParticleAnimation, ISourceOptions> = {
         straight: false,
         outModes: { default: "bounce" },
       },
-      shadow: {
-        enable: true,
-        color: "#4ade80",
-        blur: 10,
+      effect: {
+        type: "shadow",
+        options: {
+          shadow: { color: { value: "#4ade80" }, blur: 10 },
+        },
       },
     },
     detectRetina: true,

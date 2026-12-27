@@ -32,10 +32,10 @@ await build({
   bundle: true,
   format: "esm",
   // A dynamic import becomes its own chunk, so a heavy renderer only a few
-  // themes use loads when one of them does. Chunk names carry no hash: the
-  // page's own Go routes serve each file under the name the page asks for.
+  // themes use loads when one of them does. The hash keeps apart the chunks
+  // that share a name: esbuild calls every shared one "chunk".
   splitting: true,
-  chunkNames: "chunks/[name]",
+  chunkNames: "chunks/[name]-[hash]",
   target: "es2022",
   // Sourcemaps only for a debugging build: the release ships none.
   sourcemap: process.env.DEV === "1",
