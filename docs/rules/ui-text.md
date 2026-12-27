@@ -26,7 +26,8 @@ const { t } = useTranslation('common');
 ```
 
 - **Keys say what the text is for** and sit in the namespace they belong to
-  (`common`, `auth`, `dashboard`, `errors`, `myWorkshop`, `navigation`):
+  (`common`, `auth`, `dashboard`, `errors`, `myWorkshop`, `navigation`,
+  `playbackEngine`):
   `profile.saveButton`, not `button3`.
 - **Dynamic values are interpolated**, never concatenated: word order differs
   between languages.

@@ -126,8 +126,4 @@ export const queryKeys = {
   engineModels: ["engineModels"] as const,
   updates: ["updates"] as const,
   systemConstraints: ["systemConstraints"] as const,
-
-  // Translations
-  translations: (language: string, namespace: string) =>
-    ["translations", language, namespace] as const,
 } as const;

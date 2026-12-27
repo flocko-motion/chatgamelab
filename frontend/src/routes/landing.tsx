@@ -63,7 +63,7 @@ function LandingPage() {
                   leftSection={<IconRocket size={20} />}
                   size="md"
                 >
-                  {t("home.registerCta", "Register")}
+                  {t("auth:register.submitButton")}
                 </ActionButton>
                 <ActionButton
                   onClick={() => {

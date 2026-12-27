@@ -1,44 +1,12 @@
 import { useTranslation } from "react-i18next";
-import { useQuery } from "@tanstack/react-query";
-import { queryKeys, useSetLanguage } from "@/api/hooks";
+import { notifications } from "@mantine/notifications";
+import { useSetLanguage } from "@/api/hooks";
 import { useAuth } from "@/providers/AuthProvider";
 import { isStaticLanguage, DEFAULT_LANGUAGE } from "../../i18n/config";
 import { LANGUAGE_OPTIONS } from "../../i18n/languages";
-
-export const useBackendTranslation = (namespace = "common") => {
-  const { t, i18n, ready } = useTranslation(namespace);
-
-  // Load backend translations for non-static languages
-  const { isLoading: isBackendLoading, error } = useQuery({
-    queryKey: queryKeys.translations(i18n.language, namespace),
-    queryFn: async () => {
-      // Only load from backend for non-static languages
-      if (isStaticLanguage(i18n.language)) {
-        return null;
-      }
-
-      // Force reload resources for the current language and namespace
-      await i18n.reloadResources(i18n.language, namespace);
-      return true;
-    },
-    enabled: !isStaticLanguage(i18n.language) && !ready,
-    retry: 2,
-  });
-
-  const changeLanguage = async (language: string) => {
-    await i18n.changeLanguage(language);
-  };
-
-  return {
-    t,
-    i18n,
-    ready,
-    isLoading: isBackendLoading || !ready,
-    isBackendLanguage: !isStaticLanguage(i18n.language),
-    changeLanguage,
-    error,
-  };
-};
+import { switchLanguage } from "../../i18n";
+import { getErrorText } from "../lib/errorHelpers";
+import { ErrorCodes } from "../types/errorCodes";
 
 // Hook for language switching with loading states
 export const useLanguageSwitcher = () => {
@@ -47,7 +15,11 @@ export const useLanguageSwitcher = () => {
   const setLanguage = useSetLanguage();
 
   const changeLanguage = async (language: string) => {
-    await i18n.changeLanguage(language);
+    const outcome = await switchLanguage(language);
+    if (outcome === "failed") {
+      notifications.show({ ...getErrorText(ErrorCodes.NETWORK_ERROR), color: "red" });
+    }
+    if (outcome !== "switched") return;
     // Persist language preference to backend (best-effort, don't block UI)
     if (!isAuthenticated) return;
     setLanguage.mutate(language);

@@ -7,7 +7,7 @@ import { fetchCaller as fetchCallerFromServer, registerAccount } from "@/api/hoo
 import type { GetCurrentUserResp, OrganisationSignUpReq, UserView } from "@/api/types";
 import { authLogger } from "@/config/logger";
 import { ErrorCodes, extractRawErrorCode } from "@/common/types/errorCodes";
-import i18n from "@/i18n";
+import i18n, { switchLanguage } from "@/i18n";
 
 export type CallerState = "unknown" | "guest" | "registering" | "registered";
 
@@ -52,7 +52,7 @@ export function useCaller() {
         stored: next.language,
         current: i18n.language,
       });
-      void i18n.changeLanguage(next.language);
+      void switchLanguage(next.language);
     }
   }, []);
 

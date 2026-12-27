@@ -1,13 +1,13 @@
-import i18n, { type Resource } from "i18next";
+import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 
-import { staticResources } from "./resources";
-import { backendLoader } from "./backendLoader";
-import { DEFAULT_LANGUAGE } from "./config";
+import { loadLocale, localeLoader } from "./localeLoader";
+import { DEFAULT_LANGUAGE, NAMESPACES } from "./config";
 
-i18n
-  .use(backendLoader)
+/** Settles once the starting language and the fallback are loaded; the app renders after it. */
+export const i18nReady = i18n
+  .use(localeLoader)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
@@ -15,13 +15,9 @@ i18n
     load: "languageOnly", // Strip region code (en-US → en)
     debug: false,
 
-    // Static resources for EN/DE
-    resources: staticResources as unknown as Resource,
-
-    // Backend loader for other languages
-    backend: {
-      loader: backendLoader,
-    },
+    // All loaded with the language, so a switch waits for every text.
+    ns: NAMESPACES,
+    defaultNS: "common",
 
     // Language detection configuration
     detection: {
@@ -38,5 +34,28 @@ i18n
       useSuspense: false, // Disable suspense mode for better control
     },
   });
+
+let wanted: string | undefined;
+
+/**
+ * Switches the language once its texts are there, so the page never shows it
+ * half translated. "failed" keeps the language shown; "overtaken" means a
+ * later switch came first.
+ */
+export async function switchLanguage(
+  language: string,
+): Promise<"switched" | "overtaken" | "failed"> {
+  wanted = language;
+  let failed = false;
+  try {
+    await loadLocale(language);
+  } catch {
+    failed = true;
+  }
+  if (wanted !== language) return "overtaken";
+  if (failed) return "failed";
+  await i18n.changeLanguage(language);
+  return wanted === language ? "switched" : "overtaken";
+}
 
 export default i18n;
