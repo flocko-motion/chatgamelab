@@ -105,10 +105,12 @@ func TestResumeFallsBackWhenThereIsNoRecording(t *testing.T) {
 	live.sessions = server.URL
 
 	var sends []bool
+	var carriedOn []error
 	id, answer, err := live.create(context.Background(), "sk-test", adapters.LiveConfig{
 		Offer:      "v=0 offer",
 		ResumeFrom: "live_gone",
-		Sending:    func(whole bool) { sends = append(sends, whole) },
+		Sending:    func(whole bool, _ string) { sends = append(sends, whole) },
+		CarriedOn:  func(err error) { carriedOn = append(carriedOn, err) },
 		Scenario:   "You are the keeper of a bridge.",
 		Guardrail:  "Suitable for a 13-year-old.",
 		History: []adapters.Utterance{
@@ -122,6 +124,10 @@ func TestResumeFallsBackWhenThereIsNoRecording(t *testing.T) {
 	// Each request is told as it goes out: the fork, then all of it.
 	if !slices.Equal(sends, []bool{false, true}) {
 		t.Errorf("told of requests, whole: %v", sends)
+	}
+	// Why there was no fork is told, though the conversation goes on.
+	if len(carriedOn) != 1 || !strings.Contains(carriedOn[0].Error(), "stored session was not found") {
+		t.Errorf("told of %v, want the refused fork and why", carriedOn)
 	}
 	if id != "live_new" || answer == "" {
 		t.Errorf("got id %q answer %q", id, answer)
@@ -305,5 +311,49 @@ func TestADelegationIsARequestAndIsAnsweredByItsID(t *testing.T) {
 	msg := <-answered
 	if msg["type"] != "session.commentary.append" || msg["delegation_id"] != "item_1" || msg["content"] != "Nine hundred." {
 		t.Errorf("answered with %v", msg)
+	}
+}
+
+// A refused voice is told as one, with the provider's reason, and nothing is
+// asked again here: which voice speaks instead is the engine's to choose. A
+// refusal for another reason is none, even when its words name the voice.
+func TestARefusedVoiceIsToldAndNotReplaced(t *testing.T) {
+	for _, tc := range []struct {
+		name, message string
+		status        int
+		refused       bool
+	}{
+		{"a voice that is gone", "Voice 'voice_gone' was not found.", http.StatusNotFound, true},
+		{"a voice it does not take", "Invalid value for audio.output.voice", http.StatusBadRequest, true},
+		{"another refusal", "Invalid SDP offer", http.StatusBadRequest, false},
+		{"a refused key", "Your key may not use this voice", http.StatusUnauthorized, false},
+		{"a failure that passes", "The voice service is overloaded", http.StatusServiceUnavailable, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			asked := 0
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				asked++
+				w.WriteHeader(tc.status)
+				_ = json.NewEncoder(w).Encode(map[string]any{"error": map[string]string{"message": tc.message}})
+			}))
+			defer server.Close()
+			live := NewLive(func(context.Context) (string, error) { return "sk-test", nil }, "gpt-live-1")
+			live.sessions = server.URL
+
+			var voices []string
+			_, err := live.Open(context.Background(), adapters.LiveConfig{
+				Offer: "v=0 offer", Voice: "voice_gone",
+				Sending: func(_ bool, voice string) { voices = append(voices, voice) },
+			})
+			if errors.Is(err, adapters.ErrVoiceRefused) != tc.refused {
+				t.Errorf("a refused voice: %v, want %t", err, tc.refused)
+			}
+			if err == nil || !strings.Contains(err.Error(), tc.message) {
+				t.Errorf("the reason is lost: %v", err)
+			}
+			if asked != 1 || !slices.Equal(voices, []string{"voice_gone"}) {
+				t.Errorf("asked %d times, in %v, want once in voice_gone", asked, voices)
+			}
+		})
 	}
 }

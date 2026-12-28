@@ -222,6 +222,9 @@ type (
 	SecondaryTextIn interface{ SecondaryTextInPort() chan<- string }
 	// VoiceIn takes the voice a conversation speaks in, by id.
 	VoiceIn interface{ VoiceInPort() chan<- string }
+	// FallbackVoiceIn takes the voice a conversation speaks in when its own
+	// is refused, by name.
+	FallbackVoiceIn interface{ FallbackVoiceInPort() chan<- string }
 	// OpeningIn takes the cue that opens the game, apart from the turns.
 	OpeningIn interface{ OpeningInPort() chan<- string }
 	// PlayerTextIn takes what the player typed into a conversation that is

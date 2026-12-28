@@ -268,6 +268,13 @@ func (g *Graph) ConnectFieldToVoice(src StructuredOut, field string, dst VoiceIn
 	g.connectField(src, field, dst, dst.VoiceInPort())
 }
 
+// ConnectFieldToFallbackVoice wires one field of a structured reply into the
+// voice a conversation falls back to when its own is refused, by name.
+func (g *Graph) ConnectFieldToFallbackVoice(src StructuredOut, field string, dst FallbackVoiceIn) {
+	g.connectField(src, field, dst, dst.FallbackVoiceInPort())
+	g.edges[len(g.edges)-1].Port = "fallback voice"
+}
+
 // ConnectFailureToVoice wires a call's failure into a conversation's voice
 // as no voice (""): the speaker waits for none and speaks in the voice it is
 // built with.

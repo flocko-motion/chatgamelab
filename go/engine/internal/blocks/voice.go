@@ -136,12 +136,24 @@ func (b *Voice) madeBefore(ctx context.Context) string {
 	}
 	hash := StyleHash(b.style)
 	id, _, err := store.Lookup(ctx, hash)
-	if err != nil || id == "" {
+	if err != nil {
+		b.journal.Warn(b.name, "store-failed", "whether a voice was made before could not be read: "+err.Error())
 		return ""
 	}
-	_ = store.Touch(ctx, hash)
+	if id == "" {
+		return ""
+	}
+	b.touch(ctx, store, hash)
 	b.journal.Note(b.name, "reused", "the voice made before for this voice style on this key: "+id)
 	return id
+}
+
+// touch marks a voice used now; a mark not kept only makes it look older when
+// room is cleared.
+func (b *Voice) touch(ctx context.Context, store adapters.VoiceStore, hash string) {
+	if err := store.Touch(ctx, hash); err != nil {
+		b.journal.Warn(b.name, "store-failed", "the voice could not be marked as used: "+err.Error())
+	}
 }
 
 // voice is the voice to speak in: a voice made from the brief, by id; else
@@ -191,8 +203,10 @@ func (b *Voice) Make(ctx context.Context, description string) (string, error) {
 		return "", ErrNoVoices
 	}
 	hash := StyleHash(b.style)
-	if id, _, err := store.Lookup(ctx, hash); err == nil && id != "" {
-		_ = store.Touch(ctx, hash)
+	if id, _, err := store.Lookup(ctx, hash); err != nil {
+		b.journal.Warn(b.name, "store-failed", "whether the voice is made could not be read: "+err.Error())
+	} else if id != "" {
+		b.touch(ctx, store, hash)
 		return id, nil
 	}
 
@@ -215,7 +229,9 @@ func (b *Voice) Make(ctx context.Context, description string) (string, error) {
 	started := time.Now()
 	id, err := b.create(making, maker, store, hash, description)
 	if err != nil {
-		_ = store.Release(making, hash)
+		if released := store.Release(making, hash); released != nil {
+			b.journal.Warn(b.name, "store-failed", "the claim on the voice could not be given up: "+released.Error())
+		}
 		b.journal.Warn(b.name, "create-failed", "no voice could be made: "+err.Error()+"; the built-in voice speaks, as the voice style says")
 		return "", err
 	}
@@ -309,17 +325,22 @@ func (b *Voice) create(ctx context.Context, maker adapters.Voices, store adapter
 func (b *Voice) clearRoom(ctx context.Context, maker adapters.Voices, store adapters.VoiceStore) {
 	known, err := store.IDs(ctx)
 	if err != nil {
+		b.journal.Warn(b.name, "store-failed", "no room was cleared, as the voices kept could not be read: "+err.Error())
 		return
 	}
 	kept := map[string]bool{}
 	for _, id := range known {
 		kept[id] = true
 	}
-	if listed, err := maker.List(ctx); err == nil {
+	if listed, err := maker.List(ctx); err != nil {
+		b.journal.Warn(b.name, "clear-failed", "the provider's voices could not be listed: "+err.Error())
+	} else {
 		for _, v := range listed {
 			// Ours by name, yet unknown to the store: an orphan.
 			if strings.HasPrefix(v.Name, adapters.VoiceNamePrefix) && !kept[v.ID] {
-				if maker.Delete(ctx, v.ID) == nil {
+				if err := maker.Delete(ctx, v.ID); err != nil {
+					b.journal.Warn(b.name, "clear-failed", "the voice "+v.ID+", which no session can find, could not be deleted: "+err.Error())
+				} else {
 					b.journal.Note(b.name, "cleared-orphan", "a voice of ours no session can find any more went: "+v.ID)
 				}
 			}
@@ -336,7 +357,11 @@ func (b *Voice) clearRoom(ctx context.Context, maker adapters.Voices, store adap
 // there is none to delete.
 func (b *Voice) evictOne(ctx context.Context, maker adapters.Voices, store adapters.VoiceStore) bool {
 	old, ok, err := store.Evict(ctx)
-	if err != nil || !ok {
+	if err != nil {
+		b.journal.Warn(b.name, "store-failed", "the voice unused longest could not be read: "+err.Error())
+		return false
+	}
+	if !ok {
 		return false
 	}
 	if err := maker.Delete(ctx, old); err != nil {
@@ -358,6 +383,7 @@ func atLimit(err error) bool {
 func (b *Voice) awaitOther(ctx context.Context, store adapters.VoiceStore, hash string) string {
 	b.journal.Note(b.name, "waiting", "another session is making this voice; waiting for it")
 	deadline := time.Now().Add(b.Wait)
+	unread := false
 	for time.Now().Before(deadline) {
 		select {
 		case <-ctx.Done():
@@ -367,9 +393,13 @@ func (b *Voice) awaitOther(ctx context.Context, store adapters.VoiceStore, hash 
 		id, pending, err := store.Lookup(ctx, hash)
 		switch {
 		case err != nil:
-			continue
+			// Told once: it asks again until the deadline.
+			if !unread {
+				unread = true
+				b.journal.Warn(b.name, "store-failed", "whether the other session made the voice could not be read: "+err.Error())
+			}
 		case id != "":
-			_ = store.Touch(ctx, hash)
+			b.touch(ctx, store, hash)
 			b.journal.Note(b.name, "reused", "the voice another session made: "+id)
 			return id
 		case !pending:

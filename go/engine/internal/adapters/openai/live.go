@@ -55,10 +55,16 @@ var builtinVoices = func() map[string]bool {
 // is used when a spec names none.
 const DefaultVoice = "marin"
 
-// voiceRefused reports whether a refusal was for the voice asked for.
+// voiceRefused reports whether a refusal was for the voice asked for; the
+// provider documents no code for it, so its words decide. A refused key, an
+// empty account or a passing failure is none, whatever it says.
 func voiceRefused(err error) bool {
-	msg := strings.ToLower(err.Error())
-	return strings.Contains(msg, "voice") && !errors.Is(err, adapters.ErrKeyRejected) && !errors.Is(err, adapters.ErrNoCredit)
+	for _, other := range []error{adapters.ErrKeyRejected, adapters.ErrNoCredit, adapters.ErrTransient} {
+		if errors.Is(err, other) {
+			return false
+		}
+	}
+	return strings.Contains(strings.ToLower(err.Error()), "voice")
 }
 
 // ValidLiveVoice reports whether a name is one GPT-Live's catalogue knows.
@@ -80,12 +86,8 @@ func (l *Live) Open(ctx context.Context, cfg adapters.LiveConfig) (adapters.Live
 		return nil, fmt.Errorf("resolve api key: %w", err)
 	}
 
+	// A refused voice is the caller's to replace: it knows the character.
 	id, answer, err := l.create(ctx, key, cfg, voice)
-	// A voice the provider no longer has, or a made one deleted since, costs
-	// the voice, not the conversation: it opens in the default voice.
-	if err != nil && voice != DefaultVoice && voiceRefused(err) {
-		id, answer, err = l.create(ctx, key, cfg, DefaultVoice)
-	}
 	if err != nil {
 		return nil, err
 	}
@@ -149,7 +151,7 @@ func voiceField(voice string) any {
 // back to seeding a fresh session with the engine's in-memory transcript.
 func (l *Live) create(ctx context.Context, key string, cfg adapters.LiveConfig, voice string) (id, answer string, err error) {
 	if cfg.ResumeFrom != "" {
-		cfg.Sends(false)
+		cfg.Sends(false, voice)
 		id, answer, err = l.post(ctx, key, l.sessions+"/"+cfg.ResumeFrom+"/fork", map[string]any{
 			"transport": map[string]any{"type": "webrtc", "sdp": cfg.Offer},
 			// A fork inherits model, instructions and history; few fields may be overridden.
@@ -158,10 +160,12 @@ func (l *Live) create(ctx context.Context, key string, cfg adapters.LiveConfig, 
 		if err == nil {
 			return id, answer, nil
 		}
-		// A missing recording is ordinary, so the fallback runs without reporting.
+		// Only a graceful close leaves a recording, so this is no failure of
+		// the conversation; why there was no fork is told all the same.
+		cfg.CarriesOn(fmt.Errorf("no fork of %s, a fresh session is seeded instead: %w", cfg.ResumeFrom, err))
 	}
 
-	cfg.Sends(true)
+	cfg.Sends(true, voice)
 	return l.post(ctx, key, l.sessions, map[string]any{
 		"transport": map[string]any{"type": "webrtc", "sdp": cfg.Offer},
 		"session": session{
@@ -195,7 +199,11 @@ func (l *Live) post(ctx context.Context, key, url string, payload map[string]any
 
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusCreated {
 		detail, _ := readError(resp)
-		return "", "", adapters.StatusError("create live session", resp, detail)
+		err := adapters.StatusError("create live session", resp, detail)
+		if voiceRefused(err) {
+			err = fmt.Errorf("%w: %w", adapters.ErrVoiceRefused, err)
+		}
+		return "", "", err
 	}
 
 	raw, err := io.ReadAll(resp.Body)
