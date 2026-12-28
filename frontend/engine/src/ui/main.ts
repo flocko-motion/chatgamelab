@@ -6,7 +6,7 @@ import { engineClient, liveURL, ownHead, refusalOf, type SessionRef } from "../c
 import { PlaybackEngine } from "../playback-engine.js";
 import { create, opening, transientMemory, type Memory, type Opening, type Selector } from "../launch.js";
 import { explain, holdsToTalk, narration } from "../state.js";
-import { notice, said, text, useLanguage, type Notice } from "../texts.js";
+import { language, notice, said, text, themeLabel, useLanguage, type Notice } from "../texts.js";
 import { TappedTransport, WebSocketTransport } from "../transport.js";
 import { LaunchPanel } from "./launch.js";
 import { framing, hearPlatform, mountEmbed, tellPlatform } from "./embed.js";
@@ -261,11 +261,20 @@ const insights = new Insights({
   onClose: () => details.clear(playback.state),
 });
 
-// The game's theme applies once the session says which. Trying the others is
-// for developers: their row shows on a dev server only, as a game's theme
-// comes from the game.
+// The game's theme applies once the session says which. The player may then try
+// the others: that changes this page only, and a reload brings the game's back.
 const themes = required<HTMLSelectElement>("#theme");
-themes.append(...Object.keys(PRESETS).sort().map((name) => new Option(name, name)));
+
+/** Names the themes in the current language, the default first; the one in use stays selected. */
+function nameThemes(): void {
+  const inUse = themes.value;
+  const others = Object.keys(PRESETS)
+    .filter((name) => name !== "default")
+    .sort((a, b) => themeLabel(a).localeCompare(themeLabel(b), language()));
+  themes.replaceChildren(...["default", ...others].map((name) => new Option(themeLabel(name), name)));
+  if (inUse) themes.value = inUse;
+}
+nameThemes();
 
 function useTheme(preset: string): void {
   themes.value = preset;
@@ -465,7 +474,7 @@ recover = () => {
 void playback.restore(session).then(async () => {
   const topology = playback.state.topology;
   if (topology?.theme && topology.theme in PRESETS) useTheme(topology.theme);
-  required<HTMLElement>("#theme-row").hidden = !topology?.dev;
+  required<HTMLElement>("#theme-row").hidden = !topology;
   // A developer can let Claude look into this session through the debug
   // relay; it records from here, before the live connection opens.
   let debugging: Debugging | null = null;
@@ -482,6 +491,7 @@ void playback.restore(session).then(async () => {
     document.documentElement.lang = topology.language;
     await useLanguage(topology.language, location.href);
     labelPage();
+    nameThemes();
     talk.refresh();
     liveHold.refresh();
     insights.relabel();
