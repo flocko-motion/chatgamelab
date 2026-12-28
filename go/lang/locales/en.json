@@ -869,19 +869,18 @@
       },
       "head": {
         "title": "Talking head",
-        "none": "In a spoken conversation, the character can show as a head that moves its lips. You can give the character its own: a .ply file made from a picture.",
-        "own": "This head speaks for the character in a spoken conversation.",
-        "chosen": "This is a preview. Players see this head only once you confirm it. It is then saved at once.",
         "choose": "Choose a file",
         "replace": "Choose another file",
-        "use": "Use this head",
         "talk": "Let it talk (no sound)",
         "remove": "Remove head",
         "removeConfirm": "Remove this head? To bring it back, you need its file.",
         "keep": "Keep it",
         "previewAlt": "Preview of the talking head",
         "loading": "Loading the head…",
-        "noPreview": "The preview can't be shown here. You can still change the head."
+        "noPreview": "The preview can't be shown here.",
+        "hint": "In a spoken conversation, the character can show as a head that moves its lips.",
+        "nobody": "No head",
+        "empty": "This site has no heads yet."
       },
       "editor": {
         "titleNew": "New game",
@@ -2232,6 +2231,11 @@
     "settingField": {
       "saved": "Saved",
       "unsaved": "Unsaved"
+    },
+    "heads": {
+      "upload": "Upload head",
+      "games": "Games using it: {{number}}",
+      "needsPreview": "Without the preview, the head can't be saved."
     }
   },
   "dashboard": {
@@ -2413,7 +2417,8 @@
     "me": "Me",
     "mainMenu": "Main menu",
     "usage": "Usage",
-    "orgFeedback": "Feedback"
+    "orgFeedback": "Feedback",
+    "heads": "Talking heads"
   },
   "playbackEngine": {
     "over": {

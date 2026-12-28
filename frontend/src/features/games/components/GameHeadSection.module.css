@@ -1,20 +1,47 @@
-.frame {
+/* One row, however many heads there are: it scrolls sideways. */
+.choices {
   position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: var(--mantine-radius-md);
-  background: var(--mantine-color-gray-1);
+  display: flex;
+  gap: var(--mantine-spacing-xs);
+  padding: 2px 2px var(--mantine-spacing-xs);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
 }
 
-.place {
-  width: 100%;
-  height: 100%;
+.choice {
+  display: flex;
+  flex: 0 0 104px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--mantine-spacing-xs);
+  text-align: center;
+  scroll-snap-align: center;
 }
 
-.loading {
-  position: absolute;
-  inset: 0;
+.choice[data-checked] {
+  border-color: var(--mantine-primary-color-filled);
+  outline: 1px solid var(--mantine-primary-color-filled);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.picture {
   display: grid;
   place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-gray-1);
+  color: var(--mantine-color-gray-6);
+  object-fit: cover;
+}
+
+.name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--mantine-font-size-sm);
 }

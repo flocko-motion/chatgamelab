@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Bestand kiezen",
-        "chosen": "Dit is een voorbeeld. Spelers zien dit hoofd pas als je het bevestigt. Het wordt dan meteen opgeslagen.",
+        "empty": "Deze site heeft nog geen hoofden.",
+        "hint": "In een gesproken gesprek kan het personage verschijnen als een hoofd dat de lippen beweegt.",
         "keep": "Behouden",
         "loading": "Hoofd wordt geladen…",
-        "noPreview": "Het voorbeeld kan hier niet worden getoond. Je kunt het hoofd toch wijzigen.",
-        "none": "In een gesproken gesprek kan het personage verschijnen als een hoofd dat de lippen beweegt. Je kunt het personage een eigen hoofd geven: een .ply-bestand dat van een afbeelding is gemaakt.",
-        "own": "Dit hoofd spreekt voor het personage in een gesproken gesprek.",
+        "noPreview": "Het voorbeeld kan hier niet worden getoond.",
+        "nobody": "Geen hoofd",
         "previewAlt": "Voorbeeld van het pratende hoofd",
         "remove": "Hoofd verwijderen",
         "removeConfirm": "Dit hoofd verwijderen? Om dit hoofd terug te halen heb je het bestand ervan nodig.",
         "replace": "Ander bestand kiezen",
         "talk": "Laten praten (zonder geluid)",
-        "title": "Pratend hoofd",
-        "use": "Dit hoofd gebruiken"
+        "title": "Pratend hoofd"
       },
       "importExport": {
         "coverFailed": "Het spel is geïmporteerd, maar de omslag kon niet worden gecontroleerd. Je kunt in de editor een nieuwe laten tekenen.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisatie",
       "profile": "Profiel",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Spellen die het gebruiken: {{number}}",
+      "needsPreview": "Zonder het voorbeeld kan het hoofd niet worden opgeslagen.",
+      "upload": "Hoofd uploaden"
     },
     "help": "Help",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashboard",
     "games": "Games",
     "groups": "Groepen",
+    "heads": "Pratende hoofden",
     "mainMenu": "Hoofdmenu",
     "manageOrganizations": "Organisaties beheren",
     "manageUsers": "Gebruikers beheren",

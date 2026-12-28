@@ -10,12 +10,22 @@ interface Mouth {
   limit(channels: Record<string, number>, seconds: number): void;
 }
 
+/** What moves avatarz's face and neck, called on every frame. */
+interface Life {
+  mouth: Mouth;
+  /** Every channel of the face, 0 to 1. */
+  weights: Record<string, number>;
+  frame(...now: never[]): void;
+  /** Each neck bone's turn, in radians. */
+  neckPose(bones: string[]): Record<string, [number, number, number]>;
+}
+
 /** The part of avatarz used here. */
 export interface Head {
   setState(state: "idle" | "listening" | "speaking"): void;
   dispose(): void;
   /** Not avatarz's public interface. */
-  renderer: { life: { mouth: Mouth } };
+  renderer: { life: Life };
 }
 
 /** The voice, and what reads the lips off it. */

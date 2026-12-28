@@ -2,27 +2,30 @@ package core
 
 import (
 	"context"
-	"database/sql"
-	"errors"
 
-	"cgl/avatar"
 	"cgl/core/internal/store"
 	"cgl/db"
 
 	"github.com/google/uuid"
 )
 
-// A game's avatars are the heads its live characters speak through, one per
-// character, by the engine's name for it ("character"). Whoever may read the
-// game's card sees them, as they see its cover. Setting and removing one is a
-// right of its own, {Edit, GameAvatar}: the admin's, and that of head and
-// staff on their organisation's games. Nobody else has it, not even on a game
-// of their own.
+// A game's characters each speak through one of the site's heads (avatar.go),
+// or none; a character goes by the engine's name for it. Which one is part of
+// the game's card, like its cover: whoever may read the card sees it, and
+// whoever may edit the card picks any of the site's heads.
 
-// Avatar is the head of one character of a card the caller holds, as
-// avatar.Head.Bytes gave it. A character without one is ErrNotFound.
-func (g *GameCard) Avatar(ctx context.Context, character string) ([]byte, error) {
-	return avatarOf(ctx, g.ID(), character)
+// Avatars says which head each character of the game uses; one without a
+// head is missing.
+func (g *GameCard) Avatars(ctx context.Context) (map[string]uuid.UUID, error) {
+	rows, err := store.Queries().V2GameAvatars(ctx, g.ID())
+	if err != nil {
+		return nil, err
+	}
+	avatars := make(map[string]uuid.UUID, len(rows))
+	for _, r := range rows {
+		avatars[r.Character] = r.AvatarID
+	}
+	return avatars, nil
 }
 
 // SessionAvatar is the head of one character of the game a session plays, for
@@ -36,51 +39,30 @@ func SessionAvatar(ctx context.Context, id uuid.UUID, character string) ([]byte,
 	if err != nil {
 		return nil, err
 	}
-	return avatarOf(ctx, f.GameID, character)
+	return orNotFound(store.Queries().V2GameAvatarHead(ctx, db.V2GameAvatarHeadParams{GameID: f.GameID, Character: character}))
 }
 
-// avatarOf reads a head; whether the caller may see it is decided before.
-func avatarOf(ctx context.Context, game uuid.UUID, character string) ([]byte, error) {
-	head, err := store.Queries().V2GameAvatar(ctx, db.V2GameAvatarParams{GameID: game, Character: character})
-	if errors.Is(err, sql.ErrNoRows) {
-		return nil, ErrNotFound
-	}
-	return head, err
-}
-
-// SetGameAvatar gives a game's character a new head, replacing the one it
-// had: {Edit, GameAvatar}. It takes a Head, which only avatar.Parse makes, so
-// nothing unchecked is ever stored.
-func SetGameAvatar(ctx context.Context, id uuid.UUID, character string, head *avatar.Head) error {
-	if err := mayEditAvatar(ctx, id); err != nil {
-		return err
-	}
-	if character == "" || head == nil {
-		return refuse("an avatar needs a character and a head")
-	}
-	return store.Queries().V2SetGameAvatar(ctx, db.V2SetGameAvatarParams{
-		GameID: id, Character: character, Head: head.Bytes(), CreatedBy: account(ctx).UUID,
-	})
-}
-
-// RemoveGameAvatar takes a character's head away, whether or not it had one:
-// {Edit, GameAvatar}.
-func RemoveGameAvatar(ctx context.Context, id uuid.UUID, character string) error {
-	if err := mayEditAvatar(ctx, id); err != nil {
-		return err
-	}
-	return store.Queries().V2RemoveGameAvatar(ctx, db.V2RemoveGameAvatarParams{GameID: id, Character: character})
-}
-
-// mayEditAvatar refuses a caller without {Edit, GameAvatar} on the game; one
-// they may not read is ErrNotFound.
-func mayEditAvatar(ctx context.Context, id uuid.UUID) error {
+// PickGameAvatar gives a game's character one of the site's heads, nil for
+// none: {Edit, GameCard}, and {Read, Avatar} for the head.
+func PickGameAvatar(ctx context.Context, id uuid.UUID, character string, head *uuid.UUID) error {
 	game, err := ReadGameCard(ctx, id)
 	if err != nil {
 		return err
 	}
-	if !game.MayEditAvatar() {
-		return forbidden("only an admin, or a head or staff of the game's organisation, may change its avatars")
+	if !game.MayEditCard() {
+		return forbidden("you may not change this game's heads")
 	}
-	return nil
+	if character == "" {
+		return refuse("a head needs a character")
+	}
+	if head == nil {
+		return store.Queries().V2UnpickGameAvatar(ctx, db.V2UnpickGameAvatarParams{GameID: id, Character: character})
+	}
+	if !mayReadAvatars(ctx) {
+		return ErrNotFound
+	}
+	if _, err := readAvatar(ctx, *head); err != nil {
+		return err
+	}
+	return store.Queries().V2PickGameAvatar(ctx, db.V2PickGameAvatarParams{GameID: id, Character: character, AvatarID: *head})
 }

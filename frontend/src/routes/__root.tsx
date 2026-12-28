@@ -3,6 +3,7 @@ import { Center, Loader, useMantineTheme } from "@mantine/core";
 import {
   IconMessage,
   IconMessageCircle,
+  IconMoodSmile,
   IconHome,
   IconBuilding,
   IconUsers,
@@ -236,6 +237,7 @@ function RootComponent() {
         pathname.startsWith(ROUTES.ADMIN_ORGANIZATIONS) ||
         pathname.startsWith(ROUTES.ADMIN_USERS) ||
         pathname.startsWith(ROUTES.ADMIN_FEEDBACK) ||
+        pathname.startsWith(ROUTES.ADMIN_HEADS) ||
         isSiteUsage,
       children: [
         {
@@ -261,6 +263,12 @@ function RootComponent() {
           icon: <IconMessageCircle size={18} />,
           onClick: () => navigate({ to: ROUTES.ADMIN_FEEDBACK as "/" }),
           active: pathname.startsWith(ROUTES.ADMIN_FEEDBACK),
+        },
+        {
+          label: t("heads"),
+          icon: <IconMoodSmile size={18} />,
+          onClick: () => navigate({ to: ROUTES.ADMIN_HEADS as "/" }),
+          active: pathname.startsWith(ROUTES.ADMIN_HEADS),
         },
         {
           label: t("usage"),

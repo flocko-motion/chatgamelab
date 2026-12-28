@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Odaberi datoteku",
-        "chosen": "Ovo je pregled. Igrači će vidjeti ovu glavu tek kada je potvrdite. Tada se odmah sprema.",
+        "empty": "Na ovoj stranici još nema glava.",
+        "hint": "U govornom razgovoru lik se može prikazati kao glava koja miče usnama.",
         "keep": "Zadrži je",
         "loading": "Glava se učitava…",
-        "noPreview": "Pregled se ovdje ne može prikazati. Glavu i dalje možete promijeniti.",
-        "none": "U govornom razgovoru lik se može prikazati kao glava koja miče usnama. Liku možete dati njegovu vlastitu: .ply datoteku izrađenu od slike.",
-        "own": "Ova glava govori umjesto lika u govornom razgovoru.",
+        "noPreview": "Pregled se ovdje ne može prikazati.",
+        "nobody": "Bez glave",
         "previewAlt": "Pregled glave koja govori",
         "remove": "Ukloni glavu",
         "removeConfirm": "Ukloniti ovu glavu? Za vraćanje ove trebat će vam njezina datoteka.",
         "replace": "Odaberi drugu datoteku",
         "talk": "Neka govori (bez zvuka)",
-        "title": "Glava koja govori",
-        "use": "Koristi ovu glavu"
+        "title": "Glava koja govori"
       },
       "importExport": {
         "coverFailed": "Igra je uvezena, ali njezinu naslovnu sliku nije moguće provjeriti. U uređivaču možete izraditi novu.",
@@ -1322,6 +1321,11 @@
       "organization": "Organizacija",
       "profile": "Profil",
       "workshop": "Radionica"
+    },
+    "heads": {
+      "games": "Igre koje je koriste: {{number}}",
+      "needsPreview": "Bez pregleda se glava ne može spremiti.",
+      "upload": "Prenesi glavu"
     },
     "help": "Pomoć",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Nadzorna ploča",
     "games": "Igre",
     "groups": "Grupe",
+    "heads": "Glave koje govore",
     "mainMenu": "Glavni izbornik",
     "manageOrganizations": "Upravljanje organizacijama",
     "manageUsers": "Upravljanje korisnicima",

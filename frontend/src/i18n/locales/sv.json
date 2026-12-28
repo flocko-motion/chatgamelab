@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Välj en fil",
-        "chosen": "Det här är en förhandsvisning. Spelarna ser huvudet först när du bekräftar det. Då sparas det direkt.",
+        "empty": "Den här webbplatsen har inga huvuden än.",
+        "hint": "I ett talat samtal kan karaktären visas som ett huvud som rör på läpparna.",
         "keep": "Behåll",
         "loading": "Huvudet läses in…",
-        "noPreview": "Förhandsvisningen kan inte visas här. Du kan ändå byta huvud.",
-        "none": "I ett talat samtal kan karaktären visas som ett huvud som rör på läpparna. Du kan ge karaktären ett eget: en .ply-fil som skapats från en bild.",
-        "own": "Det här huvudet talar för karaktären i ett talat samtal.",
+        "noPreview": "Förhandsvisningen kan inte visas här.",
+        "nobody": "Inget huvud",
         "previewAlt": "Förhandsvisning av det talande huvudet",
         "remove": "Ta bort huvudet",
         "removeConfirm": "Vill du ta bort det här huvudet? För att få tillbaka det här behöver du dess fil.",
         "replace": "Välj en annan fil",
         "talk": "Låt det tala (utan ljud)",
-        "title": "Talande huvud",
-        "use": "Använd det här huvudet"
+        "title": "Talande huvud"
       },
       "importExport": {
         "coverFailed": "Spelet importerades, men omslagsbilden kunde inte kontrolleras. Du kan skapa en ny i redigeraren.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisation",
       "profile": "Profil",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Spel som använder det: {{number}}",
+      "needsPreview": "Utan förhandsvisningen kan huvudet inte sparas.",
+      "upload": "Ladda upp huvud"
     },
     "help": "Hjälp",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Instrumentpanel",
     "games": "Spel",
     "groups": "Grupper",
+    "heads": "Talande huvuden",
     "mainMenu": "Huvudmeny",
     "manageOrganizations": "Hantera organisationer",
     "manageUsers": "Hantera användare",

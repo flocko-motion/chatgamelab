@@ -69,6 +69,7 @@ export const ROUTES = {
   ADMIN_ORGANIZATIONS: "/admin/organizations",
   ADMIN_USERS: "/admin/users",
   ADMIN_FEEDBACK: "/admin/feedback",
+  ADMIN_HEADS: "/admin/heads",
 
   // What the use of AI models cost, for a key, an organisation, a workshop
   // (in the search) or the whole site
@@ -89,7 +90,7 @@ export const NAVIGATION_GROUPS = {
   ALL_GAMES: [ROUTES.ALL_GAMES],
   ROOMS: [ROUTES.ROOMS, ROUTES.ROOM_CREATE],
   DEBUG: [ROUTES.DEBUG],
-  ADMIN: [ROUTES.ADMIN_ORGANIZATIONS, ROUTES.ADMIN_USERS, ROUTES.ADMIN_FEEDBACK],
+  ADMIN: [ROUTES.ADMIN_ORGANIZATIONS, ROUTES.ADMIN_USERS, ROUTES.ADMIN_FEEDBACK, ROUTES.ADMIN_HEADS],
 } as const;
 
 // Type helpers for route params

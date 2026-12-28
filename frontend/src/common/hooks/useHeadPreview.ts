@@ -59,5 +59,10 @@ export function useHeadPreview(head: ArrayBuffer | null) {
     talk: () => {
       if (outcome?.state === "ready") outcome.preview.talk();
     },
+    /** A picture of the head, once it shows. */
+    picture: async () => {
+      if (outcome?.state !== "ready") throw new Error("no head shows");
+      return outcome.preview.picture();
+    },
   };
 }

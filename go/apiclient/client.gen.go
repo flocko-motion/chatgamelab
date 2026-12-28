@@ -1274,6 +1274,14 @@ type AvailableKey struct {
 	Source    string             `json:"source"`
 }
 
+// AvatarResp defines model for AvatarResp.
+type AvatarResp struct {
+	Games      *int               `json:"games,omitempty"`
+	Id         openapi_types.UUID `json:"id"`
+	ModifiedAt time.Time          `json:"modifiedAt"`
+	Name       string             `json:"name"`
+}
+
 // BeatRequest defines model for BeatRequest.
 type BeatRequest struct {
 	Ms int `json:"ms"`
@@ -1401,6 +1409,13 @@ type CreateApiKeyReq struct {
 	Key      string `json:"key"`
 	Name     string `json:"name"`
 	Platform string `json:"platform"`
+}
+
+// CreateAvatarReq defines model for CreateAvatarReq.
+type CreateAvatarReq struct {
+	Head    []byte `json:"head"`
+	Name    string `json:"name"`
+	Picture []byte `json:"picture"`
 }
 
 // CreateFeedbackFormReq defines model for CreateFeedbackFormReq.
@@ -1531,6 +1546,11 @@ type DeclarationView struct {
 	Hash    string `json:"hash"`
 	Text    string `json:"text"`
 	Version string `json:"version"`
+}
+
+// DeleteAvatarResp defines model for DeleteAvatarResp.
+type DeleteAvatarResp struct {
+	Deleted bool `json:"deleted"`
 }
 
 // DevLoginReq defines model for DevLoginReq.
@@ -1782,6 +1802,11 @@ type GameApiKeyStatusResp struct {
 	Available bool `json:"available"`
 }
 
+// GameAvatarsResp defines model for GameAvatarsResp.
+type GameAvatarsResp struct {
+	Avatars map[string]string `json:"avatars"`
+}
+
 // GameEmbedResp defines model for GameEmbedResp.
 type GameEmbedResp struct {
 	Embed *GameEmbedView `json:"embed,omitempty"`
@@ -1891,7 +1916,6 @@ type GameView struct {
 	MadeBy                       *MadeBy             `json:"madeBy,omitempty"`
 	MayCopy                      bool                `json:"mayCopy"`
 	MayDelete                    bool                `json:"mayDelete"`
-	MayEditAvatar                bool                `json:"mayEditAvatar"`
 	MayEditCard                  bool                `json:"mayEditCard"`
 	MayEditContent               bool                `json:"mayEditContent"`
 	MayEditSettings              bool                `json:"mayEditSettings"`
@@ -2169,6 +2193,11 @@ type Language struct {
 
 // Level defines model for Level.
 type Level string
+
+// ListAvatarsResp defines model for ListAvatarsResp.
+type ListAvatarsResp struct {
+	Avatars []AvatarResp `json:"avatars"`
+}
 
 // MadeBy defines model for MadeBy.
 type MadeBy struct {
@@ -2546,6 +2575,11 @@ type ParticipantMeta struct {
 // ParticipantSort defines model for ParticipantSort.
 type ParticipantSort string
 
+// PickGameAvatarReq defines model for PickGameAvatarReq.
+type PickGameAvatarReq struct {
+	AvatarId string `json:"avatarId"`
+}
+
 // PickThemeReq defines model for PickThemeReq.
 type PickThemeReq struct {
 	Description           string `json:"description"`
@@ -2684,11 +2718,6 @@ type PublicWorkshopPlay struct {
 	Limit     int    `json:"limit"`
 	Remaining int    `json:"remaining"`
 	Token     string `json:"token"`
-}
-
-// RemoveGameAvatarResp defines model for RemoveGameAvatarResp.
-type RemoveGameAvatarResp struct {
-	Removed bool `json:"removed"`
 }
 
 // ResetEngineModelsReq defines model for ResetEngineModelsReq.
@@ -3167,6 +3196,13 @@ type TranscriptLine struct {
 // UpdateApiKeyReq defines model for UpdateApiKeyReq.
 type UpdateApiKeyReq struct {
 	Name string `json:"name"`
+}
+
+// UpdateAvatarReq defines model for UpdateAvatarReq.
+type UpdateAvatarReq struct {
+	Head    *[]byte `json:"head,omitempty"`
+	Name    *string `json:"name,omitempty"`
+	Picture *[]byte `json:"picture,omitempty"`
 }
 
 // UpdateFeedbackFormReq defines model for UpdateFeedbackFormReq.
@@ -3973,6 +4009,12 @@ type PostApiAuthRegisterJSONRequestBody = CompleteRegistrationReq
 // PostApiAuthProviderLoginJSONRequestBody defines body for PostApiAuthProviderLogin for application/json ContentType.
 type PostApiAuthProviderLoginJSONRequestBody PostApiAuthProviderLoginJSONBody
 
+// PostApiAvatarsJSONRequestBody defines body for PostApiAvatars for application/json ContentType.
+type PostApiAvatarsJSONRequestBody = CreateAvatarReq
+
+// PatchApiAvatarsIdJSONRequestBody defines body for PatchApiAvatarsId for application/json ContentType.
+type PatchApiAvatarsIdJSONRequestBody = UpdateAvatarReq
+
 // PostApiEngineSessionsJSONRequestBody defines body for PostApiEngineSessions for application/json ContentType.
 type PostApiEngineSessionsJSONRequestBody = CreateRequest
 
@@ -4020,6 +4062,9 @@ type PostApiGamesThemeJSONRequestBody = PickThemeReq
 
 // PostApiGamesIdJSONRequestBody defines body for PostApiGamesId for application/json ContentType.
 type PostApiGamesIdJSONRequestBody = UpdateGameReq
+
+// PutApiGamesIdAvatarsCharacterJSONRequestBody defines body for PutApiGamesIdAvatarsCharacter for application/json ContentType.
+type PutApiGamesIdAvatarsCharacterJSONRequestBody = PickGameAvatarReq
 
 // PostApiGamesIdCoverJSONRequestBody defines body for PostApiGamesIdCover for application/json ContentType.
 type PostApiGamesIdCoverJSONRequestBody = MakeGameCoverReq
@@ -4511,6 +4556,77 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/auth/{provider}/login (the `PostApiAuthProviderLogin` operationId).
 	PostApiAuthProviderLogin(ctx context.Context, provider string, body PostApiAuthProviderLoginJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiAvatars Lists the site's heads by name, for everyone signed in:
+	//
+	// any game may use any of them.
+	//
+	// Corresponds with GET /api/avatars (the `GetApiAvatars` operationId).
+	GetApiAvatars(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiAvatarsWithBody Gives the site a new head: an admin's (403 otherwise).
+	//
+	// The head is an offset.ply as experiments/make-avatar writes it: one size,
+	// one header, every number in its range; the picture, how it looks, is a PNG
+	// of at most 1024 pixels a side. Either being something else is 400
+	// not_a_head.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+	PostApiAvatarsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostApiAvatars Gives the site a new head: an admin's (403 otherwise).
+	//
+	// The head is an offset.ply as experiments/make-avatar writes it: one size,
+	// one header, every number in its range; the picture, how it looks, is a PNG
+	// of at most 1024 pixels a side. Either being something else is 400
+	// not_a_head.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+	PostApiAvatars(ctx context.Context, body PostApiAvatarsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiAvatarsId Deletes a head for good: an admin's (403 otherwise).
+	//
+	// The games that used it have none afterwards.
+	//
+	// Corresponds with DELETE /api/avatars/{id} (the `DeleteApiAvatarsId` operationId).
+	DeleteApiAvatarsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiAvatarsIdWithBody Renames a head, or replaces it in every game that uses
+	//
+	// it: an admin's (403 otherwise). What is missing stays; a new head comes
+	// with its picture, both checked as for a new one.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+	PatchApiAvatarsIdWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchApiAvatarsId Renames a head, or replaces it in every game that uses
+	//
+	// it: an admin's (403 otherwise). What is missing stays; a new head comes
+	// with its picture, both checked as for a new one.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+	PatchApiAvatarsId(ctx context.Context, id string, body PatchApiAvatarsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiAvatarsIdHead Serves a head's file, an offset.ply, to everyone signed in.
+	//
+	// Corresponds with GET /api/avatars/{id}/head (the `GetApiAvatarsIdHead` operationId).
+	GetApiAvatarsIdHead(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApiAvatarsIdPicture Serves the picture of a head, a PNG, to everyone
+	//
+	// signed in. With ?v= (the head's modifiedAt) the answer may be cached for
+	// good.
+	//
+	// Corresponds with GET /api/avatars/{id}/picture (the `GetApiAvatarsIdPicture` operationId).
+	GetApiAvatarsIdPicture(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiConfig Public frontend config
 	//
@@ -5159,30 +5275,39 @@ type ClientInterface interface {
 	// Corresponds with GET /api/games/{id}/available-keys (the `GetApiGamesIdAvailableKeys` operationId).
 	GetApiGamesIdAvailableKeys(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteApiGamesIdAvatarsCharacter Takes a character's head away, whether or not it
+	// GetApiGamesIdAvatars Says which head each character of a game uses, to
 	//
-	// had one. It takes mayEditAvatar (403 otherwise).
+	// whoever may see the game.
+	//
+	// Corresponds with GET /api/games/{id}/avatars (the `GetApiGamesIdAvatars` operationId).
+	GetApiGamesIdAvatars(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteApiGamesIdAvatarsCharacter Leaves a game's character without a head, whether
+	//
+	// or not it had one. It takes mayEditCard (403 otherwise).
 	//
 	// Corresponds with DELETE /api/games/{id}/avatars/{character} (the `DeleteApiGamesIdAvatarsCharacter` operationId).
 	DeleteApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetApiGamesIdAvatarsCharacter Serves the head of a game's character, an offset.ply,
+	// PutApiGamesIdAvatarsCharacterWithBody Gives a game's character one of the site's heads. It
 	//
-	// to whoever may see the game: 404 for a game they may not see or a character
-	// without a head of its own.
+	// takes mayEditCard (403 otherwise). The character is a voice of the
+	// engine's genres (voiceSlots in /api/genres), such as character.
 	//
-	// Corresponds with GET /api/games/{id}/avatars/{character} (the `GetApiGamesIdAvatarsCharacter` operationId).
-	GetApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PutApiGamesIdAvatarsCharacter Gives a game's character a new head.
-	//
-	// The body is an offset.ply as experiments/make-avatar writes it: one size,
-	// one header, every number in its range, or it is 400 not_a_head. It takes
-	// mayEditAvatar (403 otherwise). The character is a voice of the engine's
-	// genres (voiceSlots in /api/genres), such as character.
+	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
-	PutApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutApiGamesIdAvatarsCharacterWithBody(ctx context.Context, id string, character string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutApiGamesIdAvatarsCharacter Gives a game's character one of the site's heads. It
+	//
+	// takes mayEditCard (403 otherwise). The character is a voice of the
+	// engine's genres (voiceSlots in /api/genres), such as character.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
+	PutApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, body PutApiGamesIdAvatarsCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetApiGamesIdCgl Exports a game as a .cgl file with its cover.
 	//
@@ -5946,7 +6071,7 @@ type ClientInterface interface {
 	// GetApiSessionsIdAvatarsCharacter Serves the head of a character of the game a session
 	//
 	// plays, an offset.ply, to whoever may play the session: 404 for a character
-	// without a head of its own.
+	// without a head.
 	//
 	// Corresponds with GET /api/sessions/{id}/avatars/{character} (the `GetApiSessionsIdAvatarsCharacter` operationId).
 	GetApiSessionsIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -7472,6 +7597,157 @@ func (c *Client) PostApiAuthProviderLogin(ctx context.Context, provider string, 
 	return c.Client.Do(req)
 }
 
+// GetApiAvatars Lists the site's heads by name, for everyone signed in:
+//
+// any game may use any of them.
+//
+// Corresponds with GET /api/avatars (the `GetApiAvatars` operationId).
+func (c *Client) GetApiAvatars(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiAvatarsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiAvatarsWithBody Gives the site a new head: an admin's (403 otherwise).
+//
+// The head is an offset.ply as experiments/make-avatar writes it: one size,
+// one header, every number in its range; the picture, how it looks, is a PNG
+// of at most 1024 pixels a side. Either being something else is 400
+// not_a_head.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+func (c *Client) PostApiAvatarsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiAvatarsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostApiAvatars Gives the site a new head: an admin's (403 otherwise).
+//
+// The head is an offset.ply as experiments/make-avatar writes it: one size,
+// one header, every number in its range; the picture, how it looks, is a PNG
+// of at most 1024 pixels a side. Either being something else is 400
+// not_a_head.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+func (c *Client) PostApiAvatars(ctx context.Context, body PostApiAvatarsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostApiAvatarsRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiAvatarsId Deletes a head for good: an admin's (403 otherwise).
+//
+// The games that used it have none afterwards.
+//
+// Corresponds with DELETE /api/avatars/{id} (the `DeleteApiAvatarsId` operationId).
+func (c *Client) DeleteApiAvatarsId(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteApiAvatarsIdRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiAvatarsIdWithBody Renames a head, or replaces it in every game that uses
+//
+// it: an admin's (403 otherwise). What is missing stays; a new head comes
+// with its picture, both checked as for a new one.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+func (c *Client) PatchApiAvatarsIdWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiAvatarsIdRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PatchApiAvatarsId Renames a head, or replaces it in every game that uses
+//
+// it: an admin's (403 otherwise). What is missing stays; a new head comes
+// with its picture, both checked as for a new one.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+func (c *Client) PatchApiAvatarsId(ctx context.Context, id string, body PatchApiAvatarsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchApiAvatarsIdRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiAvatarsIdHead Serves a head's file, an offset.ply, to everyone signed in.
+//
+// Corresponds with GET /api/avatars/{id}/head (the `GetApiAvatarsIdHead` operationId).
+func (c *Client) GetApiAvatarsIdHead(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiAvatarsIdHeadRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApiAvatarsIdPicture Serves the picture of a head, a PNG, to everyone
+//
+// signed in. With ?v= (the head's modifiedAt) the answer may be cached for
+// good.
+//
+// Corresponds with GET /api/avatars/{id}/picture (the `GetApiAvatarsIdPicture` operationId).
+func (c *Client) GetApiAvatarsIdPicture(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiAvatarsIdPictureRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetApiConfig Public frontend config
 //
 // Every PUBLIC_* environment variable, keyed by its full name. Read it in the frontend through config() from config.gen.ts.
@@ -8799,9 +9075,26 @@ func (c *Client) GetApiGamesIdAvailableKeys(ctx context.Context, id string, reqE
 	return c.Client.Do(req)
 }
 
-// DeleteApiGamesIdAvatarsCharacter Takes a character's head away, whether or not it
+// GetApiGamesIdAvatars Says which head each character of a game uses, to
 //
-// had one. It takes mayEditAvatar (403 otherwise).
+// whoever may see the game.
+//
+// Corresponds with GET /api/games/{id}/avatars (the `GetApiGamesIdAvatars` operationId).
+func (c *Client) GetApiGamesIdAvatars(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApiGamesIdAvatarsRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteApiGamesIdAvatarsCharacter Leaves a game's character without a head, whether
+//
+// or not it had one. It takes mayEditCard (403 otherwise).
 //
 // Corresponds with DELETE /api/games/{id}/avatars/{character} (the `DeleteApiGamesIdAvatarsCharacter` operationId).
 func (c *Client) DeleteApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -8816,14 +9109,16 @@ func (c *Client) DeleteApiGamesIdAvatarsCharacter(ctx context.Context, id string
 	return c.Client.Do(req)
 }
 
-// GetApiGamesIdAvatarsCharacter Serves the head of a game's character, an offset.ply,
+// PutApiGamesIdAvatarsCharacterWithBody Gives a game's character one of the site's heads. It
 //
-// to whoever may see the game: 404 for a game they may not see or a character
-// without a head of its own.
+// takes mayEditCard (403 otherwise). The character is a voice of the
+// engine's genres (voiceSlots in /api/genres), such as character.
 //
-// Corresponds with GET /api/games/{id}/avatars/{character} (the `GetApiGamesIdAvatarsCharacter` operationId).
-func (c *Client) GetApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetApiGamesIdAvatarsCharacterRequest(c.Server, id, character)
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
+func (c *Client) PutApiGamesIdAvatarsCharacterWithBody(ctx context.Context, id string, character string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiGamesIdAvatarsCharacterRequestWithBody(c.Server, id, character, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8834,16 +9129,16 @@ func (c *Client) GetApiGamesIdAvatarsCharacter(ctx context.Context, id string, c
 	return c.Client.Do(req)
 }
 
-// PutApiGamesIdAvatarsCharacter Gives a game's character a new head.
+// PutApiGamesIdAvatarsCharacter Gives a game's character one of the site's heads. It
 //
-// The body is an offset.ply as experiments/make-avatar writes it: one size,
-// one header, every number in its range, or it is 400 not_a_head. It takes
-// mayEditAvatar (403 otherwise). The character is a voice of the engine's
-// genres (voiceSlots in /api/genres), such as character.
+// takes mayEditCard (403 otherwise). The character is a voice of the
+// engine's genres (voiceSlots in /api/genres), such as character.
+//
+// Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
-func (c *Client) PutApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutApiGamesIdAvatarsCharacterRequest(c.Server, id, character)
+func (c *Client) PutApiGamesIdAvatarsCharacter(ctx context.Context, id string, character string, body PutApiGamesIdAvatarsCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutApiGamesIdAvatarsCharacterRequest(c.Server, id, character, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10416,7 +10711,7 @@ func (c *Client) DeleteApiSessionsId(ctx context.Context, id string, reqEditors 
 // GetApiSessionsIdAvatarsCharacter Serves the head of a character of the game a session
 //
 // plays, an offset.ply, to whoever may play the session: 404 for a character
-// without a head of its own.
+// without a head.
 //
 // Corresponds with GET /api/sessions/{id}/avatars/{character} (the `GetApiSessionsIdAvatarsCharacter` operationId).
 func (c *Client) GetApiSessionsIdAvatarsCharacter(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -13048,6 +13343,222 @@ func NewPostApiAuthProviderLoginRequestWithBody(server string, provider string, 
 	return req, nil
 }
 
+// NewGetApiAvatarsRequest constructs an http.Request for the GetApiAvatars method
+func NewGetApiAvatarsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/avatars")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPostApiAvatarsRequest calls the generic PostApiAvatars builder with application/json body
+func NewPostApiAvatarsRequest(server string, body PostApiAvatarsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostApiAvatarsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPostApiAvatarsRequestWithBody constructs an http.Request for the PostApiAvatars method, with any body, and a specified content type
+func NewPostApiAvatarsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/avatars")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteApiAvatarsIdRequest constructs an http.Request for the DeleteApiAvatarsId method
+func NewDeleteApiAvatarsIdRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/avatars/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchApiAvatarsIdRequest calls the generic PatchApiAvatarsId builder with application/json body
+func NewPatchApiAvatarsIdRequest(server string, id string, body PatchApiAvatarsIdJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchApiAvatarsIdRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPatchApiAvatarsIdRequestWithBody constructs an http.Request for the PatchApiAvatarsId method, with any body, and a specified content type
+func NewPatchApiAvatarsIdRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/avatars/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetApiAvatarsIdHeadRequest constructs an http.Request for the GetApiAvatarsIdHead method
+func NewGetApiAvatarsIdHeadRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/avatars/%s/head", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApiAvatarsIdPictureRequest constructs an http.Request for the GetApiAvatarsIdPicture method
+func NewGetApiAvatarsIdPictureRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/avatars/%s/picture", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetApiConfigRequest constructs an http.Request for the GetApiConfig method
 func NewGetApiConfigRequest(server string) (*http.Request, error) {
 	var err error
@@ -15294,6 +15805,40 @@ func NewGetApiGamesIdAvailableKeysRequest(server string, id string) (*http.Reque
 	return req, nil
 }
 
+// NewGetApiGamesIdAvatarsRequest constructs an http.Request for the GetApiGamesIdAvatars method
+func NewGetApiGamesIdAvatarsRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/games/%s/avatars", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteApiGamesIdAvatarsCharacterRequest constructs an http.Request for the DeleteApiGamesIdAvatarsCharacter method
 func NewDeleteApiGamesIdAvatarsCharacterRequest(server string, id string, character string) (*http.Request, error) {
 	var err error
@@ -15335,49 +15880,19 @@ func NewDeleteApiGamesIdAvatarsCharacterRequest(server string, id string, charac
 	return req, nil
 }
 
-// NewGetApiGamesIdAvatarsCharacterRequest constructs an http.Request for the GetApiGamesIdAvatarsCharacter method
-func NewGetApiGamesIdAvatarsCharacterRequest(server string, id string, character string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+// NewPutApiGamesIdAvatarsCharacterRequest calls the generic PutApiGamesIdAvatarsCharacter builder with application/json body
+func NewPutApiGamesIdAvatarsCharacterRequest(server string, id string, character string, body PutApiGamesIdAvatarsCharacterJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "character", character, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/games/%s/avatars/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
+	bodyReader = bytes.NewReader(buf)
+	return NewPutApiGamesIdAvatarsCharacterRequestWithBody(server, id, character, "application/json", bodyReader)
 }
 
-// NewPutApiGamesIdAvatarsCharacterRequest constructs an http.Request for the PutApiGamesIdAvatarsCharacter method
-func NewPutApiGamesIdAvatarsCharacterRequest(server string, id string, character string) (*http.Request, error) {
+// NewPutApiGamesIdAvatarsCharacterRequestWithBody constructs an http.Request for the PutApiGamesIdAvatarsCharacter method, with any body, and a specified content type
+func NewPutApiGamesIdAvatarsCharacterRequestWithBody(server string, id string, character string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -15409,10 +15924,12 @@ func NewPutApiGamesIdAvatarsCharacterRequest(server string, id string, character
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -21289,6 +21806,85 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/auth/{provider}/login (the `PostApiAuthProviderLogin` operationId).
 	PostApiAuthProviderLoginWithResponse(ctx context.Context, provider string, body PostApiAuthProviderLoginJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiAuthProviderLoginResponse, error)
 
+	// GetApiAvatarsWithResponse Lists the site's heads by name, for everyone signed in:
+	//
+	// any game may use any of them.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/avatars (the `GetApiAvatars` operationId).
+	GetApiAvatarsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiAvatarsResponse, error)
+
+	// PostApiAvatarsWithBodyWithResponse Gives the site a new head: an admin's (403 otherwise).
+	//
+	// The head is an offset.ply as experiments/make-avatar writes it: one size,
+	// one header, every number in its range; the picture, how it looks, is a PNG
+	// of at most 1024 pixels a side. Either being something else is 400
+	// not_a_head.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+	PostApiAvatarsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiAvatarsResponse, error)
+
+	// PostApiAvatarsWithResponse Gives the site a new head: an admin's (403 otherwise).
+	//
+	// The head is an offset.ply as experiments/make-avatar writes it: one size,
+	// one header, every number in its range; the picture, how it looks, is a PNG
+	// of at most 1024 pixels a side. Either being something else is 400
+	// not_a_head.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+	PostApiAvatarsWithResponse(ctx context.Context, body PostApiAvatarsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiAvatarsResponse, error)
+
+	// DeleteApiAvatarsIdWithResponse Deletes a head for good: an admin's (403 otherwise).
+	//
+	// The games that used it have none afterwards.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/avatars/{id} (the `DeleteApiAvatarsId` operationId).
+	DeleteApiAvatarsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiAvatarsIdResponse, error)
+
+	// PatchApiAvatarsIdWithBodyWithResponse Renames a head, or replaces it in every game that uses
+	//
+	// it: an admin's (403 otherwise). What is missing stays; a new head comes
+	// with its picture, both checked as for a new one.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+	PatchApiAvatarsIdWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiAvatarsIdResponse, error)
+
+	// PatchApiAvatarsIdWithResponse Renames a head, or replaces it in every game that uses
+	//
+	// it: an admin's (403 otherwise). What is missing stays; a new head comes
+	// with its picture, both checked as for a new one.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+	PatchApiAvatarsIdWithResponse(ctx context.Context, id string, body PatchApiAvatarsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiAvatarsIdResponse, error)
+
+	// GetApiAvatarsIdHeadWithResponse Serves a head's file, an offset.ply, to everyone signed in.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/avatars/{id}/head (the `GetApiAvatarsIdHead` operationId).
+	GetApiAvatarsIdHeadWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiAvatarsIdHeadResponse, error)
+
+	// GetApiAvatarsIdPictureWithResponse Serves the picture of a head, a PNG, to everyone
+	//
+	// signed in. With ?v= (the head's modifiedAt) the answer may be cached for
+	// good.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/avatars/{id}/picture (the `GetApiAvatarsIdPicture` operationId).
+	GetApiAvatarsIdPictureWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiAvatarsIdPictureResponse, error)
+
 	// GetApiConfigWithResponse Public frontend config
 	//
 	// Every PUBLIC_* environment variable, keyed by its full name. Read it in the frontend through config() from config.gen.ts.
@@ -22008,36 +22604,43 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/games/{id}/available-keys (the `GetApiGamesIdAvailableKeys` operationId).
 	GetApiGamesIdAvailableKeysWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiGamesIdAvailableKeysResponse, error)
 
-	// DeleteApiGamesIdAvatarsCharacterWithResponse Takes a character's head away, whether or not it
+	// GetApiGamesIdAvatarsWithResponse Says which head each character of a game uses, to
 	//
-	// had one. It takes mayEditAvatar (403 otherwise).
+	// whoever may see the game.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/games/{id}/avatars (the `GetApiGamesIdAvatars` operationId).
+	GetApiGamesIdAvatarsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiGamesIdAvatarsResponse, error)
+
+	// DeleteApiGamesIdAvatarsCharacterWithResponse Leaves a game's character without a head, whether
+	//
+	// or not it had one. It takes mayEditCard (403 otherwise).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/games/{id}/avatars/{character} (the `DeleteApiGamesIdAvatarsCharacter` operationId).
 	DeleteApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*DeleteApiGamesIdAvatarsCharacterResponse, error)
 
-	// GetApiGamesIdAvatarsCharacterWithResponse Serves the head of a game's character, an offset.ply,
+	// PutApiGamesIdAvatarsCharacterWithBodyWithResponse Gives a game's character one of the site's heads. It
 	//
-	// to whoever may see the game: 404 for a game they may not see or a character
-	// without a head of its own.
+	// takes mayEditCard (403 otherwise). The character is a voice of the
+	// engine's genres (voiceSlots in /api/genres), such as character.
 	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/games/{id}/avatars/{character} (the `GetApiGamesIdAvatarsCharacter` operationId).
-	GetApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*GetApiGamesIdAvatarsCharacterResponse, error)
-
-	// PutApiGamesIdAvatarsCharacterWithResponse Gives a game's character a new head.
-	//
-	// The body is an offset.ply as experiments/make-avatar writes it: one size,
-	// one header, every number in its range, or it is 400 not_a_head. It takes
-	// mayEditAvatar (403 otherwise). The character is a voice of the engine's
-	// genres (voiceSlots in /api/genres), such as character.
-	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
-	PutApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*PutApiGamesIdAvatarsCharacterResponse, error)
+	PutApiGamesIdAvatarsCharacterWithBodyWithResponse(ctx context.Context, id string, character string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiGamesIdAvatarsCharacterResponse, error)
+
+	// PutApiGamesIdAvatarsCharacterWithResponse Gives a game's character one of the site's heads. It
+	//
+	// takes mayEditCard (403 otherwise). The character is a voice of the
+	// engine's genres (voiceSlots in /api/genres), such as character.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
+	PutApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, body PutApiGamesIdAvatarsCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiGamesIdAvatarsCharacterResponse, error)
 
 	// GetApiGamesIdCglWithResponse Exports a game as a .cgl file with its cover.
 	//
@@ -22897,7 +23500,7 @@ type ClientWithResponsesInterface interface {
 	// GetApiSessionsIdAvatarsCharacterWithResponse Serves the head of a character of the game a session
 	//
 	// plays, an offset.ply, to whoever may play the session: 404 for a character
-	// without a head of its own.
+	// without a head.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -24804,6 +25407,280 @@ func (r PostApiAuthProviderLoginResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostApiAuthProviderLoginResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiAvatarsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListAvatarsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApiAvatarsResponse) GetJSON200() *ListAvatarsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiAvatarsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiAvatarsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiAvatarsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiAvatarsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiAvatarsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostApiAvatarsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AvatarResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PostApiAvatarsResponse) GetJSON200() *AvatarResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PostApiAvatarsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PostApiAvatarsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostApiAvatarsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostApiAvatarsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostApiAvatarsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiAvatarsIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DeleteAvatarResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteApiAvatarsIdResponse) GetJSON200() *DeleteAvatarResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r DeleteApiAvatarsIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteApiAvatarsIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteApiAvatarsIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteApiAvatarsIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteApiAvatarsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PatchApiAvatarsIdResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AvatarResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PatchApiAvatarsIdResponse) GetJSON200() *AvatarResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r PatchApiAvatarsIdResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r PatchApiAvatarsIdResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchApiAvatarsIdResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchApiAvatarsIdResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PatchApiAvatarsIdResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiAvatarsIdHeadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiAvatarsIdHeadResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiAvatarsIdHeadResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiAvatarsIdHeadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiAvatarsIdHeadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiAvatarsIdHeadResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetApiAvatarsIdPictureResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiAvatarsIdPictureResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiAvatarsIdPictureResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiAvatarsIdPictureResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiAvatarsIdPictureResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiAvatarsIdPictureResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -27201,17 +28078,65 @@ func (r GetApiGamesIdAvailableKeysResponse) ContentType() string {
 	return ""
 }
 
-type DeleteApiGamesIdAvatarsCharacterResponse struct {
+type GetApiGamesIdAvatarsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RemoveGameAvatarResp
+	JSON200 *GameAvatarsResp
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *Error
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DeleteApiGamesIdAvatarsCharacterResponse) GetJSON200() *RemoveGameAvatarResp {
+func (r GetApiGamesIdAvatarsResponse) GetJSON200() *GameAvatarsResp {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetApiGamesIdAvatarsResponse) GetJSONDefault() *Error {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApiGamesIdAvatarsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApiGamesIdAvatarsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApiGamesIdAvatarsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApiGamesIdAvatarsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteApiGamesIdAvatarsCharacterResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GameAvatarsResp
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteApiGamesIdAvatarsCharacterResponse) GetJSON200() *GameAvatarsResp {
 	return r.JSON200
 }
 
@@ -27249,52 +28174,18 @@ func (r DeleteApiGamesIdAvatarsCharacterResponse) ContentType() string {
 	return ""
 }
 
-type GetApiGamesIdAvatarsCharacterResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSONDefault the response for an HTTP default `application/json` response
-	JSONDefault *Error
-}
-
-// GetJSONDefault returns the response for an HTTP default `application/json` response
-func (r GetApiGamesIdAvatarsCharacterResponse) GetJSONDefault() *Error {
-	return r.JSONDefault
-}
-
-// GetBody returns the raw response body bytes
-func (r GetApiGamesIdAvatarsCharacterResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetApiGamesIdAvatarsCharacterResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetApiGamesIdAvatarsCharacterResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetApiGamesIdAvatarsCharacterResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type PutApiGamesIdAvatarsCharacterResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GameAvatarsResp
 	// JSONDefault the response for an HTTP default `application/json` response
 	JSONDefault *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PutApiGamesIdAvatarsCharacterResponse) GetJSON200() *GameAvatarsResp {
+	return r.JSON200
 }
 
 // GetJSONDefault returns the response for an HTTP default `application/json` response
@@ -33685,6 +34576,133 @@ func (c *ClientWithResponses) PostApiAuthProviderLoginWithResponse(ctx context.C
 	return ParsePostApiAuthProviderLoginResponse(rsp)
 }
 
+// GetApiAvatarsWithResponse Lists the site's heads by name, for everyone signed in:
+//
+// any game may use any of them.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/avatars (the `GetApiAvatars` operationId).
+func (c *ClientWithResponses) GetApiAvatarsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApiAvatarsResponse, error) {
+	rsp, err := c.GetApiAvatars(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiAvatarsResponse(rsp)
+}
+
+// PostApiAvatarsWithBodyWithResponse Gives the site a new head: an admin's (403 otherwise).
+//
+// The head is an offset.ply as experiments/make-avatar writes it: one size,
+// one header, every number in its range; the picture, how it looks, is a PNG
+// of at most 1024 pixels a side. Either being something else is 400
+// not_a_head.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+func (c *ClientWithResponses) PostApiAvatarsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostApiAvatarsResponse, error) {
+	rsp, err := c.PostApiAvatarsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiAvatarsResponse(rsp)
+}
+
+// PostApiAvatarsWithResponse Gives the site a new head: an admin's (403 otherwise).
+//
+// The head is an offset.ply as experiments/make-avatar writes it: one size,
+// one header, every number in its range; the picture, how it looks, is a PNG
+// of at most 1024 pixels a side. Either being something else is 400
+// not_a_head.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/avatars (the `PostApiAvatars` operationId).
+func (c *ClientWithResponses) PostApiAvatarsWithResponse(ctx context.Context, body PostApiAvatarsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostApiAvatarsResponse, error) {
+	rsp, err := c.PostApiAvatars(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostApiAvatarsResponse(rsp)
+}
+
+// DeleteApiAvatarsIdWithResponse Deletes a head for good: an admin's (403 otherwise).
+//
+// The games that used it have none afterwards.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/avatars/{id} (the `DeleteApiAvatarsId` operationId).
+func (c *ClientWithResponses) DeleteApiAvatarsIdWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteApiAvatarsIdResponse, error) {
+	rsp, err := c.DeleteApiAvatarsId(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteApiAvatarsIdResponse(rsp)
+}
+
+// PatchApiAvatarsIdWithBodyWithResponse Renames a head, or replaces it in every game that uses
+//
+// it: an admin's (403 otherwise). What is missing stays; a new head comes
+// with its picture, both checked as for a new one.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+func (c *ClientWithResponses) PatchApiAvatarsIdWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchApiAvatarsIdResponse, error) {
+	rsp, err := c.PatchApiAvatarsIdWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiAvatarsIdResponse(rsp)
+}
+
+// PatchApiAvatarsIdWithResponse Renames a head, or replaces it in every game that uses
+//
+// it: an admin's (403 otherwise). What is missing stays; a new head comes
+// with its picture, both checked as for a new one.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/avatars/{id} (the `PatchApiAvatarsId` operationId).
+func (c *ClientWithResponses) PatchApiAvatarsIdWithResponse(ctx context.Context, id string, body PatchApiAvatarsIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchApiAvatarsIdResponse, error) {
+	rsp, err := c.PatchApiAvatarsId(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchApiAvatarsIdResponse(rsp)
+}
+
+// GetApiAvatarsIdHeadWithResponse Serves a head's file, an offset.ply, to everyone signed in.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/avatars/{id}/head (the `GetApiAvatarsIdHead` operationId).
+func (c *ClientWithResponses) GetApiAvatarsIdHeadWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiAvatarsIdHeadResponse, error) {
+	rsp, err := c.GetApiAvatarsIdHead(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiAvatarsIdHeadResponse(rsp)
+}
+
+// GetApiAvatarsIdPictureWithResponse Serves the picture of a head, a PNG, to everyone
+//
+// signed in. With ?v= (the head's modifiedAt) the answer may be cached for
+// good.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/avatars/{id}/picture (the `GetApiAvatarsIdPicture` operationId).
+func (c *ClientWithResponses) GetApiAvatarsIdPictureWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiAvatarsIdPictureResponse, error) {
+	rsp, err := c.GetApiAvatarsIdPicture(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiAvatarsIdPictureResponse(rsp)
+}
+
 // GetApiConfigWithResponse Public frontend config
 //
 // Every PUBLIC_* environment variable, keyed by its full name. Read it in the frontend through config() from config.gen.ts.
@@ -34812,9 +35830,24 @@ func (c *ClientWithResponses) GetApiGamesIdAvailableKeysWithResponse(ctx context
 	return ParseGetApiGamesIdAvailableKeysResponse(rsp)
 }
 
-// DeleteApiGamesIdAvatarsCharacterWithResponse Takes a character's head away, whether or not it
+// GetApiGamesIdAvatarsWithResponse Says which head each character of a game uses, to
 //
-// had one. It takes mayEditAvatar (403 otherwise).
+// whoever may see the game.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/games/{id}/avatars (the `GetApiGamesIdAvatars` operationId).
+func (c *ClientWithResponses) GetApiGamesIdAvatarsWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetApiGamesIdAvatarsResponse, error) {
+	rsp, err := c.GetApiGamesIdAvatars(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApiGamesIdAvatarsResponse(rsp)
+}
+
+// DeleteApiGamesIdAvatarsCharacterWithResponse Leaves a game's character without a head, whether
+//
+// or not it had one. It takes mayEditCard (403 otherwise).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -34827,34 +35860,32 @@ func (c *ClientWithResponses) DeleteApiGamesIdAvatarsCharacterWithResponse(ctx c
 	return ParseDeleteApiGamesIdAvatarsCharacterResponse(rsp)
 }
 
-// GetApiGamesIdAvatarsCharacterWithResponse Serves the head of a game's character, an offset.ply,
+// PutApiGamesIdAvatarsCharacterWithBodyWithResponse Gives a game's character one of the site's heads. It
 //
-// to whoever may see the game: 404 for a game they may not see or a character
-// without a head of its own.
+// takes mayEditCard (403 otherwise). The character is a voice of the
+// engine's genres (voiceSlots in /api/genres), such as character.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/games/{id}/avatars/{character} (the `GetApiGamesIdAvatarsCharacter` operationId).
-func (c *ClientWithResponses) GetApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*GetApiGamesIdAvatarsCharacterResponse, error) {
-	rsp, err := c.GetApiGamesIdAvatarsCharacter(ctx, id, character, reqEditors...)
+// Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
+func (c *ClientWithResponses) PutApiGamesIdAvatarsCharacterWithBodyWithResponse(ctx context.Context, id string, character string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutApiGamesIdAvatarsCharacterResponse, error) {
+	rsp, err := c.PutApiGamesIdAvatarsCharacterWithBody(ctx, id, character, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetApiGamesIdAvatarsCharacterResponse(rsp)
+	return ParsePutApiGamesIdAvatarsCharacterResponse(rsp)
 }
 
-// PutApiGamesIdAvatarsCharacterWithResponse Gives a game's character a new head.
+// PutApiGamesIdAvatarsCharacterWithResponse Gives a game's character one of the site's heads. It
 //
-// The body is an offset.ply as experiments/make-avatar writes it: one size,
-// one header, every number in its range, or it is 400 not_a_head. It takes
-// mayEditAvatar (403 otherwise). The character is a voice of the engine's
-// genres (voiceSlots in /api/genres), such as character.
+// takes mayEditCard (403 otherwise). The character is a voice of the
+// engine's genres (voiceSlots in /api/genres), such as character.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/games/{id}/avatars/{character} (the `PutApiGamesIdAvatarsCharacter` operationId).
-func (c *ClientWithResponses) PutApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, reqEditors ...RequestEditorFn) (*PutApiGamesIdAvatarsCharacterResponse, error) {
-	rsp, err := c.PutApiGamesIdAvatarsCharacter(ctx, id, character, reqEditors...)
+func (c *ClientWithResponses) PutApiGamesIdAvatarsCharacterWithResponse(ctx context.Context, id string, character string, body PutApiGamesIdAvatarsCharacterJSONRequestBody, reqEditors ...RequestEditorFn) (*PutApiGamesIdAvatarsCharacterResponse, error) {
+	rsp, err := c.PutApiGamesIdAvatarsCharacter(ctx, id, character, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -36199,7 +37230,7 @@ func (c *ClientWithResponses) DeleteApiSessionsIdWithResponse(ctx context.Contex
 // GetApiSessionsIdAvatarsCharacterWithResponse Serves the head of a character of the game a session
 //
 // plays, an offset.ply, to whoever may play the session: 404 for a character
-// without a head of its own.
+// without a head.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -38321,6 +39352,196 @@ func ParsePostApiAuthProviderLoginResponse(rsp *http.Response) (*PostApiAuthProv
 	return response, nil
 }
 
+// ParseGetApiAvatarsResponse parses an HTTP response from a GetApiAvatarsWithResponse call
+func ParseGetApiAvatarsResponse(rsp *http.Response) (*GetApiAvatarsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiAvatarsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListAvatarsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostApiAvatarsResponse parses an HTTP response from a PostApiAvatarsWithResponse call
+func ParsePostApiAvatarsResponse(rsp *http.Response) (*PostApiAvatarsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostApiAvatarsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AvatarResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteApiAvatarsIdResponse parses an HTTP response from a DeleteApiAvatarsIdWithResponse call
+func ParseDeleteApiAvatarsIdResponse(rsp *http.Response) (*DeleteApiAvatarsIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteApiAvatarsIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeleteAvatarResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchApiAvatarsIdResponse parses an HTTP response from a PatchApiAvatarsIdWithResponse call
+func ParsePatchApiAvatarsIdResponse(rsp *http.Response) (*PatchApiAvatarsIdResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchApiAvatarsIdResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AvatarResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiAvatarsIdHeadResponse parses an HTTP response from a GetApiAvatarsIdHeadWithResponse call
+func ParseGetApiAvatarsIdHeadResponse(rsp *http.Response) (*GetApiAvatarsIdHeadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiAvatarsIdHeadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetApiAvatarsIdPictureResponse parses an HTTP response from a GetApiAvatarsIdPictureWithResponse call
+func ParseGetApiAvatarsIdPictureResponse(rsp *http.Response) (*GetApiAvatarsIdPictureResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApiAvatarsIdPictureResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetApiConfigResponse parses an HTTP response from a GetApiConfigWithResponse call
 func ParseGetApiConfigResponse(rsp *http.Response) (*GetApiConfigResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -39974,22 +41195,22 @@ func ParseGetApiGamesIdAvailableKeysResponse(rsp *http.Response) (*GetApiGamesId
 	return response, nil
 }
 
-// ParseDeleteApiGamesIdAvatarsCharacterResponse parses an HTTP response from a DeleteApiGamesIdAvatarsCharacterWithResponse call
-func ParseDeleteApiGamesIdAvatarsCharacterResponse(rsp *http.Response) (*DeleteApiGamesIdAvatarsCharacterResponse, error) {
+// ParseGetApiGamesIdAvatarsResponse parses an HTTP response from a GetApiGamesIdAvatarsWithResponse call
+func ParseGetApiGamesIdAvatarsResponse(rsp *http.Response) (*GetApiGamesIdAvatarsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &DeleteApiGamesIdAvatarsCharacterResponse{
+	response := &GetApiGamesIdAvatarsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RemoveGameAvatarResp
+		var dest GameAvatarsResp
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -40007,22 +41228,26 @@ func ParseDeleteApiGamesIdAvatarsCharacterResponse(rsp *http.Response) (*DeleteA
 	return response, nil
 }
 
-// ParseGetApiGamesIdAvatarsCharacterResponse parses an HTTP response from a GetApiGamesIdAvatarsCharacterWithResponse call
-func ParseGetApiGamesIdAvatarsCharacterResponse(rsp *http.Response) (*GetApiGamesIdAvatarsCharacterResponse, error) {
+// ParseDeleteApiGamesIdAvatarsCharacterResponse parses an HTTP response from a DeleteApiGamesIdAvatarsCharacterWithResponse call
+func ParseDeleteApiGamesIdAvatarsCharacterResponse(rsp *http.Response) (*DeleteApiGamesIdAvatarsCharacterResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetApiGamesIdAvatarsCharacterResponse{
+	response := &DeleteApiGamesIdAvatarsCharacterResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
-	case rsp.StatusCode == 200:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GameAvatarsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error
@@ -40050,8 +41275,12 @@ func ParsePutApiGamesIdAvatarsCharacterResponse(rsp *http.Response) (*PutApiGame
 	}
 
 	switch {
-	case rsp.StatusCode == 200:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GameAvatarsResp
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest Error

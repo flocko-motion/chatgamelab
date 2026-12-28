@@ -869,19 +869,18 @@
       },
       "head": {
         "title": "Sprechender Kopf",
-        "none": "Im gesprochenen Gespräch kann die Figur als Kopf erscheinen, der die Lippen bewegt. Du kannst der Figur einen eigenen geben: eine .ply-Datei, die aus einem Bild gemacht wurde.",
-        "own": "Dieser Kopf spricht im gesprochenen Gespräch für die Figur.",
-        "chosen": "Das ist eine Vorschau. Spielende sehen diesen Kopf erst, wenn du ihn bestätigst. Er wird dann sofort gespeichert.",
         "choose": "Datei auswählen",
         "replace": "Andere Datei auswählen",
-        "use": "Diesen Kopf verwenden",
         "talk": "Sprechen lassen (ohne Ton)",
         "remove": "Kopf entfernen",
         "removeConfirm": "Diesen Kopf entfernen? Um ihn zurückzuholen, brauchst du seine Datei.",
         "keep": "Behalten",
         "previewAlt": "Vorschau des sprechenden Kopfes",
         "loading": "Kopf wird geladen …",
-        "noPreview": "Die Vorschau kann hier nicht gezeigt werden. Du kannst den Kopf trotzdem ändern."
+        "noPreview": "Die Vorschau kann hier nicht gezeigt werden.",
+        "hint": "Im gesprochenen Gespräch kann die Figur als Kopf erscheinen, der die Lippen bewegt.",
+        "nobody": "Kein Kopf",
+        "empty": "Auf dieser Seite gibt es noch keine Köpfe."
       },
       "editor": {
         "titleNew": "Neues Spiel",
@@ -2232,6 +2231,11 @@
     "settingField": {
       "saved": "Gespeichert",
       "unsaved": "Nicht gespeichert"
+    },
+    "heads": {
+      "upload": "Kopf hochladen",
+      "games": "Spiele damit: {{number}}",
+      "needsPreview": "Ohne die Vorschau kann der Kopf nicht gespeichert werden."
     }
   },
   "dashboard": {
@@ -2413,7 +2417,8 @@
     "me": "Ich",
     "mainMenu": "Hauptmenü",
     "usage": "Nutzung",
-    "orgFeedback": "Feedback"
+    "orgFeedback": "Feedback",
+    "heads": "Sprechende Köpfe"
   },
   "playbackEngine": {
     "over": {

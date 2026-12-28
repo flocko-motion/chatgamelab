@@ -212,34 +212,59 @@ func (s *PermissionMatrixTestSuite) TestGames() {
 	})
 }
 
-// The heads of a game's live characters (#745): an admin uploads and removes
-// them on every game, head and staff on their organisation's. Nobody else
-// does, not even on a game of their own. Whoever reads the game sees them.
+// The site's heads (#758): only an admin uploads, changes and deletes them;
+// everyone signed in sees them all.
+func (s *PermissionMatrixTestSuite) TestAvatars() {
+	w := s.w
+	upload := func() string { return Must(w.by["admin"].CreateAvatar("Matrix")).Id.String() }
+	head := upload()
+	signedIn := []string{"admin", "headA", "staffA", "guestA", "indivA", "indiv", "headB"}
+	s.check([]cell{
+		{"upload a head", []string{"admin"},
+			func(c *testutil.UserClient) error { _, err := c.CreateAvatar("Matrix"); return err }},
+		{"rename it", []string{"admin"},
+			func(c *testutil.UserClient) error { return c.RenameAvatar(head, "Matrix 2") }},
+		{"replace it", []string{"admin"},
+			func(c *testutil.UserClient) error { return c.ReplaceAvatar(head, testutil.AvatarHead()) }},
+		{"delete a head", []string{"admin"},
+			fresh(upload, func(c *testutil.UserClient, id string) error { return c.DeleteAvatar(id) })},
+
+		{"list the heads", signedIn,
+			func(c *testutil.UserClient) error { _, err := c.ListAvatars(); return err }},
+		{"open one", signedIn,
+			func(c *testutil.UserClient) error { _, err := c.AvatarHead(head); return err }},
+		{"see its picture", signedIn,
+			func(c *testutil.UserClient) error { _, err := c.AvatarPicture(head); return err }},
+	})
+}
+
+// Which head a game uses (#758) is part of its card: whoever may edit the
+// card picks any head, and whoever reads it sees which.
 func (s *PermissionMatrixTestSuite) TestGameAvatars() {
 	w := s.w
-	head := testutil.AvatarHead()
-	set := func(id string) func(*testutil.UserClient) error {
-		return func(c *testutil.UserClient) error { return c.SetGameAvatar(id, "character", head) }
+	head := Must(w.by["admin"].CreateAvatar("Matrix Pick")).Id.String()
+	pick := func(id string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { return c.PickGameAvatar(id, "character", head) }
 	}
 	see := func(id string) func(*testutil.UserClient) error {
-		return func(c *testutil.UserClient) error { _, err := c.GameAvatar(id, "character"); return err }
+		return func(c *testutil.UserClient) error { _, err := c.GameAvatars(id); return err }
 	}
-	remove := func(id string) func(*testutil.UserClient) error {
-		return func(c *testutil.UserClient) error { return c.RemoveGameAvatar(id, "character") }
+	unpick := func(id string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { return c.UnpickGameAvatar(id, "character") }
 	}
 	s.check([]cell{
-		{"give an individual's private game a head", []string{"admin"}, set(w.gIndivPriv)},
-		{"see it", []string{"admin", "indiv"}, see(w.gIndivPriv)},
-		{"remove it", []string{"admin"}, remove(w.gIndivPriv)},
-		{"give an individual's public game a head", []string{"admin"}, set(w.gIndivPub)},
-		{"remove it", []string{"admin"}, remove(w.gIndivPub)},
+		{"pick a head for an individual's private game", []string{"admin", "indiv"}, pick(w.gIndivPriv)},
+		{"see which it uses", []string{"admin", "indiv"}, see(w.gIndivPriv)},
+		{"take it away", []string{"admin", "indiv"}, unpick(w.gIndivPriv)},
+		{"pick a head for an individual's public game", []string{"admin", "indiv"}, pick(w.gIndivPub)},
+		{"take it away", []string{"admin", "indiv"}, unpick(w.gIndivPub)},
 
-		{"give a guest's game in workshop A a head", []string{"admin", "headA", "staffA"}, set(w.gGuestA)},
-		{"see it", []string{"admin", "headA", "staffA", "guestA", "indivA"}, see(w.gGuestA)},
-		{"remove it", []string{"admin", "headA", "staffA"}, remove(w.gGuestA)},
+		{"pick a head for a guest's game in workshop A", []string{"admin", "headA", "staffA", "guestA"}, pick(w.gGuestA)},
+		{"see which it uses", []string{"admin", "headA", "staffA", "guestA", "indivA"}, see(w.gGuestA)},
+		{"take it away", []string{"admin", "headA", "staffA", "guestA"}, unpick(w.gGuestA)},
 
-		{"give staff A's game a head", []string{"admin", "headA", "staffA"}, set(w.gStaffA)},
-		{"remove it", []string{"admin", "headA", "staffA"}, remove(w.gStaffA)},
+		{"pick a head for staff A's game", []string{"admin", "headA", "staffA"}, pick(w.gStaffA)},
+		{"take it away", []string{"admin", "headA", "staffA"}, unpick(w.gStaffA)},
 	})
 }
 

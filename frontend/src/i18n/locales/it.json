@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Scegli un file",
-        "chosen": "Questa è un'anteprima. Chi gioca vedrà questa testa solo dopo la tua conferma. A quel punto viene salvata subito.",
+        "empty": "Questo sito non ha ancora teste.",
+        "hint": "In una conversazione parlata, il personaggio può apparire come una testa che muove le labbra.",
         "keep": "Conservala",
         "loading": "Caricamento della testa…",
-        "noPreview": "L'anteprima non può essere mostrata qui. Puoi comunque cambiare la testa.",
-        "none": "In una conversazione parlata, il personaggio può apparire come una testa che muove le labbra. Puoi dare al personaggio la sua: un file .ply creato da un'immagine.",
-        "own": "Questa testa parla per il personaggio nella conversazione parlata.",
+        "noPreview": "L'anteprima non può essere mostrata qui.",
+        "nobody": "Nessuna testa",
         "previewAlt": "Anteprima della testa parlante",
         "remove": "Rimuovi la testa",
         "removeConfirm": "Rimuovere questa testa? Per riavere questa ti servirà il suo file.",
         "replace": "Scegli un altro file",
         "talk": "Falla parlare (senza audio)",
-        "title": "Testa parlante",
-        "use": "Usa questa testa"
+        "title": "Testa parlante"
       },
       "importExport": {
         "coverFailed": "Il gioco è stato importato, ma non è stato possibile verificare la sua copertina. Puoi farne creare una nuova nell'editor.",
@@ -1322,6 +1321,11 @@
       "organization": "Organizzazione",
       "profile": "Profilo",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Giochi che la usano: {{number}}",
+      "needsPreview": "Senza l'anteprima la testa non può essere salvata.",
+      "upload": "Carica testa"
     },
     "help": "Aiuto",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashboard",
     "games": "Giochi",
     "groups": "Gruppi",
+    "heads": "Teste parlanti",
     "mainMenu": "Menu principale",
     "manageOrganizations": "Gestisci organizzazioni",
     "manageUsers": "Gestisci utenti",

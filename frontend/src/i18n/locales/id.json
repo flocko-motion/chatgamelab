@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Pilih file",
-        "chosen": "Ini adalah pratinjau. Pemain baru melihat kepala ini setelah kamu mengonfirmasinya. Kepala ini lalu langsung disimpan.",
+        "empty": "Situs ini belum memiliki kepala.",
+        "hint": "Dalam percakapan lisan, karakter dapat tampil sebagai kepala yang menggerakkan bibirnya.",
         "keep": "Simpan",
         "loading": "Memuat kepala…",
-        "noPreview": "Pratinjau tidak dapat ditampilkan di sini. Kamu tetap bisa mengganti kepalanya.",
-        "none": "Dalam percakapan lisan, karakter dapat tampil sebagai kepala yang menggerakkan bibirnya. Kamu bisa memberi karakter kepalanya sendiri: file .ply yang dibuat dari sebuah gambar.",
-        "own": "Kepala ini berbicara untuk karakter dalam percakapan lisan.",
+        "noPreview": "Pratinjau tidak dapat ditampilkan di sini.",
+        "nobody": "Tanpa kepala",
         "previewAlt": "Pratinjau kepala yang berbicara",
         "remove": "Hapus kepala",
         "removeConfirm": "Hapus kepala ini? Untuk mengembalikannya, kamu memerlukan filenya.",
         "replace": "Pilih file lain",
         "talk": "Buat berbicara (tanpa suara)",
-        "title": "Kepala yang berbicara",
-        "use": "Gunakan kepala ini"
+        "title": "Kepala yang berbicara"
       },
       "importExport": {
         "coverFailed": "Game berhasil diimpor, tetapi gambar sampulnya tidak dapat diperiksa. Kamu dapat membuat yang baru di editor.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisasi",
       "profile": "Profil",
       "workshop": "Lokakarya"
+    },
+    "heads": {
+      "games": "Game yang memakainya: {{number}}",
+      "needsPreview": "Tanpa pratinjau, kepala tidak dapat disimpan.",
+      "upload": "Unggah kepala"
     },
     "help": "Bantuan",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dasbor",
     "games": "Gim",
     "groups": "Grup",
+    "heads": "Kepala yang berbicara",
     "mainMenu": "Menu utama",
     "manageOrganizations": "Kelola Organisasi",
     "manageUsers": "Kelola Pengguna",

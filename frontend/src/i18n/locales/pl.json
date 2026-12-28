@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Wybierz plik",
-        "chosen": "To jest podgląd. Gracze zobaczą tę głowę dopiero, gdy ją zatwierdzisz. Zostanie wtedy od razu zapisana.",
+        "empty": "Na tej stronie nie ma jeszcze żadnych głów.",
+        "hint": "W rozmowie głosowej postać może pojawić się jako głowa, która porusza ustami.",
         "keep": "Zachowaj",
         "loading": "Wczytywanie głowy…",
-        "noPreview": "Nie można tu pokazać podglądu. Nadal możesz zmienić głowę.",
-        "none": "W rozmowie głosowej postać może pojawić się jako głowa, która porusza ustami. Możesz dać postaci jej własną: plik .ply utworzony z obrazu.",
-        "own": "Ta głowa mówi za postać w rozmowie głosowej.",
+        "noPreview": "Nie można tu pokazać podglądu.",
+        "nobody": "Bez głowy",
         "previewAlt": "Podgląd mówiącej głowy",
         "remove": "Usuń głowę",
         "removeConfirm": "Usunąć tę głowę? Aby ją przywrócić, potrzebny będzie jej plik.",
         "replace": "Wybierz inny plik",
         "talk": "Niech mówi (bez dźwięku)",
-        "title": "Mówiąca głowa",
-        "use": "Użyj tej głowy"
+        "title": "Mówiąca głowa"
       },
       "importExport": {
         "coverFailed": "Gra została zaimportowana, ale nie udało się sprawdzić jej okładki. W edytorze możesz narysować nową.",
@@ -1322,6 +1321,11 @@
       "organization": "Organizacja",
       "profile": "Profil",
       "workshop": "Warsztat"
+    },
+    "heads": {
+      "games": "Gry, które jej używają: {{number}}",
+      "needsPreview": "Bez podglądu nie można zapisać głowy.",
+      "upload": "Prześlij głowę"
     },
     "help": "Pomoc",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Pulpit",
     "games": "Gry",
     "groups": "Grupy",
+    "heads": "Mówiące głowy",
     "mainMenu": "Menu główne",
     "manageOrganizations": "Zarządzaj organizacjami",
     "manageUsers": "Zarządzaj użytkownikami",

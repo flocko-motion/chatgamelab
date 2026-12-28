@@ -1,3 +1,5 @@
+import { engineRoot } from "@/common/lib/engineRoot";
+
 /** What a play route opens: a new session for a game or a share link, or a session. */
 export type PlaybackTarget =
   /** advanced: the starter adapts the session's prompts before it starts. */
@@ -14,11 +16,6 @@ export function playbackTarget(pathname: string): PlaybackTarget | null {
   const session = pathname.match(/^\/sessions\/([^/]+)\/?$/);
   if (session) return { kind: "session", id: decodeURIComponent(session[1]) };
   return null;
-}
-
-/** Where the engine is mounted: in-process under the API, on the page's origin. */
-export function engineRoot(): URL {
-  return new URL("/api/engine/", window.location.origin);
 }
 
 /**

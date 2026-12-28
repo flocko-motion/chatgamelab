@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Escolher um arquivo",
-        "chosen": "Esta é uma prévia. Quem joga só verá esta cabeça depois que você a confirmar. Ela é então salva na hora.",
+        "empty": "Este site ainda não tem cabeças.",
+        "hint": "Numa conversa falada, a personagem pode aparecer como uma cabeça que mexe os lábios.",
         "keep": "Manter",
         "loading": "Carregando a cabeça…",
-        "noPreview": "A prévia não pode ser mostrada aqui. Ainda assim, você pode trocar a cabeça.",
-        "none": "Numa conversa falada, a personagem pode aparecer como uma cabeça que mexe os lábios. Você pode dar à personagem a dela: um arquivo .ply criado a partir de uma imagem.",
-        "own": "Esta cabeça fala pela personagem numa conversa falada.",
+        "noPreview": "A prévia não pode ser mostrada aqui.",
+        "nobody": "Sem cabeça",
         "previewAlt": "Prévia da cabeça falante",
         "remove": "Remover a cabeça",
         "removeConfirm": "Remover esta cabeça? Para trazer esta de volta, você precisará do arquivo dela.",
         "replace": "Escolher outro arquivo",
         "talk": "Fazer falar (sem som)",
-        "title": "Cabeça falante",
-        "use": "Usar esta cabeça"
+        "title": "Cabeça falante"
       },
       "importExport": {
         "coverFailed": "O jogo foi importado, mas não foi possível verificar sua capa. Você pode criar uma nova no editor.",
@@ -1322,6 +1321,11 @@
       "organization": "Organização",
       "profile": "Perfil",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Jogos que a usam: {{number}}",
+      "needsPreview": "Sem a prévia, não é possível salvar a cabeça.",
+      "upload": "Enviar cabeça"
     },
     "help": "Ajuda",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Painel",
     "games": "Jogos",
     "groups": "Grupos",
+    "heads": "Cabeças falantes",
     "mainMenu": "Menu principal",
     "manageOrganizations": "Gerenciar Organizações",
     "manageUsers": "Gerenciar Usuários",

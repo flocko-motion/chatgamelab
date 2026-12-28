@@ -71,8 +71,9 @@ func CreateGame(ctx context.Context, ch GameChanges) (*GameCard, error) {
 
 // CopyGame copies a game into a new private game of the caller's and returns
 // the copy. It takes the right to copy the game, {Copy, GameContent}, and to
-// create one, {Create, GameCard}. The copy takes the card and content, not
-// the images; it names whoever first created the game.
+// create one, {Create, GameCard}. The copy takes the card and content, and
+// the heads its characters use, not the images; it names whoever first
+// created the game.
 func CopyGame(ctx context.Context, id uuid.UUID) (*GameCard, error) {
 	source, err := ReadGameCard(ctx, id)
 	if err != nil {
@@ -119,6 +120,9 @@ func CopyGame(ctx context.Context, id uuid.UUID) (*GameCard, error) {
 		}
 	}
 	if err != nil {
+		return nil, err
+	}
+	if err := store.Queries().V2CopyGameAvatars(ctx, db.V2CopyGameAvatarsParams{Copy: copied.ID(), Original: id}); err != nil {
 		return nil, err
 	}
 	if err := store.Queries().V2IncrementGameCloneCount(ctx, id); err != nil {

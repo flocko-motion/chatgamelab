@@ -184,10 +184,10 @@ export function LookSection({ editor, shows }: SectionProps) {
         <Label>{t("games.cover.title")}</Label>
         <GameCoverSection game={editor.creating ? undefined : editor.game} mayEdit={rights.card} />
       </Stack>
-      {talkingHead && !editor.creating && editor.game?.mayEditAvatar && (
+      {talkingHead && !editor.creating && editor.game && (
         <Stack gap={4}>
           <Label>{t("games.head.title")}</Label>
-          <GameHeadSection gameId={editor.game.id} />
+          <GameHeadSection gameId={editor.game.id} mayEdit={rights.card} />
         </Stack>
       )}
       <ChangedField changed={editor.changed("theme")}>

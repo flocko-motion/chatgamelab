@@ -34,6 +34,7 @@ var Rules = map[Role]Grants{
 			{Delete, Membership, Everywhere},   // never an organisation's last head
 			{List, VerifiedPage, Everywhere},   // the allow list of pages that embed games
 			{Manage, VerifiedPage, Everywhere}, // approving a page, or withdrawing the approval
+			{Manage, Avatar, Everywhere},       // uploading, changing and deleting the site's heads: nobody else
 
 			{Create, FeedbackForm, OfSite}, // the site's own forms, any admin's to change
 			{List, FeedbackForm, Everywhere},
@@ -70,7 +71,6 @@ var Rules = map[Role]Grants{
 			{Edit, GameContent, Everywhere},
 			{Read, GameSettings, Everywhere},
 			{Edit, GameSettings, Everywhere},
-			{Edit, GameAvatar, Everywhere}, // uploading heads: admin, head and staff only, no one on a game merely their own
 			{Delete, GameCard, Everywhere},
 			{Play, GameCard, Everywhere},    // with their own money: they read every game already
 			{Edit, SessionPrompts, Own},     // adapting the prompts of a session they start, as an experiment
@@ -176,7 +176,6 @@ var Rules = map[Role]Grants{
 			{Edit, GameCard, OfOwnOrganisation},
 			{Edit, GameContent, OfOwnOrganisation},
 			{Edit, GameSettings, OfOwnOrganisation},
-			{Edit, GameAvatar, OfOwnOrganisation}, // uploading heads: not their designers' right
 			{Publish, GameCard, OfOwnOrganisation},
 			{Play, GameCard, OfOwnOrganisation},
 			{Share, GameCard, OfOwnOrganisation}, // embedding included
@@ -291,7 +290,6 @@ var Rules = map[Role]Grants{
 			{Edit, GameCard, OfOwnOrganisation},
 			{Edit, GameContent, OfOwnOrganisation},
 			{Edit, GameSettings, OfOwnOrganisation},
-			{Edit, GameAvatar, OfOwnOrganisation}, // uploading heads: not their designers' right
 			{Publish, GameCard, OfOwnOrganisation},
 			{Play, GameCard, OfOwnOrganisation},
 			{Share, GameCard, OfOwnOrganisation}, // embedding included
@@ -350,6 +348,8 @@ var Rules = map[Role]Grants{
 	SignedIn: {
 		Always: {
 			{Read, SiteRules, Everywhere}, // the fallback below an organisation's
+			{List, Avatar, Everywhere},    // any game may use any of the site's heads
+			{Read, Avatar, Everywhere},
 			{Read, UserCard, Own},
 			{Edit, UserCard, Own},
 			{Read, UserAccount, Own},

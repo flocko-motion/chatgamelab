@@ -78,9 +78,10 @@ What to expect:
 
 ## 4. Into a game
 
-Upload `out/Mira.ply` in the game's editor, under the talking head. Admins can
-do so in every game, heads and staff in their organisation's. The game needs a
-live character, and the admin must have switched the avatar on.
+An admin uploads `out/Mira.ply` in the admin area, under "Talking heads", and
+gives it a name. From then on, whoever may edit a game can choose it in the
+game's editor, under the talking head. The game needs a live character, and the
+admin must have switched the avatar on.
 
 A game with a head shows it by default; one without has no avatar.
 

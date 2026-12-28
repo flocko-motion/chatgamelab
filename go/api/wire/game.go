@@ -42,7 +42,6 @@ type GameView struct {
 	MayEditCard     bool `json:"mayEditCard"`
 	MayEditContent  bool `json:"mayEditContent"`
 	MayEditSettings bool `json:"mayEditSettings"`
-	MayEditAvatar   bool `json:"mayEditAvatar"` // set and remove its characters' heads
 	MayDelete       bool `json:"mayDelete"`
 	MayCopy         bool `json:"mayCopy"`
 	MayShare        bool `json:"mayShare"`   // in the caller's situation, if sharing is possible at all
@@ -157,7 +156,6 @@ func gameView(card *core.GameCard, refusal error, mayPreset bool) GameView {
 		MayEditCard:     card.MayEditCard(),
 		MayEditContent:  card.MayEditContent(),
 		MayEditSettings: card.MayEditSettings(),
-		MayEditAvatar:   card.MayEditAvatar(),
 		MayDelete:       card.MayDelete(),
 		MayCopy:         card.MayCopy(),
 		MayShare:        card.MayShare(),

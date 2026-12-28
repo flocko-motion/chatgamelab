@@ -35,6 +35,7 @@ import { Route as SessionsSessionIdRouteImport } from './routes/sessions/$sessio
 import { Route as UsageIndexRouteImport } from './routes/usage/index'
 import { Route as WSlugRouteImport } from './routes/w/$slug'
 import { Route as AdminFeedbackIndexRouteImport } from './routes/admin/feedback/index'
+import { Route as AdminHeadsIndexRouteImport } from './routes/admin/heads/index'
 import { Route as AdminOrganizationsIndexRouteImport } from './routes/admin/organizations/index'
 import { Route as AdminServerSettingsIndexRouteImport } from './routes/admin/server-settings/index'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
@@ -180,6 +181,11 @@ const AdminFeedbackIndexRoute = AdminFeedbackIndexRouteImport.update({
   path: '/admin/feedback/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminHeadsIndexRoute = AdminHeadsIndexRouteImport.update({
+  id: '/admin/heads/',
+  path: '/admin/heads/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminOrganizationsIndexRoute = AdminOrganizationsIndexRouteImport.update({
   id: '/admin/organizations/',
   path: '/admin/organizations/',
@@ -285,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/invites/participant/$token': typeof InvitesParticipantTokenRoute
   '/sessions/$sessionId/feedback': typeof SessionsSessionIdFeedbackRoute
   '/admin/feedback/': typeof AdminFeedbackIndexRoute
+  '/admin/heads/': typeof AdminHeadsIndexRoute
   '/admin/organizations/': typeof AdminOrganizationsIndexRoute
   '/admin/server-settings/': typeof AdminServerSettingsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/invites/participant/$token': typeof InvitesParticipantTokenRoute
   '/sessions/$sessionId/feedback': typeof SessionsSessionIdFeedbackRoute
   '/admin/feedback': typeof AdminFeedbackIndexRoute
+  '/admin/heads': typeof AdminHeadsIndexRoute
   '/admin/organizations': typeof AdminOrganizationsIndexRoute
   '/admin/server-settings': typeof AdminServerSettingsIndexRoute
   '/admin/users': typeof AdminUsersIndexRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/invites/participant/$token': typeof InvitesParticipantTokenRoute
   '/sessions/$sessionId_/feedback': typeof SessionsSessionIdFeedbackRoute
   '/admin/feedback/': typeof AdminFeedbackIndexRoute
+  '/admin/heads/': typeof AdminHeadsIndexRoute
   '/admin/organizations/': typeof AdminOrganizationsIndexRoute
   '/admin/server-settings/': typeof AdminServerSettingsIndexRoute
   '/admin/users/': typeof AdminUsersIndexRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/invites/participant/$token'
     | '/sessions/$sessionId/feedback'
     | '/admin/feedback/'
+    | '/admin/heads/'
     | '/admin/organizations/'
     | '/admin/server-settings/'
     | '/admin/users/'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/invites/participant/$token'
     | '/sessions/$sessionId/feedback'
     | '/admin/feedback'
+    | '/admin/heads'
     | '/admin/organizations'
     | '/admin/server-settings'
     | '/admin/users'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/invites/participant/$token'
     | '/sessions/$sessionId_/feedback'
     | '/admin/feedback/'
+    | '/admin/heads/'
     | '/admin/organizations/'
     | '/admin/server-settings/'
     | '/admin/users/'
@@ -541,6 +553,7 @@ export interface RootRouteChildren {
   InvitesParticipantTokenRoute: typeof InvitesParticipantTokenRoute
   SessionsSessionIdFeedbackRoute: typeof SessionsSessionIdFeedbackRoute
   AdminFeedbackIndexRoute: typeof AdminFeedbackIndexRoute
+  AdminHeadsIndexRoute: typeof AdminHeadsIndexRoute
   AdminOrganizationsIndexRoute: typeof AdminOrganizationsIndexRoute
   AdminServerSettingsIndexRoute: typeof AdminServerSettingsIndexRoute
   AdminUsersIndexRoute: typeof AdminUsersIndexRoute
@@ -735,6 +748,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminFeedbackIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/heads/': {
+      id: '/admin/heads/'
+      path: '/admin/heads'
+      fullPath: '/admin/heads/'
+      preLoaderRoute: typeof AdminHeadsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/organizations/': {
       id: '/admin/organizations/'
       path: '/admin/organizations'
@@ -880,6 +900,7 @@ const rootRouteChildren: RootRouteChildren = {
   InvitesParticipantTokenRoute: InvitesParticipantTokenRoute,
   SessionsSessionIdFeedbackRoute: SessionsSessionIdFeedbackRoute,
   AdminFeedbackIndexRoute: AdminFeedbackIndexRoute,
+  AdminHeadsIndexRoute: AdminHeadsIndexRoute,
   AdminOrganizationsIndexRoute: AdminOrganizationsIndexRoute,
   AdminServerSettingsIndexRoute: AdminServerSettingsIndexRoute,
   AdminUsersIndexRoute: AdminUsersIndexRoute,

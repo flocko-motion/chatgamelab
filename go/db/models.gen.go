@@ -77,6 +77,16 @@ type AppUser struct {
 	TextStyle            sql.NullString `json:"text_style"`
 }
 
+type Avatar struct {
+	ID         uuid.UUID     `json:"id"`
+	Name       string        `json:"name"`
+	Head       []byte        `json:"head"`
+	Picture    []byte        `json:"picture"`
+	CreatedBy  uuid.NullUUID `json:"created_by"`
+	CreatedAt  time.Time     `json:"created_at"`
+	ModifiedAt time.Time     `json:"modified_at"`
+}
+
 type BackupLog struct {
 	ID         uuid.UUID      `json:"id"`
 	StartedAt  time.Time      `json:"started_at"`
@@ -164,11 +174,9 @@ type Game struct {
 }
 
 type GameAvatar struct {
-	GameID    uuid.UUID     `json:"game_id"`
-	Character string        `json:"character"`
-	Head      []byte        `json:"head"`
-	CreatedBy uuid.NullUUID `json:"created_by"`
-	CreatedAt time.Time     `json:"created_at"`
+	GameID    uuid.UUID `json:"game_id"`
+	Character string    `json:"character"`
+	AvatarID  uuid.UUID `json:"avatar_id"`
 }
 
 type GameCover struct {

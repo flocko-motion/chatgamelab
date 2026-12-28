@@ -61,9 +61,6 @@ export {
   useUpdateGameShare,
   useMakeGameCover,
   useCoverDrawing,
-  useGameAvatar,
-  useSetGameAvatar,
-  useRemoveGameAvatar,
   useFetchGame,
   fetchGame,
   gameCoverUrl,
@@ -292,3 +289,15 @@ export {
 
 // The connection to the server, and checking it again
 export { useConnection, type ServerConnection } from "./useConnection";
+
+export {
+  useAvatars,
+  useAvatarHead,
+  useCreateAvatar,
+  useUpdateAvatar,
+  useDeleteAvatar,
+  useGameAvatars,
+  usePickGameAvatar,
+  avatarPictureUrl,
+  type Avatar,
+} from "./useAvatars";

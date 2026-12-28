@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Datei aussuacha",
-        "chosen": "Des is a Vorschau. De Spuiadn segn den Kopf erst, wennst'n bestätigst. Dann werd er glei gspeichert.",
+        "empty": "Auf dera Seitn gibt's no koane Köpf.",
+        "hint": "Im gsprochana Gspräch ko de Figur ois Kopf dascheina, der wo d Lippn bewegt.",
         "keep": "Behalten",
         "loading": "Kopf werd gladn …",
-        "noPreview": "De Vorschau ko do ned zoagt wern. Du konnst den Kopf trotzdem ändern.",
-        "none": "Im gsprochana Gspräch ko de Figur ois Kopf dascheina, der wo d Lippn bewegt. Du konnst da Figur an eigana gebn: a .ply-Datei, de aus am Buidl gmacht worn is.",
-        "own": "Der Kopf redt im gsprochana Gspräch fia de Figur.",
+        "noPreview": "De Vorschau ko do ned zoagt wern.",
+        "nobody": "Koa Kopf",
         "previewAlt": "Vorschau vom redadn Kopf",
         "remove": "Kopf wegdoa",
         "removeConfirm": "Den Kopf wegdoa? Zum Zruckhoin brauchst sei Datei.",
         "replace": "Andere Datei aussuacha",
         "talk": "Redn lassn (ohne Ton)",
-        "title": "Redada Kopf",
-        "use": "Den Kopf hernehma"
+        "title": "Redada Kopf"
       },
       "importExport": {
         "coverFailed": "Des Spui is importiert worn, oba s'Titelbild konnt ned geprüft wern. Im Editor konnst a neues zeichnen lassen.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisation",
       "profile": "Profil",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Spui damit: {{number}}",
+      "needsPreview": "Ohne de Vorschau ko da Kopf ned gspeichert wern.",
+      "upload": "Kopf auffelodn"
     },
     "help": "Hilf",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashboard",
     "games": "Spiele",
     "groups": "Gruppn",
+    "heads": "Redade Köpf",
     "mainMenu": "Hauptmenü",
     "manageOrganizations": "Organisationen verwalten",
     "manageUsers": "Nutzer/innen verwalten",

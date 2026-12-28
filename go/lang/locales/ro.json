@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Alege un fișier",
-        "chosen": "Aceasta este o previzualizare. Jucătorii văd acest cap abia după ce îl confirmi. Atunci este salvat imediat.",
+        "empty": "Acest site nu are încă niciun cap.",
+        "hint": "Într-o conversație vorbită, personajul poate apărea ca un cap care își mișcă buzele.",
         "keep": "Păstrează-l",
         "loading": "Se încarcă capul…",
-        "noPreview": "Previzualizarea nu poate fi afișată aici. Poți totuși să schimbi capul.",
-        "none": "Într-o conversație vorbită, personajul poate apărea ca un cap care își mișcă buzele. Îi poți da personajului unul propriu: un fișier .ply creat dintr-o imagine.",
-        "own": "Acest cap vorbește în numele personajului într-o conversație vorbită.",
+        "noPreview": "Previzualizarea nu poate fi afișată aici.",
+        "nobody": "Fără cap",
         "previewAlt": "Previzualizarea capului vorbitor",
         "remove": "Elimină capul",
         "removeConfirm": "Elimini acest cap? Ca să îl readuci, vei avea nevoie de fișierul lui.",
         "replace": "Alege alt fișier",
         "talk": "Fă-l să vorbească (fără sunet)",
-        "title": "Cap vorbitor",
-        "use": "Folosește acest cap"
+        "title": "Cap vorbitor"
       },
       "importExport": {
         "coverFailed": "Jocul a fost importat, dar coperta nu a putut fi verificată. Poți desena una nouă în editor.",
@@ -1322,6 +1321,11 @@
       "organization": "Organizație",
       "profile": "Profil",
       "workshop": "Atelier"
+    },
+    "heads": {
+      "games": "Jocuri care îl folosesc: {{number}}",
+      "needsPreview": "Fără previzualizare, capul nu poate fi salvat.",
+      "upload": "Încarcă un cap"
     },
     "help": "Ajutor",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Panou",
     "games": "Jocuri",
     "groups": "Grupuri",
+    "heads": "Capete vorbitoare",
     "mainMenu": "Meniu principal",
     "manageOrganizations": "Gestionează organizațiile",
     "manageUsers": "Gestionează utilizatorii",
