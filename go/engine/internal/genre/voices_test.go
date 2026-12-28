@@ -199,11 +199,11 @@ func TestAFailedCastKeepsTheStartVoices(t *testing.T) {
 }
 
 // A custom voice without a brief is not made from the author's words as
-// written: the built-in voice speaks.
+// written: the first built-in voice that speaks the game's language does.
 func TestAFailedCustomBriefMakesNoVoice(t *testing.T) {
 	voice, made := npcVoice(t, refusingTool{}, VoiceCustom)
-	if voice != "" || made != 0 {
-		t.Errorf("speaks in %q having made %d voices, want the tier's own and none", voice, made)
+	if voice != "uta" || made != 0 {
+		t.Errorf("speaks in %q having made %d voices, want uta, the first in German, and none", voice, made)
 	}
 }
 
@@ -372,11 +372,12 @@ func TestAResumedAdventureKeepsItsNarrator(t *testing.T) {
 	}
 }
 
-// Left to any, a character without a brief speaks in the tier's own voice.
-func TestAFailedNPCBriefLeftToAnyKeepsTheTiersVoice(t *testing.T) {
+// Left to any, a character without a brief speaks in the first voice that
+// speaks the game's language.
+func TestAFailedNPCBriefLeftToAnySpeaksTheGamesLanguage(t *testing.T) {
 	voice, made := npcVoice(t, refusingTool{}, VoiceAny)
-	if voice != "" || made != 0 {
-		t.Errorf("speaks in %q having made %d voices, want the tier's own and none", voice, made)
+	if voice != "uta" || made != 0 {
+		t.Errorf("speaks in %q having made %d voices, want uta, the first in German, and none", voice, made)
 	}
 }
 

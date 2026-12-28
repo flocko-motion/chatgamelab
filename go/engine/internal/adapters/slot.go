@@ -32,8 +32,20 @@ func (s *LiveSlot) Open(ctx context.Context, cfg LiveConfig) (LiveConn, error) {
 	if held == nil || *held == nil {
 		return nil, ErrUnset
 	}
-	cfg.Sending = func(whole bool) { s.Listen.prompt(ctx, string(ModelLive), livePrompt(cfg, whole)...) }
 	began := time.Now()
+	cfg.Sending = func(whole bool, voice string) {
+		began = time.Now()
+		sent := cfg
+		sent.Voice = voice
+		s.Listen.prompt(ctx, string(ModelLive), livePrompt(sent, whole)...)
+	}
+	told := cfg.CarriedOn
+	cfg.CarriedOn = func(err error) {
+		s.Listen.reply(ctx, string(ModelLive), began, "", "", err)
+		if told != nil {
+			told(err)
+		}
+	}
 	conn, err := (*held).Open(ctx, cfg)
 	report(s.Report, err)
 	if err != nil {

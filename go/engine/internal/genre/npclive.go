@@ -224,14 +224,10 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 
 	// The brief casts the character from the built-in voices of the gender
 	// the game chose, the game's language first.
-	// Without a brief, the character speaks in the first voice of its
-	// gender, or, left to any, in the tier's.
+	// Without a brief, the character speaks in the first of those voices.
 	choice := choiceOf(cfg.VoiceChoices, VoiceCharacter)
 	cast := castable(cfg.BuiltinVoices, choice, cfg.Language)
-	fallback := ""
-	if presentation(choice) != "" {
-		fallback = fallbackVoice(cfg.BuiltinVoices, choice, cfg.Language)
-	}
+	fallback := fallbackVoice(cfg.BuiltinVoices, choice, cfg.Language)
 	live := blocks.NewLiveSession("live-session", cfg.Live, adapters.LiveConfig{
 		Voice: fallback,
 		// Configuration rather than edges: both are fixed before the session exists.
@@ -316,6 +312,10 @@ func NewNPCLive(cfg NPCLiveConfig) (*Wiring, error) {
 	// built-in voice to fall back to.
 	g.ConnectField(voiceBrief, "description", voice)
 	g.ConnectFieldToSecondary(voiceBrief, "voice", voice)
+	// The same built-in voice speaks when the provider refuses the made one:
+	// a voice made before is given at once, ahead of the brief, and may be
+	// gone from the provider.
+	g.ConnectFieldToFallbackVoice(voiceBrief, "voice", live)
 	// Without a brief the built-in voice speaks at once, rather than wait
 	// for a brief that will not come; nothing is made from the raw style.
 	g.ConnectFailure(voiceBrief, voice)

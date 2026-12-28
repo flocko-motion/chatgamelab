@@ -50,6 +50,17 @@ type LiveSession struct {
 	// VoiceWait is how long a conversation wired to be given a voice waits
 	// for it before it opens in the configured one. Set before Start.
 	VoiceWait time.Duration
+	// fallbackIn is the built-in voice cast for the character, fallback the
+	// latest: the conversation speaks in it when the provider refuses its
+	// voice, and waits VoiceWait for one still being cast.
+	fallbackIn    ports.TextInput
+	fallback      string
+	fallbackCame  chan struct{}
+	fallbackOnce  sync.Once
+	fallbackWired bool
+	// refused are the voices the provider refused, which no later
+	// conversation asks for again; guarded by mu.
+	refused map[string]bool
 	// styleIn is how the voice is meant to sound, in the author's words;
 	// style the latest, which joins the next conversation's instructions
 	// after VoiceLead.
@@ -227,11 +238,16 @@ func NewLiveSession(name string, live adapters.Live, cfg adapters.LiveConfig, id
 		voiceIn:    make(ports.TextInput, 1),
 		voiced:     make(chan struct{}),
 		VoiceWait:  3 * time.Second,
-		styleIn:    make(ports.TextInput, 1),
-		offers:     make(chan offer, 4),
-		active:     make(chan struct{}, 1),
-		pauseNow:   make(chan struct{}, 1),
-		directed:   make(chan struct{}, 1),
+
+		fallbackIn:   make(ports.TextInput, 1),
+		fallbackCame: make(chan struct{}),
+		refused:      map[string]bool{},
+
+		styleIn:  make(ports.TextInput, 1),
+		offers:   make(chan offer, 4),
+		active:   make(chan struct{}, 1),
+		pauseNow: make(chan struct{}, 1),
+		directed: make(chan struct{}, 1),
 	}
 }
 
@@ -316,6 +332,15 @@ func (b *LiveSession) VoiceInPort() chan<- string {
 	b.voiceWired = true
 	b.mu.Unlock()
 	return b.voiceIn
+}
+
+// FallbackVoiceInPort takes the built-in voice to speak in when the provider
+// refuses the conversation's own.
+func (b *LiveSession) FallbackVoiceInPort() chan<- string {
+	b.mu.Lock()
+	b.fallbackWired = true
+	b.mu.Unlock()
+	return b.fallbackIn
 }
 
 // SecondaryTextInPort takes how the voice is meant to sound.
@@ -449,6 +474,7 @@ func (b *LiveSession) Start(ctx context.Context) {
 	b.state.Send(ports.State{Node: b.name, Phase: ports.PhaseReady})
 	go b.holdOpening(ctx)
 	go b.holdVoice(ctx)
+	go b.holdFallback(ctx)
 	go b.holdStyle(ctx)
 	go b.run(ctx)
 }
@@ -467,6 +493,24 @@ func (b *LiveSession) holdVoice(ctx context.Context) {
 			b.voice = voice
 			b.mu.Unlock()
 			b.voicedOnce.Do(func() { close(b.voiced) })
+		}
+	}
+}
+
+// holdFallback keeps the voice to fall back to, for every conversation to come.
+func (b *LiveSession) holdFallback(ctx context.Context) {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case voice, open := <-b.fallbackIn:
+			if !open {
+				return
+			}
+			b.mu.Lock()
+			b.fallback = voice
+			b.mu.Unlock()
+			b.fallbackOnce.Do(func() { close(b.fallbackCame) })
 		}
 	}
 }
@@ -615,17 +659,16 @@ func (b *LiveSession) open(ctx context.Context, waiting offer) (adapters.LiveCon
 	cfg := b.cfg
 	cfg.Offer = waiting.sdp
 	cfg.ResumeFrom = b.resumeFrom
-	if b.voice != "" {
-		cfg.Voice = b.voice
-	}
 	if strings.TrimSpace(b.style) != "" {
 		cfg.Scenario += "\n\n" + b.VoiceLead + b.style
 	}
 	b.mu.Unlock()
 	cfg.History = b.transcript()
+	cfg.Voice = b.speaksIn(ctx)
+	cfg.CarriedOn = func(err error) { b.journal.Warn(b.name, "carried-on", err.Error()) }
 
 	b.journal.Note(b.name, "opening", fmt.Sprintf("resuming from %q, transcript of %d utterances", cfg.ResumeFrom, len(cfg.History)))
-	conn, err := b.live.Open(ctx, cfg)
+	conn, err := b.openInVoice(ctx, cfg)
 	if err != nil {
 		b.journal.Fail(b.name, "open-failed", err.Error())
 		waiting.fail <- err
@@ -637,6 +680,80 @@ func (b *LiveSession) open(ctx context.Context, waiting offer) (adapters.LiveCon
 	waiting.answer <- conn.Answer()
 	b.journal.Note(b.name, "opened", "conversation "+conn.ID())
 	return conn, nil
+}
+
+// openInVoice opens the conversation, in another voice when the provider
+// refuses the one asked for: a voice is texture, so it costs the voice and
+// not the conversation. The journal says why, and which voice speaks instead.
+func (b *LiveSession) openInVoice(ctx context.Context, cfg adapters.LiveConfig) (adapters.LiveConn, error) {
+	for {
+		conn, err := b.live.Open(ctx, cfg)
+		if !errors.Is(err, adapters.ErrVoiceRefused) {
+			return conn, err
+		}
+		b.mu.Lock()
+		b.refused[cfg.Voice] = true
+		b.mu.Unlock()
+		next := b.speaksIn(ctx)
+		b.mu.Lock()
+		spent := b.refused[next]
+		b.mu.Unlock()
+		if spent {
+			return nil, err
+		}
+		b.journal.Warn(b.name, "voice-refused", fmt.Sprintf("%s; %s speaks instead of %s", err, voiceSaying(next), voiceSaying(cfg.Voice)))
+		cfg.Voice = next
+	}
+}
+
+// speaksIn is the voice the next conversation asks for: the one it was given,
+// else the one it is built with. Once the provider refused that, the voice
+// cast to fall back to, then the one it is built with, then "" for the
+// provider's default.
+func (b *LiveSession) speaksIn(ctx context.Context) string {
+	b.mu.Lock()
+	voice := b.voice
+	if voice == "" {
+		voice = b.cfg.Voice
+	}
+	refused := b.refused[voice]
+	b.mu.Unlock()
+	if !refused {
+		return voice
+	}
+	b.awaitFallback(ctx)
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	for _, other := range []string{b.fallback, b.cfg.Voice} {
+		if other != "" && !b.refused[other] {
+			return other
+		}
+	}
+	return ""
+}
+
+// voiceSaying names a voice for the journal.
+func voiceSaying(voice string) string {
+	if voice == "" {
+		return "the provider's default voice"
+	}
+	return "the voice " + voice
+}
+
+// awaitFallback waits, for a conversation wired to be given a voice to fall
+// back to and still without one, until it comes or VoiceWait has passed.
+func (b *LiveSession) awaitFallback(ctx context.Context) {
+	b.mu.Lock()
+	waits := b.fallbackWired && b.fallback == ""
+	b.mu.Unlock()
+	if !waits {
+		return
+	}
+	select {
+	case <-b.fallbackCame:
+	case <-time.After(b.VoiceWait):
+	case <-ctx.Done():
+	}
 }
 
 // awaitVoice waits, for a conversation wired to be given a voice and still

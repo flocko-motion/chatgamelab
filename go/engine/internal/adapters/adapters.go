@@ -2,7 +2,10 @@
 // SessionSpec settles model, platform and key before the graph is built.
 package adapters
 
-import "context"
+import (
+	"context"
+	"errors"
+)
 
 // EventKind is the mechanism by which something arrived; who spoke is Speaker.
 type EventKind int
@@ -94,16 +97,32 @@ type LiveConfig struct {
 	History []Utterance
 
 	// Sending hears each request right before it is sent: whole when it
-	// carries all of the above, else a fork, which inherits it. Nil hears
-	// nothing.
-	Sending func(whole bool)
+	// carries all of the above, else a fork, which inherits it. voice is the
+	// one it asks for, the provider's default included. Nil hears nothing.
+	Sending func(whole bool, voice string)
+
+	// CarriedOn hears an error the adapter carries on after, such as a fork
+	// refused before a fresh session is seeded. Nil hears nothing.
+	CarriedOn func(error)
 }
+
+// ErrVoiceRefused marks a conversation that did not open because the provider
+// refused the voice asked for: the caller may ask again in another.
+var ErrVoiceRefused = errors.New("the provider refused the voice")
 
 // Sends tells the listener, if there is one, that a request goes out. Every
 // adapter calls it for every request, as only it knows what it sends.
-func (c LiveConfig) Sends(whole bool) {
+func (c LiveConfig) Sends(whole bool, voice string) {
 	if c.Sending != nil {
-		c.Sending(whole)
+		c.Sending(whole, voice)
+	}
+}
+
+// CarriesOn tells the listener, if there is one, of an error the adapter
+// carries on after.
+func (c LiveConfig) CarriesOn(err error) {
+	if c.CarriedOn != nil {
+		c.CarriedOn(err)
 	}
 }
 

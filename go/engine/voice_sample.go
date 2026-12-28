@@ -5,7 +5,9 @@ import (
 	"context"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"log/slog"
 	"strings"
 
 	"engine/internal/adapters"
@@ -89,6 +91,14 @@ func SpeakSample(ctx context.Context, spec VoiceSampleSpec, offer Offer) (VoiceS
 	}
 
 	style := strings.TrimSpace(spec.VoiceStyle)
+	// A sample has no session whose journal would tell what it carried on
+	// after, so the log does.
+	journal := ports.NewJournal(ports.JournalCapacity, nil)
+	journal.Listen(func(e ports.JournalEntry) {
+		if e.Level != ports.LevelInfo {
+			slog.Warn("voice sample: "+e.Detail, "source", e.Source, "kind", e.Kind)
+		}
+	})
 	samples, _ := offer.Voices.(adapters.VoiceSamples)
 	ownVoice := style != "" && spec.Genre.MakesVoices() && kit.voices != nil && samples != nil
 	hash := blocks.StyleHash(style)
@@ -101,10 +111,17 @@ func SpeakSample(ctx context.Context, spec VoiceSampleSpec, offer Offer) (VoiceS
 			} else if removed {
 				// The provider's copy goes too; one it cannot delete is an
 				// orphan the next voice made on the key clears away.
-				_ = kit.voices.Delete(ctx, old)
+				if err := kit.voices.Delete(ctx, old); err != nil {
+					journal.Warn(sampleNodeSay, "clear-failed", "the voice "+old+" could not be deleted: "+err.Error())
+				}
 			}
-		} else if audio, contentType, kept, err := samples.Sample(ctx, hash); err == nil && kept {
-			id, _, _ := samples.Lookup(ctx, hash)
+		} else if audio, contentType, kept, err := samples.Sample(ctx, hash); err != nil {
+			journal.Warn(sampleNodeSay, "store-failed", "the sample kept could not be read: "+err.Error())
+		} else if kept {
+			id, _, err := samples.Lookup(ctx, hash)
+			if err != nil {
+				journal.Warn(sampleNodeSay, "store-failed", "the voice of the sample could not be read: "+err.Error())
+			}
 			return VoiceSample{Audio: audio, ContentType: contentType, Voice: id, Stored: true, Usage: ledger.report()}, nil
 		}
 
@@ -117,14 +134,24 @@ func SpeakSample(ctx context.Context, spec VoiceSampleSpec, offer Offer) (VoiceS
 				var brief struct {
 					Description string `json:"description"`
 				}
-				if err == nil && json.Unmarshal([]byte(reply), &brief) == nil && strings.TrimSpace(brief.Description) != "" {
+				if err == nil {
+					err = json.Unmarshal([]byte(reply), &brief)
+				}
+				if err == nil && strings.TrimSpace(brief.Description) == "" {
+					err = errors.New("the brief described no voice")
+				}
+				if err != nil {
+					journal.Warn(sampleNodeBrief, "no-brief", "the voice is made from the voice style as written: "+err.Error())
+				} else {
 					description = strings.TrimSpace(brief.Description)
 				}
 			}
 		}
 		slot := &adapters.VoicesSlot{}
 		slot.Set(kit.voices, samples)
-		voice, err = blocks.NewVoice(sampleNodeSay, style, slot).Make(ctx, description)
+		maker := blocks.NewVoice(sampleNodeSay, style, slot)
+		maker.UseJournal(journal)
+		voice, err = maker.Make(ctx, description)
 		if err != nil {
 			return VoiceSample{Usage: ledger.report()}, coverFailure("making the voice", err)
 		}
@@ -138,7 +165,9 @@ func SpeakSample(ctx context.Context, spec VoiceSampleSpec, offer Offer) (VoiceS
 	audio := wav(pcm, adapters.SayRate)
 	if ownVoice {
 		// Kept only while the voice is: a voice cleared away meanwhile keeps none.
-		_ = samples.KeepSample(ctx, hash, audio, "audio/wav")
+		if err := samples.KeepSample(ctx, hash, audio, "audio/wav"); err != nil {
+			journal.Warn(sampleNodeSay, "store-failed", "the sample could not be kept: "+err.Error())
+		}
 	}
 	return VoiceSample{Audio: audio, ContentType: "audio/wav", Voice: voice, Usage: ledger.report()}, nil
 }

@@ -325,3 +325,87 @@ func TestVoiceWithoutABriefSpeaksTheBuiltInVoice(t *testing.T) {
 		})
 	}
 }
+
+// faultyStore keeps voices, but fails what it is told to.
+type faultyStore struct {
+	adapters.MemoryVoices
+	lookup, touch, release, ids, evict error
+}
+
+func (s *faultyStore) Lookup(ctx context.Context, hash string) (string, bool, error) {
+	if s.lookup != nil {
+		return "", false, s.lookup
+	}
+	return s.MemoryVoices.Lookup(ctx, hash)
+}
+
+func (s *faultyStore) Touch(ctx context.Context, hash string) error {
+	if s.touch != nil {
+		return s.touch
+	}
+	return s.MemoryVoices.Touch(ctx, hash)
+}
+
+func (s *faultyStore) Release(ctx context.Context, hash string) error {
+	if s.release != nil {
+		return s.release
+	}
+	return s.MemoryVoices.Release(ctx, hash)
+}
+
+func (s *faultyStore) IDs(ctx context.Context) ([]string, error) {
+	if s.ids != nil {
+		return nil, s.ids
+	}
+	return s.MemoryVoices.IDs(ctx)
+}
+
+func (s *faultyStore) Evict(ctx context.Context) (string, bool, error) {
+	if s.evict != nil {
+		return "", false, s.evict
+	}
+	return s.MemoryVoices.Evict(ctx)
+}
+
+// unlistedMaker makes voices but cannot list them.
+type unlistedMaker struct{ mock.Voices }
+
+func (*unlistedMaker) List(context.Context) ([]adapters.VoiceInfo, error) {
+	return nil, errors.New("disk on fire")
+}
+
+// No error of the store or the provider is swallowed: whatever the block
+// carries on after is a warning with the reason.
+func TestEveryVoiceErrorIsJournalled(t *testing.T) {
+	fault := errors.New("disk on fire")
+	refusing := func() adapters.Voices { return &mock.Voices{Fail: errors.New("the limit is reached")} }
+	making := func() adapters.Voices { return &mock.Voices{} }
+	for name, tc := range map[string]struct {
+		store *faultyStore
+		maker adapters.Voices
+		made  bool
+	}{
+		"lookup":  {&faultyStore{lookup: fault}, making(), false},
+		"touch":   {&faultyStore{touch: fault}, making(), true},
+		"release": {&faultyStore{release: fault}, refusing(), false},
+		"ids":     {&faultyStore{ids: fault}, making(), false},
+		"evict":   {&faultyStore{evict: fault}, refusing(), false},
+		"list":    {&faultyStore{}, &unlistedMaker{}, false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			if tc.made {
+				runVoice(t, "deep", tc.maker, tc.store)
+			}
+			voice, entries := runVoice(t, "deep", tc.maker, tc.store)
+			if voice == "" {
+				t.Error("no voice speaks")
+			}
+			for _, e := range entries {
+				if e.Level == ports.LevelWarning && strings.Contains(e.Detail, "disk on fire") {
+					return
+				}
+			}
+			t.Errorf("journalled %s, none with the reason", kinds(entries))
+		})
+	}
+}

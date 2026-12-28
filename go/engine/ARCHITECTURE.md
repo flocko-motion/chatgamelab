@@ -623,8 +623,9 @@ game start, the image style its cover is drawn in, and the voice style.
   so a resumed session speaks in it from its first word. A speaker wired to
   be given a voice waits a moment for it before its first call or
   conversation, as the browser may outrun preparation. A cast that fails
-  leaves each speaker in the voice it is built with, the first of its gender
-  (in Discussion the second's another than the first's): the cast's failure
+  leaves each speaker in the voice it is built with, the first of its gender,
+  or, for an NPC-Live character left to any or custom, the first that speaks
+  the game's language (in Discussion the second's another than the first's): the cast's failure
   is wired into each speaker's voice as none, so the speaker stops waiting.
 - **NPC-Live speaks in a voice made from it where the game chose `custom`.**
   With any other choice the `voice` block makes nothing, and the voice the
@@ -651,6 +652,16 @@ game start, the image style its cover is drawn in, and the voice style.
   which. Without a brief, failed or late, the built-in voice speaks at once
   and nothing is made: the provider gets only the brief's description. The
   brief's failure is wired straight into the `voice` block.
+- **A refused voice is replaced by the engine, not the adapter.** A provider
+  may no longer have a voice made before. The adapter answers
+  `ErrVoiceRefused`, and the conversation opens in the voice the brief cast,
+  wired to it as its fallback, then in the one it is built with, then in the
+  provider's default. The journal warns with the provider's reason and the
+  voice that speaks instead; the log has each request with the voice it
+  really asked for.
+- **What a voice step carries on after is journalled**, with the reason: an
+  error of the store or the provider is never dropped. A sample, which has no
+  session, warns in the server's log.
 - **Only the player's inputs are sources.** A node with no input that the
   player does not feed, such as the gallery image or the voice, is a block
   like any other, and is drawn as one.
