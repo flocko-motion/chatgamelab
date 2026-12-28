@@ -141,14 +141,13 @@ export function ListTable<T, F extends string, S extends string>({
   const multi = preset.multiFilter;
   const multiOptions = (multi?.options ?? []).map((o) => ({ value: o.value, label: label(o) }));
   // The bar shows the multi-filter by what it lets through: none picked lets
-  // all through, so all are on. Switching off the last one that is on does
-  // nothing (it would show no game); all on again is no pick.
+  // all through, so all are on. A click shows that option alone; a click on
+  // the one shown alone brings all back.
   const allPicks = multiOptions.map((o) => o.value);
   const shownPicks: readonly string[] = list.query.picked.length > 0 ? list.query.picked : allPicks;
-  const toggleShown = (v: string) => {
-    const next = shownPicks.includes(v) ? shownPicks.filter((x) => x !== v) : [...shownPicks, v];
-    if (next.length === 0) return;
-    list.setPicks((next.length === allPicks.length ? [] : next) as never);
+  const showOnly = (v: string) => {
+    const alone = query.picked.length === 1 && shownPicks.includes(v);
+    list.setPicks((alone ? [] : [v]) as never);
   };
   // Each dropdown holds one of the picks; a new choice replaces its own.
   const selects = (preset.selects ?? []).map((select) => {
@@ -246,7 +245,7 @@ export function ListTable<T, F extends string, S extends string>({
   }
 
   // The grid (cards everywhere): search, order and actions on top, then every
-  // filter in one bar, each on or off on its own and combinable.
+  // filter in one bar: the toggles combine, the multi-filter shows one or all.
   if (layout === "grid") {
     const look = (o: { value: string; label: string }) => ({ ...o, ...optionLook?.(o.value) });
     return (
@@ -275,12 +274,12 @@ export function ListTable<T, F extends string, S extends string>({
               }}
               groups={[
                 { options: toggles.map(look), active: query.only, onToggle: (v) => list.toggleOnly(v as never) },
-                // Shown as what is shown: none picked shows every option, so
-                // every option is on; switching one off picks the others.
+                // One option alone, or all of them: none picked shows every
+                // option, so every option is on.
                 {
                   options: multiOptions.map(look),
                   active: shownPicks,
-                  onToggle: (v) => toggleShown(v),
+                  onToggle: showOnly,
                 },
               ]}
             />

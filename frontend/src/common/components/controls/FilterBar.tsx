@@ -38,7 +38,8 @@ export interface FilterBarProps {
  * - A list can be narrowed by several independent filters at once
  *   (Favorites + Adventure): no tabs, since these are no subpages
  *
- * Each group is an outlined bar; the filters are its segments. A filter
+ * Each group is an outlined bar; the filters are its segments. What a click
+ * does is the caller's: each on or off (who/where), or one alone (genres). A filter
  * that is on is filled with colour (its own, else cyan) and its icon turns
  * into a tick; one that is off stays white with its icon. The tick tells on
  * from off where the colour alone is too faint (the fills reach less than
