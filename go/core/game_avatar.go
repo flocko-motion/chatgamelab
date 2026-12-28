@@ -22,7 +22,26 @@ import (
 // Avatar is the head of one character of a card the caller holds, as
 // avatar.Head.Bytes gave it. A character without one is ErrNotFound.
 func (g *GameCard) Avatar(ctx context.Context, character string) ([]byte, error) {
-	head, err := store.Queries().V2GameAvatar(ctx, db.V2GameAvatarParams{GameID: g.ID(), Character: character})
+	return avatarOf(ctx, g.ID(), character)
+}
+
+// SessionAvatar is the head of one character of the game a session plays, for
+// whoever may play the session (OpenSession). A character without one is
+// ErrNotFound.
+func SessionAvatar(ctx context.Context, id uuid.UUID, character string) ([]byte, error) {
+	if err := OpenSession(ctx, id, PlaySession); err != nil {
+		return nil, err
+	}
+	f, err := store.Queries().V2SessionFacts(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	return avatarOf(ctx, f.GameID, character)
+}
+
+// avatarOf reads a head; whether the caller may see it is decided before.
+func avatarOf(ctx context.Context, game uuid.UUID, character string) ([]byte, error) {
+	head, err := store.Queries().V2GameAvatar(ctx, db.V2GameAvatarParams{GameID: game, Character: character})
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, ErrNotFound
 	}

@@ -1109,6 +1109,22 @@
         "discussion": "Debatt",
         "npc": "Karaktär"
       },
+      "head": {
+        "choose": "Välj en fil",
+        "chosen": "Det här är en förhandsvisning. Spelarna ser huvudet först när du bekräftar det. Då sparas det direkt.",
+        "keep": "Behåll",
+        "loading": "Huvudet läses in…",
+        "noPreview": "Förhandsvisningen kan inte visas här. Du kan ändå byta huvud.",
+        "none": "I ett talat samtal kan karaktären visas som ett huvud som rör på läpparna. Du kan ge karaktären ett eget: en .ply-fil som skapats från en bild.",
+        "own": "Det här huvudet talar för karaktären i ett talat samtal.",
+        "previewAlt": "Förhandsvisning av det talande huvudet",
+        "remove": "Ta bort huvudet",
+        "removeConfirm": "Vill du ta bort det här huvudet? För att få tillbaka det här behöver du dess fil.",
+        "replace": "Välj en annan fil",
+        "talk": "Låt det tala (utan ljud)",
+        "title": "Talande huvud",
+        "use": "Använd det här huvudet"
+      },
       "importExport": {
         "coverFailed": "Spelet importerades, men omslagsbilden kunde inte kontrolleras. Du kan skapa en ny i redigeraren.",
         "coverNoKey": "Spelet importerades utan omslagsbild: det krävs en API-nyckel för att kontrollera en omslagsbild.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Namnet är för långt. Välj ett kortare namn.",
     "network": "Nätverksfel. Kontrollera din anslutning.",
     "noApiKey": "Ingen API-nyckel finns tillgänglig för detta spel. Sponsorn kan ha tagit bort sin nyckel eller så behöver du konfigurera en egen.",
+    "notAHead": "Den här filen är inte ett huvud för en karaktär. Välj en annan .ply-fil.",
     "notFound": "Resursen hittades inte.",
     "orgVerificationRequired": "Din OpenAI-organisation behöver verifieras för att använda bildgenerering. Verifiera på https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Din organisation är avstängd. Dina data sparas.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Workshopinställningar"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Stängningshastighet",
-      "head": "Huvud",
-      "jawGain": "Käken vid svaga ljud",
-      "jawMax": "Käkens största öppning",
-      "leadMs": "Röstens fördröjning (ms)",
-      "openRate": "Öppningshastighet",
-      "reset": "Återställ",
-      "scale": "Läpparnas styrka",
-      "softness": "Blandning av former",
-      "title": "Avatarens läppar"
-    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Besätt röster",

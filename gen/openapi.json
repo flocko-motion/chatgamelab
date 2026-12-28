@@ -14185,46 +14185,6 @@
         "summary": "Lists the engine's AI platforms."
       }
     },
-    "/api/play/{token}/avatars/{character}": {
-      "get": {
-        "description": "share token plays, to whoever holds the link: 404 for a token that opens\nnothing or a character without a head. Counts towards the token lock, as it\nlooks up a share token.",
-        "operationId": "getApiPlayTokenAvatarsCharacter",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "token",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "character",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "summary": "Serves the head of a character of the game a"
-      }
-    },
     "/api/play/{token}/cover": {
       "get": {
         "description": "to whoever holds the link: 404 for a token that opens nothing or a game\nwithout a cover. Cached as GameCoverEndpoint's is. Counts towards the token\nlock, as it looks up a share token.",
@@ -14641,6 +14601,55 @@
           }
         ],
         "summary": "Deletes one of the caller's sessions; someone"
+      }
+    },
+    "/api/sessions/{id}/avatars/{character}": {
+      "get": {
+        "description": "plays, an offset.ply, to whoever may play the session: 404 for a character\nwithout a head of its own.",
+        "operationId": "getApiSessionsIdAvatarsCharacter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "character",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Serves the head of a character of the game a session"
       }
     },
     "/api/sessions/{id}/feedback": {

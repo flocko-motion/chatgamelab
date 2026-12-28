@@ -46,6 +46,8 @@ export const ErrorCodes = {
   PAGE_URL_INVALID: "page_url_invalid",
   CALLBACK_URL_INVALID: "callback_url_invalid",
   CALLBACK_OFF_SITE: "callback_off_site",
+  // An uploaded file is no head for a live character (server: avatar.Parse)
+  NOT_A_HEAD: "not_a_head",
   // Giving feedback in a session: the form was edited meanwhile, or the session cannot go along now
   FEEDBACK_FORM_CHANGED: "feedback_form_changed",
   SESSION_NOT_SHAREABLE: "session_not_shareable",

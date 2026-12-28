@@ -2,7 +2,7 @@
  * Browser entry point. Its only jobs are constructing the headless playback-engine,
  * pointing a view at its state, and piping input into it.
  */
-import { engineClient, liveURL, refusalOf, type SessionRef } from "../client.js";
+import { engineClient, liveURL, ownHead, refusalOf, type SessionRef } from "../client.js";
 import { PlaybackEngine } from "../playback-engine.js";
 import { create, opening, transientMemory, type Memory, type Opening, type Selector } from "../launch.js";
 import { explain, holdsToTalk, narration } from "../state.js";
@@ -33,7 +33,6 @@ import { TellingLists } from "./telling.js";
 import { DisplayRows } from "./display.js";
 import { Subtitles } from "./subtitles.js";
 import { Avatar } from "./avatar.js";
-import { AvatarTuning } from "./avatar-tuning.js";
 import { mountSettings } from "./settings.js";
 import { labelPage, pageTitle } from "./labels.js";
 import { mountBackground } from "./theme/backgrounds/index.js";
@@ -302,29 +301,40 @@ const telling = new TellingLists(
 // on another website has no Settings to switch it back, and the host styles
 // the dialogue's parts, so it stays with the dialogue.
 const embedded = document.body.hasAttribute("data-embedded");
-const display = new DisplayRows(required<HTMLElement>("#display-options"), preferences, () => {
-  subtitles.render(playback.state, showsSubtitles());
-  avatar.render(playback.state, showsAvatar());
-});
+const display = new DisplayRows(
+  required<HTMLElement>("#display-options"),
+  preferences,
+  () => {
+    subtitles.render(playback.state, showsSubtitles());
+    avatar.render(playback.state, showsAvatar());
+  },
+  { conversation: "avatar" },
+);
 const subtitles = new Subtitles(required<HTMLElement>("main"), required<HTMLElement>("#subtitles"));
 const showsAvatar = (): boolean => !embedded && display.value("conversation") === "avatar";
 // The avatar has the subtitles over it, as the picture has.
 const showsSubtitles = (): boolean => showsAvatar() || (!embedded && display.value("conversation") === "subtitles");
-// Experimental (#745): a head that speaks the character's lines.
+// Experimental (#745): the game's own head speaks the character's lines. A game
+// that has one shows it unless the player picked another display; one that has
+// none does not offer it.
+let asked: Promise<ArrayBuffer | null> | null = null;
+function headOfGame(): Promise<ArrayBuffer | null> {
+  asked ??= ownHead(session, location.origin);
+  return asked;
+}
+function offerHead(): void {
+  if (asked || embedded || !display.declares("conversation", "avatar")) return;
+  headOfGame().then(
+    (head) => head && display.suit("conversation", "avatar"),
+    (thrown: unknown) => console.warn("the game's head could not be fetched", thrown),
+  );
+}
 const avatar = new Avatar(
   required<HTMLElement>("main"),
   required<HTMLElement>("#avatar"),
-  () => tuning.head,
-  () => tuning.values,
+  headOfGame,
   (on) => voice.setMuted(on),
 );
-const tuning = new AvatarTuning(
-  required<HTMLElement>("#avatar-tuning"),
-  preferences,
-  () => avatar.tune(),
-  () => avatar.swap(),
-);
-
 /** A remembered yes or no, or nothing for a choice never made in this browser. */
 function remembered(key: string): boolean | undefined {
   const kept = preferences.get(key);
@@ -415,6 +425,7 @@ playback.subscribe((state) => {
   document.title = pageTitle(state.topology?.title, siteName);
   view.render(state);
   display.render(state);
+  offerHead();
   subtitles.render(state, showsSubtitles());
   avatar.render(state, showsAvatar());
   const now = narration(state);

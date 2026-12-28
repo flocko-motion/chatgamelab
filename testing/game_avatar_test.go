@@ -51,9 +51,10 @@ func (s *GameAvatarTestSuite) TestWhatIsNoHeadIsRefused() {
 	s.Equal(head, Must(admin.GameAvatar(game, "character")))
 }
 
-// Whoever holds a share link sees the head of the game it plays; the account
-// can be deleted with the game and its head.
-func (s *GameAvatarTestSuite) TestAShareLinkShowsItAndItGoesWithTheAccount() {
+// Whoever plays a session sees the head of its game, a share link's guest
+// included, and nobody sees it through someone else's session. The account can
+// be deleted with the game and its head.
+func (s *GameAvatarTestSuite) TestASessionShowsItAndItGoesWithTheAccount() {
 	owner := s.CreateUser("avatar-owner")
 	key := Must(owner.AddApiKey("mock-avatar", "Avatar Key", "mock")).Id.String()
 	game := Must(owner.UploadGame("alien-first-contact")).Id.String()
@@ -61,7 +62,13 @@ func (s *GameAvatarTestSuite) TestAShareLinkShowsItAndItGoesWithTheAccount() {
 	MustSucceed(s.DevUser().SetGameAvatar(game, "character", testutil.AvatarHead()))
 
 	link := Must(owner.CreateGameShare(game, key, nil))
-	s.Equal(testutil.AvatarHead(), Must(s.Public().GuestGameAvatar(link.Token, "character")))
+	guests := Must(s.Public().CreateSession(testutil.ForShare(link.Token)))
+	s.Equal(testutil.AvatarHead(), Must(s.Public().SessionAvatar(guests, "character")))
+
+	own := Must(owner.CreateSession(testutil.ForGame(game)))
+	s.Equal(testutil.AvatarHead(), Must(owner.SessionAvatar(own, "character")))
+	_, err := s.CreateUser("avatar-stranger").SessionAvatar(own, "character")
+	s.True(testutil.DeniedAccess(err), "someone else's session: %v", err)
 
 	s.NoError(s.DevUser().DeleteUser(owner.ID))
 }

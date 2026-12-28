@@ -41,9 +41,9 @@ func (c caller) GameAvatar(gameID, character string) ([]byte, error) {
 	return r.Body, nil
 }
 
-// GuestGameAvatar is the head of a character of the game a share link plays.
-func (c caller) GuestGameAvatar(shareToken, character string) ([]byte, error) {
-	r, err := c.api.GetApiPlayTokenAvatarsCharacterWithResponse(ctx(), shareToken, character)
+// SessionAvatar is the head of a character of the game a session plays.
+func (c caller) SessionAvatar(sessionID, character string) ([]byte, error) {
+	r, err := c.api.GetApiSessionsIdAvatarsCharacterWithResponse(ctx(), sessionID, character)
 	if err := done(r, err); err != nil {
 		return nil, err
 	}

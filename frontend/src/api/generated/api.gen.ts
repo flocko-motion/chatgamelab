@@ -5316,24 +5316,6 @@ export class Api<
       }),
 
     /**
-     * @description share token plays, to whoever holds the link: 404 for a token that opens nothing or a character without a head. Counts towards the token lock, as it looks up a share token.
-     *
-     * @name GetApiPlayTokenAvatarsCharacter
-     * @summary Serves the head of a character of the game a
-     * @request GET:/api/play/{token}/avatars/{character}
-     */
-    getApiPlayTokenAvatarsCharacter: (
-      token: string,
-      character: string,
-      params: RequestParams = {},
-    ) =>
-      this.request<void, Error>({
-        path: `/api/play/${token}/avatars/${character}`,
-        method: "GET",
-        ...params,
-      }),
-
-    /**
      * @description to whoever holds the link: 404 for a token that opens nothing or a game without a cover. Cached as GameCoverEndpoint's is. Counts towards the token lock, as it looks up a share token.
      *
      * @name GetApiPlayTokenCover
@@ -5501,6 +5483,26 @@ export class Api<
         method: "DELETE",
         secure: true,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description plays, an offset.ply, to whoever may play the session: 404 for a character without a head of its own.
+     *
+     * @name GetApiSessionsIdAvatarsCharacter
+     * @summary Serves the head of a character of the game a session
+     * @request GET:/api/sessions/{id}/avatars/{character}
+     * @secure
+     */
+    getApiSessionsIdAvatarsCharacter: (
+      id: string,
+      character: string,
+      params: RequestParams = {},
+    ) =>
+      this.request<void, Error>({
+        path: `/api/sessions/${id}/avatars/${character}`,
+        method: "GET",
+        secure: true,
         ...params,
       }),
 

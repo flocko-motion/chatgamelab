@@ -1,43 +1,26 @@
 package avatar
 
 import (
-	"archive/zip"
 	"bytes"
 	"encoding/binary"
 	"errors"
-	"io"
 	"math"
-	"strings"
+	"os"
 	"testing"
 )
 
-// shipped is the offset.ply of a head the app ships: a real one, made by others.
-func shipped(t *testing.T) []byte {
+// erwin is a head made with experiments/make-avatar.
+func erwin(t *testing.T) []byte {
 	t.Helper()
-	z, err := zip.OpenReader("../../frontend/engine/avatar/Jane.zip")
+	data, err := os.ReadFile("../../experiments/make-avatar/heads/Erwin.ply")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer z.Close()
-	for _, f := range z.File {
-		if strings.HasSuffix(f.Name, "offset.ply") {
-			r, err := f.Open()
-			if err != nil {
-				t.Fatal(err)
-			}
-			data, err := io.ReadAll(r)
-			if err != nil {
-				t.Fatal(err)
-			}
-			return data
-		}
-	}
-	t.Fatal("no offset.ply")
-	return nil
+	return data
 }
 
 func TestARealHeadPassesUnchanged(t *testing.T) {
-	file := shipped(t)
+	file := erwin(t)
 	head, err := Parse(file)
 	if err != nil {
 		t.Fatal(err)
@@ -68,7 +51,7 @@ func TestWhatIsNoHeadIsRefused(t *testing.T) {
 		"a huge Gaussian":   with(11, 0),
 		"a wild quaternion": with(13, 3),
 	} {
-		if _, err := Parse(change(shipped(t))); !errors.Is(err, ErrNoHead) {
+		if _, err := Parse(change(erwin(t))); !errors.Is(err, ErrNoHead) {
 			t.Errorf("%s: %v, want ErrNoHead", name, err)
 		}
 	}

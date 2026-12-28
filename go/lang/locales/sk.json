@@ -1109,6 +1109,22 @@
         "discussion": "Debata",
         "npc": "Postava"
       },
+      "head": {
+        "choose": "Vybrať súbor",
+        "chosen": "Toto je náhľad. Hráči túto hlavu uvidia, až keď ju potvrdíte. Potom sa hneď uloží.",
+        "keep": "Ponechať",
+        "loading": "Hlava sa načítava…",
+        "noPreview": "Náhľad sa tu nedá zobraziť. Hlavu môžete napriek tomu zmeniť.",
+        "none": "V hovorenom rozhovore sa postava môže zobraziť ako hlava, ktorá hýbe perami. Postave môžete dať jej vlastnú: súbor .ply vytvorený z obrázka.",
+        "own": "Táto hlava hovorí za postavu v hovorenom rozhovore.",
+        "previewAlt": "Náhľad hovoriacej hlavy",
+        "remove": "Odstrániť hlavu",
+        "removeConfirm": "Odstrániť túto hlavu? Na jej vrátenie budete potrebovať jej súbor.",
+        "replace": "Vybrať iný súbor",
+        "talk": "Nechať hovoriť (bez zvuku)",
+        "title": "Hovoriaca hlava",
+        "use": "Použiť túto hlavu"
+      },
       "importExport": {
         "coverFailed": "Hra bola importovaná, ale titulný obrázok sa nepodarilo skontrolovať. V editore môžeš vytvoriť nový.",
         "coverNoKey": "Hra bola importovaná bez titulného obrázka: na kontrolu titulného obrázka potrebuješ kľúč API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Názov je príliš dlhý. Vyberte kratší.",
     "network": "Chyba siete. Skontrolujte pripojenie.",
     "noApiKey": "Pre túto hru nie je dostupný žiadny API kľúč. Sponzor hry mohol svoj kľúč odstrániť alebo potrebujete nakonfigurovať vlastný API kľúč.",
+    "notAHead": "Tento súbor nie je hlava pre postavu. Vyberte iný súbor .ply.",
     "notFound": "Požadovaný zdroj sa nenašiel.",
     "orgVerificationRequired": "Vaša organizácia OpenAI potrebuje overenie na používanie funkcie generovania obrázkov. Overte ju na https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Vaša organizácia je pozastavená. Vaše údaje sú zachované.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Nastavenia workshopu"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Rýchlosť zatvárania",
-      "head": "Hlava",
-      "jawGain": "Čeľusť pri tichých zvukoch",
-      "jawMax": "Najväčšie otvorenie čeľuste",
-      "leadMs": "Oneskorenie hlasu (ms)",
-      "openRate": "Rýchlosť otvárania",
-      "reset": "Obnoviť predvolené",
-      "scale": "Sila pohybu pier",
-      "softness": "Prelínanie tvarov",
-      "title": "Pery avatara"
-    },
     "blocks": {
       "adapted-style": "Štýl",
       "cast": "Obsadiť hlasy",

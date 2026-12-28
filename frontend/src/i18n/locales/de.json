@@ -867,6 +867,22 @@
         },
         "drawing": "Titelbild wird gezeichnet …"
       },
+      "head": {
+        "title": "Sprechender Kopf",
+        "none": "Im gesprochenen Gespräch kann die Figur als Kopf erscheinen, der die Lippen bewegt. Du kannst der Figur einen eigenen geben: eine .ply-Datei, die aus einem Bild gemacht wurde.",
+        "own": "Dieser Kopf spricht im gesprochenen Gespräch für die Figur.",
+        "chosen": "Das ist eine Vorschau. Spielende sehen diesen Kopf erst, wenn du ihn bestätigst. Er wird dann sofort gespeichert.",
+        "choose": "Datei auswählen",
+        "replace": "Andere Datei auswählen",
+        "use": "Diesen Kopf verwenden",
+        "talk": "Sprechen lassen (ohne Ton)",
+        "remove": "Kopf entfernen",
+        "removeConfirm": "Diesen Kopf entfernen? Um ihn zurückzuholen, brauchst du seine Datei.",
+        "keep": "Behalten",
+        "previewAlt": "Vorschau des sprechenden Kopfes",
+        "loading": "Kopf wird geladen …",
+        "noPreview": "Die Vorschau kann hier nicht gezeigt werden. Du kannst den Kopf trotzdem ändern."
+      },
       "editor": {
         "titleNew": "Neues Spiel",
         "titleEdit": "Spiel bearbeiten",
@@ -2292,6 +2308,7 @@
     "nameTooLong": "Der Name ist zu lang. Bitte wähle einen kürzeren Namen.",
     "network": "Netzwerkfehler. Bitte überprüfe deine Verbindung.",
     "noApiKey": "Für dieses Spiel ist kein API-Schlüssel verfügbar. Der Sponsor hat möglicherweise seinen Schlüssel entfernt, oder du musst einen eigenen API-Schlüssel einrichten.",
+    "notAHead": "Diese Datei ist kein Kopf für eine Figur. Bitte wähle eine andere .ply-Datei.",
     "notFound": "Die angeforderte Ressource wurde nicht gefunden.",
     "orgVerificationRequired": "Deine OpenAI-Organisation muss verifiziert werden, damit die Bildgenerierung funktioniert. Bitte verifiziere dich auf https://platform.openai.com/settings/organization/general.",
     "previousResponseNotFound": "Die KI hat den Gesprächsverlauf verloren. Bitte starte eine neue Sitzung, um weiterzuspielen.",
@@ -2835,18 +2852,6 @@
       "director\u003elive-b": "Einwurf",
       "status-names\u003etranslate-status": "Namen",
       "translate-status\u003estart-game": "bereit"
-    },
-    "avatar": {
-      "head": "Kopf",
-      "title": "Lippen des Avatars",
-      "openRate": "Tempo beim Öffnen",
-      "closeRate": "Tempo beim Schließen",
-      "softness": "Überblenden der Formen",
-      "scale": "Stärke der Lippen",
-      "jawMax": "Kiefer höchstens offen",
-      "jawGain": "Kiefer bei leisen Lauten",
-      "leadMs": "Verzögerung der Stimme (ms)",
-      "reset": "Zurücksetzen"
     },
     "display": {
       "avatar": "Avatar (experimentell)",

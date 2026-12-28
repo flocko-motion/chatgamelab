@@ -66,6 +66,21 @@ export function liveURL(session: SessionRef, origin: string | URL): URL {
   return url;
 }
 
+/** The one character of a live conversation that can have a head of its own. */
+const CHARACTER = "character";
+
+/**
+ * The head the session's game has for its character, an offset.ply, or null
+ * if it has none. Fetched by hand: the generated client reads no raw bytes.
+ */
+export async function ownHead(session: SessionRef, origin: string | URL): Promise<ArrayBuffer | null> {
+  const path = `/api/sessions/${encodeURIComponent(session.id)}/avatars/${CHARACTER}`;
+  const answer = await fetch(new URL(path, origin));
+  if (answer.status === 404) return null;
+  if (!answer.ok) throw new Error(`the game server answered ${answer.status}`);
+  return answer.arrayBuffer();
+}
+
 /**
  * What a route's failure says to the player. The generated client throws the
  * response; its error body carries the problem as its code. Anything else

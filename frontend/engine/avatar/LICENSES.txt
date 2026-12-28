@@ -1,5 +1,4 @@
-The experimental avatar's files, by others and unchanged. avatar.mjs names the
-exact versions.
+The experimental avatar's files, by others. avatar.mjs names the exact versions.
 
 avatarz.js, GLTFLoader-*.js, gsplat-flame-avatar-renderer.*.js, rolldown-runtime-*.js
   avatarz, https://github.com/payner35/avatarz
@@ -18,16 +17,18 @@ avatarz.js, GLTFLoader-*.js, gsplat-flame-avatar-renderer.*.js, rolldown-runtime
   pako, https://github.com/nodeca/pako
     Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
 
-headworklet.min.mjs, model-en-mixed.bin
+headaudio.min.mjs, headworklet.min.mjs, model-en-mixed.bin
   HeadAudio, https://github.com/met4citizen/HeadAudio
     Copyright (c) 2025 Mika Suominen
 
-Jane.zip, Jack.zip, John.zip, Sasha.zip
+rig.zip
+  The skeleton and animations every head moves on, unchanged from Jane.zip of
   gsplat-talkinghead, https://github.com/NavodPeiris/gsplat-talkinghead
     Copyright (c) 2026 Navod Peiris
-  Its repository is under the MIT License and says nothing separate on the
-  heads. It calls them LAM avatars; LAM's model (https://github.com/aigc3d/LAM)
-  is under CC BY-NC 4.0, so check this before any commercial use.
+  Its repository is under the MIT License and says nothing separate on its
+  heads, which it calls LAM avatars. The sources of LAM's model,
+  https://github.com/aigc3d/LAM, state different licences, one of them
+  CC BY-NC 4.0, so check this before any commercial use.
 
 All of them are under the MIT License:
 

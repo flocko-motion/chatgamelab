@@ -1109,6 +1109,22 @@
         "discussion": "Debattn",
         "npc": "Figur"
       },
+      "head": {
+        "choose": "Datei aussuacha",
+        "chosen": "Des is a Vorschau. De Spuiadn segn den Kopf erst, wennst'n bestätigst. Dann werd er glei gspeichert.",
+        "keep": "Behalten",
+        "loading": "Kopf werd gladn …",
+        "noPreview": "De Vorschau ko do ned zoagt wern. Du konnst den Kopf trotzdem ändern.",
+        "none": "Im gsprochana Gspräch ko de Figur ois Kopf dascheina, der wo d Lippn bewegt. Du konnst da Figur an eigana gebn: a .ply-Datei, de aus am Buidl gmacht worn is.",
+        "own": "Der Kopf redt im gsprochana Gspräch fia de Figur.",
+        "previewAlt": "Vorschau vom redadn Kopf",
+        "remove": "Kopf wegdoa",
+        "removeConfirm": "Den Kopf wegdoa? Zum Zruckhoin brauchst sei Datei.",
+        "replace": "Andere Datei aussuacha",
+        "talk": "Redn lassn (ohne Ton)",
+        "title": "Redada Kopf",
+        "use": "Den Kopf hernehma"
+      },
       "importExport": {
         "coverFailed": "Des Spui is importiert worn, oba s'Titelbild konnt ned geprüft wern. Im Editor konnst a neues zeichnen lassen.",
         "coverNoKey": "Des Spui is ohne Titelbild importiert worn: Zum Prüfen vom Titelbild braucht ma an API-Schlüssl.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Da Nam is z'lång. Bitte kürzer.",
     "network": "Netzwerkfehler. Schau dei Verbindung o.",
     "noApiKey": "Fia dieses Spui is koan API-Schlüssl verfiegbar. Entweda hod da Sponsor sei Schlüssl entfernt oder du brauchst an eigenen.",
+    "notAHead": "De Datei is koa Kopf fia a Figur. Bitte suach a andere .ply-Datei aus.",
     "notFound": "Des gwünschte Objekt hod si ned findn lassn.",
     "orgVerificationRequired": "Dei OpenAI-Organisation braucht a Verifizierung fia d'Bildfunktion. Mach des auf https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Deine Organisation is ausgsetzt. Dei Daten bleiben erhalten.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Workshop-Einstellungen"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Tempo beim Zuamacha",
-      "head": "Kopf",
-      "jawGain": "Kiefer bei leise Laute",
-      "jawMax": "Kiefer höchstens offn",
-      "leadMs": "Verzögerung vo da Stimm (ms)",
-      "openRate": "Tempo beim Aufmacha",
-      "reset": "Zrucksetzn",
-      "scale": "Stärkn vo de Lippn",
-      "softness": "Überblendn vo de Forma",
-      "title": "Lippn vom Avatar"
-    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Stimmen besetzen",

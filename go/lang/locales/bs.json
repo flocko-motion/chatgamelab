@@ -1109,6 +1109,22 @@
         "discussion": "Debata",
         "npc": "Lik"
       },
+      "head": {
+        "choose": "Odaberi datoteku",
+        "chosen": "Ovo je pregled. Igrači će vidjeti ovu glavu tek kada je potvrdiš. Tada se odmah sprema.",
+        "keep": "Zadrži je",
+        "loading": "Glava se učitava…",
+        "noPreview": "Pregled se ovdje ne može prikazati. Glavu i dalje možeš promijeniti.",
+        "none": "U govornom razgovoru lik se može prikazati kao glava koja pomjera usne. Liku možeš dati njegovu vlastitu: .ply datoteku napravljenu od slike.",
+        "own": "Ova glava govori umjesto lika u govornom razgovoru.",
+        "previewAlt": "Pregled glave koja govori",
+        "remove": "Ukloni glavu",
+        "removeConfirm": "Ukloniti ovu glavu? Za vraćanje ove trebat će ti njena datoteka.",
+        "replace": "Odaberi drugu datoteku",
+        "talk": "Neka govori (bez zvuka)",
+        "title": "Glava koja govori",
+        "use": "Koristi ovu glavu"
+      },
       "importExport": {
         "coverFailed": "Igra je uvezena, ali naslovna slika nije mogla biti provjerena. Novu možeš nacrtati u uređivaču.",
         "coverNoKey": "Igra je uvezena bez naslovne slike: za provjeru naslovne slike potreban je API ključ.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Ime je predugo. Odaberite kraće ime.",
     "network": "Mrežna greška. Provjerite vezu.",
     "noApiKey": "Za ovu igru nije dostupан API ključ. Sponzor igre je možda uklonio svoj ključ ili morate postaviti vlastiti API ključ.",
+    "notAHead": "Ova datoteka nije glava za lika. Odaberi drugu .ply datoteku.",
     "notFound": "Traženi resurs nije pronađen.",
     "orgVerificationRequired": "Vaša OpenAI organizacija mora biti verifikovana za korištenje funkcije generisanja slika. Verifikujte na https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Vaša organizacija je suspendovana. Vaši podaci ostaju sačuvani.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Postavke radionice"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Brzina zatvaranja",
-      "head": "Glava",
-      "jawGain": "Vilica pri tihim zvukovima",
-      "jawMax": "Najveće otvaranje vilice",
-      "leadMs": "Kašnjenje glasa (ms)",
-      "openRate": "Brzina otvaranja",
-      "reset": "Vrati na zadano",
-      "scale": "Jačina usana",
-      "softness": "Stapanje oblika",
-      "title": "Usne avatara"
-    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Dodijeli glasove",

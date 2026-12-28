@@ -1109,6 +1109,22 @@
         "discussion": "Débat",
         "npc": "Personnage"
       },
+      "head": {
+        "choose": "Choisir un fichier",
+        "chosen": "Ceci est un aperçu. Les joueurs ne verront cette tête qu’une fois que vous l’aurez confirmée. Elle sera alors enregistrée immédiatement.",
+        "keep": "Conserver",
+        "loading": "Chargement de la tête…",
+        "noPreview": "L’aperçu ne peut pas être affiché ici. Vous pouvez tout de même changer la tête.",
+        "none": "Dans une conversation orale, le personnage peut apparaître sous la forme d’une tête qui bouge les lèvres. Vous pouvez donner la sienne au personnage : un fichier .ply créé à partir d’une image.",
+        "own": "Cette tête parle pour le personnage dans une conversation orale.",
+        "previewAlt": "Aperçu de la tête parlante",
+        "remove": "Supprimer la tête",
+        "removeConfirm": "Supprimer cette tête ? Pour récupérer celle-ci, il vous faudra son fichier.",
+        "replace": "Choisir un autre fichier",
+        "talk": "La faire parler (sans son)",
+        "title": "Tête parlante",
+        "use": "Utiliser cette tête"
+      },
       "importExport": {
         "coverFailed": "Le jeu a été importé, mais son image de couverture n’a pas pu être vérifiée. Vous pouvez en faire dessiner une nouvelle dans l’éditeur.",
         "coverNoKey": "Le jeu a été importé sans son image de couverture : sa vérification nécessite une clé API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Le nom est trop long. Veuillez en choisir un plus court.",
     "network": "Erreur réseau. Vérifiez votre connexion.",
     "noApiKey": "Aucune clé API n’est disponible pour ce jeu. Le sponsor a peut-être retiré sa clé ou vous devez configurer la vôtre.",
+    "notAHead": "Ce fichier n’est pas une tête pour un personnage. Veuillez choisir un autre fichier .ply.",
     "notFound": "La ressource demandée est introuvable.",
     "orgVerificationRequired": "Votre organisation OpenAI doit être vérifiée pour utiliser la génération d’images. Veuillez vérifier sur https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Votre organisation est suspendue. Vos données sont conservées.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Paramètres de l’atelier"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Vitesse de fermeture",
-      "head": "Tête",
-      "jawGain": "Mâchoire sur les sons faibles",
-      "jawMax": "Ouverture maximale de la mâchoire",
-      "leadMs": "Retard de la voix (ms)",
-      "openRate": "Vitesse d’ouverture",
-      "reset": "Réinitialiser",
-      "scale": "Intensité des lèvres",
-      "softness": "Fusion des formes",
-      "title": "Lèvres de l’avatar"
-    },
     "blocks": {
       "adapted-style": "Style",
       "cast": "Attribuer les voix",

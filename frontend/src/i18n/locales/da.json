@@ -1109,6 +1109,22 @@
         "discussion": "Debat",
         "npc": "Karakter"
       },
+      "head": {
+        "choose": "Vælg en fil",
+        "chosen": "Dette er en forhåndsvisning. Spillerne ser først hovedet, når du bekræfter det. Så gemmes det med det samme.",
+        "keep": "Behold det",
+        "loading": "Hovedet indlæses…",
+        "noPreview": "Forhåndsvisningen kan ikke vises her. Du kan stadig ændre hovedet.",
+        "none": "I en talt samtale kan figuren vises som et hoved, der bevæger læberne. Du kan give figuren sit eget: en .ply-fil lavet ud fra et billede.",
+        "own": "Dette hoved taler for figuren i en talt samtale.",
+        "previewAlt": "Forhåndsvisning af det talende hoved",
+        "remove": "Fjern hovedet",
+        "removeConfirm": "Vil du fjerne dette hoved? For at få dette tilbage skal du bruge dets fil.",
+        "replace": "Vælg en anden fil",
+        "talk": "Lad det tale (uden lyd)",
+        "title": "Talende hoved",
+        "use": "Brug dette hoved"
+      },
       "importExport": {
         "coverFailed": "Spillet blev importeret, men forsiden kunne ikke tjekkes. Du kan tegne en ny i editoren.",
         "coverNoKey": "Spillet blev importeret uden forside: Det kræver en API-nøgle at tjekke en forside.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Navnet er for langt. Vælg et kortere navn.",
     "network": "Netværksfejl. Kontrollér din forbindelse.",
     "noApiKey": "Der er ingen API-nøgle tilgængelig til dette spil. Sponsoren kan have fjernet sin nøgle, eller du skal konfigurere din egen API-nøgle.",
+    "notAHead": "Denne fil er ikke et hoved til en figur. Vælg en anden .ply-fil.",
     "notFound": "Den ønskede ressource blev ikke fundet.",
     "orgVerificationRequired": "Din OpenAI-organisation skal verificeres for at bruge billedgenereringsfunktionen. Verificer på https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Din organisation er suspenderet. Dine data bevares.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Workshopindstillinger"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Lukkehastighed",
-      "head": "Hoved",
-      "jawGain": "Kæbe ved svage lyde",
-      "jawMax": "Kæbens største åbning",
-      "leadMs": "Stemmens forsinkelse (ms)",
-      "openRate": "Åbningshastighed",
-      "reset": "Nulstil",
-      "scale": "Læbernes styrke",
-      "softness": "Blanding af former",
-      "title": "Avatarens læber"
-    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Besæt stemmer",

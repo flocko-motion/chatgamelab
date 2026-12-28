@@ -1109,6 +1109,22 @@
         "discussion": "Debata",
         "npc": "Postava"
       },
+      "head": {
+        "choose": "Vybrat soubor",
+        "chosen": "Toto je náhled. Hráči tuto hlavu uvidí, až ji potvrdíte. Pak se hned uloží.",
+        "keep": "Ponechat",
+        "loading": "Hlava se načítá…",
+        "noPreview": "Náhled zde nelze zobrazit. Hlavu přesto můžete změnit.",
+        "none": "V mluveném rozhovoru se postava může zobrazit jako hlava, která hýbe rty. Postavě můžete dát její vlastní: soubor .ply vytvořený z obrázku.",
+        "own": "Tato hlava mluví za postavu v mluveném rozhovoru.",
+        "previewAlt": "Náhled mluvící hlavy",
+        "remove": "Odebrat hlavu",
+        "removeConfirm": "Odebrat tuto hlavu? K jejímu vrácení budete potřebovat její soubor.",
+        "replace": "Vybrat jiný soubor",
+        "talk": "Nechat mluvit (bez zvuku)",
+        "title": "Mluvící hlava",
+        "use": "Použít tuto hlavu"
+      },
       "importExport": {
         "coverFailed": "Hra byla importována, ale její titulní obrázek se nepodařilo ověřit. V editoru můžeš vytvořit nový.",
         "coverNoKey": "Hra byla importována bez titulního obrázku: k jeho ověření je potřeba API klíč.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Jméno je příliš dlouhé. Zvolte prosím kratší.",
     "network": "Chyba sítě. Zkontrolujte prosím své připojení.",
     "noApiKey": "Pro tuto hru není k dispozici žádný API klíč. Sponzor hry mohl svůj klíč odebrat nebo si musíte nastavit vlastní API klíč.",
+    "notAHead": "Tento soubor není hlava pro postavu. Vyberte prosím jiný soubor .ply.",
     "notFound": "Požadovaný zdroj nebyl nalezen.",
     "orgVerificationRequired": "Vaše organizace OpenAI musí být ověřena pro použití funkce generování obrázků. Ověřte ji na https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Vaše organizace je pozastavena. Vaše data zůstanou zachována.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Nastavení workshopu"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Rychlost zavírání",
-      "head": "Hlava",
-      "jawGain": "Čelist při tichých zvucích",
-      "jawMax": "Největší otevření čelisti",
-      "leadMs": "Zpoždění hlasu (ms)",
-      "openRate": "Rychlost otevírání",
-      "reset": "Obnovit výchozí",
-      "scale": "Síla pohybu rtů",
-      "softness": "Prolínání tvarů",
-      "title": "Rty avatara"
-    },
     "blocks": {
       "adapted-style": "Styl",
       "cast": "Obsadit hlasy",

@@ -79,37 +79,39 @@ func (GameAvatarEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) erro
 	if err != nil {
 		return err
 	}
-	return writeAvatar(w, r, card)
-}
-
-// GetGuestGameAvatarEndpoint serves the head of a character of the game a
-// share token plays, to whoever holds the link: 404 for a token that opens
-// nothing or a character without a head. Counts towards the token lock, as it
-// looks up a share token.
-type GetGuestGameAvatarEndpoint struct{}
-
-func (GetGuestGameAvatarEndpoint) Method() string             { return "GET" }
-func (GetGuestGameAvatarEndpoint) Path() string               { return "/api/play/{token}/avatars/{character}" }
-func (GetGuestGameAvatarEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthNone }
-func (GetGuestGameAvatarEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
-	if err := tokenLocked(); err != nil {
-		return err
-	}
-	play, err := core.ShareLinkPlay(r.Context(), r.PathValue("token"))
-	if err != nil {
-		return err
-	}
-	return writeAvatar(w, r, play.Game)
-}
-
-// writeAvatar answers a raw endpoint with the head of the character its path
-// names. A browser asks again each time and gets a 304 while the head is the
-// same, as a head weighs over a megabyte.
-func writeAvatar(w http.ResponseWriter, r *http.Request, card *core.GameCard) error {
 	head, err := card.Avatar(r.Context(), r.PathValue("character"))
 	if err != nil {
 		return err
 	}
+	return writeAvatar(w, r, head)
+}
+
+// SessionAvatarEndpoint serves the head of a character of the game a session
+// plays, an offset.ply, to whoever may play the session: 404 for a character
+// without a head of its own.
+type SessionAvatarEndpoint struct{}
+
+func (SessionAvatarEndpoint) Method() string { return "GET" }
+func (SessionAvatarEndpoint) Path() string {
+	return "/api/sessions/{id}/avatars/{character}"
+}
+func (SessionAvatarEndpoint) Auth() schemafapi.AuthLevel { return schemafapi.AuthOptional }
+func (SessionAvatarEndpoint) HandleRaw(w http.ResponseWriter, r *http.Request) error {
+	ctx, sessionID, err := engineSession(r.Context(), r.PathValue("id"), core.PlaySession)
+	if err != nil {
+		return err
+	}
+	head, err := core.SessionAvatar(ctx, sessionID, r.PathValue("character"))
+	if err != nil {
+		return err
+	}
+	return writeAvatar(w, r, head)
+}
+
+// writeAvatar answers a raw endpoint with a head. A browser asks again each
+// time and gets a 304 while the head is the same, as a head weighs over a
+// megabyte.
+func writeAvatar(w http.ResponseWriter, r *http.Request, head []byte) error {
 	w.Header().Set("Content-Type", "application/octet-stream")
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Cache-Control", "private, no-cache")

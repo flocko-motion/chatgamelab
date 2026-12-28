@@ -1109,6 +1109,22 @@
         "discussion": "Dibattito",
         "npc": "Personaggio"
       },
+      "head": {
+        "choose": "Scegli un file",
+        "chosen": "Questa è un'anteprima. Chi gioca vedrà questa testa solo dopo la tua conferma. A quel punto viene salvata subito.",
+        "keep": "Conservala",
+        "loading": "Caricamento della testa…",
+        "noPreview": "L'anteprima non può essere mostrata qui. Puoi comunque cambiare la testa.",
+        "none": "In una conversazione parlata, il personaggio può apparire come una testa che muove le labbra. Puoi dare al personaggio la sua: un file .ply creato da un'immagine.",
+        "own": "Questa testa parla per il personaggio nella conversazione parlata.",
+        "previewAlt": "Anteprima della testa parlante",
+        "remove": "Rimuovi la testa",
+        "removeConfirm": "Rimuovere questa testa? Per riavere questa ti servirà il suo file.",
+        "replace": "Scegli un altro file",
+        "talk": "Falla parlare (senza audio)",
+        "title": "Testa parlante",
+        "use": "Usa questa testa"
+      },
       "importExport": {
         "coverFailed": "Il gioco è stato importato, ma non è stato possibile verificare la sua copertina. Puoi farne creare una nuova nell'editor.",
         "coverNoKey": "Il gioco è stato importato senza copertina: per verificarla è necessaria una chiave API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Il nome è troppo lungo. Scegline uno più corto.",
     "network": "Errore di rete. Controlla la tua connessione.",
     "noApiKey": "Nessuna chiave API è disponibile per questo gioco. Lo sponsor potrebbe aver rimosso la sua chiave oppure devi configurare una tua chiave API.",
+    "notAHead": "Questo file non è una testa per un personaggio. Scegli un altro file .ply.",
     "notFound": "La risorsa richiesta non è stata trovata.",
     "orgVerificationRequired": "La tua organizzazione OpenAI deve essere verificata per usare la generazione di immagini. Verifica su https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "La tua organizzazione è sospesa. I tuoi dati vengono conservati.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Impostazioni workshop"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Velocità di chiusura",
-      "head": "Testa",
-      "jawGain": "Mascella con i suoni deboli",
-      "jawMax": "Apertura massima della mascella",
-      "leadMs": "Ritardo della voce (ms)",
-      "openRate": "Velocità di apertura",
-      "reset": "Ripristina",
-      "scale": "Intensità delle labbra",
-      "softness": "Fusione delle forme",
-      "title": "Labbra dell’avatar"
-    },
     "blocks": {
       "adapted-style": "Stile",
       "cast": "Assegna le voci",
