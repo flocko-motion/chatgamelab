@@ -35,9 +35,9 @@ export function useGenreChoices() {
  * a look the game has stays offered.
  */
 export function useThemeOptions(current: string) {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "playbackEngine"]);
   const { data: themes } = useThemes();
-  const label = (id: string) => t(`games.theme.presets.${id}`, { defaultValue: id });
+  const label = (id: string) => t(`themes.${id}`, { ns: "playbackEngine", defaultValue: id });
   const options = (themes ?? [])
     .map((theme) => theme.id ?? "")
     .filter((id) => id !== "")

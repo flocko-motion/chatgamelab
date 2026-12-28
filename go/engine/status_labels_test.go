@@ -3,6 +3,7 @@ package engine_test
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"engine"
 )
@@ -25,6 +26,21 @@ func translated(report engine.UsageReport) (engine.UsageRecord, bool) {
 	return engine.UsageRecord{}, false
 }
 
+// waitForTranslationCost waits until the translation shows in insights, priced:
+// its cost travels apart from the labels, and may come after them.
+func waitForTranslationCost(t *testing.T, s *engine.Session) {
+	t.Helper()
+	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+		record, ok := translated(s.Usage())
+		if ok && record.Cost > 0 {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("the translation shows in usage as %+v (found %v), want it priced", record, ok)
+		}
+	}
+}
+
 // A German session of an English game labels its status fields in German:
 // the labels are stored with the spec, reach the page live and on its
 // topology, and the call shows in insights with its cost.
@@ -41,9 +57,7 @@ func TestStatusLabelsAreStoredAndSent(t *testing.T) {
 			t.Errorf("the topology labels %s as %q, want the mock's translation", name, labels[name])
 		}
 	}
-	if record, ok := translated(s.Usage()); !ok || record.Cost <= 0 {
-		t.Errorf("the translation shows in usage as %+v (found %v), want it priced", record, ok)
-	}
+	waitForTranslationCost(t, s)
 
 	// Closing writes the last checkpoint.
 	s.Close()

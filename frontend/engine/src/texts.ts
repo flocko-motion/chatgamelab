@@ -81,6 +81,11 @@ export function thinkingText(preset: string): string {
   return named("thinking", preset) ?? text("thinking.default");
 }
 
+/** What a theme preset is called, in the game's Settings and in the editor. */
+export function themeLabel(preset: string): string {
+  return named("themes", preset) ?? preset;
+}
+
 /** A tier's text by its name; null for a tier the page does not know. */
 export function tierKey(tier: string | undefined): TextKey | null {
   return tier === "low" || tier === "medium" || tier === "high" ? `tiers.${tier}` : null;
