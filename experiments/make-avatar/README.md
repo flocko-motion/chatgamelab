@@ -27,7 +27,7 @@ The head can only be as good as the portrait:
 - neutral expression, **mouth closed**, eyes open
 - the whole head, neck and top of the shoulders, face centred
 - plain white background, soft light without hard shadows
-- square, at least 518 × 518 pixels
+- at least 518 × 518 pixels
 
 A game's image rarely shows its character like that, so have an image model
 paint the portrait, with the game's image as the reference. This prompt worked
@@ -39,17 +39,25 @@ the part in brackets:
 > straight at the viewer, head upright and level, neutral expression, mouth
 > closed, lips together, eyes open and clearly visible. Head, neck and the top
 > of the shoulders in frame, the whole head visible with a little space above,
-> face centred. Even soft light without hard shadows on the face. Plain pure
-> white background, nothing else.
+> face centred. Even soft light on the face without hard shadows, and a soft
+> shadow under the chin, so that the jaw stands out from the neck. Plain pure
+> white background, nothing else: no hands, no objects.
 
 Use invented characters, or people who agreed to it. Save the portrait in
-`portraits/`, which git ignores.
+`portraits/`: a head can be made again from it.
 
 ## 2. Head
 
-    make head PORTRAIT=portraits/troll.png NAME=Troll
+    make head PORTRAIT=portraits/Mira.jpg NAME=Mira
 
-writes `out/Troll.zip` in about 10 seconds. The first run also downloads and
+writes the head, `out/Mira.ply`, in about 10 seconds. It finds the eyes and
+moves the portrait so that they sit where the model expects them; otherwise the
+chin runs into the neck. In a face that is not human it may find none. Then say
+where the pupils are, in pixels:
+
+    make head PORTRAIT=portraits/Troll.jpg NAME=Troll EYES=405,333,606,330
+
+The first run also downloads and
 unpacks the model, 1.8 GB in `.cache/`. It needs Xcode, for its Python 3.9.
 
 ## 3. Check
@@ -57,7 +65,8 @@ unpacks the model, 1.8 GB in `.cache/`. It needs Xcode, for its Python 3.9.
     make viewer
 
 opens the newest head in the browser. Look at it from the front, turn it, and
-let it speak. **Lips** switches between ways of moving the mouth.
+let it speak. The viewer runs the player's own code, so the head looks and
+speaks as it does in a game.
 
 What to expect:
 
@@ -69,9 +78,14 @@ What to expect:
 
 ## 4. Into a game
 
-By hand for now: put the ZIP into `frontend/engine/avatar/` and its name into
-`HEADS` in `frontend/engine/src/ui/avatar-tuning.ts`. Don't commit heads before
-the licences below are settled.
+Upload `out/Mira.ply` in the game's editor, under the talking head. Admins can
+do so in every game, heads and staff in their organisation's. The game needs a
+live character, and the admin must have switched the avatar on.
+
+A game with a head shows it by default; one without has no avatar.
+
+A head worth keeping goes from `out/` into `heads/`, and its portrait into
+`portraits/`, both in git.
 
 ## Files
 
@@ -79,10 +93,11 @@ the licences below are settled.
 |---|---|
 | `make-head.sh`, `portrait.py` | picture → portrait → head |
 | `make_avatar.py` | portrait → head |
+| `face.swift` | finds the eyes in a portrait |
 | `bundle.py` | the format of a head, and its checks |
 | `unpack_model.py` | corrects the downloaded model so it can run |
-| `compare.py` | compares a head with the stock ones, number by number |
-| `viewer.html`, `lips.mjs`, `serve.py` | the viewer |
+| `viewer.html`, `serve.py` | the viewer |
+| `heads/`, `portraits/` | our heads, and the portraits they were made from |
 
 ## Licences
 
@@ -90,6 +105,5 @@ the licences below are settled.
   [Core ML version](https://huggingface.co/spizzerp/LAM-20K-CoreML): its sources
   name different licences for the weights, one of them CC BY-NC 4.0. Treat the
   heads as non-commercial.
-- The rig comes from the stock head Jane, see
+- The rig comes from another project's head, see
   `frontend/engine/avatar/LICENSES.txt`.
-- [HeadAudio](https://github.com/met4citizen/HeadAudio), for the lips: MIT.

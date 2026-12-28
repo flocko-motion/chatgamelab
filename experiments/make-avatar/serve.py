@@ -8,7 +8,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-STOCK = ROOT / "frontend/engine/avatar"
 PORT = 5178
 
 
@@ -22,13 +21,12 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/heads":
             return super().do_GET()
-        made = sorted((HERE / "out").glob("*.zip"), key=lambda p: p.stat().st_mtime, reverse=True)
-        stock = sorted(STOCK.glob("*.zip"))
-        body = json.dumps(["/" + str(p.relative_to(ROOT)) for p in made + stock]).encode()
+        made = sorted((HERE / "out").glob("*.ply"), key=lambda p: p.stat().st_mtime, reverse=True)
+        heads = made + sorted((HERE / "heads").glob("*.ply"))
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.end_headers()
-        self.wfile.write(body)
+        self.wfile.write(json.dumps([str(p.relative_to(HERE)) for p in heads]).encode())
 
     def do_PUT(self):
         name = re.fullmatch(r"/experiments/make-avatar/out/([\w-]+\.png)", self.path)

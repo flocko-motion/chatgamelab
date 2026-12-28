@@ -6,19 +6,19 @@
   #stage { position: relative; width: 640px; height: 640px; }
   #stage canvas { width: 100%; height: 100%; }
 </style>
-<div id="stage"><canvas></canvas></div>
+<div id="stage"></div>
 <p>
   <select id="heads"></select>
-  <label>Lips <select id="lips"></select></label>
   <button id="speak">Speak</button>
   <label>Turn <input id="turn" type="range" min="-60" max="60" value="0"></label>
   <span id="status">loading</span>
 </p>
 <script type="module">
-// Shows a head, alive: one from out/, or a stock one. In the console,
+// Shows a head as the player does: one from out/ or heads/. In the console,
 // pose({ yaw: 30, jawOpen: 0.7 }) holds it still and save("name") writes what
 // is drawn to out/name.png on white.
-import { LIPS } from "./lips.mjs";
+import { putUp } from "./.cache/player/talking-head.js";
+import { Lips } from "./.cache/player/lips.js";
 
 const A = "/frontend/engine/avatar/";
 const HERE = "/experiments/make-avatar/";
@@ -31,55 +31,22 @@ HTMLCanvasElement.prototype.getContext = function (id, attrs) {
   return getContext.call(this, id, id.startsWith("webgl") ? { ...attrs, preserveDrawingBuffer: true } : attrs);
 };
 
-/**
- * avatarz's critically damped spring, solved exactly instead of frame by frame
- * (from avatar.ts): its own shakes without end below about 48 frames a second.
- */
-function eased() {
-  const STIFFNESS = 40;
-  const springs = new Map();
-  return (channels, seconds) => {
-    const fade = Math.exp(-STIFFNESS * seconds);
-    for (const [name, target] of Object.entries(channels)) {
-      if (!/^(mouth|jaw|tongue)/.test(name)) continue;
-      const spring = springs.get(name) ?? { at: target, speed: 0 };
-      const off = spring.at - target;
-      const drift = (spring.speed + STIFFNESS * off) * seconds;
-      spring.at = target + (off + drift) * fade;
-      spring.speed = (spring.speed - STIFFNESS * drift) * fade;
-      springs.set(name, spring);
-      channels[name] = spring.at;
-    }
-  };
-}
-
 const heads = await (await fetch("/heads")).json();
 const shown = query.get("head") ?? heads[0];
 const choice = document.getElementById("heads");
-for (const path of heads) choice.add(new Option(path.split("/").pop().replace(".zip", ""), path, false, path === shown));
-const lips = document.getElementById("lips");
-for (const name of Object.keys(LIPS)) lips.add(new Option(name, name, false, name === query.get("lips")));
-const how = LIPS[lips.value];
-choice.onchange = lips.onchange = () => {
-  location.search = new URLSearchParams({ head: choice.value, lips: lips.value });
-};
+for (const path of heads) choice.add(new Option(path.replace(".ply", ""), path, false, path === shown));
+choice.onchange = () => { location.search = new URLSearchParams({ head: choice.value }); };
 
-const { createTalkingHead } = await import(A + "avatarz.js");
 const context = new AudioContext();
 const bus = context.createGain();
 try {
-  const head = await createTalkingHead({
-    context, source: bus,
-    canvas: document.querySelector("canvas"),
-    avatarUrl: new URL(shown, location.origin + HERE).href,
-    extractor: how.extractor(), renderer: "splat",
-    splat: { finish: false },
-    assets: { workletUrl: A + "headworklet.min.mjs", modelUrl: A + "model-en-mixed.bin" },
+  const files = new URL(A, location.origin);
+  const bytes = await (await fetch(HERE + shown)).arrayBuffer();
+  const head = await putUp(files, document.getElementById("stage"), bytes, {
+    context, source: bus, extractor: new Lips(files), onFrame: () => {},
   });
   window.head = head;
   const life = head.renderer.life;
-  Object.assign(head.extractor, how.tuning);
-  Object.assign(life.mouth, how.mouth, { limit: eased() });
 
   const neck = life.neckPose.bind(life);
   const turn = document.getElementById("turn");

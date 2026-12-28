@@ -2,8 +2,8 @@
 
 # First target, so a bare `make` only prints this.
 help:
-	@echo "make head PORTRAIT=mira.png NAME=Mira   make out/Mira.zip from a frontal portrait on white"
-	@echo "make viewer                             look at the heads in out/ and the stock ones, and let them speak"
+	@echo "make head PORTRAIT=mira.png NAME=Mira   make out/Mira.ply from a frontal portrait on white"
+	@echo "make viewer                             look at the heads in out/ and heads/, and let them speak"
 	@echo "make model                              only download and unpack the model (1.8 GB in .cache/, which git ignores)"
 
 # LAM-20K for Core ML, https://huggingface.co/spizzerp/LAM-20K-CoreML
@@ -18,19 +18,23 @@ UNPACKED  := .cache/model/LAMReconstruct_float.mlpackage
 PYTHON := /usr/bin/python3
 VENV   := .cache/venv/bin/python
 
-head: model
+head: model .cache/face
 	@[ -n "$(PORTRAIT)" ] && [ -n "$(NAME)" ] || { echo "usage: make head PORTRAIT=mira.png NAME=Mira"; exit 1; }
-	$(VENV) make_avatar.py "$(PORTRAIT)" --name "$(NAME)"
+	$(VENV) make_avatar.py "$(PORTRAIT)" --name "$(NAME)" $(if $(EYES),--eyes "$(EYES)")
 
-viewer: out/speech.wav .cache/headaudio.min.mjs
+# Finds the eyes, with macOS's Vision.
+.cache/face: face.swift
+	@mkdir -p $(@D)
+	xcrun swiftc -O $< -o $@
+
+viewer: out/speech.wav .cache/player/talking-head.js
 	$(PYTHON) serve.py
 
-# HeadAudio (MIT), https://github.com/met4citizen/HeadAudio
-.cache/headaudio.min.mjs:
-	@mkdir -p $(@D)
-	curl -fsSL -o $@.part https://raw.githubusercontent.com/met4citizen/HeadAudio/fda35c9b21197001787ddebdc877e0cd05ffc52e/dist/headaudio.min.mjs
-	@echo "eeb10865328cafb3b4ccd3481ca6800ebc86993e41114bbdbc33c327d60c021c  $@.part" | shasum -a 256 -c - || { rm -f $@.part; exit 1; }
-	@mv $@.part $@
+# The player's own code, so a head looks and speaks here as it does in a game.
+ENGINE := ../../frontend/engine/src
+.cache/player/talking-head.js: $(ENGINE)/ui/talking-head.ts $(ENGINE)/ui/lips.ts $(ENGINE)/head-bundle.ts
+	@[ -d ../../frontend/node_modules ] || (cd ../../frontend && npm ci)
+	../../frontend/node_modules/.bin/esbuild $(ENGINE)/ui/talking-head.ts $(ENGINE)/ui/lips.ts --bundle --format=esm --outdir=$(@D) --log-level=warning
 
 out/speech.wav:
 	@mkdir -p out

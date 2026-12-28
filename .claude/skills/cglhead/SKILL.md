@@ -57,22 +57,28 @@ mouth closed, use `--portrait <image> <Name>`: nothing is sent or paid.
 
 ## 4. Check the portrait
 
-Look at `experiments/make-avatar/portraits/<Name>.png`:
+Look at `experiments/make-avatar/portraits/<Name>.jpg`:
 
 - the right character, recognisable, in the picture's style
 - alone, on plain white
 - strictly frontal, head upright
 - mouth closed, eyes open
-- whole head with its hair or hat, and the neck
+- whole head with its hair or hat, and the neck, the chin standing out from it
+- no hands or objects
 
 If one is wrong, delete that portrait and run step 3 again with a `who` that
 names what went wrong. At most two more tries, as each is paid; then show the
 user what you have. Never delete a portrait you did not make in this run.
 
+If the script finds no face in a good portrait, as with a troll, read the
+pupils' positions off the picture yourself (cut out and enlarge the eyes to be
+exact) and make the head with
+`EYES=x,y,x,y experiments/make-avatar/make-head.sh --portrait <portrait> <Name>`.
+
 ## 5. Hand over
 
-Tell the user who you chose and why, the paths of the portrait and of
-`out/<Name>.zip`, what falls short, and that
-`make -C experiments/make-avatar viewer` shows the head speaking. Don't put
-it into a game or commit it unasked: the README says what the licences leave
-open.
+Tell the user who you chose and why, the path of the portrait, what falls
+short, and that `make -C experiments/make-avatar viewer` shows the head
+speaking. The file to upload in the game's editor is
+`experiments/make-avatar/out/<Name>.ply`. Don't upload it yourself. If the user wants to keep the head in
+the repo, move it to `experiments/make-avatar/heads/`.

@@ -8,11 +8,14 @@ usage: ./make-head.sh <image> <name> [who]
        ./make-head.sh --portrait <portrait> <name>
 
 Paints a front portrait of the character in the image with OpenAI (one paid
-image), then makes the head out/<name>.zip from it. [who] says which character
+image), then makes the head out/<name>.ply from it. [who] says which character
 is meant, e.g. "the troll on the bridge"; without it, the main character.
 
 With --portrait the image already is a front portrait on white, and nothing is
 painted or sent anywhere.
+
+A face that is not human may not be found; EYES=x,y,x,y then says where its
+pupils are in the portrait, in pixels.
 EOF
   exit "${1:-1}"
 }
@@ -33,7 +36,7 @@ cd "$(dirname "$0")"
 if $ready; then
   portrait=$image
 else
-  portrait=portraits/$name.png
+  portrait=portraits/$name.jpg
   if [ -e "$portrait" ]; then
     echo "$portrait exists already. Use it with --portrait, or delete it to have a new one painted." >&2
     exit 1
@@ -44,5 +47,5 @@ else
 fi
 
 echo "Making the head ..."
-make --no-print-directory -s head PORTRAIT="$portrait" NAME="$name"
+make --no-print-directory -s head PORTRAIT="$portrait" NAME="$name" EYES="${EYES:-}"
 echo "Look at it with: make -C $PWD viewer"

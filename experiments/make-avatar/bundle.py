@@ -1,6 +1,5 @@
-"""The head bundle avatarz loads: one folder in a ZIP, with the rig and offset.ply.
-
-offset.ply holds one Gaussian per rig vertex, in the rig's vertex order.
+"""A head: an offset.ply with one Gaussian per rig vertex, in the rig's vertex
+order. The rig is a ZIP with one folder.
 """
 import json
 import struct
@@ -81,14 +80,6 @@ def from_lam(a: np.ndarray, rig: np.ndarray) -> np.ndarray:
 
 
 def read_bundle(path: Path) -> dict:
-    """The bundle's files by name, without their folder."""
+    """The rig's files by name, without their folder."""
     with zipfile.ZipFile(path) as z:
         return {Path(n).name: z.read(n) for n in z.namelist() if not n.endswith("/")}
-
-
-def write_bundle(path: Path, files: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        z.writestr(f"{path.stem}/", b"")
-        for name, data in sorted(files.items()):
-            z.writestr(f"{path.stem}/{name}", data)

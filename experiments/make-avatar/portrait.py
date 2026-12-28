@@ -19,8 +19,9 @@ PROMPT = (
     "colours. Strictly frontal, looking straight at the viewer, head upright and level, neutral "
     "expression, mouth closed, lips together, eyes open and clearly visible. Head, neck and the "
     "top of the shoulders in frame, the whole head visible with a little space above, face "
-    "centred. Even soft light without hard shadows on the face. Plain pure white background, "
-    "nothing else."
+    "centred. Even soft light on the face without hard shadows, and a soft shadow under the chin, "
+    "so that the jaw stands out from the neck. Plain pure white background, nothing else: no "
+    "hands, no objects."
 )
 
 
@@ -40,7 +41,8 @@ def main() -> None:
     if kind not in ("image/png", "image/jpeg", "image/webp"):
         sys.exit(f"{image}: only PNG, JPEG and WebP")
     edge = uuid.uuid4().hex
-    fields = {"model": MODEL, "prompt": PROMPT.format(who=who), "size": "1024x1024", "quality": "medium"}
+    fields = {"model": MODEL, "prompt": PROMPT.format(who=who), "size": "1024x1024", "quality": "medium",
+              "output_format": "jpeg"}
     body = b"".join(
         f'--{edge}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
         for name, value in fields.items()
