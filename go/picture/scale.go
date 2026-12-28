@@ -13,9 +13,10 @@ import (
 	_ "image/png" // a cover arrives as a PNG
 )
 
-// CoverWidth is the width, in pixels, a cover is stored at: sharp on a game's
-// tile on a sharp screen, and in the editor.
-const CoverWidth = 600
+// CoverWidth is the width, in pixels, a cover is stored at: the width the
+// engine draws it at, so a player who saves the picture from a game gets all
+// of its detail.
+const CoverWidth = 1024
 
 // quality is the JPEG quality: small, and still clean at the size shown.
 const quality = 80

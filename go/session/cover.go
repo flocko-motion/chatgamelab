@@ -59,7 +59,7 @@ func MakeGameCover(ctx context.Context, gameID uuid.UUID, hint string) (*core.Ga
 	if err != nil {
 		return nil, core.CoverRefusal(err)
 	}
-	// Stored at the sizes it is shown at; the provider's picture is far larger.
+	// Stored as a JPEG, at most CoverWidth wide; the provider's PNG is far larger.
 	image, err := picture.Scale(cover.Image, picture.CoverWidth)
 	if err != nil {
 		return nil, core.CoverRefusal(err)
