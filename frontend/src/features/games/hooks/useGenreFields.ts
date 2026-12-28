@@ -1,4 +1,5 @@
 import { useGenres } from "@/api/hooks";
+import { offeredHalves } from "@/common/lib/genres";
 import type { GameField, VoiceSlot } from "@/api/types";
 
 /**
@@ -19,6 +20,14 @@ export function useGenreFields(genre: string): (field: GameField) => boolean {
 export function useVoiceSlots(genre: string): VoiceSlot[] {
   const { data: genres } = useGenres();
   return genres?.find((g) => g.id === genre)?.voiceSlots ?? [];
+}
+
+/** Whether players of a genre can meet its character as a talking head: the site offers a half with the avatar on. */
+export function useTalkingHead(genre: string): boolean {
+  const { data: genres } = useGenres();
+  return offeredHalves(genres?.find((g) => g.id === genre)).some((half) =>
+    half.extras.some((extra) => extra.name === "avatar" && extra.available),
+  );
 }
 
 /** The choice a game made for one of its voices; one it chose nothing for is any. */

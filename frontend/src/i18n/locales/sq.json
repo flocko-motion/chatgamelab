@@ -1109,6 +1109,22 @@
         "discussion": "Debat",
         "npc": "Personazh"
       },
+      "head": {
+        "choose": "Zgjidh një skedar",
+        "chosen": "Kjo është një pamje paraprake. Lojtarët do ta shohin këtë kokë vetëm pasi ta konfirmosh. Atëherë ruhet menjëherë.",
+        "keep": "Mbaje",
+        "loading": "Koka po ngarkohet…",
+        "noPreview": "Pamja paraprake nuk mund të shfaqet këtu. Megjithatë mund ta ndryshosh kokën.",
+        "none": "Në një bisedë me zë, personazhi mund të shfaqet si një kokë që lëviz buzët. Mund t'i japësh personazhit kokën e tij: një skedar .ply të krijuar nga një figurë.",
+        "own": "Kjo kokë flet për personazhin në një bisedë me zë.",
+        "previewAlt": "Pamja paraprake e kokës që flet",
+        "remove": "Hiqe kokën",
+        "removeConfirm": "Të hiqet kjo kokë? Për ta rikthyer këtë, do të të duhet skedari i saj.",
+        "replace": "Zgjidh një skedar tjetër",
+        "talk": "Bëje të flasë (pa zë)",
+        "title": "Kokë që flet",
+        "use": "Përdor këtë kokë"
+      },
       "importExport": {
         "coverFailed": "Loja u importua, por kopertina e saj nuk mund të kontrollohej. Mund të vizatosh një të re në redaktues.",
         "coverNoKey": "Loja u importua pa kopertinë: kontrollimi i kopertinës kërkon një çelës API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Emri është shumë i gjatë. Ju lutemi zgjidhni një emër më të shkurtër.",
     "network": "Gabim rrjeti. Ju lutemi kontrolloni lidhjen tuaj.",
     "noApiKey": "Nuk ka çelës API të disponueshëm për këtë lojë. Sponsori mund të ketë hequr çelësin e tij ose duhet të konfiguroni çelësin tuaj.",
+    "notAHead": "Ky skedar nuk është kokë për një personazh. Ju lutemi zgjidhni një skedar tjetër .ply.",
     "notFound": "Burimi i kërkuar nuk u gjet.",
     "orgVerificationRequired": "Organizata juaj OpenAI ka nevojë për verifikim për të përdorur funksionin e gjenerimit të imazheve. Ju lutemi verifikoni në https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Organizata juaj është pezulluar. Të dhënat tuaja ruhen.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Cilësimet e punëtorisë"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Shpejtësia e mbylljes",
-      "head": "Koka",
-      "jawGain": "Nofulla te tingujt e ulët",
-      "jawMax": "Hapja më e madhe e nofullës",
-      "leadMs": "Vonesa e zërit (ms)",
-      "openRate": "Shpejtësia e hapjes",
-      "reset": "Rivendos",
-      "scale": "Forca e buzëve",
-      "softness": "Shkrirja e formave",
-      "title": "Buzët e avatarit"
-    },
     "blocks": {
       "adapted-style": "Stili",
       "cast": "Cakto zërat",

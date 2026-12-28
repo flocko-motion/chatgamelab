@@ -1109,6 +1109,22 @@
         "discussion": "Debata",
         "npc": "Postać"
       },
+      "head": {
+        "choose": "Wybierz plik",
+        "chosen": "To jest podgląd. Gracze zobaczą tę głowę dopiero, gdy ją zatwierdzisz. Zostanie wtedy od razu zapisana.",
+        "keep": "Zachowaj",
+        "loading": "Wczytywanie głowy…",
+        "noPreview": "Nie można tu pokazać podglądu. Nadal możesz zmienić głowę.",
+        "none": "W rozmowie głosowej postać może pojawić się jako głowa, która porusza ustami. Możesz dać postaci jej własną: plik .ply utworzony z obrazu.",
+        "own": "Ta głowa mówi za postać w rozmowie głosowej.",
+        "previewAlt": "Podgląd mówiącej głowy",
+        "remove": "Usuń głowę",
+        "removeConfirm": "Usunąć tę głowę? Aby ją przywrócić, potrzebny będzie jej plik.",
+        "replace": "Wybierz inny plik",
+        "talk": "Niech mówi (bez dźwięku)",
+        "title": "Mówiąca głowa",
+        "use": "Użyj tej głowy"
+      },
       "importExport": {
         "coverFailed": "Gra została zaimportowana, ale nie udało się sprawdzić jej okładki. W edytorze możesz narysować nową.",
         "coverNoKey": "Gra została zaimportowana bez okładki: sprawdzenie okładki wymaga klucza API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Nazwa jest zbyt długa. Wybierz krótszą.",
     "network": "Błąd sieci. Sprawdź połączenie.",
     "noApiKey": "Dla tej gry nie ma dostępnego klucza API. Sponsor mógł go usunąć albo musisz skonfigurować własny klucz.",
+    "notAHead": "Ten plik nie jest głową postaci. Wybierz inny plik .ply.",
     "notFound": "Nie znaleziono żądanego zasobu.",
     "orgVerificationRequired": "Twoja organizacja OpenAI wymaga weryfikacji, aby używać funkcji generowania obrazów. Zweryfikuj ją na https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Twoja organizacja jest zawieszona. Twoje dane zostaną zachowane.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Ustawienia warsztatu"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Szybkość zamykania",
-      "head": "Głowa",
-      "jawGain": "Szczęka przy cichych dźwiękach",
-      "jawMax": "Największe otwarcie szczęki",
-      "leadMs": "Opóźnienie głosu (ms)",
-      "openRate": "Szybkość otwierania",
-      "reset": "Przywróć domyślne",
-      "scale": "Siła ruchu ust",
-      "softness": "Przenikanie kształtów",
-      "title": "Usta awatara"
-    },
     "blocks": {
       "adapted-style": "Styl",
       "cast": "Obsada głosowa",

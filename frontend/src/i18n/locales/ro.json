@@ -1109,6 +1109,22 @@
         "discussion": "Dezbatere",
         "npc": "Personaj"
       },
+      "head": {
+        "choose": "Alege un fișier",
+        "chosen": "Aceasta este o previzualizare. Jucătorii văd acest cap abia după ce îl confirmi. Atunci este salvat imediat.",
+        "keep": "Păstrează-l",
+        "loading": "Se încarcă capul…",
+        "noPreview": "Previzualizarea nu poate fi afișată aici. Poți totuși să schimbi capul.",
+        "none": "Într-o conversație vorbită, personajul poate apărea ca un cap care își mișcă buzele. Îi poți da personajului unul propriu: un fișier .ply creat dintr-o imagine.",
+        "own": "Acest cap vorbește în numele personajului într-o conversație vorbită.",
+        "previewAlt": "Previzualizarea capului vorbitor",
+        "remove": "Elimină capul",
+        "removeConfirm": "Elimini acest cap? Ca să îl readuci, vei avea nevoie de fișierul lui.",
+        "replace": "Alege alt fișier",
+        "talk": "Fă-l să vorbească (fără sunet)",
+        "title": "Cap vorbitor",
+        "use": "Folosește acest cap"
+      },
       "importExport": {
         "coverFailed": "Jocul a fost importat, dar coperta nu a putut fi verificată. Poți desena una nouă în editor.",
         "coverNoKey": "Jocul a fost importat fără copertă: verificarea unei coperți necesită o cheie API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Numele este prea lung. Te rugăm să alegi unul mai scurt.",
     "network": "Eroare de rețea. Verifică-ți conexiunea.",
     "noApiKey": "Nu există o cheie API disponibilă pentru acest joc. Sponsorul poate fi eliminat cheia sau trebuie să îți configurezi propria cheie.",
+    "notAHead": "Acest fișier nu este un cap pentru un personaj. Te rugăm să alegi alt fișier .ply.",
     "notFound": "Resursa solicitată nu a fost găsită.",
     "orgVerificationRequired": "Organizația ta OpenAI trebuie verificată pentru a folosi funcția de generare a imaginilor. Verifică la https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Organizația ta este suspendată. Datele tale sunt păstrate.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Setări atelier"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Viteza de închidere",
-      "head": "Cap",
-      "jawGain": "Maxilarul la sunete slabe",
-      "jawMax": "Deschiderea maximă a maxilarului",
-      "leadMs": "Întârzierea vocii (ms)",
-      "openRate": "Viteza de deschidere",
-      "reset": "Resetează",
-      "scale": "Intensitatea buzelor",
-      "softness": "Îmbinarea formelor",
-      "title": "Buzele avatarului"
-    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Distribuie vocile",

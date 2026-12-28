@@ -10,10 +10,11 @@ function key(genre: string, option: string): string {
   return `cgl.display.${genre}.${option}`;
 }
 
-/** The player's pick where it is still offered, else the default, which is the first. */
-export function displayValue(memory: Memory, genre: string, option: DisplayOption): string {
+/** The player's pick where it is still offered, else what suits this game best, else the default, which is the first. */
+export function displayValue(memory: Memory, genre: string, option: DisplayOption, suits?: string): string {
   const kept = memory.get(key(genre, option.name));
-  return kept !== null && option.values.includes(kept) ? kept : (option.values[0] ?? "");
+  const offered = [kept, suits].find((value) => typeof value === "string" && option.values.includes(value));
+  return offered ?? option.values[0] ?? "";
 }
 
 export function keepDisplay(memory: Memory, genre: string, option: DisplayOption, value: string): void {

@@ -40,6 +40,7 @@ var openEndpoints = map[string]schemafapi.AuthLevel{
 
 	// the engine: guests play too
 	"POST /api/engine/sessions":                              schemafapi.AuthOptional,
+	"GET /api/sessions/{id}/avatars/{character}":             schemafapi.AuthOptional,
 	"POST /api/engine/sessions/{id}/connect":                 schemafapi.AuthOptional,
 	"POST /api/engine/sessions/{id}/input":                   schemafapi.AuthOptional,
 	"POST /api/engine/sessions/{id}/pause":                   schemafapi.AuthOptional,

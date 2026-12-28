@@ -1126,7 +1126,8 @@ wants to own when things render.
   game is shown, never the game, so the choice stays in the browser, kept for
   each genre. Their words are texts under `display`, by name. NPC-Live's
   `conversation` is shown as `subtitles`, as `dialogue` or, with the extra
-  `avatar`, by a head that speaks the lines (experimental); embedded on
+  `avatar`, by a head that speaks the lines (experimental), which only a game
+  that has a head offers, and then as its default; embedded on
   another website, where there are no Settings, it is always the dialogue.
 - **The playback-engine starts and resumes sessions itself.** Opened with a
   session ID it resumes that one; opened with `new` and a game or a share token

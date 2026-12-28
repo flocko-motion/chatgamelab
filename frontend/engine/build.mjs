@@ -1,7 +1,8 @@
 // Bundles the playback-engine into go/engine/web/dist, where the Go code embeds
-// it. Three entry points: the page, the audio worklet (which the browser loads
-// by URL and so cannot be bundled into the main script), and the headless
-// harness that plays a session from node. The bundle is gitignored build
+// it. Four entry points: the page, the audio worklet (which the browser loads
+// by URL and so cannot be bundled into the main script), the preview of a head
+// for the web app's editor, and the headless harness that plays a session from
+// node. The bundle is gitignored build
 // output: frontend/package.json's build:go runs this before Go compiles
 // (schemaf's EXTEND.md › build:go).
 import { build } from "esbuild";
@@ -27,6 +28,8 @@ await build({
     // The page, and the worklet the browser loads by URL.
     main: "src/ui/main.ts",
     "mic-worklet": "src/ui/mic-worklet.ts",
+    // Shows a head in the web app's game editor, which loads it by URL.
+    "avatar-preview": "src/ui/avatar-preview.ts",
   },
   outdir: dist,
   bundle: true,

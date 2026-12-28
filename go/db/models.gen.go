@@ -163,6 +163,14 @@ type Game struct {
 	Voices                       json.RawMessage `json:"voices"`
 }
 
+type GameAvatar struct {
+	GameID    uuid.UUID     `json:"game_id"`
+	Character string        `json:"character"`
+	Head      []byte        `json:"head"`
+	CreatedBy uuid.NullUUID `json:"created_by"`
+	CreatedAt time.Time     `json:"created_at"`
+}
+
 type GameCover struct {
 	GameID    uuid.UUID     `json:"game_id"`
 	Image     []byte        `json:"image"`

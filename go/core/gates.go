@@ -82,6 +82,8 @@ func gameCardGates(ctx context.Context) db.V2GameCardsParams {
 		EditSettingsOwn:          granted(ctx, rules.Edit, rules.GameSettings, rules.Own),
 		EditSettingsOrganisation: granted(ctx, rules.Edit, rules.GameSettings, rules.OfOwnOrganisation),
 		EditSettingsEverywhere:   granted(ctx, rules.Edit, rules.GameSettings, rules.Everywhere),
+		EditAvatarOrganisation:   granted(ctx, rules.Edit, rules.GameAvatar, rules.OfOwnOrganisation),
+		EditAvatarEverywhere:     granted(ctx, rules.Edit, rules.GameAvatar, rules.Everywhere),
 
 		DeleteOwn:                  granted(ctx, rules.Delete, rules.GameCard, rules.Own),
 		DeleteOrganisationWorkshop: granted(ctx, rules.Delete, rules.GameCard, rules.OfOwnOrganisationsWorkshop),

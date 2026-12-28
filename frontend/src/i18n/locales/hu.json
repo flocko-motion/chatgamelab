@@ -1109,6 +1109,22 @@
         "discussion": "Vita",
         "npc": "Karakter"
       },
+      "head": {
+        "choose": "Fájl kiválasztása",
+        "chosen": "Ez egy előnézet. A játékosok csak akkor látják ezt a fejet, ha megerősíted. Ekkor azonnal mentésre kerül.",
+        "keep": "Megtartom",
+        "loading": "Fej betöltése…",
+        "noPreview": "Az előnézet itt nem jeleníthető meg. A fejet ettől még lecserélheted.",
+        "none": "A szóbeli beszélgetésben a szereplő olyan fejként is megjelenhet, amely mozgatja az ajkait. Adhatsz a szereplőnek sajátot: egy képből készült .ply fájlt.",
+        "own": "Ez a fej beszél a szereplő helyett a szóbeli beszélgetésben.",
+        "previewAlt": "A beszélő fej előnézete",
+        "remove": "Fej eltávolítása",
+        "removeConfirm": "Eltávolítod ezt a fejet? A visszaállításához szükséged lesz a fájljára.",
+        "replace": "Másik fájl kiválasztása",
+        "talk": "Beszéljen (hang nélkül)",
+        "title": "Beszélő fej",
+        "use": "Ennek a fejnek a használata"
+      },
       "importExport": {
         "coverFailed": "A játék importálása sikerült, de a borítóját nem sikerült ellenőrizni. A szerkesztőben újat rajzoltathatsz.",
         "coverNoKey": "A játék borító nélkül lett importálva: a borító ellenőrzéséhez API-kulcs szükséges.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "A név túl hosszú. Válassz rövidebbet.",
     "network": "Hálózati hiba. Ellenőrizd a kapcsolatodat.",
     "noApiKey": "Ehhez a játékhoz nem áll rendelkezésre API-kulcs. A szponzor eltávolíthatta a kulcsát, vagy saját API-kulcsot kell beállítanod.",
+    "notAHead": "Ez a fájl nem egy szereplő feje. Válassz másik .ply fájlt.",
     "notFound": "A kért erőforrás nem található.",
     "orgVerificationRequired": "Az OpenAI szervezetednek hitelesítésre van szüksége a képgeneráló funkció használatához. Hitelesíts itt: https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "A szervezeted fel van függesztve. Az adataid megmaradnak.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Műhely beállítások"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Zárás sebessége",
-      "head": "Fej",
-      "jawGain": "Állkapocs halk hangoknál",
-      "jawMax": "Állkapocs legnagyobb nyitása",
-      "leadMs": "Hang késleltetése (ms)",
-      "openRate": "Nyitás sebessége",
-      "reset": "Visszaállítás",
-      "scale": "Ajakmozgás erőssége",
-      "softness": "Formák összemosása",
-      "title": "Az avatár ajkai"
-    },
     "blocks": {
       "adapted-style": "Stílus",
       "cast": "Hangok kiosztása",

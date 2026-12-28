@@ -18,3 +18,12 @@ test("a kept value the genre no longer offers gives way to the default", () => {
   keepDisplay(memory, "npc-live", option, "film");
   assert.equal(displayValue(memory, "npc-live", option), "subtitles");
 });
+
+test("what suits the game goes before the default, but never before the player's pick", () => {
+  const memory = transientMemory();
+  const withAvatar = { name: "conversation", values: ["subtitles", "dialogue", "avatar"] };
+  assert.equal(displayValue(memory, "npc-live", withAvatar, "avatar"), "avatar");
+  assert.equal(displayValue(memory, "npc-live", option, "avatar"), "subtitles");
+  keepDisplay(memory, "npc-live", withAvatar, "subtitles");
+  assert.equal(displayValue(memory, "npc-live", withAvatar, "avatar"), "subtitles");
+});

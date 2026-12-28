@@ -1109,6 +1109,22 @@
         "discussion": "Debat",
         "npc": "Karakter"
       },
+      "head": {
+        "choose": "Pilih file",
+        "chosen": "Ini adalah pratinjau. Pemain baru melihat kepala ini setelah kamu mengonfirmasinya. Kepala ini lalu langsung disimpan.",
+        "keep": "Simpan",
+        "loading": "Memuat kepala…",
+        "noPreview": "Pratinjau tidak dapat ditampilkan di sini. Kamu tetap bisa mengganti kepalanya.",
+        "none": "Dalam percakapan lisan, karakter dapat tampil sebagai kepala yang menggerakkan bibirnya. Kamu bisa memberi karakter kepalanya sendiri: file .ply yang dibuat dari sebuah gambar.",
+        "own": "Kepala ini berbicara untuk karakter dalam percakapan lisan.",
+        "previewAlt": "Pratinjau kepala yang berbicara",
+        "remove": "Hapus kepala",
+        "removeConfirm": "Hapus kepala ini? Untuk mengembalikannya, kamu memerlukan filenya.",
+        "replace": "Pilih file lain",
+        "talk": "Buat berbicara (tanpa suara)",
+        "title": "Kepala yang berbicara",
+        "use": "Gunakan kepala ini"
+      },
       "importExport": {
         "coverFailed": "Game berhasil diimpor, tetapi gambar sampulnya tidak dapat diperiksa. Kamu dapat membuat yang baru di editor.",
         "coverNoKey": "Game diimpor tanpa gambar sampul: pemeriksaan sampul memerlukan kunci API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Nama terlalu panjang. Silakan pilih nama yang lebih pendek.",
     "network": "Kesalahan jaringan. Silakan periksa koneksi Anda.",
     "noApiKey": "Tidak ada kunci API yang tersedia untuk gim ini. Sponsor gim mungkin telah menghapus kunci mereka, atau Anda perlu mengonfigurasi kunci API sendiri.",
+    "notAHead": "File ini bukan kepala untuk karakter. Silakan pilih file .ply lain.",
     "notFound": "Sumber daya yang diminta tidak ditemukan.",
     "orgVerificationRequired": "Organisasi OpenAI Anda memerlukan verifikasi untuk menggunakan fitur pembuatan gambar. Silakan verifikasi di https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Organisasi Anda ditangguhkan. Data Anda tetap disimpan.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Pengaturan Lokakarya"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Kecepatan menutup",
-      "head": "Kepala",
-      "jawGain": "Rahang pada bunyi pelan",
-      "jawMax": "Bukaan rahang maksimum",
-      "leadMs": "Jeda suara (md)",
-      "openRate": "Kecepatan membuka",
-      "reset": "Setel ulang",
-      "scale": "Kekuatan gerak bibir",
-      "softness": "Perpaduan bentuk",
-      "title": "Bibir avatar"
-    },
     "blocks": {
       "adapted-style": "Gaya",
       "cast": "Tetapkan suara",

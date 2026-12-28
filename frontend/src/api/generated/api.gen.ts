@@ -825,6 +825,7 @@ export interface GameView {
   madeBy?: MadeBy;
   mayCopy: boolean;
   mayDelete: boolean;
+  mayEditAvatar: boolean;
   mayEditCard: boolean;
   mayEditContent: boolean;
   mayEditSettings: boolean;
@@ -1546,6 +1547,10 @@ export interface PublicWorkshopPlay {
   limit: number;
   remaining: number;
   token: string;
+}
+
+export interface RemoveGameAvatarResp {
+  removed: boolean;
 }
 
 export interface ResetEngineModelsReq {
@@ -4170,6 +4175,67 @@ export class Api<
       }),
 
     /**
+     * @description had one. It takes mayEditAvatar (403 otherwise).
+     *
+     * @name DeleteApiGamesIdAvatarsCharacter
+     * @summary Takes a character's head away, whether or not it
+     * @request DELETE:/api/games/{id}/avatars/{character}
+     * @secure
+     */
+    deleteApiGamesIdAvatarsCharacter: (
+      id: string,
+      character: string,
+      params: RequestParams = {},
+    ) =>
+      this.request<RemoveGameAvatarResp, Error>({
+        path: `/api/games/${id}/avatars/${character}`,
+        method: "DELETE",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description to whoever may see the game: 404 for a game they may not see or a character without a head of its own.
+     *
+     * @name GetApiGamesIdAvatarsCharacter
+     * @summary Serves the head of a game's character, an offset.ply,
+     * @request GET:/api/games/{id}/avatars/{character}
+     * @secure
+     */
+    getApiGamesIdAvatarsCharacter: (
+      id: string,
+      character: string,
+      params: RequestParams = {},
+    ) =>
+      this.request<void, Error>({
+        path: `/api/games/${id}/avatars/${character}`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * @description The body is an offset.ply as experiments/make-avatar writes it: one size, one header, every number in its range, or it is 400 not_a_head. It takes mayEditAvatar (403 otherwise). The character is a voice of the engine's genres (voiceSlots in /api/genres), such as character.
+     *
+     * @name PutApiGamesIdAvatarsCharacter
+     * @summary Gives a game's character a new head.
+     * @request PUT:/api/games/{id}/avatars/{character}
+     * @secure
+     */
+    putApiGamesIdAvatarsCharacter: (
+      id: string,
+      character: string,
+      params: RequestParams = {},
+    ) =>
+      this.request<void, Error>({
+        path: `/api/games/${id}/avatars/${character}`,
+        method: "PUT",
+        secure: true,
+        ...params,
+      }),
+
+    /**
      * @description A .cgl file is a zip. It holds game.yaml, the game file as the YAML export writes it, and, when the game has a cover, cover.jpg and cover.sig, the signature an import asks for. It takes seeing the game's content (hasContent; 403 otherwise).
      *
      * @name GetApiGamesIdCgl
@@ -5417,6 +5483,26 @@ export class Api<
         method: "DELETE",
         secure: true,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description plays, an offset.ply, to whoever may play the session: 404 for a character without a head of its own.
+     *
+     * @name GetApiSessionsIdAvatarsCharacter
+     * @summary Serves the head of a character of the game a session
+     * @request GET:/api/sessions/{id}/avatars/{character}
+     * @secure
+     */
+    getApiSessionsIdAvatarsCharacter: (
+      id: string,
+      character: string,
+      params: RequestParams = {},
+    ) =>
+      this.request<void, Error>({
+        path: `/api/sessions/${id}/avatars/${character}`,
+        method: "GET",
+        secure: true,
         ...params,
       }),
 

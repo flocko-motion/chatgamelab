@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { api } from "../generated/api.gen";
-import { clientFetch } from "../generated/connection.gen";
+import { ApiError, clientFetch } from "../generated/connection.gen";
 import {
   keepPreviousData,
   useMutation,
@@ -30,7 +30,6 @@ import type {
   VoiceSampleReq,
   VoiceSampleResp,
 } from "../generated/api.gen";
-import type { ApiError } from "../generated/connection.gen";
 import { useEntityList, type List, type ListParams, type ListPreset } from "../lists";
 
 // Games hooks
@@ -278,7 +277,58 @@ export function useImportGameCover() {
     },
   });
 }
+/** Where a character's head of a game is. */
+const gameAvatarPath = (gameId: string, character: string) => `/api/games/${gameId}/avatars/${character}`;
 
+/** The head a game's character speaks through; null for one without. Its errors are the caller's to show. */
+export function useGameAvatar(gameId: string, character: string) {
+  return useQuery<ArrayBuffer | null, ApiError>({
+    queryKey: queryKeys.gameAvatar(gameId, character),
+    queryFn: async ({ signal }) => {
+      try {
+        return await (await clientFetch(gameAvatarPath(gameId, character), { signal })).arrayBuffer();
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 404) return null;
+        throw error;
+      }
+    },
+  });
+}
+
+/**
+ * Gives a game's character a new head. The server refuses a file that is
+ * none (not_a_head). Its errors are the caller's to show.
+ */
+export function useSetGameAvatar(gameId: string, character: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, ApiError, ArrayBuffer>({
+    mutationFn: async (head) => {
+      await clientFetch(gameAvatarPath(gameId, character), {
+        method: "PUT",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: head,
+      });
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.gameAvatar(gameId, character) }),
+  });
+}
+
+/** Takes a character's head away. Its errors are the caller's to show. */
+export function useRemoveGameAvatar(gameId: string, character: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, ApiError, void>({
+    mutationFn: async () => {
+      await api.deleteApiGamesIdAvatarsCharacter(gameId, character);
+    },
+    onSuccess: async () => {
+      const queryKey = queryKeys.gameAvatar(gameId, character);
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, null);
+    },
+  });
+}
 
 /** A voice's sample as the editor plays it. */
 export interface VoiceSample {

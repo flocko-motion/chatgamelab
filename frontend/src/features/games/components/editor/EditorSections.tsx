@@ -7,7 +7,9 @@ import { genreWording, joinDuo, NAME_MAX, splitDuo, STATUS_FIELDS_MAX, type Requ
 import type { GameEditor } from "../../hooks/useGameEditor";
 import { useThemeOptions } from "../../hooks/useEditorChoices";
 import { StatusFieldsEditor } from "../StatusFieldsEditor";
+import { useTalkingHead } from "../../hooks/useGenreFields";
 import { GameCoverSection } from "../GameCoverSection";
+import { GameHeadSection } from "../GameHeadSection";
 
 interface SectionProps {
   editor: GameEditor;
@@ -155,12 +157,13 @@ export function StorySection({ editor, shows }: SectionProps) {
   );
 }
 
-/** Look: the pictures' style, the cover, and the page the game is played in. */
+/** Look: the pictures' style, the cover, the character's head, and the page the game is played in. */
 export function LookSection({ editor, shows }: SectionProps) {
   const { t } = useTranslation("common");
   const { values, set, rights } = editor;
   const problem = useProblemText(editor);
   const themeOptions = useThemeOptions(values.theme);
+  const talkingHead = useTalkingHead(values.genre);
   return (
     <Stack gap="lg">
       {shows("imageStyle") && (
@@ -181,6 +184,12 @@ export function LookSection({ editor, shows }: SectionProps) {
         <Label>{t("games.cover.title")}</Label>
         <GameCoverSection game={editor.creating ? undefined : editor.game} mayEdit={rights.card} />
       </Stack>
+      {talkingHead && !editor.creating && editor.game?.mayEditAvatar && (
+        <Stack gap={4}>
+          <Label>{t("games.head.title")}</Label>
+          <GameHeadSection gameId={editor.game.id} />
+        </Stack>
+      )}
       <ChangedField changed={editor.changed("theme")}>
         <Select
           label={t("games.editFields.theme")}

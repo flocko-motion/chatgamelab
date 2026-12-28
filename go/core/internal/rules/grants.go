@@ -78,6 +78,10 @@ const (
 	// GameSettings is who is behind a game: workshop, organisation, payer,
 	// creator.
 	GameSettings Entity = "game settings"
+	// GameAvatar is the heads a game's live characters speak through. Seeing
+	// them is reading the card; changing them is a right of its own, as an
+	// uploaded head can show anything.
+	GameAvatar Entity = "game avatar"
 
 	// Session is a game being played: its story, state and insights.
 	Session Entity = "session"

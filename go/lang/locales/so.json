@@ -1109,6 +1109,22 @@
         "discussion": "Doodwadaag",
         "npc": "Dabeecad"
       },
+      "head": {
+        "choose": "Dooro fayl",
+        "chosen": "Kani waa horu-eegis. Ciyaartoydu waxay madaxan arki doonaan oo keliya markaad xaqiijiso. Markaas isla markiiba waa la kaydinayaa.",
+        "keep": "Hayso",
+        "loading": "Madaxa waa la soo rarayaa…",
+        "noPreview": "Horu-eegista halkan laguma muujin karo. Weli waad beddeli kartaa madaxa.",
+        "none": "Wada-hadalka codka ah, jilaagu wuxuu u muuqan karaa madax bushimaha dhaqaajiya. Waxaad jilaaga siin kartaa mid u gaar ah: fayl .ply ah oo sawir laga sameeyay.",
+        "own": "Madaxani wuxuu u hadlaa jilaaga wada-hadalka codka ah.",
+        "previewAlt": "Horu-eegista madaxa hadlaya",
+        "remove": "Ka saar madaxa",
+        "removeConfirm": "Ma ka saartaa madaxan? Si aad kan u soo celiso, waxaad u baahan doontaa faylkiisa.",
+        "replace": "Dooro fayl kale",
+        "talk": "Ka hadalsii (cod la'aan)",
+        "title": "Madax hadlaya",
+        "use": "Isticmaal madaxan"
+      },
       "importExport": {
         "coverFailed": "Ciyaarta waa la soo geliyay, laakiin sawirka daboolka lama hubin karin. Mid cusub ayaad ku sawiri kartaa tifaftiraha.",
         "coverNoKey": "Ciyaarta waxaa la soo geliyay iyada oo aan lahayn sawirka daboolka: hubinta daboolku waxay u baahan tahay furaha API-ga.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Magacu aad buu u dheer yahay. Fadlan dooro mid ka gaaban.",
     "network": "Khalad shabakad. Fadlan hubi xiriirkaaga.",
     "noApiKey": "Fure API looma hayo ciyaartan. Waxaa laga yaabaa in kafaala-qaadaha ciyaartu furahiisa ka saaray, ama aad u baahan tahay inaad dejiso furahaaga API.",
+    "notAHead": "Faylkani maaha madax jilaa. Fadlan dooro fayl .ply ah oo kale.",
     "notFound": "Khayraadka la codsaday lama helin.",
     "orgVerificationRequired": "Ururkaaga OpenAI wuxuu u baahan yahay xaqiijin si loo isticmaalo sifooyinka abuurista sawirka. Fadlan xaqiiji: https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Ururkaaga waa la hakiyay. Xogtaadu way sii jiraysaa.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Dejinta Workshop"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Xawaaraha xiritaanka",
-      "head": "Madaxa",
-      "jawGain": "Daanka marka codku hooseeyo",
-      "jawMax": "Furitaanka ugu badan ee daanka",
-      "leadMs": "Dib-u-dhaca codka (ms)",
-      "openRate": "Xawaaraha furitaanka",
-      "reset": "Dib u deji",
-      "scale": "Xoogga bushimaha",
-      "softness": "Isku-darka qaababka",
-      "title": "Bushimaha avatar-ka"
-    },
     "blocks": {
       "adapted-style": "Qaab",
       "cast": "U qoondee codadka",

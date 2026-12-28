@@ -1109,6 +1109,22 @@
         "discussion": "Debate",
         "npc": "Personaje"
       },
+      "head": {
+        "choose": "Elegir un archivo",
+        "chosen": "Esto es una vista previa. Quienes juegan solo verán esta cabeza cuando la confirmes. Entonces se guarda al instante.",
+        "keep": "Conservarla",
+        "loading": "Cargando la cabeza…",
+        "noPreview": "La vista previa no se puede mostrar aquí. Aun así, puedes cambiar la cabeza.",
+        "none": "En una conversación hablada, el personaje puede aparecer como una cabeza que mueve los labios. Puedes darle al personaje la suya: un archivo .ply creado a partir de una imagen.",
+        "own": "Esta cabeza habla por el personaje en una conversación hablada.",
+        "previewAlt": "Vista previa de la cabeza parlante",
+        "remove": "Quitar la cabeza",
+        "removeConfirm": "¿Quitar esta cabeza? Para recuperar esta, necesitarás su archivo.",
+        "replace": "Elegir otro archivo",
+        "talk": "Hacer que hable (sin sonido)",
+        "title": "Cabeza parlante",
+        "use": "Usar esta cabeza"
+      },
       "importExport": {
         "coverFailed": "El juego se ha importado, pero no se ha podido comprobar su portada. Puedes hacer que se genere una nueva en el editor.",
         "coverNoKey": "El juego se ha importado sin portada: para comprobar una portada se necesita una clave de API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "El nombre es demasiado largo. Elige uno más corto.",
     "network": "Error de red. Verifica tu conexión.",
     "noApiKey": "No hay una clave API disponible para este juego. El patrocinador puede haberla quitado o necesitas configurar tu propia clave.",
+    "notAHead": "Este archivo no es una cabeza para un personaje. Elige otro archivo .ply.",
     "notFound": "No se encontró el recurso solicitado.",
     "orgVerificationRequired": "Tu organización de OpenAI necesita verificación para usar la función de generación de imágenes. Verifica en https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Tu organización está suspendida. Tus datos se conservarán.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Configuración del taller"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Velocidad de cierre",
-      "head": "Cabeza",
-      "jawGain": "Mandíbula con sonidos suaves",
-      "jawMax": "Apertura máxima de la mandíbula",
-      "leadMs": "Retardo de la voz (ms)",
-      "openRate": "Velocidad de apertura",
-      "reset": "Restablecer",
-      "scale": "Intensidad de los labios",
-      "softness": "Fusión de formas",
-      "title": "Labios del avatar"
-    },
     "blocks": {
       "adapted-style": "Estilo",
       "cast": "Asignar voces",

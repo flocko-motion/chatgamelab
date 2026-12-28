@@ -1109,6 +1109,22 @@
         "discussion": "Väittely",
         "npc": "Hahmo"
       },
+      "head": {
+        "choose": "Valitse tiedosto",
+        "chosen": "Tämä on esikatselu. Pelaajat näkevät tämän pään vasta, kun vahvistat sen. Se tallennetaan silloin heti.",
+        "keep": "Säilytä",
+        "loading": "Päätä ladataan…",
+        "noPreview": "Esikatselua ei voi näyttää täällä. Voit silti vaihtaa pään.",
+        "none": "Puhutussa keskustelussa hahmo voi näkyä päänä, joka liikuttaa huuliaan. Voit antaa hahmolle oman pään: kuvasta tehdyn .ply-tiedoston.",
+        "own": "Tämä pää puhuu hahmon puolesta puhutussa keskustelussa.",
+        "previewAlt": "Puhuvan pään esikatselu",
+        "remove": "Poista pää",
+        "removeConfirm": "Poistetaanko tämä pää? Tämän pään palauttamiseen tarvitset sen tiedoston.",
+        "replace": "Valitse toinen tiedosto",
+        "talk": "Anna sen puhua (ilman ääntä)",
+        "title": "Puhuva pää",
+        "use": "Käytä tätä päätä"
+      },
       "importExport": {
         "coverFailed": "Peli tuotiin, mutta sen kansikuvaa ei voitu tarkistaa. Voit piirrättää uuden editorissa.",
         "coverNoKey": "Peli tuotiin ilman kansikuvaa: kansikuvan tarkistamiseen tarvitaan API-avain.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "Nimi on liian pitkä. Valitse lyhyempi nimi.",
     "network": "Verkkovirhe. Tarkista yhteytesi.",
     "noApiKey": "Tälle pelille ei ole saatavilla API-avainta. Sponsorin avain on ehkä poistettu tai sinun on määritettävä oma avain.",
+    "notAHead": "Tämä tiedosto ei ole hahmon pää. Valitse toinen .ply-tiedosto.",
     "notFound": "Pyydettyä resurssia ei löytynyt.",
     "orgVerificationRequired": "OpenAI-organisaatiosi tarvitsee vahvistuksen käyttääksesi kuvanluontia. Vahvista osoitteessa https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Organisaatiosi on jäädytetty. Tietosi säilytetään.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Työpaja-asetukset"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Sulkeutumisnopeus",
-      "head": "Pää",
-      "jawGain": "Leuka hiljaisissa äänissä",
-      "jawMax": "Leuan suurin avautuma",
-      "leadMs": "Äänen viive (ms)",
-      "openRate": "Avautumisnopeus",
-      "reset": "Palauta oletukset",
-      "scale": "Huulten voimakkuus",
-      "softness": "Muotojen sekoitus",
-      "title": "Avatarin huulet"
-    },
     "blocks": {
       "adapted-style": "Tyyli",
       "cast": "Äänien roolitus",

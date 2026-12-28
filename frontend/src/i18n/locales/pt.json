@@ -1109,6 +1109,22 @@
         "discussion": "Debate",
         "npc": "Personagem"
       },
+      "head": {
+        "choose": "Escolher um arquivo",
+        "chosen": "Esta é uma prévia. Quem joga só verá esta cabeça depois que você a confirmar. Ela é então salva na hora.",
+        "keep": "Manter",
+        "loading": "Carregando a cabeça…",
+        "noPreview": "A prévia não pode ser mostrada aqui. Ainda assim, você pode trocar a cabeça.",
+        "none": "Numa conversa falada, a personagem pode aparecer como uma cabeça que mexe os lábios. Você pode dar à personagem a dela: um arquivo .ply criado a partir de uma imagem.",
+        "own": "Esta cabeça fala pela personagem numa conversa falada.",
+        "previewAlt": "Prévia da cabeça falante",
+        "remove": "Remover a cabeça",
+        "removeConfirm": "Remover esta cabeça? Para trazer esta de volta, você precisará do arquivo dela.",
+        "replace": "Escolher outro arquivo",
+        "talk": "Fazer falar (sem som)",
+        "title": "Cabeça falante",
+        "use": "Usar esta cabeça"
+      },
       "importExport": {
         "coverFailed": "O jogo foi importado, mas não foi possível verificar sua capa. Você pode criar uma nova no editor.",
         "coverNoKey": "O jogo foi importado sem sua capa: para verificar uma capa, é necessária uma chave de API.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "O nome é muito longo. Escolha um nome mais curto.",
     "network": "Erro de rede. Verifique sua conexão.",
     "noApiKey": "Nenhuma chave de API está disponível para este jogo. O patrocinador pode ter removido a chave ou você precisa configurar a sua.",
+    "notAHead": "Este arquivo não é uma cabeça para uma personagem. Escolha outro arquivo .ply.",
     "notFound": "O recurso solicitado não foi encontrado.",
     "orgVerificationRequired": "Sua organização OpenAI precisa de verificação para usar o recurso de geração de imagens. Verifique em https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Sua organização está suspensa. Seus dados serão mantidos.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Configurações do Workshop"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Velocidade de fecho",
-      "head": "Cabeça",
-      "jawGain": "Maxilar com sons fracos",
-      "jawMax": "Abertura máxima do maxilar",
-      "leadMs": "Atraso da voz (ms)",
-      "openRate": "Velocidade de abertura",
-      "reset": "Repor",
-      "scale": "Intensidade dos lábios",
-      "softness": "Fusão das formas",
-      "title": "Lábios do avatar"
-    },
     "blocks": {
       "adapted-style": "Estilo",
       "cast": "Atribuir vozes",

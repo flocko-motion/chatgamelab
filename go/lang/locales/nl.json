@@ -1109,6 +1109,22 @@
         "discussion": "Debat",
         "npc": "Personage"
       },
+      "head": {
+        "choose": "Bestand kiezen",
+        "chosen": "Dit is een voorbeeld. Spelers zien dit hoofd pas als je het bevestigt. Het wordt dan meteen opgeslagen.",
+        "keep": "Behouden",
+        "loading": "Hoofd wordt geladen…",
+        "noPreview": "Het voorbeeld kan hier niet worden getoond. Je kunt het hoofd toch wijzigen.",
+        "none": "In een gesproken gesprek kan het personage verschijnen als een hoofd dat de lippen beweegt. Je kunt het personage een eigen hoofd geven: een .ply-bestand dat van een afbeelding is gemaakt.",
+        "own": "Dit hoofd spreekt voor het personage in een gesproken gesprek.",
+        "previewAlt": "Voorbeeld van het pratende hoofd",
+        "remove": "Hoofd verwijderen",
+        "removeConfirm": "Dit hoofd verwijderen? Om dit hoofd terug te halen heb je het bestand ervan nodig.",
+        "replace": "Ander bestand kiezen",
+        "talk": "Laten praten (zonder geluid)",
+        "title": "Pratend hoofd",
+        "use": "Dit hoofd gebruiken"
+      },
       "importExport": {
         "coverFailed": "Het spel is geïmporteerd, maar de omslag kon niet worden gecontroleerd. Je kunt in de editor een nieuwe laten tekenen.",
         "coverNoKey": "Het spel is zonder omslag geïmporteerd: voor het controleren van een omslag is een API-sleutel nodig.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "De naam is te lang. Kies een kortere naam.",
     "network": "Netwerkfout. Controleer je verbinding.",
     "noApiKey": "Er is geen API-sleutel beschikbaar voor deze game. De sponsor heeft zijn sleutel mogelijk verwijderd of je moet je eigen sleutel configureren.",
+    "notAHead": "Dit bestand is geen hoofd voor een personage. Kies een ander .ply-bestand.",
     "notFound": "De gevraagde resource is niet gevonden.",
     "orgVerificationRequired": "Je OpenAI-organisatie moet worden geverifieerd om de beeldgeneratiefunctie te gebruiken. Verifieer via https://platform.openai.com/settings/organization/general.",
     "organisationSuspended": "Je organisatie is opgeschort. Je gegevens blijven bewaard.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Workshopinstellingen"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Sluitsnelheid",
-      "head": "Hoofd",
-      "jawGain": "Kaak bij zachte klanken",
-      "jawMax": "Grootste kaakopening",
-      "leadMs": "Vertraging van de stem (ms)",
-      "openRate": "Openingssnelheid",
-      "reset": "Standaardwaarden",
-      "scale": "Sterkte van de lippen",
-      "softness": "Overvloeien van vormen",
-      "title": "Lippen van de avatar"
-    },
     "blocks": {
       "adapted-style": "Stijl",
       "cast": "Stemmen casten",

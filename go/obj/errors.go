@@ -54,6 +54,7 @@ const (
 	ErrCodeCoverUnsigned = "cover_unsigned" // the picture carries no ChatGameLab signature
 	ErrCodeNotAPicture   = "not_a_picture"  // the upload is no PNG or JPEG
 	ErrCodeFileTooLarge  = "file_too_large"
+	ErrCodeNotAHead      = "not_a_head" // the upload is no head for a live character
 
 	// A session shared with its feedback (api: sessionTexts)
 	ErrCodeSessionNotShareable = "session_not_shareable" // the session cannot be loaded now

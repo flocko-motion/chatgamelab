@@ -212,6 +212,37 @@ func (s *PermissionMatrixTestSuite) TestGames() {
 	})
 }
 
+// The heads of a game's live characters (#745): an admin uploads and removes
+// them on every game, head and staff on their organisation's. Nobody else
+// does, not even on a game of their own. Whoever reads the game sees them.
+func (s *PermissionMatrixTestSuite) TestGameAvatars() {
+	w := s.w
+	head := testutil.AvatarHead()
+	set := func(id string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { return c.SetGameAvatar(id, "character", head) }
+	}
+	see := func(id string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { _, err := c.GameAvatar(id, "character"); return err }
+	}
+	remove := func(id string) func(*testutil.UserClient) error {
+		return func(c *testutil.UserClient) error { return c.RemoveGameAvatar(id, "character") }
+	}
+	s.check([]cell{
+		{"give an individual's private game a head", []string{"admin"}, set(w.gIndivPriv)},
+		{"see it", []string{"admin", "indiv"}, see(w.gIndivPriv)},
+		{"remove it", []string{"admin"}, remove(w.gIndivPriv)},
+		{"give an individual's public game a head", []string{"admin"}, set(w.gIndivPub)},
+		{"remove it", []string{"admin"}, remove(w.gIndivPub)},
+
+		{"give a guest's game in workshop A a head", []string{"admin", "headA", "staffA"}, set(w.gGuestA)},
+		{"see it", []string{"admin", "headA", "staffA", "guestA", "indivA"}, see(w.gGuestA)},
+		{"remove it", []string{"admin", "headA", "staffA"}, remove(w.gGuestA)},
+
+		{"give staff A's game a head", []string{"admin", "headA", "staffA"}, set(w.gStaffA)},
+		{"remove it", []string{"admin", "headA", "staffA"}, remove(w.gStaffA)},
+	})
+}
+
 func (s *PermissionMatrixTestSuite) TestWorkshops() {
 	w := s.w
 	workshopA := func() string {

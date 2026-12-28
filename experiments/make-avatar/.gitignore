@@ -1,0 +1,5 @@
+# Model weights, virtualenv and other downloads
+.cache/
+__pycache__/
+# Heads and pictures as they are made; the ones we keep are in heads/ and portraits/
+out/

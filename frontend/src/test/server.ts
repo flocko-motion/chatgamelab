@@ -68,3 +68,10 @@ window.matchMedia ??= (query) =>
     addListener: () => {},
     removeListener: () => {},
   }) as unknown as MediaQueryList;
+
+// Nor does it watch sizes, which Mantine's lists do.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};

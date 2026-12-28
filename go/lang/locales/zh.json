@@ -1109,6 +1109,22 @@
         "discussion": "辩论",
         "npc": "角色"
       },
+      "head": {
+        "choose": "选择文件",
+        "chosen": "这是预览。只有在你确认后，玩家才会看到这个头部。确认后会立即保存。",
+        "keep": "保留",
+        "loading": "正在加载头部……",
+        "noPreview": "此处无法显示预览。你仍然可以更换头部。",
+        "none": "在语音对话中，角色可以显示为一个嘴唇会动的头部。你可以给角色一个专属头部：由图片制作的 .ply 文件。",
+        "own": "在语音对话中，由这个头部代表角色说话。",
+        "previewAlt": "会说话的头部预览",
+        "remove": "移除头部",
+        "removeConfirm": "要移除这个头部吗？要恢复它，你需要它的文件。",
+        "replace": "选择其他文件",
+        "talk": "让它说话（无声音）",
+        "title": "会说话的头部",
+        "use": "使用这个头部"
+      },
       "importExport": {
         "coverFailed": "游戏已导入，但无法检查其封面。你可以在编辑器中绘制一张新的封面。",
         "coverNoKey": "游戏已在没有封面的情况下导入：检查封面需要 API 密钥。",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "名称过长，请使用更短的名称。",
     "network": "网络错误，请检查你的连接。",
     "noApiKey": "此游戏没有可用 API 密钥。赞助者可能移除了密钥，或者你需要配置自己的密钥。",
+    "notAHead": "这个文件不是角色的头部。请选择其他 .ply 文件。",
     "notFound": "未找到请求的资源。",
     "orgVerificationRequired": "你的 OpenAI 组织需要验证才能使用图像生成功能。请前往 https://platform.openai.com/settings/organization/general 验证。",
     "organisationSuspended": "你的组织已暂停。你的数据会保留。",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "工作坊设置"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "闭合速度",
-      "head": "头部",
-      "jawGain": "轻声时的下颌",
-      "jawMax": "下颌最大张开幅度",
-      "leadMs": "声音延迟（毫秒）",
-      "openRate": "张开速度",
-      "reset": "重置",
-      "scale": "嘴唇动作强度",
-      "softness": "口型融合",
-      "title": "虚拟形象的嘴唇"
-    },
     "blocks": {
       "adapted-style": "风格",
       "cast": "分配声音",

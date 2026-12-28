@@ -193,6 +193,10 @@ const ERROR_CODE_I18N_MAP: Record<
     titleKey: "errors:titles.validation",
     messageKey: "errors:callbackOffSite",
   },
+  [ErrorCodes.NOT_A_HEAD]: {
+    titleKey: "errors:titles.validation",
+    messageKey: "errors:notAHead",
+  },
   [ErrorCodes.NETWORK_ERROR]: {
     titleKey: "errors:titles.network",
     messageKey: "errors:network",
@@ -225,6 +229,7 @@ function getErrorColor(errorCode: string | null): "red" | "orange" {
     case ErrorCodes.PAGE_URL_INVALID:
     case ErrorCodes.CALLBACK_URL_INVALID:
     case ErrorCodes.CALLBACK_OFF_SITE:
+    case ErrorCodes.NOT_A_HEAD:
       return "orange";
     default:
       return "red";

@@ -1109,6 +1109,22 @@
         "discussion": "Münazara",
         "npc": "Karakter"
       },
+      "head": {
+        "choose": "Dosya seç",
+        "chosen": "Bu bir önizlemedir. Oyuncular bu kafayı ancak siz onayladıktan sonra görür. O zaman hemen kaydedilir.",
+        "keep": "Sakla",
+        "loading": "Kafa yükleniyor…",
+        "noPreview": "Önizleme burada gösterilemiyor. Kafayı yine de değiştirebilirsiniz.",
+        "none": "Sesli bir sohbette karakter, dudaklarını oynatan bir kafa olarak görünebilir. Karaktere kendi kafasını verebilirsiniz: bir görselden oluşturulmuş bir .ply dosyası.",
+        "own": "Sesli sohbette karakter adına bu kafa konuşur.",
+        "previewAlt": "Konuşan kafanın önizlemesi",
+        "remove": "Kafayı kaldır",
+        "removeConfirm": "Bu kafa kaldırılsın mı? Bunu geri getirmek için dosyasına ihtiyacınız olacak.",
+        "replace": "Başka bir dosya seç",
+        "talk": "Konuştur (sessiz)",
+        "title": "Konuşan kafa",
+        "use": "Bu kafayı kullan"
+      },
       "importExport": {
         "coverFailed": "Oyun içe aktarıldı, ancak kapak görseli kontrol edilemedi. Düzenleyicide yeni bir tane çizdirebilirsin.",
         "coverNoKey": "Oyun kapak görseli olmadan içe aktarıldı: Bir kapak görselini kontrol etmek için API anahtarı gerekir.",
@@ -2297,6 +2313,7 @@
     "nameTooLong": "İsim çok uzun. Lütfen daha kısa bir isim seçin.",
     "network": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
     "noApiKey": "Bu oyun için API anahtarı yok. Sponsor anahtarını kaldırmış olabilir veya kendi API anahtarınızı eklemeniz gerekebilir.",
+    "notAHead": "Bu dosya bir karakter kafası değil. Lütfen başka bir .ply dosyası seçin.",
     "notFound": "İstenen kaynak bulunamadı.",
     "orgVerificationRequired": "OpenAI organizasyonunuzun görsel üretimi kullanabilmesi için doğrulanması gerekiyor. Lütfen https://platform.openai.com/settings/organization/general adresinden doğrulayın.",
     "organisationSuspended": "Kuruluşunuz askıya alındı. Verileriniz korunur.",
@@ -2441,18 +2458,6 @@
     "workshopSettings": "Atölye Ayarları"
   },
   "playbackEngine": {
-    "avatar": {
-      "closeRate": "Kapanma hızı",
-      "head": "Kafa",
-      "jawGain": "Kısık seslerde çene",
-      "jawMax": "Çenenin en geniş açılması",
-      "leadMs": "Ses gecikmesi (ms)",
-      "openRate": "Açılma hızı",
-      "reset": "Sıfırla",
-      "scale": "Dudak hareketinin gücü",
-      "softness": "Biçimlerin karışımı",
-      "title": "Avatarın dudakları"
-    },
     "blocks": {
       "adapted-style": "Stil",
       "cast": "Sesleri seç",
