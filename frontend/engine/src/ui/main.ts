@@ -251,6 +251,7 @@ hearPlatform((message) => {
 const insights = new Insights({
   switch: required<HTMLButtonElement>("#insights-switch"),
   label: required<HTMLElement>("#insights-label"),
+  hide: required<HTMLButtonElement>("#insights-hide"),
   panel: required<HTMLElement>("#insights"),
   runsTitle: required<HTMLElement>("#runs-title"),
   runs: required<HTMLOListElement>("#runs"),

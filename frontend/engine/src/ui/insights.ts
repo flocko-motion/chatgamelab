@@ -1,7 +1,7 @@
 /**
  * Insights: the workings of the game beside it, for every player. A switch in
- * the game's Settings opens and closes them, remembered per browser; they start
- * closed. On a wide screen they are a side panel with the pipeline and the
+ * the game's Settings opens and closes them, and a cross on them closes them
+ * too, remembered per browser; they start closed. On a wide screen they are a side panel with the pipeline and the
  * details; on a phone a bottom pane with a feed of the blocks that ran, each
  * opening its details full screen. Which of the two shows is the stylesheet's
  * business, by the screen's width; this only keeps the state both read.
@@ -13,6 +13,8 @@ import { blockLabel, text } from "../texts.js";
 export interface InsightsElements {
   switch: HTMLButtonElement;
   label: HTMLElement;
+  /** The cross on the Insights themselves. */
+  hide: HTMLButtonElement;
   panel: HTMLElement;
   runsTitle: HTMLElement;
   runs: HTMLOListElement;
@@ -44,6 +46,7 @@ export class Insights {
     private readonly handlers: InsightsHandlers,
   ) {
     elements.switch.addEventListener("click", () => this.#setOpen(!this.#open(), true));
+    elements.hide.addEventListener("click", () => this.#setOpen(false, true));
     elements.close.addEventListener("click", () => {
       this.#setDetail(false);
       handlers.onClose();
@@ -54,8 +57,10 @@ export class Insights {
 
   /** Says the texts again, in the language now in use. */
   relabel(): void {
-    const { label, runsTitle, close } = this.elements;
+    const { label, hide, runsTitle, close } = this.elements;
     label.textContent = text("insights.label");
+    hide.setAttribute("aria-label", `${text("insights.label")}: ${text("insights.close")}`);
+    hide.title = text("insights.close");
     runsTitle.textContent = text("insights.feed");
     close.setAttribute("aria-label", text("insights.close"));
     close.title = text("insights.close");

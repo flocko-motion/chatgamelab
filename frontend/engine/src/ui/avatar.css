@@ -3,7 +3,7 @@
 .avatar[hidden] { display: none; }
 .avatar {
   position: absolute;
-  inset: 0 0 var(--dock-height);
+  inset: 0;
   z-index: 0;
   pointer-events: none;
 }
@@ -11,6 +11,33 @@ main.avatared .scene-area .standing-image img {
   filter: blur(18px) brightness(0.7);
   transform: scale(1.1);
 }
+
+/* The bar floats over the avatar as dark glass, no wider than what it holds, in
+   every theme: a theme's own bar would stand before the avatar as a block. */
+main.avatared .scene-dock .inline-input {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  background: rgb(15 15 20 / 0.45);
+  backdrop-filter: blur(14px);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  outline: 0;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.3);
+  clip-path: none;
+}
+main.avatared .scene-dock .inline-input::before { content: none; }
+main.avatared .scene-dock .inline-input.keyboard-open { width: 100%; }
+main.avatared .scene-dock .audio-control[data-state] .audio-label { color: inherit; }
+main.avatared .scene-dock .audio-control[data-state="paused"] .audio-button { border-color: rgb(255 255 255 / 0.45); }
+main.avatared .scene-dock .input-wrap input {
+  color: inherit;
+  background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 2rem;
+}
+main.avatared .scene-dock .input-wrap input::placeholder { color: inherit; }
 
 /* A press on the scene enlarges it, and the next one puts it back. */
 main.avatared .scene-area { cursor: zoom-in; }
