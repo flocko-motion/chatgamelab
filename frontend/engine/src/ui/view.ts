@@ -95,6 +95,9 @@ export interface ViewHandlers {
 
 type Scope = keyof TextEffectScope;
 
+/** What can fill the screen: a picture, or the scene with the avatar in it. */
+type Enlarged = "picture" | "scene";
+
 /** What the audio control says the conversation is doing. */
 const AUDIO_LABEL: Record<AudioState, TextKey> = {
   live: "talk.live",
@@ -162,6 +165,9 @@ export class View {
   /** The player's lines in a live conversation, which fill in as they are heard. */
   #liveLines = new Map<number, HTMLElement>();
   #flowchart: Flowchart;
+  #enlarged: Enlarged | null = null;
+  /** What holds the whole screen at the view's wish. */
+  #screen: HTMLElement | null = null;
 
   constructor(
     private readonly elements: ViewElements,
@@ -176,12 +182,19 @@ export class View {
     );
     // The enlarged picture closes on a click anywhere, or on Escape; leaving
     // the screen-filling view the browser's own way closes it too.
-    elements.lightbox.addEventListener("click", () => this.#shrink());
+    elements.lightbox.addEventListener("click", () => this.shrink());
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") this.#shrink();
+      if (event.key === "Escape") this.shrink();
     });
     document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement) this.#showLightbox(false);
+      if (!document.fullscreenElement) this.#showEnlarged(null);
+    });
+    // With the avatar up, a press anywhere but on the controls enlarges the
+    // whole scene, and the next one puts it back.
+    elements.sceneArea.addEventListener("click", (event) => {
+      if (elements.dock.contains(event.target as Node)) return;
+      if (this.#enlarged === "scene") this.shrink();
+      else if (this.#avatared) this.#enlargeScene();
     });
     this.#watchDock();
     this.setTheme(this.#theme, this.#preset);
@@ -532,11 +545,16 @@ export class View {
     picture.tabIndex = 0;
     picture.setAttribute("role", "button");
     picture.setAttribute("aria-label", text("picture.enlarge"));
-    picture.addEventListener("click", () => this.#enlarge(src));
+    // With the avatar up, the press is the scene's (see the constructor).
+    picture.addEventListener("click", () => {
+      if (!this.#avatared && this.#enlarged === null) this.#enlarge(src);
+    });
     picture.addEventListener("keydown", (event) => {
       if (event.key !== "Enter" && event.key !== " ") return;
+      // In the enlarged scene, Space is for talking.
+      if (event.key === " " && this.#enlarged === "scene") return;
       event.preventDefault();
-      this.#enlarge(src);
+      picture.click();
     });
     frame.replaceChildren(picture);
     frame.hidden = false;
@@ -696,26 +714,58 @@ export class View {
     const lightbox = this.elements.lightbox;
     const image = lightbox.querySelector("img");
     if (image) image.src = src;
-    this.#showLightbox(true);
-    // A page embedding the game may not allow it, and a phone may not offer
-    // it for a picture: the frame-filling view stays either way.
-    if (document.fullscreenEnabled && !document.fullscreenElement) {
-      lightbox.requestFullscreen().catch(() => {});
-    }
+    this.#showEnlarged("picture");
+    this.#fillScreen(lightbox);
   }
 
-  /** Closes the enlarged picture, and the whole screen it asked for. */
-  #shrink(): void {
-    const lightbox = this.elements.lightbox;
-    this.#showLightbox(false);
-    if (document.fullscreenElement === lightbox) document.exitFullscreen().catch(() => {});
+  /**
+   * Shows the scene as large as the screen allows, with the avatar, the
+   * subtitles and the controls. The whole page takes the screen, so nothing
+   * moves in it and whatever opens over the game is still seen.
+   */
+  #enlargeScene(): void {
+    this.#showEnlarged("scene");
+    this.#fillScreen(document.documentElement);
   }
 
-  /** Shows or hides the enlarged picture, telling the page once per change. */
-  #showLightbox(open: boolean): void {
-    if (this.elements.lightbox.hidden === !open) return;
-    this.elements.lightbox.hidden = !open;
-    this.handlers.onEnlarged(open);
+  /**
+   * Asks for the whole screen. A page embedding the game may not allow it, and
+   * a phone may not offer it: the frame-filling view stays either way.
+   */
+  #fillScreen(element: HTMLElement): void {
+    if (!document.fullscreenEnabled || document.fullscreenElement) return;
+    element.requestFullscreen().then(
+      () => {
+        this.#screen = element;
+        // Put away again before the browser had answered.
+        if (this.#enlarged === null) this.#leaveScreen();
+      },
+      () => {},
+    );
+  }
+
+  /** Puts away what is enlarged, and the whole screen it asked for. */
+  shrink(): void {
+    this.#showEnlarged(null);
+    this.#leaveScreen();
+  }
+
+  #leaveScreen(): void {
+    if (this.#screen && document.fullscreenElement === this.#screen) document.exitFullscreen().catch(() => {});
+    this.#screen = null;
+  }
+
+  get #avatared(): boolean {
+    return this.elements.root.classList.contains("avatared");
+  }
+
+  /** Shows what is enlarged, or nothing, telling the page once per change. */
+  #showEnlarged(what: Enlarged | null): void {
+    if (this.#enlarged === what) return;
+    this.#enlarged = what;
+    this.elements.lightbox.hidden = what !== "picture";
+    document.body.classList.toggle("scene-enlarged", what === "scene");
+    this.handlers.onEnlarged(what !== null);
   }
 
   #append(child: HTMLElement): void {
