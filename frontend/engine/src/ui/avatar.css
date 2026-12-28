@@ -11,3 +11,19 @@ main.avatared .scene-area .standing-image img {
   filter: blur(18px) brightness(0.7);
   transform: scale(1.1);
 }
+
+/* A press on the scene enlarges it, and the next one puts it back. */
+main.avatared .scene-area { cursor: zoom-in; }
+.scene-enlarged .scene-area,
+.scene-enlarged .scene-area .standing-image img { cursor: zoom-out; }
+main .scene-area .scene-dock { cursor: auto; }
+
+/* The scene enlarged: everything around it gives way, and it fills the page. */
+body.scene-enlarged {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+body.scene-enlarged > #split,
+body.scene-enlarged > aside,
+body.scene-enlarged main > .game-header,
+body.scene-enlarged main > .statusbar { display: none; }
