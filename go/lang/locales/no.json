@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Velg en fil",
-        "chosen": "Dette er en forhåndsvisning. Spillerne ser ikke dette hodet før du bekrefter det. Da lagres det med en gang.",
+        "empty": "Dette nettstedet har ingen hoder ennå.",
+        "hint": "I en muntlig samtale kan figuren vises som et hode som beveger leppene.",
         "keep": "Behold det",
         "loading": "Laster inn hodet…",
-        "noPreview": "Forhåndsvisningen kan ikke vises her. Du kan likevel endre hodet.",
-        "none": "I en muntlig samtale kan figuren vises som et hode som beveger leppene. Du kan gi figuren sitt eget: en .ply-fil laget av et bilde.",
-        "own": "Dette hodet snakker for figuren i en muntlig samtale.",
+        "noPreview": "Forhåndsvisningen kan ikke vises her.",
+        "nobody": "Ikke noe hode",
         "previewAlt": "Forhåndsvisning av det snakkende hodet",
         "remove": "Fjern hodet",
         "removeConfirm": "Vil du fjerne dette hodet? For å få dette tilbake trenger du filen.",
         "replace": "Velg en annen fil",
         "talk": "La det snakke (uten lyd)",
-        "title": "Snakkende hode",
-        "use": "Bruk dette hodet"
+        "title": "Snakkende hode"
       },
       "importExport": {
         "coverFailed": "Spillet ble importert, men galleribildet kunne ikke kontrolleres. Du kan tegne et nytt i redigeringsverktøyet.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisasjon",
       "profile": "Profil",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Spill som bruker det: {{number}}",
+      "needsPreview": "Uten forhåndsvisningen kan ikke hodet lagres.",
+      "upload": "Last opp hode"
     },
     "help": "Hjelp",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashbord",
     "games": "Spill",
     "groups": "Grupper",
+    "heads": "Snakkende hoder",
     "mainMenu": "Hovedmeny",
     "manageOrganizations": "Administrer organisasjoner",
     "manageUsers": "Administrer brukere",

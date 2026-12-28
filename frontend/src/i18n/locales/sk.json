@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Vybrať súbor",
-        "chosen": "Toto je náhľad. Hráči túto hlavu uvidia, až keď ju potvrdíte. Potom sa hneď uloží.",
+        "empty": "Na tejto stránke zatiaľ nie sú žiadne hlavy.",
+        "hint": "V hovorenom rozhovore sa postava môže zobraziť ako hlava, ktorá hýbe perami.",
         "keep": "Ponechať",
         "loading": "Hlava sa načítava…",
-        "noPreview": "Náhľad sa tu nedá zobraziť. Hlavu môžete napriek tomu zmeniť.",
-        "none": "V hovorenom rozhovore sa postava môže zobraziť ako hlava, ktorá hýbe perami. Postave môžete dať jej vlastnú: súbor .ply vytvorený z obrázka.",
-        "own": "Táto hlava hovorí za postavu v hovorenom rozhovore.",
+        "noPreview": "Náhľad sa tu nedá zobraziť.",
+        "nobody": "Bez hlavy",
         "previewAlt": "Náhľad hovoriacej hlavy",
         "remove": "Odstrániť hlavu",
         "removeConfirm": "Odstrániť túto hlavu? Na jej vrátenie budete potrebovať jej súbor.",
         "replace": "Vybrať iný súbor",
         "talk": "Nechať hovoriť (bez zvuku)",
-        "title": "Hovoriaca hlava",
-        "use": "Použiť túto hlavu"
+        "title": "Hovoriaca hlava"
       },
       "importExport": {
         "coverFailed": "Hra bola importovaná, ale titulný obrázok sa nepodarilo skontrolovať. V editore môžeš vytvoriť nový.",
@@ -1322,6 +1321,11 @@
       "organization": "Organizácia",
       "profile": "Profil",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Hry, ktoré ju používajú: {{number}}",
+      "needsPreview": "Bez náhľadu sa hlava nedá uložiť.",
+      "upload": "Nahrať hlavu"
     },
     "help": "Pomoc",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashboard",
     "games": "Hry",
     "groups": "Skupiny",
+    "heads": "Hovoriace hlavy",
     "mainMenu": "Hlavná ponuka",
     "manageOrganizations": "Spravovať organizácie",
     "manageUsers": "Spravovať používateľov",

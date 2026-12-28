@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Fájl kiválasztása",
-        "chosen": "Ez egy előnézet. A játékosok csak akkor látják ezt a fejet, ha megerősíted. Ekkor azonnal mentésre kerül.",
+        "empty": "Ezen az oldalon még nincsenek fejek.",
+        "hint": "A szóbeli beszélgetésben a szereplő olyan fejként is megjelenhet, amely mozgatja az ajkait.",
         "keep": "Megtartom",
         "loading": "Fej betöltése…",
-        "noPreview": "Az előnézet itt nem jeleníthető meg. A fejet ettől még lecserélheted.",
-        "none": "A szóbeli beszélgetésben a szereplő olyan fejként is megjelenhet, amely mozgatja az ajkait. Adhatsz a szereplőnek sajátot: egy képből készült .ply fájlt.",
-        "own": "Ez a fej beszél a szereplő helyett a szóbeli beszélgetésben.",
+        "noPreview": "Az előnézet itt nem jeleníthető meg.",
+        "nobody": "Nincs fej",
         "previewAlt": "A beszélő fej előnézete",
         "remove": "Fej eltávolítása",
         "removeConfirm": "Eltávolítod ezt a fejet? A visszaállításához szükséged lesz a fájljára.",
         "replace": "Másik fájl kiválasztása",
         "talk": "Beszéljen (hang nélkül)",
-        "title": "Beszélő fej",
-        "use": "Ennek a fejnek a használata"
+        "title": "Beszélő fej"
       },
       "importExport": {
         "coverFailed": "A játék importálása sikerült, de a borítóját nem sikerült ellenőrizni. A szerkesztőben újat rajzoltathatsz.",
@@ -1322,6 +1321,11 @@
       "organization": "Szervezet",
       "profile": "Profil",
       "workshop": "Műhely"
+    },
+    "heads": {
+      "games": "Ezt használó játékok: {{number}}",
+      "needsPreview": "Az előnézet nélkül a fej nem menthető.",
+      "upload": "Fej feltöltése"
     },
     "help": "Súgó",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Irányítópult",
     "games": "Játékok",
     "groups": "Csoportok",
+    "heads": "Beszélő fejek",
     "mainMenu": "Főmenü",
     "manageOrganizations": "Szervezetek kezelése",
     "manageUsers": "Felhasználók kezelése",

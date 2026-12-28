@@ -258,6 +258,15 @@ export interface AvailableKey {
   source: string;
 }
 
+export interface AvatarResp {
+  games?: number;
+  /** @format uuid */
+  id: string;
+  /** @format date-time */
+  modifiedAt: string;
+  name: string;
+}
+
 export interface BeatRequest {
   ms: number;
 }
@@ -370,6 +379,14 @@ export interface CreateApiKeyReq {
   key: string;
   name: string;
   platform: string;
+}
+
+export interface CreateAvatarReq {
+  /** @format byte */
+  head: Blob;
+  name: string;
+  /** @format byte */
+  picture: Blob;
 }
 
 export interface CreateFeedbackFormReq {
@@ -490,6 +507,10 @@ export interface DeclarationView {
   hash: string;
   text: string;
   version: string;
+}
+
+export interface DeleteAvatarResp {
+  deleted: boolean;
 }
 
 export interface DevLoginReq {
@@ -716,6 +737,10 @@ export interface GameApiKeyStatusResp {
   available: boolean;
 }
 
+export interface GameAvatarsResp {
+  avatars: Record<string, string>;
+}
+
 export interface GameEmbedResp {
   embed?: GameEmbedView;
 }
@@ -825,7 +850,6 @@ export interface GameView {
   madeBy?: MadeBy;
   mayCopy: boolean;
   mayDelete: boolean;
-  mayEditAvatar: boolean;
   mayEditCard: boolean;
   mayEditContent: boolean;
   mayEditSettings: boolean;
@@ -1096,6 +1120,10 @@ export interface KeyShareViewPage {
 export interface Language {
   iso: string;
   label: string;
+}
+
+export interface ListAvatarsResp {
+  avatars: AvatarResp[];
 }
 
 export interface MadeBy {
@@ -1428,6 +1456,10 @@ export interface ParticipantMeta {
   createdAt: string;
 }
 
+export interface PickGameAvatarReq {
+  avatarId: string;
+}
+
 export interface PickThemeReq {
   description: string;
   genre: string;
@@ -1547,10 +1579,6 @@ export interface PublicWorkshopPlay {
   limit: number;
   remaining: number;
   token: string;
-}
-
-export interface RemoveGameAvatarResp {
-  removed: boolean;
 }
 
 export interface ResetEngineModelsReq {
@@ -1971,6 +1999,14 @@ export interface TranscriptLine {
 
 export interface UpdateApiKeyReq {
   name: string;
+}
+
+export interface UpdateAvatarReq {
+  /** @format byte */
+  head?: Blob;
+  name?: string;
+  /** @format byte */
+  picture?: Blob;
 }
 
 export interface UpdateFeedbackFormReq {
@@ -3166,6 +3202,114 @@ export class Api<
       }),
 
     /**
+     * @description any game may use any of them.
+     *
+     * @name GetApiAvatars
+     * @summary Lists the site's heads by name, for everyone signed in:
+     * @request GET:/api/avatars
+     * @secure
+     */
+    getApiAvatars: (params: RequestParams = {}) =>
+      this.request<ListAvatarsResp, Error>({
+        path: `/api/avatars`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description The head is an offset.ply as experiments/make-avatar writes it: one size, one header, every number in its range; the picture, how it looks, is a PNG of at most 1024 pixels a side. Either being something else is 400 not_a_head.
+     *
+     * @name PostApiAvatars
+     * @summary Gives the site a new head: an admin's (403 otherwise).
+     * @request POST:/api/avatars
+     * @secure
+     */
+    postApiAvatars: (data: CreateAvatarReq, params: RequestParams = {}) =>
+      this.request<AvatarResp, Error>({
+        path: `/api/avatars`,
+        method: "POST",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description The games that used it have none afterwards.
+     *
+     * @name DeleteApiAvatarsId
+     * @summary Deletes a head for good: an admin's (403 otherwise).
+     * @request DELETE:/api/avatars/{id}
+     * @secure
+     */
+    deleteApiAvatarsId: (id: string, params: RequestParams = {}) =>
+      this.request<DeleteAvatarResp, Error>({
+        path: `/api/avatars/${id}`,
+        method: "DELETE",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description it: an admin's (403 otherwise). What is missing stays; a new head comes with its picture, both checked as for a new one.
+     *
+     * @name PatchApiAvatarsId
+     * @summary Renames a head, or replaces it in every game that uses
+     * @request PATCH:/api/avatars/{id}
+     * @secure
+     */
+    patchApiAvatarsId: (
+      id: string,
+      data: UpdateAvatarReq,
+      params: RequestParams = {},
+    ) =>
+      this.request<AvatarResp, Error>({
+        path: `/api/avatars/${id}`,
+        method: "PATCH",
+        body: data,
+        secure: true,
+        type: "application/json",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name GetApiAvatarsIdHead
+     * @summary Serves a head's file, an offset.ply, to everyone signed in.
+     * @request GET:/api/avatars/{id}/head
+     * @secure
+     */
+    getApiAvatarsIdHead: (id: string, params: RequestParams = {}) =>
+      this.request<void, Error>({
+        path: `/api/avatars/${id}/head`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
+     * @description signed in. With ?v= (the head's modifiedAt) the answer may be cached for good.
+     *
+     * @name GetApiAvatarsIdPicture
+     * @summary Serves the picture of a head, a PNG, to everyone
+     * @request GET:/api/avatars/{id}/picture
+     * @secure
+     */
+    getApiAvatarsIdPicture: (id: string, params: RequestParams = {}) =>
+      this.request<void, Error>({
+        path: `/api/avatars/${id}/picture`,
+        method: "GET",
+        secure: true,
+        ...params,
+      }),
+
+    /**
      * @description Every PUBLIC_* environment variable, keyed by its full name. Read it in the frontend through config() from config.gen.ts.
      *
      * @name GetApiConfig
@@ -4175,10 +4319,27 @@ export class Api<
       }),
 
     /**
-     * @description had one. It takes mayEditAvatar (403 otherwise).
+     * @description whoever may see the game.
+     *
+     * @name GetApiGamesIdAvatars
+     * @summary Says which head each character of a game uses, to
+     * @request GET:/api/games/{id}/avatars
+     * @secure
+     */
+    getApiGamesIdAvatars: (id: string, params: RequestParams = {}) =>
+      this.request<GameAvatarsResp, Error>({
+        path: `/api/games/${id}/avatars`,
+        method: "GET",
+        secure: true,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description or not it had one. It takes mayEditCard (403 otherwise).
      *
      * @name DeleteApiGamesIdAvatarsCharacter
-     * @summary Takes a character's head away, whether or not it
+     * @summary Leaves a game's character without a head, whether
      * @request DELETE:/api/games/{id}/avatars/{character}
      * @secure
      */
@@ -4187,7 +4348,7 @@ export class Api<
       character: string,
       params: RequestParams = {},
     ) =>
-      this.request<RemoveGameAvatarResp, Error>({
+      this.request<GameAvatarsResp, Error>({
         path: `/api/games/${id}/avatars/${character}`,
         method: "DELETE",
         secure: true,
@@ -4196,42 +4357,26 @@ export class Api<
       }),
 
     /**
-     * @description to whoever may see the game: 404 for a game they may not see or a character without a head of its own.
-     *
-     * @name GetApiGamesIdAvatarsCharacter
-     * @summary Serves the head of a game's character, an offset.ply,
-     * @request GET:/api/games/{id}/avatars/{character}
-     * @secure
-     */
-    getApiGamesIdAvatarsCharacter: (
-      id: string,
-      character: string,
-      params: RequestParams = {},
-    ) =>
-      this.request<void, Error>({
-        path: `/api/games/${id}/avatars/${character}`,
-        method: "GET",
-        secure: true,
-        ...params,
-      }),
-
-    /**
-     * @description The body is an offset.ply as experiments/make-avatar writes it: one size, one header, every number in its range, or it is 400 not_a_head. It takes mayEditAvatar (403 otherwise). The character is a voice of the engine's genres (voiceSlots in /api/genres), such as character.
+     * @description takes mayEditCard (403 otherwise). The character is a voice of the engine's genres (voiceSlots in /api/genres), such as character.
      *
      * @name PutApiGamesIdAvatarsCharacter
-     * @summary Gives a game's character a new head.
+     * @summary Gives a game's character one of the site's heads. It
      * @request PUT:/api/games/{id}/avatars/{character}
      * @secure
      */
     putApiGamesIdAvatarsCharacter: (
       id: string,
       character: string,
+      data: PickGameAvatarReq,
       params: RequestParams = {},
     ) =>
-      this.request<void, Error>({
+      this.request<GameAvatarsResp, Error>({
         path: `/api/games/${id}/avatars/${character}`,
         method: "PUT",
+        body: data,
         secure: true,
+        type: "application/json",
+        format: "json",
         ...params,
       }),
 
@@ -5487,7 +5632,7 @@ export class Api<
       }),
 
     /**
-     * @description plays, an offset.ply, to whoever may play the session: 404 for a character without a head of its own.
+     * @description plays, an offset.ply, to whoever may play the session: 404 for a character without a head.
      *
      * @name GetApiSessionsIdAvatarsCharacter
      * @summary Serves the head of a character of the game a session

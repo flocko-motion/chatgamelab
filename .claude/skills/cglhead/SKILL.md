@@ -79,6 +79,7 @@ exact) and make the head with
 
 Tell the user who you chose and why, the path of the portrait, what falls
 short, and that `make -C experiments/make-avatar viewer` shows the head
-speaking. The file to upload in the game's editor is
-`experiments/make-avatar/out/<Name>.ply`. Don't upload it yourself. If the user wants to keep the head in
+speaking. The file an admin uploads in the admin area, under "Talking heads",
+is `experiments/make-avatar/out/<Name>.ply`; every game can then use it. Don't
+upload it yourself. If the user wants to keep the head in
 the repo, move it to `experiments/make-avatar/heads/`.

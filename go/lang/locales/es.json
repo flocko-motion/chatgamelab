@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Elegir un archivo",
-        "chosen": "Esto es una vista previa. Quienes juegan solo verán esta cabeza cuando la confirmes. Entonces se guarda al instante.",
+        "empty": "Este sitio aún no tiene cabezas.",
+        "hint": "En una conversación hablada, el personaje puede aparecer como una cabeza que mueve los labios.",
         "keep": "Conservarla",
         "loading": "Cargando la cabeza…",
-        "noPreview": "La vista previa no se puede mostrar aquí. Aun así, puedes cambiar la cabeza.",
-        "none": "En una conversación hablada, el personaje puede aparecer como una cabeza que mueve los labios. Puedes darle al personaje la suya: un archivo .ply creado a partir de una imagen.",
-        "own": "Esta cabeza habla por el personaje en una conversación hablada.",
+        "noPreview": "La vista previa no se puede mostrar aquí.",
+        "nobody": "Sin cabeza",
         "previewAlt": "Vista previa de la cabeza parlante",
         "remove": "Quitar la cabeza",
         "removeConfirm": "¿Quitar esta cabeza? Para recuperar esta, necesitarás su archivo.",
         "replace": "Elegir otro archivo",
         "talk": "Hacer que hable (sin sonido)",
-        "title": "Cabeza parlante",
-        "use": "Usar esta cabeza"
+        "title": "Cabeza parlante"
       },
       "importExport": {
         "coverFailed": "El juego se ha importado, pero no se ha podido comprobar su portada. Puedes hacer que se genere una nueva en el editor.",
@@ -1322,6 +1321,11 @@
       "organization": "Organización",
       "profile": "Perfil",
       "workshop": "Taller"
+    },
+    "heads": {
+      "games": "Juegos que la usan: {{number}}",
+      "needsPreview": "Sin la vista previa no se puede guardar la cabeza.",
+      "upload": "Subir cabeza"
     },
     "help": "Ayuda",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Panel",
     "games": "Juegos",
     "groups": "Grupos",
+    "heads": "Cabezas parlantes",
     "mainMenu": "Menú principal",
     "manageOrganizations": "Gestionar organizaciones",
     "manageUsers": "Gestionar usuarios",

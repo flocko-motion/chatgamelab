@@ -1,8 +1,10 @@
-import { engineRoot } from "@/features/play/playback";
+import { engineRoot } from "./engineRoot";
 
 /** A head as it shows: it can move its lips for some seconds, silently. */
 export interface HeadPreview {
   talk(): void;
+  /** A square PNG of the head at rest. */
+  picture(): Promise<Blob>;
   dispose(): void;
 }
 

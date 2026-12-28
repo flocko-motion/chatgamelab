@@ -82,8 +82,6 @@ func gameCardGates(ctx context.Context) db.V2GameCardsParams {
 		EditSettingsOwn:          granted(ctx, rules.Edit, rules.GameSettings, rules.Own),
 		EditSettingsOrganisation: granted(ctx, rules.Edit, rules.GameSettings, rules.OfOwnOrganisation),
 		EditSettingsEverywhere:   granted(ctx, rules.Edit, rules.GameSettings, rules.Everywhere),
-		EditAvatarOrganisation:   granted(ctx, rules.Edit, rules.GameAvatar, rules.OfOwnOrganisation),
-		EditAvatarEverywhere:     granted(ctx, rules.Edit, rules.GameAvatar, rules.Everywhere),
 
 		DeleteOwn:                  granted(ctx, rules.Delete, rules.GameCard, rules.Own),
 		DeleteOrganisationWorkshop: granted(ctx, rules.Delete, rules.GameCard, rules.OfOwnOrganisationsWorkshop),
@@ -341,6 +339,24 @@ func verifiedPageListScope(ctx context.Context) (all bool, org *uuid.UUID) {
 // and withdraws the approval: {Manage, VerifiedPage, Everywhere}.
 func mayApproveVerifiedPages(ctx context.Context) bool {
 	return granted(ctx, rules.Manage, rules.VerifiedPage, rules.Everywhere)
+}
+
+// mayListAvatars says whether the caller sees which heads the site has:
+// {List, Avatar, Everywhere}.
+func mayListAvatars(ctx context.Context) bool {
+	return granted(ctx, rules.List, rules.Avatar, rules.Everywhere)
+}
+
+// mayReadAvatars says whether the caller may open the site's heads and use
+// them for a game: {Read, Avatar, Everywhere}.
+func mayReadAvatars(ctx context.Context) bool {
+	return granted(ctx, rules.Read, rules.Avatar, rules.Everywhere)
+}
+
+// mayManageAvatars says whether the caller uploads, changes and deletes the
+// site's heads: {Manage, Avatar, Everywhere}.
+func mayManageAvatars(ctx context.Context) bool {
+	return granted(ctx, rules.Manage, rules.Avatar, rules.Everywhere)
 }
 
 // listFeedbackFormsGates opens V2FeedbackForms for a list: the rows by

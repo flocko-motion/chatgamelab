@@ -122,7 +122,6 @@ func gameCardOf(ctx context.Context, r db.V2GameCardsRow) *GameCard {
 		mayEditCard:     r.MayEditCard,
 		mayEditContent:  r.MayEditContent,
 		mayEditSettings: r.MayEditSettings,
-		mayEditAvatar:   r.MayEditAvatar,
 		mayCopy:         r.MayCopy,
 		mayShare:        r.MayShare,
 		mayPublish:      r.MayPublish,
@@ -263,7 +262,6 @@ type GameCard struct {
 	mayEditCard     bool
 	mayEditContent  bool
 	mayEditSettings bool
-	mayEditAvatar   bool
 	mayCopy         bool
 	mayShare        bool
 	mayPublish      bool
@@ -304,10 +302,6 @@ func (g *GameCard) MayEditContent() bool { return g.mayEditContent }
 // MayEditSettings says whether the caller may change who is behind the game:
 // {Edit, GameSettings}.
 func (g *GameCard) MayEditSettings() bool { return g.mayEditSettings }
-
-// MayEditAvatar says whether the caller may set and remove the heads of the
-// game's characters: {Edit, GameAvatar}.
-func (g *GameCard) MayEditAvatar() bool { return g.mayEditAvatar }
 
 // MayDelete says whether the caller may delete the game: {Delete, GameCard}.
 func (g *GameCard) MayDelete() bool { return g.mayDelete }

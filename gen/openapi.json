@@ -263,6 +263,30 @@
         ],
         "type": "object"
       },
+      "AvatarResp": {
+        "properties": {
+          "games": {
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "modifiedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "modifiedAt"
+        ],
+        "type": "object"
+      },
       "BeatRequest": {
         "properties": {
           "ms": {
@@ -632,6 +656,27 @@
         ],
         "type": "object"
       },
+      "CreateAvatarReq": {
+        "properties": {
+          "head": {
+            "format": "byte",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "picture": {
+            "format": "byte",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "head",
+          "picture"
+        ],
+        "type": "object"
+      },
       "CreateFeedbackFormReq": {
         "properties": {
           "leaveTrigger": {
@@ -984,6 +1029,17 @@
           "text",
           "consent",
           "hash"
+        ],
+        "type": "object"
+      },
+      "DeleteAvatarResp": {
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "deleted"
         ],
         "type": "object"
       },
@@ -1751,6 +1807,20 @@
         ],
         "type": "object"
       },
+      "GameAvatarsResp": {
+        "properties": {
+          "avatars": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "avatars"
+        ],
+        "type": "object"
+      },
       "GameEmbedResp": {
         "properties": {
           "embed": {
@@ -2097,9 +2167,6 @@
           "mayDelete": {
             "type": "boolean"
           },
-          "mayEditAvatar": {
-            "type": "boolean"
-          },
           "mayEditCard": {
             "type": "boolean"
           },
@@ -2184,7 +2251,6 @@
           "mayEditCard",
           "mayEditContent",
           "mayEditSettings",
-          "mayEditAvatar",
           "mayDelete",
           "mayCopy",
           "mayShare",
@@ -2962,6 +3028,20 @@
           "error"
         ],
         "type": "string"
+      },
+      "ListAvatarsResp": {
+        "properties": {
+          "avatars": {
+            "items": {
+              "$ref": "#/components/schemas/AvatarResp"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "avatars"
+        ],
+        "type": "object"
       },
       "MadeBy": {
         "properties": {
@@ -4151,6 +4231,17 @@
         ],
         "type": "string"
       },
+      "PickGameAvatarReq": {
+        "properties": {
+          "avatarId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "avatarId"
+        ],
+        "type": "object"
+      },
       "PickThemeReq": {
         "properties": {
           "description": {
@@ -4552,17 +4643,6 @@
           "token",
           "remaining",
           "limit"
-        ],
-        "type": "object"
-      },
-      "RemoveGameAvatarResp": {
-        "properties": {
-          "removed": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "removed"
         ],
         "type": "object"
       },
@@ -5902,6 +5982,22 @@
         "required": [
           "name"
         ],
+        "type": "object"
+      },
+      "UpdateAvatarReq": {
+        "properties": {
+          "head": {
+            "format": "byte",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "picture": {
+            "format": "byte",
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "UpdateFeedbackFormReq": {
@@ -8607,6 +8703,269 @@
         "summary": "Sign in with an identity provider"
       }
     },
+    "/api/avatars": {
+      "get": {
+        "description": "any game may use any of them.",
+        "operationId": "getApiAvatars",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAvatarsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Lists the site's heads by name, for everyone signed in:"
+      },
+      "post": {
+        "description": "The head is an offset.ply as experiments/make-avatar writes it: one size,\none header, every number in its range; the picture, how it looks, is a PNG\nof at most 1024 pixels a side. Either being something else is 400\nnot_a_head.",
+        "operationId": "postApiAvatars",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAvatarReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvatarResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Gives the site a new head: an admin's (403 otherwise)."
+      }
+    },
+    "/api/avatars/{id}": {
+      "delete": {
+        "description": "The games that used it have none afterwards.",
+        "operationId": "deleteApiAvatarsId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteAvatarResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Deletes a head for good: an admin's (403 otherwise)."
+      },
+      "patch": {
+        "description": "it: an admin's (403 otherwise). What is missing stays; a new head comes\nwith its picture, both checked as for a new one.",
+        "operationId": "patchApiAvatarsId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAvatarReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvatarResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Renames a head, or replaces it in every game that uses"
+      }
+    },
+    "/api/avatars/{id}/head": {
+      "get": {
+        "operationId": "getApiAvatarsIdHead",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Serves a head's file, an offset.ply, to everyone signed in."
+      }
+    },
+    "/api/avatars/{id}/picture": {
+      "get": {
+        "description": "signed in. With ?v= (the head's modifiedAt) the answer may be cached for\ngood.",
+        "operationId": "getApiAvatarsIdPicture",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Serves the picture of a head, a PNG, to everyone"
+      }
+    },
     "/api/config": {
       "get": {
         "description": "Every PUBLIC_* environment variable, keyed by its full name. Read it in the frontend through config() from config.gen.ts.",
@@ -11236,9 +11595,56 @@
         "summary": "Lists the keys that would pay for the"
       }
     },
+    "/api/games/{id}/avatars": {
+      "get": {
+        "description": "whoever may see the game.",
+        "operationId": "getApiGamesIdAvatars",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameAvatarsResp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "cookieAuth": []
+          }
+        ],
+        "summary": "Says which head each character of a game uses, to"
+      }
+    },
     "/api/games/{id}/avatars/{character}": {
       "delete": {
-        "description": "had one. It takes mayEditAvatar (403 otherwise).",
+        "description": "or not it had one. It takes mayEditCard (403 otherwise).",
         "operationId": "deleteApiGamesIdAvatarsCharacter",
         "parameters": [
           {
@@ -11263,7 +11669,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RemoveGameAvatarResp"
+                  "$ref": "#/components/schemas/GameAvatarsResp"
                 }
               }
             },
@@ -11288,56 +11694,10 @@
             "cookieAuth": []
           }
         ],
-        "summary": "Takes a character's head away, whether or not it"
-      },
-      "get": {
-        "description": "to whoever may see the game: 404 for a game they may not see or a character\nwithout a head of its own.",
-        "operationId": "getApiGamesIdAvatarsCharacter",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "path",
-            "name": "character",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "default": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            },
-            "description": "Error"
-          }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          },
-          {
-            "cookieAuth": []
-          }
-        ],
-        "summary": "Serves the head of a game's character, an offset.ply,"
+        "summary": "Leaves a game's character without a head, whether"
       },
       "put": {
-        "description": "The body is an offset.ply as experiments/make-avatar writes it: one size,\none header, every number in its range, or it is 400 not_a_head. It takes\nmayEditAvatar (403 otherwise). The character is a voice of the engine's\ngenres (voiceSlots in /api/genres), such as character.",
+        "description": "takes mayEditCard (403 otherwise). The character is a voice of the\nengine's genres (voiceSlots in /api/genres), such as character.",
         "operationId": "putApiGamesIdAvatarsCharacter",
         "parameters": [
           {
@@ -11357,8 +11717,25 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PickGameAvatarReq"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GameAvatarsResp"
+                }
+              }
+            },
             "description": "OK"
           },
           "default": {
@@ -11380,7 +11757,7 @@
             "cookieAuth": []
           }
         ],
-        "summary": "Gives a game's character a new head."
+        "summary": "Gives a game's character one of the site's heads. It"
       }
     },
     "/api/games/{id}/cgl": {
@@ -14605,7 +14982,7 @@
     },
     "/api/sessions/{id}/avatars/{character}": {
       "get": {
-        "description": "plays, an offset.ply, to whoever may play the session: 404 for a character\nwithout a head of its own.",
+        "description": "plays, an offset.ply, to whoever may play the session: 404 for a character\nwithout a head.",
         "operationId": "getApiSessionsIdAvatarsCharacter",
         "parameters": [
           {

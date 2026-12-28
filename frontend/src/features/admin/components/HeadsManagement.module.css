@@ -1,0 +1,7 @@
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--mantine-color-gray-1);
+  object-fit: cover;
+}

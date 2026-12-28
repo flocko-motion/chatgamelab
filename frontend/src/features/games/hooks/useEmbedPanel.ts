@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { handleApiError } from "@/api/client";
 import { useGameEmbed, useGenres, useSetGameEmbed, useVerifiedPages } from "@/api/hooks";
 import type { GameView, Mode } from "@/api/types";
-import { engineRoot } from "@/features/play/playback";
+import { engineRoot } from "@/common/lib/engineRoot";
 import { offeredHalves } from "@/common/lib/genres";
 import { embedSnippet } from "../lib/embedSnippet";
 import { usePayingKeys } from "./usePayingKeys";

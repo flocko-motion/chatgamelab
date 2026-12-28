@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Vælg en fil",
-        "chosen": "Dette er en forhåndsvisning. Spillerne ser først hovedet, når du bekræfter det. Så gemmes det med det samme.",
+        "empty": "Der er endnu ingen hoveder på dette websted.",
+        "hint": "I en talt samtale kan figuren vises som et hoved, der bevæger læberne.",
         "keep": "Behold det",
         "loading": "Hovedet indlæses…",
-        "noPreview": "Forhåndsvisningen kan ikke vises her. Du kan stadig ændre hovedet.",
-        "none": "I en talt samtale kan figuren vises som et hoved, der bevæger læberne. Du kan give figuren sit eget: en .ply-fil lavet ud fra et billede.",
-        "own": "Dette hoved taler for figuren i en talt samtale.",
+        "noPreview": "Forhåndsvisningen kan ikke vises her.",
+        "nobody": "Intet hoved",
         "previewAlt": "Forhåndsvisning af det talende hoved",
         "remove": "Fjern hovedet",
         "removeConfirm": "Vil du fjerne dette hoved? For at få dette tilbage skal du bruge dets fil.",
         "replace": "Vælg en anden fil",
         "talk": "Lad det tale (uden lyd)",
-        "title": "Talende hoved",
-        "use": "Brug dette hoved"
+        "title": "Talende hoved"
       },
       "importExport": {
         "coverFailed": "Spillet blev importeret, men forsiden kunne ikke tjekkes. Du kan tegne en ny i editoren.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisation",
       "profile": "Profil",
       "workshop": "Workshop"
+    },
+    "heads": {
+      "games": "Spil, der bruger det: {{number}}",
+      "needsPreview": "Uden forhåndsvisningen kan hovedet ikke gemmes.",
+      "upload": "Upload hoved"
     },
     "help": "Hjælp",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashboard",
     "games": "Spil",
     "groups": "Grupper",
+    "heads": "Talende hoveder",
     "mainMenu": "Hovedmenu",
     "manageOrganizations": "Administrer organisationer",
     "manageUsers": "Administrer brugere",

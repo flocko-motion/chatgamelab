@@ -1,197 +1,123 @@
-import { StrictMode } from "react";
 import { MantineProvider } from "@mantine/core";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import type { GenreInfo } from "@/api/types";
-import { getErrorModalState } from "@/common/lib/globalErrorModal";
-import { mayLoseChanges } from "@/common/lib/unsavedChanges";
+import { loadHeadPreview } from "@/common/lib/headPreview";
 import { queryClient } from "@/config/queryClient";
 import { i18nReady } from "@/i18n";
 import { answer, server } from "@/test/server";
 import type { GameEditor } from "../hooks/useGameEditor";
-import { loadHeadPreview } from "../lib/headPreview";
 import { LookSection } from "./editor/EditorSections";
 import { GameHeadSection } from "./GameHeadSection";
 
-vi.mock("../lib/headPreview", () => ({ loadHeadPreview: vi.fn() }));
+vi.mock("@/common/lib/headPreview", () => ({ loadHeadPreview: vi.fn() }));
 
-const PATH = "/api/games/g1/avatars/character";
 const bytes = (text: string) => new TextEncoder().encode(text).buffer as ArrayBuffer;
 const text = (head: ArrayBuffer) => new TextDecoder().decode(head);
 
-/** The previews made, each with the head it shows. */
-let previews: { head: string; talk: ReturnType<typeof vi.fn>; dispose: ReturnType<typeof vi.fn> }[];
-const living = () => previews.filter((p) => p.dispose.mock.calls.length === 0).map((p) => p.head);
+/** The heads that show, by their file. */
+let showing: string[];
+const talk = vi.fn();
 
-/** The game's head on the server; null for none. */
-let stored: string | null;
-const NO_CONTENT = () => new Response(null, { status: 204, headers: { "X-Schemaf-Version": "test" } });
+/** The site's heads, and the one the game uses, on the server. */
+let heads: string[];
+let used: string | null;
 
 beforeEach(async () => {
   cleanup();
   await i18nReady;
   queryClient.clear();
   server.reset();
-  previews = [];
-  stored = null;
+  talk.mockClear();
+  showing = [];
+  heads = ["troll", "berta"];
+  used = null;
   server.handle = () => {
-    switch (server.calls.at(-1)!.method) {
-      case "PUT":
-        stored = "sent";
-        return NO_CONTENT();
-      case "DELETE":
-        stored = null;
-        return answer(200, { removed: true });
-      default:
-        return stored === null
-          ? answer(404, { error: "no head", code: "not_found" })
-          : new Response(bytes(stored), { headers: { "X-Schemaf-Version": "test" } });
-    }
+    const { method, path } = server.calls.at(-1)!;
+    if (path === "/api/avatars")
+      return answer(200, { avatars: heads.map((id) => ({ id, name: `The ${id}`, modifiedAt: "2026-12-28T00:00:00Z" })) });
+    const file = path.match(/^\/api\/avatars\/(\w+)\/head/);
+    if (file) return new Response(bytes(file[1]), { headers: { "X-Schemaf-Version": "test" } });
+    if (method === "PUT") used = "berta";
+    if (method === "DELETE") used = null;
+    return answer(200, { avatars: used ? { character: used } : {} });
   };
   vi.mocked(loadHeadPreview).mockReset().mockResolvedValue({
-    previewHead: async (place, head) => {
-      if (text(head) === "no head") throw Object.assign(new Error("no head"), { name: "NotAHead" });
-      if (text(head) === "no webgl") throw new Error("no webgl");
-      const canvas = document.createElement("canvas");
-      place.append(canvas);
-      const preview = { head: text(head), talk: vi.fn(), dispose: vi.fn(() => canvas.remove()) };
-      previews.push(preview);
-      return preview;
+    previewHead: async (_, head) => {
+      const shown = text(head);
+      showing.push(shown);
+      return { talk, picture: vi.fn(), dispose: () => void (showing = showing.filter((h) => h !== shown)) };
     },
   });
 });
 
-function show(ui: React.ReactNode = <GameHeadSection gameId="g1" />) {
+function show(ui: React.ReactNode = <GameHeadSection gameId="g1" mayEdit />) {
   return render(
-    <StrictMode>
-      <QueryClientProvider client={queryClient}>
-        <MantineProvider>{ui}</MantineProvider>
-      </QueryClientProvider>
-    </StrictMode>,
+    <QueryClientProvider client={queryClient}>
+      <MantineProvider>{ui}</MantineProvider>
+    </QueryClientProvider>,
   );
 }
 
-const button = (name: string) => screen.getByRole<HTMLButtonElement>("button", { name });
-const noButton = (name: string) => expect(screen.queryByRole("button", { name })).toBeNull();
-const sent = (method: string) => server.calls.filter((c) => c.method === method && c.path === PATH);
-const pick = (content: string) =>
-  act(async () => {
-    const input = document.querySelector<HTMLInputElement>("input[type=file]")!;
-    fireEvent.change(input, { target: { files: [new File([content], "troll.ply")] } });
-  });
+const choice = (name: string) => screen.getByRole<HTMLButtonElement>("radio", { name });
+const isChosen = (name: string) => choice(name).getAttribute("aria-checked") === "true";
+const sent = (method: string) =>
+  server.calls.filter((c) => c.method === method && c.path === "/api/games/g1/avatars/character");
 
-test("a game without a head: a file is seen first, and becomes the head once confirmed", async () => {
+test("a game picks one of the site's heads, sees it, and takes it away again", async () => {
   show();
-  await screen.findByRole("button", { name: "Choose a file" });
-  expect(getErrorModalState()).toBeNull();
-  noButton("Remove head");
+  await screen.findByRole("radio", { name: "The troll" });
+  expect(isChosen("No head")).toBe(true);
+  expect(showing).toEqual([]);
 
-  await pick("troll");
-  await waitFor(() => expect(button("Use this head").disabled).toBe(false));
-  expect(living()).toEqual(["troll"]);
-  expect(screen.getByRole("img", { name: "Preview of the talking head" }).querySelectorAll("canvas")).toHaveLength(1);
-  expect(sent("PUT")).toHaveLength(0);
-  expect(mayLoseChanges()).toBe(true);
-
-  fireEvent.click(button("Let it talk (no sound)"));
-  expect(previews.at(-1)!.talk).toHaveBeenCalledTimes(1);
-
-  fireEvent.click(button("Use this head"));
-  await screen.findByRole("button", { name: "Remove head" });
+  fireEvent.click(choice("The berta"));
+  await waitFor(() => expect(showing).toEqual(["berta"]));
   expect(sent("PUT")).toHaveLength(1);
-  await waitFor(() => expect(living()).toEqual(["sent"]));
-  expect(mayLoseChanges()).toBe(false);
+  expect(isChosen("The berta")).toBe(true);
+  const talking = screen.getByRole<HTMLButtonElement>("button", { name: "Let it talk (no sound)" });
+  await waitFor(() => expect(talking.disabled).toBe(false));
+  fireEvent.click(talking);
+  expect(talk).toHaveBeenCalledTimes(1);
+
+  await waitFor(() => expect(choice("No head").disabled).toBe(false));
+  fireEvent.click(choice("No head"));
+  await waitFor(() => expect(showing).toEqual([]));
+  expect(sent("DELETE")).toHaveLength(1);
 });
 
-test("cancelling goes back to the game's head, and closing lets every preview go", async () => {
-  stored = "jack";
-  const { unmount } = show();
-  await waitFor(() => expect(living()).toEqual(["jack"]));
-  await pick("troll");
-  await waitFor(() => expect(living()).toEqual(["troll"]));
-  fireEvent.click(button("Cancel"));
-  await waitFor(() => expect(living()).toEqual(["jack"]));
-  expect(sent("PUT")).toHaveLength(0);
-  unmount();
-  expect(living()).toEqual([]);
-});
-
-test("a preview that arrives after the section is gone is let go", async () => {
-  stored = "jack";
-  let arrive = () => {};
-  const dispose = vi.fn();
-  const previewHead = vi.fn(
-    () => new Promise<{ talk(): void; dispose(): void }>((resolve) => (arrive = () => resolve({ talk() {}, dispose }))),
-  );
-  vi.mocked(loadHeadPreview).mockResolvedValue({ previewHead });
-  const { unmount } = show();
-  await waitFor(() => expect(previewHead).toHaveBeenCalled());
-  unmount();
-  await act(async () => arrive());
-  expect(dispose).toHaveBeenCalledTimes(1);
-});
-
-test("a file that is no head says so and cannot be used", async () => {
+test("a choice the server refuses says why, and the old one stays", async () => {
+  used = "troll";
   show();
-  await screen.findByRole("button", { name: "Choose a file" });
-  await pick("no head");
-  await screen.findByText(/This file is not a head/);
-  expect(button("Use this head").disabled).toBe(true);
-  expect(mayLoseChanges()).toBe(false);
-  await pick("troll");
-  await waitFor(() => expect(button("Use this head").disabled).toBe(false));
-  expect(screen.queryByText(/This file is not a head/)).toBeNull();
+  await waitFor(() => expect(showing).toEqual(["troll"]));
+  const up = server.handle;
+  server.handle = (...call) =>
+    server.calls.at(-1)!.method === "PUT" ? answer(403, { error: "no", code: "forbidden" }) : up(...call);
+  fireEvent.click(choice("The berta"));
+  await screen.findByRole("alert");
+  expect(isChosen("The troll")).toBe(true);
 });
 
-test("a preview that cannot run here does not keep a good file from being used", async () => {
+test("who may not edit the game sees its head but cannot change it", async () => {
+  used = "troll";
+  show(<GameHeadSection gameId="g1" mayEdit={false} />);
+  await screen.findByRole("radio", { name: "The troll" });
+  expect(isChosen("The troll")).toBe(true);
+  expect(choice("The berta").disabled).toBe(true);
+});
+
+test("a site without heads says so", async () => {
+  heads = [];
   show();
-  await screen.findByRole("button", { name: "Choose a file" });
-  await pick("no webgl");
-  await screen.findByText(/The preview can't be shown here/);
-  expect(screen.queryByText(/This file is not a head/)).toBeNull();
-  await waitFor(() => expect(button("Use this head").disabled).toBe(false));
-  fireEvent.click(button("Use this head"));
-  await screen.findByRole("button", { name: "Remove head" });
-  expect(sent("PUT")).toHaveLength(1);
+  await screen.findByText("This site has no heads yet.");
 });
 
-test("without the preview module a head can still be replaced and removed, and the server says what is none", async () => {
-  stored = "jack";
+test("a preview that cannot run here leaves the choice working", async () => {
+  used = "troll";
   vi.mocked(loadHeadPreview).mockRejectedValue(new TypeError("Failed to fetch"));
   show();
-  await screen.findByText(/The preview can't be shown here/);
-  expect(button("Remove head").disabled).toBe(false);
-
-  const up = server.handle;
-  server.handle = () => answer(400, { error: "it has 3 bytes", code: "not_a_head" });
-  await pick("odd");
-  await waitFor(() => expect(button("Use this head").disabled).toBe(false));
-  fireEvent.click(button("Use this head"));
-  await screen.findByText(/This file is not a head/);
-  expect(button("Use this head").disabled).toBe(true);
-  expect(getErrorModalState()).toBeNull();
-
-  server.handle = up;
-  await pick("troll");
-  await waitFor(() => expect(button("Use this head").disabled).toBe(false));
-  fireEvent.click(button("Use this head"));
-  await screen.findByRole("button", { name: "Remove head" });
-  expect(sent("PUT")).toHaveLength(2);
-});
-
-test("removing asks first", async () => {
-  stored = "jack";
-  show();
-  fireEvent.click(await screen.findByRole("button", { name: "Remove head" }));
-  fireEvent.click(button("Keep it"));
-  expect(sent("DELETE")).toHaveLength(0);
-
-  fireEvent.click(button("Remove head"));
-  fireEvent.click(screen.getAllByRole("button", { name: "Remove head" })[1]);
-  await screen.findByRole("button", { name: "Choose a file" });
-  expect(sent("DELETE")).toHaveLength(1);
-  expect(living()).toEqual([]);
+  await screen.findByText("The preview can't be shown here.");
+  expect(choice("The berta").disabled).toBe(false);
 });
 
 const half = (id: string, available: boolean, avatar?: boolean) => ({
@@ -202,7 +128,6 @@ const half = (id: string, available: boolean, avatar?: boolean) => ({
 
 interface Case {
   shown: boolean;
-  may?: boolean;
   creating?: boolean;
   avatar?: boolean;
   live?: boolean;
@@ -211,12 +136,11 @@ interface Case {
 
 test.each<[string, Case]>([
   ["shows for a character's genre with the avatar on", { shown: true }],
-  ["not without the right", { shown: false, may: false }],
   ["not for a new game", { shown: false, creating: true }],
   ["not while the avatar is switched off", { shown: false, avatar: false }],
   ["not while the live half is switched off", { shown: false, live: false }],
   ["not for the form's genre without a talking head", { shown: false, genre: "adventure" }],
-])("the section %s", async (_, { shown, may = true, creating = false, avatar = true, live = true, genre = "npc" }) => {
+])("the section %s", async (_, { shown, creating = false, avatar = true, live = true, genre = "npc" }) => {
   queryClient.setQueryData(["genres"], [
     { id: "npc", fields: [], subgenres: [half("npc-live", live, avatar), half("npc-rounds", true)], voiceSlots: [] },
     { id: "adventure", fields: [], subgenres: [half("adventure-rounds", true)], voiceSlots: [] },
@@ -229,7 +153,7 @@ test.each<[string, Case]>([
     changed: () => false,
     fieldError: () => undefined,
     creating,
-    game: { id: "g1", name: "Troll", mayEditAvatar: may },
+    game: { id: "g1", name: "Troll" },
   } as unknown as GameEditor;
   show(<LookSection editor={editor} shows={() => false} />);
   await act(async () => {});

@@ -39,8 +39,13 @@ export const queryKeys = {
   gameList: (params: Record<string, unknown>) =>
     ["games", "list", params] as const,
   game: (id: string) => ["games", id] as const,
-  /** A character's head; apart from the games, as it weighs over a megabyte. */
-  gameAvatar: (gameId: string, character: string) => ["gameAvatar", gameId, character] as const,
+  /** The site's heads. */
+  avatars: ["avatars"] as const,
+  /** A head's file in one version; apart from the list, as it weighs over a megabyte. */
+  avatarHead: (id: string, version: string) => ["avatarHead", id, version] as const,
+  /** Which heads games use. */
+  gameAvatars: ["gameAvatars"] as const,
+  gameAvatarsOf: (gameId: string) => ["gameAvatars", gameId] as const,
   gameWithParams: (params: {
     search?: string;
     sortBy?: string;

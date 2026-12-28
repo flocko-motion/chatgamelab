@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Dooro fayl",
-        "chosen": "Kani waa horu-eegis. Ciyaartoydu waxay madaxan arki doonaan oo keliya markaad xaqiijiso. Markaas isla markiiba waa la kaydinayaa.",
+        "empty": "Boggan weli madax ma laha.",
+        "hint": "Wada-hadalka codka ah, jilaagu wuxuu u muuqan karaa madax bushimaha dhaqaajiya.",
         "keep": "Hayso",
         "loading": "Madaxa waa la soo rarayaa…",
-        "noPreview": "Horu-eegista halkan laguma muujin karo. Weli waad beddeli kartaa madaxa.",
-        "none": "Wada-hadalka codka ah, jilaagu wuxuu u muuqan karaa madax bushimaha dhaqaajiya. Waxaad jilaaga siin kartaa mid u gaar ah: fayl .ply ah oo sawir laga sameeyay.",
-        "own": "Madaxani wuxuu u hadlaa jilaaga wada-hadalka codka ah.",
+        "noPreview": "Horu-eegista halkan laguma muujin karo.",
+        "nobody": "Madax la'aan",
         "previewAlt": "Horu-eegista madaxa hadlaya",
         "remove": "Ka saar madaxa",
         "removeConfirm": "Ma ka saartaa madaxan? Si aad kan u soo celiso, waxaad u baahan doontaa faylkiisa.",
         "replace": "Dooro fayl kale",
         "talk": "Ka hadalsii (cod la'aan)",
-        "title": "Madax hadlaya",
-        "use": "Isticmaal madaxan"
+        "title": "Madax hadlaya"
       },
       "importExport": {
         "coverFailed": "Ciyaarta waa la soo geliyay, laakiin sawirka daboolka lama hubin karin. Mid cusub ayaad ku sawiri kartaa tifaftiraha.",
@@ -1322,6 +1321,11 @@
       "organization": "Urur",
       "profile": "Xogta",
       "workshop": "Aqoon-is-weydaarsi"
+    },
+    "heads": {
+      "games": "Ciyaaraha isticmaala: {{number}}",
+      "needsPreview": "Horu-eegista la'aanteed madaxa lama kaydin karo.",
+      "upload": "Soo geli madax"
     },
     "help": "Caawimaad",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Dashboard",
     "games": "Ciyaaraha",
     "groups": "Kooxaha",
+    "heads": "Madaxyo hadlaya",
     "mainMenu": "Liiska weyn",
     "manageOrganizations": "Maaree Ururada",
     "manageUsers": "Maaree Isticmaalayaasha",

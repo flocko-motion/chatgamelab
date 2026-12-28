@@ -45,9 +45,6 @@ SELECT g.*,
   OR (@edit_settings_organisation::bool AND o.of_own_organisation)
   OR  @edit_settings_everywhere::bool, false)::bool                    AS may_edit_settings,
   COALESCE(
-     (@edit_avatar_organisation::bool   AND o.of_own_organisation)
-  OR  @edit_avatar_everywhere::bool, false)::bool                      AS may_edit_avatar,
-  COALESCE(
      (@delete_own::bool                   AND g.created_by     = sqlc.narg(caller)::uuid)
   OR (@delete_organisation_workshop::bool AND w.institution_id = sqlc.narg(own_organisation)::uuid)
   OR  @delete_everywhere::bool, false)::bool                         AS may_delete,
@@ -219,24 +216,6 @@ VALUES (@game_id::uuid, @image::bytea, @created_by::uuid, now())
 ON CONFLICT (game_id) DO UPDATE SET
   image = EXCLUDED.image, created_by = EXCLUDED.created_by, created_at = now();
 
--- name: V2GameAvatar :one
--- One character's head; core/game_avatar.go has checked that the caller may
--- read the game's card.
-SELECT head FROM game_avatar WHERE game_id = @game_id::uuid AND character = @character::text;
-
--- name: V2SetGameAvatar :exec
--- Stores a character's head, replacing the one it had; core/game_avatar.go
--- has checked that the caller may change the game's avatars.
-INSERT INTO game_avatar (game_id, character, head, created_by, created_at)
-VALUES (@game_id::uuid, @character::text, @head::bytea, @created_by::uuid, now())
-ON CONFLICT (game_id, character) DO UPDATE SET
-  head = EXCLUDED.head, created_by = EXCLUDED.created_by, created_at = now();
-
--- name: V2RemoveGameAvatar :exec
--- Takes one character's head away; core/game_avatar.go has checked that the
--- caller may change the game's avatars.
-DELETE FROM game_avatar WHERE game_id = @game_id::uuid AND character = @character::text;
-
 -- Carried over from v1 unchanged (#344); the core uses these.
 
 -- name: V2DeleteFavoritesByGameID :exec
@@ -269,14 +248,6 @@ SELECT id, name FROM game WHERE created_by = @user_id AND deleted_at IS NULL;
 -- name: V2DeleteGameCover :exec
 -- A game's cover goes with the game, when it goes for good.
 DELETE FROM game_cover WHERE game_id = @game_id;
-
--- name: V2DeleteGameAvatars :exec
--- A game's heads go with the game, when it goes for good.
-DELETE FROM game_avatar WHERE game_id = @game_id;
-
--- name: V2ClearAvatarCreator :exec
--- Heads someone uploaded stay with their games when the account goes.
-UPDATE game_avatar SET created_by = NULL WHERE created_by = @user_id;
 
 -- name: V2ClearCoverCreator :exec
 -- Covers someone drew stay with their games when the account goes.

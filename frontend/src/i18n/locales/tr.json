@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Dosya seç",
-        "chosen": "Bu bir önizlemedir. Oyuncular bu kafayı ancak siz onayladıktan sonra görür. O zaman hemen kaydedilir.",
+        "empty": "Bu sitede henüz kafa yok.",
+        "hint": "Sesli bir sohbette karakter, dudaklarını oynatan bir kafa olarak görünebilir.",
         "keep": "Sakla",
         "loading": "Kafa yükleniyor…",
-        "noPreview": "Önizleme burada gösterilemiyor. Kafayı yine de değiştirebilirsiniz.",
-        "none": "Sesli bir sohbette karakter, dudaklarını oynatan bir kafa olarak görünebilir. Karaktere kendi kafasını verebilirsiniz: bir görselden oluşturulmuş bir .ply dosyası.",
-        "own": "Sesli sohbette karakter adına bu kafa konuşur.",
+        "noPreview": "Önizleme burada gösterilemiyor.",
+        "nobody": "Kafa yok",
         "previewAlt": "Konuşan kafanın önizlemesi",
         "remove": "Kafayı kaldır",
         "removeConfirm": "Bu kafa kaldırılsın mı? Bunu geri getirmek için dosyasına ihtiyacınız olacak.",
         "replace": "Başka bir dosya seç",
         "talk": "Konuştur (sessiz)",
-        "title": "Konuşan kafa",
-        "use": "Bu kafayı kullan"
+        "title": "Konuşan kafa"
       },
       "importExport": {
         "coverFailed": "Oyun içe aktarıldı, ancak kapak görseli kontrol edilemedi. Düzenleyicide yeni bir tane çizdirebilirsin.",
@@ -1322,6 +1321,11 @@
       "organization": "Organizasyon",
       "profile": "Profil",
       "workshop": "Atölye"
+    },
+    "heads": {
+      "games": "Onu kullanan oyunlar: {{number}}",
+      "needsPreview": "Önizleme olmadan kafa kaydedilemez.",
+      "upload": "Kafa yükle"
     },
     "help": "Yardım",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Pano",
     "games": "Oyunlar",
     "groups": "Gruplar",
+    "heads": "Konuşan kafalar",
     "mainMenu": "Ana menü",
     "manageOrganizations": "Organizasyonları Yönet",
     "manageUsers": "Kullanıcıları Yönet",

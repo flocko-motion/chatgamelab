@@ -1,86 +1,43 @@
-import { useState } from "react";
-import { useGameAvatar, useRemoveGameAvatar, useSetGameAvatar } from "@/api/hooks";
-import { useUnsavedChanges } from "@/common/hooks/useUnsavedChanges";
+import { avatarPictureUrl, useAvatarHead, useAvatars, useGameAvatars, usePickGameAvatar } from "@/api/hooks";
+import { useHeadPreview } from "@/common/hooks/useHeadPreview";
 import { translateErrorCode } from "@/common/lib/errorHelpers";
-import { ErrorCodes, errorCodeOf } from "@/common/types/errorCodes";
-import { useHeadPreview } from "./useHeadPreview";
+import { errorCodeOf } from "@/common/types/errorCodes";
 
 /** The character whose head the editor sets: the voice slot of an Encounter's character. */
 export const HEAD_CHARACTER = "character";
 
 /**
- * The editor's head of a game's live character: the one the game has, a file
- * chosen to become it, the preview of either, and why something failed. A
- * chosen file stays in the browser until it is confirmed.
+ * The editor's head of a game's live character: the site's heads to choose
+ * from, the one the game uses with its preview, and why something failed. A
+ * choice is saved at once.
  */
 export function useGameHead(gameId: string) {
-  const stored = useGameAvatar(gameId, HEAD_CHARACTER);
-  const upload = useSetGameAvatar(gameId, HEAD_CHARACTER);
-  const removal = useRemoveGameAvatar(gameId, HEAD_CHARACTER);
-  const [chosen, setChosen] = useState<ArrayBuffer | null>(null);
-  const [unreadable, setUnreadable] = useState(false);
+  const avatars = useAvatars();
+  const used = useGameAvatars(gameId);
+  const pick = usePickGameAvatar(gameId, HEAD_CHARACTER);
 
-  const head = chosen ?? stored.data ?? null;
-  const preview = useHeadPreview(head);
+  // While a choice is being saved, it already shows.
+  const usedId = pick.isPending ? pick.variables : (used.data?.[HEAD_CHARACTER] ?? null);
+  const chosen = avatars.data?.find((a) => a.id === usedId);
+  const file = useAvatarHead(chosen);
+  const preview = useHeadPreview(file.data ?? null);
 
-  const cannotShow = preview.state === "refused" || preview.state === "unavailable";
-  // What the preview or the server found the chosen file to be.
-  const uploadCode = upload.error && errorCodeOf(upload.error);
-  const noHead = !!chosen && (preview.state === "refused" || uploadCode === ErrorCodes.NOT_A_HEAD);
-  useUnsavedChanges(!!chosen && !noHead);
-
-  const forget = () => {
-    setChosen(null);
-    setUnreadable(false);
-    upload.reset();
-    removal.reset();
-  };
-
-  const choose = async (file: File | null) => {
-    if (!file) return;
-    forget();
-    try {
-      setChosen(await file.arrayBuffer());
-    } catch {
-      setUnreadable(true);
-    }
-  };
-
-  let errorCode: string | null = null;
-  if (noHead) errorCode = ErrorCodes.NOT_A_HEAD;
-  else if (unreadable) errorCode = ErrorCodes.GENERIC;
-  else if (upload.error || removal.error) errorCode = errorCodeOf(upload.error ?? removal.error);
-  else if (stored.error && !chosen) errorCode = errorCodeOf(stored.error);
-
+  const failure = pick.error ?? avatars.error ?? used.error ?? file.error;
   return {
-    loading: stored.isPending && !chosen,
-    /** The game has a head; when it could not be read, it may have one. */
-    hasHead: !!stored.data || stored.isError,
-    /** Whether the game has a head could not be found out. */
-    unknown: stored.isError && !stored.data,
-    /** There is a head for the preview, the chosen or the game's: its place stays, shown or not. */
-    present: !!head,
-    showing: !!head && !noHead && !cannotShow,
-    /** There is one, but it cannot be shown here. */
-    unseen: !!head && !noHead && cannotShow,
-    setPlace: preview.setPlace,
-    previewReady: preview.state === "ready",
-    talk: preview.talk,
-    /** A file is chosen and not yet the game's head. */
-    choosing: !!chosen,
-    mayUse: !!chosen && !noHead && preview.state !== "loading",
-    choose,
-    cancel: forget,
-    use: () => {
-      if (chosen) upload.mutate(chosen, { onSuccess: () => setChosen(null) });
+    loading: avatars.isPending || used.isPending,
+    /** Which heads there are and which the game uses is known. */
+    known: !!avatars.data && !!used.data,
+    choices: (avatars.data ?? []).map((a) => ({ id: a.id, name: a.name, picture: avatarPictureUrl(a) })),
+    /** The ID of the head the game uses; null for none. */
+    chosen: chosen?.id ?? null,
+    choose: (id: string | null) => {
+      if (id !== (chosen?.id ?? null)) pick.mutate(id);
     },
-    using: upload.isPending,
-    remove: () => {
-      forget();
-      removal.mutate();
-    },
-    removing: removal.isPending,
+    saving: pick.isPending,
+    preview,
+    /** The game's head is there but cannot be shown here. */
+    unseen: !!file.data && (preview.state === "refused" || preview.state === "unavailable"),
     /** Why something failed, translated. */
-    error: errorCode === null ? null : translateErrorCode(errorCode).message,
+    error: failure ? translateErrorCode(errorCodeOf(failure)).message : null,
   };
 }

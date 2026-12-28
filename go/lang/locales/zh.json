@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "选择文件",
-        "chosen": "这是预览。只有在你确认后，玩家才会看到这个头部。确认后会立即保存。",
+        "empty": "本站还没有头部。",
+        "hint": "在语音对话中，角色可以显示为一个嘴唇会动的头部。",
         "keep": "保留",
         "loading": "正在加载头部……",
-        "noPreview": "此处无法显示预览。你仍然可以更换头部。",
-        "none": "在语音对话中，角色可以显示为一个嘴唇会动的头部。你可以给角色一个专属头部：由图片制作的 .ply 文件。",
-        "own": "在语音对话中，由这个头部代表角色说话。",
+        "noPreview": "此处无法显示预览。",
+        "nobody": "无头部",
         "previewAlt": "会说话的头部预览",
         "remove": "移除头部",
         "removeConfirm": "要移除这个头部吗？要恢复它，你需要它的文件。",
         "replace": "选择其他文件",
         "talk": "让它说话（无声音）",
-        "title": "会说话的头部",
-        "use": "使用这个头部"
+        "title": "会说话的头部"
       },
       "importExport": {
         "coverFailed": "游戏已导入，但无法检查其封面。你可以在编辑器中绘制一张新的封面。",
@@ -1322,6 +1321,11 @@
       "organization": "组织",
       "profile": "个人资料",
       "workshop": "工作坊"
+    },
+    "heads": {
+      "games": "使用它的游戏：{{number}}",
+      "needsPreview": "没有预览就无法保存头部。",
+      "upload": "上传头部"
     },
     "help": "帮助",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "仪表盘",
     "games": "游戏",
     "groups": "群组",
+    "heads": "会说话的头部",
     "mainMenu": "主菜单",
     "manageOrganizations": "管理组织",
     "manageUsers": "管理用户",

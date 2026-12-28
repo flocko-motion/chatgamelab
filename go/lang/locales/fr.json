@@ -1111,19 +1111,18 @@
       },
       "head": {
         "choose": "Choisir un fichier",
-        "chosen": "Ceci est un aperçu. Les joueurs ne verront cette tête qu’une fois que vous l’aurez confirmée. Elle sera alors enregistrée immédiatement.",
+        "empty": "Ce site n’a pas encore de têtes.",
+        "hint": "Dans une conversation orale, le personnage peut apparaître sous la forme d’une tête qui bouge les lèvres.",
         "keep": "Conserver",
         "loading": "Chargement de la tête…",
-        "noPreview": "L’aperçu ne peut pas être affiché ici. Vous pouvez tout de même changer la tête.",
-        "none": "Dans une conversation orale, le personnage peut apparaître sous la forme d’une tête qui bouge les lèvres. Vous pouvez donner la sienne au personnage : un fichier .ply créé à partir d’une image.",
-        "own": "Cette tête parle pour le personnage dans une conversation orale.",
+        "noPreview": "L’aperçu ne peut pas être affiché ici.",
+        "nobody": "Aucune tête",
         "previewAlt": "Aperçu de la tête parlante",
         "remove": "Supprimer la tête",
         "removeConfirm": "Supprimer cette tête ? Pour récupérer celle-ci, il vous faudra son fichier.",
         "replace": "Choisir un autre fichier",
         "talk": "La faire parler (sans son)",
-        "title": "Tête parlante",
-        "use": "Utiliser cette tête"
+        "title": "Tête parlante"
       },
       "importExport": {
         "coverFailed": "Le jeu a été importé, mais son image de couverture n’a pas pu être vérifiée. Vous pouvez en faire dessiner une nouvelle dans l’éditeur.",
@@ -1322,6 +1321,11 @@
       "organization": "Organisation",
       "profile": "Profil",
       "workshop": "Atelier"
+    },
+    "heads": {
+      "games": "Jeux qui l’utilisent : {{number}}",
+      "needsPreview": "Sans l’aperçu, la tête ne peut pas être enregistrée.",
+      "upload": "Importer une tête"
     },
     "help": "Aide",
     "home": {
@@ -2438,6 +2442,7 @@
     "dashboard": "Tableau de bord",
     "games": "Jeux",
     "groups": "Groupes",
+    "heads": "Têtes parlantes",
     "mainMenu": "Menu principal",
     "manageOrganizations": "Gérer les organisations",
     "manageUsers": "Gérer les utilisateurs",
