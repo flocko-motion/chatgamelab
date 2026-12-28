@@ -13,9 +13,9 @@ import (
 func TestScaleShrinksToWidthKeepingAspect(t *testing.T) {
 	// Noise, as a generated picture's detail is: a PNG of it is large.
 	random := rand.New(rand.NewSource(1))
-	src := image.NewRGBA(image.Rect(0, 0, 1024, 1536))
-	for y := 0; y < 1536; y++ {
-		for x := 0; x < 1024; x++ {
+	src := image.NewRGBA(image.Rect(0, 0, 1536, 2304))
+	for y := 0; y < 2304; y++ {
+		for x := 0; x < 1536; x++ {
 			src.Set(x, y, color.RGBA{R: uint8(random.Intn(256)), G: uint8(random.Intn(256)), B: uint8(random.Intn(256)), A: 255})
 		}
 	}
@@ -31,8 +31,8 @@ func TestScaleShrinksToWidthKeepingAspect(t *testing.T) {
 	if err != nil {
 		t.Fatalf("the scaled picture is no JPEG: %v", err)
 	}
-	if b := got.Bounds(); b.Dx() != CoverWidth || b.Dy() != 900 {
-		t.Errorf("scaled to %dx%d, want %dx900", b.Dx(), b.Dy(), CoverWidth)
+	if b := got.Bounds(); b.Dx() != CoverWidth || b.Dy() != 1536 {
+		t.Errorf("scaled to %dx%d, want %dx1536", b.Dx(), b.Dy(), CoverWidth)
 	}
 	if len(scaled) >= in.Len() {
 		t.Errorf("the scaled picture (%d bytes) is not smaller than the original (%d)", len(scaled), in.Len())
