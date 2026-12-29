@@ -525,11 +525,7 @@ if (feedback) {
   const button = required<HTMLButtonElement>(feedback.place === "bar" ? "#bar-feedback" : "#feedback");
   const open =
     feedback.opens === "platform"
-      ? () => {
-          // The form opens in the web app, which the enlarged scene would cover.
-          view.shrink();
-          tellPlatform({ type: "cgl-feedback" });
-        }
+      ? () => tellPlatform({ type: "cgl-feedback" })
       : feedbackLayer(
           {
             button,

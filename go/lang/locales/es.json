@@ -692,7 +692,7 @@
         "removeQuestion": "Eliminar pregunta",
         "save": "Guardar formulario",
         "timer": "Preguntar después de (minutos)",
-        "timerHint": "El formulario se abre solo tras este tiempo de juego."
+        "timerHint": "Tras este tiempo de juego se pregunta a quien juega si quiere dar su opinión."
       },
       "forms": {
         "active": "En uso",
@@ -722,11 +722,15 @@
         "summary": "Preguntas: {{questions}} · Respuestas: {{responses}}"
       },
       "player": {
+        "ask": "Tu opinión nos ayuda a mejorar. Tu juego está en pausa.",
+        "askTestVersion": "Esta es una versión de prueba y tu opinión nos ayuda a mejorarla. Tu juego está en pausa.",
+        "askTitle": "¿Tienes un minuto para darnos tu opinión?",
+        "askYes": "Sí, ahora",
         "consentNeeded": "Para guardar tu opinión, da tu consentimiento o desmarca «{{option}}».",
-        "decline": "No quiero",
+        "decline": "No volver a preguntar",
         "giveFeedback": "Dar mi opinión",
         "includeSession": "Adjuntar un registro detallado de esta sesión",
-        "later": "Preguntarme más tarde:",
+        "later": "Más tarde:",
         "leaveQuestion": "Antes de irte: ¿qué tal el juego?",
         "leaveWithout": "Salir sin opinar",
         "minutes": "en {{minutes}} min",

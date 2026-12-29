@@ -692,7 +692,7 @@
         "removeQuestion": "Rimuovi domanda",
         "save": "Salva modulo",
         "timer": "Chiedi dopo (minuti)",
-        "timerHint": "Il modulo si apre da solo dopo questo tempo di gioco."
+        "timerHint": "Dopo questo tempo di gioco, a chi gioca viene chiesto se vuole lasciare un feedback."
       },
       "forms": {
         "active": "In uso",
@@ -722,11 +722,15 @@
         "summary": "Domande: {{questions}} · Risposte: {{responses}}"
       },
       "player": {
+        "ask": "La tua opinione ci aiuta a migliorare. Il tuo gioco è in pausa.",
+        "askTestVersion": "Questa è una versione di prova e la tua opinione ci aiuta a migliorarla. Il tuo gioco è in pausa.",
+        "askTitle": "Hai un minuto per un feedback?",
+        "askYes": "Sì, ora",
         "consentNeeded": "Per salvare il tuo feedback, accetta o togli la spunta da «{{option}}».",
-        "decline": "Non voglio",
+        "decline": "Non chiedermelo più",
         "giveFeedback": "Lascia un feedback",
         "includeSession": "Allega un registro dettagliato di questa sessione",
-        "later": "Chiedimelo più tardi:",
+        "later": "Più tardi:",
         "leaveQuestion": "Prima di andare: com'era il gioco?",
         "leaveWithout": "Esci senza feedback",
         "minutes": "tra {{minutes}} min",

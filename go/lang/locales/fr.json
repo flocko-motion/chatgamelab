@@ -692,7 +692,7 @@
         "removeQuestion": "Retirer la question",
         "save": "Enregistrer le formulaire",
         "timer": "Demander après (minutes)",
-        "timerHint": "Le formulaire s’ouvre de lui-même après ce temps de jeu."
+        "timerHint": "Après ce temps de jeu, on demande aux personnes qui jouent si elles veulent donner leur avis."
       },
       "forms": {
         "active": "Utilisé",
@@ -722,11 +722,15 @@
         "summary": "Questions : {{questions}} · Réponses : {{responses}}"
       },
       "player": {
+        "ask": "Votre avis nous aide à nous améliorer. Votre jeu est en pause.",
+        "askTestVersion": "Ceci est une version de test, et votre avis nous aide à l’améliorer. Votre jeu est en pause.",
+        "askTitle": "Avez-vous une minute pour donner votre avis ?",
+        "askYes": "Oui, maintenant",
         "consentNeeded": "Pour enregistrer votre avis, donnez votre accord ou décochez « {{option}} ».",
-        "decline": "Je ne veux pas",
+        "decline": "Ne plus me demander",
         "giveFeedback": "Donner mon avis",
         "includeSession": "Joindre un journal détaillé de cette session",
-        "later": "Me demander plus tard :",
+        "later": "Plus tard :",
         "leaveQuestion": "Avant de partir : comment était le jeu ?",
         "leaveWithout": "Quitter sans donner d’avis",
         "minutes": "dans {{minutes}} min",

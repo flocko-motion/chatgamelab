@@ -692,7 +692,7 @@
         "removeQuestion": "Ukloni pitanje",
         "save": "Sačuvaj obrazac",
         "timer": "Pitaj nakon (minuta)",
-        "timerHint": "Obrazac se sam otvara nakon ovoliko vremena igranja."
+        "timerHint": "Nakon ovoliko vremena igranja igrači dobiju pitanje žele li dati povratne informacije."
       },
       "forms": {
         "active": "U upotrebi",
@@ -722,11 +722,15 @@
         "summary": "Pitanja: {{questions}} · Odgovori: {{responses}}"
       },
       "player": {
+        "ask": "Vaše mišljenje nam pomaže da ovo poboljšamo. Vaša igra je pauzirana.",
+        "askTestVersion": "Ovo je testna verzija, a vaše mišljenje nam pomaže da je poboljšamo. Vaša igra je pauzirana.",
+        "askTitle": "Imate li minutu za povratne informacije?",
+        "askYes": "Da, sada",
         "consentNeeded": "Da sačuvate povratne informacije, pristanite ili uklonite kvačicu kod „{{option}}“.",
-        "decline": "Ne želim",
+        "decline": "Ne pitaj više",
         "giveFeedback": "Daj povratne informacije",
         "includeSession": "Priloži detaljan zapisnik ove sesije",
-        "later": "Pitaj me kasnije:",
+        "later": "Kasnije:",
         "leaveQuestion": "Prije nego što odete: kakva je bila igra?",
         "leaveWithout": "Napusti bez povratnih informacija",
         "minutes": "za {{minutes}} min",

@@ -692,7 +692,7 @@
         "removeQuestion": "Odstrániť otázku",
         "save": "Uložiť formulár",
         "timer": "Opýtať sa po (minútach)",
-        "timerHint": "Formulár sa po tomto čase hrania sám otvorí."
+        "timerHint": "Po tomto čase hrania dostanú hráči otázku, či chcú poskytnúť spätnú väzbu."
       },
       "forms": {
         "active": "Používa sa",
@@ -722,11 +722,15 @@
         "summary": "Otázky: {{questions}} · Odpovede: {{responses}}"
       },
       "player": {
+        "ask": "Váš názor nám pomáha zlepšovať sa. Vaša hra je pozastavená.",
+        "askTestVersion": "Toto je testovacia verzia a váš názor nám pomáha ju zlepšiť. Vaša hra je pozastavená.",
+        "askTitle": "Máte chvíľu na spätnú väzbu?",
+        "askYes": "Áno, teraz",
         "consentNeeded": "Ak chcete spätnú väzbu uložiť, vyjadrite súhlas alebo zrušte začiarknutie „{{option}}“.",
-        "decline": "Nechcem",
+        "decline": "Už sa nepýtať",
         "giveFeedback": "Poskytnúť spätnú väzbu",
         "includeSession": "Priložiť podrobný záznam tejto relácie",
-        "later": "Opýtať sa neskôr:",
+        "later": "Neskôr:",
         "leaveQuestion": "Skôr než odídete: aká bola hra?",
         "leaveWithout": "Odísť bez spätnej väzby",
         "minutes": "o {{minutes}} min",

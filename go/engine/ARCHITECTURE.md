@@ -1165,8 +1165,10 @@ wants to own when things render.
   applies to the session. In the web app a press sends `cgl-feedback` to the
   page around the frame, on its own origin only, which opens its form and
   holds the game. The page also says with `cgl-speaking` whether the narrator
-  of a game in turns is speaking; the form that opens by itself waits for the
-  end. Without the web app around it, the game lays the web app's
+  of a game in turns is speaking; the question that comes by itself, before
+  the form, waits for the end. An enlarged picture or scene takes the whole
+  screen for the web app's document, not for the frame's, so what the web app
+  lays over the game is seen there too. Without the web app around it, the game lays the web app's
   feedback page over itself and holds itself meanwhile.
 - **What concerns the running game is in its own bar**, beside the web app's
   top bar, which is global navigation. The web app says with `cgl-game-entry`

@@ -21,6 +21,14 @@ export function framing(): Framing {
 }
 
 /**
+ * The document that takes the whole screen for the game: the platform's own
+ * around it, so what opens there over the game is seen too, else the page's.
+ */
+export function screenDocument(): Document {
+  return framing() === "platform" ? window.parent.document : document;
+}
+
+/**
  * Tells the web app around the page what it cannot see, on its own origin
  * only: `cgl-picture`, whether an enlarged picture wants the whole screen,
  * `cgl-leave`, that the player leaves the game, `cgl-feedback`, that the

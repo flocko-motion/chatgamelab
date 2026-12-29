@@ -692,7 +692,7 @@
         "removeQuestion": "Frag entferna",
         "save": "Formular speichan",
         "timer": "Nachfragn nach (Minuten)",
-        "timerHint": "Des Formular geht nach dera Spuizeit vo alloa auf."
+        "timerHint": "Nach dera Spuizeit werd gfragt, ob a Feedback gem mog."
       },
       "forms": {
         "active": "In Verwendung",
@@ -722,11 +722,15 @@
         "summary": "Fragen: {{questions}} · Antwortn: {{responses}}"
       },
       "player": {
+        "ask": "Dei Meinung huift uns, dass ma des besser macha. Dei Spui is pausiert.",
+        "askTestVersion": "Des is a Testversion. Dei Meinung huift uns, dass ma's besser macha. Dei Spui is pausiert.",
+        "askTitle": "Host kurz Zeit für a Feedback?",
+        "askYes": "Ja, jetz",
         "consentNeeded": "Zum Feedback speichan stimm zua oda duas Hackal bei „{{option}}“ weg.",
-        "decline": "I mog ned",
+        "decline": "Nimma frogn",
         "giveFeedback": "Feedback gem",
         "includeSession": "Ausführlichs Protokoll vo dera Session mitschicka",
-        "later": "Später frogn:",
+        "later": "Später:",
         "leaveQuestion": "Bevor'st gehst: Wia war des Spui?",
         "leaveWithout": "Ohne Feedback geh",
         "minutes": "in {{minutes}} Min.",

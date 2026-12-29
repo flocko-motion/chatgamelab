@@ -692,7 +692,7 @@
         "removeQuestion": "Odstrani vprašanje",
         "save": "Shrani obrazec",
         "timer": "Vprašaj po (minutah)",
-        "timerHint": "Obrazec se po tem času igranja odpre sam."
+        "timerHint": "Po tem času igranja igralce vprašamo, ali želijo podati povratne informacije."
       },
       "forms": {
         "active": "V uporabi",
@@ -722,11 +722,15 @@
         "summary": "Vprašanja: {{questions}} · Odgovori: {{responses}}"
       },
       "player": {
+        "ask": "Vaše mnenje nam pomaga, da to izboljšamo. Vaša igra je začasno ustavljena.",
+        "askTestVersion": "To je preizkusna različica in vaše mnenje nam pomaga, da jo izboljšamo. Vaša igra je začasno ustavljena.",
+        "askTitle": "Imate minuto za povratne informacije?",
+        "askYes": "Da, zdaj",
         "consentNeeded": "Če želite shraniti povratne informacije, se strinjajte ali odstranite kljukico pri »{{option}}«.",
-        "decline": "Ne želim",
+        "decline": "Ne sprašuj več",
         "giveFeedback": "Podaj povratne informacije",
         "includeSession": "Priloži podroben dnevnik te seje",
-        "later": "Vprašaj me pozneje:",
+        "later": "Pozneje:",
         "leaveQuestion": "Preden odidete: kakšna je bila igra?",
         "leaveWithout": "Zapusti brez povratnih informacij",
         "minutes": "čez {{minutes}} min",

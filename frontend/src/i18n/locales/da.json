@@ -692,7 +692,7 @@
         "removeQuestion": "Fjern spørgsmål",
         "save": "Gem formular",
         "timer": "Spørg efter (minutter)",
-        "timerHint": "Formularen åbner af sig selv efter så lang spilletid."
+        "timerHint": "Efter så lang spilletid bliver spillerne spurgt, om de vil give feedback."
       },
       "forms": {
         "active": "I brug",
@@ -722,11 +722,15 @@
         "summary": "Spørgsmål: {{questions}} · Besvarelser: {{responses}}"
       },
       "player": {
+        "ask": "Din mening hjælper os med at gøre det her bedre. Dit spil er sat på pause.",
+        "askTestVersion": "Dette er en testversion, og din mening hjælper os med at gøre den bedre. Dit spil er sat på pause.",
+        "askTitle": "Har du et øjeblik til at give feedback?",
+        "askYes": "Ja, nu",
         "consentNeeded": "For at gemme din feedback skal du acceptere eller fjerne markeringen ved “{{option}}”.",
-        "decline": "Det vil jeg ikke",
+        "decline": "Spørg ikke igen",
         "giveFeedback": "Giv feedback",
         "includeSession": "Vedhæft en detaljeret log over denne session",
-        "later": "Spørg mig senere:",
+        "later": "Senere:",
         "leaveQuestion": "Inden du går: Hvordan var spillet?",
         "leaveWithout": "Forlad uden feedback",
         "minutes": "om {{minutes}} min.",

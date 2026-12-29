@@ -692,7 +692,7 @@
         "removeQuestion": "Fjern spørsmål",
         "save": "Lagre skjema",
         "timer": "Spør etter (minutter)",
-        "timerHint": "Skjemaet åpner seg av seg selv etter så lang spilletid."
+        "timerHint": "Etter så lang spilletid blir spillerne spurt om de vil gi tilbakemelding."
       },
       "forms": {
         "active": "I bruk",
@@ -722,11 +722,15 @@
         "summary": "Spørsmål: {{questions}} · Besvarelser: {{responses}}"
       },
       "player": {
+        "ask": "Din mening hjelper oss å gjøre dette bedre. Spillet ditt er satt på pause.",
+        "askTestVersion": "Dette er en testversjon, og din mening hjelper oss å gjøre den bedre. Spillet ditt er satt på pause.",
+        "askTitle": "Har du et øyeblikk til en tilbakemelding?",
+        "askYes": "Ja, nå",
         "consentNeeded": "For å lagre tilbakemeldingen må du samtykke eller fjerne haken ved «{{option}}».",
-        "decline": "Jeg vil ikke",
+        "decline": "Ikke spør igjen",
         "giveFeedback": "Gi tilbakemelding",
         "includeSession": "Legg ved en detaljert logg over denne økten",
-        "later": "Spør meg senere:",
+        "later": "Senere:",
         "leaveQuestion": "Før du går: Hvordan var spillet?",
         "leaveWithout": "Forlat uten tilbakemelding",
         "minutes": "om {{minutes}} min",

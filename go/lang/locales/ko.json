@@ -692,7 +692,7 @@
         "removeQuestion": "질문 제거",
         "save": "양식 저장",
         "timer": "다음 시간 후 묻기(분)",
-        "timerHint": "이 시간만큼 플레이하면 양식이 자동으로 열립니다."
+        "timerHint": "이 시간만큼 플레이하면 플레이어에게 피드백을 남길지 묻습니다."
       },
       "forms": {
         "active": "사용 중",
@@ -722,11 +722,15 @@
         "summary": "질문: {{questions}} · 응답: {{responses}}"
       },
       "player": {
+        "ask": "여러분의 의견은 개선에 도움이 됩니다. 게임이 일시 정지되었습니다.",
+        "askTestVersion": "지금 이용 중인 것은 테스트 버전이며, 여러분의 의견은 개선에 도움이 됩니다. 게임이 일시 정지되었습니다.",
+        "askTitle": "잠시 피드백을 남겨 주시겠어요?",
+        "askYes": "네, 지금 할게요",
         "consentNeeded": "피드백을 저장하려면 동의하거나 ‘{{option}}’ 선택을 해제하세요.",
-        "decline": "원하지 않아요",
+        "decline": "다시 묻지 않기",
         "giveFeedback": "피드백 남기기",
         "includeSession": "이 세션의 상세 기록 첨부",
-        "later": "나중에 묻기:",
+        "later": "나중에:",
         "leaveQuestion": "나가기 전에: 게임은 어땠나요?",
         "leaveWithout": "피드백 없이 나가기",
         "minutes": "{{minutes}}분 후",

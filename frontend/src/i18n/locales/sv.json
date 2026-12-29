@@ -692,7 +692,7 @@
         "removeQuestion": "Ta bort fråga",
         "save": "Spara formulär",
         "timer": "Fråga efter (minuter)",
-        "timerHint": "Formuläret öppnas av sig självt efter så här lång speltid."
+        "timerHint": "Efter så här lång speltid får spelarna frågan om de vill ge feedback."
       },
       "forms": {
         "active": "Används",
@@ -722,11 +722,15 @@
         "summary": "Frågor: {{questions}} · Inskickade svar: {{responses}}"
       },
       "player": {
+        "ask": "Din åsikt hjälper oss att göra det här bättre. Ditt spel är pausat.",
+        "askTestVersion": "Det här är en testversion, och din åsikt hjälper oss att göra den bättre. Ditt spel är pausat.",
+        "askTitle": "Har du en minut för feedback?",
+        "askYes": "Ja, nu",
         "consentNeeded": "För att spara din feedback behöver du godkänna detta eller avmarkera ”{{option}}”.",
-        "decline": "Jag vill inte",
+        "decline": "Fråga inte igen",
         "giveFeedback": "Ge feedback",
         "includeSession": "Bifoga en detaljerad logg över den här sessionen",
-        "later": "Fråga mig senare:",
+        "later": "Senare:",
         "leaveQuestion": "Innan du går: Hur var spelet?",
         "leaveWithout": "Lämna utan feedback",
         "minutes": "om {{minutes}} min",

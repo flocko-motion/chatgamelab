@@ -692,7 +692,7 @@
         "removeQuestion": "Vraag verwijderen",
         "save": "Formulier opslaan",
         "timer": "Vragen na (minuten)",
-        "timerHint": "Het formulier gaat na deze speeltijd vanzelf open."
+        "timerHint": "Na deze speeltijd krijgen spelers de vraag of ze feedback willen geven."
       },
       "forms": {
         "active": "In gebruik",
@@ -722,11 +722,15 @@
         "summary": "Vragen: {{questions}} · Inzendingen: {{responses}}"
       },
       "player": {
+        "ask": "Jouw mening helpt ons dit beter te maken. Je spel is gepauzeerd.",
+        "askTestVersion": "Dit is een testversie en jouw mening helpt ons die beter te maken. Je spel is gepauzeerd.",
+        "askTitle": "Heb je even tijd voor feedback?",
+        "askYes": "Ja, nu",
         "consentNeeded": "Ga akkoord of vink ‘{{option}}’ uit om je feedback op te slaan.",
-        "decline": "Ik wil niet",
+        "decline": "Niet meer vragen",
         "giveFeedback": "Feedback geven",
         "includeSession": "Een gedetailleerd logboek van deze sessie meesturen",
-        "later": "Vraag het me later:",
+        "later": "Later:",
         "leaveQuestion": "Voordat je gaat: hoe was het spel?",
         "leaveWithout": "Verlaten zonder feedback",
         "minutes": "over {{minutes}} min.",

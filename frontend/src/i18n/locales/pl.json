@@ -692,7 +692,7 @@
         "removeQuestion": "Usuń pytanie",
         "save": "Zapisz formularz",
         "timer": "Zapytaj po (minuty)",
-        "timerHint": "Formularz otworzy się sam po takim czasie gry."
+        "timerHint": "Po takim czasie gry gracze są pytani, czy chcą podzielić się opinią."
       },
       "forms": {
         "active": "W użyciu",
@@ -722,11 +722,15 @@
         "summary": "Pytania: {{questions}} · Odpowiedzi: {{responses}}"
       },
       "player": {
+        "ask": "Twoja opinia pomaga nam się rozwijać. Twoja gra jest wstrzymana.",
+        "askTestVersion": "To jest wersja testowa, a Twoja opinia pomaga nam ją ulepszać. Twoja gra jest wstrzymana.",
+        "askTitle": "Masz chwilę, żeby podzielić się opinią?",
+        "askYes": "Tak, teraz",
         "consentNeeded": "Aby zapisać opinię, wyraź zgodę lub odznacz „{{option}}”.",
-        "decline": "Nie chcę",
+        "decline": "Nie pytaj ponownie",
         "giveFeedback": "Podziel się opinią",
         "includeSession": "Dołącz szczegółowy zapis tej sesji",
-        "later": "Zapytaj później:",
+        "later": "Później:",
         "leaveQuestion": "Zanim wyjdziesz: jak podobała Ci się gra?",
         "leaveWithout": "Wyjdź bez opinii",
         "minutes": "za {{minutes}} min",

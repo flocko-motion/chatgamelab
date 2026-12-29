@@ -692,7 +692,7 @@
         "removeQuestion": "Kérdés eltávolítása",
         "save": "Űrlap mentése",
         "timer": "Kérdezés ennyi idő után (perc)",
-        "timerHint": "Az űrlap ennyi játékidő után magától megnyílik."
+        "timerHint": "Ennyi játékidő után megkérdezzük a játékosokat, szeretnének-e visszajelzést adni."
       },
       "forms": {
         "active": "Használatban",
@@ -722,11 +722,15 @@
         "summary": "Kérdések: {{questions}} · Kitöltések: {{responses}}"
       },
       "player": {
+        "ask": "A véleményed segít, hogy jobbá tegyük. A játékod szünetel.",
+        "askTestVersion": "Ez egy tesztverzió, és a véleményed segít jobbá tenni. A játékod szünetel.",
+        "askTitle": "Van egy perced visszajelzésre?",
+        "askYes": "Igen, most",
         "consentNeeded": "A visszajelzésed mentéséhez egyezz bele, vagy vedd ki a pipát innen: „{{option}}”.",
-        "decline": "Nem szeretnék",
+        "decline": "Ne kérdezd újra",
         "giveFeedback": "Visszajelzés küldése",
         "includeSession": "A munkamenet részletes naplójának csatolása",
-        "later": "Kérdezz később:",
+        "later": "Később:",
         "leaveQuestion": "Mielőtt elmész: milyen volt a játék?",
         "leaveWithout": "Kilépés visszajelzés nélkül",
         "minutes": "{{minutes}} perc múlva",

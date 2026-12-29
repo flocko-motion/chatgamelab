@@ -692,7 +692,7 @@
         "removeQuestion": "Poista kysymys",
         "save": "Tallenna lomake",
         "timer": "Kysy, kun on kulunut (minuuttia)",
-        "timerHint": "Lomake avautuu itsestään tämän peliajan jälkeen."
+        "timerHint": "Tämän peliajan jälkeen pelaajilta kysytään, haluavatko he antaa palautetta."
       },
       "forms": {
         "active": "Käytössä",
@@ -722,11 +722,15 @@
         "summary": "Kysymykset: {{questions}} · Palautteet: {{responses}}"
       },
       "player": {
+        "ask": "Mielipiteesi auttaa meitä parantamaan tätä. Pelisi on tauolla.",
+        "askTestVersion": "Tämä on testiversio, ja mielipiteesi auttaa meitä parantamaan sitä. Pelisi on tauolla.",
+        "askTitle": "Onko sinulla hetki aikaa palautteelle?",
+        "askYes": "Kyllä, nyt",
         "consentNeeded": "Tallenna palautteesi hyväksymällä tämä tai poistamalla valinta kohdasta ”{{option}}”.",
-        "decline": "En halua",
+        "decline": "Älä kysy uudelleen",
         "giveFeedback": "Anna palautetta",
         "includeSession": "Liitä mukaan yksityiskohtainen loki tästä sessiosta",
-        "later": "Kysy myöhemmin:",
+        "later": "Myöhemmin:",
         "leaveQuestion": "Ennen kuin lähdet: millainen peli oli?",
         "leaveWithout": "Poistu antamatta palautetta",
         "minutes": "{{minutes}} min kuluttua",

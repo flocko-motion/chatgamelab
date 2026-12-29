@@ -18,6 +18,7 @@ import {
   type Utterance,
 } from "../state.js";
 import { blockLabel, said, text, thinkingText, type TextKey } from "../texts.js";
+import { screenDocument } from "./embed.js";
 import { Flowchart } from "./flowchart.js";
 import { applyTheme } from "./theme/apply.js";
 import { mergeTheme, statusEmoji } from "./theme/resolve.js";
@@ -166,8 +167,10 @@ export class View {
   #liveLines = new Map<number, HTMLElement>();
   #flowchart: Flowchart;
   #enlarged: Enlarged | null = null;
-  /** What holds the whole screen at the view's wish. */
-  #screen: HTMLElement | null = null;
+  /** The document that takes the whole screen. */
+  readonly #screen = screenDocument();
+  /** Whether it has the whole screen at the view's wish. */
+  #filled = false;
 
   constructor(
     private readonly elements: ViewElements,
@@ -186,9 +189,12 @@ export class View {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") this.shrink();
     });
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement) this.#showEnlarged(null);
-    });
+    const onScreenChange = () => {
+      if (!this.#screen.fullscreenElement) this.shrink();
+    };
+    this.#screen.addEventListener("fullscreenchange", onScreenChange);
+    // The platform's document outlives this page.
+    window.addEventListener("pagehide", () => this.#screen.removeEventListener("fullscreenchange", onScreenChange));
     // With the avatar up, a press anywhere but on the controls enlarges the
     // whole scene, and the next one puts it back.
     elements.sceneArea.addEventListener("click", (event) => {
@@ -715,28 +721,29 @@ export class View {
     const image = lightbox.querySelector("img");
     if (image) image.src = src;
     this.#showEnlarged("picture");
-    this.#fillScreen(lightbox);
+    this.#fillScreen();
   }
 
   /**
    * Shows the scene as large as the screen allows, with the avatar, the
-   * subtitles and the controls. The whole page takes the screen, so nothing
-   * moves in it and whatever opens over the game is still seen.
+   * subtitles and the controls.
    */
   #enlargeScene(): void {
     this.#showEnlarged("scene");
-    this.#fillScreen(document.documentElement);
+    this.#fillScreen();
   }
 
   /**
-   * Asks for the whole screen. A page embedding the game may not allow it, and
-   * a phone may not offer it: the frame-filling view stays either way.
+   * Asks for the whole screen, for the whole page: so nothing moves in it and
+   * whatever opens over the game is still seen. A page embedding the game may
+   * not allow it, and a phone may not offer it: the frame-filling view stays
+   * either way.
    */
-  #fillScreen(element: HTMLElement): void {
-    if (!document.fullscreenEnabled || document.fullscreenElement) return;
-    element.requestFullscreen().then(
+  #fillScreen(): void {
+    if (!this.#screen.fullscreenEnabled || this.#screen.fullscreenElement) return;
+    this.#screen.documentElement.requestFullscreen().then(
       () => {
-        this.#screen = element;
+        this.#filled = true;
         // Put away again before the browser had answered.
         if (this.#enlarged === null) this.#leaveScreen();
       },
@@ -751,8 +758,8 @@ export class View {
   }
 
   #leaveScreen(): void {
-    if (this.#screen && document.fullscreenElement === this.#screen) document.exitFullscreen().catch(() => {});
-    this.#screen = null;
+    if (this.#filled && this.#screen.fullscreenElement) this.#screen.exitFullscreen().catch(() => {});
+    this.#filled = false;
   }
 
   get #avatared(): boolean {

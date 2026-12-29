@@ -692,7 +692,7 @@
         "removeQuestion": "移除问题",
         "save": "保存表单",
         "timer": "多久后询问（分钟）",
-        "timerHint": "游戏进行这么长时间后，表单会自动打开。"
+        "timerHint": "游戏进行这么长时间后，会询问玩家是否愿意提供反馈。"
       },
       "forms": {
         "active": "使用中",
@@ -722,11 +722,15 @@
         "summary": "问题：{{questions}} · 答卷：{{responses}}"
       },
       "player": {
+        "ask": "你的意见能帮助我们改进。你的游戏已暂停。",
+        "askTestVersion": "这是测试版，你的意见能帮助我们改进。你的游戏已暂停。",
+        "askTitle": "有时间提供一点反馈吗？",
+        "askYes": "好的，现在",
         "consentNeeded": "要保存反馈，请表示同意，或取消勾选“{{option}}”。",
-        "decline": "我不想填写",
+        "decline": "不再询问",
         "giveFeedback": "提供反馈",
         "includeSession": "附上本次会话的详细记录",
-        "later": "稍后再问：",
+        "later": "稍后：",
         "leaveQuestion": "离开之前：这个游戏怎么样？",
         "leaveWithout": "不反馈直接离开",
         "minutes": "{{minutes}} 分钟后",
