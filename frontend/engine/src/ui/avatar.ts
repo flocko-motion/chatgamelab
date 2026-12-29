@@ -6,7 +6,7 @@
  * While it is up it also plays the voice, held back a little, so the
  * lips and the sound come together. Otherwise the connection plays it itself.
  */
-import type { PlaybackEngineState } from "../state.js";
+import { hasStandingImage, isPicture, type PlaybackEngineState } from "../state.js";
 import { Lips } from "./lips.js";
 import { putUp, takeDown, type Head } from "./talking-head.js";
 
@@ -25,6 +25,8 @@ export class Avatar {
   #source: MediaStreamAudioSourceNode | null = null;
   #live = false;
   #pose = "";
+  /** The scene's picture once more, over the head: it lights it in the scene's colours. */
+  readonly #light = document.createElement("img");
 
   /**
    * @param headOfGame gets the game's head, an offset.ply, or null if it has none.
@@ -36,6 +38,8 @@ export class Avatar {
     private readonly headOfGame: () => Promise<ArrayBuffer | null>,
     private readonly onPlays: (here: boolean) => void,
   ) {
+    this.#light.className = "avatar-light";
+    this.#light.alt = "";
     // A context may only start with a touch.
     for (const touch of ["touchend", "click", "keydown"]) {
       document.addEventListener(touch, () => this.#wake(), { capture: true, passive: true });
@@ -51,6 +55,7 @@ export class Avatar {
   render(state: PlaybackEngineState, wanted: boolean): void {
     this.#live = state.voice === "live";
     this.#wanted = wanted && !state.over && !this.#failed;
+    this.#shine(hasStandingImage(state) && state.image && isPicture(state.image) ? state.image : null);
     if (this.#wanted && !this.#head) void this.#load();
     if (!this.#wanted && this.#head) this.#drop();
   }
@@ -74,6 +79,7 @@ export class Avatar {
         extractor: new Lips(FILES),
         onFrame: ({ speaking }) => this.#strike(speaking),
       });
+      this.layer.append(this.#light);
       this.root.classList.add("avatared");
       this.#plug();
     } catch (thrown) {
@@ -103,6 +109,11 @@ export class Avatar {
     this.layer.hidden = true;
     this.root.classList.remove("avatared");
     this.#route();
+  }
+
+  #shine(picture: string | null): void {
+    this.#light.hidden = !picture;
+    if (picture && this.#light.getAttribute("src") !== picture) this.#light.src = picture;
   }
 
   #plug(): void {
