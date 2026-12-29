@@ -692,7 +692,7 @@
         "removeQuestion": "Hapus pertanyaan",
         "save": "Simpan formulir",
         "timer": "Tanyakan setelah (menit)",
-        "timerHint": "Formulir terbuka sendiri setelah waktu bermain selama ini."
+        "timerHint": "Setelah waktu bermain selama ini, pemain ditanya apakah mereka ingin memberi masukan."
       },
       "forms": {
         "active": "Digunakan",
@@ -722,11 +722,15 @@
         "summary": "Pertanyaan: {{questions}} · Tanggapan: {{responses}}"
       },
       "player": {
+        "ask": "Pendapat Anda membantu kami menjadi lebih baik. Gim Anda dijeda.",
+        "askTestVersion": "Ini adalah versi uji coba, dan pendapat Anda membantu kami memperbaikinya. Gim Anda dijeda.",
+        "askTitle": "Punya waktu sebentar untuk memberi masukan?",
+        "askYes": "Ya, sekarang",
         "consentNeeded": "Untuk menyimpan masukan Anda, setujui ini atau hapus centang “{{option}}”.",
-        "decline": "Saya tidak mau",
+        "decline": "Jangan tanya lagi",
         "giveFeedback": "Beri masukan",
         "includeSession": "Lampirkan log terperinci sesi ini",
-        "later": "Tanyakan nanti:",
+        "later": "Nanti:",
         "leaveQuestion": "Sebelum Anda pergi: bagaimana gimnya?",
         "leaveWithout": "Keluar tanpa masukan",
         "minutes": "dalam {{minutes}} mnt",

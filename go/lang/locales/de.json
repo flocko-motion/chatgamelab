@@ -2108,7 +2108,7 @@
         "remember": "Antwort merken",
         "rememberHint": "Der Browser füllt sie beim nächsten Mal in diesem Formular wieder aus, z.B. das Alter.",
         "timer": "Nachfragen nach (Minuten)",
-        "timerHint": "Das Formular öffnet sich nach dieser Spielzeit von selbst.",
+        "timerHint": "Nach dieser Spielzeit werden Spieler*innen gefragt, ob sie Feedback geben möchten.",
         "leaveTrigger": "Beim Verlassen des Spiels nachfragen",
         "leaveTriggerHint": "Beim Verlassen des Spiels werden Spieler*innen zuerst gefragt, ob sie Feedback geben möchten.",
         "save": "Formular speichern"
@@ -2127,12 +2127,16 @@
         "save": "Feedback speichern",
         "thanks": "Danke für dein Feedback!",
         "saveFailed": "Dein Feedback konnte nicht gespeichert werden. Bitte versuche es noch einmal.",
-        "decline": "Ich möchte nicht",
+        "askTitle": "Hast du kurz Zeit für Feedback?",
+        "askTestVersion": "Das hier ist eine Testversion. Deine Meinung hilft uns, sie besser zu machen. Dein Spiel ist pausiert.",
+        "ask": "Deine Meinung hilft uns, das hier besser zu machen. Dein Spiel ist pausiert.",
+        "askYes": "Ja, jetzt",
+        "decline": "Nicht mehr fragen",
         "leaveQuestion": "Bevor du gehst: Wie war das Spiel?",
         "giveFeedback": "Feedback geben",
         "notNow": "Nicht jetzt",
         "leaveWithout": "Ohne Feedback verlassen",
-        "later": "Später fragen:",
+        "later": "Später:",
         "minutes": "in {{minutes}} Min."
       },
       "responses": {

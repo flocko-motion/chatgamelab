@@ -692,7 +692,7 @@
         "removeQuestion": "質問を削除",
         "save": "フォームを保存",
         "timer": "表示するまでの時間（分）",
-        "timerHint": "この時間プレイすると、フォームが自動で開きます。"
+        "timerHint": "この時間プレイすると、フィードバックを送るかどうかをプレイヤーに尋ねます。"
       },
       "forms": {
         "active": "使用中",
@@ -722,11 +722,15 @@
         "summary": "質問：{{questions}} · 回答：{{responses}}"
       },
       "player": {
+        "ask": "あなたの意見が改善に役立ちます。ゲームは一時停止中です。",
+        "askTestVersion": "これはテスト版です。あなたの意見が改善に役立ちます。ゲームは一時停止中です。",
+        "askTitle": "フィードバックに少しお時間をいただけますか？",
+        "askYes": "はい、今すぐ",
         "consentNeeded": "フィードバックを保存するには、同意するか、「{{option}}」のチェックを外してください。",
-        "decline": "回答しない",
+        "decline": "今後は聞かない",
         "giveFeedback": "フィードバックを送る",
         "includeSession": "このセッションの詳細な記録を添付する",
-        "later": "あとで聞く：",
+        "later": "あとで：",
         "leaveQuestion": "終了する前に：ゲームはいかがでしたか？",
         "leaveWithout": "フィードバックせずに離れる",
         "minutes": "{{minutes}}分後",

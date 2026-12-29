@@ -692,7 +692,7 @@
         "removeQuestion": "Hiq pyetjen",
         "save": "Ruaj formularin",
         "timer": "Pyet pas (minuta)",
-        "timerHint": "Formulari hapet vetë pas kësaj kohe loje."
+        "timerHint": "Pas kësaj kohe loje, lojtarët pyeten nëse duan të japin komente."
       },
       "forms": {
         "active": "Në përdorim",
@@ -722,11 +722,15 @@
         "summary": "Pyetje: {{questions}} · Përgjigje: {{responses}}"
       },
       "player": {
+        "ask": "Mendimi yt na ndihmon të përmirësohemi. Loja jote është në pauzë.",
+        "askTestVersion": "Ky është një version testues dhe mendimi yt na ndihmon ta përmirësojmë. Loja jote është në pauzë.",
+        "askTitle": "Ke një minutë për komente?",
+        "askYes": "Po, tani",
         "consentNeeded": "Për të ruajtur komentet, jep pëlqimin ose hiqe shenjën te „{{option}}”.",
-        "decline": "Nuk dua",
+        "decline": "Mos më pyet më",
         "giveFeedback": "Jep komente",
         "includeSession": "Bashkëngjit një regjistër të hollësishëm të këtij sesioni",
-        "later": "Më pyet më vonë:",
+        "later": "Më vonë:",
         "leaveQuestion": "Para se të ikësh: si ishte loja?",
         "leaveWithout": "Dil pa komente",
         "minutes": "pas {{minutes}} min",

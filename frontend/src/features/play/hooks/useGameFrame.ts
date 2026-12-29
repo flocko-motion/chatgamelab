@@ -42,8 +42,15 @@ export function useGameNeedsRoom(sessionId: string | null): boolean {
     if (message.type === "cgl-picture") setEnlarged(message.open);
   });
   // A game's page that goes away takes its picture along without a word, so
-  // every session, the same one opened again too, starts with the bar.
-  useEffect(() => () => setEnlarged(false), [sessionId]);
+  // every session, the same one opened again too, starts with the bar and
+  // without the whole screen, which the game asked for this page.
+  useEffect(
+    () => () => {
+      setEnlarged(false);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    },
+    [sessionId],
+  );
   return sessionId !== null && (low || enlarged);
 }
 

@@ -692,7 +692,7 @@
         "removeQuestion": "Ka saar su'aasha",
         "save": "Kaydi foomka",
         "timer": "Weydii ka dib (daqiiqo)",
-        "timerHint": "Foomku iskiis ayuu u furmaa marka la ciyaaro muddadan."
+        "timerHint": "Marka la ciyaaro muddadan, ciyaartoyda waxaa la weydiiyaa inay rabaan inay bixiyaan ra'yi-celin."
       },
       "forms": {
         "active": "La isticmaalayo",
@@ -722,11 +722,15 @@
         "summary": "Su'aalo: {{questions}} · Jawaabo: {{responses}}"
       },
       "player": {
+        "ask": "Ra'yigaagu wuxuu naga caawinayaa inaan tan hagaajinno. Ciyaartaadu way hakisan tahay.",
+        "askTestVersion": "Kani waa nooc tijaabo ah, ra'yigaaguna wuxuu naga caawinayaa inaan hagaajinno. Ciyaartaadu way hakisan tahay.",
+        "askTitle": "Ma haysaa daqiiqad aad ra'yi-celin ku bixiso?",
+        "askYes": "Haa, hadda",
         "consentNeeded": "Si aad u kaydiso ra'yi-celintaada, oggolow ama ka saar calaamadda \"{{option}}\".",
-        "decline": "Ma doonayo",
+        "decline": "Mar dambe ha i weydiin",
         "giveFeedback": "Bixi ra'yi-celin",
         "includeSession": "Ku lifaaq diiwaan faahfaahsan oo kalfadhigan ah",
-        "later": "Hadhow i weydii:",
+        "later": "Hadhow:",
         "leaveQuestion": "Intaadan bixin: sidee ahayd ciyaartu?",
         "leaveWithout": "Ka bax ra'yi-celin la'aan",
         "minutes": "{{minutes}} daqiiqo kadib",

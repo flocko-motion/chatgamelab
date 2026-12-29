@@ -692,7 +692,7 @@
         "removeQuestion": "Elimină întrebarea",
         "save": "Salvează formularul",
         "timer": "Întreabă după (minute)",
-        "timerHint": "Formularul se deschide singur după acest timp de joc."
+        "timerHint": "După acest timp de joc, jucătorii sunt întrebați dacă vor să ofere feedback."
       },
       "forms": {
         "active": "În uz",
@@ -722,11 +722,15 @@
         "summary": "Întrebări: {{questions}} · Răspunsuri: {{responses}}"
       },
       "player": {
+        "ask": "Părerea ta ne ajută să ne îmbunătățim. Jocul tău este în pauză.",
+        "askTestVersion": "Aceasta este o versiune de test, iar părerea ta ne ajută să o îmbunătățim. Jocul tău este în pauză.",
+        "askTitle": "Ai un minut pentru feedback?",
+        "askYes": "Da, acum",
         "consentNeeded": "Pentru a salva feedbackul, exprimă-ți acordul sau debifează „{{option}}”.",
-        "decline": "Nu vreau",
+        "decline": "Nu mai întreba",
         "giveFeedback": "Oferă feedback",
         "includeSession": "Atașează un jurnal detaliat al acestei sesiuni",
-        "later": "Întreabă-mă mai târziu:",
+        "later": "Mai târziu:",
         "leaveQuestion": "Înainte să pleci: cum a fost jocul?",
         "leaveWithout": "Ieși fără feedback",
         "minutes": "peste {{minutes}} min",

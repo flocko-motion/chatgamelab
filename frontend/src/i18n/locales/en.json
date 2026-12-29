@@ -2108,7 +2108,7 @@
         "remember": "Remember the answer",
         "rememberHint": "The player's browser fills it in again the next time they see this form, e.g. for their age.",
         "timer": "Ask after (minutes)",
-        "timerHint": "The form opens by itself after this much playing time.",
+        "timerHint": "After this much playing time, players are asked whether they want to give feedback.",
         "leaveTrigger": "Ask when leaving the game",
         "leaveTriggerHint": "Players who leave the game are first asked whether they want to give feedback.",
         "save": "Save form"
@@ -2127,12 +2127,16 @@
         "save": "Save feedback",
         "thanks": "Thank you for your feedback!",
         "saveFailed": "Your feedback could not be saved. Please try again.",
-        "decline": "I don't want to",
+        "askTitle": "Got a minute for feedback?",
+        "askTestVersion": "This is a test version, and your opinion helps us make it better. Your game is paused.",
+        "ask": "Your opinion helps us make this better. Your game is paused.",
+        "askYes": "Yes, now",
+        "decline": "Don't ask again",
         "leaveQuestion": "Before you go: how was the game?",
         "giveFeedback": "Give feedback",
         "notNow": "Not now",
         "leaveWithout": "Leave without feedback",
-        "later": "Ask me later:",
+        "later": "Later:",
         "minutes": "in {{minutes}} min"
       },
       "responses": {

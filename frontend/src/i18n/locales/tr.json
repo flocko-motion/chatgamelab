@@ -692,7 +692,7 @@
         "removeQuestion": "Soruyu kaldır",
         "save": "Formu kaydet",
         "timer": "Şu süreden sonra sor (dakika)",
-        "timerHint": "Form, bu kadar oyun süresinden sonra kendiliğinden açılır."
+        "timerHint": "Bu kadar oyun süresinden sonra oyunculara geri bildirim vermek isteyip istemedikleri sorulur."
       },
       "forms": {
         "active": "Kullanımda",
@@ -722,11 +722,15 @@
         "summary": "Sorular: {{questions}} · Yanıtlar: {{responses}}"
       },
       "player": {
+        "ask": "Görüşün daha iyi olmamıza yardımcı oluyor. Oyunun duraklatıldı.",
+        "askTestVersion": "Bu bir test sürümü ve görüşün onu daha iyi hâle getirmemize yardımcı oluyor. Oyunun duraklatıldı.",
+        "askTitle": "Geri bildirim için bir dakikan var mı?",
+        "askYes": "Evet, şimdi",
         "consentNeeded": "Geri bildirimini kaydetmek için onay ver veya “{{option}}” seçeneğinin işaretini kaldır.",
-        "decline": "İstemiyorum",
+        "decline": "Bir daha sorma",
         "giveFeedback": "Geri bildirim ver",
         "includeSession": "Bu oturumun ayrıntılı kaydını ekle",
-        "later": "Daha sonra sor:",
+        "later": "Daha sonra:",
         "leaveQuestion": "Gitmeden önce: Oyun nasıldı?",
         "leaveWithout": "Geri bildirim vermeden çık",
         "minutes": "{{minutes}} dk sonra",
