@@ -5,7 +5,39 @@
   position: absolute;
   inset: 0;
   z-index: 0;
+  container-type: size;
   pointer-events: none;
+}
+/* avatarz's own light: a pale spot off-centre, which it paints over the scene too. */
+.avatar div[style*="soft-light"] { display: none; }
+/* avatarz's own filter without its sharpening, which hardens the hair's edge. */
+.avatar > div { filter: contrast(1.06) saturate(1.04) !important; }
+
+/* The scene glows behind the head: brightened, so in its own colours. */
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: brightness(1.9) saturate(1.25);
+  mask: radial-gradient(ellipse 62cqh 62cqh at 50% 42%, #000000 25%, transparent);
+}
+/* The scene's picture squeezed to about the head's width and faint: its left
+   side lights the head from the left, its right side from the right. */
+.avatar-light[hidden] { display: none; }
+.avatar-light {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 120cqh;
+  max-width: none;
+  height: 110%;
+  translate: -50% 0;
+  object-fit: fill;
+  filter: blur(15cqh) saturate(1.35) brightness(1.5);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  mask: linear-gradient(90deg, transparent, #000000 28%, #000000 33%, transparent 47%, transparent 53%, #000000 67%, #000000 72%, transparent);
 }
 main.avatared .scene-area .standing-image img {
   filter: blur(18px) brightness(0.7);
